@@ -1,0 +1,1 @@
+"""CraveWise backend application."""

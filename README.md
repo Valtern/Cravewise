@@ -1,6 +1,6 @@
 # CraveWise
 
-CraveWise is a Flutter mobile foundation for finding meal ideas from what is in your pantry, your budget, and your food restrictions. This first version demonstrates the app's look, navigation, and state flow with local data. It does not calculate recommendations or connect to a backend.
+CraveWise contains a Flutter mobile frontend and a separate FastAPI backend foundation for future meal recommendations. The mobile UI still uses local data and is not connected to the API. Neither side calculates recommendations yet.
 
 ## Run
 
@@ -12,6 +12,8 @@ flutter run
 ```
 
 The scaffold includes Android and iOS projects. Building for iOS requires a macOS host with Xcode. For project checks, run `flutter analyze` and `flutter test`.
+
+For the Python API, database setup, migrations, tests and Railway configuration, see [backend/README.md](backend/README.md).
 
 ## Current flow
 
@@ -34,6 +36,10 @@ lib/
     layouts/               Main page shell and navigation
     theme/                 Palette and Material theme
     widgets/               Reused panels, headings, and background
+backend/
+  app/                     FastAPI routes, settings, models, schemas, services and queries
+  alembic/                 Database migrations
+  tests/                   Backend tests
 ```
 
 Feature-specific code stays inside `lib/modules/<feature>`. Cross-feature reusable code belongs in `lib/shared`. Application infrastructure belongs in `lib/core`. Pages compose feature widgets and read their providers; mock meal data stays in the recommendation source rather than in a widget.
@@ -42,4 +48,4 @@ Feature-specific code stays inside `lib/modules/<feature>`. Cross-feature reusab
 
 Flutter provides the UI and named `Navigator` routes. `flutter_riverpod` owns feature state and supplies meal data. The current route table is intentionally small, and there is no code generation or additional navigation package.
 
-Later, a FastAPI integration can replace the mock meal source with a network-backed provider and add Dio configuration under `lib/core/network/`. Pantry and constraints can gain persistence or API-backed state behind their existing providers. PostgreSQL, semantic matching, embeddings, and RAG explanations are outside this mobile baseline.
+The FastAPI backend now has a health route, a database-backed recipe list route, and a PostgreSQL-ready catalog migration. The Flutter app has no Dio integration yet; that connection is a later step. Pantry and constraints can gain persistence or API-backed state behind their existing providers. Neon and Railway configuration is ready but not connected or deployed. Semantic matching, embeddings, and RAG explanations remain future phases.
