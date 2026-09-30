@@ -6,6 +6,7 @@ import '../../../shared/layouts/app_scaffold.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../../../shared/widgets/section_heading.dart';
+import '../../../shared/widgets/scroll_index_list.dart';
 import '../providers/pantry_provider.dart';
 import '../widgets/ingredient_tile.dart';
 import '../widgets/selected_pantry_chips.dart';
@@ -155,23 +156,31 @@ class _PantryPageState extends ConsumerState<PantryPage> {
                           ),
                         ),
                       )
-                    : Column(
+                    : ScrollIndexList(
+                        key: ValueKey(queryLower),
+                        pageSize: 15,
+                        maxHeight: (MediaQuery.sizeOf(context).height * 0.6)
+                            .clamp(240, 780),
                         children: [
-                          for (
-                            var index = 0;
-                            index < matches.length;
-                            index++
-                          ) ...[
-                            IngredientTile(
-                              ingredient: matches[index],
-                              selected: selected.contains(matches[index].name),
-                              onTap: () => ref
-                                  .read(pantryProvider.notifier)
-                                  .toggle(matches[index].name),
+                          for (var index = 0; index < matches.length; index++)
+                            Column(
+                              children: [
+                                IngredientTile(
+                                  key: ValueKey(
+                                    'ingredient_${matches[index].name}',
+                                  ),
+                                  ingredient: matches[index],
+                                  selected: selected.contains(
+                                    matches[index].name,
+                                  ),
+                                  onTap: () => ref
+                                      .read(pantryProvider.notifier)
+                                      .toggle(matches[index].name),
+                                ),
+                                if (index < matches.length - 1)
+                                  const Divider(height: 1),
+                              ],
                             ),
-                            if (index < matches.length - 1)
-                              const Divider(height: 1),
-                          ],
                         ],
                       ),
               );

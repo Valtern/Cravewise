@@ -20,6 +20,7 @@ class MissingIngredient(IngredientRequirement):
 
 
 class Recommendation(RecipeSummary):
+    instructions: str
     tags: list[str]
     covered_ingredients: list[IngredientRequirement]
     missing_ingredients: list[MissingIngredient]

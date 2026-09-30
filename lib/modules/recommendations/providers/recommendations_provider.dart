@@ -133,7 +133,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         budget: constraints.budget,
         availableIngredients: pantrySnapshot.toList(growable: false),
         restrictions: constraints.restrictions.toList(),
-        limit: 20,
+        limit: 100,
       );
 
       if (!mounted) return;

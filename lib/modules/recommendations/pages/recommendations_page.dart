@@ -6,6 +6,7 @@ import '../../../shared/layouts/app_scaffold.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../../../shared/widgets/section_heading.dart';
+import '../../../shared/widgets/scroll_index_list.dart';
 import '../../constraints/providers/constraints_provider.dart';
 import '../../pantry/providers/pantry_provider.dart';
 import '../providers/recommendations_provider.dart';
@@ -320,15 +321,24 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13),
         ),
         const SizedBox(height: 14),
-        for (var index = 0; index < meals.length; index++) ...[
-          MealCard(
-            key: ValueKey(meals[index].id),
-            meal: meals[index],
-            number: index + 1,
-            animationDelay: Duration(milliseconds: index.clamp(0, 10) * 35),
+        ScrollIndexList(
+          key: ObjectKey(response),
+          pageSize: 5,
+          maxHeight: (MediaQuery.sizeOf(context).height * 0.65).clamp(
+            260,
+            1000,
           ),
-          if (index < meals.length - 1) const SizedBox(height: 14),
-        ],
+          spacing: 14,
+          children: [
+            for (var index = 0; index < meals.length; index++)
+              MealCard(
+                key: ValueKey(meals[index].id),
+                meal: meals[index],
+                number: index + 1,
+                animationDelay: Duration(milliseconds: index.clamp(0, 10) * 35),
+              ),
+          ],
+        ),
         const SizedBox(height: 16),
         Center(
           child: Text(
@@ -358,12 +368,14 @@ class _ParamBadge extends StatelessWidget {
       children: [
         Icon(icon, size: 14, color: AppPalette.olive),
         const SizedBox(width: 4),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            fontSize: 12,
-            color: AppPalette.charcoal,
-            fontWeight: FontWeight.w600,
+        Flexible(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontSize: 12,
+              color: AppPalette.charcoal,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],

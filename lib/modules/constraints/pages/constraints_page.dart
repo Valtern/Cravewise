@@ -11,7 +11,7 @@ import '../providers/constraints_provider.dart';
 class ConstraintsPage extends ConsumerWidget {
   const ConstraintsPage({super.key});
 
-  static const _budgetPresets = [0, 50, 100, 200];
+  static const _budgetPresets = [0, 100, 300, 500, 1000];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -36,10 +36,8 @@ class ConstraintsPage extends ConsumerWidget {
                 children: [
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),
-                    transitionBuilder: (child, animation) => FadeTransition(
-                      opacity: animation,
-                      child: child,
-                    ),
+                    transitionBuilder: (child, animation) =>
+                        FadeTransition(opacity: animation, child: child),
                     child: Text(
                       'NT\$${constraints.budget}',
                       key: ValueKey<int>(constraints.budget),
@@ -53,13 +51,13 @@ class ConstraintsPage extends ConsumerWidget {
                           ? 'pantry only (zero additional spend)'
                           : 'max additional cost (TWD)',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: constraints.budget == 0
-                                ? AppPalette.olive
-                                : AppPalette.muted,
-                            fontWeight: constraints.budget == 0
-                                ? FontWeight.w700
-                                : FontWeight.w500,
-                          ),
+                        color: constraints.budget == 0
+                            ? AppPalette.olive
+                            : AppPalette.muted,
+                        fontWeight: constraints.budget == 0
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                      ),
                     ),
                   ),
                 ],
@@ -68,8 +66,8 @@ class ConstraintsPage extends ConsumerWidget {
               Slider(
                 value: constraints.budget.toDouble(),
                 min: 0,
-                max: 300,
-                divisions: 30,
+                max: 1000,
+                divisions: 100,
                 label: 'NT\$${constraints.budget}',
                 onChanged: (value) => ref
                     .read(constraintsProvider.notifier)
@@ -80,17 +78,15 @@ class ConstraintsPage extends ConsumerWidget {
                 children: [
                   Text(
                     'NT\$0',
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(fontSize: 12),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(fontSize: 12),
                   ),
                   Text(
-                    'NT\$300',
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(fontSize: 12),
+                    'NT\$1000',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(fontSize: 12),
                   ),
                 ],
               ),
@@ -101,10 +97,13 @@ class ConstraintsPage extends ConsumerWidget {
                 children: _budgetPresets.map((preset) {
                   final isSelected = constraints.budget == preset;
                   return ChoiceChip(
-                    label: Text(preset == 0 ? 'NT\$0 (Pantry only)' : 'NT\$$preset'),
+                    label: Text(
+                      preset == 0 ? 'NT\$0 (Pantry only)' : 'NT\$$preset',
+                    ),
                     selected: isSelected,
-                    onSelected: (_) =>
-                        ref.read(constraintsProvider.notifier).setBudget(preset),
+                    onSelected: (_) => ref
+                        .read(constraintsProvider.notifier)
+                        .setBudget(preset),
                   );
                 }).toList(),
               ),
@@ -129,8 +128,9 @@ class ConstraintsPage extends ConsumerWidget {
             spacing: 8,
             runSpacing: 6,
             children: supportedRestrictions.map((option) {
-              final isSelected =
-                  constraints.restrictions.contains(option.canonicalKey);
+              final isSelected = constraints.restrictions.contains(
+                option.canonicalKey,
+              );
               return FilterChip(
                 key: ValueKey('restriction_${option.canonicalKey}'),
                 label: Text(option.label),

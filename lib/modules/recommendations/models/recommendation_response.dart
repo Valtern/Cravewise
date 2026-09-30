@@ -40,11 +40,13 @@ class MealRecommendation {
     required this.coveredIngredients,
     required this.missingIngredients,
     required this.estimatedAdditionalCost,
+    this.instructions = '',
   });
 
   final int id;
   final String name;
   final String description;
+  final String instructions;
   final int prepMinutes;
   final int servings;
   final String cuisine;
@@ -104,6 +106,7 @@ class MealRecommendation {
       id: (json['id'] as num?)?.toInt() ?? 0,
       name: (json['name'] as String?)?.trim() ?? 'Unnamed recipe',
       description: (json['description'] as String?)?.trim() ?? '',
+      instructions: (json['instructions'] as String?) ?? '',
       prepMinutes: (json['prep_minutes'] as num?)?.toInt() ?? 0,
       servings: (json['servings'] as num?)?.toInt() ?? 1,
       cuisine: (json['cuisine'] as String?)?.trim() ?? 'Everyday',

@@ -95,6 +95,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         return None
     return Recommendation(
         **RecipeSummary.model_validate(recipe).model_dump(),
+        instructions=recipe.instructions,
         tags=sorted(tags),
         covered_ingredients=covered,
         missing_ingredients=missing,

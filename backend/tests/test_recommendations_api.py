@@ -24,6 +24,7 @@ def test_valid_api_response_contains_partitioned_requirements_and_exact_cost(cat
             "prep_minutes",
             "servings",
             "cuisine",
+            "instructions",
             "tags",
         } <= meal.keys()
         covered = {item["name"] for item in meal["covered_ingredients"]}
@@ -49,6 +50,15 @@ def test_valid_api_response_contains_partitioned_requirements_and_exact_cost(cat
         "cooking oil": "1.00",
         "water": "0.00",
     }
+
+
+def test_api_exposes_exact_stored_fixture_instructions(catalog_client):
+    stored = {recipe.name: recipe.instructions for recipe in load_catalog().recipes}
+    response = catalog_client.post("/api/v1/recommendations", json={"budget": 1000, "limit": 100})
+    assert response.status_code == 200
+    meals = response.json()["recommendations"]
+    assert len(meals) == 100
+    assert all(item["instructions"] == stored[item["name"]] for item in meals)
 
 
 @pytest.mark.parametrize(
