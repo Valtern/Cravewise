@@ -49,6 +49,17 @@ def meal(items, *, name="Rice meal", id=1, tags=()):
     )
 
 
+def test_instructions_preserve_whitespace_without_affecting_evaluation():
+    recipe = meal([requirement()], tags=["vegetarian"])
+    constraints = MealSearchConstraints(budget=100)
+    baseline = evaluate_recipe(recipe, constraints).model_dump(exclude={"instructions"})
+    stored = "  Rinse rice.\n\nCook gently; serve.  "
+    recipe.instructions = stored
+    result = evaluate_recipe(recipe, constraints)
+    assert result.instructions == recipe.instructions == stored
+    assert result.model_dump(exclude={"instructions"}) == baseline
+
+
 def test_normalization_and_unknown_pantry_do_not_change_cost():
     constraints = MealSearchConstraints(
         budget=100,

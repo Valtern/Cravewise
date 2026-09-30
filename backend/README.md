@@ -50,6 +50,8 @@ Malformed input, unsupported currency/restrictions and unknown request fields re
 
 Example from the development catalog:
 
+Each recommendation also includes `instructions`, copied verbatim from the stored recipe. This additive presentation field does not change feasibility, costs or ranking and requires no schema migration.
+
 ```json
 {
   "budget": 100,
@@ -69,6 +71,7 @@ Example from the development catalog:
     "id": 70,
     "name": "Rice egg congee",
     "description": "A synthetic two-serving meal combining rice, egg, ginger.",
+    "instructions": "Simmer rice and ginger in water until soft and thick. Stir in beaten eggs, cook until set, and season.",
     "prep_minutes": 35,
     "servings": 2,
     "cuisine": "Chinese inspired",

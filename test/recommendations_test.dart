@@ -86,7 +86,7 @@ void main() {
         ['rice', 'egg', 'onion'],
       );
       expect(capturedBody!['restrictions'], ['pork', 'vegetarian']);
-      expect(capturedBody!['limit'], 20);
+      expect(capturedBody!['limit'], 100);
     });
   });
 

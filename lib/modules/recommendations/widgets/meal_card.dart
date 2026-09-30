@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../models/recommendation_response.dart';
+import 'cooking_instructions_sheet.dart';
 
 class MealCard extends StatefulWidget {
   const MealCard({
@@ -207,11 +208,13 @@ class _MealCardState extends State<MealCard>
                     size: 18,
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    '100% covered by your pantry!',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppPalette.olive,
-                      fontWeight: FontWeight.w700,
+                  Expanded(
+                    child: Text(
+                      '100% covered by your pantry!',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppPalette.olive,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ],
@@ -229,14 +232,17 @@ class _MealCardState extends State<MealCard>
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        _expandedDetails
-                            ? 'Hide pantry ingredients'
-                            : 'Uses ${meal.coveredIngredients.length} from your pantry',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppPalette.olive,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
+                      Flexible(
+                        child: Text(
+                          _expandedDetails
+                              ? 'Hide pantry ingredients'
+                              : 'Uses ${meal.coveredIngredients.length} from your pantry',
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: AppPalette.olive,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 13,
+                              ),
                         ),
                       ),
                       Icon(
@@ -270,6 +276,12 @@ class _MealCardState extends State<MealCard>
                     : const SizedBox.shrink(),
               ),
             ],
+            const SizedBox(height: 14),
+            OutlinedButton.icon(
+              onPressed: () => CookingInstructionsSheet.show(context, meal),
+              icon: const Icon(Icons.menu_book_outlined, size: 18),
+              label: const Text('Cooking Instructions'),
+            ),
           ],
         ),
       ),

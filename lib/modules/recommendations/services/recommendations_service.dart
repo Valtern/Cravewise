@@ -14,7 +14,7 @@ class RecommendationsService {
     required List<String> availableIngredients,
     List<String> excludedIngredients = const [],
     List<String> restrictions = const [],
-    int limit = 20,
+    int limit = 100,
   }) async {
     try {
       final response = await _dio.post<dynamic>(

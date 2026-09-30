@@ -3,10 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/meal_constraints.dart';
 
 class RestrictionOption {
-  const RestrictionOption({
-    required this.canonicalKey,
-    required this.label,
-  });
+  const RestrictionOption({required this.canonicalKey, required this.label});
 
   final String canonicalKey;
   final String label;
@@ -36,15 +33,15 @@ String formatRestrictionLabel(String canonicalKey) {
 
 final constraintsProvider =
     StateNotifierProvider<ConstraintsController, MealConstraints>(
-  (ref) => ConstraintsController(),
-);
+      (ref) => ConstraintsController(),
+    );
 
 class ConstraintsController extends StateNotifier<MealConstraints> {
   ConstraintsController([MealConstraints? initial])
-      : super(initial ?? const MealConstraints());
+    : super(initial ?? const MealConstraints());
 
   void setBudget(int budget) {
-    state = state.copyWith(budget: budget.clamp(0, 500));
+    state = state.copyWith(budget: budget.clamp(0, 1000));
   }
 
   void toggleRestriction(String canonicalKey) {
