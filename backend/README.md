@@ -1,11 +1,11 @@
 # CraveWise backend
 
-The backend is a small FastAPI modular monolith with a deterministic Phase 1 recommendation engine and recipe catalog. The Flutter app is still local/mock and does not call this API yet.
+The backend is a small FastAPI modular monolith with a deterministic Phase 1 recommendation engine, canonical ingredient catalog and lightweight public API safeguards. The Flutter app is still local/mock and does not call this API yet.
 
 ## Structure
 
 ```text
-app/core/           Environment settings and SQLAlchemy session dependency
+app/core/           Settings, SQLAlchemy session dependency and API safeguards
 app/models/         Recipe, ingredient, recipe quantity, price estimate and tag tables
 app/schemas/        Typed recommendation constraints and API responses
 app/repositories/   Database queries
@@ -18,6 +18,25 @@ tests/              Isolated engine, API, fixture, configuration and migration t
 
 The API uses synchronous FastAPI handlers and SQLAlchemy sessions. `GET /health` is a liveness check and works without a database. `GET /api/v1/recipes?limit=20` lists catalog summaries. `POST /api/v1/recommendations` evaluates stateless pantry, budget and restriction inputs. Database-backed routes return a safe 503 when the database is unconfigured or unavailable.
 
+## Frontend integration contract
+
+Public development base URL: **`https://cravewise-api-development.up.railway.app`**. No authentication or dashboard access is needed; OpenAPI is available at `/docs`. This service uses synthetic development data.
+
+`GET /api/v1/ingredients` returns the complete database-backed canonical vocabulary: currently **74** objects containing only `id` and `name`, sorted by normalized name then ID. A real excerpt (first two records) is:
+
+```json
+[
+  {"id": 1, "name": "apple"},
+  {"id": 2, "name": "banana"}
+]
+```
+
+Names are lowercase with normalized whitespace. Use the returned **`name`** as the recommendation identifier; IDs identify catalog records and are not recommendation request values. There is no pagination or search; filter this small list locally. Successful responses include `Cache-Control: public, max-age=300`.
+
+Frontend flow: **GET ingredients → show pantry options → submit selected canonical names in `available_ingredients` to POST recommendations**. Replace the Flutter hardcoded pantry vocabulary with this source. Keep selection in Riverpod and put Dio calls behind a service/repository layer. Flutter integration remains the next task.
+
+The request and response below describe Phase 1. Handle empty recommendations as a valid result. Handle 422 as an invalid request, 503 as temporary database unavailability, and 429 by waiting the integer seconds in `Retry-After` before retrying. Avoid automatic tight retry loops; retain the user's inputs. Browser clients can read `Retry-After` through the explicit CORS exposed header.
+
 ## Phase 1 recommendations
 
 `POST /api/v1/recommendations` normalizes input, eagerly loads the small structured catalog, applies hard restrictions, identifies missing required ingredients, estimates additional purchase costs, filters by budget, then ranks feasible results. No schema migration or AI is involved.
@@ -27,7 +46,7 @@ The API uses synchronous FastAPI handlers and SQLAlchemy sessions. `GET /health`
 - **Costs:** only missing, non-optional requirements are charged; optional requirements are omitted from both coverage and missing-item lists. Canonical `g`/`ml`/`piece` quantities use `required quantity × reference price / reference quantity`. Decimal line costs round **up** to TWD cents, then sum, so reported lines equal the total and a positive tiny purchase cannot become free. The newest usable same-unit TWD reference is selected by observation time, then price ID. Missing/incompatible prices make a recipe infeasible unless the ingredient is pantry-covered; no conversion or invented price is used. Prices remain synthetic estimates, proportional to consumption rather than whole-package purchase prices.
 - **Budget/ranking:** the nonnegative budget limits **additional** spending, including zero-budget pantry-first requests (zero-priced missing items are also allowed). Feasibility requires `estimated_additional_cost <= budget`. Results sort by ascending cost, missing ingredient count, normalized recipe name, then recipe ID. `limit` defaults to 20 and accepts 1–100; `total_feasible` reports the count before limiting.
 
-Malformed input, unsupported currency/restrictions and unknown request fields return 422. TWD is the only currency. Valid requests with no feasible meals return 200 with an empty `recommendations` list. Decimal response quantities and money are JSON strings; the response-level `currency` applies to all costs.
+Malformed input, unsupported currency/restrictions and unknown request fields return 422. TWD is the only currency. Budget has at most 10 digits and two decimal places. Both ingredient arrays accept at most 200 submitted entries with 1–120-character normalized names; restrictions accept at most 20 submitted entries. Raw array bounds apply before deduplication. Valid requests with no feasible meals return 200 with an empty `recommendations` list. Decimal response quantities and money are JSON strings; the response-level `currency` applies to all costs.
 
 Example from the development catalog:
 
@@ -77,7 +96,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --no-proxy-headers
 ```
 
 Open `http://127.0.0.1:8000/health` or the API docs at `/docs`. Leaving `DATABASE_URL` empty is sufficient for API and test work that does not need PostgreSQL. `CORS_ORIGINS` is a comma-separated list of exact browser origins; the example supports local Flutter web on port 3000 (`flutter run -d chrome --web-port 3000`). Configure actual deployed web origins rather than a wildcard. Native Flutter clients are not subject to browser CORS.
@@ -122,9 +141,29 @@ Configure these in Railway service settings:
 
 - Pre-deploy command: `alembic upgrade head`; healthcheck path: `/health`.
 - Variables: `DATABASE_URL` contains the direct TLS connection to Neon's `development` branch; `CORS_ORIGINS` is `http://localhost:3000,http://127.0.0.1:3000`. Keep credentials only in Railway variables or the ignored local `.env`.
-- Uvicorn binds to `0.0.0.0` using Railway's automatic `PORT` variable (default 8000 locally).
+- Uvicorn binds to `0.0.0.0` using Railway's automatic `PORT` variable (default 8000 locally), with `--no-proxy-headers` so arbitrary forwarded headers cannot rewrite its socket peer.
 
-Use service settings to reproduce this configuration: Railway currently prevents new services from opting into deprecated config-as-code files. Public checks return `200 {"status":"ok"}` from `/health` and 100 synthetic development summaries from `/api/v1/recipes?limit=100`, confirming the database path. OpenAPI documentation is at `/docs`. The Neon production branch is unused.
+Use service settings to reproduce this configuration: Railway currently prevents new services from opting into deprecated config-as-code files. Public checks return `200 {"status":"ok"}` from `/health`, 74 canonical ingredients and 100 synthetic development summaries from `/api/v1/recipes?limit=100`, confirming the database path. OpenAPI documentation is at `/docs`. The Neon production branch is unused.
+
+## Public API safeguards
+
+Defaults in `Settings` and `.env.example`:
+
+| Setting | Default | Scope |
+| --- | --- | --- |
+| `RATE_LIMIT_ENABLED` | `true` | Enable per-client fixed-window throttling |
+| `RECOMMENDATION_RATE_LIMIT` | `20` | POST recommendations per window |
+| `READ_RATE_LIMIT` | `120` | GET ingredients and recipes combined per window |
+| `RATE_LIMIT_WINDOW_SECONDS` | `60` | Window starts on a client's first request |
+| `MAX_REQUEST_BODY_BYTES` | `65536` | 64 KiB for POST/PUT/PATCH bodies |
+
+Invalid requests count toward their route allowance. Excess returns `429 {"detail":"Too many requests"}` with integer-second `Retry-After`; blocked requests do not extend the window. Health checks, docs and OPTIONS are exempt. The body safeguard counts actual bytes, including chunked transfers, before JSON parsing; oversized bodies return `413 {"detail":"Request body too large"}`. Responses include `X-Content-Type-Options: nosniff`; no CSP is added, so Swagger remains usable.
+
+**Client identity:** when Railway's automatic `RAILWAY_ENVIRONMENT_ID` is present, the application uses its documented [public-ingress `X-Real-IP`](https://docs.railway.com/networking/public-networking/specs-and-limits) if it is one valid IPv4/IPv6 address; missing, invalid or duplicate values fall back to the socket peer. This trusts Railway public ingress to supply the client address. Local execution uses the socket peer and ignores supplied `X-Real-IP`; `X-Forwarded-For` is never read. Keep Uvicorn proxy rewriting disabled, do not set the Railway marker locally, and reassess this trust boundary before exposing a direct origin or adding another ingress path. Clients sharing a public IP share the allowance.
+
+**Storage limitation:** counters live in each running process/replica and reset on restart. The current service has one worker/replica. The limiter holds at most 10,000 active client/scope buckets; when full it rejects new buckets until space expires, preserving existing counters. Fixed windows permit short bursts around boundaries. Multiple workers/replicas would need shared storage such as Redis; none is added now. These controls cover casual abuse, not distributed attacks or connection-level timeouts.
+
+SQLAlchemy ORM queries remain structured/parameterized; ingredient names are evaluated as literal strings in the recommendation service, never interpolated into SQL. Pydantic retains enum, budget, currency, result-limit and unknown-field validation. Database errors remain safe 503 responses. CORS continues to list exact permitted origins. No authentication, new dependency, schema migration or recommendation-algorithm change is introduced.
 
 Railway currently runs under a trial allowance (30 days or $5 credit); continued hosting requires reviewing the account plan before that allowance expires.
 
