@@ -1,3 +1,0 @@
-[deploy]
-preDeployCommand = ["alembic upgrade head"]
-healthcheckPath = "/health"
