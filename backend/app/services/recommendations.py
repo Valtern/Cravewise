@@ -1,0 +1,127 @@
+"""Deterministic restrictions, pantry coverage, additional cost and ranking."""
+
+from collections.abc import Iterable
+from datetime import UTC
+from decimal import ROUND_CEILING, Decimal
+
+from sqlalchemy.orm import Session
+
+from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize_name
+from app.models import IngredientPrice, Recipe, RecipeIngredient
+from app.repositories.recipes import list_recipe_candidates
+from app.schemas.constraints import MealSearchConstraints
+from app.schemas.recipes import RecipeSummary
+from app.schemas.recommendations import (
+    IngredientRequirement,
+    MissingIngredient,
+    Recommendation,
+    RecommendationResponse,
+)
+
+
+def round_money(value: Decimal) -> Decimal:
+    """Round each purchase estimate up to cents, preserving positive tiny costs."""
+    return value.quantize(Decimal("0.01"), rounding=ROUND_CEILING)
+
+
+def reference_price(item: RecipeIngredient, currency: str) -> IngredientPrice | None:
+    """Newest usable same-unit/currency reference, with ID breaking timestamp ties."""
+    usable = [
+        price
+        for price in item.ingredient.prices
+        if price.currency == currency
+        and price.unit == item.unit
+        and price.quantity.is_finite()
+        and price.quantity > 0
+        and price.estimated_price.is_finite()
+        and price.estimated_price >= 0
+    ]
+    return max(
+        usable,
+        key=lambda price: (
+            # SQLite test data lacks timezone metadata; catalog timestamps are UTC.
+            price.observed_at.replace(tzinfo=UTC)
+            if price.observed_at.tzinfo is None
+            else price.observed_at.astimezone(UTC),
+            price.id,
+        ),
+        default=None,
+    )
+
+
+def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recommendation | None:
+    tags = {tag.name for tag in recipe.tags}
+    excluded = set(constraints.excluded_ingredients)
+    blocked_tags = {
+        f"contains-{name}" for name in [*constraints.restrictions, *excluded]
+    } & RESTRICTION_TAGS
+    if "vegetarian" in constraints.restrictions or "vegan" in constraints.restrictions:
+        blocked_tags |= ANIMAL_TAGS
+        diet = "vegan" if "vegan" in constraints.restrictions else "vegetarian"
+        if diet not in tags:
+            return None
+    if "vegan" in constraints.restrictions:
+        blocked_tags |= {"contains-dairy", "contains-egg"}
+    if tags & blocked_tags or not recipe.ingredients:
+        return None
+    # Hard exclusions still apply to optional ingredients declared by the recipe.
+    if any(item.ingredient.normalized_name in excluded for item in recipe.ingredients):
+        return None
+
+    pantry = set(constraints.available_ingredients)
+    covered = []
+    missing = []
+    total = Decimal("0.00")
+    for item in sorted(recipe.ingredients, key=lambda item: item.ingredient.normalized_name):
+        if item.is_optional:
+            continue
+        if item.unit not in UNITS or not item.quantity.is_finite() or item.quantity <= 0:
+            return None
+        fields = {
+            "name": item.ingredient.normalized_name,
+            "quantity": item.quantity,
+            "unit": item.unit,
+        }
+        if fields["name"] in pantry:
+            covered.append(IngredientRequirement(**fields))
+            continue
+        price = reference_price(item, constraints.currency)
+        if price is None:
+            return None
+        cost = round_money(item.quantity * price.estimated_price / price.quantity)
+        missing.append(MissingIngredient(**fields, estimated_cost=cost))
+        total += cost
+    if total > constraints.budget:
+        return None
+    return Recommendation(
+        **RecipeSummary.model_validate(recipe).model_dump(),
+        tags=sorted(tags),
+        covered_ingredients=covered,
+        missing_ingredients=missing,
+        estimated_additional_cost=total,
+    )
+
+
+def recommend_from_candidates(
+    candidates: Iterable[Recipe], constraints: MealSearchConstraints
+) -> RecommendationResponse:
+    feasible = []
+    for recipe in candidates:
+        result = evaluate_recipe(recipe, constraints)
+        if result is not None:
+            feasible.append(result)
+    feasible.sort(
+        key=lambda result: (
+            result.estimated_additional_cost,
+            len(result.missing_ingredients),
+            normalize_name(result.name),
+            result.id,
+        )
+    )
+    return RecommendationResponse(
+        total_feasible=len(feasible), recommendations=feasible[: constraints.limit]
+    )
+
+
+def recommend_meals(session: Session, constraints: MealSearchConstraints) -> RecommendationResponse:
+    return recommend_from_candidates(list_recipe_candidates(session), constraints)

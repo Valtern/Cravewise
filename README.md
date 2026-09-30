@@ -1,6 +1,6 @@
 # CraveWise
 
-CraveWise contains a Flutter mobile frontend and a separate FastAPI backend foundation for future meal recommendations. The mobile UI still uses local data and is not connected to the API. Neither side calculates recommendations yet.
+CraveWise contains a Flutter mobile frontend and a separate FastAPI backend with deterministic Phase 1 meal recommendations. The mobile UI still uses local data and is not connected to the API.
 
 ## Run
 
@@ -54,4 +54,4 @@ Railway handles deployment from `main` with **Wait for CI** enabled, so GitHub A
 
 Flutter provides the UI and named `Navigator` routes. `flutter_riverpod` owns feature state and supplies meal data. The current route table is intentionally small, and there is no code generation or additional navigation package.
 
-The FastAPI backend has a health route, a database-backed recipe list route, and a catalog migration verified on a Neon PostgreSQL development branch. Its development catalog contains 100 synthetic recipes with normalized ingredient quantities and synthetic TWD price references; see the [seed instructions](backend/README.md#synthetic-development-catalog). The development API is deployed on [Railway](https://cravewise-api-development.up.railway.app/docs) with both health and recipe endpoints verified publicly. The Flutter app has no Dio integration yet; that connection is a later step. Pantry and constraints can gain persistence or API-backed state behind their existing providers. Semantic matching, embeddings, and RAG explanations remain future phases.
+The FastAPI backend has health/catalog routes and `POST /api/v1/recommendations`: exact normalized pantry matching, declared restrictions, Decimal additional-cost estimates, budget filtering and deterministic ranking. Its Neon development catalog contains 100 synthetic recipes with normalized quantities and synthetic TWD prices; see the [seed instructions](backend/README.md#synthetic-development-catalog) and [Phase 1 API contract](backend/README.md#phase-1-recommendations). The development API is deployed on [Railway](https://cravewise-api-development.up.railway.app/docs). The Flutter app has no Dio integration yet; that connection is a later step. Pantry and constraints can gain persistence or API-backed state behind their existing providers. Semantic matching, embeddings, and RAG explanations remain future phases.

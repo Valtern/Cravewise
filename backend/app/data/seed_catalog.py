@@ -17,21 +17,11 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.database import engine_for_url
+from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, Unit, normalize_name
 from app.models import Ingredient, IngredientPrice, Recipe, RecipeIngredient, RecipeTag
 
 SOURCE = "CraveWise synthetic development fixture v1"
 FIXTURE_DIR = Path(__file__).with_name("fixtures")
-RESTRICTION_TAGS = {
-    "contains-pork",
-    "contains-beef",
-    "contains-chicken",
-    "contains-seafood",
-    "contains-dairy",
-    "contains-egg",
-    "contains-peanut",
-    "contains-soy",
-    "contains-gluten",
-}
 TAGS = RESTRICTION_TAGS | {
     "vegetarian",
     "vegan",
@@ -47,8 +37,6 @@ TAGS = RESTRICTION_TAGS | {
     "pasta",
     "stir-fry",
 }
-ANIMAL_TAGS = {"contains-pork", "contains-beef", "contains-chicken", "contains-seafood"}
-Unit = Literal["g", "ml", "piece"]
 Quantity = Annotated[Decimal, Field(gt=0, max_digits=12, decimal_places=3)]
 Text = Annotated[str, Field(min_length=1)]
 
@@ -95,10 +83,6 @@ class Catalog(FixtureModel):
     ingredients: list[SeedIngredient]
     prices: list[SeedPrice]
     recipes: list[SeedRecipe]
-
-
-def normalize_name(value: str) -> str:
-    return " ".join(value.lower().split())
 
 
 def validate_catalog(catalog: Catalog) -> Catalog:
