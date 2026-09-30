@@ -11,6 +11,7 @@ app/schemas/        API responses and future meal-search request contract
 app/repositories/   Database queries
 app/services/       Application-facing operations
 app/api/routes/     Health and versioned recipe routes
+app/data/           Validated synthetic fixtures and explicit seed command
 alembic/            Schema migrations
 tests/              API, configuration and migration tests
 ```
@@ -42,9 +43,26 @@ ruff check .
 ruff format --check .
 ```
 
-The first migration creates `recipes`, `ingredients`, `recipe_ingredients`, `ingredient_prices` and `recipe_tags`. Ingredient names have a unique normalized key. Quantity and price values are decimal estimates, with a currency and observation timestamp for each price. There are no seed recipes or live prices.
+The first migration creates `recipes`, `ingredients`, `recipe_ingredients`, `ingredient_prices` and `recipe_tags`. Ingredient names have a unique normalized key. Quantity and price values are decimal estimates, with a currency and observation timestamp for each price. The development catalog now contains synthetic recipes and prices; no live retailer prices are used.
 
-The initial migration was verified on the Neon `development` branch with upgrade, schema inspection, downgrade, re-upgrade and `alembic check`. The API returned an empty recipe list from Neon. Automated pytest checks continue to use temporary SQLite and do not require Neon.
+The initial migration was verified on the Neon `development` branch with upgrade, schema inspection, downgrade, re-upgrade and `alembic check`. Automated pytest checks continue to use temporary SQLite and do not require Neon.
+
+## Synthetic development catalog
+
+`app/data/fixtures/` contains `recipes.json` (100 unique recipes), `ingredients.json` (74 normalized ingredients and restriction metadata), and `ingredient_prices.json` (74 synthetic TWD reference estimates). Provenance is `CraveWise synthetic development fixture v1`; the fixed observation time is 2026-09-30 UTC. These original fixtures are for development and testing, with no claim of publisher, retailer or traditional recipe authority. Real production recipe data remains future work.
+
+Units are `g`, `ml` and `piece`, with a single unit per ingredient. Reference quantities are 100 g, 100 ml or one piece. Grain, noodle, pasta and lentil weights are dry; chickpeas and beans are cooked and drained; canned fish is drained; meat/fish weights are uncooked edible portions. Controlled tags describe declared ingredients and diets, plus a few meal categories. They are filtering aids, not medical guarantees. The catalog includes 50 vegetarian, 32 vegan, 13 pork, 13 seafood and 16 dairy-containing recipes; 79 use at most six ingredients.
+
+From `backend/`, after applying the schema and configuring the **development** database in the ignored `.env`:
+
+```powershell
+python -m app.data.seed_catalog --validate-only
+python -m app.data.seed_catalog --expected-host ep-jolly-forest-b3r3tnoz.c-4.ap-southeast-1.aws.neon.tech
+```
+
+Verify that host against Neon's development branch before running the write command. PostgreSQL writes require a matching host and TLS. Seeding validates all files, then inserts missing fixture records in one transaction. Source plus recipe name identifies fixture recipes; normalized names identify ingredients; source plus ingredient identifies price references. Reruns add no duplicates. Changed existing fixture content causes a clear failure and rollback; unrelated data is preserved. There is no automatic reset or overwrite. This command is manual and is not part of CI, Alembic or application startup.
+
+Verify with `SELECT count(*) FROM recipes;` or `GET /api/v1/recipes?limit=100`: development currently returns exactly 100 summaries. Local and hosted checks confirmed 100 recipes, 74 ingredients, 74 prices, 576 ingredient links and 395 tag links. No recommendation or cost calculation is implemented.
 
 ## Railway development deployment
 
@@ -56,7 +74,7 @@ Configure these in Railway service settings:
 - Variables: `DATABASE_URL` contains the direct TLS connection to Neon's `development` branch; `CORS_ORIGINS` is `http://localhost:3000,http://127.0.0.1:3000`. Keep credentials only in Railway variables or the ignored local `.env`.
 - Uvicorn binds to `0.0.0.0` using Railway's automatic `PORT` variable (default 8000 locally).
 
-Use service settings to reproduce this configuration: Railway currently prevents new services from opting into deprecated config-as-code files. Public checks returned `200 {"status":"ok"}` from `/health` and `200 []` from `/api/v1/recipes`, confirming the database path. OpenAPI documentation is at `/docs`. The catalog remains unseeded and the Neon production branch is unused.
+Use service settings to reproduce this configuration: Railway currently prevents new services from opting into deprecated config-as-code files. Public checks return `200 {"status":"ok"}` from `/health` and 100 synthetic development summaries from `/api/v1/recipes?limit=100`, confirming the database path. OpenAPI documentation is at `/docs`. The Neon production branch is unused.
 
 Railway currently runs under a trial allowance (30 days or $5 credit); continued hosting requires reviewing the account plan before that allowance expires.
 

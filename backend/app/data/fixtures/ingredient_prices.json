@@ -1,0 +1,668 @@
+[
+  {
+    "ingredient": "apple",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "8",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "banana",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "6",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "basil",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "35",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "beef strips",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "48",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "bell pepper",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "12",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "black bean",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "black pepper",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "45",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "bread",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "18",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "broccoli",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "12",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "butter",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "28",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "cabbage",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "4",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "canned sardine",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "28",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "canned tomato",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "8",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "canned tuna",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "32",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "carrot",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "5",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "cauliflower",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "cheddar cheese",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "40",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "chicken breast",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "28",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "chicken thigh",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "25",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "chickpea",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "chili",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "18",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "coconut milk",
+    "quantity": "100",
+    "unit": "ml",
+    "estimated_price": "14",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "cooking oil",
+    "quantity": "100",
+    "unit": "ml",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "cream",
+    "quantity": "100",
+    "unit": "ml",
+    "estimated_price": "22",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "cucumber",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "7",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "cumin",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "40",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "curry powder",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "32",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "egg",
+    "quantity": "1",
+    "unit": "piece",
+    "estimated_price": "8",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "eggplant",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "8",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "flour tortilla",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "22",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "garlic",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "15",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "ginger",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "14",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "green bean",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "green onion",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "12",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "ground beef",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "42",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "ground pork",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "22",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "lemon juice",
+    "quantity": "100",
+    "unit": "ml",
+    "estimated_price": "12",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "lentil",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "9",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "lettuce",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "milk",
+    "quantity": "100",
+    "unit": "ml",
+    "estimated_price": "9",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "mushroom",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "16",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "oats",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "12",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "onion",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "5",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "oregano",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "45",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "paprika",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "35",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "parsley",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "30",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "pasta",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "14",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "pea",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "peanut",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "18",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "peanut butter",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "25",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "pork shoulder",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "24",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "pork strips",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "26",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "potato",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "5",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "pumpkin",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "6",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "red kidney bean",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "rice",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "8",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "rice noodles",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "14",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "salt",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "2",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "seaweed",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "75",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "sesame oil",
+    "quantity": "100",
+    "unit": "ml",
+    "estimated_price": "24",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "sesame seed",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "22",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "shrimp",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "48",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "soy sauce",
+    "quantity": "100",
+    "unit": "ml",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "spinach",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "sugar",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "4",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "sweet corn",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "8",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "sweet potato",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "6",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "tofu",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "10",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "tomato",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "8",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "vegetable stock",
+    "quantity": "100",
+    "unit": "ml",
+    "estimated_price": "3",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "water",
+    "quantity": "100",
+    "unit": "ml",
+    "estimated_price": "0",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "wheat noodles",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "12",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "white fish",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "36",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  },
+  {
+    "ingredient": "yogurt",
+    "quantity": "100",
+    "unit": "g",
+    "estimated_price": "15",
+    "currency": "TWD",
+    "source": "CraveWise synthetic development fixture v1",
+    "observed_at": "2026-09-30T00:00:00Z"
+  }
+]

@@ -1,0 +1,423 @@
+[
+  {
+    "name": "apple",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "banana",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "basil",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "beef strips",
+    "unit": "g",
+    "tags": [
+      "contains-beef"
+    ]
+  },
+  {
+    "name": "bell pepper",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "black bean",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "black pepper",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "bread",
+    "unit": "g",
+    "tags": [
+      "contains-gluten"
+    ]
+  },
+  {
+    "name": "broccoli",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "butter",
+    "unit": "g",
+    "tags": [
+      "contains-dairy"
+    ]
+  },
+  {
+    "name": "cabbage",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "canned sardine",
+    "unit": "g",
+    "tags": [
+      "contains-seafood"
+    ]
+  },
+  {
+    "name": "canned tomato",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "canned tuna",
+    "unit": "g",
+    "tags": [
+      "contains-seafood"
+    ]
+  },
+  {
+    "name": "carrot",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "cauliflower",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "cheddar cheese",
+    "unit": "g",
+    "tags": [
+      "contains-dairy"
+    ]
+  },
+  {
+    "name": "chicken breast",
+    "unit": "g",
+    "tags": [
+      "contains-chicken"
+    ]
+  },
+  {
+    "name": "chicken thigh",
+    "unit": "g",
+    "tags": [
+      "contains-chicken"
+    ]
+  },
+  {
+    "name": "chickpea",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "chili",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "coconut milk",
+    "unit": "ml",
+    "tags": []
+  },
+  {
+    "name": "cooking oil",
+    "unit": "ml",
+    "tags": []
+  },
+  {
+    "name": "cream",
+    "unit": "ml",
+    "tags": [
+      "contains-dairy"
+    ]
+  },
+  {
+    "name": "cucumber",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "cumin",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "curry powder",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "egg",
+    "unit": "piece",
+    "tags": [
+      "contains-egg"
+    ]
+  },
+  {
+    "name": "eggplant",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "flour tortilla",
+    "unit": "g",
+    "tags": [
+      "contains-gluten"
+    ]
+  },
+  {
+    "name": "garlic",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "ginger",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "green bean",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "green onion",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "ground beef",
+    "unit": "g",
+    "tags": [
+      "contains-beef"
+    ]
+  },
+  {
+    "name": "ground pork",
+    "unit": "g",
+    "tags": [
+      "contains-pork"
+    ]
+  },
+  {
+    "name": "lemon juice",
+    "unit": "ml",
+    "tags": []
+  },
+  {
+    "name": "lentil",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "lettuce",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "milk",
+    "unit": "ml",
+    "tags": [
+      "contains-dairy"
+    ]
+  },
+  {
+    "name": "mushroom",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "oats",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "onion",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "oregano",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "paprika",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "parsley",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "pasta",
+    "unit": "g",
+    "tags": [
+      "contains-gluten"
+    ]
+  },
+  {
+    "name": "pea",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "peanut",
+    "unit": "g",
+    "tags": [
+      "contains-peanut"
+    ]
+  },
+  {
+    "name": "peanut butter",
+    "unit": "g",
+    "tags": [
+      "contains-peanut"
+    ]
+  },
+  {
+    "name": "pork shoulder",
+    "unit": "g",
+    "tags": [
+      "contains-pork"
+    ]
+  },
+  {
+    "name": "pork strips",
+    "unit": "g",
+    "tags": [
+      "contains-pork"
+    ]
+  },
+  {
+    "name": "potato",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "pumpkin",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "red kidney bean",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "rice",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "rice noodles",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "salt",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "seaweed",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "sesame oil",
+    "unit": "ml",
+    "tags": []
+  },
+  {
+    "name": "sesame seed",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "shrimp",
+    "unit": "g",
+    "tags": [
+      "contains-seafood"
+    ]
+  },
+  {
+    "name": "soy sauce",
+    "unit": "ml",
+    "tags": [
+      "contains-soy",
+      "contains-gluten"
+    ]
+  },
+  {
+    "name": "spinach",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "sugar",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "sweet corn",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "sweet potato",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "tofu",
+    "unit": "g",
+    "tags": [
+      "contains-soy"
+    ]
+  },
+  {
+    "name": "tomato",
+    "unit": "g",
+    "tags": []
+  },
+  {
+    "name": "vegetable stock",
+    "unit": "ml",
+    "tags": []
+  },
+  {
+    "name": "water",
+    "unit": "ml",
+    "tags": []
+  },
+  {
+    "name": "wheat noodles",
+    "unit": "g",
+    "tags": [
+      "contains-gluten"
+    ]
+  },
+  {
+    "name": "white fish",
+    "unit": "g",
+    "tags": [
+      "contains-seafood"
+    ]
+  },
+  {
+    "name": "yogurt",
+    "unit": "g",
+    "tags": [
+      "contains-dairy"
+    ]
+  }
+]

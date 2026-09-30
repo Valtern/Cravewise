@@ -1,0 +1,4577 @@
+[
+  {
+    "name": "Ginger chicken rice",
+    "description": "A synthetic two-serving meal combining rice, chicken thigh, ginger.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Cook the rice in water. Slice and pan-cook chicken with ginger and oil until cooked through, add soy sauce, and serve over rice.",
+    "cuisine": "Taiwanese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chicken thigh",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ginger",
+        "quantity": "12",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "360",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "contains-gluten",
+      "contains-soy",
+      "rice"
+    ]
+  },
+  {
+    "name": "Pork and cabbage rice skillet",
+    "description": "A synthetic two-serving meal combining rice, ground pork, cabbage.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Cook rice separately. Brown pork in oil, add shredded cabbage and soy sauce, and stir until tender. Serve with rice.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ground pork",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cabbage",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "360",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-pork",
+      "contains-soy",
+      "rice"
+    ]
+  },
+  {
+    "name": "Tomato beef rice",
+    "description": "A synthetic two-serving meal combining rice, ground beef, tomato.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Cook rice in water. Brown beef and onion in oil, simmer with chopped tomato and salt, and spoon over rice.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ground beef",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tomato",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "360",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "rice"
+    ]
+  },
+  {
+    "name": "Shrimp and pea fried rice",
+    "description": "A synthetic two-serving meal combining rice, shrimp, pea.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Cook rice and cool briefly. Cook shrimp through in oil, scramble eggs, then fry with peas, rice and soy sauce.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "shrimp",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "pea",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "egg",
+        "quantity": "2",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "360",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-egg",
+      "contains-gluten",
+      "contains-seafood",
+      "contains-soy",
+      "rice"
+    ]
+  },
+  {
+    "name": "Fish and spinach rice pot",
+    "description": "A synthetic two-serving meal combining rice, white fish, spinach.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Simmer rice and ginger in water until nearly tender. Add fish pieces and spinach, cover until the fish is cooked through, and season.",
+    "cuisine": "Japanese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "white fish",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "spinach",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ginger",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "400",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-seafood",
+      "rice"
+    ]
+  },
+  {
+    "name": "Peanut tofu rice bowl",
+    "description": "A synthetic two-serving meal combining rice, tofu, carrot.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Cook rice with most of the water. Pan-fry tofu and carrot in oil. Thin peanut butter and soy sauce with the remaining water and toss through.",
+    "cuisine": "Southeast Asian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tofu",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "carrot",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "peanut butter",
+        "quantity": "30",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "380",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-peanut",
+      "contains-soy",
+      "rice",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Corn and egg rice",
+    "description": "A synthetic two-serving meal combining rice, egg, sweet corn.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Cook rice in water. Scramble eggs in oil, add corn and rice, then stir-fry with soy sauce.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "egg",
+        "quantity": "3",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "sweet corn",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "360",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-egg",
+      "contains-gluten",
+      "contains-soy",
+      "quick",
+      "rice",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Chickpea tomato pilaf",
+    "description": "A synthetic two-serving meal combining rice, chickpea, tomato.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Use cooked drained chickpeas. Soften onion in oil, stir in rice, tomato and cumin, add water and simmer covered. Fold in chickpeas and salt.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chickpea",
+        "quantity": "140",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tomato",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cumin",
+        "quantity": "2",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "380",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "rice",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Mushroom sesame rice",
+    "description": "A synthetic two-serving meal combining rice, mushroom, sesame oil.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Cook rice in water. Pan-cook sliced mushrooms in sesame oil, season with soy sauce, and serve with rice and chopped green onion.",
+    "cuisine": "Korean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "mushroom",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "sesame oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "green onion",
+        "quantity": "20",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "360",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-soy",
+      "rice",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Pork pumpkin rice pot",
+    "description": "A synthetic two-serving meal combining rice, pork strips, pumpkin.",
+    "prep_minutes": 35,
+    "servings": 2,
+    "instructions": "Bring rice, pumpkin, ginger and water to a simmer. Add sliced pork, cover and cook until rice is tender and pork is cooked through. Season with soy sauce.",
+    "cuisine": "Taiwanese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "pork strips",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "pumpkin",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ginger",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "400",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-pork",
+      "contains-soy",
+      "rice"
+    ]
+  },
+  {
+    "name": "Beef pepper rice bowl",
+    "description": "A synthetic two-serving meal combining rice, beef strips, bell pepper.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Cook rice in water. Quickly pan-cook beef and sliced pepper in oil until beef is cooked through, add soy sauce and black pepper, and serve.",
+    "cuisine": "Japanese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "beef strips",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "bell pepper",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "black pepper",
+        "quantity": "1",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "360",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "contains-gluten",
+      "contains-soy",
+      "rice"
+    ]
+  },
+  {
+    "name": "Coconut bean rice",
+    "description": "A synthetic two-serving meal combining rice, black bean, coconut milk.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Use cooked drained beans. Simmer rice with coconut milk, water and salt until tender. Fold in beans and warm through.",
+    "cuisine": "Indonesian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "black bean",
+        "quantity": "140",
+        "unit": "g"
+      },
+      {
+        "ingredient": "coconut milk",
+        "quantity": "150",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "220",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "rice",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Chicken cabbage noodles",
+    "description": "A synthetic two-serving meal combining wheat noodles, chicken breast, cabbage.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Boil and drain noodles. Pan-cook sliced chicken in oil until cooked through, add cabbage, and toss with noodles and soy sauce.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "wheat noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chicken breast",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cabbage",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "contains-gluten",
+      "contains-soy",
+      "noodles",
+      "quick"
+    ]
+  },
+  {
+    "name": "Pork garlic noodles",
+    "description": "A synthetic two-serving meal combining wheat noodles, ground pork, garlic.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Boil noodles. Brown pork and garlic in oil, add soy sauce, and toss with drained noodles.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "wheat noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ground pork",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-pork",
+      "contains-soy",
+      "noodles",
+      "quick"
+    ]
+  },
+  {
+    "name": "Beef broccoli noodles",
+    "description": "A synthetic two-serving meal combining wheat noodles, beef strips, broccoli.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Boil noodles and briefly blanch broccoli. Pan-cook beef through in oil, then toss with broccoli, noodles and soy sauce.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "wheat noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "beef strips",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "broccoli",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "contains-gluten",
+      "contains-soy",
+      "noodles"
+    ]
+  },
+  {
+    "name": "Shrimp lemon rice noodles",
+    "description": "A synthetic two-serving meal combining rice noodles, shrimp, carrot.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Soak noodles until tender and drain. Cook shrimp and shredded carrot in oil, then toss with noodles, lemon juice and soy sauce.",
+    "cuisine": "Southeast Asian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "shrimp",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "carrot",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "lemon juice",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-seafood",
+      "contains-soy",
+      "noodles",
+      "quick"
+    ]
+  },
+  {
+    "name": "Tuna tomato noodles",
+    "description": "A synthetic two-serving meal combining wheat noodles, canned tuna, canned tomato.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Boil noodles. Soften onion in oil, simmer with canned tomato, then add drained tuna and toss with noodles.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "wheat noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tuna",
+        "quantity": "160",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-seafood",
+      "noodles",
+      "quick"
+    ]
+  },
+  {
+    "name": "Peanut cucumber noodles",
+    "description": "A synthetic two-serving meal combining wheat noodles, cucumber, peanut butter.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Boil and cool noodles. Stir peanut butter with soy sauce and water, then toss with noodles and sliced cucumber.",
+    "cuisine": "Southeast Asian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "wheat noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cucumber",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "peanut butter",
+        "quantity": "35",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "40",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-peanut",
+      "contains-soy",
+      "noodles",
+      "quick",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Tofu mushroom rice noodles",
+    "description": "A synthetic two-serving meal combining rice noodles, tofu, mushroom.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Soak noodles and drain. Pan-fry tofu and mushrooms in oil, then toss with noodles and soy sauce.",
+    "cuisine": "Vietnamese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tofu",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "mushroom",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-soy",
+      "noodles",
+      "quick",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Egg green onion noodles",
+    "description": "A synthetic two-serving meal combining wheat noodles, egg, green onion.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Boil noodles. Scramble eggs in oil, add noodles and soy sauce, and finish with chopped green onion.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "wheat noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "egg",
+        "quantity": "3",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "green onion",
+        "quantity": "25",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-egg",
+      "contains-gluten",
+      "contains-soy",
+      "noodles",
+      "quick",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Pork ginger noodle soup",
+    "description": "A synthetic two-serving meal combining wheat noodles, pork strips, ginger.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Simmer ginger and cabbage in stock. Add pork and cook through, then add noodles and soy sauce and simmer until noodles are tender.",
+    "cuisine": "Taiwanese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "wheat noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "pork strips",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ginger",
+        "quantity": "12",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cabbage",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "vegetable stock",
+        "quantity": "650",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-pork",
+      "contains-soy",
+      "soup"
+    ]
+  },
+  {
+    "name": "Chicken coconut noodle soup",
+    "description": "A synthetic two-serving meal combining rice noodles, chicken thigh, coconut milk.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Simmer chicken pieces in stock and curry powder until cooked through. Add coconut milk, noodles and spinach and cook until tender.",
+    "cuisine": "Southeast Asian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chicken thigh",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "coconut milk",
+        "quantity": "180",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "vegetable stock",
+        "quantity": "500",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "4",
+        "unit": "g"
+      },
+      {
+        "ingredient": "spinach",
+        "quantity": "100",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "soup"
+    ]
+  },
+  {
+    "name": "Sesame carrot noodles",
+    "description": "A synthetic two-serving meal combining wheat noodles, carrot, sesame oil.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Boil noodles, adding shredded carrot near the end. Drain, toss with sesame oil and soy sauce, and sprinkle sesame seeds over the bowls.",
+    "cuisine": "Korean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "wheat noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "carrot",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "sesame oil",
+        "quantity": "12",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "sesame seed",
+        "quantity": "10",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-soy",
+      "noodles",
+      "quick",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Spicy beef rice noodles",
+    "description": "A synthetic two-serving meal combining rice noodles, beef strips, onion.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Soak and drain noodles. Pan-cook beef, onion and chili in oil until the beef is cooked through, then toss with noodles and soy sauce.",
+    "cuisine": "Indonesian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice noodles",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "beef strips",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chili",
+        "quantity": "8",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "contains-gluten",
+      "contains-soy",
+      "noodles",
+      "spicy"
+    ]
+  },
+  {
+    "name": "Carrot lentil soup",
+    "description": "A synthetic two-serving meal combining lentil, carrot, onion.",
+    "prep_minutes": 35,
+    "servings": 2,
+    "instructions": "Rinse dry lentils. Simmer them with chopped carrot, onion, cumin and water until soft, then season with salt.",
+    "cuisine": "Indian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "lentil",
+        "quantity": "140",
+        "unit": "g"
+      },
+      {
+        "ingredient": "carrot",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cumin",
+        "quantity": "3",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "800",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "soup",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Pumpkin milk soup",
+    "description": "A synthetic two-serving meal combining pumpkin, milk, onion.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Simmer chopped pumpkin and onion in water until soft. Mash, add milk and salt, and warm gently.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pumpkin",
+        "quantity": "450",
+        "unit": "g"
+      },
+      {
+        "ingredient": "milk",
+        "quantity": "200",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "450",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-dairy",
+      "soup",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Chicken potato soup",
+    "description": "A synthetic two-serving meal combining chicken thigh, potato, carrot.",
+    "prep_minutes": 35,
+    "servings": 2,
+    "instructions": "Simmer chicken pieces, diced potato, carrot and onion in stock until the chicken is cooked through and vegetables are tender. Season with salt.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "chicken thigh",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "potato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "carrot",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "vegetable stock",
+        "quantity": "750",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "soup"
+    ]
+  },
+  {
+    "name": "Beef tomato stew",
+    "description": "A synthetic two-serving meal combining beef strips, canned tomato, potato.",
+    "prep_minutes": 60,
+    "servings": 2,
+    "instructions": "Brown beef and onion in oil. Add tomato, potato, water and salt and simmer covered until beef and potatoes are tender.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "beef strips",
+        "quantity": "240",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "potato",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "400",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "stew"
+    ]
+  },
+  {
+    "name": "Pork cabbage soup",
+    "description": "A synthetic two-serving meal combining pork strips, cabbage, carrot.",
+    "prep_minutes": 35,
+    "servings": 2,
+    "instructions": "Bring water and ginger to a simmer. Add pork, cabbage and carrot and cook until pork is cooked through and vegetables are tender. Season.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pork strips",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cabbage",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "carrot",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ginger",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "750",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-pork",
+      "soup"
+    ]
+  },
+  {
+    "name": "Pork bean stew",
+    "description": "A synthetic two-serving meal combining pork shoulder, red kidney bean, canned tomato.",
+    "prep_minutes": 55,
+    "servings": 2,
+    "instructions": "Use cooked drained beans. Simmer pork cubes, tomato, onion and paprika in water until pork is cooked through and tender. Add beans and warm through.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pork shoulder",
+        "quantity": "240",
+        "unit": "g"
+      },
+      {
+        "ingredient": "red kidney bean",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "paprika",
+        "quantity": "3",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "350",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-pork",
+      "stew"
+    ]
+  },
+  {
+    "name": "Fish tomato soup",
+    "description": "A synthetic two-serving meal combining white fish, canned tomato, onion.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Simmer onion and tomato in stock until soft. Add fish pieces and simmer until cooked through, then stir in parsley and salt.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "white fish",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "vegetable stock",
+        "quantity": "600",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "parsley",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-seafood",
+      "soup"
+    ]
+  },
+  {
+    "name": "Shrimp tofu broth",
+    "description": "A synthetic two-serving meal combining shrimp, tofu, spinach.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Simmer ginger in stock, add shrimp and tofu, and cook until the shrimp are cooked through. Add spinach and wilt before serving.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "shrimp",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tofu",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "spinach",
+        "quantity": "120",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ginger",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "vegetable stock",
+        "quantity": "650",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-seafood",
+      "contains-soy",
+      "quick",
+      "soup"
+    ]
+  },
+  {
+    "name": "Creamy mushroom potato soup",
+    "description": "A synthetic two-serving meal combining mushroom, potato, cream.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Simmer mushrooms, diced potato and onion in stock until soft. Mash some potato, stir in cream and salt, and warm through.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "mushroom",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "potato",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cream",
+        "quantity": "100",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "vegetable stock",
+        "quantity": "550",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-dairy",
+      "soup",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Chickpea spinach stew",
+    "description": "A synthetic two-serving meal combining chickpea, canned tomato, spinach.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Use cooked drained chickpeas. Warm garlic and cumin in oil, add tomato and chickpeas, simmer briefly, then stir in spinach until wilted.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "chickpea",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "spinach",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cumin",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "stew",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Tofu seaweed soup",
+    "description": "A synthetic two-serving meal combining tofu, seaweed, green onion.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Simmer tofu in vegetable stock, add seaweed and soy sauce, then finish with chopped green onion.",
+    "cuisine": "Japanese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "tofu",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "seaweed",
+        "quantity": "5",
+        "unit": "g"
+      },
+      {
+        "ingredient": "green onion",
+        "quantity": "20",
+        "unit": "g"
+      },
+      {
+        "ingredient": "vegetable stock",
+        "quantity": "650",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-soy",
+      "quick",
+      "soup",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Corn egg drop soup",
+    "description": "A synthetic two-serving meal combining sweet corn, egg, vegetable stock.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Simmer corn in stock. Slowly stir in beaten eggs and cook until set. Season with salt and top with green onion.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "sweet corn",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "egg",
+        "quantity": "3",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "vegetable stock",
+        "quantity": "650",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "green onion",
+        "quantity": "20",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-egg",
+      "quick",
+      "soup",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Chicken green bean stir-fry",
+    "description": "A synthetic two-serving meal combining chicken breast, green bean, garlic.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Pan-cook chicken strips through in oil. Add chopped green beans and garlic, cook until tender, and finish with soy sauce.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "chicken breast",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "green bean",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "contains-gluten",
+      "contains-soy",
+      "quick",
+      "stir-fry"
+    ]
+  },
+  {
+    "name": "Chicken peanut cabbage stir-fry",
+    "description": "A synthetic two-serving meal combining chicken thigh, cabbage, peanut.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Cook chicken through in oil. Add cabbage and chili, stir-fry until tender, and finish with peanuts and soy sauce.",
+    "cuisine": "Southeast Asian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "chicken thigh",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cabbage",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "peanut",
+        "quantity": "35",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "chili",
+        "quantity": "5",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "contains-gluten",
+      "contains-peanut",
+      "contains-soy",
+      "spicy",
+      "stir-fry"
+    ]
+  },
+  {
+    "name": "Beef onion stir-fry",
+    "description": "A synthetic two-serving meal combining beef strips, onion, soy sauce.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Pan-cook sliced onion in oil, add beef and cook through, then season with soy sauce and black pepper.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "beef strips",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "black pepper",
+        "quantity": "1",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "contains-gluten",
+      "contains-soy",
+      "quick",
+      "stir-fry"
+    ]
+  },
+  {
+    "name": "Beef cauliflower stir-fry",
+    "description": "A synthetic two-serving meal combining beef strips, cauliflower, garlic.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Brown beef in oil and cook through. Add cauliflower, garlic and water, cover briefly until tender, then add soy sauce.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "beef strips",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cauliflower",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "60",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "contains-gluten",
+      "contains-soy",
+      "stir-fry"
+    ]
+  },
+  {
+    "name": "Pork pepper stir-fry",
+    "description": "A synthetic two-serving meal combining pork strips, bell pepper, garlic.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Pan-cook pork strips in oil until cooked through. Add sliced pepper and garlic, stir until tender, and season with soy sauce.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pork strips",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "bell pepper",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-pork",
+      "contains-soy",
+      "quick",
+      "stir-fry"
+    ]
+  },
+  {
+    "name": "Pork eggplant stir-fry",
+    "description": "A synthetic two-serving meal combining ground pork, eggplant, garlic.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Brown pork in oil, add diced eggplant and garlic, and cook with water until tender. Finish with soy sauce.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "ground pork",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "eggplant",
+        "quantity": "320",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "80",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-pork",
+      "contains-soy",
+      "stir-fry"
+    ]
+  },
+  {
+    "name": "Shrimp broccoli stir-fry",
+    "description": "A synthetic two-serving meal combining shrimp, broccoli, garlic.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Pan-cook broccoli and garlic in oil with a splash of water. Add shrimp, cook through, and season with salt.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "shrimp",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "broccoli",
+        "quantity": "280",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "50",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-seafood",
+      "quick",
+      "stir-fry"
+    ]
+  },
+  {
+    "name": "Fish cabbage skillet",
+    "description": "A synthetic two-serving meal combining white fish, cabbage, lemon juice.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Soften cabbage in oil. Add fish portions and cover until cooked through, then finish with lemon juice and salt.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "white fish",
+        "quantity": "240",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cabbage",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "lemon juice",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-seafood",
+      "stir-fry"
+    ]
+  },
+  {
+    "name": "Tofu cabbage stir-fry",
+    "description": "A synthetic two-serving meal combining tofu, cabbage, soy sauce.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Pan-fry tofu in oil, add shredded cabbage and garlic, and stir-fry until tender. Season with soy sauce.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "tofu",
+        "quantity": "280",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cabbage",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-soy",
+      "quick",
+      "stir-fry",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Potato green bean skillet",
+    "description": "A synthetic two-serving meal combining potato, green bean, onion.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Cut potatoes into small cubes and pan-cook in oil. Add onion, beans and water, cover until tender, and season.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "potato",
+        "quantity": "350",
+        "unit": "g"
+      },
+      {
+        "ingredient": "green bean",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "80",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "stir-fry",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Peanut mushroom vegetables",
+    "description": "A synthetic two-serving meal combining mushroom, carrot, broccoli.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Stir-fry mushrooms, sliced carrot and broccoli in oil until tender. Add peanuts and soy sauce and warm through.",
+    "cuisine": "Southeast Asian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "mushroom",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "carrot",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "broccoli",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "peanut",
+        "quantity": "35",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-peanut",
+      "contains-soy",
+      "quick",
+      "stir-fry",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Garlic spinach tofu",
+    "description": "A synthetic two-serving meal combining tofu, spinach, garlic.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Pan-fry tofu in oil, add garlic and spinach, and stir until wilted. Season with salt.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "tofu",
+        "quantity": "280",
+        "unit": "g"
+      },
+      {
+        "ingredient": "spinach",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "12",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-soy",
+      "quick",
+      "stir-fry",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Chicken potato curry",
+    "description": "A synthetic two-serving meal combining chicken thigh, potato, onion.",
+    "prep_minutes": 40,
+    "servings": 2,
+    "instructions": "Soften onion in oil, add chicken, potato and curry powder, then simmer with coconut milk, water and salt until cooked through.",
+    "cuisine": "Indian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "chicken thigh",
+        "quantity": "240",
+        "unit": "g"
+      },
+      {
+        "ingredient": "potato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "6",
+        "unit": "g"
+      },
+      {
+        "ingredient": "coconut milk",
+        "quantity": "200",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "200",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "curry"
+    ]
+  },
+  {
+    "name": "Chicken yogurt curry",
+    "description": "A synthetic two-serving meal combining chicken breast, yogurt, onion.",
+    "prep_minutes": 35,
+    "servings": 2,
+    "instructions": "Cook onion and curry powder in oil, add tomato and chicken, and simmer with water until chicken is cooked through. Stir in yogurt gently and season.",
+    "cuisine": "Indian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "chicken breast",
+        "quantity": "240",
+        "unit": "g"
+      },
+      {
+        "ingredient": "yogurt",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tomato",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "6",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "100",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "contains-dairy",
+      "curry"
+    ]
+  },
+  {
+    "name": "Beef pumpkin curry",
+    "description": "A synthetic two-serving meal combining beef strips, pumpkin, coconut milk.",
+    "prep_minutes": 55,
+    "servings": 2,
+    "instructions": "Simmer beef, onion and curry powder in water until tender. Add pumpkin and coconut milk, cook until soft, and season.",
+    "cuisine": "Southeast Asian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "beef strips",
+        "quantity": "240",
+        "unit": "g"
+      },
+      {
+        "ingredient": "pumpkin",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "coconut milk",
+        "quantity": "200",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "6",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "200",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "curry"
+    ]
+  },
+  {
+    "name": "Pork sweet potato curry",
+    "description": "A synthetic two-serving meal combining pork shoulder, sweet potato, coconut milk.",
+    "prep_minutes": 45,
+    "servings": 2,
+    "instructions": "Simmer pork, onion and curry powder in water until cooked through. Add sweet potato and coconut milk, cook until tender, and season.",
+    "cuisine": "Indonesian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pork shoulder",
+        "quantity": "240",
+        "unit": "g"
+      },
+      {
+        "ingredient": "sweet potato",
+        "quantity": "280",
+        "unit": "g"
+      },
+      {
+        "ingredient": "coconut milk",
+        "quantity": "200",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "6",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "200",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-pork",
+      "curry"
+    ]
+  },
+  {
+    "name": "Shrimp coconut curry",
+    "description": "A synthetic two-serving meal combining shrimp, coconut milk, bell pepper.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Soften onion and pepper in oil, stir in curry powder and coconut milk, then simmer shrimp in the sauce until cooked through. Season.",
+    "cuisine": "Southeast Asian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "shrimp",
+        "quantity": "240",
+        "unit": "g"
+      },
+      {
+        "ingredient": "coconut milk",
+        "quantity": "250",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "bell pepper",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "6",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-seafood",
+      "curry"
+    ]
+  },
+  {
+    "name": "Fish tomato curry",
+    "description": "A synthetic two-serving meal combining white fish, canned tomato, onion.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Soften onion and curry powder in oil. Add tomato and water, simmer, then gently cook fish pieces in the sauce and season.",
+    "cuisine": "Indian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "white fish",
+        "quantity": "240",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "6",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "150",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-seafood",
+      "curry"
+    ]
+  },
+  {
+    "name": "Chickpea cauliflower curry",
+    "description": "A synthetic two-serving meal combining chickpea, cauliflower, canned tomato.",
+    "prep_minutes": 35,
+    "servings": 2,
+    "instructions": "Use cooked chickpeas. Warm curry powder in oil, add cauliflower, tomato and water, and simmer until tender. Fold in chickpeas and season.",
+    "cuisine": "Indian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "chickpea",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cauliflower",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "6",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "150",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "curry",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Lentil coconut curry",
+    "description": "A synthetic two-serving meal combining lentil, coconut milk, curry powder.",
+    "prep_minutes": 35,
+    "servings": 2,
+    "instructions": "Rinse dry lentils. Simmer with onion, curry powder and water until soft, add coconut milk, and season.",
+    "cuisine": "Indian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "lentil",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "coconut milk",
+        "quantity": "200",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "5",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "400",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "curry",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Tofu pea curry",
+    "description": "A synthetic two-serving meal combining tofu, pea, onion.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Simmer onion, peas and curry powder in water. Add tofu and coconut milk, warm through, and season with salt.",
+    "cuisine": "Japanese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "tofu",
+        "quantity": "280",
+        "unit": "g"
+      },
+      {
+        "ingredient": "pea",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "5",
+        "unit": "g"
+      },
+      {
+        "ingredient": "coconut milk",
+        "quantity": "200",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "120",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-soy",
+      "curry",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Tomato bean potato pot",
+    "description": "A synthetic two-serving meal combining red kidney bean, potato, canned tomato.",
+    "prep_minutes": 35,
+    "servings": 2,
+    "instructions": "Use cooked drained beans. Simmer diced potato and onion with tomato and water until tender, then add beans and salt.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "red kidney bean",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "potato",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "200",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "stew",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Peanut sweet potato stew",
+    "description": "A synthetic two-serving meal combining sweet potato, peanut butter, canned tomato.",
+    "prep_minutes": 40,
+    "servings": 2,
+    "instructions": "Simmer sweet potato, onion and tomato in water until tender. Stir in peanut butter until smooth, add spinach, and season.",
+    "cuisine": "West African inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "sweet potato",
+        "quantity": "350",
+        "unit": "g"
+      },
+      {
+        "ingredient": "peanut butter",
+        "quantity": "45",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "400",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "spinach",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-peanut",
+      "stew",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Chicken corn one-pot pasta",
+    "description": "A synthetic two-serving meal combining pasta, chicken breast, sweet corn.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Simmer diced chicken, tomato and water until chicken is cooked through. Add pasta and corn, stir often until pasta is tender, and season.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pasta",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chicken breast",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "sweet corn",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "450",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "contains-gluten",
+      "pasta"
+    ]
+  },
+  {
+    "name": "Tomato scrambled eggs",
+    "description": "A synthetic two-serving meal combining egg, tomato, cooking oil.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Soften chopped tomato in oil, add beaten eggs and salt, and stir gently until the eggs are set.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "egg",
+        "quantity": "4",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-egg",
+      "quick",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Spinach cheese omelet",
+    "description": "A synthetic two-serving meal combining egg, spinach, cheddar cheese.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Wilt spinach in oil. Add beaten eggs and salt, sprinkle cheese over the top, and fold once eggs are cooked.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "egg",
+        "quantity": "4",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "spinach",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cheddar cheese",
+        "quantity": "40",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-dairy",
+      "contains-egg",
+      "quick",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Mushroom milk scrambled eggs",
+    "description": "A synthetic two-serving meal combining egg, mushroom, milk.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Cook sliced mushrooms in butter. Beat eggs with milk and salt, add to the pan, and stir until set.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "egg",
+        "quantity": "4",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "mushroom",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "milk",
+        "quantity": "40",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "butter",
+        "quantity": "15",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-dairy",
+      "contains-egg",
+      "quick",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Potato onion frittata",
+    "description": "A synthetic two-serving meal combining egg, potato, onion.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Pan-cook thin potato and onion slices until tender. Add beaten eggs and salt, cover on low heat, and cook until fully set.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "egg",
+        "quantity": "4",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "potato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-egg",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Banana peanut oatmeal",
+    "description": "A synthetic two-serving meal combining oats, banana, peanut butter.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Simmer oats in water until soft. Stir in peanut butter and top with sliced banana.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "oats",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "banana",
+        "quantity": "160",
+        "unit": "g"
+      },
+      {
+        "ingredient": "peanut butter",
+        "quantity": "30",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "350",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-peanut",
+      "quick",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Apple milk porridge",
+    "description": "A synthetic two-serving meal combining oats, apple, milk.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Simmer oats and diced apple with milk and water, stirring often. Add sugar once tender.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "oats",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "apple",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "milk",
+        "quantity": "300",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "100",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "sugar",
+        "quantity": "10",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-dairy",
+      "quick",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Yogurt banana oat bowl",
+    "description": "A synthetic two-serving meal combining oats, yogurt, banana.",
+    "prep_minutes": 10,
+    "servings": 2,
+    "instructions": "Soften oats with hot water and cool. Divide into bowls, add yogurt, and top with sliced banana.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "oats",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "yogurt",
+        "quantity": "240",
+        "unit": "g"
+      },
+      {
+        "ingredient": "banana",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "120",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-dairy",
+      "quick",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Sweet potato egg hash",
+    "description": "A synthetic two-serving meal combining sweet potato, egg, onion.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Pan-cook small sweet potato cubes and onion in oil with water until tender. Add eggs and cook until set, then season.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "sweet potato",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "egg",
+        "quantity": "4",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "50",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-egg",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Tofu curry scramble",
+    "description": "A synthetic two-serving meal combining tofu, tomato, curry powder.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Crumble tofu. Soften tomato in oil, add tofu and curry powder, and stir until hot. Season with salt.",
+    "cuisine": "Indian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "tofu",
+        "quantity": "280",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tomato",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "curry powder",
+        "quantity": "2",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-soy",
+      "quick",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Rice egg congee",
+    "description": "A synthetic two-serving meal combining rice, egg, ginger.",
+    "prep_minutes": 35,
+    "servings": 2,
+    "instructions": "Simmer rice and ginger in water until soft and thick. Stir in beaten eggs, cook until set, and season.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "rice",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "egg",
+        "quantity": "3",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "ginger",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "900",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-egg",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Cabbage egg skillet",
+    "description": "A synthetic two-serving meal combining cabbage, egg, soy sauce.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Soften shredded cabbage in oil. Pour beaten eggs over it and cook until set. Finish with soy sauce.",
+    "cuisine": "Japanese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "cabbage",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "egg",
+        "quantity": "4",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-egg",
+      "contains-gluten",
+      "contains-soy",
+      "quick",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Cheese corn toast",
+    "description": "A synthetic two-serving meal combining bread, cheddar cheese, sweet corn.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Butter the bread, add corn and cheese, and toast under a grill or in a covered skillet until the cheese melts.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "bread",
+        "quantity": "160",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cheddar cheese",
+        "quantity": "60",
+        "unit": "g"
+      },
+      {
+        "ingredient": "sweet corn",
+        "quantity": "120",
+        "unit": "g"
+      },
+      {
+        "ingredient": "butter",
+        "quantity": "10",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "contains-dairy",
+      "contains-gluten",
+      "quick",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Chicken cucumber wrap",
+    "description": "A synthetic two-serving meal combining flour tortilla, chicken breast, cucumber.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Pan-cook chicken through in oil and season. Slice it and fill tortillas with chicken, cucumber and yogurt.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "flour tortilla",
+        "quantity": "160",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chicken breast",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cucumber",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "yogurt",
+        "quantity": "60",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "contains-dairy",
+      "contains-gluten",
+      "sandwich"
+    ]
+  },
+  {
+    "name": "Chicken tomato sandwich",
+    "description": "A synthetic two-serving meal combining bread, chicken breast, tomato.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Pan-cook chicken through in oil and season. Slice and layer with tomato and lettuce between bread slices.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "bread",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chicken breast",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tomato",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "lettuce",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "contains-gluten",
+      "sandwich"
+    ]
+  },
+  {
+    "name": "Beef pepper wrap",
+    "description": "A synthetic two-serving meal combining flour tortilla, beef strips, bell pepper.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Pan-cook beef, pepper and onion in oil until beef is cooked through. Season and divide between tortillas.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "flour tortilla",
+        "quantity": "160",
+        "unit": "g"
+      },
+      {
+        "ingredient": "beef strips",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "bell pepper",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "contains-gluten",
+      "sandwich"
+    ]
+  },
+  {
+    "name": "Beef cheese toast",
+    "description": "A synthetic two-serving meal combining bread, ground beef, cheddar cheese.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Brown beef and onion in oil, season, and pile on bread. Add cheese and toast until melted.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "bread",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ground beef",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cheddar cheese",
+        "quantity": "50",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "contains-dairy",
+      "contains-gluten",
+      "sandwich"
+    ]
+  },
+  {
+    "name": "Pork cabbage wrap",
+    "description": "A synthetic two-serving meal combining flour tortilla, pork strips, cabbage.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Pan-cook pork strips through in oil, add cabbage and soy sauce, then fill warmed tortillas.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "flour tortilla",
+        "quantity": "160",
+        "unit": "g"
+      },
+      {
+        "ingredient": "pork strips",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cabbage",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-pork",
+      "contains-soy",
+      "sandwich"
+    ]
+  },
+  {
+    "name": "Pork tomato toast",
+    "description": "A synthetic two-serving meal combining bread, ground pork, tomato.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Brown pork and onion in oil, stir in tomato and salt, then spoon onto toasted bread.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "bread",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ground pork",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tomato",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-pork",
+      "sandwich"
+    ]
+  },
+  {
+    "name": "Tuna cucumber sandwich",
+    "description": "A synthetic two-serving meal combining bread, canned tuna, cucumber.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Drain tuna and mix with yogurt and pepper. Spread on bread and layer with sliced cucumber.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "bread",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tuna",
+        "quantity": "160",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cucumber",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "yogurt",
+        "quantity": "60",
+        "unit": "g"
+      },
+      {
+        "ingredient": "black pepper",
+        "quantity": "1",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-dairy",
+      "contains-gluten",
+      "contains-seafood",
+      "quick",
+      "sandwich"
+    ]
+  },
+  {
+    "name": "Chickpea lemon wrap",
+    "description": "A synthetic two-serving meal combining flour tortilla, chickpea, lettuce.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Mash cooked drained chickpeas with lemon juice, oil and salt. Divide between tortillas with lettuce and roll.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "flour tortilla",
+        "quantity": "160",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chickpea",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "lettuce",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "lemon juice",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "quick",
+      "sandwich",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Peanut banana sandwich",
+    "description": "A synthetic two-serving meal combining bread, peanut butter, banana.",
+    "prep_minutes": 10,
+    "servings": 2,
+    "instructions": "Spread peanut butter on bread, add banana slices, and close the sandwiches.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "bread",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "peanut butter",
+        "quantity": "50",
+        "unit": "g"
+      },
+      {
+        "ingredient": "banana",
+        "quantity": "180",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-peanut",
+      "quick",
+      "sandwich",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Egg cheese sandwich",
+    "description": "A synthetic two-serving meal combining bread, egg, cheddar cheese.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Scramble eggs in butter until set. Layer eggs and cheese between toasted bread slices.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "bread",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "egg",
+        "quantity": "3",
+        "unit": "piece"
+      },
+      {
+        "ingredient": "cheddar cheese",
+        "quantity": "40",
+        "unit": "g"
+      },
+      {
+        "ingredient": "butter",
+        "quantity": "10",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-dairy",
+      "contains-egg",
+      "contains-gluten",
+      "quick",
+      "sandwich",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Tofu carrot wrap",
+    "description": "A synthetic two-serving meal combining flour tortilla, tofu, carrot.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Pan-fry tofu in oil, add shredded carrot and soy sauce, then wrap in warmed tortillas.",
+    "cuisine": "Southeast Asian inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "flour tortilla",
+        "quantity": "160",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tofu",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "carrot",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-soy",
+      "quick",
+      "sandwich",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Tomato chickpea toast",
+    "description": "A synthetic two-serving meal combining bread, chickpea, tomato.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Warm garlic and tomato in oil, fold in cooked drained chickpeas and salt, and spoon onto toast.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "bread",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chickpea",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tomato",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "quick",
+      "sandwich",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Chicken spinach pasta",
+    "description": "A synthetic two-serving meal combining pasta, chicken breast, spinach.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Boil pasta. Pan-cook chicken and garlic through in oil, wilt spinach, then add cream, pasta and salt.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pasta",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chicken breast",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "spinach",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cream",
+        "quantity": "100",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "contains-dairy",
+      "contains-gluten",
+      "pasta"
+    ]
+  },
+  {
+    "name": "Beef tomato pasta",
+    "description": "A synthetic two-serving meal combining pasta, ground beef, canned tomato.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Boil pasta. Brown beef and onion in oil, simmer with tomato, oregano and salt, and toss with pasta.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pasta",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ground beef",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "oregano",
+        "quantity": "1",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-beef",
+      "contains-gluten",
+      "pasta"
+    ]
+  },
+  {
+    "name": "Pork mushroom pasta",
+    "description": "A synthetic two-serving meal combining pasta, ground pork, mushroom.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Boil pasta. Brown pork and mushrooms in oil, add cream and salt, and toss with drained pasta.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pasta",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ground pork",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "mushroom",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cream",
+        "quantity": "100",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-dairy",
+      "contains-gluten",
+      "contains-pork",
+      "pasta"
+    ]
+  },
+  {
+    "name": "Shrimp garlic pasta",
+    "description": "A synthetic two-serving meal combining pasta, shrimp, garlic.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Boil pasta. Pan-cook shrimp through with garlic in oil, then toss with pasta, lemon juice, parsley and salt.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pasta",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "shrimp",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "15",
+        "unit": "g"
+      },
+      {
+        "ingredient": "lemon juice",
+        "quantity": "20",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "parsley",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-seafood",
+      "pasta"
+    ]
+  },
+  {
+    "name": "Sardine tomato pasta",
+    "description": "A synthetic two-serving meal combining pasta, canned sardine, canned tomato.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Boil pasta. Warm garlic and tomato in oil, gently fold in drained sardines, and toss with pasta and salt.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pasta",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned sardine",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-seafood",
+      "pasta"
+    ]
+  },
+  {
+    "name": "Broccoli cheese pasta",
+    "description": "A synthetic two-serving meal combining pasta, broccoli, cheddar cheese.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Boil pasta and broccoli until tender. Drain, add milk and cheese over low heat, and stir until creamy. Season.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pasta",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "broccoli",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cheddar cheese",
+        "quantity": "70",
+        "unit": "g"
+      },
+      {
+        "ingredient": "milk",
+        "quantity": "120",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "black pepper",
+        "quantity": "1",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-dairy",
+      "contains-gluten",
+      "pasta",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Mushroom tomato pasta",
+    "description": "A synthetic two-serving meal combining pasta, mushroom, canned tomato.",
+    "prep_minutes": 25,
+    "servings": 2,
+    "instructions": "Boil pasta. Cook mushrooms and garlic in oil, simmer with tomato, then toss with pasta, basil and salt.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pasta",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "mushroom",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "basil",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "pasta",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Lentil tomato pasta",
+    "description": "A synthetic two-serving meal combining pasta, lentil, canned tomato.",
+    "prep_minutes": 40,
+    "servings": 2,
+    "instructions": "Rinse and simmer lentils in water until tender. Boil pasta separately. Cook onion in oil, add tomato and lentils, then toss with pasta and salt.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pasta",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "lentil",
+        "quantity": "120",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "350",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "pasta",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Eggplant chickpea bake",
+    "description": "A synthetic two-serving meal combining eggplant, chickpea, canned tomato.",
+    "prep_minutes": 40,
+    "servings": 2,
+    "instructions": "Use cooked chickpeas. Combine sliced eggplant, chickpeas, tomato, onion, oil and seasoning in a baking dish. Bake at 190 C until eggplant is tender.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "eggplant",
+        "quantity": "350",
+        "unit": "g"
+      },
+      {
+        "ingredient": "chickpea",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "onion",
+        "quantity": "100",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "oregano",
+        "quantity": "1",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "stew",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Potato spinach cheese bake",
+    "description": "A synthetic two-serving meal combining potato, spinach, cheddar cheese.",
+    "prep_minutes": 45,
+    "servings": 2,
+    "instructions": "Parboil sliced potatoes. Layer with spinach and salt in a buttered dish, add milk and cheese, and bake at 190 C until tender and golden.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "potato",
+        "quantity": "400",
+        "unit": "g"
+      },
+      {
+        "ingredient": "spinach",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cheddar cheese",
+        "quantity": "80",
+        "unit": "g"
+      },
+      {
+        "ingredient": "milk",
+        "quantity": "150",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "butter",
+        "quantity": "10",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-dairy",
+      "stew",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Chicken tomato potato bake",
+    "description": "A synthetic two-serving meal combining chicken thigh, potato, tomato.",
+    "prep_minutes": 50,
+    "servings": 2,
+    "instructions": "Cut chicken and potatoes into small pieces. Toss with tomato, oil, paprika and salt, and bake at 190 C until potatoes are tender and chicken is cooked through.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "chicken thigh",
+        "quantity": "260",
+        "unit": "g"
+      },
+      {
+        "ingredient": "potato",
+        "quantity": "350",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tomato",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "paprika",
+        "quantity": "3",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-chicken",
+      "stew"
+    ]
+  },
+  {
+    "name": "Pork corn pasta pot",
+    "description": "A synthetic two-serving meal combining pasta, ground pork, sweet corn.",
+    "prep_minutes": 30,
+    "servings": 2,
+    "instructions": "Brown pork in a pot until cooked through. Add tomato and water, then pasta and corn. Simmer while stirring until pasta is tender and season.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "pasta",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "ground pork",
+        "quantity": "200",
+        "unit": "g"
+      },
+      {
+        "ingredient": "sweet corn",
+        "quantity": "150",
+        "unit": "g"
+      },
+      {
+        "ingredient": "canned tomato",
+        "quantity": "220",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "450",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-pork",
+      "pasta"
+    ]
+  },
+  {
+    "name": "Garlic potato wedges",
+    "description": "A synthetic two-serving meal combining potato, garlic, cooking oil.",
+    "prep_minutes": 35,
+    "servings": 2,
+    "instructions": "Toss potato wedges with chopped garlic, oil and salt. Bake at 200 C until tender and browned, turning once.",
+    "cuisine": "Western home cooking inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "potato",
+        "quantity": "450",
+        "unit": "g"
+      },
+      {
+        "ingredient": "garlic",
+        "quantity": "12",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "15",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "breakfast",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Cabbage carrot sesame skillet",
+    "description": "A synthetic two-serving meal combining cabbage, carrot, sesame oil.",
+    "prep_minutes": 15,
+    "servings": 2,
+    "instructions": "Stir-fry shredded cabbage and carrot in sesame oil until tender, then season with soy sauce.",
+    "cuisine": "Chinese inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "cabbage",
+        "quantity": "350",
+        "unit": "g"
+      },
+      {
+        "ingredient": "carrot",
+        "quantity": "180",
+        "unit": "g"
+      },
+      {
+        "ingredient": "sesame oil",
+        "quantity": "12",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "soy sauce",
+        "quantity": "15",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-gluten",
+      "contains-soy",
+      "quick",
+      "stir-fry",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Cumin chickpea tomato pan",
+    "description": "A synthetic two-serving meal combining chickpea, tomato, cumin.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Use cooked drained chickpeas. Warm cumin in oil, add tomato and simmer until soft, then add chickpeas and salt and heat through.",
+    "cuisine": "Mediterranean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "chickpea",
+        "quantity": "250",
+        "unit": "g"
+      },
+      {
+        "ingredient": "tomato",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cumin",
+        "quantity": "3",
+        "unit": "g"
+      },
+      {
+        "ingredient": "cooking oil",
+        "quantity": "10",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      }
+    ],
+    "tags": [
+      "quick",
+      "stew",
+      "vegan",
+      "vegetarian"
+    ]
+  },
+  {
+    "name": "Broccoli tofu sesame plate",
+    "description": "A synthetic two-serving meal combining tofu, broccoli, sesame oil.",
+    "prep_minutes": 20,
+    "servings": 2,
+    "instructions": "Pan-fry tofu in sesame oil. Add broccoli and water, cover until tender, season with salt, and sprinkle sesame seeds over the plate.",
+    "cuisine": "Korean inspired",
+    "source": "CraveWise synthetic development fixture v1",
+    "ingredients": [
+      {
+        "ingredient": "tofu",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "broccoli",
+        "quantity": "300",
+        "unit": "g"
+      },
+      {
+        "ingredient": "sesame oil",
+        "quantity": "12",
+        "unit": "ml"
+      },
+      {
+        "ingredient": "sesame seed",
+        "quantity": "12",
+        "unit": "g"
+      },
+      {
+        "ingredient": "salt",
+        "quantity": "2",
+        "unit": "g"
+      },
+      {
+        "ingredient": "water",
+        "quantity": "60",
+        "unit": "ml"
+      }
+    ],
+    "tags": [
+      "contains-soy",
+      "quick",
+      "stir-fry",
+      "vegan",
+      "vegetarian"
+    ]
+  }
+]
