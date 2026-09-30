@@ -46,8 +46,18 @@ The first migration creates `recipes`, `ingredients`, `recipe_ingredients`, `ing
 
 The initial migration was verified on the Neon `development` branch with upgrade, schema inspection, downgrade, re-upgrade and `alembic check`. The API returned an empty recipe list from Neon. Automated pytest checks continue to use temporary SQLite and do not require Neon.
 
-## Railway readiness
+## Railway development deployment
 
-For this monorepo, set the Railway service root directory to `/backend`; Railway then [detects its Dockerfile](https://docs.railway.com/builds/dockerfiles). The container runs Uvicorn on `0.0.0.0` using Railway's `PORT` variable (default 8000 locally). Add `DATABASE_URL` and deployed `CORS_ORIGINS` as Railway variables, run `alembic upgrade head` against the intended database, then expose a domain. Railway deployment has not been performed.
+The development API is deployed at [https://cravewise-api-development.up.railway.app](https://cravewise-api-development.up.railway.app/docs). Railway project `CraveWise`, environment `development`, service `cravewise-api` builds `Valtern/Cravewise` branch `main` with root directory `/backend` and the existing Dockerfile.
+
+Configure these in Railway service settings:
+
+- Pre-deploy command: `alembic upgrade head`; healthcheck path: `/health`.
+- Variables: `DATABASE_URL` contains the direct TLS connection to Neon's `development` branch; `CORS_ORIGINS` is `http://localhost:3000,http://127.0.0.1:3000`. Keep credentials only in Railway variables or the ignored local `.env`.
+- Uvicorn binds to `0.0.0.0` using Railway's automatic `PORT` variable (default 8000 locally).
+
+Use service settings to reproduce this configuration: Railway currently prevents new services from opting into deprecated config-as-code files. Public checks returned `200 {"status":"ok"}` from `/health` and `200 []` from `/api/v1/recipes`, confirming the database path. OpenAPI documentation is at `/docs`. The catalog remains unseeded and the Neon production branch is unused.
+
+Railway currently runs under a trial allowance (30 days or $5 credit); continued hosting requires reviewing the account plan before that allowance expires.
 
 Semantic retrieval, embeddings, pgvector, RAG, LLMs, authentication and the constraint recommendation pipeline are deferred. The next backend step is implementing Phase 1 filtering, pantry comparison and estimated additional cost behind the existing request contract.
