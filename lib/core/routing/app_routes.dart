@@ -22,6 +22,20 @@ abstract final class AppRoutes {
       recommendations => const RecommendationsPage(),
       _ => const DashboardPage(),
     };
-    return MaterialPageRoute<void>(builder: (_) => page, settings: settings);
+
+    return PageRouteBuilder<void>(
+      settings: settings,
+      pageBuilder: (context, animation, secondaryAnimation) => page,
+      transitionDuration: const Duration(milliseconds: 200),
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        return FadeTransition(
+          opacity: CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeInOut,
+          ),
+          child: child,
+        );
+      },
+    );
   }
 }

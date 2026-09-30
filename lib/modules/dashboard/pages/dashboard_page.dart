@@ -19,7 +19,7 @@ class DashboardPage extends ConsumerWidget {
     final constraints = ref.watch(constraintsProvider);
     final restrictions = constraints.restrictions.isEmpty
         ? 'No restrictions selected'
-        : constraints.restrictions.join('  ·  ');
+        : constraints.restrictions.map(formatRestrictionLabel).join('  ·  ');
 
     return AppScaffold(
       currentRoute: AppRoutes.dashboard,
@@ -44,7 +44,7 @@ class DashboardPage extends ConsumerWidget {
             Expanded(
               child: SummaryTile(
                 icon: Icons.account_balance_wallet_outlined,
-                value: '\$${constraints.budget}',
+                value: 'NT\$${constraints.budget}',
                 label: 'Meal budget',
               ),
             ),

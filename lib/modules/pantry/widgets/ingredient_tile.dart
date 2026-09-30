@@ -17,18 +17,49 @@ class IngredientTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(
-        ingredient.name,
-        style: Theme.of(context).textTheme.titleMedium,
-      ),
-      subtitle: Text(ingredient.category),
-      trailing: Icon(
-        selected ? Icons.check_box : Icons.add_box_outlined,
-        color: selected ? AppPalette.olive : AppPalette.amber,
-      ),
+    return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(4),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                ingredient.displayName,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: selected ? AppPalette.olive : AppPalette.charcoal,
+                      fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                    ),
+              ),
+            ),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeInOut,
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: selected
+                    ? AppPalette.olive.withValues(alpha: 0.12)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                transitionBuilder: (child, animation) => ScaleTransition(
+                  scale: animation,
+                  child: child,
+                ),
+                child: Icon(
+                  selected ? Icons.check_box : Icons.add_box_outlined,
+                  key: ValueKey<bool>(selected),
+                  color: selected ? AppPalette.olive : AppPalette.amber,
+                  size: 22,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
