@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     rate_limit_enabled: bool = True
     recommendation_rate_limit: int = Field(default=20, gt=0)
     read_rate_limit: int = Field(default=120, gt=0)
+    auth_rate_limit: int = Field(default=10, gt=0)
+    auth_session_rate_limit: int = Field(default=60, gt=0)
+    access_token_minutes: int = Field(default=15, ge=1, le=60)
+    refresh_token_days: int = Field(default=30, ge=1, le=90)
     rate_limit_window_seconds: int = Field(default=60, gt=0)
     max_request_body_bytes: int = Field(default=65536, gt=0)
     # Railway supplies this marker; only its public ingress is trusted for X-Real-IP.

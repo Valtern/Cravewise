@@ -20,7 +20,7 @@ The API uses synchronous FastAPI handlers and SQLAlchemy sessions. `GET /health`
 
 ## Frontend integration contract
 
-Public development base URL: **`https://cravewise-api-development.up.railway.app`**. No authentication or dashboard access is needed; OpenAPI is available at `/docs`. This service uses synthetic development data.
+Public development base URL: **`https://cravewise-api-development.up.railway.app`**. Health, OpenAPI/docs, ingredient and recipe catalogs, and stateless recommendations remain public. Account read/update requires a customer session. This service uses synthetic development data.
 
 `GET /api/v1/ingredients` returns the complete database-backed canonical vocabulary: currently **74** objects containing only `id` and `name`, sorted by normalized name then ID. A real excerpt (first two records) is:
 
@@ -89,6 +89,27 @@ Each recommendation also includes `instructions`, copied verbatim from the store
   }]
 }
 ```
+
+## Customer authentication
+
+Migration `0002_customer_auth` adds `customers` (ID, name, unique normalized email, Argon2 password hash, created/updated timestamps) and `customer_sessions` (customer FK, unique SHA256 token hashes, access/absolute refresh expiries). Catalog tables are unchanged. There are no roles or public profiles.
+
+| Endpoint | Input / behavior |
+| --- | --- |
+| `POST /api/v1/auth/register` | Name (1–80), normalized valid email (up to 254), password (12–128); creates a customer/session, returns 201; duplicate email returns 409 |
+| `POST /api/v1/auth/login` | Email/password; incorrect credentials return the same 401 error |
+| `POST /api/v1/auth/refresh` | `refresh_token`; rotates both tokens atomically with a PostgreSQL row lock; old tokens become invalid |
+| `POST /api/v1/auth/logout` | `refresh_token`; deletes that session, immediately invalidating access/refresh; idempotent 204 |
+| `GET /api/v1/auth/me` | Bearer access token; returns only `id`, `name`, `email` |
+| `PATCH /api/v1/auth/me` | Bearer access token and `name`; only the private name is editable |
+
+Register/login/refresh return `access_token`, `refresh_token`, `token_type: bearer`, `expires_in` and `customer`. Tokens are independent cryptographically random opaque values; only hashes are stored in PostgreSQL. Passwords use maintained `pwdlib[argon2]` defaults with Argon2id and transparent rehashing. Token SHA256 hashing is appropriate for high-entropy tokens and is not used for passwords. Access expiry defaults to **15 minutes**; refresh expiry is **30 days absolute**, not extended by rotation. Logout revokes one device/session; other signed-in devices retain their sessions. Expired sessions are pruned when creating sessions. No JWT signing secret is required.
+
+All auth responses use `Cache-Control: no-store`. Credential/token inputs use secret types, bounded bodies and sanitized 422 responses that never echo input values. Database errors return safe 503 responses. Auth remains inside the existing modular monolith and uses the existing explicit CORS and per-process limiter.
+
+Configuration (all optional with bounded defaults): `ACCESS_TOKEN_MINUTES=15`, `REFRESH_TOKEN_DAYS=30`, `AUTH_RATE_LIMIT=10` (login/register combined per IP/window), `AUTH_SESSION_RATE_LIMIT=60` (me/update/refresh/logout combined). The existing `RATE_LIMIT_WINDOW_SECONDS=60` applies; failures count, and excess requests return 429/Retry-After. These counters reset per process and do not provide distributed brute-force protection.
+
+Password changes, recovery/email delivery and email verification are deferred. Customers must retain their password; no fake recovery endpoint is offered. Require HTTPS for deployed credentials. Flutter mobile stores only refresh material in platform secure storage; web uses the secure-storage package's experimental WebCrypto store and needs frontend HTTPS/HSTS/script protections. Tokens remain accessible to same-origin JavaScript on web. Offline client logout cannot guarantee server revocation until expiration.
 
 ## Local setup
 
@@ -166,8 +187,8 @@ Invalid requests count toward their route allowance. Excess returns `429 {"detai
 
 **Storage limitation:** counters live in each running process/replica and reset on restart. The current service has one worker/replica. The limiter holds at most 10,000 active client/scope buckets; when full it rejects new buckets until space expires, preserving existing counters. Fixed windows permit short bursts around boundaries. Multiple workers/replicas would need shared storage such as Redis; none is added now. These controls cover casual abuse, not distributed attacks or connection-level timeouts.
 
-SQLAlchemy ORM queries remain structured/parameterized; ingredient names are evaluated as literal strings in the recommendation service, never interpolated into SQL. Pydantic retains enum, budget, currency, result-limit and unknown-field validation. Database errors remain safe 503 responses. CORS continues to list exact permitted origins. No authentication, new dependency, schema migration or recommendation-algorithm change is introduced.
+SQLAlchemy ORM queries remain structured/parameterized; ingredient names are evaluated as literal strings in the recommendation service, never interpolated into SQL. Pydantic retains enum, budget, currency, result-limit and unknown-field validation. Database errors remain safe 503 responses. CORS continues to list exact permitted origins. Auth adds its own account schema and dependencies; recommendation semantics are unchanged.
 
 Railway currently runs under a trial allowance (30 days or $5 credit); continued hosting requires reviewing the account plan before that allowance expires.
 
-Semantic retrieval, embeddings, pgvector, RAG, LLMs and authentication remain deferred. Next, evaluate Phase 1 against curated constraint scenarios and plan traceable real catalog/price data. Quantity-aware pantry inventory, unit conversion and persistent client state remain future work.
+Semantic retrieval, embeddings, pgvector, RAG and LLMs remain deferred. Next, evaluate Phase 1 against curated constraint scenarios and plan traceable real catalog/price data. Quantity-aware pantry inventory, unit conversion and persistent pantry state remain future work.

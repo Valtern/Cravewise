@@ -1,8 +1,12 @@
 """FastAPI application factory."""
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
 
+from app.api.routes.auth import router as auth_router
 from app.api.routes.health import router as health_router
 from app.api.routes.ingredients import router as ingredients_router
 from app.api.routes.recipes import router as recipes_router
@@ -16,6 +20,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="CraveWise API", version="0.1.0")
     app.state.settings = settings
     app.state.limiter = FixedWindowLimiter(settings.rate_limit_window_seconds)
+
+    @app.exception_handler(SQLAlchemyError)
+    async def database_error(_request: Request, _error: SQLAlchemyError):
+        return JSONResponse({"detail": "Database unavailable"}, status_code=503)
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_request: Request, error: RequestValidationError):
+        # Never echo submitted credentials/token material through validation errors.
+        errors = [{key: item[key] for key in ("loc", "msg", "type")} for item in error.errors()]
+        return JSONResponse({"detail": errors}, status_code=422)
+
     app.add_middleware(APISafeguards, settings=settings, limiter=app.state.limiter)
     app.add_middleware(
         CORSMiddleware,
@@ -25,6 +40,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         expose_headers=["Retry-After"],
     )
     app.include_router(health_router)
+    app.include_router(auth_router, prefix="/api/v1")
     app.include_router(ingredients_router, prefix="/api/v1")
     app.include_router(recipes_router, prefix="/api/v1")
     app.include_router(recommendations_router, prefix="/api/v1")
