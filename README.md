@@ -44,6 +44,12 @@ backend/
 
 Feature-specific code stays inside `lib/modules/<feature>`. Cross-feature reusable code belongs in `lib/shared`. Application infrastructure belongs in `lib/core`. Pages compose feature widgets and read their providers; mock meal data stays in the recommendation source rather than in a widget.
 
+## CI
+
+[GitHub Actions](https://github.com/Valtern/Cravewise/actions/workflows/ci.yml) runs on pushes to `main` and pull requests targeting `main`. Independent jobs run backend pytest and Ruff checks with Python 3.12, and Flutter analysis and tests with stable Flutter 3.35.5 (matching the local SDK). Setup actions cache pip dependencies and the Flutter SDK/pub dependencies. Tests use isolated SQLite and local mocks; CI requires no database credentials.
+
+Railway continues to handle deployment from `main`. Its **Wait for CI** setting remains manual: `cravewise-api` → Settings → Wait for CI → enable to gate deployments on successful checks.
+
 ## Dependencies and next steps
 
 Flutter provides the UI and named `Navigator` routes. `flutter_riverpod` owns feature state and supplies meal data. The current route table is intentionally small, and there is no code generation or additional navigation package.
