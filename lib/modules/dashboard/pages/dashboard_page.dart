@@ -6,6 +6,7 @@ import '../../../shared/layouts/app_scaffold.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../../../shared/widgets/section_heading.dart';
 import '../../constraints/providers/constraints_provider.dart';
+import '../../auth/providers/auth_provider.dart';
 import '../../pantry/providers/pantry_provider.dart';
 import '../widgets/dashboard_hero.dart';
 import '../widgets/summary_tile.dart';
@@ -16,6 +17,7 @@ class DashboardPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pantryCount = ref.watch(pantryProvider).length;
+    final customer = ref.watch(authProvider).customer;
     final constraints = ref.watch(constraintsProvider);
     final restrictions = constraints.restrictions.isEmpty
         ? 'No restrictions selected'
@@ -23,7 +25,9 @@ class DashboardPage extends ConsumerWidget {
 
     return AppScaffold(
       currentRoute: AppRoutes.dashboard,
-      eyebrow: 'Welcome home',
+      eyebrow: customer == null
+          ? 'Welcome home'
+          : 'Welcome home, ${customer.name}',
       title: 'A better plate, made simple.',
       subtitle: 'Use what is on hand and keep the rest within reach.',
       children: [

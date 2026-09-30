@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// A quiet paper texture drawn locally without an image or network call.
+/// One reusable ground texture with faint harvest strokes along the edges.
 class GrainBackground extends StatelessWidget {
   const GrainBackground({super.key, required this.child});
 
@@ -13,7 +13,11 @@ class GrainBackground extends StatelessWidget {
     return Stack(
       children: [
         const Positioned.fill(
-          child: IgnorePointer(child: CustomPaint(painter: _GrainPainter())),
+          child: IgnorePointer(
+            child: RepaintBoundary(
+              child: CustomPaint(painter: _GrainPainter()),
+            ),
+          ),
         ),
         child,
       ],
@@ -26,12 +30,37 @@ class _GrainPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = AppPalette.olive.withValues(alpha: 0.055);
-    for (var y = 8.0; y < size.height; y += 22) {
-      for (var x = 7.0; x < size.width; x += 24) {
-        final offset = ((x.toInt() * 7 + y.toInt() * 3) % 9).toDouble();
-        canvas.drawCircle(Offset(x + offset, y + offset / 2), 0.55, paint);
+    canvas.drawColor(AppPalette.parchment, BlendMode.src);
+    final paint = Paint();
+    for (var y = 0.0; y < size.height; y += 9) {
+      for (var x = 0.0; x < size.width; x += 9) {
+        final seed = (x.toInt() * 197 + y.toInt() * 101 + 37) % 97;
+        paint.color = AppPalette.olive.withValues(
+          alpha: 0.025 + seed % 5 * 0.008,
+        );
+        canvas.drawCircle(
+          Offset(x + seed % 9, y + (seed * 3) % 9),
+          0.35 + seed % 3 * 0.16,
+          paint,
+        );
       }
+    }
+    final stem = Paint()
+      ..color = AppPalette.olive.withValues(alpha: 0.07)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..strokeCap = StrokeCap.round;
+    for (final side in [-1.0, 1.0]) {
+      final x = side < 0 ? 11.0 : size.width - 11;
+      final base = size.height - 20;
+      canvas.drawLine(Offset(x, base), Offset(x + side * 6, base - 100), stem);
+      for (var grain = 0; grain < 5; grain++) {
+        final y = base - 48 - grain * 9;
+        final anchor = Offset(x + side * 3, y);
+        canvas.drawLine(anchor, Offset(x + side * 12, y - 9), stem);
+        canvas.drawLine(anchor, Offset(x - side * 4, y - 11), stem);
+      }
+      canvas.drawLine(Offset(x, base), Offset(x - side * 8, base - 52), stem);
     }
   }
 
