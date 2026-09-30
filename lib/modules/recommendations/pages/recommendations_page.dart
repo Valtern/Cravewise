@@ -24,6 +24,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       final state = ref.read(recommendationsProvider);
       if (state.isInitial || state.isStale) {
         ref.read(recommendationsProvider.notifier).fetchRecommendations();
@@ -68,19 +69,24 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                     if (constraints.restrictions.isNotEmpty)
                       _ParamBadge(
                         icon: Icons.tune_outlined,
-                        label: '${constraints.restrictions.length} restrictions',
+                        label:
+                            '${constraints.restrictions.length} restrictions',
                       ),
                   ],
                 ),
               ),
               IconButton(
                 tooltip: 'Refresh recommendations',
-                icon: const Icon(Icons.refresh, size: 20, color: AppPalette.olive),
+                icon: const Icon(
+                  Icons.refresh,
+                  size: 20,
+                  color: AppPalette.olive,
+                ),
                 onPressed: state.isLoading || state.isRateLimited
                     ? null
                     : () => ref
-                        .read(recommendationsProvider.notifier)
-                        .fetchRecommendations(force: true),
+                          .read(recommendationsProvider.notifier)
+                          .fetchRecommendations(force: true),
               ),
             ],
           ),
@@ -94,15 +100,19 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               children: [
-                const Icon(Icons.info_outline, color: AppPalette.amber, size: 20),
+                const Icon(
+                  Icons.info_outline,
+                  color: AppPalette.amber,
+                  size: 20,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     'Your pantry or needs have changed. Refresh to update results.',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppPalette.charcoal,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      color: AppPalette.charcoal,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 TextButton(
@@ -195,9 +205,9 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
               Text(
                 'Cooldown active: $remaining seconds remaining.',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppPalette.olive,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  color: AppPalette.olive,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ],
             const SizedBox(height: 16),
@@ -205,8 +215,8 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
               onPressed: isRateLimit
                   ? null
                   : () => ref
-                      .read(recommendationsProvider.notifier)
-                      .fetchRecommendations(force: true),
+                        .read(recommendationsProvider.notifier)
+                        .fetchRecommendations(force: true),
               icon: const Icon(Icons.refresh, size: 18),
               label: const Text('Try again'),
             ),
@@ -225,8 +235,11 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
           children: [
             Row(
               children: [
-                const Icon(Icons.search_off_outlined,
-                    color: AppPalette.amber, size: 28),
+                const Icon(
+                  Icons.search_off_outlined,
+                  color: AppPalette.amber,
+                  size: 28,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -238,7 +251,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
             ),
             const SizedBox(height: 12),
             Text(
-              'None of the 100 catalog recipes are currently feasible with your combination of pantry items, budget, and dietary restrictions.',
+              'No recipes in the current catalog are feasible with your pantry items, budget, and dietary restrictions.',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 16),
@@ -254,9 +267,9 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                 children: [
                   Text(
                     'Ways to find meals:',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontSize: 14,
-                        ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleMedium?.copyWith(fontSize: 14),
                   ),
                   const SizedBox(height: 6),
                   const _TipItem('Increase your maximum spending budget.'),
@@ -309,6 +322,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
         const SizedBox(height: 14),
         for (var index = 0; index < meals.length; index++) ...[
           MealCard(
+            key: ValueKey(meals[index].id),
             meal: meals[index],
             number: index + 1,
             animationDelay: Duration(milliseconds: index.clamp(0, 10) * 35),
@@ -320,10 +334,10 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
           child: Text(
             'Costs are synthetic development estimates proportional to ingredient consumption in TWD.',
             textAlign: TextAlign.center,
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(fontSize: 12, color: AppPalette.muted),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontSize: 12,
+              color: AppPalette.muted,
+            ),
           ),
         ),
       ],
@@ -347,10 +361,10 @@ class _ParamBadge extends StatelessWidget {
         Text(
           label,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: 12,
-                color: AppPalette.charcoal,
-                fontWeight: FontWeight.w600,
-              ),
+            fontSize: 12,
+            color: AppPalette.charcoal,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ],
     );
@@ -369,11 +383,16 @@ class _TipItem extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('• ', style: TextStyle(color: AppPalette.olive, height: 1.4)),
+          const Text(
+            '• ',
+            style: TextStyle(color: AppPalette.olive, height: 1.4),
+          ),
           Expanded(
             child: Text(
               text,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontSize: 13),
             ),
           ),
         ],

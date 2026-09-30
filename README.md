@@ -45,10 +45,10 @@ For the Python API, database setup, migrations, tests and Railway configuration,
 4. **Feasible Meals (`POST /api/v1/recommendations`):** Sends canonical pantry ingredients, TWD budget, and restrictions to the deterministic backend recommendation engine. Feasible meals are returned ranked by additional cost, then missing ingredient count.
    - **Cards:** Display meal name, cuisine, prep time, servings, estimated additional purchase cost (NT$), missing ingredients to buy, and expandable covered pantry ingredients.
    - **Empty results:** A 200 response with zero feasible meals provides actionable guidance to adjust budget, expand pantry, or relax restrictions.
-   - **Rate limiting (429):** Reads `Retry-After` header to enforce a cooldown timer and prevent request storms.
+   - **Rate limiting (429):** Reads `Retry-After`; one controller-owned timer updates the countdown each second and enables retry/refresh automatically at expiry without another request. The timer is cancelled when replaced or disposed.
    - **Error handling:** Dedicated handling for validation (422), rate limits (429), temporary unavailability (503), and network timeouts with retry options.
-   - **Stale state detection:** Changing pantry items or constraints automatically flags previous recommendation results as stale.
-   - **Fluid animations:** Restrained, native Flutter transitions (`AnimatedSwitcher`, `AnimatedSize`, `TweenAnimationBuilder`, staggered card entrance, and smooth route transitions).
+   - **Stale state detection:** Changing pantry items or constraints flags previous results as stale. Each request captures pantry/budget/restriction inputs; late responses with changed inputs require an explicit refresh.
+   - **Fluid animations:** Cards fade and rise 14 px over 260 ms, staggered by 35 ms (delay capped at 350 ms). Selected pantry chips fade/scale in and out over 180 ms. Built-in Flutter animations retain progress on ordinary rebuilds and dispose with their widgets.
 
 ## Code Map
 
@@ -86,3 +86,5 @@ test/
 - Flutter analysis (`flutter analyze`) and tests (`flutter test`) with stable Flutter 3.35.5.
 
 Flutter tests use mocked network adapters and do not depend on external services or live network credentials during CI.
+
+Android's main manifest includes `INTERNET` for release API access. Verify platform outputs with `flutter build apk --release` and `flutter build web`. The current release build still uses the scaffold's debug signing key; distribution signing remains future work.

@@ -6,9 +6,9 @@ import '../../../shared/layouts/app_scaffold.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../../../shared/widgets/section_heading.dart';
-import '../models/pantry_ingredient.dart';
 import '../providers/pantry_provider.dart';
 import '../widgets/ingredient_tile.dart';
+import '../widgets/selected_pantry_chips.dart';
 
 class PantryPage extends ConsumerStatefulWidget {
   const PantryPage({super.key});
@@ -65,30 +65,11 @@ class _PantryPageState extends ConsumerState<PantryPage> {
           duration: const Duration(milliseconds: 250),
           curve: Curves.easeInOut,
           child: AppPanel(
-            child: selected.isEmpty
-                ? Text(
-                    'Your pantry is empty. Tap ingredients below to add what you have.',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  )
-                : Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: selected.map((canonicalName) {
-                      final item = catalogAsync.valueOrNull?.firstWhere(
-                        (i) => i.name == canonicalName,
-                        orElse: () => PantryIngredient(id: 0, name: canonicalName),
-                      );
-                      final label = item?.displayName ?? canonicalName;
-                      return InputChip(
-                        key: ValueKey('chip_$canonicalName'),
-                        label: Text(label),
-                        deleteIcon: const Icon(Icons.close, size: 16),
-                        onDeleted: () =>
-                            ref.read(pantryProvider.notifier).remove(canonicalName),
-                        deleteIconColor: AppPalette.charcoal,
-                      );
-                    }).toList(),
-                  ),
+            child: SelectedPantryChips(
+              selected: selected,
+              catalog: catalogAsync.valueOrNull ?? const [],
+              onDeleted: ref.read(pantryProvider.notifier).remove,
+            ),
           ),
         ),
         const SizedBox(height: 28),
@@ -151,15 +132,19 @@ class _PantryPageState extends ConsumerState<PantryPage> {
             data: (catalog) {
               final queryLower = _query.toLowerCase();
               final matches = catalog
-                  .where((item) =>
-                      item.name.toLowerCase().contains(queryLower) ||
-                      item.displayName.toLowerCase().contains(queryLower))
+                  .where(
+                    (item) =>
+                        item.name.toLowerCase().contains(queryLower) ||
+                        item.displayName.toLowerCase().contains(queryLower),
+                  )
                   .toList();
 
               return AppPanel(
                 key: ValueKey('pantry_data_${matches.length}'),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 6,
+                ),
                 child: matches.isEmpty
                     ? Padding(
                         padding: const EdgeInsets.symmetric(vertical: 24),
@@ -172,7 +157,11 @@ class _PantryPageState extends ConsumerState<PantryPage> {
                       )
                     : Column(
                         children: [
-                          for (var index = 0; index < matches.length; index++) ...[
+                          for (
+                            var index = 0;
+                            index < matches.length;
+                            index++
+                          ) ...[
                             IngredientTile(
                               ingredient: matches[index],
                               selected: selected.contains(matches[index].name),
@@ -198,10 +187,9 @@ class _PantryPageState extends ConsumerState<PantryPage> {
         const SizedBox(height: 12),
         Text(
           'Your selection stays in memory while navigating the app.',
-          style: Theme.of(context)
-              .textTheme
-              .bodyMedium
-              ?.copyWith(color: AppPalette.muted),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: AppPalette.muted),
         ),
       ],
     );

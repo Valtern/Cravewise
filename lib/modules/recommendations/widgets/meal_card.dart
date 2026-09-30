@@ -20,20 +20,46 @@ class MealCard extends StatefulWidget {
   State<MealCard> createState() => _MealCardState();
 }
 
-class _MealCardState extends State<MealCard> {
+class _MealCardState extends State<MealCard>
+    with SingleTickerProviderStateMixin {
   bool _expandedDetails = false;
+  late final AnimationController _entrance;
+  late final Animation<double> _progress;
+
+  @override
+  void initState() {
+    super.initState();
+    const duration = Duration(milliseconds: 260);
+    final total = widget.animationDelay + duration;
+    _entrance = AnimationController(vsync: this, duration: total);
+    _progress = _entrance.drive(
+      CurveTween(
+        curve: Interval(
+          widget.animationDelay.inMicroseconds / total.inMicroseconds,
+          1,
+          curve: Curves.easeOutCubic,
+        ),
+      ),
+    );
+    _entrance.forward();
+  }
+
+  @override
+  void dispose() {
+    _entrance.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final meal = widget.meal;
-    final isPantryCovered = meal.missingIngredients.isEmpty ||
-        meal.additionalCostValue == 0.0;
+    final isPantryCovered =
+        meal.missingIngredients.isEmpty || meal.additionalCostValue == 0.0;
 
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0.0, end: 1.0),
-      duration: const Duration(milliseconds: 260),
-      curve: Curves.easeOutCubic,
-      builder: (context, progress, child) {
+    return AnimatedBuilder(
+      animation: _progress,
+      builder: (context, child) {
+        final progress = _progress.value;
         return Opacity(
           opacity: progress,
           child: Transform.translate(
@@ -69,28 +95,36 @@ class _MealCardState extends State<MealCard> {
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
                           color: AppPalette.olive.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
                           meal.cuisine,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
                                 color: AppPalette.olive,
                                 fontWeight: FontWeight.w700,
                                 fontSize: 12,
                               ),
                         ),
                       ),
+                      // Diet labels are useful on cards; contains-* tags stay
+                      // in the backend response as filtering metadata.
                       if (meal.tags.contains('vegetarian'))
                         _TagChip(label: 'Vegetarian'),
-                      if (meal.tags.contains('vegan'))
-                        _TagChip(label: 'Vegan'),
+                      if (meal.tags.contains('vegan')) _TagChip(label: 'Vegan'),
                     ],
                   ),
                 ),
-                const Icon(Icons.restaurant_menu, color: AppPalette.olive, size: 20),
+                const Icon(
+                  Icons.restaurant_menu,
+                  color: AppPalette.olive,
+                  size: 20,
+                ),
               ],
             ),
             const SizedBox(height: 14),
@@ -144,20 +178,22 @@ class _MealCardState extends State<MealCard> {
                     Text(
                       'To pick up (${meal.missingIngredients.length}):',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontSize: 13,
-                            color: AppPalette.charcoal,
-                          ),
+                        fontSize: 13,
+                        color: AppPalette.charcoal,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       meal.missingIngredients
-                          .map((m) =>
-                              '${m.displayName} (${m.quantity} ${m.unit} · ${m.formattedCost})')
+                          .map(
+                            (m) =>
+                                '${m.displayName} (${m.quantity} ${m.unit} · ${m.formattedCost})',
+                          )
                           .join(', '),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: AppPalette.charcoal,
-                            fontSize: 13,
-                          ),
+                        color: AppPalette.charcoal,
+                        fontSize: 13,
+                      ),
                     ),
                   ],
                 ),
@@ -165,15 +201,18 @@ class _MealCardState extends State<MealCard> {
             ] else ...[
               Row(
                 children: [
-                  const Icon(Icons.check_circle_outline,
-                      color: AppPalette.olive, size: 18),
+                  const Icon(
+                    Icons.check_circle_outline,
+                    color: AppPalette.olive,
+                    size: 18,
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     '100% covered by your pantry!',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppPalette.olive,
-                          fontWeight: FontWeight.w700,
-                        ),
+                      color: AppPalette.olive,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ],
               ),
@@ -182,7 +221,8 @@ class _MealCardState extends State<MealCard> {
             if (meal.coveredIngredients.isNotEmpty) ...[
               const SizedBox(height: 8),
               InkWell(
-                onTap: () => setState(() => _expandedDetails = !_expandedDetails),
+                onTap: () =>
+                    setState(() => _expandedDetails = !_expandedDetails),
                 borderRadius: BorderRadius.circular(4),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
@@ -194,10 +234,10 @@ class _MealCardState extends State<MealCard> {
                             ? 'Hide pantry ingredients'
                             : 'Uses ${meal.coveredIngredients.length} from your pantry',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: AppPalette.olive,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 13,
-                            ),
+                          color: AppPalette.olive,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 13,
+                        ),
                       ),
                       Icon(
                         _expandedDetails
@@ -218,13 +258,13 @@ class _MealCardState extends State<MealCard> {
                         padding: const EdgeInsets.only(top: 6),
                         child: Text(
                           meal.coveredIngredients
-                              .map((c) => '${c.displayName} (${c.quantity} ${c.unit})')
+                              .map(
+                                (c) =>
+                                    '${c.displayName} (${c.quantity} ${c.unit})',
+                              )
                               .join(', '),
-                          style:
-                              Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    fontSize: 12,
-                                    color: AppPalette.muted,
-                                  ),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(fontSize: 12, color: AppPalette.muted),
                         ),
                       )
                     : const SizedBox.shrink(),
@@ -253,10 +293,10 @@ class _TagChip extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppPalette.charcoal,
-              fontWeight: FontWeight.w600,
-              fontSize: 11,
-            ),
+          color: AppPalette.charcoal,
+          fontWeight: FontWeight.w600,
+          fontSize: 11,
+        ),
       ),
     );
   }
@@ -287,9 +327,9 @@ class _Detail extends StatelessWidget {
         Text(
           label,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: highlight ? AppPalette.olive : AppPalette.charcoal,
-                fontWeight: highlight ? FontWeight.w700 : FontWeight.w500,
-              ),
+            color: highlight ? AppPalette.olive : AppPalette.charcoal,
+            fontWeight: highlight ? FontWeight.w700 : FontWeight.w500,
+          ),
         ),
       ],
     );
