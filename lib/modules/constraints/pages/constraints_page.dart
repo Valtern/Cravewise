@@ -11,6 +11,8 @@ import '../providers/constraints_provider.dart';
 class ConstraintsPage extends ConsumerWidget {
   const ConstraintsPage({super.key});
 
+  static const _budgetPresets = [0, 50, 100, 200];
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final constraints = ref.watch(constraintsProvider);
@@ -20,7 +22,7 @@ class ConstraintsPage extends ConsumerWidget {
       eyebrow: 'Step 02 / Your needs',
       title: 'Make it work for you.',
       subtitle:
-          'Set a comfortable spending limit and the foods you need to avoid.',
+          'Set a comfortable spending limit in TWD and the foods you want to avoid.',
       children: [
         const SectionHeading(title: 'Meal budget'),
         const SizedBox(height: 12),
@@ -29,31 +31,46 @@ class ConstraintsPage extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Text(
-                    '\$${constraints.budget}',
-                    style: Theme.of(context).textTheme.headlineLarge,
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 200),
+                    transitionBuilder: (child, animation) => FadeTransition(
+                      opacity: animation,
+                      child: child,
+                    ),
+                    child: Text(
+                      'NT\$${constraints.budget}',
+                      key: ValueKey<int>(constraints.budget),
+                      style: Theme.of(context).textTheme.headlineLarge,
+                    ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 10),
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: Text(
-                        'max additional cost',
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
+                    child: Text(
+                      constraints.budget == 0
+                          ? 'pantry only (zero additional spend)'
+                          : 'max additional cost (TWD)',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: constraints.budget == 0
+                                ? AppPalette.olive
+                                : AppPalette.muted,
+                            fontWeight: constraints.budget == 0
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                          ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               Slider(
                 value: constraints.budget.toDouble(),
-                min: 5,
-                max: 50,
-                divisions: 9,
-                label: '\$${constraints.budget}',
+                min: 0,
+                max: 300,
+                divisions: 30,
+                label: 'NT\$${constraints.budget}',
                 onChanged: (value) => ref
                     .read(constraintsProvider.notifier)
                     .setBudget(value.round()),
@@ -61,18 +78,49 @@ class ConstraintsPage extends ConsumerWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('\$5', style: Theme.of(context).textTheme.bodyMedium),
-                  Text('\$50', style: Theme.of(context).textTheme.bodyMedium),
+                  Text(
+                    'NT\$0',
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(fontSize: 12),
+                  ),
+                  Text(
+                    'NT\$300',
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(fontSize: 12),
+                  ),
                 ],
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: _budgetPresets.map((preset) {
+                  final isSelected = constraints.budget == preset;
+                  return ChoiceChip(
+                    label: Text(preset == 0 ? 'NT\$0 (Pantry only)' : 'NT\$$preset'),
+                    selected: isSelected,
+                    onSelected: (_) =>
+                        ref.read(constraintsProvider.notifier).setBudget(preset),
+                  );
+                }).toList(),
               ),
             ],
           ),
         ),
         const SizedBox(height: 28),
-        const SectionHeading(title: 'Food restrictions'),
+        SectionHeading(
+          title: 'Food restrictions',
+          trailing: constraints.restrictions.isNotEmpty
+              ? '${constraints.restrictions.length} active'
+              : null,
+        ),
         const SizedBox(height: 8),
         Text(
-          'Select any that apply.',
+          'Select any diets or ingredients to exclude. Recipes containing them will be omitted by the recommendation engine.',
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 12),
@@ -80,18 +128,19 @@ class ConstraintsPage extends ConsumerWidget {
           child: Wrap(
             spacing: 8,
             runSpacing: 6,
-            children: restrictionOptions
-                .map(
-                  (option) => FilterChip(
-                    label: Text(option),
-                    selected: constraints.restrictions.contains(option),
-                    checkmarkColor: AppPalette.charcoal,
-                    onSelected: (_) => ref
-                        .read(constraintsProvider.notifier)
-                        .toggleRestriction(option),
-                  ),
-                )
-                .toList(),
+            children: supportedRestrictions.map((option) {
+              final isSelected =
+                  constraints.restrictions.contains(option.canonicalKey);
+              return FilterChip(
+                key: ValueKey('restriction_${option.canonicalKey}'),
+                label: Text(option.label),
+                selected: isSelected,
+                checkmarkColor: AppPalette.charcoal,
+                onSelected: (_) => ref
+                    .read(constraintsProvider.notifier)
+                    .toggleRestriction(option.canonicalKey),
+              );
+            }).toList(),
           ),
         ),
         const SizedBox(height: 28),
@@ -107,12 +156,12 @@ class ConstraintsPage extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Coming later: cravings',
+                      'Coming in Phase 2: Cravings',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'A future update will let you describe what sounds good in your own words.',
+                      'A future update will let you describe what sounds good in your own words with semantic matching.',
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ],

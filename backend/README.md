@@ -1,6 +1,6 @@
 # CraveWise backend
 
-The backend is a small FastAPI modular monolith with a deterministic Phase 1 recommendation engine, canonical ingredient catalog and lightweight public API safeguards. The Flutter app is still local/mock and does not call this API yet.
+The backend is a small FastAPI modular monolith with a deterministic Phase 1 recommendation engine, canonical ingredient catalog and lightweight public API safeguards. The Flutter app calls this API through Dio with Riverpod session state.
 
 ## Structure
 
@@ -33,7 +33,7 @@ Public development base URL: **`https://cravewise-api-development.up.railway.app
 
 Names are lowercase with normalized whitespace. Use the returned **`name`** as the recommendation identifier; IDs identify catalog records and are not recommendation request values. There is no pagination or search; filter this small list locally. Successful responses include `Cache-Control: public, max-age=300`.
 
-Frontend flow: **GET ingredients → show pantry options → submit selected canonical names in `available_ingredients` to POST recommendations**. Replace the Flutter hardcoded pantry vocabulary with this source. Keep selection in Riverpod and put Dio calls behind a service/repository layer. Flutter integration remains the next task.
+Frontend flow: **GET ingredients → show pantry options → submit selected canonical names in `available_ingredients` to POST recommendations**. Flutter uses this vocabulary through its pantry service and submits the selected names through its recommendation service. Selection stays in Riverpod session state; calculation remains on the backend.
 
 The request and response below describe Phase 1. Handle empty recommendations as a valid result. Handle 422 as an invalid request, 503 as temporary database unavailability, and 429 by waiting the integer seconds in `Retry-After` before retrying. Avoid automatic tight retry loops; retain the user's inputs. Browser clients can read `Retry-After` through the explicit CORS exposed header.
 
@@ -167,4 +167,4 @@ SQLAlchemy ORM queries remain structured/parameterized; ingredient names are eva
 
 Railway currently runs under a trial allowance (30 days or $5 credit); continued hosting requires reviewing the account plan before that allowance expires.
 
-Semantic retrieval, embeddings, pgvector, RAG, LLMs and authentication remain deferred. Next, evaluate Phase 1 against curated constraint scenarios and plan traceable real catalog/price data. Quantity-aware pantry inventory, unit conversion and Flutter connectivity remain future work.
+Semantic retrieval, embeddings, pgvector, RAG, LLMs and authentication remain deferred. Next, evaluate Phase 1 against curated constraint scenarios and plan traceable real catalog/price data. Quantity-aware pantry inventory, unit conversion and persistent client state remain future work.

@@ -8,6 +8,7 @@ import '../../../shared/widgets/app_panel.dart';
 import '../../../shared/widgets/section_heading.dart';
 import '../providers/pantry_provider.dart';
 import '../widgets/ingredient_tile.dart';
+import '../widgets/selected_pantry_chips.dart';
 
 class PantryPage extends ConsumerStatefulWidget {
   const PantryPage({super.key});
@@ -17,15 +18,19 @@ class PantryPage extends ConsumerStatefulWidget {
 }
 
 class _PantryPageState extends ConsumerState<PantryPage> {
-  String query = '';
+  String _query = '';
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final catalog = ref.watch(pantryCatalogProvider);
+    final catalogAsync = ref.watch(pantryCatalogProvider);
     final selected = ref.watch(pantryProvider);
-    final matches = catalog
-        .where((item) => item.name.toLowerCase().contains(query.toLowerCase()))
-        .toList();
 
     return AppScaffold(
       currentRoute: AppRoutes.pantry,
@@ -34,11 +39,21 @@ class _PantryPageState extends ConsumerState<PantryPage> {
       subtitle: 'Choose what you already have. You can change this anytime.',
       children: [
         TextField(
-          decoration: const InputDecoration(
-            prefixIcon: Icon(Icons.search),
-            hintText: 'Search ingredients',
+          controller: _searchController,
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search),
+            hintText: 'Search ingredients (e.g., rice, egg, spinach)',
+            suffixIcon: _query.isNotEmpty
+                ? IconButton(
+                    icon: const Icon(Icons.clear, size: 18),
+                    onPressed: () {
+                      _searchController.clear();
+                      setState(() => _query = '');
+                    },
+                  )
+                : null,
           ),
-          onChanged: (value) => setState(() => query = value.trim()),
+          onChanged: (value) => setState(() => _query = value.trim()),
         ),
         const SizedBox(height: 27),
         SectionHeading(
@@ -46,54 +61,122 @@ class _PantryPageState extends ConsumerState<PantryPage> {
           trailing: '${selected.length} selected',
         ),
         const SizedBox(height: 12),
-        AppPanel(
-          child: selected.isEmpty
-              ? Text(
-                  'Your pantry is empty. Add a few ingredients below.',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                )
-              : Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: catalog
-                      .where((item) => selected.contains(item.id))
-                      .map(
-                        (item) => InputChip(
-                          label: Text(item.name),
-                          onDeleted: () =>
-                              ref.read(pantryProvider.notifier).remove(item.id),
-                        ),
-                      )
-                      .toList(),
-                ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeInOut,
+          child: AppPanel(
+            child: SelectedPantryChips(
+              selected: selected,
+              catalog: catalogAsync.valueOrNull ?? const [],
+              onDeleted: ref.read(pantryProvider.notifier).remove,
+            ),
+          ),
         ),
         const SizedBox(height: 28),
-        const SectionHeading(title: 'Common ingredients'),
+        const SectionHeading(title: 'Canonical ingredients'),
         const SizedBox(height: 12),
-        AppPanel(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
-          child: matches.isEmpty
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 20),
-                  child: Text(
-                    'No ingredients found. Try another search.',
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          child: catalogAsync.when(
+            loading: () => const AppPanel(
+              key: ValueKey('pantry_loading'),
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 28),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(strokeWidth: 2.5),
+                      ),
+                      SizedBox(height: 12),
+                      Text('Loading pantry catalog...'),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            error: (error, _) => AppPanel(
+              key: ValueKey('pantry_error'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.error_outline, color: AppPalette.amber),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Could not load ingredients.',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    error.toString(),
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
-                )
-              : Column(
-                  children: [
-                    for (var index = 0; index < matches.length; index++) ...[
-                      IngredientTile(
-                        ingredient: matches[index],
-                        selected: selected.contains(matches[index].id),
-                        onTap: () => ref
-                            .read(pantryProvider.notifier)
-                            .toggle(matches[index].id),
-                      ),
-                      if (index < matches.length - 1) const Divider(height: 1),
-                    ],
-                  ],
+                  const SizedBox(height: 14),
+                  OutlinedButton.icon(
+                    onPressed: () => ref.refresh(pantryCatalogProvider),
+                    icon: const Icon(Icons.refresh, size: 18),
+                    label: const Text('Retry loading catalog'),
+                  ),
+                ],
+              ),
+            ),
+            data: (catalog) {
+              final queryLower = _query.toLowerCase();
+              final matches = catalog
+                  .where(
+                    (item) =>
+                        item.name.toLowerCase().contains(queryLower) ||
+                        item.displayName.toLowerCase().contains(queryLower),
+                  )
+                  .toList();
+
+              return AppPanel(
+                key: ValueKey('pantry_data_${matches.length}'),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 6,
                 ),
+                child: matches.isEmpty
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 24),
+                        child: Center(
+                          child: Text(
+                            'No ingredients match "$_query".',
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ),
+                      )
+                    : Column(
+                        children: [
+                          for (
+                            var index = 0;
+                            index < matches.length;
+                            index++
+                          ) ...[
+                            IngredientTile(
+                              ingredient: matches[index],
+                              selected: selected.contains(matches[index].name),
+                              onTap: () => ref
+                                  .read(pantryProvider.notifier)
+                                  .toggle(matches[index].name),
+                            ),
+                            if (index < matches.length - 1)
+                              const Divider(height: 1),
+                          ],
+                        ],
+                      ),
+              );
+            },
+          ),
         ),
         const SizedBox(height: 28),
         FilledButton.icon(
@@ -103,7 +186,7 @@ class _PantryPageState extends ConsumerState<PantryPage> {
         ),
         const SizedBox(height: 12),
         Text(
-          'Your selection stays here while the app is open.',
+          'Your selection stays in memory while navigating the app.',
           style: Theme.of(
             context,
           ).textTheme.bodyMedium?.copyWith(color: AppPalette.muted),

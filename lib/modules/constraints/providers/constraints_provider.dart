@@ -2,32 +2,60 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/meal_constraints.dart';
 
-const restrictionOptions = [
-  'Vegetarian',
-  'Dairy-free',
-  'Gluten-free',
-  'Nut-free',
+class RestrictionOption {
+  const RestrictionOption({
+    required this.canonicalKey,
+    required this.label,
+  });
+
+  final String canonicalKey;
+  final String label;
+}
+
+/// Canonical restrictions supported by CraveWise FastAPI backend.
+const supportedRestrictions = [
+  RestrictionOption(canonicalKey: 'vegetarian', label: 'Vegetarian'),
+  RestrictionOption(canonicalKey: 'vegan', label: 'Vegan'),
+  RestrictionOption(canonicalKey: 'dairy', label: 'Dairy-free'),
+  RestrictionOption(canonicalKey: 'gluten', label: 'Gluten-free'),
+  RestrictionOption(canonicalKey: 'egg', label: 'Egg-free'),
+  RestrictionOption(canonicalKey: 'peanut', label: 'Peanut-free'),
+  RestrictionOption(canonicalKey: 'soy', label: 'Soy-free'),
+  RestrictionOption(canonicalKey: 'pork', label: 'No pork'),
+  RestrictionOption(canonicalKey: 'beef', label: 'No beef'),
+  RestrictionOption(canonicalKey: 'chicken', label: 'No chicken'),
+  RestrictionOption(canonicalKey: 'seafood', label: 'No seafood'),
 ];
+
+String formatRestrictionLabel(String canonicalKey) {
+  for (final option in supportedRestrictions) {
+    if (option.canonicalKey == canonicalKey) return option.label;
+  }
+  return canonicalKey;
+}
 
 final constraintsProvider =
     StateNotifierProvider<ConstraintsController, MealConstraints>(
-      (ref) => ConstraintsController(),
-    );
+  (ref) => ConstraintsController(),
+);
 
 class ConstraintsController extends StateNotifier<MealConstraints> {
-  ConstraintsController()
-    : super(const MealConstraints(budget: 20, restrictions: {}));
+  ConstraintsController([MealConstraints? initial])
+      : super(initial ?? const MealConstraints());
 
   void setBudget(int budget) {
-    state = MealConstraints(budget: budget, restrictions: state.restrictions);
+    state = state.copyWith(budget: budget.clamp(0, 500));
   }
 
-  void toggleRestriction(String restriction) {
+  void toggleRestriction(String canonicalKey) {
     final next = {...state.restrictions};
-    if (!next.add(restriction)) next.remove(restriction);
-    state = MealConstraints(
-      budget: state.budget,
-      restrictions: Set.unmodifiable(next),
-    );
+    if (!next.add(canonicalKey)) {
+      next.remove(canonicalKey);
+    }
+    state = state.copyWith(restrictions: Set.unmodifiable(next));
+  }
+
+  void clearRestrictions() {
+    state = state.copyWith(restrictions: const <String>{});
   }
 }
