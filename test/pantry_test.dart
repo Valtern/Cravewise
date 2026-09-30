@@ -15,7 +15,10 @@ import 'test_helpers.dart';
 void main() {
   group('PantryIngredient model', () {
     test('deserializes JSON correctly and formats displayName', () {
-      final item = PantryIngredient.fromJson(const {'id': 34, 'name': 'green onion'});
+      final item = PantryIngredient.fromJson(const {
+        'id': 34,
+        'name': 'green onion',
+      });
       expect(item.id, 34);
       expect(item.name, 'green onion');
       expect(item.displayName, 'Green onion');
@@ -66,7 +69,9 @@ void main() {
   });
 
   group('PantryPage widget', () {
-    testWidgets('loads canonical ingredients, allows searching and selecting', (tester) async {
+    testWidgets('loads canonical ingredients, allows searching and selecting', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(500, 1000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -79,13 +84,12 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
-            dioProvider.overrideWithValue(dio),
-          ],
+          overrides: [dioProvider.overrideWithValue(dio)],
           child: MaterialApp(
             theme: AppTheme.light,
             initialRoute: AppRoutes.pantry,
-            onGenerateRoute: AppRoutes.onGenerateRoute,
+            onGenerateRoute: (settings) =>
+                AppRoutes.onGenerateRoute(settings, authenticated: true),
           ),
         ),
       );
@@ -137,23 +141,17 @@ void main() {
       dio.httpClientAdapter = MockHttpClientAdapter((options) async {
         callCount++;
         if (callCount == 1) {
-          return MockHttpClientAdapter.jsonResponse(
-            {'detail': 'Service unavailable'},
-            statusCode: 503,
-          );
+          return MockHttpClientAdapter.jsonResponse({
+            'detail': 'Service unavailable',
+          }, statusCode: 503);
         }
         return MockHttpClientAdapter.jsonResponse(mockIngredientsJson);
       });
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
-            dioProvider.overrideWithValue(dio),
-          ],
-          child: MaterialApp(
-            theme: AppTheme.light,
-            home: const PantryPage(),
-          ),
+          overrides: [dioProvider.overrideWithValue(dio)],
+          child: MaterialApp(theme: AppTheme.light, home: const PantryPage()),
         ),
       );
 

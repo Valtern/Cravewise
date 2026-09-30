@@ -17,8 +17,9 @@ import 'test_helpers.dart';
 void main() {
   group('RecommendationResponse models', () {
     test('deserializes JSON response with decimal money strings', () {
-      final response =
-          RecommendationResponse.fromJson(mockRecommendationResponseJson);
+      final response = RecommendationResponse.fromJson(
+        mockRecommendationResponseJson,
+      );
 
       expect(response.currency, 'TWD');
       expect(response.totalFeasible, 1);
@@ -67,7 +68,9 @@ void main() {
         capturedBody = options.data is String
             ? jsonDecode(options.data as String) as Map<String, dynamic>
             : options.data as Map<String, dynamic>;
-        return MockHttpClientAdapter.jsonResponse(mockRecommendationResponseJson);
+        return MockHttpClientAdapter.jsonResponse(
+          mockRecommendationResponseJson,
+        );
       });
 
       final service = RecommendationsService(dio);
@@ -81,43 +84,42 @@ void main() {
       expect(capturedBody, isNotNull);
       expect(capturedBody!['budget'], 100);
       expect(capturedBody!['currency'], 'TWD');
-      expect(
-        capturedBody!['available_ingredients'],
-        ['rice', 'egg', 'onion'],
-      );
+      expect(capturedBody!['available_ingredients'], ['rice', 'egg', 'onion']);
       expect(capturedBody!['restrictions'], ['pork', 'vegetarian']);
       expect(capturedBody!['limit'], 100);
     });
   });
 
   group('RecommendationsController & State', () {
-    test('fetches recommendations and marks state as stale when inputs change',
-        () async {
-      final dio = Dio();
-      dio.httpClientAdapter = MockHttpClientAdapter((options) async {
-        return MockHttpClientAdapter.jsonResponse(mockRecommendationResponseJson);
-      });
+    test(
+      'fetches recommendations and marks state as stale when inputs change',
+      () async {
+        final dio = Dio();
+        dio.httpClientAdapter = MockHttpClientAdapter((options) async {
+          return MockHttpClientAdapter.jsonResponse(
+            mockRecommendationResponseJson,
+          );
+        });
 
-      final container = ProviderContainer(
-        overrides: [
-          dioProvider.overrideWithValue(dio),
-        ],
-      );
-      addTearDown(container.dispose);
+        final container = ProviderContainer(
+          overrides: [dioProvider.overrideWithValue(dio)],
+        );
+        addTearDown(container.dispose);
 
-      final controller = container.read(recommendationsProvider.notifier);
-      await controller.fetchRecommendations();
+        final controller = container.read(recommendationsProvider.notifier);
+        await controller.fetchRecommendations();
 
-      final state = container.read(recommendationsProvider);
-      expect(state.isSuccess, isTrue);
-      expect(state.isStale, isFalse);
-      expect(state.response?.totalFeasible, 1);
+        final state = container.read(recommendationsProvider);
+        expect(state.isSuccess, isTrue);
+        expect(state.isStale, isFalse);
+        expect(state.response?.totalFeasible, 1);
 
-      // Now update pantry -> state should automatically become stale
-      container.read(pantryProvider.notifier).toggle('tomato');
-      final staleState = container.read(recommendationsProvider);
-      expect(staleState.isStale, isTrue);
-    });
+        // Now update pantry -> state should automatically become stale
+        container.read(pantryProvider.notifier).toggle('tomato');
+        final staleState = container.read(recommendationsProvider);
+        expect(staleState.isStale, isTrue);
+      },
+    );
 
     test('handles 429 rate limit with Retry-After cooldown', () async {
       final dio = Dio();
@@ -132,9 +134,7 @@ void main() {
       });
 
       final container = ProviderContainer(
-        overrides: [
-          dioProvider.overrideWithValue(dio),
-        ],
+        overrides: [dioProvider.overrideWithValue(dio)],
       );
       addTearDown(container.dispose);
 
@@ -150,22 +150,24 @@ void main() {
   });
 
   group('RecommendationsPage widget', () {
-    testWidgets('renders loading state, settles with recommendation cards',
-        (tester) async {
+    testWidgets('renders loading state, settles with recommendation cards', (
+      tester,
+    ) async {
       final dio = Dio();
       dio.httpClientAdapter = MockHttpClientAdapter((options) async {
-        return MockHttpClientAdapter.jsonResponse(mockRecommendationResponseJson);
+        return MockHttpClientAdapter.jsonResponse(
+          mockRecommendationResponseJson,
+        );
       });
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
-            dioProvider.overrideWithValue(dio),
-          ],
+          overrides: [dioProvider.overrideWithValue(dio)],
           child: MaterialApp(
             theme: AppTheme.light,
             initialRoute: AppRoutes.recommendations,
-            onGenerateRoute: AppRoutes.onGenerateRoute,
+            onGenerateRoute: (settings) =>
+                AppRoutes.onGenerateRoute(settings, authenticated: true),
           ),
         ),
       );
@@ -181,8 +183,9 @@ void main() {
       expect(find.text('35 min'), findsOneWidget);
     });
 
-    testWidgets('renders empty state when zero meals are feasible',
-        (tester) async {
+    testWidgets('renders empty state when zero meals are feasible', (
+      tester,
+    ) async {
       final dio = Dio();
       dio.httpClientAdapter = MockHttpClientAdapter((options) async {
         return MockHttpClientAdapter.jsonResponse({
@@ -194,13 +197,12 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
-            dioProvider.overrideWithValue(dio),
-          ],
+          overrides: [dioProvider.overrideWithValue(dio)],
           child: MaterialApp(
             theme: AppTheme.light,
             initialRoute: AppRoutes.recommendations,
-            onGenerateRoute: AppRoutes.onGenerateRoute,
+            onGenerateRoute: (settings) =>
+                AppRoutes.onGenerateRoute(settings, authenticated: true),
           ),
         ),
       );

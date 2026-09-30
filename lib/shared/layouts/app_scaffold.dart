@@ -29,9 +29,10 @@ class AppScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: GrainBackground(
-        child: SafeArea(
+    return GrainBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
           bottom: false,
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(24, 22, 24, 34),
@@ -49,13 +50,28 @@ class AppScaffold extends StatelessWidget {
                           size: 23,
                         ),
                         const SizedBox(width: 8),
-                        Text(
-                          'CRAVEWISE',
-                          style: Theme.of(context).textTheme.labelLarge
-                              ?.copyWith(
-                                letterSpacing: 2,
-                                color: AppPalette.olive,
-                              ),
+                        Expanded(
+                          child: Text(
+                            'CRAVEWISE',
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(
+                                  letterSpacing: 2,
+                                  color: AppPalette.olive,
+                                ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Settings',
+                          onPressed: currentRoute == AppRoutes.settings
+                              ? null
+                              : () => Navigator.pushNamed(
+                                  context,
+                                  AppRoutes.settings,
+                                ),
+                          icon: const Icon(
+                            Icons.settings_outlined,
+                            color: AppPalette.olive,
+                          ),
                         ),
                       ],
                     ),
@@ -87,37 +103,39 @@ class AppScaffold extends StatelessWidget {
             ),
           ),
         ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _routes.indexOf(currentRoute),
-        onDestinationSelected: (index) {
-          final route = _routes[index];
-          if (route != currentRoute) {
-            Navigator.pushReplacementNamed(context, route);
-          }
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.kitchen_outlined),
-            selectedIcon: Icon(Icons.kitchen),
-            label: 'Pantry',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.tune_outlined),
-            selectedIcon: Icon(Icons.tune),
-            label: 'Your needs',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.restaurant_menu_outlined),
-            selectedIcon: Icon(Icons.restaurant_menu),
-            label: 'Meals',
-          ),
-        ],
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _routes
+              .indexOf(currentRoute)
+              .clamp(0, _routes.length - 1),
+          onDestinationSelected: (index) {
+            final route = _routes[index];
+            if (route != currentRoute) {
+              Navigator.pushReplacementNamed(context, route);
+            }
+          },
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.kitchen_outlined),
+              selectedIcon: Icon(Icons.kitchen),
+              label: 'Pantry',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.tune_outlined),
+              selectedIcon: Icon(Icons.tune),
+              label: 'Your needs',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.restaurant_menu_outlined),
+              selectedIcon: Icon(Icons.restaurant_menu),
+              label: 'Meals',
+            ),
+          ],
+        ),
       ),
     );
   }

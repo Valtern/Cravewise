@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppPalette {
-  static const parchment = Color(0xFFF8F4E9);
-  static const paper = Color(0xFFFFFCF4);
+  static const parchment = Color(0xFFF3EDDF);
+  static const paper = Color(0xFFF9F5EA);
   static const charcoal = Color(0xFF252820);
   static const olive = Color(0xFF414A2C);
   static const sage = Color(0xFF84906A);
-  static const gold = Color(0xFFE8B83F);
+  static const gold = Color(0xFFDDB34D);
   static const amber = Color(0xFFBD8525);
   static const line = Color(0xFFD9D2C0);
   static const muted = Color(0xFF6B6E60);
@@ -75,7 +75,7 @@ abstract final class AppTheme {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: AppPalette.paper,
+      fillColor: const Color(0xFFF1ECDF),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(6),
@@ -92,8 +92,8 @@ abstract final class AppTheme {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppPalette.charcoal,
-        foregroundColor: AppPalette.paper,
+        backgroundColor: AppPalette.gold,
+        foregroundColor: AppPalette.charcoal,
         minimumSize: const Size.fromHeight(54),
         padding: const EdgeInsets.symmetric(horizontal: 22),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
@@ -129,7 +129,9 @@ abstract final class AppTheme {
     ),
     navigationBarTheme: NavigationBarThemeData(
       height: 70,
-      backgroundColor: AppPalette.paper,
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
       indicatorColor: AppPalette.gold,
       indicatorShape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(5),

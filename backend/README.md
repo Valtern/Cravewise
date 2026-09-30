@@ -138,7 +138,7 @@ ruff format --check .
 
 The first migration creates `recipes`, `ingredients`, `recipe_ingredients`, `ingredient_prices` and `recipe_tags`. Ingredient names have a unique normalized key. Quantity and price values are decimal estimates, with a currency and observation timestamp for each price. The development catalog now contains synthetic recipes and prices; no live retailer prices are used.
 
-The initial migration was verified on the Neon `development` branch with upgrade, schema inspection, downgrade, re-upgrade and `alembic check`. Automated pytest checks continue to use temporary SQLite and do not require Neon.
+The initial migration was verified on the Neon `development` branch with upgrade, schema inspection, downgrade, re-upgrade and `alembic check`. `0002_customer_auth` adds only customers and sessions; its upgrade/downgrade/re-upgrade passed on an isolated Neon branch, followed by a development account-flow check with unchanged catalog data. Automated pytest checks continue to use temporary SQLite and do not require Neon.
 
 ## Synthetic development catalog
 
@@ -168,6 +168,8 @@ Configure these in Railway service settings:
 - Uvicorn binds to `0.0.0.0` using Railway's automatic `PORT` variable (default 8000 locally), with `--no-proxy-headers` so arbitrary forwarded headers cannot rewrite its socket peer.
 
 Use service settings to reproduce this configuration: Railway currently prevents new services from opting into deprecated config-as-code files. Public checks return `200 {"status":"ok"}` from `/health`, 74 canonical ingredients and 100 synthetic development summaries from `/api/v1/recipes?limit=100`, confirming the database path. OpenAPI documentation is at `/docs`. The Neon production branch is unused.
+
+On 30 September 2026, Railway pre-deploy failed because development had already been upgraded to `0002_customer_auth` while the revision was still uncommitted. Publishing the tested migration through `experimental` PR #4 restored deployment after PR/main CI passed. Live register/login/name-update/refresh/logout and recommendation checks passed. Keep every applied revision in the deployed repository; do not fix this mismatch by stamping backward or resetting data.
 
 ## Public API safeguards
 

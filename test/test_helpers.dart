@@ -2,6 +2,32 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:cravewise/modules/auth/services/session_store.dart';
+
+class MemorySessionStore implements SessionStore {
+  MemorySessionStore([this.token]);
+  String? token;
+  @override
+  Future<String?> read() async => token;
+  @override
+  Future<void> write(String refreshToken) async {
+    token = refreshToken;
+  }
+
+  @override
+  Future<void> clear() async {
+    token = null;
+  }
+}
+
+const mockCustomer = {'id': 1, 'name': 'Alex', 'email': 'alex@example.com'};
+const mockSession = {
+  'access_token': 'test-access',
+  'refresh_token': 'test-refresh',
+  'token_type': 'bearer',
+  'expires_in': 900,
+  'customer': mockCustomer,
+};
 
 class MockHttpClientAdapter implements HttpClientAdapter {
   MockHttpClientAdapter(this.handler);
@@ -54,7 +80,8 @@ const mockRecommendationResponseJson = {
     {
       'id': 70,
       'name': 'Rice egg congee',
-      'description': 'A synthetic two-serving meal combining rice, egg, ginger.',
+      'description':
+          'A synthetic two-serving meal combining rice, egg, ginger.',
       'prep_minutes': 35,
       'servings': 2,
       'cuisine': 'Chinese inspired',
@@ -64,10 +91,20 @@ const mockRecommendationResponseJson = {
         {'name': 'rice', 'quantity': '100.000', 'unit': 'g'},
       ],
       'missing_ingredients': [
-        {'name': 'ginger', 'quantity': '10.000', 'unit': 'g', 'estimated_cost': '1.40'},
-        {'name': 'salt', 'quantity': '2.000', 'unit': 'g', 'estimated_cost': '0.04'},
+        {
+          'name': 'ginger',
+          'quantity': '10.000',
+          'unit': 'g',
+          'estimated_cost': '1.40',
+        },
+        {
+          'name': 'salt',
+          'quantity': '2.000',
+          'unit': 'g',
+          'estimated_cost': '0.04',
+        },
       ],
       'estimated_additional_cost': '1.44',
-    }
+    },
   ],
 };
