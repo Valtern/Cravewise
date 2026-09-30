@@ -1,4 +1,4 @@
-"""Small, per-process safeguards for the anonymous development API."""
+"""Small, per-process safeguards for the development API."""
 
 from collections import OrderedDict
 from collections.abc import Callable
@@ -71,6 +71,8 @@ class APISafeguards:
                     *message["headers"],
                     (b"x-content-type-options", b"nosniff"),
                 ]
+                if scope["path"].startswith("/api/v1/auth/"):
+                    message["headers"].append((b"cache-control", b"no-store"))
             await send(message)
 
         method, path = scope["method"], scope["path"].rstrip("/")
@@ -79,6 +81,11 @@ class APISafeguards:
             bucket = ("recommendations", self.settings.recommendation_rate_limit)
         elif method == "GET" and path in {"/api/v1/ingredients", "/api/v1/recipes"}:
             bucket = ("reads", self.settings.read_rate_limit)
+        elif method == "POST" and path in {"/api/v1/auth/login", "/api/v1/auth/register"}:
+            bucket = ("auth", self.settings.auth_rate_limit)
+        elif path in {"/api/v1/auth/refresh", "/api/v1/auth/logout", "/api/v1/auth/me"}:
+            if method in {"GET", "POST", "PATCH"}:
+                bucket = ("auth_sessions", self.settings.auth_session_rate_limit)
         if self.settings.rate_limit_enabled and bucket:
             client = client_address(scope, railway=bool(self.settings.railway_environment_id))
             retry = self.limiter.hit((client, bucket[0]), bucket[1])
