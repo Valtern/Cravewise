@@ -98,7 +98,7 @@ void main() {
       await tester.pump();
       await tester.pumpAndSettle();
 
-      expect(find.text('Start with your pantry.'), findsOneWidget);
+      expect(find.text('Your ingredients'), findsOneWidget);
       expect(find.text('0 selected'), findsOneWidget);
       expect(find.text('Apple'), findsOneWidget);
       expect(find.text('Spinach'), findsOneWidget);

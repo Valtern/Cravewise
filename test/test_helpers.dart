@@ -32,6 +32,25 @@ const mockSession = {
 class MockHttpClientAdapter implements HttpClientAdapter {
   MockHttpClientAdapter(this.handler);
 
+  MockHttpClientAdapter.withPreferences(
+    Future<ResponseBody> Function(RequestOptions) handler, {
+    bool mockCatalog = true,
+  }) : handler = ((options) async {
+         if (options.path.endsWith('/auth/preferences')) {
+           return Future.value(
+             jsonResponse(
+               options.method == 'PUT'
+                   ? options.data
+                   : {'pantry': [], 'budget': 100, 'restrictions': []},
+             ),
+           );
+         }
+         if (mockCatalog && options.path.endsWith('/ingredients')) {
+           return Future.value(jsonResponse(mockIngredientsJson));
+         }
+         return handler(options);
+       });
+
   final Future<ResponseBody> Function(RequestOptions options) handler;
 
   @override

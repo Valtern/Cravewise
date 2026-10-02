@@ -16,7 +16,8 @@ from app.schemas.auth import (
     RegisterRequest,
     SessionResponse,
 )
-from app.services import auth
+from app.schemas.preferences import CustomerPreferences
+from app.services import auth, preferences
 
 router = APIRouter(prefix="/auth", tags=["customer authentication"])
 DBSession = Annotated[Session, Depends(get_session)]
@@ -69,3 +70,15 @@ def update_me(data: NameUpdate, customer: SignedInCustomer, session: DBSession) 
     session.commit()
     session.refresh(customer)
     return customer
+
+
+@router.get("/preferences", response_model=CustomerPreferences)
+def get_preferences(customer: SignedInCustomer, session: DBSession) -> CustomerPreferences:
+    return preferences.load(session, customer.id)
+
+
+@router.put("/preferences", response_model=CustomerPreferences)
+def put_preferences(
+    data: CustomerPreferences, customer: SignedInCustomer, session: DBSession
+) -> CustomerPreferences:
+    return preferences.save(session, customer.id, data)

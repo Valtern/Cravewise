@@ -21,16 +21,16 @@ class IngredientTile extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(4),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
         child: Row(
           children: [
             Expanded(
               child: Text(
                 ingredient.displayName,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: selected ? AppPalette.olive : AppPalette.charcoal,
-                      fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-                    ),
+                  color: selected ? AppPalette.olive : AppPalette.charcoal,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                ),
               ),
             ),
             AnimatedContainer(
@@ -45,15 +45,13 @@ class IngredientTile extends StatelessWidget {
               ),
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),
-                transitionBuilder: (child, animation) => ScaleTransition(
-                  scale: animation,
-                  child: child,
-                ),
+                transitionBuilder: (child, animation) =>
+                    ScaleTransition(scale: animation, child: child),
                 child: Icon(
                   selected ? Icons.check_box : Icons.add_box_outlined,
                   key: ValueKey<bool>(selected),
                   color: selected ? AppPalette.olive : AppPalette.amber,
-                  size: 22,
+                  size: 20,
                 ),
               ),
             ),

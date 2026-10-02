@@ -40,6 +40,8 @@ class ConstraintsController extends StateNotifier<MealConstraints> {
   ConstraintsController([MealConstraints? initial])
     : super(initial ?? const MealConstraints());
 
+  void restore(MealConstraints constraints) => state = constraints;
+
   void setBudget(int budget) {
     state = state.copyWith(budget: budget.clamp(0, 1000));
   }

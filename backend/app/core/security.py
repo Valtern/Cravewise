@@ -83,8 +83,13 @@ class APISafeguards:
             bucket = ("reads", self.settings.read_rate_limit)
         elif method == "POST" and path in {"/api/v1/auth/login", "/api/v1/auth/register"}:
             bucket = ("auth", self.settings.auth_rate_limit)
-        elif path in {"/api/v1/auth/refresh", "/api/v1/auth/logout", "/api/v1/auth/me"}:
-            if method in {"GET", "POST", "PATCH"}:
+        elif path in {
+            "/api/v1/auth/refresh",
+            "/api/v1/auth/logout",
+            "/api/v1/auth/me",
+            "/api/v1/auth/preferences",
+        }:
+            if method in {"GET", "POST", "PATCH", "PUT"}:
                 bucket = ("auth_sessions", self.settings.auth_session_rate_limit)
         if self.settings.rate_limit_enabled and bucket:
             client = client_address(scope, railway=bool(self.settings.railway_environment_id))

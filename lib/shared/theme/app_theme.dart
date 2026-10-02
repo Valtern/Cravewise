@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppPalette {
-  static const parchment = Color(0xFFF3EDDF);
-  static const paper = Color(0xFFF9F5EA);
+  static const parchment = Color(0xFFF8EED6);
+  static const paper = Color(0xFFFCF5E4);
   static const charcoal = Color(0xFF252820);
   static const olive = Color(0xFF414A2C);
   static const sage = Color(0xFF84906A);
-  static const gold = Color(0xFFDDB34D);
+  static const gold = Color(0xFFE2AA2D);
   static const amber = Color(0xFFBD8525);
-  static const line = Color(0xFFD9D2C0);
-  static const muted = Color(0xFF6B6E60);
+  static const line = Color(0xFFDCCBA7);
+  static const muted = Color(0xFF6D604B);
 }
 
 abstract final class AppTheme {
@@ -34,49 +34,46 @@ abstract final class AppTheme {
         color: AppPalette.charcoal,
       ),
       headlineLarge: TextStyle(
-        fontSize: 31,
+        fontSize: 24,
         height: 1.12,
         fontWeight: FontWeight.w800,
         letterSpacing: -0.8,
         color: AppPalette.charcoal,
       ),
       headlineMedium: TextStyle(
-        fontSize: 24,
+        fontSize: 22,
         height: 1.16,
         fontWeight: FontWeight.w800,
         letterSpacing: -0.5,
         color: AppPalette.charcoal,
       ),
       titleLarge: TextStyle(
-        fontSize: 19,
+        fontSize: 17,
         fontWeight: FontWeight.w700,
         color: AppPalette.charcoal,
       ),
       titleMedium: TextStyle(
-        fontSize: 16,
+        fontSize: 14,
         fontWeight: FontWeight.w700,
         color: AppPalette.charcoal,
       ),
       bodyLarge: TextStyle(
-        fontSize: 16,
-        height: 1.5,
+        fontSize: 14,
+        height: 1.4,
         color: AppPalette.charcoal,
       ),
-      bodyMedium: TextStyle(
-        fontSize: 14,
-        height: 1.45,
-        color: AppPalette.muted,
-      ),
+      bodyMedium: TextStyle(fontSize: 12, height: 1.4, color: AppPalette.muted),
       labelLarge: TextStyle(
-        fontSize: 14,
+        fontSize: 12,
         fontWeight: FontWeight.w800,
         letterSpacing: 0.2,
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: const Color(0xFFF1ECDF),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      fillColor: AppPalette.paper,
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(color: AppPalette.line),
@@ -94,16 +91,16 @@ abstract final class AppTheme {
       style: FilledButton.styleFrom(
         backgroundColor: AppPalette.gold,
         foregroundColor: AppPalette.charcoal,
-        minimumSize: const Size.fromHeight(54),
+        minimumSize: const Size.fromHeight(44),
         padding: const EdgeInsets.symmetric(horizontal: 22),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: AppPalette.charcoal,
-        minimumSize: const Size.fromHeight(50),
+        minimumSize: const Size.fromHeight(42),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         side: const BorderSide(color: AppPalette.line),
       ),
@@ -118,21 +115,23 @@ abstract final class AppTheme {
       ),
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: AppPalette.paper,
+      backgroundColor: const Color(0xFFF7E3B8),
       selectedColor: AppPalette.gold,
       side: const BorderSide(color: AppPalette.line),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       labelStyle: const TextStyle(
         color: AppPalette.charcoal,
-        fontWeight: FontWeight.w600,
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
       ),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      height: 70,
+      height: 64,
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
-      indicatorColor: AppPalette.gold,
+      indicatorColor: Colors.transparent,
       indicatorShape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(5),
       ),

@@ -12,10 +12,7 @@ class MealConstraints {
   /// pork, beef, chicken, seafood, dairy, egg, peanut, soy, gluten, vegetarian, vegan.
   final Set<String> restrictions;
 
-  MealConstraints copyWith({
-    int? budget,
-    Set<String>? restrictions,
-  }) {
+  MealConstraints copyWith({int? budget, Set<String>? restrictions}) {
     return MealConstraints(
       budget: budget ?? this.budget,
       restrictions: restrictions ?? this.restrictions,

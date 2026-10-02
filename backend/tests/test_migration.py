@@ -53,6 +53,12 @@ def test_auth_upgrade_downgrade_reupgrade_preserves_existing_catalog(tmp_path, m
         command.upgrade(config, "head")
         command.check(config)
         assert {"customers", "customer_sessions"} <= set(inspect(engine).get_table_names())
+        assert "customer_preferences" in inspect(engine).get_table_names()
+        command.downgrade(config, "0002_customer_auth")
+        assert "customer_preferences" not in inspect(engine).get_table_names()
+        assert "customers" in inspect(engine).get_table_names()
+        command.upgrade(config, "head")
+        command.check(config)
         command.downgrade(config, "0001_initial_catalog")
         assert "customers" not in inspect(engine).get_table_names()
         with engine.connect() as connection:

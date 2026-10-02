@@ -112,21 +112,24 @@ class AuthService {
   Future<Map<String, dynamic>> _accountRequest(
     String method, {
     Map<String, dynamic>? data,
+    String path = '/me',
   }) async {
     if (_signingOut) throw const AuthFailure('Sign out is in progress.');
     try {
-      return await _request(
-        '/me',
-        method: method,
-        data: data,
-        authorized: true,
-      );
+      return await _request(path, method: method, data: data, authorized: true);
     } on AuthFailure catch (error) {
       if (!error.expired) rethrow;
       await _rotate();
       if (_signingOut) throw const AuthFailure('Sign out is in progress.');
-      return _request('/me', method: method, data: data, authorized: true);
+      return _request(path, method: method, data: data, authorized: true);
     }
+  }
+
+  Future<Map<String, dynamic>> loadPreferences() =>
+      _accountRequest('GET', path: '/preferences');
+
+  Future<void> savePreferences(Map<String, dynamic> data) async {
+    await _accountRequest('PUT', path: '/preferences', data: data);
   }
 
   Future<bool> logout() async {
@@ -214,6 +217,11 @@ class AuthService {
         );
       }
       if (status == 422) {
+        if (path == '/preferences') {
+          throw const AuthFailure(
+            'Please check your pantry, budget and food restrictions.',
+          );
+        }
         throw const AuthFailure(
           'Please check your name, email and password. Passwords need at least 12 characters.',
         );

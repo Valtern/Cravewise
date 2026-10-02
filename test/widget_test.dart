@@ -18,7 +18,9 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       final dio = Dio();
-      dio.httpClientAdapter = MockHttpClientAdapter((options) async {
+      dio.httpClientAdapter = MockHttpClientAdapter.withPreferences((
+        options,
+      ) async {
         if (options.path == '/api/v1/ingredients') {
           return MockHttpClientAdapter.jsonResponse(mockIngredientsJson);
         }
@@ -48,7 +50,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Welcome screen
-      expect(find.text('Good food starts with what you have.'), findsOneWidget);
+      expect(find.text('Good Food\nStarts with What You Have'), findsOneWidget);
       await tester.ensureVisible(find.text('Get started'));
       await tester.tap(find.text('Get started'));
       await tester.pumpAndSettle();
@@ -68,15 +70,15 @@ void main() {
       await tester.pumpAndSettle();
 
       // Dashboard screen
-      expect(find.text('A better plate, made simple.'), findsOneWidget);
-      expect(find.text('NT\$100'), findsOneWidget);
+      expect(find.text('Alex'), findsOneWidget);
+      expect(find.text('My pantry'), findsOneWidget);
       final pantryNav = find.byIcon(Icons.kitchen_outlined).last;
       await tester.ensureVisible(pantryNav);
       await tester.tap(pantryNav);
       await tester.pumpAndSettle();
 
       // Pantry screen
-      expect(find.text('Start with your pantry.'), findsOneWidget);
+      expect(find.text('Your ingredients'), findsOneWidget);
       expect(find.text('Apple'), findsOneWidget);
 
       // Search and select spinach
@@ -94,25 +96,30 @@ void main() {
       await tester.tap(find.text('Set your needs'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Make it work for you.'), findsOneWidget);
+      expect(find.text('Set your preferences'), findsOneWidget);
       expect(find.text('Meal budget'), findsOneWidget);
 
       // Select Vegetarian restriction
-      await tester.ensureVisible(find.text('Vegetarian'));
-      await tester.tap(find.text('Vegetarian'));
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
       await tester.pumpAndSettle();
-      expect(find.text('1 active'), findsOneWidget);
+      await tester.ensureVisible(find.text('Vegetarian'));
+      await tester.tap(find.text('Vegetarian').last);
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('restriction_vegetarian')),
+        findsOneWidget,
+      );
 
       // Navigate to Recommendations
-      await tester.ensureVisible(find.text('Explore meal ideas'));
-      await tester.tap(find.text('Explore meal ideas'));
+      await tester.ensureVisible(find.text('Find meals'));
+      await tester.tap(find.text('Find meals'));
       await tester.pump();
       await tester.pumpAndSettle();
 
       // Recommendations screen
-      expect(find.text('Feasible meal ideas.'), findsOneWidget);
+      expect(find.text('Feasible meals'), findsOneWidget);
       expect(find.text('Rice egg congee'), findsOneWidget);
-      expect(find.text('+NT\$1.44 est.'), findsOneWidget);
+      expect(find.text('NT\$1.44 additional'), findsOneWidget);
       expect(find.text('1 feasible'), findsOneWidget);
     },
   );

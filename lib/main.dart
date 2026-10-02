@@ -11,11 +11,37 @@ void main() {
   runApp(const ProviderScope(child: CraveWiseApp()));
 }
 
-class CraveWiseApp extends ConsumerWidget {
+class CraveWiseApp extends ConsumerStatefulWidget {
   const CraveWiseApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CraveWiseApp> createState() => _CraveWiseAppState();
+}
+
+class _CraveWiseAppState extends ConsumerState<CraveWiseApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused) {
+      ref.read(authProvider.notifier).flushPreferences();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final auth = ref.watch(authProvider);
     final Widget app;
     if (auth.bootstrapping || auth.bootstrapError != null) {

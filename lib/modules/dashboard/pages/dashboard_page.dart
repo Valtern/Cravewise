@@ -1,89 +1,82 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../../core/routing/app_routes.dart';
 import '../../../shared/layouts/app_scaffold.dart';
+import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
-import '../../../shared/widgets/section_heading.dart';
-import '../../constraints/providers/constraints_provider.dart';
 import '../../auth/providers/auth_provider.dart';
-import '../../pantry/providers/pantry_provider.dart';
-import '../widgets/dashboard_hero.dart';
-import '../widgets/summary_tile.dart';
 
 class DashboardPage extends ConsumerWidget {
   const DashboardPage({super.key});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final pantryCount = ref.watch(pantryProvider).length;
-    final customer = ref.watch(authProvider).customer;
-    final constraints = ref.watch(constraintsProvider);
-    final restrictions = constraints.restrictions.isEmpty
-        ? 'No restrictions selected'
-        : constraints.restrictions.map(formatRestrictionLabel).join('  ·  ');
-
-    return AppScaffold(
-      currentRoute: AppRoutes.dashboard,
-      eyebrow: customer == null
-          ? 'Welcome home'
-          : 'Welcome home, ${customer.name}',
-      title: 'A better plate, made simple.',
-      subtitle: 'Use what is on hand and keep the rest within reach.',
-      children: [
-        const DashboardHero(),
-        const SizedBox(height: 30),
-        const SectionHeading(title: 'Your starting point'),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: SummaryTile(
-                icon: Icons.kitchen_outlined,
-                value: '$pantryCount',
-                label: 'Pantry items',
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: SummaryTile(
-                icon: Icons.account_balance_wallet_outlined,
-                value: 'NT\$${constraints.budget}',
-                label: 'Meal budget',
-              ),
-            ),
-          ],
+  Widget build(BuildContext context, WidgetRef ref) => AppScaffold(
+    currentRoute: AppRoutes.dashboard,
+    eyebrow: 'Welcome home,',
+    title: ref.watch(authProvider).customer?.name ?? 'Your kitchen',
+    subtitle: 'Ready to turn your ingredients into something delicious?',
+    children: [
+      const SizedBox(height: 18),
+      for (final action in const [
+        (
+          Icons.kitchen_outlined,
+          'My pantry',
+          'Manage what you have',
+          AppRoutes.pantry,
         ),
-        const SizedBox(height: 10),
-        AppPanel(
-          child: Row(
-            children: [
-              const Icon(Icons.tune_outlined),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Food needs',
-                      style: Theme.of(context).textTheme.titleMedium,
+        (
+          Icons.tune,
+          'Set your needs',
+          'Budget and food preferences',
+          AppRoutes.constraints,
+        ),
+        (
+          Icons.restaurant_menu,
+          'Find meals',
+          'Get personalized recommendations',
+          AppRoutes.recommendations,
+        ),
+        (
+          Icons.settings_outlined,
+          'Settings',
+          'Manage your account',
+          AppRoutes.settings,
+        ),
+      ]) ...[
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(6),
+            onTap: () => Navigator.pushNamed(context, action.$4),
+            child: AppPanel(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+              child: Row(
+                children: [
+                  Icon(action.$1, size: 28, color: AppPalette.amber),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          action.$2,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          action.$3,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ],
                     ),
-                    Text(
-                      restrictions,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
+                  ),
+                  const Icon(Icons.chevron_right, size: 20),
+                ],
               ),
-            ],
+            ),
           ),
         ),
-        const SizedBox(height: 27),
-        Text(
-          '01  Add ingredients    →    02  Set your needs    →    03  Explore',
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+        const SizedBox(height: 10),
       ],
-    );
-  }
+    ],
+  );
 }

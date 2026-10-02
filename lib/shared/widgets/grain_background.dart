@@ -1,8 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// One reusable ground texture with faint harvest strokes along the edges.
+/// Cached procedural paper flecks and harvest silhouettes, without image assets.
 class GrainBackground extends StatelessWidget {
   const GrainBackground({super.key, required this.child});
 
@@ -14,8 +16,10 @@ class GrainBackground extends StatelessWidget {
       children: [
         const Positioned.fill(
           child: IgnorePointer(
-            child: RepaintBoundary(
-              child: CustomPaint(painter: _GrainPainter()),
+            child: ClipRect(
+              child: RepaintBoundary(
+                child: CustomPaint(painter: _GrainPainter()),
+              ),
             ),
           ),
         ),
@@ -30,37 +34,83 @@ class _GrainPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawColor(AppPalette.parchment, BlendMode.src);
+    canvas.drawRect(Offset.zero & size, Paint()..color = AppPalette.parchment);
+    final random = math.Random(41);
     final paint = Paint();
-    for (var y = 0.0; y < size.height; y += 9) {
-      for (var x = 0.0; x < size.width; x += 9) {
-        final seed = (x.toInt() * 197 + y.toInt() * 101 + 37) % 97;
-        paint.color = AppPalette.olive.withValues(
-          alpha: 0.025 + seed % 5 * 0.008,
-        );
-        canvas.drawCircle(
-          Offset(x + seed % 9, y + (seed * 3) % 9),
-          0.35 + seed % 3 * 0.16,
-          paint,
+    for (var i = 0; i < size.width * size.height / 38; i++) {
+      final point = Offset(
+        random.nextDouble() * size.width,
+        random.nextDouble() * size.height,
+      );
+      paint.color = (i.isEven ? AppPalette.amber : AppPalette.olive).withValues(
+        alpha: 0.035 + random.nextDouble() * 0.09,
+      );
+      canvas.drawCircle(point, 0.2 + random.nextDouble() * 0.65, paint);
+      if (i % 9 == 0) {
+        canvas.drawLine(
+          point,
+          point + const Offset(1.5, -2.5),
+          paint..strokeWidth = 0.5,
         );
       }
     }
     final stem = Paint()
-      ..color = AppPalette.olive.withValues(alpha: 0.07)
+      ..color = AppPalette.olive.withValues(alpha: 0.32)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2
+      ..strokeWidth = 0.9
       ..strokeCap = StrokeCap.round;
+    final seedPaint = Paint()..color = AppPalette.amber.withValues(alpha: 0.42);
     for (final side in [-1.0, 1.0]) {
-      final x = side < 0 ? 11.0 : size.width - 11;
-      final base = size.height - 20;
-      canvas.drawLine(Offset(x, base), Offset(x + side * 6, base - 100), stem);
-      for (var grain = 0; grain < 5; grain++) {
-        final y = base - 48 - grain * 9;
-        final anchor = Offset(x + side * 3, y);
-        canvas.drawLine(anchor, Offset(x + side * 12, y - 9), stem);
-        canvas.drawLine(anchor, Offset(x - side * 4, y - 11), stem);
+      for (var i = 0; i < 8; i++) {
+        final x = side < 0 ? i * 6.0 : size.width - i * 6;
+        final height = 60 + (i * 47 % 135).toDouble();
+        final base = Offset(x, size.height + 5);
+        final tip = Offset(x - side * (12 + i * 2), size.height - height);
+        final path = Path()
+          ..moveTo(base.dx, base.dy)
+          ..quadraticBezierTo(
+            x + side * 8,
+            size.height - height * 0.6,
+            tip.dx,
+            tip.dy,
+          );
+        canvas.drawPath(path, stem);
+        for (var grain = 0; grain < 5; grain++) {
+          final anchor = Offset.lerp(tip, base, 0.07 + grain * 0.055)!;
+          for (final direction in [-1.0, 1.0]) {
+            final leaf = Path()
+              ..moveTo(anchor.dx, anchor.dy)
+              ..quadraticBezierTo(
+                anchor.dx + direction * 8,
+                anchor.dy - 5,
+                anchor.dx + direction * 7,
+                anchor.dy - 14,
+              )
+              ..quadraticBezierTo(
+                anchor.dx + direction * 1,
+                anchor.dy - 9,
+                anchor.dx,
+                anchor.dy,
+              );
+            canvas.drawPath(leaf, seedPaint);
+          }
+        }
       }
-      canvas.drawLine(Offset(x, base), Offset(x - side * 8, base - 52), stem);
+    }
+    for (var i = 0; i < size.width / 7; i++) {
+      final x = i * 7.0;
+      final height = 12 + random.nextDouble() * 35;
+      canvas.drawPath(
+        Path()
+          ..moveTo(x, size.height)
+          ..quadraticBezierTo(
+            x - 4,
+            size.height - height * 0.7,
+            x + (i.isEven ? 8 : -8),
+            size.height - height,
+          ),
+        stem,
+      );
     }
   }
 

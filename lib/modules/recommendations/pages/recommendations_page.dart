@@ -5,7 +5,6 @@ import '../../../core/routing/app_routes.dart';
 import '../../../shared/layouts/app_scaffold.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
-import '../../../shared/widgets/section_heading.dart';
 import '../../../shared/widgets/scroll_index_list.dart';
 import '../../constraints/providers/constraints_provider.dart';
 import '../../pantry/providers/pantry_provider.dart';
@@ -41,10 +40,9 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
 
     return AppScaffold(
       currentRoute: AppRoutes.recommendations,
-      eyebrow: 'Step 03 / Inspiration',
-      title: 'Feasible meal ideas.',
-      subtitle:
-          'Deterministic meal plans evaluated by your pantry, budget, and food restrictions.',
+      eyebrow: 'Step 03 / Meals',
+      title: 'Feasible meals',
+      subtitle: 'Here are meals you can make with your ingredients and budget.',
       children: [
         // Active parameters summary
         AppPanel(
@@ -71,7 +69,12 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                       _ParamBadge(
                         icon: Icons.tune_outlined,
                         label:
-                            '${constraints.restrictions.length} restrictions',
+                            '${constraints.restrictions.length} ${constraints.restrictions.length == 1 ? 'restriction' : 'restrictions'}',
+                      ),
+                    if (state.response != null)
+                      _ParamBadge(
+                        icon: Icons.restaurant_menu,
+                        label: '${state.response!.totalFeasible} feasible',
                       ),
                   ],
                 ),
@@ -127,7 +130,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
           ),
         ],
 
-        const SizedBox(height: 24),
+        const SizedBox(height: 14),
 
         // Result content with smooth AnimatedSwitcher
         AnimatedSwitcher(
@@ -305,30 +308,19 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
     }
 
     final meals = response.recommendations;
-    final totalFeasible = response.totalFeasible;
 
     return Column(
       key: const ValueKey('rec_results'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHeading(
-          title: 'Feasible meals',
-          trailing: '$totalFeasible feasible',
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'Ranked deterministically by lowest additional cost, then fewest missing ingredients.',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 13),
-        ),
-        const SizedBox(height: 14),
         ScrollIndexList(
           key: ObjectKey(response),
           pageSize: 5,
-          maxHeight: (MediaQuery.sizeOf(context).height * 0.65).clamp(
+          maxHeight: (MediaQuery.sizeOf(context).height * 0.52).clamp(
             260,
             1000,
           ),
-          spacing: 14,
+          spacing: 8,
           children: [
             for (var index = 0; index < meals.length; index++)
               MealCard(
