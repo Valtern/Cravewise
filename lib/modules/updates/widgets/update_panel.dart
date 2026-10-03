@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../../../shared/theme/app_theme.dart';
@@ -41,7 +42,7 @@ class UpdatePanel extends ConsumerWidget {
               const SizedBox(height: 12),
               TweenAnimationBuilder<double>(
                 tween: Tween(end: state.progress ?? 0),
-                duration: const Duration(milliseconds: 180),
+                duration: AppMotion.duration(context, 180),
                 builder: (_, value, _) => LinearProgressIndicator(
                   value: state.progress == null ? null : value,
                 ),

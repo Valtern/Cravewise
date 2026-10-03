@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/routing/app_routes.dart';
@@ -144,7 +145,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                           );
                         },
                   child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 180),
+                    duration: AppMotion.duration(context, 180),
                     child: Text(
                       _busy ? 'Please wait…' : 'Save name',
                       key: ValueKey(_busy),
@@ -152,7 +153,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   ),
                 ),
                 AnimatedSize(
-                  duration: const Duration(milliseconds: 180),
+                  duration: AppMotion.duration(context, 180),
                   child: _feedback == null
                       ? const SizedBox.shrink()
                       : Padding(

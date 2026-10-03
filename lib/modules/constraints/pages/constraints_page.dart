@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../shared/layouts/app_scaffold.dart';
@@ -45,7 +46,7 @@ class ConstraintsPage extends ConsumerWidget {
                   ),
                   const SizedBox(width: 8),
                   AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 200),
+                    duration: AppMotion.duration(context, 200),
                     child: Text(
                       'NT\$${constraints.budget}',
                       key: ValueKey(constraints.budget),

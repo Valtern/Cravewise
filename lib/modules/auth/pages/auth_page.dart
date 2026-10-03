@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/routing/app_routes.dart';
@@ -60,7 +61,12 @@ class _AuthPageState extends ConsumerState<AuthPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: GrainBackground(
+    body: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.3, end: 1),
+      duration: AppMotion.duration(context, 380),
+      curve: Curves.easeOutCubic,
+      builder: (context, progress, child) =>
+          GrainBackground(entrance: progress, child: child!),
       child: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
@@ -216,7 +222,7 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                               },
                             ),
                             AnimatedSize(
-                              duration: const Duration(milliseconds: 180),
+                              duration: AppMotion.duration(context, 180),
                               child: _error == null
                                   ? const SizedBox.shrink()
                                   : Padding(
@@ -243,7 +249,7 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                               key: const ValueKey('auth_submit'),
                               onPressed: _busy ? null : _submit,
                               child: AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 180),
+                                duration: AppMotion.duration(context, 180),
                                 child: _busy
                                     ? const SizedBox(
                                         key: ValueKey('auth_busy'),

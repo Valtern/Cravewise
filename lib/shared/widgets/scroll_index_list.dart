@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../theme/app_motion.dart';
 import 'package:flutter/rendering.dart';
 
 import '../theme/app_theme.dart';
@@ -116,7 +117,7 @@ class _ScrollIndexListState extends State<ScrollIndexList> {
     ).clamp(0.0, _scroll.position.maxScrollExtent);
     _scroll.animateTo(
       offset,
-      duration: const Duration(milliseconds: 320),
+      duration: AppMotion.duration(context, 320),
       curve: Curves.easeInOutCubic,
     );
   }
@@ -209,7 +210,7 @@ class _ScrollIndexListState extends State<ScrollIndexList> {
                     Semantics(
                       selected: pages[i] == _page,
                       child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
+                        duration: AppMotion.duration(context, 180),
                         decoration: BoxDecoration(
                           color: pages[i] == _page
                               ? AppPalette.gold
