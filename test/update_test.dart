@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cravewise/modules/updates/models/app_release.dart';
@@ -73,6 +74,28 @@ Future<void> checked(UpdateController controller) async {
 }
 
 void main() {
+  test('decodes GitHub raw manifest served as text/plain', () async {
+    final dio = Dio()
+      ..httpClientAdapter = MockHttpClientAdapter((options) async {
+        expect(options.headers['Authorization'], isNull);
+        return ResponseBody.fromString(
+          jsonEncode(releaseData()),
+          200,
+          headers: {
+            Headers.contentTypeHeader: ['text/plain; charset=utf-8'],
+          },
+        );
+      });
+    final release = await UpdateService(dio: dio).check();
+    expect(release.versionCode, 3);
+  });
+  test('rejects a manifest whose JSON root is not an object', () async {
+    final dio = Dio()
+      ..httpClientAdapter = MockHttpClientAdapter(
+        (_) async => ResponseBody.fromString('[]', 200),
+      );
+    await expectLater(UpdateService(dio: dio).check(), throwsFormatException);
+  });
   test(
     'public manifest request has no account credentials and fails safely offline',
     () async {
