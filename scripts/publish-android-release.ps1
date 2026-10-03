@@ -23,6 +23,7 @@ function Invoke-ReleaseGitHub([string[]]$Arguments, [switch]$PublicRepo) {
         $env:GH_DEBUG = ''
         if ($PublicRepo) {
             if (-not $env:CRAVEWISE_RELEASE_TOKEN) { throw 'Supply the repository-limited CRAVEWISE_RELEASE_TOKEN.' }
+            if (-not $env:CRAVEWISE_RELEASE_TOKEN.StartsWith('github_pat_')) { throw 'Use a fine-grained release repository token.' }
             $env:GH_TOKEN = $env:CRAVEWISE_RELEASE_TOKEN
         }
         $result = & $GitHubCli @Arguments 2>&1
@@ -45,6 +46,23 @@ function Get-PublicManifest {
     $data = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($file.content)) | ConvertFrom-Json
     return @{ Sha = $file.sha; Data = $data }
 }
+function Test-ReleaseRepositoryAccess {
+    if (-not $env:CRAVEWISE_RELEASE_TOKEN) { return }
+    $readme = Invoke-ReleaseGitHub -PublicRepo -Arguments @('api', "repos/$releaseRepo/contents/README.md?ref=main") | ConvertFrom-Json
+    # Recreating an existing blob proves Contents write without changing files, refs or releases.
+    $request = Join-Path ([IO.Path]::GetTempPath()) ('cravewise-access-' + [guid]::NewGuid() + '.json')
+    try {
+        @{content = $readme.content; encoding = 'base64'} | ConvertTo-Json | Set-Content -LiteralPath $request -Encoding utf8
+        $blob = Invoke-ReleaseGitHub -PublicRepo -Arguments @('api', '--method', 'POST', "repos/$releaseRepo/git/blobs", '--input', $request, '--jq', '.sha')
+        if ($blob.Trim() -cne $readme.sha) { throw 'Release repository write verification failed.' }
+        $sourceAccess = Invoke-WebRequest 'https://api.github.com/repos/Valtern/Cravewise' -Headers @{
+            Authorization = "Bearer $env:CRAVEWISE_RELEASE_TOKEN"
+            Accept = 'application/vnd.github+json'
+        } -SkipHttpErrorCheck
+        if ([int]$sourceAccess.StatusCode -ne 404) { throw 'Limit the publishing token to only the public release repository.' }
+        Write-Output 'Release token: public Contents write verified; private source access denied.'
+    } finally { Remove-Item -LiteralPath $request -Force -ErrorAction SilentlyContinue }
+}
 Push-Location $repo
 try {
     if (git status --porcelain) { throw 'Commit all source changes before publishing.' }
@@ -56,6 +74,7 @@ try {
     $health = Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/health'
     $schema = Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/openapi.json'
     Assert-AndroidReleaseBackend $health $schema
+    Test-ReleaseRepositoryAccess
     # Verify-only runs can check the current version without creating a throwaway public version.
     $previous = Get-PublicManifest
     Assert-AndroidReleaseCode $versionCode $previous.Data -VerifyOnly:$VerifyOnly

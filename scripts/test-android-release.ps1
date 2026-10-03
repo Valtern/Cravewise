@@ -63,8 +63,8 @@ try {
     Set-Content -LiteralPath "$fixture/pubspec.yaml" -Value 'version: 0.2.2+4'
     $testApk = Join-Path $fixture 'build/app/outputs/flutter-apk/app-release.apk'
     [IO.File]::WriteAllText($testApk, 'test APK fixture')
-    $mockState = @{Digest = (Get-FileHash $testApk -Algorithm SHA256).Hash.ToLowerInvariant(); Writes = @(); CorruptUpload = $false; Manifest = $null}
-    $env:GH_TOKEN = 'test-source-credential'; $env:CRAVEWISE_RELEASE_TOKEN = 'test-public-credential'; $env:GITHUB_ACTIONS = 'true'
+    $mockState = @{Digest = (Get-FileHash $testApk -Algorithm SHA256).Hash.ToLowerInvariant(); Writes = @(); CorruptUpload = $false; Manifest = $null; SourceStatus = 404}
+    $env:GH_TOKEN = 'test-source-credential'; $env:CRAVEWISE_RELEASE_TOKEN = 'github_pat_test_fixture'; $env:GITHUB_ACTIONS = 'true'
     function git { if ($args[0] -eq 'rev-parse') { return $head }; $global:LASTEXITCODE = 0 }
     function Mock-Flutter { $global:LASTEXITCODE = 0; return 'build complete' }
     function aapt.exe { $global:LASTEXITCODE = 0; return $badging }
@@ -81,13 +81,16 @@ try {
         if ($args[0] -like '*/openapi.json') { return $schema }
         return $mockState.Manifest
     }
+    function Invoke-WebRequest { return @{StatusCode = $mockState.SourceStatus} }
     function Mock-GitHub {
         $global:LASTEXITCODE = 0
         $cmd = $args -join ' '
         $source = $cmd -match 'repos/Valtern/Cravewise/'
-        if ($env:GH_TOKEN -cne $(if ($source) { 'test-source-credential' } else { 'test-public-credential' })) { throw 'Incorrect credential route.' }
+        if ($env:GH_TOKEN -cne $(if ($source) { 'test-source-credential' } else { 'github_pat_test_fixture' })) { throw 'Incorrect credential route.' }
         if ($cmd -match '/commits/main') { return $head }
         if ($cmd -match '/actions/runs') { return (@{workflow_runs = @($run)} | ConvertTo-Json -Depth 6) }
+        if ($cmd -match 'contents/README.md') { return (@{sha = 'readme'; content = 'UmVhZG1l'} | ConvertTo-Json) }
+        if ($cmd -match '/git/blobs') { return 'readme' }
         if ($cmd -match '--method PUT') {
             $mockState.Writes += 'manifest'
             $request = Get-Content $args[([array]::IndexOf($args, '--input') + 1)] -Raw | ConvertFrom-Json
@@ -119,6 +122,14 @@ try {
         & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check'
     } -Reject
     if (($mockState.Writes -join ',') -cne 'draft') { throw 'Corrupt upload reached public release/manifest.' }
+    $env:CRAVEWISE_RELEASE_TOKEN = 'ghp_test_fixture'
+    Test-ReleaseCase 'classic publishing credential rejected' {
+        & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check' -VerifyOnly
+    } -Reject
+    $env:CRAVEWISE_RELEASE_TOKEN = 'github_pat_test_fixture'; $mockState.SourceStatus = 200
+    Test-ReleaseCase 'publishing credential with private source access rejected' {
+        & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check' -VerifyOnly
+    } -Reject
 } finally {
     $env:GH_TOKEN = $savedSource; $env:CRAVEWISE_RELEASE_TOKEN = $savedPublic; $env:GITHUB_ACTIONS = $savedActions
     # Only the exact directory created above is removed.
