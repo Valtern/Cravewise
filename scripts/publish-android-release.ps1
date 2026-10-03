@@ -123,7 +123,12 @@ try {
     $null = Invoke-ReleaseGitHub -PublicRepo -Arguments @('release', 'create', "v$version", $releaseApk, $checksum,
         '--repo', $releaseRepo, '--title', "CraveWise $version", '--notes-file', $notesPath, '--draft')
     # GitHub must report the same uploaded digest before the release or update pointer becomes public.
-    $draft = Invoke-ReleaseGitHub -PublicRepo -Arguments @('api', "repos/$releaseRepo/releases/tags/v$version") | ConvertFrom-Json
+    # Tag lookup returns only published releases; drafts must be found in the authenticated list.
+    $drafts = @(Invoke-ReleaseGitHub -PublicRepo -Arguments @('api', "repos/$releaseRepo/releases?per_page=100") | ConvertFrom-Json | Where-Object {
+        $_.tag_name -ceq "v$version" -and $_.draft
+    })
+    if ($drafts.Count -ne 1) { throw 'Could not identify the uploaded draft release.' }
+    $draft = $drafts[0]
     $asset = @($draft.assets | Where-Object { $_.name -ceq $name })
     if ($asset.Count -ne 1 -or $asset[0].digest -cne "sha256:$hash" -or $asset[0].size -ne (Get-Item $releaseApk).Length) {
         throw 'Uploaded APK digest/size does not match. Leave the draft for inspection.'
