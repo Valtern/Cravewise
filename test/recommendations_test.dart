@@ -179,7 +179,7 @@ void main() {
       expect(find.text('Feasible meals'), findsOneWidget);
       expect(find.text('Rice egg congee'), findsOneWidget);
       expect(find.text('1 feasible'), findsOneWidget);
-      expect(find.text('+NT\$1.44 est.'), findsOneWidget);
+      expect(find.text('NT\$1.44 additional'), findsOneWidget);
       expect(find.text('35 min'), findsOneWidget);
     });
 

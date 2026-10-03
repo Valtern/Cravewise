@@ -36,7 +36,7 @@ class _PantryPageState extends ConsumerState<PantryPage> {
     return AppScaffold(
       currentRoute: AppRoutes.pantry,
       eyebrow: 'Step 01 / Pantry',
-      title: 'Start with your pantry.',
+      title: 'Your ingredients',
       subtitle: 'Choose what you already have. You can change this anytime.',
       children: [
         TextField(
@@ -56,24 +56,22 @@ class _PantryPageState extends ConsumerState<PantryPage> {
           ),
           onChanged: (value) => setState(() => _query = value.trim()),
         ),
-        const SizedBox(height: 27),
+        const SizedBox(height: 16),
         SectionHeading(
           title: 'On your shelf',
           trailing: '${selected.length} selected',
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 6),
         AnimatedSize(
           duration: const Duration(milliseconds: 250),
           curve: Curves.easeInOut,
-          child: AppPanel(
-            child: SelectedPantryChips(
-              selected: selected,
-              catalog: catalogAsync.valueOrNull ?? const [],
-              onDeleted: ref.read(pantryProvider.notifier).remove,
-            ),
+          child: SelectedPantryChips(
+            selected: selected,
+            catalog: catalogAsync.valueOrNull ?? const [],
+            onDeleted: ref.read(pantryProvider.notifier).remove,
           ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 16),
         const SectionHeading(title: 'Canonical ingredients'),
         const SizedBox(height: 12),
         AnimatedSwitcher(
@@ -143,8 +141,8 @@ class _PantryPageState extends ConsumerState<PantryPage> {
               return AppPanel(
                 key: ValueKey('pantry_data_${matches.length}'),
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 6,
+                  horizontal: 10,
+                  vertical: 0,
                 ),
                 child: matches.isEmpty
                     ? Padding(
@@ -159,8 +157,8 @@ class _PantryPageState extends ConsumerState<PantryPage> {
                     : ScrollIndexList(
                         key: ValueKey(queryLower),
                         pageSize: 15,
-                        maxHeight: (MediaQuery.sizeOf(context).height * 0.6)
-                            .clamp(240, 780),
+                        maxHeight: (MediaQuery.sizeOf(context).height * 0.34)
+                            .clamp(200, 400),
                         children: [
                           for (var index = 0; index < matches.length; index++)
                             Column(
@@ -195,7 +193,7 @@ class _PantryPageState extends ConsumerState<PantryPage> {
         ),
         const SizedBox(height: 12),
         Text(
-          'Your selection stays in memory while navigating the app.',
+          'Your setup is saved to your account after changes.',
           style: Theme.of(
             context,
           ).textTheme.bodyMedium?.copyWith(color: AppPalette.muted),

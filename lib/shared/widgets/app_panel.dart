@@ -6,7 +6,7 @@ class AppPanel extends StatelessWidget {
   const AppPanel({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(20),
+    this.padding = const EdgeInsets.all(14),
     this.color,
   });
 
@@ -20,7 +20,7 @@ class AppPanel extends StatelessWidget {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: color ?? AppPalette.paper,
+        color: color ?? AppPalette.paper.withValues(alpha: 0.94),
         border: Border.all(color: AppPalette.line),
         borderRadius: BorderRadius.circular(6),
       ),

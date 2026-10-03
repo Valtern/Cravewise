@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../../core/routing/app_routes.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/grain_background.dart';
@@ -8,18 +7,19 @@ import '../../auth/providers/auth_provider.dart';
 
 class WelcomePage extends ConsumerWidget {
   const WelcomePage({super.key});
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notice = ref.watch(authProvider).notice;
-    return Scaffold(
-      body: GrainBackground(
-        child: SafeArea(
-          child: Center(
+    return GrainBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: Align(
+            alignment: const Alignment(0, -0.25),
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(28),
+              padding: const EdgeInsets.symmetric(horizontal: 34, vertical: 32),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 500),
+                constraints: const BoxConstraints(maxWidth: 330),
                 child: TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0, end: 1),
                   duration: const Duration(milliseconds: 260),
@@ -31,85 +31,78 @@ class WelcomePage extends ConsumerWidget {
                     ),
                   ),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        'CRAVEWISE  /  EAT WELL, WASTE LESS',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      const Icon(Icons.spa, size: 48, color: AppPalette.olive),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'CRAVEWISE',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 28,
+                          letterSpacing: 3,
+                          fontWeight: FontWeight.w700,
                           color: AppPalette.olive,
-                          letterSpacing: 1.5,
                         ),
                       ),
-                      const SizedBox(height: 32),
-                      Container(
-                        width: 112,
-                        height: 112,
-                        decoration: BoxDecoration(
-                          color: AppPalette.gold,
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                        child: const Icon(
-                          Icons.spa_outlined,
-                          size: 65,
-                          color: AppPalette.charcoal,
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Good Food\nStarts with What You Have',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 17,
+                          height: 1.2,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 34),
-                      Text(
-                        'Good food starts with what you have.',
-                        style: Theme.of(context).textTheme.displayLarge,
-                      ),
-                      const SizedBox(height: 20),
-                      Text(
-                        'Make more of your pantry. Set your budget and food needs, then explore simple meal ideas made for your day.',
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      const SizedBox(height: 18),
+                      const Text(
+                        'Turn your ingredients into delicious meals. Save money, waste less, and eat better.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 1.45,
                           color: AppPalette.muted,
                         ),
                       ),
-                      const SizedBox(height: 24),
-                      for (final benefit in [
-                        'Make the most of your ingredients',
-                        'Find meals within your budget',
-                        'Keep everyday cooking practical',
-                      ])
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.grass_outlined,
-                                size: 18,
-                                color: AppPalette.olive,
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(child: Text(benefit)),
-                            ],
-                          ),
-                        ),
+                      const SizedBox(height: 26),
+                      const _Benefit(
+                        Icons.restaurant,
+                        'Make the most\nof your ingredients',
+                      ),
+                      const _Benefit(
+                        Icons.eco,
+                        'Discover affordable\nmeal options',
+                      ),
+                      const _Benefit(
+                        Icons.rice_bowl,
+                        'Simple, practical meals\nfor everyday life',
+                      ),
                       if (notice != null)
                         Padding(
-                          padding: const EdgeInsets.only(top: 12),
+                          padding: const EdgeInsets.only(top: 10),
                           child: Text(notice),
                         ),
-                      const SizedBox(height: 24),
-                      FilledButton.icon(
+                      const SizedBox(height: 20),
+                      FilledButton(
                         onPressed: () => Navigator.pushReplacementNamed(
                           context,
                           AppRoutes.signup,
                         ),
-                        icon: const Icon(Icons.arrow_forward),
-                        label: const Text('Get started'),
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('Get started'),
+                            SizedBox(width: 16),
+                            Icon(Icons.arrow_forward, size: 18),
+                          ],
+                        ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       OutlinedButton(
                         onPressed: () =>
                             Navigator.pushNamed(context, AppRoutes.login),
                         child: const Text('Sign in'),
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        'A little inspiration for every ingredient.',
-                        style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],
                   ),
@@ -121,4 +114,31 @@ class WelcomePage extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _Benefit extends StatelessWidget {
+  const _Benefit(this.icon, this.text);
+  final IconData icon;
+  final String text;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Row(
+      children: [
+        Container(
+          width: 42,
+          height: 42,
+          decoration: const BoxDecoration(
+            color: Color(0xFFEED398),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, size: 24, color: AppPalette.olive),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Text(text, style: const TextStyle(fontSize: 13, height: 1.4)),
+        ),
+      ],
+    ),
+  );
 }

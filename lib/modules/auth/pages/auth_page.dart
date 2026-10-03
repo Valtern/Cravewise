@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/routing/app_routes.dart';
-import '../../../shared/widgets/app_panel.dart';
+import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/grain_background.dart';
 import '../providers/auth_provider.dart';
 import '../services/auth_service.dart';
@@ -62,39 +62,42 @@ class _AuthPageState extends ConsumerState<AuthPage> {
   Widget build(BuildContext context) => Scaffold(
     body: GrainBackground(
       child: SafeArea(
-        child: Center(
+        child: Align(
+          alignment: Alignment.topCenter,
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.fromLTRB(26, 54, 26, 32),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 460),
+              constraints: const BoxConstraints(maxWidth: 360),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  TextButton.icon(
+                  IconButton(
+                    tooltip: 'Back to welcome',
                     onPressed: _busy
                         ? null
                         : () => Navigator.pushReplacementNamed(
                             context,
                             AppRoutes.welcome,
                           ),
-                    icon: const Icon(Icons.arrow_back, size: 18),
-                    label: const Text('CraveWise'),
+                    icon: const Icon(Icons.chevron_left, size: 24),
                   ),
                   const SizedBox(height: 28),
                   Text(
-                    widget.register
-                        ? 'Grow your everyday menu.'
-                        : 'Welcome back.',
+                    widget.register ? 'Create your account' : 'Welcome back',
                     style: Theme.of(context).textTheme.headlineLarge,
                   ),
                   const SizedBox(height: 10),
                   Text(
                     widget.register
-                        ? 'A private account for practical meals.'
-                        : 'Your next meal starts here.',
+                        ? 'Join CraveWise and start making the most of your ingredients.'
+                        : 'Sign in to continue your CraveWise journey.',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyLarge?.copyWith(color: AppPalette.muted),
                   ),
                   const SizedBox(height: 24),
-                  AppPanel(
+                  Padding(
+                    padding: EdgeInsets.zero,
                     child: Form(
                       key: _form,
                       child: AutofillGroup(
@@ -102,6 +105,11 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             if (widget.register) ...[
+                              const Text(
+                                'Name',
+                                style: TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                              const SizedBox(height: 6),
                               TextFormField(
                                 key: const ValueKey('auth_name'),
                                 controller: _name,
@@ -111,7 +119,11 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                                 autofillHints: const [AutofillHints.name],
                                 textInputAction: TextInputAction.next,
                                 decoration: const InputDecoration(
-                                  labelText: 'Name',
+                                  hintText: 'Your name',
+                                  prefixIcon: Icon(
+                                    Icons.person_outline,
+                                    size: 19,
+                                  ),
                                   counterText: '',
                                 ),
                                 validator: (value) =>
@@ -119,8 +131,13 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                                     ? 'Enter your name.'
                                     : null,
                               ),
-                              const SizedBox(height: 18),
+                              const SizedBox(height: 22),
                             ],
+                            const Text(
+                              'Email',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            const SizedBox(height: 6),
                             TextFormField(
                               key: const ValueKey('auth_email'),
                               controller: _email,
@@ -130,7 +147,8 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                               autofillHints: const [AutofillHints.email],
                               textInputAction: TextInputAction.next,
                               decoration: const InputDecoration(
-                                labelText: 'Email',
+                                hintText: 'you@example.com',
+                                prefixIcon: Icon(Icons.mail_outline, size: 19),
                               ),
                               validator: (value) =>
                                   value == null ||
@@ -140,7 +158,12 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                                   ? 'Enter a valid email.'
                                   : null,
                             ),
-                            const SizedBox(height: 18),
+                            const SizedBox(height: 22),
+                            const Text(
+                              'Password',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            const SizedBox(height: 6),
                             TextFormField(
                               key: const ValueKey('auth_password'),
                               controller: _password,
@@ -155,7 +178,13 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                                     : AutofillHints.password,
                               ],
                               decoration: InputDecoration(
-                                labelText: 'Password',
+                                hintText: widget.register
+                                    ? 'Create a password'
+                                    : 'Enter your password',
+                                prefixIcon: const Icon(
+                                  Icons.lock_outline,
+                                  size: 19,
+                                ),
                                 counterText: '',
                                 helperText: widget.register
                                     ? 'At least 12 characters.'
@@ -205,8 +234,12 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                                       ),
                                     ),
                             ),
-                            const SizedBox(height: 24),
+                            const SizedBox(height: 30),
                             FilledButton(
+                              style: FilledButton.styleFrom(
+                                backgroundColor: AppPalette.olive,
+                                foregroundColor: AppPalette.paper,
+                              ),
                               key: const ValueKey('auth_submit'),
                               onPressed: _busy ? null : _submit,
                               child: AnimatedSwitcher(
@@ -234,23 +267,48 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Center(
-                    child: TextButton(
-                      onPressed: _busy
-                          ? null
-                          : () => Navigator.pushReplacementNamed(
-                              context,
-                              widget.register
-                                  ? AppRoutes.login
-                                  : AppRoutes.signup,
-                            ),
-                      child: Text(
-                        widget.register
-                            ? 'Already have an account? Sign in'
-                            : 'Create a new account',
+                  if (!widget.register) ...[
+                    const Row(
+                      children: [
+                        Expanded(child: Divider()),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16),
+                          child: Text('or'),
+                        ),
+                        Expanded(child: Divider()),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        onPressed: _busy
+                            ? null
+                            : () => Navigator.pushReplacementNamed(
+                                context,
+                                AppRoutes.signup,
+                              ),
+                        child: const Text('Create a new account'),
                       ),
                     ),
-                  ),
+                  ] else
+                    Center(
+                      child: TextButton(
+                        onPressed: _busy
+                            ? null
+                            : () => Navigator.pushReplacementNamed(
+                                context,
+                                widget.register
+                                    ? AppRoutes.login
+                                    : AppRoutes.signup,
+                              ),
+                        child: Text(
+                          widget.register
+                              ? 'Already have an account? Sign in'
+                              : 'Create a new account',
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),

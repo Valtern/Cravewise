@@ -19,6 +19,8 @@ final pantryProvider = StateNotifierProvider<PantryController, Set<String>>(
 class PantryController extends StateNotifier<Set<String>> {
   PantryController([Set<String>? initial]) : super(initial ?? const <String>{});
 
+  void restore(Set<String> pantry) => state = Set.unmodifiable(pantry);
+
   void toggle(String canonicalName) {
     final next = {...state};
     if (!next.add(canonicalName)) {

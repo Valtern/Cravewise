@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/routing/app_routes.dart';
 import 'modules/auth/pages/bootstrap_page.dart';
 import 'modules/auth/providers/auth_provider.dart';
+import 'modules/updates/providers/update_provider.dart';
 import 'shared/theme/app_theme.dart';
 
 void main() {
@@ -11,11 +12,38 @@ void main() {
   runApp(const ProviderScope(child: CraveWiseApp()));
 }
 
-class CraveWiseApp extends ConsumerWidget {
+class CraveWiseApp extends ConsumerStatefulWidget {
   const CraveWiseApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CraveWiseApp> createState() => _CraveWiseAppState();
+}
+
+class _CraveWiseAppState extends ConsumerState<CraveWiseApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused) {
+      ref.read(authProvider.notifier).flushPreferences();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.watch(updateProvider);
     final auth = ref.watch(authProvider);
     final Widget app;
     if (auth.bootstrapping || auth.bootstrapError != null) {

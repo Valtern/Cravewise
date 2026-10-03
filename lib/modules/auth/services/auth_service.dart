@@ -24,10 +24,15 @@ class AuthService {
   String? _refresh;
   Future<Customer>? _refreshing;
   bool _signingOut = false;
+  int _generation = 0;
+  Future<void> _storageOperation = Future<void>.value();
 
   Future<Customer?> bootstrap() async {
+    final generation = _generation;
     try {
-      _refresh = await _store.read();
+      final saved = await _store.read();
+      if (generation != _generation) return null;
+      _refresh = saved;
     } catch (_) {
       throw const AuthFailure(
         'Could not read your secure session. Please retry.',
@@ -48,6 +53,7 @@ class AuthService {
     required String password,
     String? name,
   }) async {
+    final generation = _generation;
     final data = await _request(
       name == null ? '/login' : '/register',
       data: {
@@ -56,16 +62,21 @@ class AuthService {
         if (name != null) 'name': name.trim(),
       },
     );
-    return _save(data);
+    return _save(data, generation);
   }
 
-  Future<Customer> _save(Map<String, dynamic> data) async {
+  Future<Customer> _save(Map<String, dynamic> data, int generation) async {
     final customer = Customer.fromJson(
       data['customer'] as Map<String, dynamic>,
     );
     final refresh = data['refresh_token'] as String;
+    if (generation != _generation) {
+      throw const AuthFailure('Session restoration was cancelled.');
+    }
     try {
-      await _store.write(refresh);
+      await _serializeStorage(() async {
+        if (generation == _generation) await _store.write(refresh);
+      });
     } catch (_) {
       // Do not keep a newly issued session after persistence fails.
       try {
@@ -76,6 +87,9 @@ class AuthService {
       throw const AuthFailure(
         'Could not save your session securely. Please retry.',
       );
+    }
+    if (generation != _generation) {
+      throw const AuthFailure('Session restoration was cancelled.');
     }
     _access = data['access_token'] as String;
     _refresh = refresh;
@@ -88,6 +102,7 @@ class AuthService {
     }
     // Account requests share one rotation, avoiding refresh-token replay races.
     if (_refreshing != null) return _refreshing!;
+    final generation = _generation;
     final pending = () async {
       if (_refresh == null) {
         throw const AuthFailure('Please sign in again.', expired: true);
@@ -96,7 +111,7 @@ class AuthService {
         '/refresh',
         data: {'refresh_token': _refresh},
       );
-      return _save(data);
+      return _save(data, generation);
     }();
     _refreshing = pending;
     return pending.whenComplete(() => _refreshing = null);
@@ -112,21 +127,24 @@ class AuthService {
   Future<Map<String, dynamic>> _accountRequest(
     String method, {
     Map<String, dynamic>? data,
+    String path = '/me',
   }) async {
     if (_signingOut) throw const AuthFailure('Sign out is in progress.');
     try {
-      return await _request(
-        '/me',
-        method: method,
-        data: data,
-        authorized: true,
-      );
+      return await _request(path, method: method, data: data, authorized: true);
     } on AuthFailure catch (error) {
       if (!error.expired) rethrow;
       await _rotate();
       if (_signingOut) throw const AuthFailure('Sign out is in progress.');
-      return _request('/me', method: method, data: data, authorized: true);
+      return _request(path, method: method, data: data, authorized: true);
     }
+  }
+
+  Future<Map<String, dynamic>> loadPreferences() =>
+      _accountRequest('GET', path: '/preferences');
+
+  Future<void> savePreferences(Map<String, dynamic> data) async {
+    await _accountRequest('PUT', path: '/preferences', data: data);
   }
 
   Future<bool> logout() async {
@@ -154,15 +172,22 @@ class AuthService {
   }
 
   Future<void> clear() async {
+    _generation++;
     _access = null;
     _refresh = null;
     try {
-      await _store.clear();
+      await _serializeStorage(_store.clear);
     } catch (_) {
       throw const AuthFailure(
         'Could not remove the saved session. Please retry logout.',
       );
     }
+  }
+
+  Future<void> _serializeStorage(Future<void> Function() operation) {
+    final pending = _storageOperation.then((_) => operation());
+    _storageOperation = pending.catchError((_) {});
+    return pending;
   }
 
   Future<Map<String, dynamic>> _request(
@@ -213,7 +238,17 @@ class AuthService {
           'An account with this email already exists. Please sign in.',
         );
       }
+      if (path == '/preferences' && status == 404) {
+        throw const AuthFailure(
+          'Saved preferences are not available from the current service version yet.',
+        );
+      }
       if (status == 422) {
+        if (path == '/preferences') {
+          throw const AuthFailure(
+            'Please check your pantry, budget and food restrictions.',
+          );
+        }
         throw const AuthFailure(
           'Please check your name, email and password. Passwords need at least 12 characters.',
         );

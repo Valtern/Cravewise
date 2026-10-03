@@ -37,38 +37,47 @@ void main() {
   });
 
   group('ConstraintsPage widget', () {
-    testWidgets('renders TWD budget, quick presets, and canonical restriction chips',
-        (tester) async {
-      tester.view.physicalSize = const Size(500, 1000);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+    testWidgets(
+      'renders TWD budget, quick presets, and canonical restriction chips',
+      (tester) async {
+        tester.view.physicalSize = const Size(500, 1000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.light,
-          home: const ProviderScope(child: ConstraintsPage()),
-        ),
-      );
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light,
+            home: const ProviderScope(child: ConstraintsPage()),
+          ),
+        );
 
-      expect(find.text('Meal budget'), findsOneWidget);
-      expect(find.text('NT\$100'), findsWidgets);
-      expect(find.text('No pork'), findsOneWidget);
-      expect(find.text('Vegetarian'), findsOneWidget);
+        expect(find.text('Meal budget'), findsOneWidget);
+        expect(find.text('NT\$100'), findsWidgets);
+        expect(find.byType(DropdownButtonFormField<String>), findsOneWidget);
 
-      // Tap preset NT$0 (Pantry only)
-      await tester.tap(find.text('NT\$0 (Pantry only)'));
-      await tester.pumpAndSettle();
+        // Tap preset NT$0 (Pantry only)
+        await tester.tap(find.text('NT\$0'));
+        await tester.pumpAndSettle();
 
-      expect(find.byKey(const ValueKey<int>(0)), findsOneWidget);
-      expect(find.text('pantry only (zero additional spend)'), findsOneWidget);
+        expect(find.byKey(const ValueKey<int>(0)), findsOneWidget);
+        expect(
+          find.text('pantry only (zero additional spend)'),
+          findsOneWidget,
+        );
 
-      // Tap 'Vegetarian' restriction chip
-      await tester.ensureVisible(find.text('Vegetarian'));
-      await tester.tap(find.text('Vegetarian'));
-      await tester.pumpAndSettle();
+        // Tap 'Vegetarian' restriction chip
+        await tester.tap(find.byType(DropdownButtonFormField<String>));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Vegetarian'));
+        await tester.tap(find.text('Vegetarian').last);
+        await tester.pumpAndSettle();
 
-      expect(find.text('1 active'), findsOneWidget);
-    });
+        expect(
+          find.byKey(const ValueKey('restriction_vegetarian')),
+          findsOneWidget,
+        );
+      },
+    );
   });
 }

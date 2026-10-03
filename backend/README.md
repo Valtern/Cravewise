@@ -157,6 +157,20 @@ Verify that host against Neon's development branch before running the write comm
 
 Verify with `SELECT count(*) FROM recipes;` or `GET /api/v1/recipes?limit=100`: development currently returns exactly 100 summaries. Local and hosted checks confirmed 100 recipes, 74 ingredients, 74 prices, 576 ingredient links and 395 tag links. Phase 1 recommendations use these structured records without modifying them.
 
+## Customer meal preferences
+
+`GET /api/v1/auth/preferences` and `PUT /api/v1/auth/preferences` require the existing bearer session and share its rate limit. Responses are `Cache-Control: no-store`. PUT replaces exactly three fields:
+
+```json
+{"pantry": ["egg", "rice"], "budget": 300, "restrictions": ["pork"]}
+```
+
+Pantry names normalize/deduplicate/sort and must exist in the canonical ingredient catalog (maximum 200 entries). Budget is a strict integer from 0 to 1000 TWD. Restrictions use the same controlled keys as recommendation requests (maximum 20 entries). Unknown fields and invalid values return 422 without modifying storage. Missing records return empty pantry/restrictions and budget 100; malformed storage returns those safe defaults, and removed catalog names are omitted on load.
+
+Migration `0003_customer_preferences`, following `0002_customer_auth`, adds one `customer_preferences` row per customer: customer FK/primary key, pantry JSON, budget integer with range constraint, restriction JSON. Account locking serializes writes, including the first insert. Logout only revokes sessions; saved preferences remain. Recommendation calculations and calculated results are not stored or changed. Concurrent devices use the last successful complete record; no sync framework is added.
+
+Publish the migration before any Neon application. Deploy through approved main integration, passing CI, Railway Wait for CI and `alembic upgrade head`; do not upgrade the deployed database ahead of the code it runs.
+
 ## Railway development deployment
 
 The development API is deployed at [https://cravewise-api-development.up.railway.app](https://cravewise-api-development.up.railway.app/docs). Railway project `CraveWise`, environment `development`, service `cravewise-api` builds `Valtern/Cravewise` branch `main` with root directory `/backend` and the existing Dockerfile.
@@ -193,4 +207,4 @@ SQLAlchemy ORM queries remain structured/parameterized; ingredient names are eva
 
 Railway currently runs under a trial allowance (30 days or $5 credit); continued hosting requires reviewing the account plan before that allowance expires.
 
-Semantic retrieval, embeddings, pgvector, RAG and LLMs remain deferred. Next, evaluate Phase 1 against curated constraint scenarios and plan traceable real catalog/price data. Quantity-aware pantry inventory, unit conversion and persistent pantry state remain future work.
+Semantic retrieval, embeddings, pgvector, RAG and LLMs remain deferred. Next, evaluate Phase 1 against curated constraint scenarios and plan traceable real catalog/price data. Quantity-aware pantry inventory and unit conversion remain future work; pantry membership, budget and restrictions now have account-bound storage.

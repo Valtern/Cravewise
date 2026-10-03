@@ -303,8 +303,8 @@ void main() {
       final slider = tester.widget<Slider>(find.byType(Slider));
       expect(slider.max, 1000);
       expect(slider.divisions, 100);
-      await tester.ensureVisible(find.text('NT\$0 (Pantry only)'));
-      await tester.tap(find.text('NT\$0 (Pantry only)'));
+      await tester.ensureVisible(find.text('NT\$0'));
+      await tester.tap(find.text('NT\$0'));
       await tester.pumpAndSettle();
       expect(container.read(constraintsProvider).budget, 0);
       final preset = find.widgetWithText(ChoiceChip, 'NT\$1000');
@@ -381,7 +381,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(CookingInstructionsSheet), findsOneWidget);
         expect(find.text(meal.instructions), findsOneWidget);
-        expect(find.text('35 min · 2 servings'), findsOneWidget);
+        expect(
+          find.text('35 min · 2 servings · NT\$1.44 additional'),
+          findsOneWidget,
+        );
         expect(find.text('From your pantry'), findsOneWidget);
         expect(find.text('To pick up'), findsOneWidget);
         expect(launched, isNull); // Opening instructions never loads a video.

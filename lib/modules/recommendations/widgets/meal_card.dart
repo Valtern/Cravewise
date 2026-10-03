@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../models/recommendation_response.dart';
@@ -12,11 +11,9 @@ class MealCard extends StatefulWidget {
     required this.number,
     this.animationDelay = Duration.zero,
   });
-
   final MealRecommendation meal;
   final int number;
   final Duration animationDelay;
-
   @override
   State<MealCard> createState() => _MealCardState();
 }
@@ -26,7 +23,6 @@ class _MealCardState extends State<MealCard>
   bool _expandedDetails = false;
   late final AnimationController _entrance;
   late final Animation<double> _progress;
-
   @override
   void initState() {
     super.initState();
@@ -54,203 +50,108 @@ class _MealCardState extends State<MealCard>
   @override
   Widget build(BuildContext context) {
     final meal = widget.meal;
-    final isPantryCovered =
-        meal.missingIngredients.isEmpty || meal.additionalCostValue == 0.0;
-
     return AnimatedBuilder(
       animation: _progress,
-      builder: (context, child) {
-        final progress = _progress.value;
-        return Opacity(
-          opacity: progress,
-          child: Transform.translate(
-            offset: Offset(0, (1 - progress) * 14),
-            child: child,
-          ),
-        );
-      },
+      builder: (context, child) => Opacity(
+        opacity: _progress.value,
+        child: Transform.translate(
+          offset: Offset(0, (1 - _progress.value) * 10),
+          child: child,
+        ),
+      ),
       child: AppPanel(
+        padding: const EdgeInsets.fromLTRB(12, 10, 8, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppPalette.gold,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    widget.number.toString().padLeft(2, '0'),
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                ),
-                const SizedBox(width: 10),
                 Expanded(
-                  child: Wrap(
-                    spacing: 6,
-                    runSpacing: 4,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppPalette.olive.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          meal.cuisine,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: AppPalette.olive,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 12,
-                              ),
-                        ),
-                      ),
-                      // Diet labels are useful on cards; contains-* tags stay
-                      // in the backend response as filtering metadata.
-                      if (meal.tags.contains('vegetarian'))
-                        _TagChip(label: 'Vegetarian'),
-                      if (meal.tags.contains('vegan')) _TagChip(label: 'Vegan'),
-                    ],
+                  child: Text(
+                    meal.name,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-                const Icon(
-                  Icons.restaurant_menu,
-                  color: AppPalette.olive,
-                  size: 20,
+                IconButton(
+                  tooltip: 'Open ${meal.name}',
+                  onPressed: () => CookingInstructionsSheet.show(context, meal),
+                  icon: const Icon(Icons.chevron_right, size: 20),
+                  visualDensity: VisualDensity.compact,
                 ),
               ],
             ),
-            const SizedBox(height: 14),
-            Text(meal.name, style: Theme.of(context).textTheme.titleLarge),
-            if (meal.description.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(
-                meal.description,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ],
-            const SizedBox(height: 14),
-            const Divider(height: 1),
-            const SizedBox(height: 12),
             Wrap(
-              spacing: 16,
-              runSpacing: 8,
+              spacing: 12,
+              runSpacing: 4,
               children: [
+                _Detail(Icons.schedule_outlined, '${meal.prepMinutes} min'),
                 _Detail(
-                  icon: Icons.shopping_bag_outlined,
-                  label: isPantryCovered
-                      ? 'NT\$0.00 (pantry covered)'
-                      : '+${meal.formattedCost} est.',
-                  highlight: isPantryCovered,
+                  Icons.people_outline,
+                  '${meal.servings} ${meal.servings == 1 ? 'serving' : 'servings'}',
                 ),
                 _Detail(
-                  icon: Icons.schedule_outlined,
-                  label: '${meal.prepMinutes} min',
-                ),
-                _Detail(
-                  icon: Icons.people_outline,
-                  label:
-                      '${meal.servings} ${meal.servings == 1 ? 'serving' : 'servings'}',
+                  Icons.shopping_bag_outlined,
+                  '${meal.formattedCost} additional',
                 ),
               ],
             ),
-            const SizedBox(height: 12),
-            // Missing ingredients
-            if (meal.missingIngredients.isNotEmpty) ...[
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppPalette.parchment.withValues(alpha: 0.6),
-                  borderRadius: BorderRadius.circular(4),
-                  border: Border.all(color: AppPalette.line),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'To pick up (${meal.missingIngredients.length}):',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontSize: 13,
-                        color: AppPalette.charcoal,
-                      ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 4,
+              runSpacing: 4,
+              children: [
+                for (final item in [
+                  ...meal.coveredIngredients.map((e) => e.displayName),
+                  ...meal.missingIngredients.map((e) => e.displayName),
+                ].take(4))
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 3,
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      meal.missingIngredients
-                          .map(
-                            (m) =>
-                                '${m.displayName} (${m.quantity} ${m.unit} · ${m.formattedCost})',
-                          )
-                          .join(', '),
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppPalette.charcoal,
-                        fontSize: 13,
-                      ),
+                    decoration: BoxDecoration(
+                      color: AppPalette.gold.withValues(alpha: 0.17),
+                      borderRadius: BorderRadius.circular(4),
                     ),
-                  ],
-                ),
-              ),
-            ] else ...[
-              Row(
-                children: [
-                  const Icon(
-                    Icons.check_circle_outline,
-                    color: AppPalette.olive,
-                    size: 18,
+                    child: Text(item, style: const TextStyle(fontSize: 10)),
                   ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      '100% covered by your pantry!',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppPalette.olive,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
+              ],
+            ),
+            const SizedBox(height: 4),
+            if (meal.missingIngredients.isEmpty)
+              const Text(
+                '100% covered by your pantry!',
+                style: TextStyle(fontSize: 11, color: AppPalette.olive),
+              )
+            else
+              Text(
+                'To pick up (${meal.missingIngredients.length}): ${meal.missingIngredients.map((e) => '${e.displayName} · ${e.formattedCost}').join(', ')}',
+                style: const TextStyle(fontSize: 11, color: AppPalette.muted),
               ),
-            ],
-            // Covered ingredients progressive disclosure
             if (meal.coveredIngredients.isNotEmpty) ...[
-              const SizedBox(height: 8),
               InkWell(
                 onTap: () =>
                     setState(() => _expandedDetails = !_expandedDetails),
-                borderRadius: BorderRadius.circular(4),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Flexible(
+                      Expanded(
                         child: Text(
                           _expandedDetails
                               ? 'Hide pantry ingredients'
                               : 'Uses ${meal.coveredIngredients.length} from your pantry',
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: AppPalette.olive,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 13,
-                              ),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppPalette.olive,
+                          ),
                         ),
                       ),
                       Icon(
                         _expandedDetails
                             ? Icons.keyboard_arrow_up
                             : Icons.keyboard_arrow_down,
-                        color: AppPalette.olive,
-                        size: 18,
+                        size: 16,
                       ),
                     ],
                   ),
@@ -258,29 +159,37 @@ class _MealCardState extends State<MealCard>
               ),
               AnimatedSize(
                 duration: const Duration(milliseconds: 200),
-                curve: Curves.easeInOut,
                 child: _expandedDetails
                     ? Padding(
-                        padding: const EdgeInsets.only(top: 6),
+                        padding: const EdgeInsets.only(bottom: 6),
                         child: Text(
                           meal.coveredIngredients
                               .map(
-                                (c) =>
-                                    '${c.displayName} (${c.quantity} ${c.unit})',
+                                (e) =>
+                                    '${e.displayName} (${e.quantity} ${e.unit})',
                               )
                               .join(', '),
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(fontSize: 12, color: AppPalette.muted),
+                          style: const TextStyle(fontSize: 11),
                         ),
                       )
                     : const SizedBox.shrink(),
               ),
             ],
-            const SizedBox(height: 14),
-            OutlinedButton.icon(
-              onPressed: () => CookingInstructionsSheet.show(context, meal),
-              icon: const Icon(Icons.menu_book_outlined, size: 18),
-              label: const Text('Cooking Instructions'),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: const Size(0, 32),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                onPressed: () => CookingInstructionsSheet.show(context, meal),
+                icon: const Icon(Icons.menu_book_outlined, size: 16),
+                label: const Text(
+                  'Cooking Instructions',
+                  style: TextStyle(fontSize: 11),
+                ),
+              ),
             ),
           ],
         ),
@@ -289,61 +198,22 @@ class _MealCardState extends State<MealCard>
   }
 }
 
-class _TagChip extends StatelessWidget {
-  const _TagChip({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-      decoration: BoxDecoration(
-        color: AppPalette.gold.withValues(alpha: 0.25),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: AppPalette.charcoal,
-          fontWeight: FontWeight.w600,
-          fontSize: 11,
-        ),
-      ),
-    );
-  }
-}
-
 class _Detail extends StatelessWidget {
-  const _Detail({
-    required this.icon,
-    required this.label,
-    this.highlight = false,
-  });
-
+  const _Detail(this.icon, this.label);
   final IconData icon;
   final String label;
-  final bool highlight;
-
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          icon,
-          size: 16,
-          color: highlight ? AppPalette.olive : AppPalette.muted,
-        ),
-        const SizedBox(width: 5),
-        Text(
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, size: 13, color: AppPalette.amber),
+      const SizedBox(width: 4),
+      Flexible(
+        child: Text(
           label,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: highlight ? AppPalette.olive : AppPalette.charcoal,
-            fontWeight: highlight ? FontWeight.w700 : FontWeight.w500,
-          ),
+          style: const TextStyle(fontSize: 11, color: AppPalette.muted),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }

@@ -1,10 +1,14 @@
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from alembic.config import Config
 from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.orm import Session
 
 from alembic import command
 from app.core.config import get_settings
+from app.data.seed_catalog import load_catalog, seed_catalog
+from app.models.accounts import Customer, CustomerSession
 
 
 def test_initial_migration_creates_catalog_tables(tmp_path: Path, monkeypatch) -> None:
@@ -53,12 +57,86 @@ def test_auth_upgrade_downgrade_reupgrade_preserves_existing_catalog(tmp_path, m
         command.upgrade(config, "head")
         command.check(config)
         assert {"customers", "customer_sessions"} <= set(inspect(engine).get_table_names())
+        assert "customer_preferences" in inspect(engine).get_table_names()
+        command.downgrade(config, "0002_customer_auth")
+        assert "customer_preferences" not in inspect(engine).get_table_names()
+        assert "customers" in inspect(engine).get_table_names()
+        command.upgrade(config, "head")
+        command.check(config)
         command.downgrade(config, "0001_initial_catalog")
         assert "customers" not in inspect(engine).get_table_names()
         with engine.connect() as connection:
             assert connection.scalar(text("SELECT name FROM ingredients WHERE id = 1")) == "rice"
         command.upgrade(config, "head")
         command.check(config)
+    finally:
+        engine.dispose()
+        get_settings.cache_clear()
+
+
+def test_preference_migration_preserves_preexisting_accounts_and_catalog(tmp_path, monkeypatch):
+    backend_dir = Path(__file__).resolve().parents[1]
+    url = f"sqlite+pysqlite:///{(tmp_path / 'preferences-migration.db').as_posix()}"
+    monkeypatch.setenv("DATABASE_URL", url)
+    get_settings.cache_clear()
+    config = Config(str(backend_dir / "alembic.ini"))
+    engine = create_engine(url)
+    tables = (
+        "customers",
+        "customer_sessions",
+        "recipes",
+        "ingredients",
+        "ingredient_prices",
+        "recipe_ingredients",
+        "recipe_tags",
+    )
+
+    def snapshot():
+        with engine.connect() as connection:
+            return {
+                table: sorted(map(repr, connection.execute(text(f"SELECT * FROM {table}")).all()))
+                for table in tables
+            }
+
+    try:
+        command.upgrade(config, "0002_customer_auth")
+        with Session(engine) as db, db.begin():
+            seed_catalog(db, load_catalog())
+            customer = Customer(
+                name="Existing customer",
+                email="migration@example.com",
+                password_hash="test-only-hash",
+            )
+            db.add(customer)
+            db.flush()
+            now = datetime.now(UTC)
+            db.add(
+                CustomerSession(
+                    id="old-session",
+                    customer_id=customer.id,
+                    access_token_hash="a" * 64,
+                    refresh_token_hash="b" * 64,
+                    access_expires_at=now + timedelta(minutes=15),
+                    expires_at=now + timedelta(days=30),
+                )
+            )
+        before = snapshot()
+        for revision in (
+            "0003_customer_preferences",
+            "0002_customer_auth",
+            "0003_customer_preferences",
+        ):
+            if revision == "0002_customer_auth":
+                command.downgrade(config, revision)
+            else:
+                command.upgrade(config, revision)
+            assert snapshot() == before
+            assert ("customer_preferences" in inspect(engine).get_table_names()) == (
+                revision == "0003_customer_preferences"
+            )
+        command.check(config)
+        with engine.connect() as connection:
+            assert connection.scalar(text("SELECT count(*) FROM customer_preferences")) == 0
     finally:
         engine.dispose()
         get_settings.cache_clear()

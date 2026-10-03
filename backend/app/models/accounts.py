@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, func
+from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, Integer, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
@@ -36,3 +36,17 @@ class CustomerSession(Base):
     expires_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, index=True
     )
+
+
+class CustomerPreference(Base):
+    __tablename__ = "customer_preferences"
+    __table_args__ = (
+        CheckConstraint("budget >= 0 AND budget <= 1000", name="ck_preferences_budget"),
+    )
+
+    customer_id: Mapped[int] = mapped_column(
+        ForeignKey("customers.id", ondelete="CASCADE"), primary_key=True
+    )
+    pantry: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    budget: Mapped[int] = mapped_column(Integer, nullable=False)
+    restrictions: Mapped[list[str]] = mapped_column(JSON, nullable=False)

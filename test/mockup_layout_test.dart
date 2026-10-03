@@ -1,0 +1,153 @@
+import 'package:cravewise/core/network/api_client.dart';
+import 'package:cravewise/core/routing/app_routes.dart';
+import 'package:cravewise/main.dart';
+import 'package:cravewise/modules/auth/services/session_store.dart';
+import 'package:cravewise/shared/theme/app_theme.dart';
+import 'package:cravewise/shared/widgets/grain_background.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'test_helpers.dart';
+
+void main() {
+  for (final width in [320.0, 360.0, 390.0, 430.0]) {
+    testWidgets(
+      'all private pages share the mockup theme without overflow at $width',
+      (tester) async {
+        tester.view.physicalSize = Size(width, 844);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final dio = Dio()
+          ..httpClientAdapter = MockHttpClientAdapter((options) async {
+            if (options.path.endsWith('/preferences')) {
+              return MockHttpClientAdapter.jsonResponse({
+                'pantry': ['rice', 'egg'],
+                'budget': 300,
+                'restrictions': ['pork'],
+              });
+            }
+            if (options.path.endsWith('/ingredients')) {
+              return MockHttpClientAdapter.jsonResponse([
+                ...mockIngredientsJson,
+                for (var i = 0; i < 68; i++)
+                  {'id': 100 + i, 'name': 'ingredient $i'},
+              ]);
+            }
+            if (options.path.endsWith('/recommendations')) {
+              return MockHttpClientAdapter.jsonResponse({
+                ...mockRecommendationResponseJson,
+                'total_feasible': 18,
+                'recommendations': [
+                  for (var i = 0; i < 18; i++)
+                    {
+                      ...(mockRecommendationResponseJson['recommendations']
+                                  as List)
+                              .first
+                          as Map,
+                      'id': i + 1,
+                      'name': 'Rice meal $i',
+                      'instructions': '1. Rinse rice.\n2. Cook until tender.',
+                    },
+                ],
+              });
+            }
+            if (options.path.endsWith('/me')) {
+              return MockHttpClientAdapter.jsonResponse(mockCustomer);
+            }
+            return MockHttpClientAdapter.jsonResponse(mockSession);
+          });
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              dioProvider.overrideWithValue(dio),
+              sessionStoreProvider.overrideWithValue(
+                MemorySessionStore('saved'),
+              ),
+            ],
+            child: const CraveWiseApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        for (final text in [
+          'My pantry',
+          'Set your needs',
+          'Find meals',
+          'Settings',
+        ]) {
+          expect(find.text(text), findsWidgets);
+        }
+        final active = tester.widget<AnimatedContainer>(
+          find.byKey(const ValueKey('nav_Home_true')),
+        );
+        expect((active.decoration as BoxDecoration).color, AppPalette.gold);
+        expect(active.constraints!.minHeight, 52);
+        final navigator = Navigator.of(tester.element(find.text('My pantry')));
+        for (final page in [
+          (AppRoutes.pantry, 'Your ingredients'),
+          (AppRoutes.constraints, 'Set your preferences'),
+          (AppRoutes.recommendations, 'Feasible meals'),
+          (AppRoutes.settings, 'Settings'),
+        ]) {
+          navigator.pushNamed(page.$1);
+          await tester.pumpAndSettle();
+          expect(find.text(page.$2), findsWidgets);
+          expect(
+            find.ancestor(
+              of: find.byType(NavigationBar),
+              matching: find.byType(GrainBackground),
+            ),
+            findsOneWidget,
+          );
+          expect(
+            Theme.of(
+              tester.element(find.byType(NavigationBar)),
+            ).navigationBarTheme.backgroundColor,
+            Colors.transparent,
+          );
+          if (page.$1 == AppRoutes.pantry ||
+              page.$1 == AppRoutes.recommendations) {
+            await tester.ensureVisible(
+              find.byKey(const ValueKey('index_navigation_row')),
+            );
+            await tester.pumpAndSettle();
+            expect(
+              tester.getCenter(find.byTooltip('Previous page')).dy,
+              tester.getCenter(find.byTooltip('Next page')).dy,
+            );
+            expect(
+              tester
+                  .getSize(find.byKey(const ValueKey('index_navigation_row')))
+                  .height,
+              lessThanOrEqualTo(48),
+            );
+          }
+          if (page.$1 == AppRoutes.recommendations) {
+            await tester.ensureVisible(find.text('Cooking Instructions').first);
+            await tester.tap(find.text('Cooking Instructions').first);
+            await tester.pumpAndSettle();
+            expect(
+              find.text('1. Rinse rice.\n2. Cook until tender.'),
+              findsOneWidget,
+            );
+            expect(
+              find.text('35 min · 2 servings · NT\$1.44 additional'),
+              findsOneWidget,
+            );
+            await tester.tap(find.byTooltip('Close cooking instructions'));
+            await tester.pumpAndSettle();
+          }
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: '${page.$1} at $width',
+          );
+          navigator.pop();
+          await tester.pumpAndSettle();
+        }
+      },
+    );
+  }
+}

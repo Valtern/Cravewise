@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/routing/app_routes.dart';
 import '../../../shared/layouts/app_scaffold.dart';
+import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../auth/services/auth_service.dart';
+import '../../updates/widgets/update_panel.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -67,21 +69,34 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final customer = ref.watch(authProvider).customer;
     return AppScaffold(
       currentRoute: AppRoutes.settings,
-      eyebrow: 'Your private account',
-      title: 'Settings.',
-      subtitle: 'A little space for the details that make this yours.',
+      eyebrow: '',
+      title: 'Settings',
+      subtitle: 'Manage your account and app preferences.',
       children: [
+        const UpdatePanel(),
         AppPanel(
           child: Form(
             key: _form,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  'Account information',
-                  style: Theme.of(context).textTheme.titleLarge,
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.badge_outlined,
+                      size: 20,
+                      color: AppPalette.amber,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Account information',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 18),
+                const Divider(height: 22),
                 TextFormField(
                   key: const ValueKey('settings_name'),
                   controller: _name,
@@ -89,18 +104,34 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   maxLength: 80,
                   decoration: const InputDecoration(
                     labelText: 'Name',
+                    prefixIcon: Icon(Icons.person_outline, size: 18),
+                    suffixIcon: Icon(Icons.edit_outlined, size: 18),
                     counterText: '',
                   ),
                   validator: (value) => value == null || value.trim().isEmpty
                       ? 'Enter your name.'
                       : null,
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 14),
                 Text('Email', style: Theme.of(context).textTheme.labelLarge),
                 const SizedBox(height: 6),
-                SelectableText(customer?.email ?? ''),
+                AppPanel(
+                  color: AppPalette.line.withValues(alpha: 0.3),
+                  padding: const EdgeInsets.all(10),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.mail_outline, size: 18),
+                      const SizedBox(width: 10),
+                      Expanded(child: SelectableText(customer?.email ?? '')),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 22),
                 FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppPalette.olive,
+                    foregroundColor: AppPalette.paper,
+                  ),
                   onPressed: _busy
                       ? null
                       : () {
@@ -136,7 +167,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             ),
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 12),
         AppPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -147,7 +178,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               ),
               const SizedBox(height: 10),
               const Text(
-                'Your pantry selections and meal results are cleared when you log out.',
+                'Your saved pantry and needs stay with your account. Private meal results are cleared on this device.',
               ),
               const SizedBox(height: 18),
               OutlinedButton.icon(

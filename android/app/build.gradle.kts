@@ -1,8 +1,21 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+val signingFile = providers.environmentVariable("CRAVEWISE_SIGNING_PROPERTIES")
+    .map { file(it) }
+    .getOrElse(rootProject.file("../../Secrets/CraveWise/signing.properties"))
+val releaseKeys = Properties()
+if (signingFile.isFile) signingFile.inputStream().use { releaseKeys.load(it) }
+val hasReleaseKeys = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+    .all { !releaseKeys.getProperty(it).isNullOrBlank() }
+if (gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) } && !hasReleaseKeys) {
+    throw GradleException("CraveWise release signing is missing. Set CRAVEWISE_SIGNING_PROPERTIES to your private signing.properties file.")
 }
 
 android {
@@ -30,11 +43,20 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseKeys) {
+            create("cravewiseRelease") {
+                storeFile = file(releaseKeys.getProperty("storeFile"))
+                storePassword = releaseKeys.getProperty("storePassword")
+                keyAlias = releaseKeys.getProperty("keyAlias")
+                keyPassword = releaseKeys.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("cravewiseRelease")
         }
     }
 }

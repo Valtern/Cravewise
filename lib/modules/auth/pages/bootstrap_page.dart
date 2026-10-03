@@ -41,6 +41,13 @@ class BootstrapPage extends ConsumerWidget {
                       onPressed: ref.read(authProvider.notifier).bootstrap,
                       child: const Text('Retry session'),
                     ),
+                    const SizedBox(height: 8),
+                    OutlinedButton(
+                      onPressed: ref
+                          .read(authProvider.notifier)
+                          .signOutOnDevice,
+                      child: const Text('Sign out on this device'),
+                    ),
                   ],
                 ],
               ),

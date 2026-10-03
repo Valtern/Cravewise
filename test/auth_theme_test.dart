@@ -20,8 +20,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'test_helpers.dart';
 
-Dio mockDio(Future<ResponseBody> Function(RequestOptions) handler) =>
-    Dio()..httpClientAdapter = MockHttpClientAdapter(handler);
+Dio mockDio(
+  Future<ResponseBody> Function(RequestOptions) handler, {
+  bool mockCatalog = true,
+}) => Dio()
+  ..httpClientAdapter = MockHttpClientAdapter.withPreferences(
+    handler,
+    mockCatalog: mockCatalog,
+  );
 
 Future<void> phone(WidgetTester tester, {double width = 390}) async {
   tester.view.physicalSize = Size(width, 844);
@@ -148,7 +154,7 @@ void main() {
               return MockHttpClientAdapter.jsonResponse(
                 mockRecommendationResponseJson,
               );
-            }),
+            }, mockCatalog: false),
           ),
         ],
       );
@@ -273,7 +279,7 @@ void main() {
         }),
         store,
       );
-      expect(find.text('Good food starts with what you have.'), findsOneWidget);
+      expect(find.text('Good Food\nStarts with What You Have'), findsOneWidget);
       await tester.ensureVisible(find.text('Sign in'));
       await tester.tap(find.text('Sign in'));
       await tester.pumpAndSettle();
@@ -300,7 +306,7 @@ void main() {
       );
       await tester.tap(find.byKey(const ValueKey('auth_submit')));
       await tester.pumpAndSettle();
-      expect(find.text('A better plate, made simple.'), findsOneWidget);
+      expect(find.text('Alex'), findsOneWidget);
       expect(store.token, 'test-refresh');
       expect(tester.takeException(), isNull);
     },
@@ -348,7 +354,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('auth_submit')));
     await tester.pumpAndSettle();
-    expect(find.text('A better plate, made simple.'), findsOneWidget);
+    expect(find.text('Alex'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -369,10 +375,10 @@ void main() {
       );
       await tester.pump();
       expect(find.text('Restoring your session…'), findsOneWidget);
-      expect(find.text('Good food starts with what you have.'), findsNothing);
+      expect(find.text('Good Food\nStarts with What You Have'), findsNothing);
       pending.complete(MockHttpClientAdapter.jsonResponse(mockSession));
       await tester.pumpAndSettle();
-      expect(find.text('A better plate, made simple.'), findsOneWidget);
+      expect(find.text('Alex'), findsOneWidget);
     },
   );
 
@@ -394,7 +400,7 @@ void main() {
       status = 401;
       await tester.tap(find.text('Retry session'));
       await tester.pumpAndSettle();
-      expect(find.text('Good food starts with what you have.'), findsOneWidget);
+      expect(find.text('Good Food\nStarts with What You Have'), findsOneWidget);
       expect(store.token, isNull);
     },
   );
@@ -408,12 +414,12 @@ void main() {
       MemorySessionStore(),
     );
     final context = tester.element(
-      find.text('Good food starts with what you have.'),
+      find.text('Good Food\nStarts with What You Have'),
     );
     Navigator.pushNamed(context, AppRoutes.pantry);
     await tester.pumpAndSettle();
-    expect(find.text('Start with your pantry.'), findsNothing);
-    expect(find.text('Good food starts with what you have.'), findsOneWidget);
+    expect(find.text('Your ingredients'), findsNothing);
+    expect(find.text('Good Food\nStarts with What You Have'), findsOneWidget);
   });
 
   testWidgets(
@@ -469,7 +475,7 @@ void main() {
       await tester.ensureVisible(find.text('Log out'));
       await tester.tap(find.text('Log out'));
       await tester.pumpAndSettle();
-      expect(find.text('Good food starts with what you have.'), findsOneWidget);
+      expect(find.text('Good Food\nStarts with What You Have'), findsOneWidget);
       expect(store.token, isNull);
       expect(tester.takeException(), isNull);
     },
@@ -492,7 +498,7 @@ void main() {
       );
       await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
-      expect(find.text('Good food starts with what you have.'), findsOneWidget);
+      expect(find.text('Good Food\nStarts with What You Have'), findsOneWidget);
       expect(find.textContaining('session has expired'), findsOneWidget);
     },
   );
@@ -534,25 +540,27 @@ void main() {
           await tester.pumpWidget(
             MaterialApp(
               theme: AppTheme.light,
-              home: AppScaffold(
-                currentRoute: AppRoutes.pantry,
-                eyebrow: 'Test',
-                title: 'Index',
-                subtitle: '',
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
-                    child: ScrollIndexList(
-                      key: UniqueKey(),
-                      pageSize: pageSize,
-                      maxHeight: 160,
-                      children: List.generate(
-                        pageSize * 20,
-                        (i) => SizedBox(height: 40, child: Text('Item $i')),
+              home: ProviderScope(
+                child: AppScaffold(
+                  currentRoute: AppRoutes.pantry,
+                  eyebrow: 'Test',
+                  title: 'Index',
+                  subtitle: '',
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      child: ScrollIndexList(
+                        key: UniqueKey(),
+                        pageSize: pageSize,
+                        maxHeight: 160,
+                        children: List.generate(
+                          pageSize * 20,
+                          (i) => SizedBox(height: 40, child: Text('Item $i')),
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );
