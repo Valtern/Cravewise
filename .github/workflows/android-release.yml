@@ -1,0 +1,107 @@
+name: Android release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version in merged pubspec.yaml (for example 0.2.2)'
+        type: string
+        required: true
+      release_notes:
+        description: 'Customer release notes; one item per line'
+        type: string
+        required: true
+      publish:
+        description: 'Publish the verified APK and latest.json (false builds and verifies only)'
+        type: boolean
+        default: false
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/*android-release*.ps1'
+      - '.github/workflows/android-release.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Release safety tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test shared release checks
+        shell: pwsh
+        run: ./scripts/test-android-release.ps1
+
+  release:
+    name: Signed Android release
+    needs: checks
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: android-release
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: android-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.6'
+          channel: stable
+          cache: true
+      - name: Prepare Android tools
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0"'
+      - name: Build verify and optionally publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CRAVEWISE_RELEASE_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_SIGNING_PROPERTIES: ${{ secrets.ANDROID_SIGNING_PROPERTIES }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+          PUBLISH_RELEASE: ${{ inputs.publish }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $signingDir = Join-Path $env:RUNNER_TEMP 'cravewise-signing'
+          $keystore = Join-Path $signingDir 'release.p12'
+          $properties = Join-Path $signingDir 'signing.properties'
+          try {
+            if (-not $env:ANDROID_KEYSTORE_BASE64 -or -not $env:ANDROID_SIGNING_PROPERTIES) {
+              throw 'Configure both Android signing secrets in the android-release environment.'
+            }
+            New-Item -ItemType Directory -Path $signingDir -Force | Out-Null
+            chmod 700 $signingDir
+            if ($LASTEXITCODE -ne 0) { throw 'Could not restrict the temporary signing directory.' }
+            try {
+              [IO.File]::WriteAllBytes($keystore, [Convert]::FromBase64String($env:ANDROID_KEYSTORE_BASE64))
+              $keys = $env:ANDROID_SIGNING_PROPERTIES -replace '(?m)^storeFile=.*$', "storeFile=$keystore"
+              if ($keys -notmatch '(?m)^storeFile=') { throw 'Missing signing path.' }
+              [IO.File]::WriteAllText($properties, $keys)
+              chmod 600 $keystore $properties
+              if ($LASTEXITCODE -ne 0) { throw 'Could not restrict temporary signing files.' }
+            } catch { throw 'Could not prepare temporary Android signing material.' }
+            $env:ANDROID_KEYSTORE_BASE64 = ''
+            $env:ANDROID_SIGNING_PROPERTIES = ''
+            $env:CRAVEWISE_SIGNING_PROPERTIES = $properties
+            $notes = @($env:RELEASE_NOTES -split '\r?\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+            ./scripts/publish-android-release.ps1 -ReleaseVersion $env:RELEASE_VERSION -ReleaseNotes $notes -VerifyOnly:($env:PUBLISH_RELEASE -ne 'true')
+          } finally {
+            Remove-Item -LiteralPath $keystore, $properties -Force -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $signingDir -Force -ErrorAction SilentlyContinue
+            $env:CRAVEWISE_SIGNING_PROPERTIES = ''
+            $env:CRAVEWISE_RELEASE_TOKEN = ''
+          }
