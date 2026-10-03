@@ -29,6 +29,28 @@ Test-ReleaseCase 'reused code' { Assert-AndroidReleaseCode 3 @{versionCode = 3} 
 Test-ReleaseCase 'decreased code' { Assert-AndroidReleaseCode 2 @{versionCode = 3} } -Reject
 Test-ReleaseCase 'string manifest code' { Assert-AndroidReleaseCode 4 @{versionCode = '3'} } -Reject
 Test-ReleaseCase 'verify current code without publication' { Assert-AndroidReleaseCode 3 @{versionCode = 3} -VerifyOnly }
+$previous = @{version = '0.2.1'; versionCode = 3}
+$candidate = @{Version = '0.2.2'; Code = 4}
+Test-ReleaseCase 'new releasable version' { if (-not (Test-AndroidReleaseCandidate $candidate $previous)) { throw 'Release skipped.' } }
+Test-ReleaseCase 'unchanged version is a no-op' { if (Test-AndroidReleaseCandidate @{Version = '0.2.1'; Code = 3} $previous) { throw 'Duplicate selected.' } }
+Test-ReleaseCase 'code increase without version increase' { Test-AndroidReleaseCandidate @{Version = '0.2.1'; Code = 4} $previous } -Reject
+Test-ReleaseCase 'version increase without code increase' { Test-AndroidReleaseCandidate @{Version = '0.2.2'; Code = 3} $previous } -Reject
+Test-ReleaseCase 'regressing release' { Test-AndroidReleaseCandidate @{Version = '0.2.0'; Code = 2} $previous } -Reject
+Test-ReleaseCase 'regressing version despite higher code' { Test-AndroidReleaseCandidate @{Version = '0.2.0'; Code = 4} $previous } -Reject
+Test-ReleaseCase 'missing previous version' { Test-AndroidReleaseCandidate $candidate @{versionCode = 3} } -Reject
+Test-ReleaseCase 'invalid previous code' { Test-AndroidReleaseCandidate $candidate @{version = '0.2.1'; versionCode = '3'} } -Reject
+Test-ReleaseCase 'verify-only current version' { Assert-AndroidReleaseVersion '0.2.1' 3 $previous -VerifyOnly }
+$mergedPr = @{merged_at = '2026-10-03'; merge_commit_sha = $head; base = @{ref = 'main'}}
+Test-ReleaseCase 'merged main PR selected' { if (-not (Test-AndroidReleaseMerged $head @($mergedPr))) { throw 'Merged PR missed.' } }
+Test-ReleaseCase 'direct main push rejected' { if (Test-AndroidReleaseMerged $head @()) { throw 'Direct push selected.' } }
+foreach ($field in @('merged_at', 'merge_commit_sha', 'base')) {
+    $badPr = $mergedPr.Clone(); $badPr[$field] = $(if ($field -eq 'base') { @{ref = 'experimental'} } else { '' })
+    Test-ReleaseCase "invalid merged PR $field" { if (Test-AndroidReleaseMerged $head @($badPr)) { throw 'Unmerged source selected.' } }
+}
+Test-ReleaseCase 'committed customer notes' { if (@(Get-AndroidReleaseNotes "# 0.2.2`n`n- First change`n- Second change" '0.2.2').Count -ne 2) { throw 'Notes lost.' } }
+foreach ($notes in @("# 0.2.1`n- Change", '# 0.2.2', "# 0.2.2`n- ", "# 0.2.2`nUnstructured text", "# 0.2.2`n- Change`n# 0.2.3")) {
+    Test-ReleaseCase 'invalid release notes' { Get-AndroidReleaseNotes $notes '0.2.2' } -Reject
+}
 $health = @{status = 'ok'}
 $schema = @{paths = @{'/api/v1/auth/preferences' = @{get = @{responses = @{}}; put = @{responses = @{}}}}}
 Test-ReleaseCase 'live preference contract' { Assert-AndroidReleaseBackend $health $schema }
@@ -52,6 +74,8 @@ foreach ($field in @('version', 'versionCode', 'apkUrl', 'sha256', 'releaseNotes
 }
 Test-ReleaseCase 'malformed checksum' { $null = New-AndroidReleaseManifest '0.2.2' 4 'bad' @('Notes') } -Reject
 Test-ReleaseCase 'missing notes' { $null = New-AndroidReleaseManifest '0.2.2' 4 ('a' * 64) @() } -Reject
+Test-ReleaseCase 'notes exceed updater count limit' { $null = New-AndroidReleaseManifest '0.2.2' 4 ('a' * 64) (@('Note') * 11) } -Reject
+Test-ReleaseCase 'notes exceed updater length limit' { $null = New-AndroidReleaseManifest '0.2.2' 4 ('a' * 64) @(('x' * 241)) } -Reject
 
 # Execute the actual publisher with stubbed tools; check dry-run has no writes,
 # source/publishing credentials are separated, and uploaded corruption stops latest.json.
@@ -63,10 +87,10 @@ try {
     Set-Content -LiteralPath "$fixture/pubspec.yaml" -Value 'version: 0.2.2+4'
     $testApk = Join-Path $fixture 'build/app/outputs/flutter-apk/app-release.apk'
     [IO.File]::WriteAllText($testApk, 'test APK fixture')
-    $mockState = @{Digest = (Get-FileHash $testApk -Algorithm SHA256).Hash.ToLowerInvariant(); Writes = @(); CorruptUpload = $false; Manifest = $null; SourceStatus = 404}
+    $mockState = @{Digest = (Get-FileHash $testApk -Algorithm SHA256).Hash.ToLowerInvariant(); Writes = @(); Builds = 0; Previous = $previous; Pulls = @($mergedPr); CorruptUpload = $false; Manifest = $null; SourceStatus = 404}
     $env:GH_TOKEN = 'test-source-credential'; $env:CRAVEWISE_RELEASE_TOKEN = 'github_pat_test_fixture'; $env:GITHUB_ACTIONS = 'true'
     function git { if ($args[0] -eq 'rev-parse') { return $head }; $global:LASTEXITCODE = 0 }
-    function Mock-Flutter { $global:LASTEXITCODE = 0; return 'build complete' }
+    function Mock-Flutter { $mockState.Builds++; $global:LASTEXITCODE = 0; return 'build complete' }
     function aapt.exe { $global:LASTEXITCODE = 0; return $badging }
     function aapt { $global:LASTEXITCODE = 0; return $badging }
     function apksigner.bat { $global:LASTEXITCODE = 0; return $signature }
@@ -88,6 +112,7 @@ try {
         $source = $cmd -match 'repos/Valtern/Cravewise/'
         if ($env:GH_TOKEN -cne $(if ($source) { 'test-source-credential' } else { 'github_pat_test_fixture' })) { throw 'Incorrect credential route.' }
         if ($cmd -match '/commits/main') { return $head }
+        if ($cmd -match '/commits/.*/pulls') { return ConvertTo-Json -InputObject @($mockState.Pulls) -Depth 6 }
         if ($cmd -match '/actions/runs') { return (@{workflow_runs = @($run)} | ConvertTo-Json -Depth 6) }
         if ($cmd -match 'contents/README.md') { return (@{sha = 'readme'; content = 'UmVhZG1l'} | ConvertTo-Json) }
         if ($cmd -match '/git/blobs') { return 'readme' }
@@ -98,7 +123,7 @@ try {
             return 'manifest commit'
         }
         if ($cmd -match 'contents/latest.json') {
-            return (@{sha = 'previous'; content = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('{"versionCode":3}'))} | ConvertTo-Json)
+            return (@{sha = 'previous'; content = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($mockState.Previous | ConvertTo-Json)))} | ConvertTo-Json)
         }
         if ($cmd -match 'releases/tags/') {
             $digest = if ($mockState.CorruptUpload) { '0' * 64 } else { $mockState.Digest }
@@ -117,6 +142,22 @@ try {
         $null = & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check'
         if (($mockState.Writes -join ',') -cne 'draft,publish,manifest') { throw 'Incorrect publication order.' }
     }
+    $mockState.Writes = @()
+    Test-ReleaseCase 'automatic publication uses shared publisher' {
+        $null = & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check' -Automatic
+        if (($mockState.Writes -join ',') -cne 'draft,publish,manifest') { throw 'Automatic publication order changed.' }
+    }
+    $mockState.Writes = @(); $mockState.Builds = 0; $mockState.Previous = @{version = '0.2.2'; versionCode = 4}
+    Test-ReleaseCase 'automatic rerun skips duplicate without build or writes' {
+        $null = & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check' -Automatic
+        if ($mockState.Writes.Count -or $mockState.Builds) { throw 'Duplicate built or published.' }
+    }
+    $mockState.Previous = $previous; $mockState.Pulls = @()
+    Test-ReleaseCase 'automatic publisher rejects direct push' {
+        & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check' -Automatic
+    } -Reject
+    if ($mockState.Writes.Count -or $mockState.Builds) { throw 'Unmerged source reached build/publication.' }
+    $mockState.Pulls = @($mergedPr)
     $mockState.Writes = @(); $mockState.CorruptUpload = $true
     Test-ReleaseCase 'uploaded checksum mismatch' {
         & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check'

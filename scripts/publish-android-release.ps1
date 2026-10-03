@@ -4,7 +4,8 @@ param(
     [string]$AndroidBuildTools = '',
     [string]$ReleaseVersion = '',
     [Parameter(Mandatory)][string[]]$ReleaseNotes,
-    [switch]$VerifyOnly
+    [switch]$VerifyOnly,
+    [switch]$Automatic
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/android-release-checks.ps1"
@@ -71,13 +72,21 @@ try {
     $version = $release.Version
     $versionCode = $release.Code
     Assert-AndroidReleaseSource $sourceSha (Get-ReleaseMain) (Get-ReleaseCiRuns)
+    if ($Automatic) {
+        $pulls = Invoke-ReleaseGitHub -Arguments @('api', "repos/Valtern/Cravewise/commits/$sourceSha/pulls") | ConvertFrom-Json
+        if (-not (Test-AndroidReleaseMerged $sourceSha $pulls)) { throw 'Automatic publication requires a merged main PR.' }
+    }
+    $previous = Get-PublicManifest
+    if ($Automatic -and -not (Test-AndroidReleaseCandidate $release $previous.Data)) {
+        Write-Output 'No new releasable version; skipping build and publication.'
+        return
+    }
+    Assert-AndroidReleaseVersion $version $versionCode $previous.Data -VerifyOnly:$VerifyOnly
     $health = Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/health'
     $schema = Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/openapi.json'
     Assert-AndroidReleaseBackend $health $schema
     Test-ReleaseRepositoryAccess
     # Verify-only runs can check the current version without creating a throwaway public version.
-    $previous = Get-PublicManifest
-    Assert-AndroidReleaseCode $versionCode $previous.Data -VerifyOnly:$VerifyOnly
     $null = New-AndroidReleaseManifest $version $versionCode ('0' * 64) $ReleaseNotes
     $buildLog = & $Flutter build apk --release 2>&1
     if ($LASTEXITCODE -ne 0) { throw 'Signed APK build failed.' }
@@ -109,7 +118,7 @@ try {
     Assert-AndroidReleaseBackend (Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/health') (Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/openapi.json')
     $current = Get-PublicManifest
     if ($current.Sha -cne $previous.Sha) { throw 'Update metadata changed during the build. Start again.' }
-    Assert-AndroidReleaseCode $versionCode $current.Data
+    Assert-AndroidReleaseVersion $version $versionCode $current.Data
     if ((Get-FileHash -LiteralPath $releaseApk -Algorithm SHA256).Hash.ToLowerInvariant() -cne $hash) { throw 'APK changed after validation.' }
     $null = Invoke-ReleaseGitHub -PublicRepo -Arguments @('release', 'create', "v$version", $releaseApk, $checksum,
         '--repo', $releaseRepo, '--title', "CraveWise $version", '--notes-file', $notesPath, '--draft')
