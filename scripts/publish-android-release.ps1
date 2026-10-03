@@ -133,8 +133,16 @@ try {
     if ($asset.Count -ne 1 -or $asset[0].digest -cne "sha256:$hash" -or $asset[0].size -ne (Get-Item $releaseApk).Length) {
         throw 'Uploaded APK digest/size does not match. Leave the draft for inspection.'
     }
-    if ($asset[0].browser_download_url -cne $manifest.apkUrl) { throw 'Release asset URL does not match update metadata.' }
     $null = Invoke-ReleaseGitHub -PublicRepo -Arguments @('release', 'edit', "v$version", '--repo', $releaseRepo, '--draft=false', '--latest')
+    # Draft download URLs use a temporary untagged path. Verify the canonical URL after publication,
+    # together with the same uploaded asset, before changing the installed apps' update pointer.
+    $published = Invoke-ReleaseGitHub -PublicRepo -Arguments @('api', "repos/$releaseRepo/releases/$($draft.id)") | ConvertFrom-Json
+    $publicAsset = @($published.assets | Where-Object { $_.name -ceq $name })
+    if ($published.draft -or $published.tag_name -cne "v$version" -or $publicAsset.Count -ne 1 -or
+        $publicAsset[0].id -ne $asset[0].id -or $publicAsset[0].digest -cne "sha256:$hash" -or
+        $publicAsset[0].size -ne (Get-Item $releaseApk).Length -or $publicAsset[0].browser_download_url -cne $manifest.apkUrl) {
+        throw 'Published release does not match the verified APK/update metadata.'
+    }
     $json = ($manifest | ConvertTo-Json -Depth 4) + "`n"
     $content = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($json))
     $body = @{message="Publish update manifest for $version";content=$content;branch='main';sha=$previous.Sha}
