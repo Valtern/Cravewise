@@ -37,6 +37,45 @@ function Assert-AndroidReleaseCode([long]$Code, $Previous, [switch]$VerifyOnly) 
     if (-not $VerifyOnly -and $Code -le $Previous.versionCode) { throw 'Every public APK must increase versionCode.' }
 }
 
+function Assert-AndroidReleaseVersion([string]$Version, [long]$Code, $Previous, [switch]$VerifyOnly) {
+    Assert-AndroidReleaseCode $Code $Previous -VerifyOnly:$VerifyOnly
+    if ($Previous.version -notmatch '^\d+\.\d+\.\d+$' -or $Previous.versionCode -lt 1 -or $Previous.versionCode -gt 2100000000) {
+        throw 'Existing update metadata has an invalid version.'
+    }
+    if (-not $VerifyOnly -and [version]$Version -le [version]$Previous.version) {
+        throw 'Every public APK must increase both version and versionCode in pubspec.yaml before merge.'
+    }
+}
+
+function Test-AndroidReleaseCandidate($Release, $Previous) {
+    Assert-AndroidReleaseVersion $Release.Version $Release.Code $Previous -VerifyOnly
+    if ($Release.Version -ceq $Previous.version -and $Release.Code -eq $Previous.versionCode) { return $false }
+    Assert-AndroidReleaseVersion $Release.Version $Release.Code $Previous
+    return $true
+}
+
+function Test-AndroidReleaseMerged([string]$Head, $PullRequests) {
+    return @($PullRequests | Where-Object {
+        $_.merged_at -and $_.base.ref -eq 'main' -and $_.merge_commit_sha -ceq $Head
+    }).Count -gt 0
+}
+
+function Get-AndroidReleaseNotes([string]$Markdown, [string]$Version) {
+    $lines = @($Markdown -split '\r?\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    if ($lines.Count -lt 2 -or $lines[0] -cne "# $Version" -or @($lines | Select-Object -Skip 1 | Where-Object { $_ -notmatch '^- \S' }).Count) {
+        throw 'release-notes.md must name the pubspec version and contain nonempty customer bullet notes.'
+    }
+    $notes = @($lines | Select-Object -Skip 1 | ForEach-Object { $_.Substring(2) })
+    Assert-AndroidReleaseNotes $notes
+    return $notes
+}
+
+function Assert-AndroidReleaseNotes([string[]]$Notes) {
+    if (-not $Notes.Count -or $Notes.Count -gt 10 -or @($Notes | Where-Object { -not $_.Trim() -or $_.Length -gt 240 }).Count) {
+        throw 'Provide 1-10 nonempty release notes, each at most 240 characters, for the installed updater.'
+    }
+}
+
 function Assert-AndroidReleaseApk([string]$Badging, [string]$Signature, [string]$Version, [long]$Code) {
     $package = [regex]::Match($Badging, "(?m)^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'")
     if (-not $package.Success -or $package.Groups[1].Value -cne 'com.cravewise.cravewise' -or
@@ -51,9 +90,8 @@ function Assert-AndroidReleaseApk([string]$Badging, [string]$Signature, [string]
 }
 
 function New-AndroidReleaseManifest([string]$Version, [long]$Code, [string]$Hash, [string[]]$Notes) {
-    if ($Hash -cnotmatch '^[0-9a-f]{64}$' -or -not $Notes.Count -or ($Notes | Where-Object { -not $_.Trim() })) {
-        throw 'Provide a SHA-256 and nonempty release notes.'
-    }
+    if ($Hash -cnotmatch '^[0-9a-f]{64}$') { throw 'Provide a SHA-256.' }
+    Assert-AndroidReleaseNotes $Notes
     return [ordered]@{
         version = $Version; versionCode = $Code
         apkUrl = "https://github.com/$CraveWiseReleaseRepo/releases/download/v$Version/cravewise-v$Version.apk"

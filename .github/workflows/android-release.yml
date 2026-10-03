@@ -1,6 +1,10 @@
 name: Android release
 
 on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       version:
@@ -20,6 +24,8 @@ on:
     paths:
       - 'scripts/*android-release*.ps1'
       - '.github/workflows/android-release.yml'
+      - 'pubspec.yaml'
+      - 'release-notes.md'
 
 permissions:
   contents: read
@@ -27,25 +33,50 @@ permissions:
 jobs:
   checks:
     name: Release safety tests
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       - name: Test shared release checks
         shell: pwsh
         run: ./scripts/test-android-release.ps1
+      - name: Check proposed version and customer notes
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          . ./scripts/android-release-checks.ps1
+          $release = Get-AndroidReleaseVersion (Get-Content pubspec.yaml -Raw) ''
+          $previous = Invoke-RestMethod "https://raw.githubusercontent.com/Valtern/Cravewise-Releases/main/latest.json?run=$env:GITHUB_RUN_ID&attempt=$env:GITHUB_RUN_ATTEMPT"
+          if (Test-AndroidReleaseCandidate $release $previous) {
+            $null = Get-AndroidReleaseNotes (Get-Content release-notes.md -Raw) $release.Version
+            Write-Output 'Proposed version and customer notes are ready for release after merge.'
+          } else { Write-Output 'Version unchanged; this PR will not publish an APK.' }
 
   release:
     name: Signed Android release
     needs: checks
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: android-release
     permissions:
       contents: read
       actions: read
+      pull-requests: read
     concurrency:
       group: android-release
       cancel-in-progress: false
@@ -53,27 +84,63 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+      - name: Select releasable main version
+        id: plan
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          PUBLISH_RELEASE: ${{ inputs.publish }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          . ./scripts/android-release-checks.ps1
+          $head = (git rev-parse HEAD).Trim()
+          $release = Get-AndroidReleaseVersion (Get-Content pubspec.yaml -Raw) $env:RELEASE_VERSION
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_run') {
+            $main = gh api repos/Valtern/Cravewise/commits/main --jq .sha 2>&1
+            if ($LASTEXITCODE -ne 0) { throw 'Could not verify current main.' }
+            if ($head -cne ($main -join "`n").Trim()) { Write-Output 'Main advanced; skip this superseded CI run.'; return }
+            $pulls = gh api "repos/Valtern/Cravewise/commits/$head/pulls" 2>&1
+            if ($LASTEXITCODE -ne 0) { throw 'Could not verify merged PR.' }
+            if (-not (Test-AndroidReleaseMerged $head (($pulls -join "`n") | ConvertFrom-Json))) {
+              Write-Output 'No merged PR at this main commit; skip automatic publication.'
+              return
+            }
+          }
+          $previous = Invoke-RestMethod "https://raw.githubusercontent.com/Valtern/Cravewise-Releases/main/latest.json?run=$env:GITHUB_RUN_ID&attempt=$env:GITHUB_RUN_ATTEMPT"
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_run') {
+            if (-not (Test-AndroidReleaseCandidate $release $previous)) { Write-Output 'No new releasable version; skip build and publication.'; return }
+            $null = Get-AndroidReleaseNotes (Get-Content release-notes.md -Raw) $release.Version
+          } else { Assert-AndroidReleaseVersion $release.Version $release.Code $previous -VerifyOnly:($env:PUBLISH_RELEASE -ne 'true') }
+          "ready=true" >> $env:GITHUB_OUTPUT
+          "version=$($release.Version)" >> $env:GITHUB_OUTPUT
       - uses: actions/setup-java@v5
+        if: steps.plan.outputs.ready == 'true'
         with:
           distribution: temurin
           java-version: '17'
       - uses: subosito/flutter-action@v2
+        if: steps.plan.outputs.ready == 'true'
         with:
           flutter-version: '3.47.6'
           channel: stable
           cache: true
       - name: Prepare Android tools
+        if: steps.plan.outputs.ready == 'true'
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0"'
       - name: Build verify and optionally publish
+        if: steps.plan.outputs.ready == 'true'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           CRAVEWISE_RELEASE_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_SIGNING_PROPERTIES: ${{ secrets.ANDROID_SIGNING_PROPERTIES }}
-          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_VERSION: ${{ steps.plan.outputs.version }}
           RELEASE_NOTES: ${{ inputs.release_notes }}
-          PUBLISH_RELEASE: ${{ inputs.publish }}
+          PUBLISH_RELEASE: ${{ github.event_name == 'workflow_run' || inputs.publish }}
+          AUTOMATIC_RELEASE: ${{ github.event_name == 'workflow_run' }}
         run: |
           $ErrorActionPreference = 'Stop'
           $signingDir = Join-Path $env:RUNNER_TEMP 'cravewise-signing'
@@ -97,8 +164,11 @@ jobs:
             $env:ANDROID_KEYSTORE_BASE64 = ''
             $env:ANDROID_SIGNING_PROPERTIES = ''
             $env:CRAVEWISE_SIGNING_PROPERTIES = $properties
-            $notes = @($env:RELEASE_NOTES -split '\r?\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
-            ./scripts/publish-android-release.ps1 -ReleaseVersion $env:RELEASE_VERSION -ReleaseNotes $notes -VerifyOnly:($env:PUBLISH_RELEASE -ne 'true')
+            . ./scripts/android-release-checks.ps1
+            $notes = if ($env:AUTOMATIC_RELEASE -eq 'true') {
+              @(Get-AndroidReleaseNotes (Get-Content release-notes.md -Raw) $env:RELEASE_VERSION)
+            } else { @($env:RELEASE_NOTES -split '\r?\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+            ./scripts/publish-android-release.ps1 -ReleaseVersion $env:RELEASE_VERSION -ReleaseNotes $notes -VerifyOnly:($env:PUBLISH_RELEASE -ne 'true') -Automatic:($env:AUTOMATIC_RELEASE -eq 'true')
           } finally {
             Remove-Item -LiteralPath $keystore, $properties -Force -ErrorAction SilentlyContinue
             Remove-Item -LiteralPath $signingDir -Force -ErrorAction SilentlyContinue
