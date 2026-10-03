@@ -87,7 +87,7 @@ try {
     Set-Content -LiteralPath "$fixture/pubspec.yaml" -Value 'version: 0.2.2+4'
     $testApk = Join-Path $fixture 'build/app/outputs/flutter-apk/app-release.apk'
     [IO.File]::WriteAllText($testApk, 'test APK fixture')
-    $mockState = @{Digest = (Get-FileHash $testApk -Algorithm SHA256).Hash.ToLowerInvariant(); Writes = @(); Builds = 0; Previous = $previous; Pulls = @($mergedPr); CorruptUpload = $false; Manifest = $null; SourceStatus = 404}
+    $mockState = @{Digest = (Get-FileHash $testApk -Algorithm SHA256).Hash.ToLowerInvariant(); Writes = @(); Builds = 0; Previous = $previous; Pulls = @($mergedPr); CorruptUpload = $false; BadPublicUrl = $false; PublishedDraft = $false; CorruptPublicUpload = $false; Manifest = $null; SourceStatus = 404}
     $env:GH_TOKEN = 'test-source-credential'; $env:CRAVEWISE_RELEASE_TOKEN = 'github_pat_test_fixture'; $env:GITHUB_ACTIONS = 'true'
     function git { if ($args[0] -eq 'rev-parse') { return $head }; $global:LASTEXITCODE = 0 }
     function Mock-Flutter { $mockState.Builds++; $global:LASTEXITCODE = 0; return 'build complete' }
@@ -127,7 +127,12 @@ try {
         }
         if ($cmd -match '/releases\?per_page=100') {
             $digest = if ($mockState.CorruptUpload) { '0' * 64 } else { $mockState.Digest }
-            return (ConvertTo-Json -InputObject @(@{tag_name = 'v0.2.1'; draft = $false; assets = @()}, @{tag_name = 'v0.2.2'; draft = $true; assets = @(@{name = 'cravewise-v0.2.2.apk'; digest = "sha256:$digest"; size = (Get-Item $testApk).Length; browser_download_url = $manifest.apkUrl})}) -Depth 6)
+            return (ConvertTo-Json -InputObject @(@{id = 122; tag_name = 'v0.2.1'; draft = $false; assets = @()}, @{id = 123; tag_name = 'v0.2.2'; draft = $true; assets = @(@{id = 456; name = 'cravewise-v0.2.2.apk'; digest = "sha256:$digest"; size = (Get-Item $testApk).Length; browser_download_url = 'https://github.com/Valtern/Cravewise-Releases/releases/download/untagged-test/cravewise-v0.2.2.apk'})}) -Depth 6)
+        }
+        if ($cmd -match '/releases/123$') {
+            $url = if ($mockState.BadPublicUrl) { 'https://example.com/wrong.apk' } else { $manifest.apkUrl }
+            $digest = if ($mockState.CorruptPublicUpload) { '0' * 64 } else { $mockState.Digest }
+            return (@{id = 123; tag_name = 'v0.2.2'; draft = $mockState.PublishedDraft; assets = @(@{id = 456; name = 'cravewise-v0.2.2.apk'; digest = "sha256:$digest"; size = (Get-Item $testApk).Length; browser_download_url = $url})} | ConvertTo-Json -Depth 6)
         }
         if ($cmd -match '^release create') { $mockState.Writes += 'draft'; return 'draft created' }
         if ($cmd -match '^release edit') { $mockState.Writes += 'publish'; return 'release published' }
@@ -163,6 +168,15 @@ try {
         & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check'
     } -Reject
     if (($mockState.Writes -join ',') -cne 'draft') { throw 'Corrupt upload reached public release/manifest.' }
+    $mockState.CorruptUpload = $false
+    foreach ($failure in @('BadPublicUrl', 'PublishedDraft', 'CorruptPublicUpload')) {
+        $mockState.Writes = @(); $mockState[$failure] = $true
+        Test-ReleaseCase "published metadata rejected for $failure" {
+            & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check'
+        } -Reject
+        if (($mockState.Writes -join ',') -cne 'draft,publish') { throw 'Invalid published asset changed latest.json.' }
+        $mockState[$failure] = $false
+    }
     $env:CRAVEWISE_RELEASE_TOKEN = 'ghp_test_fixture'
     Test-ReleaseCase 'classic publishing credential rejected' {
         & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check' -VerifyOnly
