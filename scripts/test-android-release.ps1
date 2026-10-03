@@ -125,9 +125,9 @@ try {
         if ($cmd -match 'contents/latest.json') {
             return (@{sha = 'previous'; content = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($mockState.Previous | ConvertTo-Json)))} | ConvertTo-Json)
         }
-        if ($cmd -match 'releases/tags/') {
+        if ($cmd -match '/releases\?per_page=100') {
             $digest = if ($mockState.CorruptUpload) { '0' * 64 } else { $mockState.Digest }
-            return (@{assets = @(@{name = 'cravewise-v0.2.2.apk'; digest = "sha256:$digest"; size = (Get-Item $testApk).Length; browser_download_url = $manifest.apkUrl})} | ConvertTo-Json -Depth 6)
+            return (ConvertTo-Json -InputObject @(@{tag_name = 'v0.2.1'; draft = $false; assets = @()}, @{tag_name = 'v0.2.2'; draft = $true; assets = @(@{name = 'cravewise-v0.2.2.apk'; digest = "sha256:$digest"; size = (Get-Item $testApk).Length; browser_download_url = $manifest.apkUrl})}) -Depth 6)
         }
         if ($cmd -match '^release create') { $mockState.Writes += 'draft'; return 'draft created' }
         if ($cmd -match '^release edit') { $mockState.Writes += 'publish'; return 'release published' }
