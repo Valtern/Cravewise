@@ -33,6 +33,9 @@ function Invoke-ReleaseGitHub([string[]]$Arguments, [switch]$PublicRepo) {
 function Get-ReleaseMain {
     return (Invoke-ReleaseGitHub -Arguments @('api', 'repos/Valtern/Cravewise/commits/main', '--jq', '.sha')).Trim()
 }
+function Get-ReleaseCiRuns {
+    return (Invoke-ReleaseGitHub -Arguments @('api', "repos/Valtern/Cravewise/actions/runs?head_sha=$sourceSha&event=push&per_page=30") | ConvertFrom-Json).workflow_runs
+}
 function Get-PublicManifest {
     if ($VerifyOnly -and -not $env:CRAVEWISE_RELEASE_TOKEN) {
         $file = Invoke-RestMethod "https://api.github.com/repos/$releaseRepo/contents/latest.json?ref=main"
@@ -49,8 +52,7 @@ try {
     $release = Get-AndroidReleaseVersion (Get-Content pubspec.yaml -Raw) $ReleaseVersion
     $version = $release.Version
     $versionCode = $release.Code
-    $runs = (Invoke-ReleaseGitHub -Arguments @('api', "repos/Valtern/Cravewise/actions/runs?head_sha=$sourceSha&event=push&per_page=30") | ConvertFrom-Json).workflow_runs
-    Assert-AndroidReleaseSource $sourceSha (Get-ReleaseMain) $runs
+    Assert-AndroidReleaseSource $sourceSha (Get-ReleaseMain) (Get-ReleaseCiRuns)
     $health = Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/health'
     $schema = Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/openapi.json'
     Assert-AndroidReleaseBackend $health $schema
@@ -84,7 +86,8 @@ try {
         return
     }
     # Recheck after the build. Contents PUT uses the original SHA to reject concurrent metadata changes.
-    Assert-AndroidReleaseSource $sourceSha (Get-ReleaseMain) $runs
+    Assert-AndroidReleaseSource $sourceSha (Get-ReleaseMain) (Get-ReleaseCiRuns)
+    Assert-AndroidReleaseBackend (Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/health') (Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/openapi.json')
     $current = Get-PublicManifest
     if ($current.Sha -cne $previous.Sha) { throw 'Update metadata changed during the build. Start again.' }
     Assert-AndroidReleaseCode $versionCode $current.Data

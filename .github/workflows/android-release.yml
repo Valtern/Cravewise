@@ -85,12 +85,14 @@ jobs:
             }
             New-Item -ItemType Directory -Path $signingDir -Force | Out-Null
             chmod 700 $signingDir
+            if ($LASTEXITCODE -ne 0) { throw 'Could not restrict the temporary signing directory.' }
             try {
               [IO.File]::WriteAllBytes($keystore, [Convert]::FromBase64String($env:ANDROID_KEYSTORE_BASE64))
               $keys = $env:ANDROID_SIGNING_PROPERTIES -replace '(?m)^storeFile=.*$', "storeFile=$keystore"
               if ($keys -notmatch '(?m)^storeFile=') { throw 'Missing signing path.' }
               [IO.File]::WriteAllText($properties, $keys)
               chmod 600 $keystore $properties
+              if ($LASTEXITCODE -ne 0) { throw 'Could not restrict temporary signing files.' }
             } catch { throw 'Could not prepare temporary Android signing material.' }
             $env:ANDROID_KEYSTORE_BASE64 = ''
             $env:ANDROID_SIGNING_PROPERTIES = ''
