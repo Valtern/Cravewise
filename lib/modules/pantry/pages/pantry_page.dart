@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/routing/app_routes.dart';
@@ -63,7 +64,7 @@ class _PantryPageState extends ConsumerState<PantryPage> {
         ),
         const SizedBox(height: 6),
         AnimatedSize(
-          duration: const Duration(milliseconds: 250),
+          duration: AppMotion.duration(context, 250),
           curve: Curves.easeInOut,
           child: SelectedPantryChips(
             selected: selected,
@@ -75,7 +76,7 @@ class _PantryPageState extends ConsumerState<PantryPage> {
         const SectionHeading(title: 'Canonical ingredients'),
         const SizedBox(height: 12),
         AnimatedSwitcher(
-          duration: const Duration(milliseconds: 250),
+          duration: AppMotion.duration(context, 250),
           child: catalogAsync.when(
             loading: () => const AppPanel(
               key: ValueKey('pantry_loading'),

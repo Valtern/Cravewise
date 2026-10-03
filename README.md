@@ -68,7 +68,11 @@ Auth lives in `lib/modules/auth/`; private Settings lives in `lib/modules/settin
 
 Android secure storage requires Android 6.0+ (API 23); app backup is disabled to avoid restoring unusable encrypted credentials. Web uses the package's experimental WebCrypto/encrypted local storage implementation, requires **HTTPS or localhost**, and is bound to the browser/origin. It is accessible to same-origin JavaScript, unlike an HttpOnly cookie: deployment must use HTTPS, HSTS and appropriate script/security headers. A change of hostname or port creates a separate session store. Account requests reject non-HTTPS remote API hosts; loopback HTTP is supported for local development. No client signing secret or auth key is configured.
 
-All screens share the supplied mockup’s warm parchment, mustard gold and olive/charcoal, compact rectangular panels, procedural paper grain and wheat/grass silhouettes. One reusable `GrainBackground` continues behind the transparent bottom navigation with gold icon-and-label highlights and decorates auth/cooking views. Existing native animations remain; auth transitions and feedback use small fades/size changes.
+All screens share warm parchment, mustard gold and olive/charcoal, compact rectangular panels and procedural paper grain. `GrainBackground` paints a restrained native landscape of soft hills, field contours, a small farm/silo, fence and foreground wheat. Cached layers move by different small amounts during navigation, then stop. No image or animation dependency is added.
+
+`PrimaryShell` keeps one environment and bottom bar around the existing named screens. Home → Pantry → Your needs → Meals uses brief directional travel and fades; reverse navigation reverses travel. Deliberate horizontal touch swipes change one section, requiring at least 72 px travel, at most 28 px vertical drift and a 2.5:1 horizontal ratio. Vertical lists and sliders claim their gestures first; mouse text selection remains available. Entry after sign-in, signup or session restore reveals the environment over 620 ms, with content settling slightly later while remaining interactive. Get started softly reveals the same scenery around the signup form. Authentication and preference loading never wait for animation.
+
+OS reduced motion removes lateral travel/parallax and makes custom feedback, chips, cards and cooking-sheet transitions immediate. Preference feedback and the update badge use brief native state transitions. The landscape stays still when idle. Physical Android performance remains to be checked when a phone is connected; web rendering and deterministic touch tests verify layout and interaction separately.
 
 ## Code Map
 
@@ -86,8 +90,8 @@ lib/
     constraints/           TWD budget and restriction state, provider, and UI
     recommendations/       Response models, service, controller state, and meal cards
   shared/
-    layouts/               AppScaffold with responsive layout and navigation
-    theme/                 AppTheme, AppPalette, and typography
+    layouts/               AppScaffold and PrimaryShell with shared environment/navigation
+    theme/                 AppTheme, AppPalette, typography and reduced-motion policy
     widgets/               AppPanel, SectionHeading, and GrainBackground
 backend/
   app/                     FastAPI routes, settings, models, schemas, services, and queries

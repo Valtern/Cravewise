@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../shared/theme/app_theme.dart';
@@ -17,6 +18,10 @@ class CookingInstructionsSheet extends ConsumerStatefulWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
+      useRootNavigator: true,
+      sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
+          ? AnimationStyle.noAnimation
+          : null,
       backgroundColor: AppPalette.parchment,
       clipBehavior: Clip.antiAlias,
       shape: const RoundedRectangleBorder(
@@ -181,7 +186,7 @@ class _CookingInstructionsSheetState
                 style: textTheme.bodySmall,
               ),
               AnimatedSize(
-                duration: const Duration(milliseconds: 180),
+                duration: AppMotion.duration(context, 180),
                 child: _launchError == null
                     ? const SizedBox.shrink()
                     : Padding(

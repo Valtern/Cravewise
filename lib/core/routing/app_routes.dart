@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../modules/constraints/pages/constraints_page.dart';
 import '../../modules/auth/pages/auth_page.dart';
-import '../../modules/settings/pages/settings_page.dart';
-import '../../modules/dashboard/pages/dashboard_page.dart';
-import '../../modules/pantry/pages/pantry_page.dart';
-import '../../modules/recommendations/pages/recommendations_page.dart';
 import '../../modules/welcome/pages/welcome_page.dart';
+import '../../shared/layouts/primary_shell.dart';
 
 abstract final class AppRoutes {
   static const welcome = '/';
@@ -17,6 +13,7 @@ abstract final class AppRoutes {
   static const login = '/login';
   static const signup = '/signup';
   static const settings = '/settings';
+  static const primary = [dashboard, pantry, constraints, recommendations];
 
   static Route<void> onGenerateRoute(
     RouteSettings settings, {
@@ -30,12 +27,15 @@ abstract final class AppRoutes {
       welcome => const WelcomePage(),
       login => const AuthPage(),
       signup => const AuthPage(register: true),
-      dashboard => const DashboardPage(),
-      pantry => const PantryPage(),
-      constraints => const ConstraintsPage(),
-      recommendations => const RecommendationsPage(),
-      AppRoutes.settings => const SettingsPage(),
-      _ => authenticated ? const DashboardPage() : const WelcomePage(),
+      dashboard ||
+      pantry ||
+      constraints ||
+      recommendations ||
+      AppRoutes.settings => PrimaryShell(initialRoute: route!),
+      _ =>
+        authenticated
+            ? const PrimaryShell(initialRoute: dashboard)
+            : const WelcomePage(),
     };
 
     return PageRouteBuilder<void>(
@@ -43,9 +43,23 @@ abstract final class AppRoutes {
       pageBuilder: (context, animation, secondaryAnimation) => page,
       transitionDuration: const Duration(milliseconds: 200),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        if (MediaQuery.disableAnimationsOf(context)) return child;
         return FadeTransition(
-          opacity: CurvedAnimation(parent: animation, curve: Curves.easeInOut),
-          child: child,
+          opacity: animation.drive(
+            CurveTween(
+              curve: const Interval(0.15, 1, curve: Curves.easeOutCubic),
+            ),
+          ),
+          child: FadeTransition(
+            opacity: ReverseAnimation(
+              secondaryAnimation.drive(
+                CurveTween(
+                  curve: const Interval(0, 0.4, curve: Curves.easeOutCubic),
+                ),
+              ),
+            ),
+            child: child,
+          ),
         );
       },
     );

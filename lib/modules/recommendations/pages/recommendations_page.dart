@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/routing/app_routes.dart';
@@ -134,7 +135,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
 
         // Result content with smooth AnimatedSwitcher
         AnimatedSwitcher(
-          duration: const Duration(milliseconds: 280),
+          duration: AppMotion.duration(context, 280),
           child: _buildStateContent(context, state),
         ),
       ],

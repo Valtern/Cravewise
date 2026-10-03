@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 
 import '../../../shared/theme/app_theme.dart';
 import '../models/pantry_ingredient.dart';
@@ -48,7 +49,7 @@ class _SelectedPantryChipsState extends State<SelectedPantryChips> {
           TweenAnimationBuilder<double>(
             key: ValueKey('chip_transition_$name'),
             tween: Tween(begin: 0, end: widget.selected.contains(name) ? 1 : 0),
-            duration: const Duration(milliseconds: 180),
+            duration: AppMotion.duration(context, 180),
             curve: Curves.easeInOut,
             onEnd: () {
               if (!widget.selected.contains(name)) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 
 import '../../../shared/theme/app_theme.dart';
 import '../models/pantry_ingredient.dart';
@@ -34,7 +35,7 @@ class IngredientTile extends StatelessWidget {
               ),
             ),
             AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
+              duration: AppMotion.duration(context, 200),
               curve: Curves.easeInOut,
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
@@ -44,7 +45,7 @@ class IngredientTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
               ),
               child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
+                duration: AppMotion.duration(context, 200),
                 transitionBuilder: (child, animation) =>
                     ScaleTransition(scale: animation, child: child),
                 child: Icon(

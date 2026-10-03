@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../models/recommendation_response.dart';
@@ -38,7 +39,18 @@ class _MealCardState extends State<MealCard>
         ),
       ),
     );
-    _entrance.forward();
+  }
+
+  bool _started = false;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _entrance.value = 1;
+    } else if (!_started) {
+      _entrance.forward();
+    }
+    _started = true;
   }
 
   @override
@@ -158,7 +170,7 @@ class _MealCardState extends State<MealCard>
                 ),
               ),
               AnimatedSize(
-                duration: const Duration(milliseconds: 200),
+                duration: AppMotion.duration(context, 200),
                 child: _expandedDetails
                     ? Padding(
                         padding: const EdgeInsets.only(bottom: 6),

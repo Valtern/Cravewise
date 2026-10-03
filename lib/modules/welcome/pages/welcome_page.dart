@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../shared/theme/app_theme.dart';
@@ -22,7 +23,7 @@ class WelcomePage extends ConsumerWidget {
                 constraints: const BoxConstraints(maxWidth: 330),
                 child: TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0, end: 1),
-                  duration: const Duration(milliseconds: 260),
+                  duration: AppMotion.duration(context, 260),
                   builder: (context, progress, child) => Opacity(
                     opacity: progress,
                     child: Transform.translate(

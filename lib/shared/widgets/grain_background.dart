@@ -4,11 +4,18 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Cached procedural paper flecks and harvest silhouettes, without image assets.
+/// Static paper and cached native artwork. Only layer transforms move.
 class GrainBackground extends StatelessWidget {
-  const GrainBackground({super.key, required this.child});
+  const GrainBackground({
+    super.key,
+    required this.child,
+    this.scene = 0,
+    this.entrance = 1,
+  });
 
   final Widget child;
+  final double scene;
+  final double entrance;
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +30,31 @@ class GrainBackground extends StatelessWidget {
             ),
           ),
         ),
+        for (final layer in _LandscapeLayer.values)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: ClipRect(
+                child: Opacity(
+                  opacity: Interval(
+                    layer.index * 0.12,
+                    1,
+                    curve: Curves.easeOutCubic,
+                  ).transform(entrance),
+                  child: Transform.translate(
+                    offset: Offset(
+                      -scene * (layer.index + 1) * 7,
+                      (1 - Curves.easeOutCubic.transform(entrance)) *
+                          (layer.index + 1) *
+                          8,
+                    ),
+                    child: RepaintBoundary(
+                      child: CustomPaint(painter: _LandscapePainter(layer)),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         child,
       ],
     );
@@ -54,6 +86,126 @@ class _GrainPainter extends CustomPainter {
         );
       }
     }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+enum _LandscapeLayer { hills, farm, fields, wheat }
+
+class _LandscapePainter extends CustomPainter {
+  const _LandscapePainter(this.layer);
+  final _LandscapeLayer layer;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final wash = Paint()..style = PaintingStyle.fill;
+    switch (layer) {
+      case _LandscapeLayer.hills:
+        canvas.drawCircle(
+          Offset(w * 0.86, h * 0.19),
+          33,
+          wash..color = AppPalette.gold.withValues(alpha: 0.09),
+        );
+        for (var ridge = 0; ridge < 3; ridge++) {
+          final base = h - 126 + ridge * 26;
+          final path = Path()
+            ..moveTo(-90, h + 30)
+            ..lineTo(-90, base)
+            ..cubicTo(
+              w * 0.18,
+              base - 54,
+              w * 0.25,
+              base + 28,
+              w * 0.48,
+              base - 16,
+            )
+            ..cubicTo(
+              w * 0.74,
+              base - 58,
+              w * 0.86,
+              base + 4,
+              w + 100,
+              base - 27,
+            )
+            ..lineTo(w + 100, h + 30)
+            ..close();
+          canvas.drawPath(
+            path,
+            wash..color = AppPalette.sage.withValues(alpha: 0.055),
+          );
+        }
+      case _LandscapeLayer.farm:
+        // A tiny muted farm on the horizon, with uneven roof edges.
+        final x = w * 0.78;
+        final y = h - 139;
+        canvas.drawPath(
+          Path()
+            ..moveTo(x - 22, y)
+            ..lineTo(x - 22, y - 18)
+            ..lineTo(x - 27, y - 18)
+            ..lineTo(x - 4, y - 36)
+            ..lineTo(x + 19, y - 18)
+            ..lineTo(x + 15, y - 17)
+            ..lineTo(x + 15, y)
+            ..close(),
+          wash..color = AppPalette.olive.withValues(alpha: 0.18),
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndCorners(
+            Rect.fromLTWH(x + 20, y - 39, 15, 39),
+            topLeft: const Radius.circular(8),
+            topRight: const Radius.circular(9),
+          ),
+          wash..color = AppPalette.amber.withValues(alpha: 0.16),
+        );
+        canvas.drawRect(
+          Rect.fromLTWH(x - 9, y - 13, 9, 13),
+          wash..color = AppPalette.parchment.withValues(alpha: 0.7),
+        );
+      case _LandscapeLayer.fields:
+        for (var strip = 0; strip < 5; strip++) {
+          final y = h - 109 + strip * 20;
+          canvas.drawPath(
+            Path()
+              ..moveTo(-100, y + 26)
+              ..cubicTo(w * 0.24, y - 26, w * 0.6, y + 40, w + 100, y - 12)
+              ..lineTo(w + 100, y + 7)
+              ..cubicTo(w * 0.6, y + 54, w * 0.24, y - 5, -100, y + 44)
+              ..close(),
+            wash
+              ..color = (strip.isEven ? AppPalette.gold : AppPalette.sage)
+                  .withValues(alpha: 0.075),
+          );
+        }
+        final fence = Paint()
+          ..color = AppPalette.olive.withValues(alpha: 0.15)
+          ..strokeWidth = 1.4
+          ..strokeCap = StrokeCap.round;
+        for (var i = 0; i < 8; i++) {
+          final x = w * 0.05 + i * 19;
+          final y = h - 81 - math.sin(i * 0.35) * 6;
+          canvas.drawLine(Offset(x, y - 17), Offset(x + 1, y + 6), fence);
+          if (i < 7) {
+            for (final rail in [4.0, 12.0]) {
+              canvas.drawLine(
+                Offset(x, y - rail),
+                Offset(x + 20, y - rail - 2),
+                fence,
+              );
+            }
+          }
+        }
+      case _LandscapeLayer.wheat:
+        _paintWheat(canvas, size);
+    }
+  }
+
+  void _paintWheat(Canvas canvas, Size size) {
+    final random = math.Random(41);
     final stem = Paint()
       ..color = AppPalette.olive.withValues(alpha: 0.32)
       ..style = PaintingStyle.stroke
@@ -62,7 +214,7 @@ class _GrainPainter extends CustomPainter {
     final seedPaint = Paint()..color = AppPalette.amber.withValues(alpha: 0.42);
     for (final side in [-1.0, 1.0]) {
       for (var i = 0; i < 8; i++) {
-        final x = side < 0 ? i * 6.0 : size.width - i * 6;
+        final x = side < 0 ? i * 6.0 : size.width + 35 - i * 6;
         final height = 60 + (i * 47 % 135).toDouble();
         final base = Offset(x, size.height + 5);
         final tip = Offset(x - side * (12 + i * 2), size.height - height);
@@ -97,7 +249,7 @@ class _GrainPainter extends CustomPainter {
         }
       }
     }
-    for (var i = 0; i < size.width / 7; i++) {
+    for (var i = 0; i < (size.width + 100) / 7; i++) {
       final x = i * 7.0;
       final height = 12 + random.nextDouble() * 35;
       canvas.drawPath(
@@ -115,5 +267,6 @@ class _GrainPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _LandscapePainter oldDelegate) =>
+      layer != oldDelegate.layer;
 }

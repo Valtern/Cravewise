@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'shared/theme/app_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/routing/app_routes.dart';
@@ -32,6 +33,9 @@ class _CraveWiseAppState extends ConsumerState<CraveWiseApp>
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
+
+  @override
+  void didChangeAccessibilityFeatures() => setState(() {});
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -69,9 +73,24 @@ class _CraveWiseAppState extends ConsumerState<CraveWiseApp>
         ),
       );
     }
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 220),
-      child: app,
+    // Auth swaps briefly mount two apps; their focus scopes need a common
+    // Directionality for reading-order traversal during the transition.
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: AnimatedSwitcher(
+        duration: AppMotion.duration(context, 220),
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation.drive(
+            CurveTween(
+              curve: child.key == app.key
+                  ? const Interval(0.3, 1, curve: Curves.easeOutCubic)
+                  : const Interval(0.7, 1, curve: Curves.easeOutCubic),
+            ),
+          ),
+          child: child,
+        ),
+        child: app,
+      ),
     );
   }
 }
