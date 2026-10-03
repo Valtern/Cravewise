@@ -40,7 +40,7 @@ try {
     if ($verification -match 'Android Debug') { throw 'Never publish an Android debug-signed APK.' }
     $signingProperties = if ($env:CRAVEWISE_SIGNING_PROPERTIES) { $env:CRAVEWISE_SIGNING_PROPERTIES } else { Join-Path (Split-Path $repo -Parent) 'Secrets\CraveWise\signing.properties' }
     $certificatePath = Join-Path (Split-Path $signingProperties -Parent) 'release-certificate.pem'
-    $certificate = [Security.Cryptography.X509Certificates.X509Certificate2]::CreateFromPemFile($certificatePath)
+    $certificate = [Security.Cryptography.X509Certificates.X509Certificate2]::CreateFromPem([IO.File]::ReadAllText($certificatePath))
     try { $expectedCertificate = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($certificate.RawData)).ToLowerInvariant() } finally { $certificate.Dispose() }
     if (-not ($verification | Select-String -SimpleMatch "Signer #1 certificate SHA-256 digest: $expectedCertificate")) { throw 'APK does not use the permanent CraveWise certificate.' }
     $output = Join-Path $repo 'build\releases'
@@ -65,7 +65,7 @@ try {
     $body | ConvertTo-Json | Set-Content -LiteralPath $requestPath -Encoding utf8
     & $GitHubCli api --method PUT "repos/$releaseRepo/contents/latest.json" --input $requestPath --jq '.commit.sha'
     if ($LASTEXITCODE -ne 0) { throw 'Manifest publication failed. Release exists; repair metadata before publishing another version.' }
-    $public = Invoke-RestMethod 'https://raw.githubusercontent.com/Valtern/Cravewise-Releases/main/latest.json'
+    $public = Invoke-RestMethod "https://raw.githubusercontent.com/Valtern/Cravewise-Releases/main/latest.json?versionCode=$versionCode"
     if ($public.sha256 -ne $hash -or $public.versionCode -ne $versionCode) { throw 'Public update metadata does not match the release.' }
     Write-Output "Published CraveWise $version ($versionCode) from $sourceSha; APK SHA-256 $hash"
 } finally { Pop-Location }
