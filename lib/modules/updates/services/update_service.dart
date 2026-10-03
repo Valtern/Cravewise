@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -53,11 +55,19 @@ class UpdateService {
         url.path != '/Valtern/Cravewise-Releases/main/latest.json') {
       throw const FormatException('Invalid update manifest URL.');
     }
-    final response = await _dio.get<Map<String, dynamic>>(
+    final response = await _dio.get<String>(
       url.toString(),
-      options: Options(followRedirects: false),
+      options: Options(
+        followRedirects: false,
+        responseType: ResponseType.plain,
+      ),
     );
-    return AppRelease.fromJson(response.data ?? {});
+    // GitHub raw content uses text/plain even for JSON files.
+    final data = jsonDecode(response.data ?? '');
+    if (data is! Map<String, dynamic>) {
+      throw const FormatException('Invalid release metadata.');
+    }
+    return AppRelease.fromJson(data);
   }
 
   Future<String> download(
