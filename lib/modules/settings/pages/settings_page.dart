@@ -7,6 +7,7 @@ import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../auth/services/auth_service.dart';
+import '../../updates/widgets/update_panel.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -72,6 +73,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       title: 'Settings',
       subtitle: 'Manage your account and app preferences.',
       children: [
+        const UpdatePanel(),
         AppPanel(
           child: Form(
             key: _form,

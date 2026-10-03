@@ -16,6 +16,7 @@ class AuthState {
     this.bootstrapError,
     this.notice,
     this.preferenceError,
+    this.preferenceWarning,
     this.savingPreferences = false,
   });
   final Customer? customer;
@@ -23,6 +24,7 @@ class AuthState {
   final String? bootstrapError;
   final String? notice;
   final String? preferenceError;
+  final String? preferenceWarning;
   final bool savingPreferences;
 }
 
@@ -50,13 +52,21 @@ class AuthController extends StateNotifier<AuthState> {
     state = const AuthState(bootstrapping: true);
     try {
       final customer = await _service.bootstrap();
-      if (customer != null) await _restorePreferences(generation);
+      final warning = customer == null
+          ? null
+          : await _tryRestorePreferences(generation);
       if (mounted && generation == _generation) {
-        state = AuthState(customer: customer);
+        state = AuthState(customer: customer, preferenceWarning: warning);
       }
     } on AuthFailure catch (error) {
       if (mounted && generation == _generation) {
-        state = AuthState(bootstrapError: error.message);
+        if (error.expired) {
+          await _service.clear();
+          _resetPrivateState();
+          if (mounted) state = AuthState(notice: error.message);
+        } else {
+          state = AuthState(bootstrapError: error.message);
+        }
       }
     } catch (_) {
       if (mounted && generation == _generation) {
@@ -79,19 +89,49 @@ class AuthController extends StateNotifier<AuthState> {
       name: name,
     );
     if (mounted && generation == _generation) {
+      _resetPrivateState();
       state = const AuthState(bootstrapping: true);
       try {
-        await _restorePreferences(generation);
+        final warning = await _tryRestorePreferences(generation);
         if (mounted && generation == _generation) {
-          state = AuthState(customer: customer);
+          state = AuthState(customer: customer, preferenceWarning: warning);
         }
-      } catch (_) {
+      } on AuthFailure catch (error) {
         if (mounted && generation == _generation) {
-          state = const AuthState(
-            bootstrapError:
-                'Could not restore your meal preferences. Please retry.',
-          );
+          await _service.clear();
+          _resetPrivateState();
+          if (mounted) state = AuthState(notice: error.message);
         }
+      }
+    }
+  }
+
+  Future<String?> _tryRestorePreferences(int generation) async {
+    try {
+      await _restorePreferences(generation);
+      return null;
+    } on AuthFailure catch (error) {
+      if (error.expired) rethrow;
+      return '${error.message} Reload saved setup to enable account saving.';
+    } catch (_) {
+      return 'Saved preferences could not be loaded. Reload saved setup to enable account saving.';
+    }
+  }
+
+  Future<void> reloadPreferences() async {
+    if (state.customer == null || _preferencesReady) return;
+    final generation = _generation;
+    try {
+      final warning = await _tryRestorePreferences(generation);
+      if (mounted && generation == _generation) {
+        state = AuthState(customer: state.customer, preferenceWarning: warning);
+      }
+    } on AuthFailure catch (error) {
+      if (mounted && generation == _generation && error.expired) {
+        _generation++;
+        await _service.clear();
+        _resetPrivateState();
+        if (mounted) state = AuthState(notice: error.message);
       }
     }
   }
@@ -178,7 +218,12 @@ class AuthController extends StateNotifier<AuthState> {
     try {
       final customer = await operation;
       if (mounted && generation == _generation) {
-        state = AuthState(customer: customer);
+        state = AuthState(
+          customer: customer,
+          preferenceWarning: state.preferenceWarning,
+          preferenceError: state.preferenceError,
+          savingPreferences: state.savingPreferences,
+        );
       }
     } on AuthFailure catch (error) {
       if (error.expired && generation == _generation) {
@@ -206,6 +251,18 @@ class AuthController extends StateNotifier<AuthState> {
                   : null)
             : 'Signed out on this device. The service could not revoke the remote session while offline.',
       );
+    }
+  }
+
+  Future<void> signOutOnDevice() async {
+    // Invalidate late bootstrap/restore responses before leaving the error screen.
+    _generation++;
+    _resetPrivateState();
+    try {
+      await _service.clear();
+      if (mounted) state = const AuthState();
+    } on AuthFailure catch (error) {
+      if (mounted) state = AuthState(bootstrapError: error.message);
     }
   }
 

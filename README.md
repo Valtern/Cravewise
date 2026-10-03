@@ -37,7 +37,7 @@ For the Python API, database setup, migrations, tests and Railway configuration,
 
 ## Phase 1 Flutter & API Flow
 
-1. **Landing → Sign in / Create account → Home:** Private customer accounts use name, normalized email and password (12–128 characters). Startup restores the secure session and account preferences before opening private routes. Home greets the customer and offers pantry, needs, meals and Settings action cards.
+1. **Landing → Sign in / Create account → Home:** Private customer accounts use name, normalized email and password (12–128 characters). Startup restores the secure session and attempts account preference loading. A valid customer can enter even when preferences are unavailable. Home greets the customer and offers pantry, needs, meals and Settings action cards.
 2. **Pantry (`GET /api/v1/ingredients`):** Fetches the canonical 74-ingredient catalog from the backend. A bounded continuous list stays finger-scrollable; page shortcuts smoothly jump in groups of **15** ingredients and follow manual scrolling. Page count derives from local search results; search resets the list position without losing selections. Selection stays in Riverpod throughout the app session, with animated shelf chips.
 3. **Your needs (Constraints):**
    - **Budget:** Maximum **additional purchase cost** in Taiwan Dollars (**NT$**), from NT$0 to **NT$1000**, in NT$10 slider increments with quick presets. Zero-budget (`NT$0`) pantry-only mode is fully supported.
@@ -56,7 +56,7 @@ For the Python API, database setup, migrations, tests and Railway configuration,
 
 ## Account preferences
 
-Authenticated `GET` and `PUT /api/v1/auth/preferences` store canonical pantry names, integer NT$0–1000 budget and controlled restriction keys in one customer-owned record. Preferences load before private UI; malformed responses or temporary load failures show a retry screen and cannot overwrite saved values.
+Authenticated `GET` and `PUT /api/v1/auth/preferences` store canonical pantry names, integer NT$0–1000 budget and controlled restriction keys in one customer-owned record. Old-service 404, temporary failures and malformed responses keep a valid customer in the app with a non-blocking warning. Saving remains disabled until **Reload saved setup** succeeds; reload replaces the current device setup with saved values. Exhausted 401 recovery clears invalid auth. Bootstrap auth errors expose **Sign out on this device**, which clears local material without waiting for remote revocation; late refresh results cannot recreate the session.
 
 Edits stay in Riverpod and save after 700 ms without another change; writes are serialized. App pause and logout flush pending edits. Save failures retain edits with visible retry feedback. Logout retains the account’s saved setup, and the next login restores it. There is no offline queue or device conflict engine: the last successful full-record save wins. Abrupt process termination before a save completes can lose recent edits.
 
@@ -110,8 +110,20 @@ test/
 
 Flutter tests use mocked network adapters and do not depend on external services or live network credentials during CI.
 
-Android's main manifest includes `INTERNET` for release API access. Verify platform outputs with `flutter build apk --release` and `flutter build web`. The current release build still uses the scaffold's debug signing key; distribution signing remains future work.
+Android's main manifest includes `INTERNET` for release API access. Verify platform outputs with `flutter build apk --release` and `flutter build web`. Release builds require the permanent signing configuration described below; debug builds retain normal debug signing.
 
 Development changes use the existing `experimental` branch; verify CI before updating `main`. Do not create extra development branches.
 
 Android build compatibility uses Gradle 8.14.3, AGP 8.11.1 and Kotlin 2.2.20 with the existing plugin DSL. A future AGP 9 migration remains separate work.
+
+## Android releases and updates
+
+[Cravewise-Releases](https://github.com/Valtern/Cravewise-Releases) is public and contains only compiled signed APKs and distribution metadata. Source stays private. The updater reads [latest.json](https://raw.githubusercontent.com/Valtern/Cravewise-Releases/main/latest.json) without a GitHub token, checks once at startup and offers manual checks in Settings. Failures never block auth or the app. A higher numeric `versionCode` adds a small **!** to Settings; downloads start only after the customer taps **Download and install update**.
+
+Dio downloads to app cache with progress and bounded HTTPS redirects to GitHub asset hosts. SHA-256 must match before installation. Android checks the archive package ID, higher/exact versionCode and signing certificate against the installed app, rechecks the checksum, then uses a restricted FileProvider content URI to open the system installer. If needed, it opens Android's **Install unknown apps** page for CraveWise; return and tap **Install downloaded update** again. Android still asks for installation confirmation. No broad storage permission or silent installation is used. APK install controls are hidden on web/iOS and other platforms.
+
+**Permanent identity:** keep `com.cravewise.cravewise`, the same release signing certificate and a strictly increasing build number (`version: 0.2.0+2`). Local private material is in `D:\Internship project\Secrets\CraveWise\`: keystore, signing properties, public certificate and backup instructions. Gradle also accepts `CRAVEWISE_SIGNING_PROPERTIES`; otherwise it finds the sibling Secrets directory. Missing release signing fails clearly. Never commit/upload signing material; keep a separate private offline backup, because losing the key breaks future updates.
+
+The first official updater-enabled APK must be installed manually once. Existing **debug-signed** builds cannot update to the permanent certificate: uninstall the development build first (clears local app data), then sign in again to restore account preferences. Future official signed releases update in place.
+
+Publish with authenticated GitHub CLI and PowerShell 7: `./scripts/publish-android-release.ps1`. It requires a clean checkout at the exact merged `origin/main`, green main CI and a deployed preference API, builds/signature-checks the APK, publishes the release/checksum, then updates `latest.json`. Override `-Flutter`, `-GitHubCli` or `-AndroidBuildTools` for local tool paths. The existing `experimental` branch can fast-forward to merged main; no extra source branch is needed. Confirm Neon development is at `0003_customer_preferences` and live old-account checks pass before running it. Publication is manual; no cross-repository Actions token is configured.

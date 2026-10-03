@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/routing/app_routes.dart';
 import 'modules/auth/pages/bootstrap_page.dart';
 import 'modules/auth/providers/auth_provider.dart';
+import 'modules/updates/providers/update_provider.dart';
 import 'shared/theme/app_theme.dart';
 
 void main() {
@@ -42,6 +43,7 @@ class _CraveWiseAppState extends ConsumerState<CraveWiseApp>
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(updateProvider);
     final auth = ref.watch(authProvider);
     final Widget app;
     if (auth.bootstrapping || auth.bootstrapError != null) {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../modules/updates/widgets/settings_icon.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../modules/auth/providers/auth_provider.dart';
@@ -72,10 +73,7 @@ class AppScaffold extends ConsumerWidget {
                                   context,
                                   AppRoutes.settings,
                                 ),
-                          icon: const Icon(
-                            Icons.settings_outlined,
-                            color: AppPalette.olive,
-                          ),
+                          icon: const SettingsIcon(),
                         ),
                       ],
                     ),
@@ -100,6 +98,23 @@ class AppScaffold extends ConsumerWidget {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: 16),
+                    if (auth.preferenceWarning != null) ...[
+                      Text(auth.preferenceWarning!),
+                      const Text(
+                        'Reloading replaces this device’s current setup with your saved preferences.',
+                        style: TextStyle(fontSize: 11),
+                      ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton(
+                          onPressed: ref
+                              .read(authProvider.notifier)
+                              .reloadPreferences,
+                          child: const Text('Reload saved setup'),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
                     if (auth.preferenceError != null) ...[
                       Row(
                         children: [

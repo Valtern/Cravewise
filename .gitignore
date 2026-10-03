@@ -55,3 +55,7 @@ backend/.venv/
 .ruff_cache/
 *.egg-info/
 .firecrawl/
+**/signing.properties
+**/*.jks
+**/*.keystore
+**/*.p12

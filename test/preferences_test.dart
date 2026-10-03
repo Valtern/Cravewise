@@ -160,17 +160,18 @@ void main() {
     },
   );
   test(
-    'failed load blocks private UI and cannot overwrite saved preferences',
+    'failed load allows private UI but cannot overwrite saved preferences',
     () async {
       final server = PreferenceServer()..failLoad = true;
       final container = await start(server);
-      expect(container.read(authProvider).bootstrapError, isNotNull);
-      expect(container.read(authProvider).customer, isNull);
+      expect(container.read(authProvider).bootstrapError, isNull);
+      expect(container.read(authProvider).customer, isNotNull);
+      expect(container.read(authProvider).preferenceWarning, isNotNull);
       container.read(constraintsProvider.notifier).setBudget(0);
       await container.read(authProvider.notifier).flushPreferences();
       expect(server.writes, 0);
       server.failLoad = false;
-      await container.read(authProvider.notifier).bootstrap();
+      await container.read(authProvider.notifier).reloadPreferences();
       expect(container.read(constraintsProvider).budget, 300);
     },
   );
@@ -192,7 +193,9 @@ void main() {
       final server = PreferenceServer();
       server.stored[1] = invalid;
       final container = await start(server);
-      expect(container.read(authProvider).bootstrapError, isNotNull);
+      expect(container.read(authProvider).bootstrapError, isNull);
+      expect(container.read(authProvider).customer, isNotNull);
+      expect(container.read(authProvider).preferenceWarning, isNotNull);
       expect(container.read(pantryProvider), isEmpty);
       expect(container.read(constraintsProvider).budget, 100);
       expect(server.writes, 0);
