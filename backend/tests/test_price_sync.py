@@ -82,9 +82,9 @@ def test_multiple_markets_mean_once_ceiling_and_order_independence():
 
 
 def test_decimal_exact_boundary_is_not_rounded_twice():
-    _, refs = derived("taichung", [retail("A", "0.01"), retail("B", "0.11")])
+    _, refs = derived("taichung", [retail("A", "0.05"), retail("B", "0.07")])
     assert refs[0]["data"]["rounded_price"] == "0.01"  # exact 0.06 / 6
-    _, refs = derived("taichung", [retail("A", "0.01"), retail("B", "0.12")])
+    _, refs = derived("taichung", [retail("A", "0.05"), retail("B", "0.08")])
     assert refs[0]["data"]["rounded_price"] == "0.02"
 
 
@@ -123,10 +123,139 @@ def test_trade_uses_published_evidence_to_filter_unusable_quotes(changes):
     assert observations == [] and report["rejected_observations_or_rows"] == 1
 
 
-def test_real_variation_is_not_trimmed_by_an_arbitrary_threshold():
-    _, refs = derived("taichung", [retail("A", "1"), retail("B", "1000")])
+def test_ordinary_sparse_market_variation_is_preserved():
+    _, refs = derived("taichung", [retail("A", "30"), retail("B", "90")])
     assert refs[0]["data"]["sample_count"] == 2
-    assert refs[0]["data"]["rounded_price"] == "83.42"
+    assert refs[0]["data"]["rounded_price"] == "10.00"
+
+
+@pytest.mark.parametrize("product", ["白蝦", "胡蘿蔔"])
+def test_real_extreme_quote_cannot_poison_a_supported_mean(product):
+    # Real 17 September shrimp distribution, plus the same case for another identity.
+    prices = ["200", "224", "272", "320", "336", "384", "400", "7600"]
+    rows = [retail(str(i), **{product: price}) for i, price in enumerate(prices)]
+    observations, _ = parse_prices("taichung", rows, NOW)
+    refs, report = derive_references(observations, NOW)
+    data = next(
+        r["data"]
+        for r in refs
+        if r["data"]["canonical"] == ("shrimp" if product == "白蝦" else "carrot")
+    )
+    assert data["sample_count"] == 7
+    assert data["rounded_price"] == "50.86"  # formerly 202.84 per 100g
+    assert len(data["candidate_observation_fingerprints"]) == 8
+    assert len(data["excluded_observations"]) == 1
+    bad = next(
+        r for r in observations if r["original_product"] == product and r["price"] == "7600.00"
+    )
+    assert bad["fingerprint"] == data["excluded_observations"][0]["fingerprint"]
+    assert bad["fingerprint"] not in data["observation_fingerprints"]
+    assert report["contradictions_excluded"] == 1
+    assert refs == derive_references(list(reversed(observations)), NOW)[0]
+
+
+@pytest.mark.parametrize(
+    "prices",
+    [
+        ["384", "7600"],  # actual latest-day group: no safe way to pick either quote
+        ["300", "384", "7600"],  # two agreeing markets are still insufficient
+        ["60", "65", "600", "650"],  # equally supported contradictory clusters
+        ["1", "4", "16", "64"],  # extreme spread with no coherent consensus
+    ],
+)
+def test_ambiguous_contradictory_groups_produce_no_reference(prices):
+    observations, _ = parse_prices(
+        "taichung", [retail(str(i), p) for i, p in enumerate(prices)], NOW
+    )
+    refs, report = derive_references(observations, NOW)
+    assert refs == []
+    assert report["groups_refused"] == 1
+    assert report["contributors_used"] == 0
+    assert report["contradictions_excluded"] == 0  # no individual quote declared wrong
+    assert report["observations_in_refused_groups"] == len(prices)
+
+
+def test_broad_connected_wholesale_variation_is_not_trimmed():
+    # Actual 4 October MOA onion values: 9.64x total spread, no 5x isolated gap.
+    prices = [
+        "3.90",
+        "14.80",
+        "19",
+        "19.60",
+        "20",
+        "20.28",
+        "21.40",
+        "21.70",
+        "22.50",
+        "22.60",
+        "23.40",
+        "25",
+        "25.20",
+        "25.80",
+        "26.70",
+        "27",
+        "27",
+        "27.53",
+        "30.30",
+        "31.10",
+        "37.60",
+    ]
+    _, refs = derived(
+        "moa-trade",
+        [
+            trade(市場名稱=str(i), 市場代號=str(i), 平均價=p, 下價="0", 上價="0")
+            for i, p in enumerate(prices)
+        ],
+    )
+    assert refs[0]["data"]["sample_count"] == len(prices)
+    assert refs[0]["data"]["excluded_observations"] == []
+
+
+def test_consensus_needs_independent_markets_not_repeated_crop_variants():
+    rows = [trade(作物代號=str(i), 平均價="40", 下價="0", 上價="0") for i in range(5)]
+    rows.append(trade(市場名稱="B", 市場代號="B", 平均價="900", 下價="0", 上價="0"))
+    assert derived("moa-trade", rows)[1] == []
+
+
+def test_isolated_low_quote_is_handled_symmetrically():
+    rows = [retail(str(i), p) for i, p in enumerate(["1", "60", "65", "70"])]
+    observations, refs = derived("taichung", rows)
+    data = refs[0]["data"]
+    assert data["sample_count"] == 3 and data["rounded_price"] == "10.84"
+    assert len(data["excluded_observations"]) == 1
+    assert len(observations) == 4  # input remains unchanged
+
+
+def test_sources_do_not_supply_each_others_consensus():
+    retail_obs, _ = derived("taichung", [retail("A", "384"), retail("B", "7600")])
+    trade_obs, _ = derived(
+        "moa-trade",
+        [trade(市場名稱=str(i), 市場代號=str(i), 交易日期="115.10.04") for i in range(3)],
+    )
+    refs, report = derive_references(retail_obs + trade_obs, NOW)
+    assert len(refs) == 1 and refs[0]["data"]["source"] == "moa-trade"
+    assert report["groups_refused"] == 1
+
+
+@pytest.mark.parametrize("day", ["20261004", "20261005"])
+def test_bad_same_day_correction_or_new_day_preserves_good_reference_and_audit(engine, day):
+    good = [retail(str(i), p) for i, p in enumerate(["300", "320", "384", "7600"])]
+    bad = [retail("A", "384", 訪價日期=day), retail("B", "7600", 訪價日期=day)]
+    with Session(engine) as session, session.begin():
+        store(session, "taichung", good)
+    with Session(engine) as session, session.begin():
+        outcome = store(session, "taichung", bad)
+        assert outcome["references_added"] == outcome["references_activated"] == 0
+        current = session.scalar(select(DailyPriceReference).where(DailyPriceReference.is_current))
+        assert current.data["day"] == "2026-10-04"
+        assert current.data["rounded_price"] == "55.78"
+        assert session.scalar(select(func.count()).select_from(PriceObservation)) == 6
+        assert session.scalar(select(func.count()).select_from(PriceSourceRow)) == 6
+    with Session(engine) as session, session.begin():
+        again = store(session, "taichung", bad)
+        assert (
+            again["raw_rows_added"] == again["observations_added"] == again["references_added"] == 0
+        )
 
 
 def test_duplicates_and_conflicting_quotes():
@@ -138,6 +267,8 @@ def test_duplicates_and_conflicting_quotes():
     refs, excluded = derive_references(values, NOW)
     assert refs[0]["data"]["rounded_price"] == "5.00"
     assert excluded["derivation_exclusions"]["conflicting same-market/product/date quotes"] == 2
+    assert len(refs[0]["data"]["candidate_observation_fingerprints"]) == 3
+    assert len(refs[0]["data"]["excluded_observations"]) == 2
 
 
 def test_retail_wholesale_and_dates_never_blend():

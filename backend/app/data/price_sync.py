@@ -10,7 +10,7 @@ from decimal import Decimal
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from sqlalchemy import or_, select, text
+from sqlalchemy import func, or_, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, joinedload
 
@@ -31,7 +31,49 @@ from app.models import (
 from app.repositories.recipes import list_recipe_candidates
 from app.services.recommendations import price_basis, reference_price
 
-POLICY = "official-daily-mean-v1"
+POLICY = "official-daily-consensus-v2"
+# Scale-independent safeguards, deliberately wider than ordinary market variation.
+# Railway research found gradual MOA spreads up to 9.64x, but Taichung extremes
+# separated from ordinary quotes by about 20x. See backend/README.md for evidence.
+GAP_RATIO = Decimal(5)
+SPREAD_RATIO = Decimal(10)
+CONSENSUS_RATIO = Decimal(3)
+
+
+def comparable_quotes(rows: list[dict]) -> tuple[list[dict], str | None]:
+    """A separated, coherent 2/3 majority needs at least three distinct markets."""
+    rows = sorted(rows, key=lambda r: (Decimal(r["price"]), r["fingerprint"]))
+    clusters = [[rows[0]]]
+    for row in rows[1:]:
+        if Decimal(row["price"]) > Decimal(clusters[-1][-1]["price"]) * GAP_RATIO:
+            clusters.append([])
+        clusters[-1].append(row)
+    if (
+        len(clusters) == 1
+        and Decimal(rows[-1]["price"]) <= Decimal(rows[0]["price"]) * SPREAD_RATIO
+    ):
+        return rows, None
+
+    def markets(values):
+        return {(r["location"], r["source_market_code"]) for r in values}
+
+    consensus = [
+        cluster
+        for cluster in clusters
+        if len(markets(cluster)) >= 3
+        and len(cluster) * 3 >= len(rows) * 2
+        and len(markets(cluster)) * 3 >= len(markets(rows)) * 2
+        and Decimal(cluster[-1]["price"]) <= Decimal(cluster[0]["price"]) * CONSENSUS_RATIO
+    ]
+    if len(consensus) == 1:
+        return consensus[0], "extreme separated from supported market consensus"
+    return [], "contradictory group without supported market consensus"
+
+
+def reference_amount(total: Decimal, count: int, quantity: Decimal) -> Decimal:
+    """Exact Decimal ceiling at the reference boundary, including recurring means."""
+    cents, remainder = divmod(total * Decimal(10000), count * quantity)
+    return (cents + bool(remainder)) / Decimal(100)
 
 
 def source_url(source: str, now: datetime) -> str:
@@ -53,7 +95,7 @@ def source_url(source: str, now: datetime) -> str:
 
 
 def derive_references(observations: list[dict], now: datetime) -> tuple[list[dict], dict]:
-    """Equal weight per unique observation; conflicting market/product quotes stay out."""
+    """Preserve inputs; derive only comparable quotes with defensible consensus."""
     logical = defaultdict(list)
     for row in {r["fingerprint"]: r for r in observations}.values():
         key = tuple(
@@ -72,31 +114,70 @@ def derive_references(observations: list[dict], now: datetime) -> tuple[list[dic
         )
         logical[key].append(row)
     groups = defaultdict(list)
+    conflicts = defaultdict(list)
     rejected = Counter()
     today = (now.astimezone(UTC) + timedelta(hours=8)).date()
     for rows in logical.values():
-        if len(rows) != 1:
-            rejected["conflicting same-market/product/date quotes"] += len(rows)
-            continue
         row = rows[0]
         day = datetime.fromisoformat(row["observed_at"]).date()
         if not 0 <= (today - day).days <= STALE_DAYS:
-            rejected["stale or future observation"] += 1
+            rejected["stale or future observation"] += len(rows)
             continue
         key = (row["source"], row["canonical"], row["kind"], day.isoformat(), row["unit"])
+        if len(rows) != 1:
+            rejected["conflicting same-market/product/date quotes"] += len(rows)
+            conflicts[key].extend(rows)
+            continue
         groups[key].append(row)
     references = []
+    examples = []
+    candidates = contributors = outliers = refused = refused_observations = 0
     for (source, canonical, kind, day, unit), rows in sorted(groups.items()):
         quantities = {Decimal(r["quantity"]) for r in rows}
         if len(quantities) != 1 or unit != "g":
             rejected["incompatible native reference quantities/units"] += len(rows)
             continue
         native_quantity = quantities.pop()
+        candidates += len(rows)
+        considered = rows
+        conflict_rows = conflicts[(source, canonical, kind, day, unit)]
+        before_total = sum((Decimal(r["price"]) for r in considered), Decimal(0))
+        rows, reason = comparable_quotes(considered)
+        if reason:
+            excluded = sorted(
+                set(r["fingerprint"] for r in considered) - {r["fingerprint"] for r in rows}
+            )
+            rejected[reason] += len(excluded)
+            outliers += len(excluded) if rows else 0
+            refused += not rows
+            refused_observations += len(considered) if not rows else 0
+            examples.append(
+                {
+                    "canonical": canonical,
+                    "kind": kind,
+                    "day": day,
+                    "candidate_count": len(considered),
+                    "contributor_count": len(rows),
+                    "excluded_count": len(excluded),
+                    "reason": reason,
+                    "native_quantity": str(native_quantity),
+                    "native_min": str(min(Decimal(r["price"]) for r in considered)),
+                    "native_max": str(max(Decimal(r["price"]) for r in considered)),
+                    "before_reference": format(
+                        reference_amount(before_total, len(considered), native_quantity), ".2f"
+                    ),
+                    "after_reference": None,
+                }
+            )
+        if not rows:
+            continue
+        contributors += len(rows)
         total = sum((Decimal(r["price"]) for r in rows), Decimal(0))
         # Mean TWD per 100g, rounded upward once to cents. Decimal divmod avoids
         # rounding a recurring division before deciding the exact ceiling.
-        cents, remainder = divmod(total * Decimal(10000), len(rows) * native_quantity)
-        price = (cents + bool(remainder)) / Decimal(100)
+        price = reference_amount(total, len(rows), native_quantity)
+        if reason:
+            examples[-1]["after_reference"] = format(price, ".2f")
         data = {
             "policy": POLICY,
             "source": source,
@@ -113,12 +194,39 @@ def derive_references(observations: list[dict], now: datetime) -> tuple[list[dic
             "native_min": str(min(Decimal(r["price"]) for r in rows)),
             "native_max": str(max(Decimal(r["price"]) for r in rows)),
             "observation_fingerprints": sorted(r["fingerprint"] for r in rows),
+            "candidate_observation_fingerprints": sorted(r["fingerprint"] for r in considered),
+            "excluded_observations": [
+                {"fingerprint": fingerprint, "reason": reason}
+                for fingerprint in (excluded if reason else [])
+            ]
+            + [
+                {
+                    "fingerprint": r["fingerprint"],
+                    "reason": "conflicting same-market/product/date quotes",
+                }
+                for r in sorted(conflict_rows, key=lambda r: r["fingerprint"])
+            ],
         }
+        data["candidate_observation_fingerprints"] = sorted(
+            r["fingerprint"] for r in considered + conflict_rows
+        )
         fingerprint = digest(data)
         # Raw rows can change unrelated product columns without changing this price.
-        data["raw_row_hashes"] = sorted({r["raw_row_hash"] for r in rows})
+        data["raw_row_hashes"] = sorted({r["raw_row_hash"] for r in considered + conflict_rows})
         references.append({"fingerprint": fingerprint, "data": data})
-    return references, {"derivation_exclusions": dict(rejected)}
+    return references, {
+        "derivation_exclusions": dict(sorted(rejected.items())),
+        "candidate_observations": candidates,
+        "contributors_used": contributors,
+        "contradictions_excluded": outliers,
+        "groups_refused": refused,
+        "observations_in_refused_groups": refused_observations,
+        "groups_before_contradiction_filter": len(groups),
+        "contradiction_groups": len(examples),
+        "contradiction_examples": sorted(
+            examples, key=lambda e: (e["day"], e["canonical"], e["kind"]), reverse=True
+        )[:12],
+    }
 
 
 def save_source(
@@ -254,16 +362,61 @@ def pricing_coverage(session: Session, now: datetime) -> dict:
             if not item.is_optional:
                 pairs[(item.ingredient.normalized_name, item.unit)] = item
     counts = Counter()
+    priorities = Counter()
+    official = []
     fallback = []
     for (name, unit), item in sorted(pairs.items()):
         price = reference_price(item, "TWD", now=now)
         basis = price_basis(price) if price else "unpriced"
         counts[basis] += 1
+        if price and price.daily_reference:
+            priorities[f"official_{price.daily_reference.kind}"] += 1
+            official.append(
+                {
+                    "canonical": name,
+                    "unit": unit,
+                    "kind": price.daily_reference.kind,
+                    "source": price.daily_reference.source,
+                    "day": price.observed_at.date().isoformat(),
+                }
+            )
+        else:
+            priorities[basis] += 1
         if basis in {"legacy_fallback", "unpriced"}:
             fallback.append({"canonical": name, "unit": unit, "basis": basis})
+    current = list(
+        session.scalars(
+            select(DailyPriceReference)
+            .where(DailyPriceReference.is_current.is_(True))
+            .options(joinedload(DailyPriceReference.price_record))
+        )
+    )
+    today = (now.astimezone(UTC) + timedelta(hours=8)).date()
     return {
         "required_ingredient_unit_pairs": len(pairs),
         "counts": dict(counts),
+        "counts_by_priority": {
+            k: priorities[k]
+            for k in ("official_retail", "official_wholesale", "legacy_fallback", "unpriced")
+        },
+        "selected_official_prices": official,
+        "active_daily_references": len(current),
+        "archived_daily_references": session.scalar(
+            select(func.count())
+            .select_from(DailyPriceReference)
+            .where(DailyPriceReference.is_current.is_(False))
+        ),
+        "stale_or_future_current_references": sum(
+            not 0 <= (today - r.price_record.observed_at.date()).days <= STALE_DAYS for r in current
+        ),
+        "incompatible_official_units": sorted(
+            {
+                (r.data["canonical"], r.data["unit"])
+                for r in current
+                if r.data["canonical"] in {name for name, _ in pairs}
+                and (r.data["canonical"], r.data["unit"]) not in pairs
+            }
+        ),
         "fallback_or_unpriced": fallback,
     }
 

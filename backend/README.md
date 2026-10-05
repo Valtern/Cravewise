@@ -288,11 +288,34 @@ Ignore unavailable/nonpositive/nonfinite or malformed quotes, missing location, 
 dates, values outside exact storage precision, explicitly `(停)` markets, MOA `rest`/休市
 or nonpositive trading volume, and means inconsistent with supplied positive low/high
 bounds. Deduplicate identical observations; conflicting quotes for the same
-market/product/date are preserved but excluded from that derivation. Do not trim valid
-variation using distribution thresholds. Group compatible observations by source,
+market/product/date are preserved but excluded from that derivation. Group compatible observations by source,
 canonical ingredient, retail/wholesale kind, day and native quantity/unit. Every unique
 usable quote has equal weight, including mapped MOA crop variants. Classes and sources
-never blend. Sum exact Decimal native prices, take the arithmetic mean, normalize to
+never blend. Before averaging, apply `official-daily-consensus-v2`:
+
+- Sort exact Decimal quotes within that comparable group. Split at adjacent gaps
+  strictly greater than **5x**. A connected group with overall spread at most **10x**
+  retains every quote, including single quotes and ordinary sparse variation.
+- Otherwise require one cluster whose range is at most **3x**, with at least **three
+  distinct markets** and at least **two thirds** of both observations and markets.
+  Only that supported cluster contributes; separated extreme quotes are excluded.
+- Without that evidence, refuse the entire group. A conflicting pair has no majority,
+  and two agreeing markets cannot certify an outlier. Retain prior usable references
+  within the existing 30-day freshness window, otherwise use normal source/fallback
+  selection. Neither raw rows nor observations are modified.
+
+These are conservative relative-price safeguards, not ingredient price ceilings or
+claims of statistical certainty. The Railway research run on 5 October 2026 at 19:08
+Taiwan (deployment `6964481c-06fa-4a0d-bf33-06b6313cb9e3`, source `d3db7bf`, no DB)
+found MOA onion quotes with **9.64x** overall spread but no 5x isolated gap: all remain
+accepted. Taichung's 17 September shrimp quotes were **200, 224, 272, 320, 336, 384,
+400 and 7600 TWD/斤**; the supported seven-market cluster yields **50.86 TWD/100 g**,
+instead of the previous **202.84**. The latest 4 October group has only **384 and
+7600 TWD/斤**: refuse it rather than activating the previous naive **665.34 TWD/100 g**.
+The same rule applies to every mapped identity and both price classes. Agreement
+cannot detect a whole source being consistently wrong; a lone quote has no peer check.
+
+Sum exact Decimal native contributor prices, take the arithmetic mean, normalize to
 **TWD per 100 g**, and round upward **once to TWD 0.01**. Existing per-purchase cent
 rounding remains unchanged; mass prices cannot price egg counts.
 
@@ -302,7 +325,12 @@ of 1,000 rows; incomplete or repeated pagination preserves staged rows without
 activating a partial-market average. The 8 MB response limit and two bounded fetch
 attempts remain. A failed source rolls back its transaction only, never erasing previous
 prices or another source's successful import. Reports include reachability, row and
-observation counts, duplicates/rejections, coverage, freshness and references.
+observation counts, candidates, contributors, isolated extremes, refused groups and
+before/after reference examples. Counts are complete; examples are capped at twelve
+groups per source, newest first. Accepted reference JSON retains every considered
+observation fingerprint, contributors, exclusions/reasons and raw-row hashes. Refused
+groups leave no price record; retained raw snapshots plus the versioned deterministic
+policy and bounded job report provide the audit evidence.
 
 Unchanged reruns add no rows/references. A corrected complete snapshot recomputes that
 day using the new snapshot, retaining earlier inputs and references rather than mixing
