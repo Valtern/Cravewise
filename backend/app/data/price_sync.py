@@ -362,7 +362,17 @@ def main() -> None:
             session_factory=factory, sources=tuple(args.sources or PRICE_URLS), pages=args.pages
         )
         output = json.dumps(report, ensure_ascii=False, indent=2, default=str)
-        print(output)
+        # Railway can reorder separate stdout lines sharing a timestamp. Keep each
+        # bounded source report in one event so its counts/provenance stay together.
+        for source, outcome in report["sources"].items():
+            print(json.dumps({"source": source, **outcome}, ensure_ascii=False, default=str))
+        print(
+            json.dumps(
+                {key: value for key, value in report.items() if key != "sources"},
+                ensure_ascii=False,
+                default=str,
+            )
+        )
         if args.report:
             args.report.write_text(output + "\n", encoding="utf-8")
         if report["failures"]:
