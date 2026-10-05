@@ -11,7 +11,7 @@ app/schemas/        Typed recommendation constraints and API responses
 app/repositories/   Database queries
 app/services/       Application-facing operations
 app/api/routes/     Health, catalog and recommendation routes
-app/data/           Validated synthetic fixtures and explicit seed command
+app/data/           Synthetic fixtures, seed command and explicit real-data ingestion
 alembic/            Schema migrations
 tests/              Isolated engine, API, fixture, configuration and migration tests
 ```
@@ -43,7 +43,7 @@ The request and response below describe Phase 1. Handle empty recommendations as
 
 - **Pantry:** lowercase, trimmed, collapsed-whitespace names match catalog normalized names exactly. Duplicates are removed; unknown pantry names have no effect. Presence covers the entire recipe quantity. Pantry quantities and synonyms are not modeled.
 - **Restrictions:** `restrictions` accepts `pork`, `beef`, `chicken`, `seafood`, `dairy`, `egg`, `peanut`, `soy`, `gluten`, `vegetarian` and `vegan`. Ingredient categories map to validated `contains-*` recipe tags; diets require their positive diet tag and exclude conflicting animal/dairy/egg tags. `excluded_ingredients` excludes exact normalized names and also recognizes those ingredient-category identifiers (for example `pork` covers ground pork). Exclusions still apply to optional ingredients declared by a recipe. These are user-declared filters, not medical guarantees.
-- **Costs:** only missing, non-optional requirements are charged; optional requirements are omitted from both coverage and missing-item lists. Canonical `g`/`ml`/`piece` quantities use `required quantity × reference price / reference quantity`. Decimal line costs round **up** to TWD cents, then sum, so reported lines equal the total and a positive tiny purchase cannot become free. The newest usable same-unit TWD reference is selected by observation time, then price ID. Missing/incompatible prices make a recipe infeasible unless the ingredient is pantry-covered; no conversion or invented price is used. Prices remain synthetic estimates, proportional to consumption rather than whole-package purchase prices.
+- **Costs:** only missing, non-optional requirements are charged; optional requirements are omitted from both coverage and missing-item lists. Canonical `g`/`ml`/`piece` quantities use `required quantity × reference price / reference quantity`. Decimal line costs round **up** to TWD cents, then sum, so reported lines equal the total and a positive tiny purchase cannot become free. Compatible official retail references are preferred over wholesale, then legacy fixtures; within the same priority, observation time then price ID select the newest reference. No sources are averaged. Missing/incompatible prices make a recipe infeasible unless the ingredient is pantry-covered; no conversion or invented price is used. Prices remain synthetic estimates, proportional to consumption rather than whole-package purchase prices.
 - **Budget/ranking:** the nonnegative budget limits **additional** spending, including zero-budget pantry-first requests (zero-priced missing items are also allowed). Feasibility requires `estimated_additional_cost <= budget`. Results sort by ascending cost, missing ingredient count, normalized recipe name, then recipe ID. `limit` defaults to 20 and accepts 1–100; `total_feasible` reports the count before limiting.
 
 Malformed input, unsupported currency/restrictions and unknown request fields return 422. TWD is the only currency. Budget has at most 10 digits and two decimal places. Both ingredient arrays accept at most 200 submitted entries with 1–120-character normalized names; restrictions accept at most 20 submitted entries. Raw array bounds apply before deduplication. Valid requests with no feasible meals return 200 with an empty `recommendations` list. Decimal response quantities and money are JSON strings; the response-level `currency` applies to all costs.
@@ -208,3 +208,44 @@ SQLAlchemy ORM queries remain structured/parameterized; ingredient names are eva
 Railway currently runs under a trial allowance (30 days or $5 credit); continued hosting requires reviewing the account plan before that allowance expires.
 
 Semantic retrieval, embeddings, pgvector, RAG and LLMs remain deferred. Next, evaluate Phase 1 against curated constraint scenarios and plan traceable real catalog/price data. Quantity-aware pantry inventory and unit conversion remain future work; pantry membership, budget and restrictions now have account-bound storage.
+
+## Explicit real-data ingestion and curation
+
+`python -m app.data.ingestion.cli audit --report audit.json` fetches TheMealDB V1 `search.php?f=a` through `z` and three official Taiwan government APIs. It never connects to the database or runs at startup, during Alembic, ordinary tests or Railway deployment. `THEMEALDB_API_KEY` defaults to development key `1`; a future supporter key is backend environment configuration only. Keyed URLs are redacted from stored provenance. No website scraping or images are used.
+
+Sources: [TheMealDB V1 guide](https://www.themealdb.com/docs_api_guide.php), [Taichung retail 84539](https://data.gov.tw/dataset/84539), [MOA wholesale 8066](https://data.gov.tw/dataset/8066), [MOA rice 17092](https://data.gov.tw/dataset/17092). Source-specific parsers retain original product names, agency/dataset/market, source and normalized quantities/units, Decimal TWD price, original observation date and separate fetch date. Taichung NT$/台斤 uses 600 g ([BSMI definition](https://www.bsmi.gov.tw/wSite/public/Data/f1389840395062.pdf)); trade NT$/kg uses 1000 g; rice retail NT$/kg and wholesale NT$/100 kg use 1000 g and 100000 g. Zero/missing prices are unavailable, never free. Only explicitly mapped japonica finished white rice is covered; paddy is not rice.
+
+Fetches are bounded: 26 letter requests, one 1000-row sample per MOA dataset, at most 8 MB per response, two attempts with 15-second socket timeouts, and no redirects outside official HTTPS hosts. Letter enumeration does not establish completeness for names outside a–z. Reports expose source failures, fetched/mapped/unmapped/rejected counts, unique ingredient coverage, actual oldest/newest dates, retail/wholesale counts and observations over 30 days old. Dates are never replaced by fetch time. Source ordering may change the bounded MOA sample; it is not an entire-history export.
+
+`app/data/ingestion/mappings.py` contains reviewed exact aliases and Chinese product mappings. Unknown ingredients, compound products, ambiguous measures/packages and unsupported dates are reported/quarantined. Explicit g/kg/oz/lb and ml/L conversions are exact; region-qualified metric spoons/fluid ounces are supported. Unqualified cups/spoons/fluid ounces remain ambiguous and no density is invented. Bare numeric counts are accepted only for eggs. TheMealDB tags/categories are retained for audit and never determine safety. Source records lack structured servings/prep time; those require human curation.
+
+Migration `0004_catalog_provenance` adds only `imported_recipes` and `price_observations`; existing catalog/account tables remain unchanged. Stage recipes by unique source/external ID; changed unpromoted sources update the staging record. A promoted source change requires re-curation. Price observations use an immutable fingerprint excluding fetch time; identical refetches add nothing, while changed prices preserve history. These tables are separate from active recommendations.
+
+After **approved merge/deployment of the committed migration**, configure a local or verified Neon **development** database and run:
+
+```sh
+python -m app.data.ingestion.cli stage --expected-host <verified-development-host> --report staging-plan.json
+# Inspect the plan; then repeat with --write to stage. Failures block partial writes
+# unless --allow-partial is explicitly supplied.
+python -m app.data.ingestion.cli promote --expected-host <verified-development-host> --selection reviewed.json
+# Inspect the promotion plan; repeat with --write only after approval/review.
+```
+
+SQLite needs no `--expected-host`; PostgreSQL requires the exact verified development host and TLS. Do not use production. Commands are dry-run by default, atomic on write, append-only on promotion and never delete fixtures or replace the shared catalog. Prices older than 30 days require an explicit `--allow-stale-prices` research decision. Do not apply this PR migration to shared Neon before it is committed, pushed and approved for normal main deployment.
+
+A reviewed selection has this small shape (replace IDs/hashes with actual staged values):
+
+```json
+{
+  "recipes": [{
+    "external_id": "12345", "content_hash": "<reviewed source SHA-256>",
+    "servings": 2, "prep_minutes": 20, "tags": ["contains-egg"],
+    "restrictions_reviewed": true, "rights_reviewed": true
+  }],
+  "prices": ["<reviewed observation fingerprint>"]
+}
+```
+
+Every selected recipe must have fully mapped/normalized quantities, fit exact catalog precision and include all curated contains-* classifications. Positive vegetarian/vegan claims must be reviewed and consistent; absence of a source tag does not establish safety. Repeated promotion adds nothing; incompatible re-curation fails instead of overwriting active recipes. Price coverage is reported by canonical **identity and unit** (egg prices per mass cannot price egg counts). Review [TheMealDB terms](https://www.themealdb.com/terms_of_use.php), production supporter-key guidance and third-party content rights before distributing imported recipes; Taiwan sources use Government Data Open License v1 attribution.
+
+The shared catalog remains synthetic. See [the measured first audit](docs/real-data-audit.md) for exact coverage and access limitations. CI uses hand-authored payloads and retained synthetic fixtures; no live APIs are needed.

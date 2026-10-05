@@ -43,7 +43,7 @@ function Assert-AndroidReleaseVersion([string]$Version, [long]$Code, $Previous, 
         throw 'Existing update metadata has an invalid version.'
     }
     if (-not $VerifyOnly -and [version]$Version -le [version]$Previous.version) {
-        throw 'Every public APK must increase both version and versionCode in pubspec.yaml before merge.'
+        throw 'Every public APK must increase both released version and versionCode.'
     }
 }
 
@@ -54,26 +54,40 @@ function Test-AndroidReleaseCandidate($Release, $Previous) {
     return $true
 }
 
-function Assert-AndroidReleasePullRequest($Release, $Base, $Previous, [string[]]$ChangedFiles, [string]$Notes, [string]$Body) {
-    $candidate = Test-AndroidReleaseCandidate $Release $Previous
-    $baseManifest = @{version = $Base.Version; versionCode = $Base.Code}
-    $advancesMain = Test-AndroidReleaseCandidate $Release $baseManifest
-    # Runtime Dart, bundled artwork, native Android source and dependencies can
-    # affect customers. Backend, tests, docs and build/CI scripts are exempt.
-    $customerChanges = @($ChangedFiles | Where-Object {
-        $_ -match '^(lib/.*\.dart$|assets/(?!.*\.md$)|android/app/src/|pubspec\.(yaml|lock)$)'
-    }).Count -gt 0
-    $nonRelease = $Body -match '(?im)^Android release: not required - [^\s\r\n][^\r\n]*$'
-    if ($customerChanges -and -not $nonRelease) {
-        if (-not $candidate -or -not $advancesMain) {
-            throw 'Customer-facing Flutter changes must advance both pubspec version and versionCode beyond main and the public release. For an explicitly non-release change, add "Android release: not required - <reason>" to the PR body.'
-        }
-        if ('release-notes.md' -notin $ChangedFiles) {
-            throw 'Customer-facing Flutter changes must update matching release-notes.md in the same PR.'
-        }
+function Get-AndroidAutomaticRelease($Source, $Previous, [string]$Head) {
+    if ($Head -cnotmatch '^[0-9a-f]{40}$') { throw 'Release identity requires an exact source SHA.' }
+    Assert-AndroidReleaseVersion $Source.Version $Source.Code $Previous -VerifyOnly
+    if ($Previous.sourceCommit -and $Previous.sourceCommit -cnotmatch '^[0-9a-f]{40}$') {
+        throw 'Existing release source identity is malformed.'
     }
-    if ($candidate) { $null = Get-AndroidReleaseNotes $Notes $Release.Version }
-    return $candidate
+    if ($Previous.sourceCommit -ceq $Head) { return $null }
+    $public = [version]$Previous.version
+    $patch = "$($public.Major).$($public.Minor).$($public.Build + 1)"
+    $version = if ([version]$Source.Version -gt [version]$patch) { $Source.Version } else { $patch }
+    $code = [Math]::Max([long]$Source.Code, [long]$Previous.versionCode + 1)
+    if ($code -gt 2100000000) { throw 'Android versionCode space is exhausted.' }
+    # Validate numeric multi-digit SemVer and Android limits before any build.
+    $null = Get-AndroidReleaseVersion "version: $version+$code" ''
+    Assert-AndroidReleaseVersion $version $code $Previous
+    return @{Version = $version; Code = $code}
+}
+
+function Get-AndroidPullRequestNotes($PullRequest) {
+    # Optional exact H2 section. Stop at the next heading; only plain bullets
+    # enter the public repository. Never copy the full private PR body.
+    $section = [regex]::Match([string]$PullRequest.body,
+        '(?ims)^## Customer release notes\s*\r?\n(.*?)(?=^#{1,6} |\z)')
+    if ($section.Success) {
+        $lines = @($section.Groups[1].Value -split '\r?\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+        if (@($lines | Where-Object { $_ -notmatch '^- \S' }).Count) { throw 'Customer release notes must contain plain bullet notes only.' }
+        $notes = @($lines | ForEach-Object { $_.Substring(2) })
+    } else {
+        $title = ([string]$PullRequest.title -replace '[\r\n\x00-\x1f]', ' ').Trim()
+        if (-not $title) { throw 'A merged PR needs a title or customer release notes.' }
+        $notes = @("CraveWise update: " + $title.Substring(0, [Math]::Min(220, $title.Length)))
+    }
+    Assert-AndroidReleaseNotes $notes
+    return $notes
 }
 
 function Test-AndroidReleaseMerged([string]$Head, $PullRequests) {
@@ -111,18 +125,24 @@ function Assert-AndroidReleaseApk([string]$Badging, [string]$Signature, [string]
     }
 }
 
-function New-AndroidReleaseManifest([string]$Version, [long]$Code, [string]$Hash, [string[]]$Notes) {
+function New-AndroidReleaseManifest([string]$Version, [long]$Code, [string]$Hash, [string[]]$Notes, [string]$SourceCommit = '', [int]$SourcePr = 0) {
     if ($Hash -cnotmatch '^[0-9a-f]{64}$') { throw 'Provide a SHA-256.' }
     Assert-AndroidReleaseNotes $Notes
-    return [ordered]@{
+    $manifest = [ordered]@{
         version = $Version; versionCode = $Code
         apkUrl = "https://github.com/$CraveWiseReleaseRepo/releases/download/v$Version/cravewise-v$Version.apk"
         sha256 = $Hash; releaseNotes = @($Notes)
     }
+    if ($SourceCommit) {
+        if ($SourceCommit -cnotmatch '^[0-9a-f]{40}$' -or $SourcePr -lt 1) { throw 'Invalid merged release traceability.' }
+        $manifest.sourceCommit = $SourceCommit
+        $manifest.sourcePr = $SourcePr
+    }
+    return $manifest
 }
 
 function Assert-AndroidReleaseManifest($Actual, $Expected) {
-    foreach ($field in @('version', 'versionCode', 'apkUrl', 'sha256')) {
+    foreach ($field in @('version', 'versionCode', 'apkUrl', 'sha256', 'sourceCommit', 'sourcePr')) {
         if ($Actual.$field -cne $Expected.$field) { throw "Published update metadata has an unexpected $field." }
     }
     if (($Actual.releaseNotes | ConvertTo-Json -Compress) -cne ($Expected.releaseNotes | ConvertTo-Json -Compress)) {

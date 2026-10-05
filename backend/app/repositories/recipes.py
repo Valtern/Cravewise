@@ -3,7 +3,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from app.models import Ingredient, Recipe, RecipeIngredient
+from app.models import Ingredient, IngredientPrice, Recipe, RecipeIngredient
 
 
 def list_recipes(session: Session, *, limit: int) -> list[Recipe]:
@@ -19,7 +19,8 @@ def list_recipe_candidates(session: Session) -> list[Recipe]:
             selectinload(Recipe.tags),
             selectinload(Recipe.ingredients)
             .joinedload(RecipeIngredient.ingredient)
-            .selectinload(Ingredient.prices),
+            .selectinload(Ingredient.prices)
+            .joinedload(IngredientPrice.observation),
         )
         .order_by(Recipe.name, Recipe.id)
     )

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     Boolean,
@@ -99,6 +100,9 @@ class IngredientPrice(Base):
     )
 
     ingredient: Mapped[Ingredient] = relationship(back_populates="prices")
+    observation: Mapped[PriceObservation | None] = relationship(
+        back_populates="price_record", uselist=False
+    )
 
 
 class RecipeTag(Base):
@@ -110,3 +114,7 @@ class RecipeTag(Base):
     name: Mapped[str] = mapped_column(String(64), primary_key=True)
 
     recipe: Mapped[Recipe] = relationship(back_populates="tags")
+
+
+if TYPE_CHECKING:
+    from app.models.imports import PriceObservation

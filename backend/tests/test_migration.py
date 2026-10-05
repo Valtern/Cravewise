@@ -134,9 +134,47 @@ def test_preference_migration_preserves_preexisting_accounts_and_catalog(tmp_pat
             assert ("customer_preferences" in inspect(engine).get_table_names()) == (
                 revision == "0003_customer_preferences"
             )
+        command.upgrade(config, "head")
         command.check(config)
         with engine.connect() as connection:
             assert connection.scalar(text("SELECT count(*) FROM customer_preferences")) == 0
+    finally:
+        engine.dispose()
+        get_settings.cache_clear()
+
+
+def test_provenance_migration_preserves_all_existing_data(tmp_path, monkeypatch):
+    backend_dir = Path(__file__).resolve().parents[1]
+    url = f"sqlite+pysqlite:///{(tmp_path / 'provenance.db').as_posix()}"
+    monkeypatch.setenv("DATABASE_URL", url)
+    get_settings.cache_clear()
+    config = Config(str(backend_dir / "alembic.ini"))
+    engine = create_engine(url)
+    try:
+        command.upgrade(config, "0003_customer_preferences")
+        with Session(engine) as session, session.begin():
+            seed_catalog(session, load_catalog())
+        tables = set(inspect(engine).get_table_names()) - {"alembic_version"}
+
+        def snapshot():
+            with engine.connect() as connection:
+                return {
+                    table: sorted(
+                        map(repr, connection.execute(text(f"SELECT * FROM {table}")).all())
+                    )
+                    for table in tables
+                }
+
+        before = snapshot()
+        command.upgrade(config, "head")
+        command.check(config)
+        assert {"imported_recipes", "price_observations"} <= set(inspect(engine).get_table_names())
+        assert snapshot() == before
+        command.downgrade(config, "0003_customer_preferences")
+        assert snapshot() == before
+        assert "price_observations" not in inspect(engine).get_table_names()
+        command.upgrade(config, "head")
+        command.check(config)
     finally:
         engine.dispose()
         get_settings.cache_clear()

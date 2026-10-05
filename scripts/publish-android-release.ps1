@@ -3,7 +3,7 @@ param(
     [string]$GitHubCli = 'gh',
     [string]$AndroidBuildTools = '',
     [string]$ReleaseVersion = '',
-    [Parameter(Mandatory)][string[]]$ReleaseNotes,
+    [string[]]$ReleaseNotes = @(),
     [switch]$VerifyOnly,
     [switch]$Automatic
 )
@@ -68,27 +68,39 @@ Push-Location $repo
 try {
     if (git status --porcelain) { throw 'Commit all source changes before publishing.' }
     $sourceSha = (git rev-parse HEAD).Trim()
-    $release = Get-AndroidReleaseVersion (Get-Content pubspec.yaml -Raw) $ReleaseVersion
-    $version = $release.Version
-    $versionCode = $release.Code
+    $source = Get-AndroidReleaseVersion (Get-Content pubspec.yaml -Raw) ''
     Assert-AndroidReleaseSource $sourceSha (Get-ReleaseMain) (Get-ReleaseCiRuns)
-    if ($Automatic) {
-        $pulls = Invoke-ReleaseGitHub -Arguments @('api', "repos/Valtern/Cravewise/commits/$sourceSha/pulls") | ConvertFrom-Json
-        if (-not (Test-AndroidReleaseMerged $sourceSha $pulls)) { throw 'Automatic publication requires a merged main PR.' }
-    }
+    $pulls = Invoke-ReleaseGitHub -Arguments @('api', "repos/Valtern/Cravewise/commits/$sourceSha/pulls") | ConvertFrom-Json
+    if (-not (Test-AndroidReleaseMerged $sourceSha $pulls)) { throw 'Publication requires a merged main PR.' }
+    $pr = @($pulls | Where-Object { $_.merged_at -and $_.base.ref -eq 'main' -and $_.merge_commit_sha -ceq $sourceSha })
+    if ($pr.Count -ne 1 -or $pr[0].number -lt 1) { throw 'Could not uniquely identify the merged PR.' }
+    $pr = $pr[0]
     $previous = Get-PublicManifest
-    if ($Automatic -and -not (Test-AndroidReleaseCandidate $release $previous.Data)) {
-        Write-Output 'No new releasable version; skipping build and publication.'
+    $release = Get-AndroidAutomaticRelease $source $previous.Data $sourceSha
+    if (-not $release -and -not $VerifyOnly) {
+        Write-Output 'This merged source is already published; skipping build and publication.'
         return
     }
+    if ($VerifyOnly -and -not $Automatic -and $ReleaseVersion -ceq $source.Version) { $release = $source }
+    if (-not $release) { Write-Output 'This source is already published.'; return }
+    $version = $release.Version
+    $versionCode = $release.Code
+    if ($ReleaseVersion -and $ReleaseVersion -cne $version) { throw 'Planned release changed; rerun planning from the current public metadata.' }
+    if ($Automatic) { $ReleaseNotes = @(Get-AndroidPullRequestNotes $pr) }
     Assert-AndroidReleaseVersion $version $versionCode $previous.Data -VerifyOnly:$VerifyOnly
+    if (-not $VerifyOnly) {
+        $existing = Invoke-ReleaseGitHub -PublicRepo -Arguments @('api', "repos/$releaseRepo/releases?per_page=100") | ConvertFrom-Json
+        if (@($existing | Where-Object { $_.body -match "(?m)^Private source commit: $sourceSha\s*$" }).Count) {
+            throw 'This source has a draft/published release but latest.json is incomplete. Inspect/recover that release; do not assign another version.'
+        }
+    }
     $health = Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/health'
     $schema = Invoke-RestMethod 'https://cravewise-api-development.up.railway.app/openapi.json'
     Assert-AndroidReleaseBackend $health $schema
     Test-ReleaseRepositoryAccess
     # Verify-only runs can check the current version without creating a throwaway public version.
     $null = New-AndroidReleaseManifest $version $versionCode ('0' * 64) $ReleaseNotes
-    $buildLog = & $Flutter build apk --release 2>&1
+    $buildLog = & $Flutter build apk --release --build-name $version --build-number $versionCode 2>&1
     if ($LASTEXITCODE -ne 0) { throw 'Signed APK build failed.' }
     $apk = Join-Path $repo 'build/app/outputs/flutter-apk/app-release.apk'
     $aapt = if ($IsWindows) { 'aapt.exe' } else { 'aapt' }
@@ -107,8 +119,8 @@ try {
     $checksum = Join-Path $output "$name.sha256"
     [IO.File]::WriteAllText($checksum, "$hash  $name`n")
     $notesPath = Join-Path $output 'release-notes.md'
-    [IO.File]::WriteAllText($notesPath, (($ReleaseNotes | ForEach-Object { "- $_" }) -join "`n") + "`n`nPrivate source commit: $sourceSha`n")
-    $manifest = New-AndroidReleaseManifest $version $versionCode $hash $ReleaseNotes
+    [IO.File]::WriteAllText($notesPath, (($ReleaseNotes | ForEach-Object { "- $_" }) -join "`n") + "`n`nSource PR: #$($pr.number)`nPrivate source commit: $sourceSha`nReleased version: $version+$versionCode`n")
+    $manifest = New-AndroidReleaseManifest $version $versionCode $hash $ReleaseNotes $sourceSha $pr.number
     if ($VerifyOnly) {
         Write-Output "Verified signed APK $version ($versionCode); no release or manifest was published."
         return
