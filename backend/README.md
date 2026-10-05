@@ -385,7 +385,7 @@ derivation. MOA windows span 2026-10-02–2026-10-05. No duplicate/conflicting q
 published-range violations occurred in this audit; tests cover those cases. Only
 existing explicit mappings are used.
 
-**Activation remains pending PR19 approval:** the service has no DB credentials,
+**Historical pre-activation state (PR #19 is superseded and must not merge):** the service has no DB credentials,
 command `python -u -m app.data.price_sync`, restart Never, no healthcheck/pre-deploy,
 no public domain, auto-deploy disabled, **no cron configured**. A read-only development
 check found revision 0004, 74 synthetic references and zero official observations.
@@ -393,3 +393,28 @@ Potential compatible coverage against the unchanged 74-ingredient fixture is 14
 official and 60 fallback (egg mass is incompatible with recipe egg counts); this is
 an audit estimate, not a claim that shared pricing changed. After merge, apply the
 rollout steps above and verify actual DB coverage before enabling the schedule.
+
+### Corrected Railway audit on 5 October 2026
+
+The standard no-DB job completed at 19:23 Taiwan from `bfd8a4a`, deployment
+`952b4541-f2e2-4be3-9d13-c5561986507c`. All three official feeds again returned complete
+JSON; `write=false`, `failures={}`, clean exit. No database, migration or schedule action
+was performed. The temporary research start command was restored to
+`python -u -m app.data.price_sync` before this run.
+
+| Source | Rows | Valid mapped observations | Fresh candidates | Contributors | Isolated extremes excluded | Groups refused | References before → after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Taichung 84539 | 4,436 | 34,781 | 2,932 | 2,900 | 28 | 2 | 300 → 298 retail |
+| MOA trade 8066 | 8,220 | 481 | 481 | 481 | 0 | 0 | 35 → 35 wholesale |
+| MOA rice 17092 | 80 | 156 | 156 | 156 | 0 | 0 | 8 → 8, separate classes |
+
+Taichung has 30 affected daily shrimp groups: 28 have supported ordinary-market
+consensus; 3 and 4 October have only two contradictory quotes each and are refused.
+The newest usable shrimp reference is **2 October, 47.00 TWD/100 g**, instead of the
+previous unfiltered 290.94 for that day or 665.34 for the refused newer days. All other
+mapped identities retain their quotes. Source-validity rejections and stale counts
+match the earlier audit. MOA's measured variation remains intact.
+
+The replacement main integration PR supersedes PR #19. Activation follows its verified
+merge, normal API migration deployment, controlled development write and DB inspection;
+the audit itself is not evidence of active coverage or an enabled daily schedule.
