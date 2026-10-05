@@ -180,18 +180,23 @@ void main() {
       );
       addTearDown(container.dispose);
       await mount(tester, container, const RecommendationsPage());
-      expect(find.byType(MealCard), findsNWidgets(21));
+      expect(find.byType(MealCard).evaluate().length, lessThan(10));
       expect(find.text('Page 1 of 5'), findsOneWidget);
       final scroll = find.byKey(const ValueKey('indexed_scroll'));
+      final controller = tester.widget<CustomScrollView>(scroll).controller!;
+      controller.jumpTo(100);
+      await tester.pumpAndSettle();
+      await pageJump(tester, 1);
+      expect(controller.offset, 0);
       await pageJump(tester, 2);
       expect(find.text('Page 2 of 5'), findsOneWidget);
       expect(
-        tester.getTopLeft(find.byType(MealCard).at(5)).dy,
+        tester.getTopLeft(find.byKey(const ValueKey(6))).dy,
         closeTo(tester.getTopLeft(scroll).dy, 2),
       );
       // Expand a card; jumping must account for its changed layout height.
       final details = find.descendant(
-        of: find.byType(MealCard).at(5),
+        of: find.byKey(const ValueKey(6)),
         matching: find.text('Uses 2 from your pantry'),
       );
       await tester.ensureVisible(details);
@@ -199,13 +204,13 @@ void main() {
       await tester.pumpAndSettle();
       await pageJump(tester, 3);
       expect(
-        tester.getTopLeft(find.byType(MealCard).at(10)).dy,
+        tester.getTopLeft(find.byKey(const ValueKey(11))).dy,
         closeTo(tester.getTopLeft(scroll).dy, 2),
       );
       await pageJump(tester, 5);
       expect(find.text('Page 5 of 5'), findsOneWidget);
       expect(
-        tester.getTopLeft(find.byType(MealCard).last).dy,
+        tester.getTopLeft(find.byKey(const ValueKey(21))).dy,
         closeTo(tester.getTopLeft(scroll).dy, 2),
       );
       await tester.ensureVisible(scroll);
@@ -216,6 +221,15 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Page 4 of 5'), findsOneWidget);
+      await pageJump(tester, 3);
+      await pageJump(tester, 2);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey(6)),
+          matching: find.text('Hide pantry ingredients'),
+        ),
+        findsOneWidget,
+      );
       expect(calls, 1);
       expect(tester.takeException(), isNull);
     },
@@ -249,7 +263,7 @@ void main() {
       expect(find.text('Page 1 of 2'), findsOneWidget);
       expect(
         tester
-            .widget<SingleChildScrollView>(
+            .widget<CustomScrollView>(
               find.byKey(const ValueKey('indexed_scroll')),
             )
             .controller!
@@ -283,6 +297,43 @@ void main() {
     expect(find.text('Page 20 of 20'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    '1000 returned meals mount only nearby cards, including remote shortcuts',
+    (tester) async {
+      final dio = Dio()
+        ..transformer = SyncTransformer()
+        ..httpClientAdapter = MockHttpClientAdapter(
+          (_) async => MockHttpClientAdapter.jsonResponse(mealResults(1000)),
+        );
+      final container = ProviderContainer(
+        overrides: [dioProvider.overrideWithValue(dio)],
+      );
+      addTearDown(container.dispose);
+      await mount(tester, container, const RecommendationsPage());
+      expect(find.text('Page 1 of 200'), findsOneWidget);
+      expect(find.byType(MealCard).evaluate().length, lessThan(10));
+      expect(find.byKey(const ValueKey(996)), findsNothing);
+      await pageJump(tester, 200);
+      expect(find.text('Page 200 of 200'), findsOneWidget);
+      expect(find.byType(MealCard).evaluate().length, lessThan(10));
+      final scroll = find.byKey(const ValueKey('indexed_scroll'));
+      expect(
+        tester.getTopLeft(find.byKey(const ValueKey(996))).dy,
+        closeTo(tester.getTopLeft(scroll).dy, 2),
+      );
+      await tester.ensureVisible(scroll);
+      await tester.timedDrag(
+        scroll,
+        const Offset(0, 700),
+        const Duration(seconds: 2),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Page 199 of 200'), findsOneWidget);
+      expect(find.byType(MealCard).evaluate().length, lessThan(10));
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
     'budget zero and 1000 are selectable and 1000 is sent to backend',

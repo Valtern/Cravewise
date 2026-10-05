@@ -11,10 +11,16 @@ class MealCard extends StatefulWidget {
     required this.meal,
     required this.number,
     this.animationDelay = Duration.zero,
+    this.animateEntrance = true,
+    this.initiallyExpanded = false,
+    this.onExpansionChanged,
   });
   final MealRecommendation meal;
   final int number;
   final Duration animationDelay;
+  final bool animateEntrance;
+  final bool initiallyExpanded;
+  final ValueChanged<bool>? onExpansionChanged;
   @override
   State<MealCard> createState() => _MealCardState();
 }
@@ -27,6 +33,7 @@ class _MealCardState extends State<MealCard>
   @override
   void initState() {
     super.initState();
+    _expandedDetails = widget.initiallyExpanded;
     const duration = Duration(milliseconds: 260);
     final total = widget.animationDelay + duration;
     _entrance = AnimationController(vsync: this, duration: total);
@@ -45,7 +52,7 @@ class _MealCardState extends State<MealCard>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (!widget.animateEntrance || MediaQuery.disableAnimationsOf(context)) {
       _entrance.value = 1;
     } else if (!_started) {
       _entrance.forward();
@@ -142,8 +149,10 @@ class _MealCardState extends State<MealCard>
               ),
             if (meal.coveredIngredients.isNotEmpty) ...[
               InkWell(
-                onTap: () =>
-                    setState(() => _expandedDetails = !_expandedDetails),
+                onTap: () {
+                  setState(() => _expandedDetails = !_expandedDetails);
+                  widget.onExpansionChanged?.call(_expandedDetails);
+                },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   child: Row(
