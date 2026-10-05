@@ -77,3 +77,64 @@ The two-table provenance migration and importer are tested locally only. After a
 - [Taichung retail dataset](https://data.gov.tw/dataset/84539); [BSMI Taiwan jin definition](https://www.bsmi.gov.tw/wSite/public/Data/f1389840395062.pdf).
 - [MOA trading dataset](https://data.gov.tw/dataset/8066) and [official API guidance](https://data.moa.gov.tw/open_detail.aspx?id=037).
 - [MOA rice dataset](https://data.gov.tw/dataset/17092) and [official field/unit documentation](https://data.moa.gov.tw/open_detail.aspx?id=266).
+
+# Multi-source follow-up audit
+
+Measured at **2026-10-05T08:50:09.700920+00:00** with the bounded default audit: 26 TheMealDB queries, 12 explicit Wikibooks Cookbook revision pages and all three official Taiwan price sources. No database writes, migration, catalog promotion or release occurred in this audit. The active synthetic catalog is unchanged.
+
+## Recipe results
+
+| Measure | TheMealDB | Wikibooks |
+| --- | ---: | ---: |
+| Fetched / unique candidates | 790 / 790 | 12 / 12 |
+| Fully normalizable / quarantined | 0 / 790 | 0 / 12 |
+| Unique source ingredient names | 946 | 91 |
+| Canonical ingredients mapped | 102 | 15 |
+| Canonical ingredients with normalized requirements | 82 | 12 |
+| Unsupported measure occurrences | 5233 | 50 |
+| Unmapped ingredient occurrences | 2929 | 75 |
+| Malformed / duplicate records | 0 / 0 | 0 / 0 |
+
+Compared with the first TheMealDB audit, unsupported measures fell **6177 → 5233** (15.3%), unmapped ingredient occurrences **4954 → 2929** (40.9%), and partial normalized canonical coverage rose **50 → 82**. The combined batch contains **802 candidates, 0 fully normalizable recipes, 802 quarantined records**, and **116 ingestion canonical definitions**; the original 74 active seed ingredients are unchanged.
+
+The new rules use exact curated aliases, explicit metric/US volume standards, reviewed whole-item counts, preparation suffixes and source-authored exact SI alternatives. Unqualified spoons/cups, discretionary quantities, packages, ranges and ambiguous ingredient names remain blocked. No density or package conversion is inferred. Restriction metadata describes known constituents and still requires human review.
+
+Frequent remaining TheMealDB measure blockers: `1 tsp` (278), `1 tablespoon` (251), `2 tablespoons` (182), `Pinch` (151), `1` (150). Remaining identity blockers: Pepper (110), Flour (90), Coriander (66), Oil (51), Beef (34). Wikibooks also contains alternatives, templates and ingredient layouts outside the deliberately small parser.
+
+## Human curation queue
+
+The JSON audit exports the top 20 candidates by normalized fraction, then issue count, ingredient count and source/ID. It retains raw rows, hashes, license status and unit-compatible price counts. **26 recipes have only one or two unresolved ingredient rows**; this is a curation signal, not permission to promote.
+
+| First candidates | Normalized rows | Unresolved rows |
+| --- | ---: | ---: |
+| Mamoul (Eid biscuits) | 5 / 6 | 1 |
+| Brazilian carrot cake | 7 / 9 | 2 |
+| Muraba-E-Kadu (Pumpkin Jam) | 3 / 4 | 1 |
+| Beef Banh Mi Bowls with Sriracha Mayo, Carrot & Pickled Cucumber | 6 / 8 | 2 |
+| Cinnamon Roll Cookies | 5 / 7 | 2 |
+
+All five are TheMealDB candidates. Rights, structured recipe metadata, restrictions, storage precision and all remaining rows still need explicit review. Same-name recipes from different sources remain separate.
+
+## Taiwan connectivity and price coverage
+
+| Source | Outcome | Price metrics |
+| --- | --- | --- |
+| Taichung retail 84539 | URLError / TimeoutError | Unmeasured |
+| MOA wholesale 8066 | URLError / TimeoutError | Unmeasured |
+| MOA rice 17092 | URLError / TimeoutError | Unmeasured |
+
+Official metadata still lists the configured endpoints; no replacement endpoint was verified. Python probes timed out during TLS handshakes, and independent Windows HTTP probes also timed out before receiving JSON. Bare and documented query forms failed locally. This cannot distinguish a remote outage from network routing/access restrictions.
+
+Fetched/mapped counts, unique priced ingredients, retail/wholesale counts, oldest/newest observations and stale/rejected counts are **unavailable for each source**. The obtained sample intersects **0 of 82** normalized canonical ingredients because it contains no price observations. **Fully priced recipe coverage is unmeasurable** (`fully_priced_recipes: null`), not a conclusion that government datasets provide zero coverage.
+
+The fetcher retains TLS verification, bounded timeouts/two attempts, official-host validation, source isolation, configurable official URLs and bounded MOA `$top`/`$skip` pagination. Partial or truncated coverage is explicit. Existing retail > wholesale > legacy, newest-compatible-observation, Decimal and observed-date rules remain intact.
+
+## Verification and next boundary
+
+- Backend: **278 tests passed**; Ruff lint and format passed. Offline fixtures cover both recipe sources, provenance/rights gates, conservative normalization, partial failure, bounded fetching, staging/promotion safety and runtime independence from external ingestion.
+- Android release safety: **91 checks passed**, with publication stubbed. No new public release was created. PR #17 main CI/CD succeeded and public **0.2.5+7** points to merged source `546bc4f9ea94458c2059f2ba2b7d03117e0a03c8`.
+- No Flutter/shared API contract, schema or migration changes. Existing migration 0004 JSON fields carry recipe source/revision/license details; official price license/attribution is documented in the source registry and reports.
+
+Next: review this milestone PR, rerun official price connectivity from a reachable environment, and curate a small candidate set before explicit staging/promotion. Recommendations continue to query CraveWise's database only. Wikibooks revision attribution/share-alike and individual content rights must be reviewed; image assets are not copied. Future manual candidates can use the same source/ID staging contract.
+
+Additional official references: [MediaWiki revisions API](https://www.mediawiki.org/wiki/API:Revisions), [Wikibooks copyright policy](https://en.wikibooks.org/wiki/Wikibooks:Copyrights), and [Cookbook measurement conventions](https://en.wikibooks.org/wiki/Cookbook:Units_of_measurement).
