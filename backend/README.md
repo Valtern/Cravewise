@@ -418,3 +418,31 @@ match the earlier audit. MOA's measured variation remains intact.
 The replacement main integration PR supersedes PR #19. Activation follows its verified
 merge, normal API migration deployment, controlled development write and DB inspection;
 the audit itself is not evidence of active coverage or an enabled daily schedule.
+
+
+### NDC feasibility and current operational state on 5 October 2026
+
+The existing daily service is active on main with command
+`python -u -m app.data.price_sync --write`, cron `30 14 * * *` and auto-deploy disabled.
+Its development DB remains on revision 0005 with verified coverage of **10 retail,
+4 wholesale-only, 60 synthetic fallback and 0 unpriced**.
+
+The subsequent no-database NDC audit completed from Railway at 20:47 Taiwan:
+all three NDC endpoints returned HTTP 403 (3 requests, 13,635 body bytes,
+3.643 seconds of throttle wait). No usable structured price dataset or dataset-specific
+license was obtained. Product/package fields and freshness remain unknown. NDC is
+inactive and absent from daily `PRICE_URLS`; no importer, aliases, conversion, migration
+or write was activated. The existing agricultural feeds succeeded independently.
+The service was restored to its original main command and daily schedule afterward.
+
+The proposed fetch policy adds shared host spacing, bounded attempts/redirects,
+Retry-After handling and measured request/byte/wait reports to existing sources.
+It takes effect after PR approval/main deployment; the restored daily image retains
+the existing main implementation. Recommendations still use only DB prices.
+
+See [the complete 60-pair audit and source decision](PRICE_COVERAGE_AUDIT.md) and
+[its machine-readable evidence](price_coverage_audit_2026-10-05.json).
+The manual research command is `python -u -m app.data.ndc_audit --include-existing`;
+it does not connect to a database, import prices or change the daily source list.
+Next, review the evidenced MOA mapping gaps separately and obtain a current official
+structured supermarket resource with verified reuse terms before attempting NDC activation.
