@@ -1,0 +1,980 @@
+{
+  "snapshot_at": "2026-10-05T12:20:54.215495+00:00",
+  "database_scope": "Verified Neon development branch, read-only transaction",
+  "coverage_before": {
+    "official_retail": 10,
+    "official_wholesale": 4,
+    "legacy_fallback": 60,
+    "unpriced": 0
+  },
+  "coverage_after": {
+    "official_retail": 10,
+    "official_wholesale": 4,
+    "legacy_fallback": 60,
+    "unpriced": 0
+  },
+  "ingredient_source_changes": [],
+  "evidence_scope": {
+    "raw_rows_by_source": [
+      {
+        "source": "moa-rice",
+        "count": 80
+      },
+      {
+        "source": "moa-trade",
+        "count": 8220
+      },
+      {
+        "source": "taichung",
+        "count": 4436
+      }
+    ],
+    "taichung_distinct_product_columns": 61,
+    "moa_distinct_non_null_product_names": 921,
+    "moa_fetched_date_window": [
+      "2026-10-02",
+      "2026-10-05"
+    ],
+    "limitations": "Inventory is the stored feed snapshot. Candidate names are audit evidence only, not newly approved ingestion aliases. Taichung columns establish identity presence, not quote validity. Future source snapshots may differ."
+  },
+  "reason_definitions": {
+    "source_product_exists_not_mapped": "Candidate product exists but exact source identity is absent from the reviewed production aliases. Candidate presence does not certify a safe new mapping or trustworthy price.",
+    "identity_ambiguity": "Related products exist, but required species, cut, preparation or edible net quantity is not established. No yield/density conversion is inferred.",
+    "incompatible_unit": "An official reference exists, but its normalized unit differs from the operational recipe unit.",
+    "no_source_product_found": "No product with the required cut/preparation was found in the audited enabled feeds.",
+    "retail_product_not_represented": "No reviewed product counterpart was found in the audited agricultural feed inventory for this retail/packaged ingredient. This is scoped absence, not a claim about all official sources.",
+    "other_explicit_reason": "The enabled feeds do not supply a comparable potable-water commodity price; utility tariffs are tiered service charges and are not modeled as grocery quotes."
+  },
+  "reason_counts": {
+    "identity_ambiguity": 9,
+    "incompatible_unit": 1,
+    "no_source_product_found": 3,
+    "other_explicit_reason": 1,
+    "retail_product_not_represented": 34,
+    "source_product_exists_not_mapped": 12
+  },
+  "fallback_pairs": [
+    {
+      "canonical": "apple",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "蘋果-富士進口",
+          "stored_raw_rows": 25
+        },
+        {
+          "source": "moa-trade",
+          "product": "蘋果-金冠",
+          "stored_raw_rows": 3
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "No exact reviewed source alias for the observed candidate product."
+    },
+    {
+      "canonical": "basil",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "九層塔",
+          "stored_raw_rows": 31
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "No exact reviewed source alias for the observed candidate product."
+    },
+    {
+      "canonical": "beef strips",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "taichung",
+          "product_column": "牛腱(冷凍牛肉)"
+        },
+        {
+          "source": "taichung",
+          "product_column": "腿肉(冷凍牛肉)"
+        }
+      ],
+      "reason_category": "identity_ambiguity",
+      "detail": "Named beef cuts do not establish the recipe-required strip preparation."
+    },
+    {
+      "canonical": "black bean",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "black pepper",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "bread",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "butter",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "canned sardine",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "canned tomato",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "canned tuna",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "cheddar cheese",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "chicken breast",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "taichung",
+          "product_column": "肉雞"
+        },
+        {
+          "source": "taichung",
+          "product_column": "土雞"
+        }
+      ],
+      "reason_category": "identity_ambiguity",
+      "detail": "Whole chicken categories do not establish a breast-only product."
+    },
+    {
+      "canonical": "chicken thigh",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "taichung",
+          "product_column": "肉雞"
+        },
+        {
+          "source": "taichung",
+          "product_column": "土雞"
+        }
+      ],
+      "reason_category": "identity_ambiguity",
+      "detail": "Whole chicken categories do not establish a thigh-only product."
+    },
+    {
+      "canonical": "chickpea",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "chili",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "辣椒-紅小",
+          "stored_raw_rows": 31
+        },
+        {
+          "source": "moa-trade",
+          "product": "辣椒-朝天椒",
+          "stored_raw_rows": 25
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "No exact reviewed source alias for the observed candidate product."
+    },
+    {
+      "canonical": "coconut milk",
+      "unit": "ml",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "cooking oil",
+      "unit": "ml",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "cream",
+      "unit": "ml",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "cumin",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "curry powder",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "egg",
+      "unit": "piece",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "taichung",
+          "product_column": "雞蛋"
+        }
+      ],
+      "reason_category": "incompatible_unit",
+      "detail": "Taichung egg reference is per 100g; recipes require piece. No source egg weight/count equivalence exists."
+    },
+    {
+      "canonical": "flour tortilla",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "ginger",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "薑-老薑",
+          "stored_raw_rows": 32
+        },
+        {
+          "source": "moa-trade",
+          "product": "薑-嫩薑",
+          "stored_raw_rows": 28
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "No exact reviewed source alias for the observed candidate product."
+    },
+    {
+      "canonical": "green bean",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "敏豆-白豆",
+          "stored_raw_rows": 35
+        },
+        {
+          "source": "moa-trade",
+          "product": "敏豆-醜豆",
+          "stored_raw_rows": 23
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "No exact reviewed source alias for the observed candidate product."
+    },
+    {
+      "canonical": "ground beef",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "no_source_product_found",
+      "detail": "No reviewed source product establishes this exact cut/preparation."
+    },
+    {
+      "canonical": "ground pork",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "no_source_product_found",
+      "detail": "No reviewed source product establishes this exact cut/preparation."
+    },
+    {
+      "canonical": "lemon juice",
+      "unit": "ml",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "lentil",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "lettuce",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "萵苣菜-結球萵",
+          "stored_raw_rows": 4
+        },
+        {
+          "source": "moa-trade",
+          "product": "萵苣菜-蘿美",
+          "stored_raw_rows": 4
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "No exact reviewed source alias for the observed candidate product."
+    },
+    {
+      "canonical": "milk",
+      "unit": "ml",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "mushroom",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "洋菇",
+          "stored_raw_rows": 12
+        },
+        {
+          "source": "moa-trade",
+          "product": "杏鮑菇",
+          "stored_raw_rows": 28
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "No exact reviewed source alias for the observed candidate product."
+    },
+    {
+      "canonical": "oats",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "oregano",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "paprika",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "parsley",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "巴西利",
+          "stored_raw_rows": 15
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "No exact reviewed source alias for the observed candidate product."
+    },
+    {
+      "canonical": "pasta",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "pea",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "豌豆-甜豌豆",
+          "stored_raw_rows": 1
+        },
+        {
+          "source": "moa-trade",
+          "product": "豌豆-豌豆苗",
+          "stored_raw_rows": 6
+        }
+      ],
+      "reason_category": "identity_ambiguity",
+      "detail": "Published pea categories include pods/shoots; shelled-seed identity and yield are not established."
+    },
+    {
+      "canonical": "peanut",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "落花生-生",
+          "stored_raw_rows": 9
+        },
+        {
+          "source": "moa-trade",
+          "product": "落花生-熟",
+          "stored_raw_rows": 12
+        }
+      ],
+      "reason_category": "identity_ambiguity",
+      "detail": "Raw/cooked categories do not establish shelled edible net quantity."
+    },
+    {
+      "canonical": "peanut butter",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "pork shoulder",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "no_source_product_found",
+      "detail": "No reviewed source product establishes this exact cut/preparation."
+    },
+    {
+      "canonical": "pork strips",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "taichung",
+          "product_column": "里肌肉"
+        },
+        {
+          "source": "taichung",
+          "product_column": "後腿肉"
+        }
+      ],
+      "reason_category": "identity_ambiguity",
+      "detail": "Named pork cuts do not establish the recipe-required strip preparation."
+    },
+    {
+      "canonical": "pumpkin",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "南瓜-圓形",
+          "stored_raw_rows": 25
+        },
+        {
+          "source": "moa-trade",
+          "product": "南瓜-木瓜形",
+          "stored_raw_rows": 16
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "No exact reviewed source alias for the observed candidate product."
+    },
+    {
+      "canonical": "red kidney bean",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "rice noodles",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "salt",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "seaweed",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "海菜-海帶",
+          "stored_raw_rows": 15
+        }
+      ],
+      "reason_category": "identity_ambiguity",
+      "detail": "Sea-kelp product does not establish the recipe seaweed species or fresh/dried form."
+    },
+    {
+      "canonical": "sesame oil",
+      "unit": "ml",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "sesame seed",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "soy sauce",
+      "unit": "ml",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "spinach",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "菠菜-角葉",
+          "stored_raw_rows": 29
+        },
+        {
+          "source": "moa-trade",
+          "product": "菠菜-圓葉",
+          "stored_raw_rows": 2
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "Observed 菠菜-角葉/菠菜-圓葉 differ from the current exact alias 菠菜."
+    },
+    {
+      "canonical": "sugar",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "sweet corn",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "玉米-甜軟殼",
+          "stored_raw_rows": 35
+        },
+        {
+          "source": "moa-trade",
+          "product": "玉米-超甜白",
+          "stored_raw_rows": 2
+        }
+      ],
+      "reason_category": "identity_ambiguity",
+      "detail": "Whole-crop corn categories do not establish edible kernel net quantity."
+    },
+    {
+      "canonical": "sweet potato",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "甘薯-臺農57號",
+          "stored_raw_rows": 35
+        },
+        {
+          "source": "moa-trade",
+          "product": "甘薯-臺農66號",
+          "stored_raw_rows": 32
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "No exact reviewed source alias for the observed candidate product."
+    },
+    {
+      "canonical": "tofu",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "tomato",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "moa-trade",
+          "product": "番茄-牛番茄",
+          "stored_raw_rows": 36
+        }
+      ],
+      "reason_category": "source_product_exists_not_mapped",
+      "detail": "Observed 番茄-牛番茄 differs from the current alias 番茄-牛蕃茄; no mapped tomato observation/reference was stored."
+    },
+    {
+      "canonical": "vegetable stock",
+      "unit": "ml",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "water",
+      "unit": "ml",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "other_explicit_reason",
+      "detail": "No potable-water commodity quote in enabled feeds; tiered utility tariffs are not grocery quotes."
+    },
+    {
+      "canonical": "wheat noodles",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    },
+    {
+      "canonical": "white fish",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [
+        {
+          "source": "taichung",
+          "product_column": "金目鱸"
+        },
+        {
+          "source": "taichung",
+          "product_column": "吳郭魚"
+        },
+        {
+          "source": "taichung",
+          "product_column": "虱目魚"
+        }
+      ],
+      "reason_category": "identity_ambiguity",
+      "detail": "Named fish species do not establish a compatible generic fillet product or edible yield."
+    },
+    {
+      "canonical": "yogurt",
+      "unit": "g",
+      "basis": "legacy_fallback",
+      "source_evidence": [],
+      "reason_category": "retail_product_not_represented",
+      "detail": "No identity-equivalent counterpart found in audited enabled-feed products."
+    }
+  ],
+  "ndc": {
+    "integration_status": "inactive_no_usable_structured_resource",
+    "schema_and_package_fields": "Unverified: no structured resource obtained",
+    "advertised_formats": [
+      "XML",
+      "ODS",
+      "XLSX"
+    ],
+    "published_semantics": "Electronic-invoice retail price ranges with extremes removed, sampled across north/central/south/east Taiwan. Stores withheld. Weekly refresh; invoice date is the price date. Filter method and sample counts unverified.",
+    "license": "No dataset-specific reuse license verified; current site footer reserves copyright. Do not assume the agricultural datasets license applies.",
+    "sources": [
+      "https://price.ndc.gov.tw/p/zh_tw/price_list/077db183-3085-41c8-a371-cfe7791ad4c7",
+      "https://price.ndc.gov.tw/p/zh_tw/consult",
+      "https://data.gov.tw/news/28985"
+    ],
+    "railway_audit": {
+      "deployment_id": "0dc6b0bb-aebc-4b34-84d3-e7688fa5dbfd",
+      "commit_sha": "ae541dfa90b8d0b70140a1d40123f883cccd4463",
+      "started_at": "2026-10-05T12:47:15.110Z",
+      "completed_at": "2026-10-05T12:48:20.966Z",
+      "fetched_at": "2026-10-05T12:47:20.438928+00:00",
+      "write": false,
+      "database_access": false,
+      "status": "completed",
+      "request_count": 3,
+      "payload_bytes_read": 13635,
+      "throttle_wait_seconds": 3.643,
+      "endpoints": [
+        {
+          "url": "https://price.ndc.gov.tw/p/zh_tw/price_list/077db183-3085-41c8-a371-cfe7791ad4c7",
+          "http_status": 403,
+          "payload_bytes_read": 4545,
+          "price_rows": null
+        },
+        {
+          "url": "https://price.ndc.gov.tw/p/zh_tw/price_map",
+          "http_status": 403,
+          "payload_bytes_read": 4545,
+          "price_rows": null
+        },
+        {
+          "url": "https://price.ndc.gov.tw/p/zh_tw/necessities",
+          "http_status": 403,
+          "payload_bytes_read": 4545,
+          "price_rows": null
+        }
+      ],
+      "discovered_products": null,
+      "package_unit_coverage": null,
+      "source_freshness": null,
+      "unusable_or_ambiguous_price_records": null,
+      "mapped_ingredients": [],
+      "unit_compatible_mappings": [],
+      "eligible_price_references": 0,
+      "coverage_improvement": "Unmeasured; no NDC prices eligible for activation",
+      "fetch_policy": {
+        "minimum_host_interval_seconds": 2,
+        "max_http_requests": 12,
+        "max_attempts_per_endpoint": 1,
+        "timeout_seconds": 15,
+        "max_response_bytes": 8000000,
+        "max_redirects": 3
+      },
+      "limitations": "Bytes are response bodies actually read, including 403 HTML, not a price dataset. Products, rows, package fields and freshness are unknown, not measured zero."
+    }
+  },
+  "schema_change": null,
+  "ndc_controlled_write": false,
+  "ndc_idempotence_run": "Not applicable: no NDC importer or writes activated",
+  "open_prices": "Not integrated or required; official source work remains incomplete",
+  "existing_sources_railway_audit": [
+    {
+      "source": "taichung",
+      "requests": 1,
+      "payload_bytes_read": 5306569,
+      "throttle_wait_seconds": 0,
+      "timing_measured": true,
+      "complete": true,
+      "records_fetched": 4436,
+      "mapped_observations": 34781,
+      "daily_references": 298,
+      "newest_observation": "2026-10-04"
+    },
+    {
+      "source": "moa-trade",
+      "requests": 9,
+      "payload_bytes_read": 2594535,
+      "throttle_wait_seconds": 0,
+      "timing_measured": true,
+      "complete": true,
+      "records_fetched": 8220,
+      "mapped_observations": 481,
+      "daily_references": 35,
+      "newest_observation": "2026-10-05"
+    },
+    {
+      "source": "moa-rice",
+      "requests": 1,
+      "payload_bytes_read": 42425,
+      "throttle_wait_seconds": 0,
+      "timing_measured": true,
+      "complete": true,
+      "records_fetched": 80,
+      "mapped_observations": 156,
+      "daily_references": 8,
+      "newest_observation": "2026-10-05"
+    }
+  ],
+  "railway_restoration": {
+    "deployment_id": "67dae930-dbc7-4c99-a171-93ec5988cb6f",
+    "source_branch": "main",
+    "commit_sha": "f1fa109b99749d51af6c70b4b0cc32283b13ac73",
+    "start_command": "python -u -m app.data.price_sync --write",
+    "cron_utc": "30 14 * * *",
+    "auto_deploy": false,
+    "new_fetch_policy_activation": "Pending PR approval and deployment; the daily service was restored to its existing main image."
+  },
+  "read_only_verification": {
+    "before_at": "2026-10-05T12:20:54.215495+00:00",
+    "after_at": "2026-10-05T12:55:31.830546+00:00",
+    "counts": {
+      "ingredients": 74,
+      "recipes": 100,
+      "imported_recipes": 0,
+      "ingredient_prices": 415,
+      "price_source_rows": 12736,
+      "price_observations": 35418,
+      "daily_price_references": 341
+    },
+    "state_digests": {
+      "price_source_rows": "dfda18c6ee16fda77de8306417561a78",
+      "price_observations": "46e09a12e28bfe58eb2208084d8e568e"
+    },
+    "reference_state_digest": "301aa44b8c0aa7029b7c2daa13fbb21cea68840a47efac995cae168a6432ee94",
+    "counts_and_digests_unchanged": true,
+    "reference_integrity": {
+      "all_means_and_provenance_verified": 341,
+      "groups_with_exactly_one_newest_current": 22,
+      "policy_counts": {
+        "official-daily-consensus-v2": 341
+      }
+    },
+    "recommendations": {
+      "scenarios": [
+        {
+          "budget": "1000.00",
+          "restrictions": [],
+          "feasible": 100,
+          "top": [
+            {
+              "name": "Garlic potato wedges",
+              "cost": "16.26"
+            },
+            {
+              "name": "Carrot lentil soup",
+              "cost": "27.33"
+            },
+            {
+              "name": "Banana peanut oatmeal",
+              "cost": "28.45"
+            }
+          ],
+          "pricing_basis_counts": {
+            "legacy_fallback": 459,
+            "official_daily": 117
+          }
+        },
+        {
+          "budget": "100.00",
+          "restrictions": [],
+          "feasible": 67,
+          "top": [
+            {
+              "name": "Garlic potato wedges",
+              "cost": "16.26"
+            },
+            {
+              "name": "Carrot lentil soup",
+              "cost": "27.33"
+            },
+            {
+              "name": "Banana peanut oatmeal",
+              "cost": "28.45"
+            }
+          ],
+          "pricing_basis_counts": {
+            "legacy_fallback": 294,
+            "official_daily": 75
+          }
+        },
+        {
+          "budget": "1000.00",
+          "restrictions": [
+            "vegetarian"
+          ],
+          "feasible": 50,
+          "top": [
+            {
+              "name": "Rice egg congee",
+              "cost": "1.44"
+            },
+            {
+              "name": "Potato onion frittata",
+              "cost": "8.19"
+            },
+            {
+              "name": "Corn and egg rice",
+              "cost": "14.50"
+            }
+          ],
+          "pricing_basis_counts": {
+            "legacy_fallback": 208,
+            "official_daily": 34
+          }
+        }
+      ],
+      "http_calls": 0,
+      "deterministic_order_and_decimal_costs": true
+    },
+    "recommendations_unchanged": true,
+    "after_official_freshness_expires": {
+      "legacy_fallback": 74
+    }
+  },
+  "checks": {
+    "backend_tests_passed": 331,
+    "ruff": "passed",
+    "ruff_formatted_files": 69,
+    "android_release_safety_passed": 91,
+    "flutter": "Not required: response/schema behavior unchanged",
+    "production_neon_accessed": false
+  }
+}

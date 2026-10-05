@@ -437,12 +437,19 @@ def synchronize(
         "failures": {},
         "policy": POLICY,
     }
+    request_times = {}
     for source in sources:
         url = source_url(source, now)
-        fetched = fetch_price_source(source, url, fetch=fetch, pages=pages)
+        fetched = fetch_price_source(
+            source, url, fetch=fetch, pages=pages, request_times=request_times
+        )
         outcome = {
             "fetch_outcome": fetched["error"] or "JSON received",
-            "request_count": len(fetched["request_urls"]),
+            "request_count": fetched["http_requests"],
+            "page_requests": len(fetched["request_urls"]),
+            "payload_bytes_read": fetched["payload_bytes_read"],
+            "throttle_wait_seconds": fetched["throttle_wait_seconds"],
+            "fetch_policy": fetched["fetch_policy"],
             "complete": fetched["complete"],
             "records_fetched": len(fetched["rows"]),
         }
