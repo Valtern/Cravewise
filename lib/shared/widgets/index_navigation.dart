@@ -16,10 +16,6 @@ class IndexNavigation extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     children: [
       const SizedBox(height: 12),
-      Text(
-        'Page $page of $pageCount',
-        style: Theme.of(context).textTheme.bodyMedium,
-      ),
       LayoutBuilder(
         builder: (context, constraints) {
           final pages = {
@@ -55,32 +51,58 @@ class IndexNavigation extends StatelessWidget {
                 icon: const Icon(Icons.chevron_left),
               ),
               if (compact)
-                Expanded(child: Center(child: Text('$page / $pageCount'))),
+                Expanded(
+                  child: Center(
+                    child: Semantics(
+                      label: 'Page $page of $pageCount',
+                      selected: true,
+                      excludeSemantics: true,
+                      child: Text('$page / $pageCount'),
+                    ),
+                  ),
+                ),
               if (!compact)
                 for (var i = 0; i < pages.length; i++) ...[
                   if (i > 0 && pages[i] - pages[i - 1] > 1)
                     const SizedBox(width: 24, child: Center(child: Text('…'))),
-                  Semantics(
-                    selected: pages[i] == page,
-                    child: AnimatedContainer(
-                      duration: AppMotion.duration(context, 180),
-                      decoration: BoxDecoration(
-                        color: pages[i] == page
-                            ? AppPalette.gold
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: SizedBox(
-                        width: 48,
-                        height: 48,
-                        child: TextButton(
-                          key: ValueKey('index_page_${pages[i]}'),
-                          style: TextButton.styleFrom(
-                            minimumSize: const Size(48, 48),
-                            padding: EdgeInsets.zero,
+                  AnimatedContainer(
+                    duration: AppMotion.duration(context, 180),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: pages[i] == page
+                          ? RadialGradient(
+                              radius: 0.7,
+                              colors: [
+                                AppPalette.gold.withValues(alpha: 0.26),
+                                AppPalette.gold.withValues(alpha: 0.10),
+                                AppPalette.gold.withValues(alpha: 0),
+                              ],
+                              stops: const [0, 0.55, 1],
+                            )
+                          : null,
+                    ),
+                    child: SizedBox(
+                      width: 48,
+                      height: 48,
+                      child: TextButton(
+                        key: ValueKey('index_page_${pages[i]}'),
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                          padding: EdgeInsets.zero,
+                        ),
+                        onPressed: () => onPageSelected(pages[i]),
+                        child: Semantics(
+                          label: 'Page ${pages[i]} of $pageCount',
+                          selected: pages[i] == page,
+                          excludeSemantics: true,
+                          child: Text(
+                            '${pages[i]}',
+                            style: TextStyle(
+                              fontWeight: pages[i] == page
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                            ),
                           ),
-                          onPressed: () => onPageSelected(pages[i]),
-                          child: Text('${pages[i]}'),
                         ),
                       ),
                     ),

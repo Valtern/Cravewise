@@ -88,6 +88,70 @@ double _translation(WidgetTester tester, String route) => tester
     .dx;
 
 void main() {
+  for (final register in [false, true]) {
+    testWidgets(
+      '${register ? 'signup' : 'login'} enters the farm without waiting for motion',
+      (tester) async {
+        final container = ProviderContainer(
+          overrides: [
+            dioProvider.overrideWithValue(_dio()),
+            sessionStoreProvider.overrideWithValue(MemorySessionStore()),
+          ],
+        );
+        addTearDown(container.dispose);
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const CraveWiseApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        Navigator.of(
+          tester.element(find.text('Get started')),
+        ).pushNamed(register ? AppRoutes.signup : AppRoutes.login);
+        await tester.pumpAndSettle();
+        if (register) {
+          await tester.enterText(
+            find.byKey(const ValueKey('auth_name')),
+            'Alex',
+          );
+        }
+        await tester.enterText(
+          find.byKey(const ValueKey('auth_email')),
+          'alex@example.com',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('auth_password')),
+          'test passphrase only',
+        );
+        await tester.ensureVisible(find.byKey(const ValueKey('auth_submit')));
+        await tester.tap(find.byKey(const ValueKey('auth_submit')));
+        for (
+          var i = 0;
+          i < 12 && find.byType(PrimaryShell).evaluate().isEmpty;
+          i++
+        ) {
+          await tester.pump(const Duration(milliseconds: 10));
+        }
+        expect(container.read(authProvider).customer, isNotNull);
+        expect(find.text('My pantry'), findsOneWidget);
+        final background = find.descendant(
+          of: find.byType(PrimaryShell),
+          matching: find.byType(GrainBackground),
+        );
+        expect(
+          tester.widget<GrainBackground>(background).entrance,
+          lessThan(1),
+        );
+        await _tab(tester, 1);
+        await tester.pumpAndSettle();
+        expect(find.text('Your ingredients'), findsOneWidget);
+        expect(tester.binding.hasScheduledFrame, isFalse);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets('keyboard view focus is safe while auth views overlap', (
     tester,
   ) async {
@@ -137,6 +201,30 @@ void main() {
     ) async {
       await _mount(tester, width: width);
       final bar = tester.getRect(find.byType(NavigationBar));
+      void expectBlendedNavigation() {
+        final navigation = tester.widget<NavigationBar>(
+          find.byType(NavigationBar),
+        );
+        expect(navigation.backgroundColor, Colors.transparent);
+        expect(navigation.surfaceTintColor, Colors.transparent);
+        expect(navigation.elevation, 0);
+        final ground = tester.widget<DecoratedBox>(
+          find.byKey(const ValueKey('farm_navigation_ground')),
+        );
+        final decoration = ground.decoration as BoxDecoration;
+        expect(decoration.color, isNull);
+        expect(decoration.borderRadius, isNull);
+        expect(decoration.boxShadow, isNull);
+        expect(
+          find.ancestor(
+            of: find.byType(NavigationBar),
+            matching: find.byType(GrainBackground),
+          ),
+          findsOneWidget,
+        );
+      }
+
+      expectBlendedNavigation();
       await _tab(tester, 1);
       await tester.pump(const Duration(milliseconds: 45));
       expect(_translation(tester, AppRoutes.pantry), greaterThan(0));
@@ -147,6 +235,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Your ingredients'), findsOneWidget);
+      expectBlendedNavigation();
       await tester.tap(find.byKey(const ValueKey('ingredient_rice')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('chip_rice')), findsNothing);
@@ -155,12 +244,18 @@ void main() {
       expect(_translation(tester, AppRoutes.dashboard), lessThan(0));
       await tester.pumpAndSettle();
       expect(find.text('My pantry'), findsOneWidget);
+      expectBlendedNavigation();
+      await _tab(tester, 2);
+      await tester.pumpAndSettle();
+      expect(find.text('Set your preferences'), findsOneWidget);
+      expectBlendedNavigation();
       // A nonadjacent destination still uses the ordered forward direction.
       await _tab(tester, 3);
       await tester.pump(const Duration(milliseconds: 45));
       expect(_translation(tester, AppRoutes.recommendations), greaterThan(0));
       await tester.pumpAndSettle();
       expect(find.text('Feasible meals'), findsOneWidget);
+      expectBlendedNavigation();
       expect(tester.takeException(), isNull);
       expect(tester.binding.hasScheduledFrame, isFalse);
     });
@@ -250,6 +345,54 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.binding.hasScheduledFrame, isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('enabling reduced motion during entry settles without replay', (
+    tester,
+  ) async {
+    final reduced = ValueNotifier(false);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          dioProvider.overrideWithValue(_dio()),
+          sessionStoreProvider.overrideWithValue(MemorySessionStore('saved')),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          builder: (context, child) => ValueListenableBuilder<bool>(
+            valueListenable: reduced,
+            child: child,
+            builder: (context, value, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(disableAnimations: value),
+              child: child!,
+            ),
+          ),
+          home: const PrimaryShell(initialRoute: AppRoutes.dashboard),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 120));
+    expect(
+      tester.widget<GrainBackground>(find.byType(GrainBackground)).entrance,
+      lessThan(1),
+    );
+    reduced.value = true;
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<GrainBackground>(find.byType(GrainBackground)).entrance,
+      1,
+    );
+    expect(tester.binding.hasScheduledFrame, isFalse);
+    reduced.value = false;
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<GrainBackground>(find.byType(GrainBackground)).entrance,
+      1,
+    );
+    expect(tester.binding.hasScheduledFrame, isFalse);
+    await tester.pumpWidget(const SizedBox.shrink());
+    reduced.dispose();
     expect(tester.takeException(), isNull);
   });
 

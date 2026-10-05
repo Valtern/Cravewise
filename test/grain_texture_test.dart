@@ -9,8 +9,12 @@ Widget _scene({
   double pixelRatio = 2,
   double scene = 0,
   double entrance = 1,
+  bool reduced = false,
 }) => MediaQuery(
-  data: MediaQueryData(devicePixelRatio: pixelRatio),
+  data: MediaQueryData(
+    devicePixelRatio: pixelRatio,
+    disableAnimations: reduced,
+  ),
   child: Directionality(
     textDirection: TextDirection.ltr,
     child: Center(
@@ -30,6 +34,55 @@ ui.Image _texture(WidgetTester tester) =>
     tester.widget<RawImage>(find.byType(RawImage)).image!;
 
 void main() {
+  testWidgets('farm approaches in depth while retaining artwork and grain', (
+    tester,
+  ) async {
+    Transform depth(String layer) =>
+        tester.widget<Transform>(find.byKey(ValueKey('farm_depth_$layer')));
+    Transform offset(String layer) =>
+        tester.widget<Transform>(find.byKey(ValueKey('farm_offset_$layer')));
+    await tester.pumpWidget(_scene(entrance: 0));
+    final texture = _texture(tester);
+    final painters = tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter.runtimeType)
+        .toList();
+    expect(depth('farm').transform.storage[0], lessThan(1));
+    expect(
+      depth('wheat').transform.storage[0],
+      lessThan(depth('hills').transform.storage[0]),
+    );
+    expect(
+      offset('wheat').transform.storage[13],
+      greaterThan(offset('farm').transform.storage[13]),
+    );
+    expect(find.byType(Opacity), findsNothing);
+    await tester.pumpWidget(_scene(entrance: 0.5));
+    expect(_texture(tester), same(texture));
+    expect(depth('farm').transform.storage[0], greaterThan(0.88));
+    expect(offset('wheat').transform.storage[13], lessThan(90));
+    await tester.pumpWidget(_scene());
+    for (final layer in ['hills', 'farm', 'fields', 'wheat']) {
+      expect(depth(layer).transform.storage[0], 1);
+      expect(offset(layer).transform.storage[13], 0);
+    }
+    expect(
+      tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((p) => p.painter.runtimeType),
+      painters,
+    );
+    await tester.pumpWidget(_scene(scene: 3, entrance: 0, reduced: true));
+    for (final layer in ['hills', 'farm', 'fields', 'wheat']) {
+      expect(depth(layer).transform.storage[0], 1);
+      expect(offset(layer).transform.storage[12], 0);
+      expect(offset(layer).transform.storage[13], 0);
+    }
+    expect(_texture(tester), same(texture));
+    expect(tester.binding.hasScheduledFrame, isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('grain texture survives motion and releases replaced images', (
     tester,
   ) async {
