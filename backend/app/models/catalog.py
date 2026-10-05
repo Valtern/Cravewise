@@ -103,6 +103,9 @@ class IngredientPrice(Base):
     observation: Mapped[PriceObservation | None] = relationship(
         back_populates="price_record", uselist=False
     )
+    daily_reference: Mapped[DailyPriceReference | None] = relationship(
+        back_populates="price_record", uselist=False
+    )
 
 
 class RecipeTag(Base):
@@ -117,4 +120,4 @@ class RecipeTag(Base):
 
 
 if TYPE_CHECKING:
-    from app.models.imports import PriceObservation
+    from app.models.imports import DailyPriceReference, PriceObservation

@@ -264,3 +264,157 @@ A reviewed selection has this small shape (replace IDs/hashes with actual staged
 Every selected recipe must have fully mapped/normalized quantities, fit exact catalog precision and include all curated contains-* classifications. Positive vegetarian/vegan claims must be reviewed and consistent; absence of a source tag does not establish safety. Repeated promotion adds nothing; incompatible re-curation fails instead of overwriting active recipes. Price coverage is reported by canonical **identity and unit** (egg prices per mass cannot price egg counts). Review [TheMealDB terms](https://www.themealdb.com/terms_of_use.php), production supporter-key guidance and third-party content rights before distributing imported recipes; Taiwan sources use Government Data Open License v1 attribution.
 
 The shared catalog remains synthetic. See [the measured first audit](docs/real-data-audit.md) for exact coverage and access limitations. CI uses hand-authored payloads and retained synthetic fixtures; no live APIs are needed.
+
+## Daily official Taiwan price synchronization
+
+`python -m app.data.price_sync` is a separate prices-only, run-and-exit job using the
+existing backend image. The default audits all three official feeds without connecting
+to a database. `--write` commits each source independently, requires `DATABASE_URL`
+with TLS and `PRICE_SYNC_EXPECTED_HOST` matching the verified Neon **development**
+endpoint. It never applies migrations or fetches recipes. There are no API startup,
+deployment or customer-request ingestion hooks; recommendations remain database-only.
+
+Migration `0005_daily_price_references` adds two small tables alongside unchanged
+`0004` observations: `price_source_rows` preserves original row values (including
+unmapped, zero and rejected data) with source, dataset, fetch time and content hash;
+`daily_price_references` links versioned derivations to `ingredient_prices`. Its JSON
+records the contributor observation fingerprints/raw-row hashes, exact native sum,
+sample count, quantity, range, date, kind and rounding policy. No recipe data changes.
+Commit and push the migration before any shared application; use the approved main
+API pre-deploy migration path. Production Neon remains untouched.
+
+**Filtering and derivation:** compact Taichung `YYYYMMDD` and MOA ROC dates are supported.
+Ignore unavailable/nonpositive/nonfinite or malformed quotes, missing location, future
+dates, values outside exact storage precision, explicitly `(停)` markets, MOA `rest`/休市
+or nonpositive trading volume, and means inconsistent with supplied positive low/high
+bounds. Deduplicate identical observations; conflicting quotes for the same
+market/product/date are preserved but excluded from that derivation. Group compatible observations by source,
+canonical ingredient, retail/wholesale kind, day and native quantity/unit. Every unique
+usable quote has equal weight, including mapped MOA crop variants. Classes and sources
+never blend. Before averaging, apply `official-daily-consensus-v2`:
+
+- Sort exact Decimal quotes within that comparable group. Split at adjacent gaps
+  strictly greater than **5x**. A connected group with overall spread at most **10x**
+  retains every quote, including single quotes and ordinary sparse variation.
+- Otherwise require one cluster whose range is at most **3x**, with at least **three
+  distinct markets** and at least **two thirds** of both observations and markets.
+  Only that supported cluster contributes; separated extreme quotes are excluded.
+- Without that evidence, refuse the entire group. A conflicting pair has no majority,
+  and two agreeing markets cannot certify an outlier. Retain prior usable references
+  within the existing 30-day freshness window, otherwise use normal source/fallback
+  selection. Neither raw rows nor observations are modified.
+
+These are conservative relative-price safeguards, not ingredient price ceilings or
+claims of statistical certainty. The Railway research run on 5 October 2026 at 19:08
+Taiwan (deployment `6964481c-06fa-4a0d-bf33-06b6313cb9e3`, source `d3db7bf`, no DB)
+found MOA onion quotes with **9.64x** overall spread but no 5x isolated gap: all remain
+accepted. Taichung's 17 September shrimp quotes were **200, 224, 272, 320, 336, 384,
+400 and 7600 TWD/斤**; the supported seven-market cluster yields **50.86 TWD/100 g**,
+instead of the previous **202.84**. The latest 4 October group has only **384 and
+7600 TWD/斤**: refuse it rather than activating the previous naive **665.34 TWD/100 g**.
+The same rule applies to every mapped identity and both price classes. Agreement
+cannot detect a whole source being consistently wrong; a lone quote has no peer check.
+
+Sum exact Decimal native contributor prices, take the arithmetic mean, normalize to
+**TWD per 100 g**, and round upward **once to TWD 0.01**. Existing per-purchase cent
+rounding remains unchanged; mass prices cannot price egg counts.
+
+The job preserves Taichung's returned history but derives only dates at most 30 days
+old. MOA requests cover the last four Taiwan calendar days, fetching at most 20 pages
+of 1,000 rows; incomplete or repeated pagination preserves staged rows without
+activating a partial-market average. The 8 MB response limit and two bounded fetch
+attempts remain. A failed source rolls back its transaction only, never erasing previous
+prices or another source's successful import. Reports include reachability, row and
+observation counts, candidates, contributors, isolated extremes, refused groups and
+before/after reference examples. Counts are complete; examples are capped at twelve
+groups per source, newest first. Accepted reference JSON retains every considered
+observation fingerprint, contributors, exclusions/reasons and raw-row hashes. Refused
+groups leave no price record; retained raw snapshots plus the versioned deterministic
+policy and bounded job report provide the audit evidence.
+
+Unchanged reruns add no rows/references. A corrected complete snapshot recomputes that
+day using the new snapshot, retaining earlier inputs and references rather than mixing
+old and corrected quotes. The latest compatible reference per source stays current;
+older historical references are excluded from customer query loading. Unknown active
+ingredient identities never expand the catalog automatically. Usable retail references
+outrank wholesale, then legacy/synthetic fallback; within a class the newest wins with
+a deterministic fingerprint tie break. Derived references expire after 30 days.
+Uncovered or incompatible ingredients keep their fallback. Each missing-ingredient
+response adds `pricing` provenance identifying basis, price ID, source, class/date,
+fingerprint and reference quantity/price; existing Flutter fields stay compatible.
+
+### Railway job configuration
+
+Use a separate `cravewise-price-sync` service in the existing development environment:
+same repository, `/backend`, detected Dockerfile, no public domain, no healthcheck,
+no pre-deploy command, restart policy **Never**. New Railway services cannot opt into
+deprecated config-as-code, so configure these settings in the service UI.
+
+Before merge, an explicit deployment from `experimental` with start command
+`python -m app.data.price_sync` is a safe **no-database audit** of Railway connectivity.
+After approval/main deployment and migration, set its source to `main`, disable automatic
+deployment on commits (the schedule owns refresh), and set the start command to
+`python -m app.data.price_sync --write`. Reference only the API's verified development
+`DATABASE_URL`; set `PRICE_SYNC_EXPECTED_HOST` to that branch's direct hostname. Keep
+database credentials in service variables, never in logs/source. Run once explicitly
+and inspect coverage before enabling daily cron **`30 14 * * *`** (22:30 Taiwan).
+This is a practical evening refresh, not a guaranteed official publication time.
+Railway cron starts the process and skips overlapping runs; the process closes its
+database connections and exits. No daily manual downloads/imports are needed once
+enabled. A nonzero source-failure exit is reportable; successful source commits remain.
+
+Do not enable writes or claim daily automation is active merely because code exists.
+On 5 October 2026 at 18:28 Taiwan, an explicit Railway audit from `experimental`
+completed on service `cravewise-price-sync` (deployment
+`2e1cbd4d-1fcc-4ba7-9c44-d7a6dccbc5e1`, source `81579c4`). All sources returned complete
+JSON over official HTTPS; the job exited successfully without connecting to a DB.
+Structured log events keep each source's counts together.
+
+| Source | Rows | Valid mapped observations | Rejected rows/quotes | Canonical identities | Daily references | Newest date |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Taichung 84539 | 4,436 | 34,781 retail | 6,393 | 10 | 300 retail | 2026-10-04 |
+| MOA trade 8066 | 8,220 | 481 wholesale | 42 | 10 | 35 wholesale | 2026-10-05 |
+| MOA rice 17092 | 80 | 156 (78 each class) | 4 | 1 | 8 (4 each class) | 2026-10-05 |
+
+Rejections count mapped unusable quotes and whole invalid/stopped/closed rows; unmapped
+products are counted separately, not mislabeled as accepted or invalid. Taichung's
+returned history spans 2025-10-06–2026-10-04 (364 dates); derivations use
+2026-09-05–2026-10-04. Its 354 explicitly stopped-market rows were rejected, and
+31,849 valid but stale observations were preserved for staging, excluded from
+derivation. MOA windows span 2026-10-02–2026-10-05. No duplicate/conflicting quotes or
+published-range violations occurred in this audit; tests cover those cases. Only
+existing explicit mappings are used.
+
+**Historical pre-activation state (PR #19 is superseded and must not merge):** the service has no DB credentials,
+command `python -u -m app.data.price_sync`, restart Never, no healthcheck/pre-deploy,
+no public domain, auto-deploy disabled, **no cron configured**. A read-only development
+check found revision 0004, 74 synthetic references and zero official observations.
+Potential compatible coverage against the unchanged 74-ingredient fixture is 14
+official and 60 fallback (egg mass is incompatible with recipe egg counts); this is
+an audit estimate, not a claim that shared pricing changed. After merge, apply the
+rollout steps above and verify actual DB coverage before enabling the schedule.
+
+### Corrected Railway audit on 5 October 2026
+
+The standard no-DB job completed at 19:23 Taiwan from `bfd8a4a`, deployment
+`952b4541-f2e2-4be3-9d13-c5561986507c`. All three official feeds again returned complete
+JSON; `write=false`, `failures={}`, clean exit. No database, migration or schedule action
+was performed. The temporary research start command was restored to
+`python -u -m app.data.price_sync` before this run.
+
+| Source | Rows | Valid mapped observations | Fresh candidates | Contributors | Isolated extremes excluded | Groups refused | References before → after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Taichung 84539 | 4,436 | 34,781 | 2,932 | 2,900 | 28 | 2 | 300 → 298 retail |
+| MOA trade 8066 | 8,220 | 481 | 481 | 481 | 0 | 0 | 35 → 35 wholesale |
+| MOA rice 17092 | 80 | 156 | 156 | 156 | 0 | 0 | 8 → 8, separate classes |
+
+Taichung has 30 affected daily shrimp groups: 28 have supported ordinary-market
+consensus; 3 and 4 October have only two contradictory quotes each and are refused.
+The newest usable shrimp reference is **2 October, 47.00 TWD/100 g**, instead of the
+previous unfiltered 290.94 for that day or 665.34 for the refused newer days. All other
+mapped identities retain their quotes. Source-validity rejections and stale counts
+match the earlier audit. MOA's measured variation remains intact.
+
+The replacement main integration PR supersedes PR #19. Activation follows its verified
+merge, normal API migration deployment, controlled development write and DB inspection;
+the audit itself is not evidence of active coverage or an enabled daily schedule.

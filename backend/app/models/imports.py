@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -68,6 +69,41 @@ class PriceObservation(Base):
         ForeignKey("ingredient_prices.id", ondelete="SET NULL"), unique=True
     )
     price_record: Mapped["IngredientPrice | None"] = relationship(back_populates="observation")
+
+
+class PriceSourceRow(Base):
+    """Immutable original rows, including unavailable/unmapped/rejected products."""
+
+    __tablename__ = "price_source_rows"
+    __table_args__ = (UniqueConstraint("source", "content_hash", name="uq_price_source_row"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    source: Mapped[str] = mapped_column(String(40), nullable=False)
+    dataset: Mapped[str] = mapped_column(String(40), nullable=False)
+    agency: Mapped[str] = mapped_column(String(200), nullable=False)
+    source_url: Mapped[str] = mapped_column(String(500), nullable=False)
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    data: Mapped[dict] = mapped_column(JSON, nullable=False)
+
+
+class DailyPriceReference(Base):
+    """Versioned derivation; only the latest usable reference per source stays current."""
+
+    __tablename__ = "daily_price_references"
+    __table_args__ = (CheckConstraint("kind IN ('retail', 'wholesale')", name="ck_reference_kind"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    fingerprint: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    source: Mapped[str] = mapped_column(String(40), nullable=False)
+    dataset: Mapped[str] = mapped_column(String(40), nullable=False)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    is_current: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    price_id: Mapped[int] = mapped_column(
+        ForeignKey("ingredient_prices.id", ondelete="RESTRICT"), unique=True, nullable=False
+    )
+    data: Mapped[dict] = mapped_column(JSON, nullable=False)
+    price_record: Mapped["IngredientPrice"] = relationship(back_populates="daily_reference")
 
 
 if TYPE_CHECKING:

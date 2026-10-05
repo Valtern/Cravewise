@@ -2,12 +2,14 @@
 
 import hashlib
 import json
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
 
+from app.core.pricing import STALE_DAYS
 from app.data.ingestion.mappings import CANONICAL, MOA_PRODUCTS, RICE_PRODUCTS, TAICHUNG_PRODUCTS
 from app.data.ingestion.normalize import (
     decimal_amount,
@@ -33,7 +35,9 @@ DATASETS = {"taichung": "84539", "moa-trade": "8066", "moa-rice": "17092"}
 
 
 def digest(data: dict) -> str:
-    encoded = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    encoded = json.dumps(
+        data, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str
+    )
     return hashlib.sha256(encoded.encode()).hexdigest()
 
 
@@ -301,8 +305,18 @@ def parse_prices(source: str, payload: object, fetched_at: datetime) -> tuple[li
             if observed.date() > (fetched_at + timedelta(hours=8)).date():
                 raise ValueError("future observation")
             dates.append(observed.date().isoformat())
-            is_stale = (fetched_at.date() - observed.date()).days > 30
+            is_stale = (
+                (fetched_at + timedelta(hours=8)).date() - observed.date()
+            ).days > STALE_DAYS
             stale_rows += is_stale
+            location = row.get("CityName" if source == "moa-rice" else "市場名稱")
+            if isinstance(location, str) and re.match(r"^\s*[（(]停[）)]", location):
+                raise ValueError("explicitly stopped market")
+            if source == "moa-trade":
+                if row.get("作物代號") == "rest" or row.get("作物名稱") == "休市":
+                    raise ValueError("market closed")
+                if "交易量" in row:
+                    decimal_amount(row["交易量"])
         except ValueError as error:
             rejected[str(error)] += 1
             continue
@@ -352,7 +366,13 @@ def parse_prices(source: str, payload: object, fetched_at: datetime) -> tuple[li
                     raise ValueError("price exceeds storage precision")
                 if not isinstance(location, str) or not location.strip():
                     raise ValueError("missing market/location")
-            except ValueError as error:
+                if source == "moa-trade" and "上價" in row and "下價" in row:
+                    high, low = Decimal(str(row["上價"])), Decimal(str(row["下價"]))
+                    if not high.is_finite() or not low.is_finite() or min(high, low) < 0:
+                        raise ValueError("invalid published price bounds")
+                    if high > 0 and low > 0 and not low <= amount <= high:
+                        raise ValueError("mean outside published price bounds")
+            except (ValueError, ArithmeticError) as error:
                 rejected[f"{product}: {error}"] += 1
                 continue
             data = {
@@ -381,6 +401,7 @@ def parse_prices(source: str, payload: object, fetched_at: datetime) -> tuple[li
                 source=source,
                 source_url=PRICE_URLS[source],
                 fetched_at=fetched_at.isoformat(),
+                raw_row_hash=digest(row),
             )
             prices[fingerprint] = data
             stale += is_stale
@@ -402,9 +423,12 @@ def parse_prices(source: str, payload: object, fetched_at: datetime) -> tuple[li
         "wholesale_observations": sum(row["kind"] == "wholesale" for row in values),
         "oldest_observation": min(dates, default=None),
         "newest_observation": max(dates, default=None),
+        "observation_date_count": len(set(dates)),
+        "oldest_valid_observation": min((r["observed_at"][:10] for r in values), default=None),
+        "newest_valid_observation": max((r["observed_at"][:10] for r in values), default=None),
         "stale_rows": stale_rows,
         "stale_mapped_observations": stale,
-        "stale_after_days": 30,
+        "stale_after_days": STALE_DAYS,
         "unmapped_observations": sum(unmapped.values()),
         "unmapped_products": dict(sorted(unmapped.items())),
         "rejected_observations_or_rows": sum(rejected.values()),

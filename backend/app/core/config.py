@@ -12,6 +12,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     database_url: str | None = None
     themealdb_api_key: str = "1"
+    price_sync_expected_host: str | None = None
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     rate_limit_enabled: bool = True
     recommendation_rate_limit: int = Field(default=20, gt=0)

@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS
+from app.core.pricing import STALE_DAYS
 from app.data.ingestion.mappings import CANONICAL
 from app.data.ingestion.parsers import Batch
 from app.models import (
@@ -20,6 +21,16 @@ from app.models import (
     RecipeIngredient,
     RecipeTag,
 )
+
+
+def observation_fields(data: dict) -> dict:
+    fields = dict(data)
+    fields.pop("raw_row_hash", None)
+    for key in ("fetched_at", "observed_at"):
+        fields[key] = datetime.fromisoformat(fields[key])
+    for key in ("price", "quantity", "source_quantity"):
+        fields[key] = Decimal(fields[key])
+    return fields
 
 
 def stage_batch(session: Session, batch: Batch, *, dry_run: bool = True) -> dict:
@@ -62,12 +73,7 @@ def stage_batch(session: Session, batch: Batch, *, dry_run: bool = True) -> dict
                 continue
             counts["prices_added"] += 1
             if not dry_run:
-                fields = dict(data)
-                for key in ("fetched_at", "observed_at"):
-                    fields[key] = datetime.fromisoformat(fields[key])
-                for key in ("price", "quantity", "source_quantity"):
-                    fields[key] = Decimal(fields[key])
-                session.add(PriceObservation(**fields))
+                session.add(PriceObservation(**observation_fields(data)))
     return counts
 
 
@@ -166,7 +172,7 @@ def promote(
             if (
                 not row.price_id
                 and not allow_stale_prices
-                and now.date() - row.observed_at.date() > timedelta(days=30)
+                and now.date() - row.observed_at.date() > timedelta(days=STALE_DAYS)
             ):
                 raise ValueError("Stale price requires explicit --allow-stale-prices")
             if not row.price_id:

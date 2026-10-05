@@ -74,6 +74,54 @@ def test_auth_upgrade_downgrade_reupgrade_preserves_existing_catalog(tmp_path, m
         get_settings.cache_clear()
 
 
+def test_daily_reference_migration_preserves_provenance_and_catalog(tmp_path, monkeypatch):
+    from app.data.ingestion.parsers import Batch, parse_prices
+    from app.data.ingestion.storage import stage_batch
+
+    backend_dir = Path(__file__).resolve().parents[1]
+    url = f"sqlite+pysqlite:///{(tmp_path / 'daily-references.db').as_posix()}"
+    monkeypatch.setenv("DATABASE_URL", url)
+    get_settings.cache_clear()
+    config = Config(str(backend_dir / "alembic.ini"))
+    engine = create_engine(url)
+    try:
+        command.upgrade(config, "0004_catalog_provenance")
+        with Session(engine) as session, session.begin():
+            seed_catalog(session, load_catalog())
+            rows, _ = parse_prices(
+                "taichung",
+                [{"市場名稱": "第二市場", "訪價日期": "20261004", "胡蘿蔔": "60"}],
+                datetime(2026, 10, 5, tzinfo=UTC),
+            )
+            stage_batch(session, Batch(prices=rows), dry_run=False)
+        tables = set(inspect(engine).get_table_names()) - {"alembic_version"}
+
+        def snapshot():
+            with engine.connect() as connection:
+                return {
+                    table: sorted(
+                        map(repr, connection.execute(text(f"SELECT * FROM {table}")).all())
+                    )
+                    for table in tables
+                }
+
+        before = snapshot()
+        command.upgrade(config, "head")
+        command.check(config)
+        assert {"daily_price_references", "price_source_rows"} <= set(
+            inspect(engine).get_table_names()
+        )
+        assert snapshot() == before
+        command.downgrade(config, "0004_catalog_provenance")
+        assert snapshot() == before
+        command.upgrade(config, "head")
+        command.check(config)
+        assert snapshot() == before
+    finally:
+        engine.dispose()
+        get_settings.cache_clear()
+
+
 def test_preference_migration_preserves_preexisting_accounts_and_catalog(tmp_path, monkeypatch):
     backend_dir = Path(__file__).resolve().parents[1]
     url = f"sqlite+pysqlite:///{(tmp_path / 'preferences-migration.db').as_posix()}"
