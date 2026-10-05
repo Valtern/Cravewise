@@ -8,6 +8,7 @@ import sys
 import time
 from datetime import UTC, datetime
 from decimal import Decimal
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -29,11 +30,47 @@ HOSTS = {
     "newdatacenter.taichung.gov.tw",
     "datacenter.taichung.gov.tw",
     "data.moa.gov.tw",
+    "price.ndc.gov.tw",
 }
 MAX_BYTES = 8_000_000
 
 
+class FetchThrottle:
+    """One source's attempt budget; a job shares host timing across its sources."""
+
+    def __init__(self, max_requests=2, *, request_times=None, clock=None, sleep=None):
+        self.max_requests = max_requests
+        self.request_times = request_times if request_times is not None else {}
+        self.clock = clock or time.monotonic
+        self.sleep = sleep or time.sleep
+        self.requests = self.payload_bytes = 0
+        self.wait_seconds = 0.0
+
+    def pause(self, seconds):
+        self.sleep(seconds)
+        self.wait_seconds += seconds
+
+    def before_request(self, url):
+        if self.requests >= self.max_requests:
+            raise ValueError("Official source request budget exhausted")
+        host = urlsplit(url).hostname
+        previous = self.request_times.get(host)
+        if previous is not None:
+            remaining = 2.0 - (self.clock() - previous)
+            if remaining > 0:
+                self.pause(remaining)
+        self.request_times[host] = self.clock()
+        self.requests += 1
+
+
 class OfficialRedirect(HTTPRedirectHandler):
+    max_redirections = 3
+    max_repeats = 1
+
+    def __init__(self, throttle=None):
+        super().__init__()
+        self.throttle = throttle
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         parts = urlsplit(newurl)
         if (
@@ -43,18 +80,42 @@ class OfficialRedirect(HTTPRedirectHandler):
             or parts.password
         ):
             raise ValueError("Refuse redirect outside official HTTPS API hosts")
+        if self.throttle:
+            self.throttle.before_request(newurl)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def fetch_json(url: str, *, timeout: int = 15) -> object:
-    """Two attempts, 15-second socket timeout and 8MB limit; never log keyed URLs."""
+def retry_delay(error) -> float:
+    """Honor a server's delay, or defer the source when it exceeds our wait bound."""
+    delay = 2.0
+    value = error.headers.get("Retry-After") if isinstance(error, HTTPError) else None
+    if value:
+        try:
+            requested = float(value)
+            if not 0 <= requested < float("inf"):
+                raise ValueError
+        except ValueError:
+            try:
+                requested = (parsedate_to_datetime(value) - datetime.now(UTC)).total_seconds()
+            except (TypeError, ValueError, OverflowError):
+                raise ValueError("Invalid official source Retry-After; defer source") from None
+        delay = max(delay, requested)
+    if delay > 30:
+        raise ValueError("Official source Retry-After exceeds bounded wait; defer source")
+    return delay
+
+
+def fetch_json(url: str, *, timeout: int = 15, throttle: FetchThrottle | None = None) -> object:
+    """Two attempts, bounded host throttle, timeout and body; never log keyed URLs."""
     parts = urlsplit(url)
     if parts.scheme != "https" or parts.hostname not in HOSTS or parts.username or parts.password:
         raise ValueError("Use official HTTPS API hosts only")
     if not 1 <= timeout <= 30:
         raise ValueError("Timeout must be between 1 and 30 seconds")
+    throttle = throttle or FetchThrottle()
     for attempt in range(2):
         try:
+            throttle.before_request(url)
             request = Request(
                 url,
                 headers={
@@ -63,12 +124,23 @@ def fetch_json(url: str, *, timeout: int = 15) -> object:
                     "Accept-Encoding": "identity",
                 },
             )
-            with build_opener(OfficialRedirect()).open(request, timeout=timeout) as response:
+            with build_opener(OfficialRedirect(throttle)).open(
+                request, timeout=timeout
+            ) as response:
                 raw = response.read(MAX_BYTES + 1)
+                throttle.payload_bytes += len(raw)
             if len(raw) > MAX_BYTES:
                 raise ValueError("API response exceeds 8MB bound")
             return json.loads(raw.decode("utf-8-sig"), parse_float=Decimal)
         except (HTTPError, URLError, TimeoutError, OSError) as error:
+            if isinstance(error, HTTPError):
+                try:
+                    if error.fp is not None:
+                        throttle.payload_bytes += len(error.read(MAX_BYTES + 1))
+                except OSError:
+                    pass  # An unreadable error body must not defeat source isolation.
+                finally:
+                    error.close()
             retryable = not isinstance(error, HTTPError) or error.code in {429, 500, 502, 503, 504}
             if attempt or not retryable:
                 if isinstance(error, HTTPError):
@@ -77,7 +149,7 @@ def fetch_json(url: str, *, timeout: int = 15) -> object:
                     cause = error.reason if isinstance(error, URLError) else error
                     status = f"{type(error).__name__}/{type(cause).__name__}"
                 raise ValueError(f"Official source request failed ({status})") from None
-            time.sleep(0.5)
+            throttle.pause(retry_delay(error))
     raise AssertionError("Unreachable")
 
 
@@ -87,17 +159,23 @@ def price_page_url(url: str, offset: int) -> str:
     return urlunsplit(parts._replace(query=urlencode(params)))
 
 
-def fetch_price_source(source: str, url: str, *, fetch=fetch_json, pages: int = 3) -> dict:
+def fetch_price_source(
+    source: str, url: str, *, fetch=fetch_json, pages: int = 3, request_times=None
+) -> dict:
     """One isolated source; partial rows are preserved but never called complete."""
     if source not in PRICE_URLS or not 1 <= pages <= 20:
         raise ValueError("Invalid price source/page bound")
     result = {"rows": [], "request_urls": [], "complete": False, "error": None}
+    throttle = FetchThrottle(
+        max_requests=2 * (pages if source.startswith("moa-") else 1),
+        request_times=request_times,
+    )
     previous = None
     try:
         for index in range(pages if source.startswith("moa-") else 1):
             page_url = price_page_url(url, index * 1000) if source.startswith("moa-") else url
             result["request_urls"].append(page_url)
-            page = fetch(page_url)
+            page = fetch(page_url, throttle=throttle) if fetch is fetch_json else fetch(page_url)
             if not isinstance(page, list) or len(page) > 20000:
                 raise ValueError("Expected bounded government row array")
             if index and page == previous:
@@ -111,6 +189,21 @@ def fetch_price_source(source: str, url: str, *, fetch=fetch_json, pages: int = 
                 break
     except ValueError as error:
         result["error"] = str(error)
+    result.update(
+        http_requests=throttle.requests if fetch is fetch_json else len(result["request_urls"]),
+        payload_bytes_read=throttle.payload_bytes if fetch is fetch_json else None,
+        throttle_wait_seconds=round(throttle.wait_seconds, 3),
+        fetch_policy={
+            "minimum_host_interval_seconds": 2,
+            "max_http_requests": throttle.max_requests,
+            "max_attempts_per_page": 2,
+            "timeout_seconds": 15,
+            "max_response_bytes": MAX_BYTES,
+            "max_redirects": OfficialRedirect.max_redirections,
+            "max_retry_wait_seconds": 30,
+            "timing_measured": fetch is fetch_json,
+        },
+    )
     return result
 
 
@@ -155,10 +248,13 @@ def fetch_batch(
             batch.reports["wikibooks"] = report
         except ValueError as error:
             batch.failures["wikibooks"] = str(error)
+    request_times = {}
     for source, url in urls.items():
         if source not in sources:
             continue
-        fetched = fetch_price_source(source, url, fetch=fetch, pages=price_pages)
+        fetched = fetch_price_source(
+            source, url, fetch=fetch, pages=price_pages, request_times=request_times
+        )
         rows = fetched["rows"]
         if fetched["error"]:
             batch.failures[source] = fetched["error"]
