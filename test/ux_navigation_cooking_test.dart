@@ -15,6 +15,7 @@ import 'package:cravewise/modules/recommendations/widgets/cooking_instructions_s
 import 'package:cravewise/modules/recommendations/widgets/meal_card.dart';
 import 'package:cravewise/shared/theme/app_theme.dart';
 import 'package:dio/dio.dart';
+import 'package:cravewise/shared/widgets/index_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -70,7 +71,78 @@ Future<void> pageJump(WidgetTester tester, int page) async {
   await tester.pumpAndSettle();
 }
 
+void expectPage(WidgetTester tester, int page, int count) {
+  final navigation = tester.widget<IndexNavigation>(
+    find.byType(IndexNavigation),
+  );
+  expect(navigation.page, page);
+  expect(navigation.pageCount, count);
+}
+
 void main() {
+  testWidgets(
+    'pagination stays calm, selected and accessible on narrow screens',
+    (tester) async {
+      final semantics = tester.ensureSemantics();
+      var selected = 0;
+      for (final width in [320.0, 360.0]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light,
+            home: Scaffold(
+              body: Center(
+                child: SizedBox(
+                  width: width - 36,
+                  child: IndexNavigation(
+                    page: 3,
+                    pageCount: 200,
+                    onPageSelected: (page) => selected = page,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.textContaining('Page '), findsNothing);
+        final current = find.byKey(const ValueKey('index_page_3'));
+        expect(tester.getSize(current), const Size(48, 48));
+        final halo = tester.widget<AnimatedContainer>(
+          find.ancestor(of: current, matching: find.byType(AnimatedContainer)),
+        );
+        final decoration = halo.decoration as BoxDecoration;
+        expect(decoration.color, isNull);
+        expect(decoration.gradient, isA<RadialGradient>());
+        expect(
+          decoration.gradient!.colors.every((color) => color.a <= 0.26),
+          isTrue,
+        );
+        expect(
+          tester.getSemantics(current),
+          matchesSemantics(
+            label: 'Page 3 of 200',
+            isButton: true,
+            isSelected: true,
+            hasSelectedState: true,
+            isFocusable: true,
+            hasEnabledState: true,
+            isEnabled: true,
+            hasTapAction: true,
+            hasFocusAction: true,
+          ),
+        );
+        await tester.tap(find.byTooltip('Next page'));
+        expect(selected, 4);
+        await tester.tap(find.byTooltip('Previous page'));
+        expect(selected, 2);
+        await tester.tap(current);
+        expect(selected, 3);
+        expect(tester.takeException(), isNull);
+      }
+      semantics.dispose();
+    },
+  );
+
   testWidgets('74 ingredients remain continuous; jumps and selection survive', (
     tester,
   ) async {
@@ -86,7 +158,7 @@ void main() {
     addTearDown(container.dispose);
     await mount(tester, container, const PantryPage());
     expect(find.byType(IngredientTile), findsNWidgets(74));
-    expect(find.text('Page 1 of 5'), findsOneWidget);
+    expectPage(tester, 1, 5);
     final scroll = find.byKey(const ValueKey('indexed_scroll'));
     expect(
       tester.getSize(scroll).height,
@@ -95,7 +167,7 @@ void main() {
       ),
     );
     await pageJump(tester, 2);
-    expect(find.text('Page 2 of 5'), findsOneWidget);
+    expectPage(tester, 2, 5);
     expect(
       tester
           .getTopLeft(find.byKey(const ValueKey('ingredient_ingredient 15')))
@@ -103,7 +175,7 @@ void main() {
       closeTo(tester.getTopLeft(scroll).dy, 2),
     );
     await pageJump(tester, 5);
-    expect(find.text('Page 5 of 5'), findsOneWidget);
+    expectPage(tester, 5, 5);
     final selected = find.byKey(const ValueKey('ingredient_ingredient 60'));
     expect(
       tester.getTopLeft(selected).dy,
@@ -140,10 +212,10 @@ void main() {
         const Duration(seconds: 2),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Page 2 of 5'), findsOneWidget);
+      expectPage(tester, 2, 5);
       await tester.enterText(find.byType(TextField), 'ingredient 6');
       await tester.pumpAndSettle();
-      expect(find.text('Page 1 of 1'), findsOneWidget);
+      expectPage(tester, 1, 1);
       expect(find.byType(IngredientTile), findsNWidgets(10));
       expect(
         tester.widget<SingleChildScrollView>(scroll).controller!.offset,
@@ -156,7 +228,7 @@ void main() {
       expect(find.textContaining('Page '), findsNothing);
       await tester.enterText(find.byType(TextField), 'ingredient 60');
       await tester.pumpAndSettle();
-      expect(find.text('Page 1 of 1'), findsOneWidget);
+      expectPage(tester, 1, 1);
       expect(find.byType(IngredientTile), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
@@ -181,7 +253,7 @@ void main() {
       addTearDown(container.dispose);
       await mount(tester, container, const RecommendationsPage());
       expect(find.byType(MealCard).evaluate().length, lessThan(10));
-      expect(find.text('Page 1 of 5'), findsOneWidget);
+      expectPage(tester, 1, 5);
       final scroll = find.byKey(const ValueKey('indexed_scroll'));
       final controller = tester.widget<CustomScrollView>(scroll).controller!;
       controller.jumpTo(100);
@@ -189,7 +261,7 @@ void main() {
       await pageJump(tester, 1);
       expect(controller.offset, 0);
       await pageJump(tester, 2);
-      expect(find.text('Page 2 of 5'), findsOneWidget);
+      expectPage(tester, 2, 5);
       expect(
         tester.getTopLeft(find.byKey(const ValueKey(6))).dy,
         closeTo(tester.getTopLeft(scroll).dy, 2),
@@ -208,7 +280,7 @@ void main() {
         closeTo(tester.getTopLeft(scroll).dy, 2),
       );
       await pageJump(tester, 5);
-      expect(find.text('Page 5 of 5'), findsOneWidget);
+      expectPage(tester, 5, 5);
       expect(
         tester.getTopLeft(find.byKey(const ValueKey(21))).dy,
         closeTo(tester.getTopLeft(scroll).dy, 2),
@@ -220,7 +292,7 @@ void main() {
         const Duration(seconds: 2),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Page 4 of 5'), findsOneWidget);
+      expectPage(tester, 4, 5);
       await pageJump(tester, 3);
       await pageJump(tester, 2);
       expect(
@@ -251,16 +323,16 @@ void main() {
       addTearDown(container.dispose);
       await mount(tester, container, const RecommendationsPage());
       await pageJump(tester, 6);
-      expect(find.text('Page 6 of 6'), findsOneWidget);
+      expectPage(tester, 6, 6);
       container.read(constraintsProvider.notifier).setBudget(1000);
       await tester.pumpAndSettle();
       expect(container.read(recommendationsProvider).isStale, isTrue);
-      expect(find.text('Page 6 of 6'), findsOneWidget);
+      expectPage(tester, 6, 6);
       expect(calls, 1);
       await tester.ensureVisible(find.text('Update now'));
       await tester.tap(find.text('Update now'));
       await tester.pumpAndSettle();
-      expect(find.text('Page 1 of 2'), findsOneWidget);
+      expectPage(tester, 1, 2);
       expect(
         tester
             .widget<CustomScrollView>(
@@ -290,11 +362,11 @@ void main() {
     );
     addTearDown(container.dispose);
     await mount(tester, container, const RecommendationsPage(), width: 320);
-    expect(find.text('Page 1 of 20'), findsOneWidget);
+    expectPage(tester, 1, 20);
     expect(find.byKey(const ValueKey('index_page_20')), findsOneWidget);
     expect(find.byKey(const ValueKey('index_page_12')), findsNothing);
     await pageJump(tester, 20);
-    expect(find.text('Page 20 of 20'), findsOneWidget);
+    expectPage(tester, 20, 20);
     expect(tester.takeException(), isNull);
   });
 
@@ -311,11 +383,11 @@ void main() {
       );
       addTearDown(container.dispose);
       await mount(tester, container, const RecommendationsPage());
-      expect(find.text('Page 1 of 200'), findsOneWidget);
+      expectPage(tester, 1, 200);
       expect(find.byType(MealCard).evaluate().length, lessThan(10));
       expect(find.byKey(const ValueKey(996)), findsNothing);
       await pageJump(tester, 200);
-      expect(find.text('Page 200 of 200'), findsOneWidget);
+      expectPage(tester, 200, 200);
       expect(find.byType(MealCard).evaluate().length, lessThan(10));
       final scroll = find.byKey(const ValueKey('indexed_scroll'));
       expect(
@@ -329,7 +401,7 @@ void main() {
         const Duration(seconds: 2),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Page 199 of 200'), findsOneWidget);
+      expectPage(tester, 199, 200);
       expect(find.byType(MealCard).evaluate().length, lessThan(10));
       expect(tester.takeException(), isNull);
     },

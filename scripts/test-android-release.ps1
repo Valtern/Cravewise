@@ -40,6 +40,46 @@ Test-ReleaseCase 'regressing version despite higher code' { Test-AndroidReleaseC
 Test-ReleaseCase 'missing previous version' { Test-AndroidReleaseCandidate $candidate @{versionCode = 3} } -Reject
 Test-ReleaseCase 'invalid previous code' { Test-AndroidReleaseCandidate $candidate @{version = '0.2.1'; versionCode = '3'} } -Reject
 Test-ReleaseCase 'verify-only current version' { Assert-AndroidReleaseVersion '0.2.1' 3 $previous -VerifyOnly }
+$base = @{Version = '0.2.1'; Code = 3}
+$unchanged = $base.Clone()
+$customerNotes = "# 0.2.2`n- Clearer farm navigation"
+foreach ($path in @('lib/shared/layouts/primary_shell.dart', 'assets/farm.png', 'android/app/src/main/AndroidManifest.xml', 'pubspec.yaml', 'pubspec.lock')) {
+    Test-ReleaseCase "runtime change requires release: $path" {
+        Assert-AndroidReleasePullRequest $unchanged $base $previous @($path) $customerNotes ''
+    } -Reject
+}
+Test-ReleaseCase 'customer change with version and notes' {
+    if (-not (Assert-AndroidReleasePullRequest $candidate $base $previous @('lib/main.dart', 'pubspec.yaml', 'release-notes.md') $customerNotes '')) { throw 'Release missed.' }
+}
+Test-ReleaseCase 'version bump without updated notes file' {
+    Assert-AndroidReleasePullRequest $candidate $base $previous @('lib/main.dart', 'pubspec.yaml') $customerNotes ''
+} -Reject
+Test-ReleaseCase 'updated file with mismatched version heading' {
+    Assert-AndroidReleasePullRequest $candidate $base $previous @('lib/main.dart', 'release-notes.md') "# 0.2.1`n- Change" ''
+} -Reject
+Test-ReleaseCase 'release must also advance the pending main version' {
+    Assert-AndroidReleasePullRequest $candidate $candidate $previous @('lib/main.dart', 'release-notes.md') $customerNotes ''
+} -Reject
+foreach ($path in @('backend/app/main.py', 'README.md', 'Documentation/log.docx', 'test/widget_test.dart', '.github/workflows/ci.yml', 'scripts/publish-android-release.ps1', 'android/app/build.gradle.kts')) {
+    Test-ReleaseCase "non-runtime change without release: $path" {
+        if (Assert-AndroidReleasePullRequest $unchanged $base $previous @($path) '' '') { throw 'Release invented.' }
+    }
+}
+Test-ReleaseCase 'explicit non-release with reason' {
+    if (Assert-AndroidReleasePullRequest $unchanged $base $previous @('lib/main.dart') '' "## Context`nAndroid release: not required - internal refactor only") { throw 'Release invented.' }
+}
+Test-ReleaseCase 'empty non-release reason is rejected' {
+    Assert-AndroidReleasePullRequest $unchanged $base $previous @('lib/main.dart') '' 'Android release: not required - '
+} -Reject
+Test-ReleaseCase 'non-release marker cannot bypass a partial bump' {
+    Assert-AndroidReleasePullRequest @{Version = '0.2.1'; Code = 4} $base $previous @('lib/main.dart') '' 'Android release: not required - internal refactor'
+} -Reject
+Test-ReleaseCase 'non-release marker cannot regress a pending main version' {
+    Assert-AndroidReleasePullRequest $unchanged $candidate $previous @('lib/main.dart') '' 'Android release: not required - internal refactor'
+} -Reject
+Test-ReleaseCase 'new public candidate requires notes even for infrastructure' {
+    Assert-AndroidReleasePullRequest $candidate $base $previous @('.github/workflows/ci.yml') '' ''
+} -Reject
 $mergedPr = @{merged_at = '2026-10-03'; merge_commit_sha = $head; base = @{ref = 'main'}}
 Test-ReleaseCase 'merged main PR selected' { if (-not (Test-AndroidReleaseMerged $head @($mergedPr))) { throw 'Merged PR missed.' } }
 Test-ReleaseCase 'direct main push rejected' { if (Test-AndroidReleaseMerged $head @()) { throw 'Direct push selected.' } }

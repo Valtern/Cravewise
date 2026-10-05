@@ -39,6 +39,7 @@ class _PrimaryShellState extends State<PrimaryShell>
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (MediaQuery.disableAnimationsOf(context)) {
+      _entry.stop();
       _entry.value = 1;
     } else if (!_started) {
       _entry.forward();
@@ -199,13 +200,14 @@ class _PrimaryShellState extends State<PrimaryShell>
                     final progress = reduced
                         ? 1.0
                         : const Interval(
-                            0.18,
-                            1,
+                            0.22,
+                            0.94,
                             curve: Curves.easeOutCubic,
                           ).transform(_entry.value);
                     return Opacity(
                       opacity: 0.35 + progress * 0.65,
                       child: Transform.translate(
+                        key: const ValueKey('farm_content_settle'),
                         offset: Offset(0, 8 * (1 - progress)),
                         child: child,
                       ),

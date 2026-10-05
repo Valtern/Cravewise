@@ -182,11 +182,17 @@ class PrimaryNavigationBar extends StatelessWidget {
   final ValueChanged<String> onSelected;
   @override
   Widget build(BuildContext context) => DecoratedBox(
+    key: const ValueKey('farm_navigation_ground'),
+    // The shared landscape continues through the bar and system-safe area.
     decoration: BoxDecoration(
-      color: AppPalette.parchment.withValues(alpha: 0.9),
-      border: Border(top: BorderSide(color: AppPalette.line)),
+      border: Border(
+        top: BorderSide(color: AppPalette.olive.withValues(alpha: 0.14)),
+      ),
     ),
     child: NavigationBar(
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
       animationDuration: AppMotion.duration(context, 180),
       labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
       selectedIndex: AppRoutes.primary

@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 
 /// Static paper texture and native artwork. Only layer transforms move.
@@ -20,6 +21,7 @@ class GrainBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reduced = AppMotion.reduced(context);
     return Stack(
       children: [
         const Positioned.fill(
@@ -27,33 +29,48 @@ class GrainBackground extends StatelessWidget {
             child: ClipRect(child: RepaintBoundary(child: _PaperTexture())),
           ),
         ),
-        for (final layer in _LandscapeLayer.values)
-          Positioned.fill(
-            child: IgnorePointer(
-              child: ClipRect(
-                child: Opacity(
-                  opacity: Interval(
-                    layer.index * 0.12,
-                    1,
-                    curve: Curves.easeOutCubic,
-                  ).transform(entrance),
-                  child: Transform.translate(
-                    offset: Offset(
-                      -scene * (layer.index + 1) * 7,
-                      (1 - Curves.easeOutCubic.transform(entrance)) *
-                          (layer.index + 1) *
-                          8,
-                    ),
-                    child: RepaintBoundary(
-                      child: CustomPaint(painter: _LandscapePainter(layer)),
-                    ),
-                  ),
-                ),
+        for (final layer in _LandscapeLayer.values) _landscape(layer, reduced),
+        child,
+      ],
+    );
+  }
+
+  Widget _landscape(_LandscapeLayer layer, bool reduced) {
+    final progress = reduced
+        ? 1.0
+        : Interval(
+            layer.index * 0.045,
+            1,
+            curve: Curves.easeOutCubic,
+          ).transform(entrance.clamp(0, 1));
+    final (distantScale, approach) = switch (layer) {
+      _LandscapeLayer.hills => (0.98, 6.0),
+      _LandscapeLayer.farm => (0.88, 18.0),
+      _LandscapeLayer.fields => (0.92, 30.0),
+      _LandscapeLayer.wheat => (0.84, 90.0),
+    };
+    // Bottom anchoring opens the distant framing; the foreground arrives with
+    // stronger depth. Artwork stays retained inside the moving transforms.
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: ClipRect(
+          child: Transform.translate(
+            key: ValueKey('farm_offset_${layer.name}'),
+            offset: Offset(
+              reduced ? 0 : -scene * (layer.index + 1) * 7,
+              approach * (1 - progress),
+            ),
+            child: Transform.scale(
+              key: ValueKey('farm_depth_${layer.name}'),
+              scale: distantScale + (1 - distantScale) * progress,
+              alignment: Alignment.bottomCenter,
+              child: RepaintBoundary(
+                child: CustomPaint(painter: _LandscapePainter(layer)),
               ),
             ),
           ),
-        child,
-      ],
+        ),
+      ),
     );
   }
 }

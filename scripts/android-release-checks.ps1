@@ -54,6 +54,28 @@ function Test-AndroidReleaseCandidate($Release, $Previous) {
     return $true
 }
 
+function Assert-AndroidReleasePullRequest($Release, $Base, $Previous, [string[]]$ChangedFiles, [string]$Notes, [string]$Body) {
+    $candidate = Test-AndroidReleaseCandidate $Release $Previous
+    $baseManifest = @{version = $Base.Version; versionCode = $Base.Code}
+    $advancesMain = Test-AndroidReleaseCandidate $Release $baseManifest
+    # Runtime Dart, bundled artwork, native Android source and dependencies can
+    # affect customers. Backend, tests, docs and build/CI scripts are exempt.
+    $customerChanges = @($ChangedFiles | Where-Object {
+        $_ -match '^(lib/.*\.dart$|assets/(?!.*\.md$)|android/app/src/|pubspec\.(yaml|lock)$)'
+    }).Count -gt 0
+    $nonRelease = $Body -match '(?im)^Android release: not required - [^\s\r\n][^\r\n]*$'
+    if ($customerChanges -and -not $nonRelease) {
+        if (-not $candidate -or -not $advancesMain) {
+            throw 'Customer-facing Flutter changes must advance both pubspec version and versionCode beyond main and the public release. For an explicitly non-release change, add "Android release: not required - <reason>" to the PR body.'
+        }
+        if ('release-notes.md' -notin $ChangedFiles) {
+            throw 'Customer-facing Flutter changes must update matching release-notes.md in the same PR.'
+        }
+    }
+    if ($candidate) { $null = Get-AndroidReleaseNotes $Notes $Release.Version }
+    return $candidate
+}
+
 function Test-AndroidReleaseMerged([string]$Head, $PullRequests) {
     return @($PullRequests | Where-Object {
         $_.merged_at -and $_.base.ref -eq 'main' -and $_.merge_commit_sha -ceq $Head

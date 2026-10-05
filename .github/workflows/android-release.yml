@@ -21,11 +21,7 @@ on:
         default: false
   pull_request:
     branches: [main]
-    paths:
-      - 'scripts/*android-release*.ps1'
-      - '.github/workflows/android-release.yml'
-      - 'pubspec.yaml'
-      - 'release-notes.md'
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -44,6 +40,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       - name: Test shared release checks
         shell: pwsh
@@ -52,13 +49,19 @@ jobs:
         if: github.event_name == 'pull_request'
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           . ./scripts/android-release-checks.ps1
+          $pr = (Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json).pull_request
+          $changed = @(git diff --name-only --no-renames "$($pr.base.sha)...$($pr.head.sha)" --)
+          if ($LASTEXITCODE -ne 0) { throw 'Could not inspect the PR changes.' }
+          $basePubspec = git show "$($pr.base.sha):pubspec.yaml"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not inspect the base version.' }
+          $base = Get-AndroidReleaseVersion ($basePubspec -join "`n") ''
           $release = Get-AndroidReleaseVersion (Get-Content pubspec.yaml -Raw) ''
           $previous = Invoke-RestMethod "https://raw.githubusercontent.com/Valtern/Cravewise-Releases/main/latest.json?run=$env:GITHUB_RUN_ID&attempt=$env:GITHUB_RUN_ATTEMPT"
-          if (Test-AndroidReleaseCandidate $release $previous) {
-            $null = Get-AndroidReleaseNotes (Get-Content release-notes.md -Raw) $release.Version
+          if (Assert-AndroidReleasePullRequest $release $base $previous $changed (Get-Content release-notes.md -Raw) $pr.body) {
             Write-Output 'Proposed version and customer notes are ready for release after merge.'
-          } else { Write-Output 'Version unchanged; this PR will not publish an APK.' }
+          } else { Write-Output 'Valid non-release PR; no new APK version was selected.' }
 
   release:
     name: Signed Android release
