@@ -2,6 +2,7 @@
 
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
@@ -28,7 +29,7 @@ def stage_batch(session: Session, batch: Batch, *, dry_run: bool = True) -> dict
         for data in batch.recipes:
             row = session.scalar(
                 select(ImportedRecipe).where(
-                    ImportedRecipe.source == "themealdb",
+                    ImportedRecipe.source == data.get("source", "themealdb"),
                     ImportedRecipe.external_id == data["external_id"],
                 )
             )
@@ -40,7 +41,7 @@ def stage_batch(session: Session, batch: Batch, *, dry_run: bool = True) -> dict
             counts["recipes_updated" if row else "recipes_added"] += 1
             if not dry_run:
                 fields = {
-                    "source": "themealdb",
+                    "source": data.get("source", "themealdb"),
                     "external_id": data["external_id"],
                     "source_url": data["source_url"],
                     "fetched_at": datetime.fromisoformat(data["fetched_at"]),
@@ -73,13 +74,15 @@ def stage_batch(session: Session, batch: Batch, *, dry_run: bool = True) -> dict
 class RecipeReview(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    external_id: str = Field(pattern=r"^\d+$")
+    source: Literal["themealdb", "wikibooks", "manual"] = "themealdb"
+    external_id: str = Field(min_length=1, max_length=80)
     content_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
     servings: int = Field(gt=0)
     prep_minutes: int = Field(ge=0)
     tags: list[str]
     restrictions_reviewed: bool
     rights_reviewed: bool
+    rights_review_note: str = Field(default="", max_length=2000)
 
 
 class Promotion(BaseModel):
@@ -100,7 +103,7 @@ def promote(
     """Validate ALL selected records before mutation; no deletion or inferred diets."""
     now = now or datetime.now(UTC)
     recipe_plan, price_plan = [], []
-    if len({r.external_id for r in selection.recipes}) != len(selection.recipes):
+    if len({(r.source, r.external_id) for r in selection.recipes}) != len(selection.recipes):
         raise ValueError("Duplicate recipe selection")
     if len(set(selection.prices)) != len(selection.prices):
         raise ValueError("Duplicate price selection")
@@ -108,7 +111,7 @@ def promote(
         for review in selection.recipes:
             row = session.scalar(
                 select(ImportedRecipe).where(
-                    ImportedRecipe.source == "themealdb",
+                    ImportedRecipe.source == review.source,
                     ImportedRecipe.external_id == review.external_id,
                 )
             )
@@ -116,6 +119,10 @@ def promote(
                 raise ValueError("Recipe missing, quarantined or changed since review")
             if not review.restrictions_reviewed or not review.rights_reviewed:
                 raise ValueError("Explicit restriction and content-rights review required")
+            if row.source == "wikibooks" and not review.rights_review_note.strip():
+                raise ValueError(
+                    "Wikibooks requires a recorded license/attribution/share-alike review"
+                )
             known_tags = RESTRICTION_TAGS | {"vegetarian", "vegan"}
             if not set(review.tags) <= known_tags or len(set(review.tags)) != len(review.tags):
                 raise ValueError("Invalid reviewed tags")
@@ -180,7 +187,7 @@ def promote(
             instructions=row.data["instructions"],
             prep_minutes=review.prep_minutes,
             servings=review.servings,
-            source=f"TheMealDB V1 / {row.external_id}",
+            source=f"{row.source} / {row.external_id} / {row.source_url}",
         )
         recipe.ingredients = [
             RecipeIngredient(ingredient=ingredient(name), quantity=q, unit=unit, is_optional=False)

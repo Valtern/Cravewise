@@ -6,8 +6,9 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from decimal import Decimal
+from fractions import Fraction
 
-from app.data.ingestion.mappings import MOA_PRODUCTS, RICE_PRODUCTS, TAICHUNG_PRODUCTS
+from app.data.ingestion.mappings import CANONICAL, MOA_PRODUCTS, RICE_PRODUCTS, TAICHUNG_PRODUCTS
 from app.data.ingestion.normalize import (
     decimal_amount,
     ingredient_alias,
@@ -52,22 +53,93 @@ class Batch:
         }
         price_pairs = {(price["canonical"], price["unit"]) for price in self.prices}
         covered = sorted({name for name, unit in pairs & price_pairs})
-        complete = {recipe["external_id"] for recipe in self.recipes if not recipe["issues"]}
+        complete = [recipe for recipe in self.recipes if not recipe["issues"]]
         complete_pairs = {
             (item["canonical"], item["unit"])
-            for recipe in self.recipes
-            if recipe["external_id"] in complete
+            for recipe in complete
             for item in recipe["ingredients"]
         }
+
+        def candidate(recipe):
+            ingredients = recipe["ingredients"]
+            normalized = sum(bool(i.get("canonical") and i.get("quantity")) for i in ingredients)
+            pairs = {(i.get("canonical"), i.get("unit")) for i in ingredients}
+            return {
+                "source": recipe.get("source", "themealdb"),
+                "external_id": recipe["external_id"],
+                "name": recipe["name"],
+                "source_url": recipe["source_url"],
+                "content_hash": recipe["content_hash"],
+                "ingredient_count": len(ingredients),
+                "normalized_ingredients": normalized,
+                "normalized_fraction": f"{normalized}/{len(ingredients)}",
+                "unresolved_ingredients": len(ingredients) - normalized,
+                "unmapped_ingredients": sum(not i.get("canonical") for i in ingredients),
+                "unsupported_measures": sum(not i.get("quantity") for i in ingredients),
+                "all_quantities_usable": bool(ingredients)
+                and all(i.get("quantity") for i in ingredients),
+                "catalog_precision_usable": bool(ingredients)
+                and all(
+                    i.get("quantity")
+                    and Decimal(i["quantity"]) == Decimal(i["quantity"]).quantize(Decimal(".001"))
+                    for i in ingredients
+                ),
+                "compatible_priced_ingredients": len(pairs & price_pairs),
+                "license": recipe.get("license", {}),
+                "review_status": "pending",
+                "issues": recipe["issues"],
+                "ingredients": ingredients,
+            }
+
+        ranked = sorted(
+            self.recipes,
+            key=lambda r: (
+                -Fraction(
+                    sum(bool(i.get("canonical") and i.get("quantity")) for i in r["ingredients"]),
+                    max(1, len(r["ingredients"])),
+                ),
+                len(r["issues"]),
+                len(r["ingredients"]),
+                r.get("source", "themealdb"),
+                r["external_id"],
+            ),
+        )
+        price_sources_available = all(
+            source in self.reports
+            and source not in self.failures
+            and not self.reports[source].get("truncated")
+            for source in PRICE_URLS
+        )
+        fully_priced = sum(
+            all((i["canonical"], i["unit"]) in price_pairs for i in r["ingredients"])
+            for r in complete
+        )
         return {
             "fetched_at": fetched_at.isoformat(),
             "dry_run": True,
             "sources": self.reports,
             "failures": self.failures,
+            "combined_recipes": {
+                "unique_candidates": len(self.recipes),
+                "fully_normalizable": len(complete),
+                "quarantined": len(self.recipes) - len(complete),
+                "canonical_vocabulary_size": len(CANONICAL),
+                "near_candidates": sum(
+                    0
+                    < sum(not (i.get("canonical") and i.get("quantity")) for i in r["ingredients"])
+                    <= 2
+                    for r in self.recipes
+                ),
+                "near_definition": "One or two unresolved rows; still needs full human review.",
+            },
+            "curation_queue": [candidate(r) for r in ranked[:20]],
             "intersection": {
                 "normalized_recipe_ingredients": len({name for name, _ in pairs}),
                 "compatible_official_price_ingredients": len(covered),
                 "ingredients": covered,
+                "price_coverage_complete": price_sources_available,
+                "fully_priced_recipes_in_obtained_sample": fully_priced,
+                "fully_priced_recipes": fully_priced if price_sources_available else None,
                 "fully_normalizable_recipe_price_ingredients": sorted(
                     {name for name, _ in complete_pairs & price_pairs}
                 ),
@@ -79,9 +151,7 @@ class Batch:
 
 def parse_meals(payloads: list[tuple[str, object]], fetched_at: datetime) -> tuple[list, dict]:
     recipes = {}
-    unmapped, unsupported = Counter(), Counter()
     malformed = duplicates = fetched = 0
-    source_names = set()
     for url, payload in payloads:
         if not isinstance(payload, dict) or "meals" not in payload:
             raise ValueError("TheMealDB payload must contain meals")
@@ -106,7 +176,6 @@ def parse_meals(payloads: list[tuple[str, object]], fetched_at: datetime) -> tup
                 if not isinstance(original, str) or not original.strip():
                     issues.append(f"malformed ingredient slot {index}")
                     continue
-                source_names.add(original.strip().lower())
                 canonical = ingredient_alias(original)
                 item = {
                     "original": original,
@@ -116,7 +185,6 @@ def parse_meals(payloads: list[tuple[str, object]], fetched_at: datetime) -> tup
                     "canonical": canonical,
                 }
                 if canonical is None:
-                    unmapped[original] += 1
                     issues.append(f"unmapped ingredient: {original}")
                 try:
                     if not isinstance(measure, str):
@@ -124,7 +192,6 @@ def parse_meals(payloads: list[tuple[str, object]], fetched_at: datetime) -> tup
                     amount, unit = normalize_measure(measure, canonical)
                     item.update(quantity=str(amount), unit=unit)
                 except ValueError:
-                    unsupported[str(measure)] += 1
                     issues.append(f"unsupported measure: {measure}")
                 ingredients.append(item)
             for key in ("strMeal", "strInstructions"):
@@ -133,6 +200,7 @@ def parse_meals(payloads: list[tuple[str, object]], fetched_at: datetime) -> tup
             if not ingredients:
                 issues.append("no ingredients")
             data = {
+                "source": "themealdb",
                 "external_id": str(row["idMeal"]),
                 "name": row.get("strMeal"),
                 "instructions": row.get("strInstructions"),
@@ -142,6 +210,14 @@ def parse_meals(payloads: list[tuple[str, object]], fetched_at: datetime) -> tup
                 "area": row.get("strArea"),
                 "ingredients": ingredients,
                 "issues": issues,
+                "license": {
+                    "status": "pending-rights-review",
+                    "role": "development/candidate",
+                    "terms_url": "https://www.themealdb.com/terms_of_use.php",
+                    "attribution": "TheMealDB and original recipe author/source",
+                    "production_note": "Development key does not grant production redistribution.",
+                },
+                "normalization_policy": "exact-aliases-units-v2",
             }
             for key in (
                 "name",
@@ -165,8 +241,22 @@ def parse_meals(payloads: list[tuple[str, object]], fetched_at: datetime) -> tup
             else:
                 recipes[data["external_id"]] = data
     result = sorted(recipes.values(), key=lambda row: row["external_id"])
+    return result, recipe_report(result, fetched, malformed, duplicates)
+
+
+def recipe_report(
+    result: list[dict], fetched: int, malformed: int = 0, duplicates: int = 0
+) -> dict:
+    """Same metrics across adapters; count unique candidate rows, not refetches."""
+    source_names = {i["original"].strip().lower() for r in result for i in r["ingredients"]}
+    unmapped = Counter(
+        i["original"] for r in result for i in r["ingredients"] if not i.get("canonical")
+    )
+    unsupported = Counter(
+        str(i["measure"]) for r in result for i in r["ingredients"] if not i.get("quantity")
+    )
     accepted = sum(not row["issues"] for row in result)
-    return result, {
+    return {
         "records_fetched": fetched,
         "unique_recipes": len(result),
         "normalizable": accepted,
@@ -174,6 +264,17 @@ def parse_meals(payloads: list[tuple[str, object]], fetched_at: datetime) -> tup
         "malformed": malformed,
         "duplicates": duplicates,
         "unique_source_ingredients": len(source_names),
+        "canonical_ingredients_mapped": len(
+            {i["canonical"] for r in result for i in r["ingredients"] if i.get("canonical")}
+        ),
+        "canonical_with_normalized_requirements": len(
+            {
+                i["canonical"]
+                for r in result
+                for i in r["ingredients"]
+                if i.get("canonical") and i.get("quantity")
+            }
+        ),
         "unsupported_measure_occurrences": sum(unsupported.values()),
         "unsupported_measures": dict(sorted(unsupported.items())),
         "unmapped_ingredient_occurrences": sum(unmapped.values()),
@@ -288,6 +389,11 @@ def parse_prices(source: str, payload: object, fetched_at: datetime) -> tuple[li
     values = list(prices.values())
     return sorted(values, key=lambda row: row["fingerprint"]), {
         "records_fetched": len(payload),
+        "license": {
+            "name": "Taiwan Government Open Data License v1",
+            "dataset_url": f"https://data.gov.tw/dataset/{DATASETS[source]}",
+            "attribution": AGENCIES[source],
+        },
         "mapped_records": mapped_rows,
         "mapped_observations": len(values),
         "unique_canonical_ingredients": len({row["canonical"] for row in values}),

@@ -395,9 +395,9 @@ def test_source_failure_explicit_and_fetches_bounded_no_secret_in_provenance():
         raise ValueError("Official source request failed (502)")
 
     batch, audit = fetch_batch("supporter_test", fetch=fake_fetch, now=NOW)
-    assert len(calls) == 29
+    assert len(calls) == 30
     assert len(batch.recipes) == 1 and len(batch.prices) == 1
-    assert set(audit["failures"]) == {"taichung", "moa-rice"}
+    assert set(audit["failures"]) == {"wikibooks", "taichung", "moa-rice"}
     assert "supporter_test" not in batch.recipes[0]["source_url"]
     with pytest.raises(ValueError):
         fetch_json("https://arbitrary-retailer.example/prices")

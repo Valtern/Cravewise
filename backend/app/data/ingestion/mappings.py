@@ -1,7 +1,7 @@
 """Reviewed exact aliases, not translation or fuzzy matching.
 
-Identity aliases use the existing canonical vocabulary. Broader source products
-(generic beef/chicken, mixed sauces, herbs, flour types) deliberately stay unmapped.
+Identity aliases use the existing vocabulary plus explicit ingestion-only additions.
+Ambiguous generic flour/pepper/coriander, meats and mixed sauces stay unmapped.
 These mappings establish identity, not an allergy-safety certification.
 """
 
@@ -13,6 +13,54 @@ CANONICAL = {
     item["name"]: item
     for item in json.loads((FIXTURE_DIR / "ingredients.json").read_text(encoding="utf-8"))
 }
+# Ingestion vocabulary only: does not seed or alter the operational catalog.
+# Tags declare known constituents, never absence of allergens/diets. Every
+# promotion still requires an explicit restriction review (including blends).
+for name, unit, tags in [
+    ("olive oil", "ml", []),
+    ("plain flour", "g", ["contains-gluten"]),
+    ("bread flour", "g", ["contains-gluten"]),
+    ("self-raising flour", "g", ["contains-gluten"]),
+    ("cornstarch", "g", []),
+    ("chili powder", "g", []),
+    ("baking powder", "g", []),
+    ("baking soda", "g", []),
+    ("coriander leaf", "g", []),
+    ("coriander seed", "g", []),
+    ("lime", "g", []),
+    ("lemon", "g", []),
+    ("caster sugar", "g", []),
+    ("brown sugar", "g", []),
+    ("icing sugar", "g", []),
+    ("thyme", "g", []),
+    ("vanilla extract", "ml", []),
+    ("tomato puree", "g", []),
+    ("tomato paste", "g", []),
+    ("bay leaf", "g", []),
+    ("cinnamon", "g", []),
+    ("turmeric", "g", []),
+    ("nutmeg", "g", []),
+    ("celery", "g", []),
+    ("shallot", "g", []),
+    ("white wine vinegar", "ml", []),
+    ("red wine vinegar", "ml", []),
+    ("white wine", "ml", []),
+    ("red wine", "ml", []),
+    ("honey", "g", []),
+    ("chicken stock", "ml", ["contains-chicken"]),
+    ("beef stock", "ml", ["contains-beef"]),
+    ("parmesan cheese", "g", ["contains-dairy"]),
+    ("mint", "g", []),
+    ("fish sauce", "ml", ["contains-seafood"]),
+    ("egg yolk", "piece", ["contains-egg"]),
+    ("almond", "g", []),
+    ("sunflower oil", "ml", []),
+    ("yeast", "g", []),
+    ("allspice", "g", []),
+    ("cardamom", "g", []),
+    ("leek", "g", []),
+]:
+    CANONICAL[name] = {"name": name, "unit": unit, "tags": tags}
 MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "onions": "onion",
     "carrots": "carrot",
@@ -48,6 +96,56 @@ MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "chillies": "chili",
     "sesame seeds": "sesame seed",
     "kidney beans": "red kidney bean",
+    "all-purpose flour": "plain flour",
+    "all purpose flour": "plain flour",
+    "self raising flour": "self-raising flour",
+    "corn starch": "cornstarch",
+    "bicarbonate of soda": "baking soda",
+    "cilantro": "coriander leaf",
+    "coriander leaves": "coriander leaf",
+    "fresh coriander": "coriander leaf",
+    "coriander seeds": "coriander seed",
+    "limes": "lime",
+    "lemons": "lemon",
+    "red pepper": "bell pepper",
+    "red peppers": "bell pepper",
+    "green pepper": "bell pepper",
+    "green peppers": "bell pepper",
+    "yellow pepper": "bell pepper",
+    "red chilli": "chili",
+    "red chillies": "chili",
+    "green chilli": "chili",
+    "green chillies": "chili",
+    "chilli powder": "chili powder",
+    "tomato purée": "tomato puree",
+    "bay leaves": "bay leaf",
+    "ground cinnamon": "cinnamon",
+    "ground cumin": "cumin",
+    "cumin seeds": "cumin",
+    "ground nutmeg": "nutmeg",
+    "turmeric powder": "turmeric",
+    "fresh thyme": "thyme",
+    "fresh basil": "basil",
+    "fresh parsley": "parsley",
+    "dried oregano": "oregano",
+    "shallots": "shallot",
+    "double cream": "cream",
+    "heavy cream": "cream",
+    "plain yogurt": "yogurt",
+    "plain yoghurt": "yogurt",
+    "yoghurt": "yogurt",
+    "parmesan": "parmesan cheese",
+    "unsalted butter": "butter",
+    "salted butter": "butter",
+    "extra virgin olive oil": "olive oil",
+    "white granulated sugar": "sugar",
+    "granulated sugar": "sugar",
+    "red onions": "onion",
+    "red onion": "onion",
+    "egg yolks": "egg yolk",
+    "almonds": "almond",
+    "sesame seed oil": "sesame oil",
+    "leeks": "leek",
 }
 
 TAICHUNG_PRODUCTS = {

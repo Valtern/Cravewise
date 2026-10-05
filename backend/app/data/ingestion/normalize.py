@@ -35,6 +35,64 @@ FACTORS = {
 NUMBER = r"(?:\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?)"
 
 
+def quantity_text(value: str) -> str:
+    """Exact terminating vulgar fractions; source strings are retained separately."""
+    for glyph, fraction in {
+        "¼": "1/4",
+        "½": "1/2",
+        "¾": "3/4",
+        "⅛": "1/8",
+        "⅜": "3/8",
+        "⅝": "5/8",
+        "⅞": "7/8",
+    }.items():
+        value = re.sub(rf"(\d){glyph}", rf"\1 {fraction}", value).replace(glyph, fraction)
+    return value
+
+
+# These whole items have an explicit count interpretation; never convert to mass.
+COUNTABLE = {
+    "egg",
+    "egg yolk",
+    "onion",
+    "carrot",
+    "potato",
+    "tomato",
+    "lemon",
+    "lime",
+    "banana",
+    "apple",
+    "bell pepper",
+    "chili",
+    "cucumber",
+    "eggplant",
+    "green onion",
+    "shallot",
+}
+PREPARATION = (
+    r"(?:finely |roughly )?"
+    r"(?:chopped|sliced|diced|minced|peeled|grated|crushed|beaten|melted|cubed|shredded)"
+)
+UNIT_SPELLINGS = {
+    "kilogram": "kg",
+    "kilograms": "kg",
+    "pound": "lb",
+    "pounds": "lb",
+    "milliliter": "ml",
+    "milliliters": "ml",
+    "millilitre": "ml",
+    "millilitres": "ml",
+    "metric teaspoon": "metric tsp",
+    "metric teaspoons": "metric tsp",
+    "metric tablespoon": "metric tbsp",
+    "metric tablespoons": "metric tbsp",
+    "us cup": "us cup",
+    "us cups": "us cup",
+    "metric cups": "metric cup",
+}
+FACTORS.update({"us cup": ("ml", Decimal("236.5882365")), "metric cup": ("ml", Decimal("250"))})
+
+
 def decimal_amount(value: object) -> Decimal:
     if isinstance(value, bool) or isinstance(value, float):
         raise ValueError("Prices/quantities must be decimal, not binary float")
@@ -68,13 +126,23 @@ def fraction(value: str) -> Decimal:
 def normalize_measure(measure: str, canonical: str | None) -> tuple[Decimal, str]:
     if len(measure) > 100:
         raise ValueError("Measure exceeds parser bound")
-    text = normalize_name(measure)
+    text = quantity_text(normalize_name(measure))
+    # Strip only an explicit preparation suffix, retaining the original in staging.
+    text = re.sub(rf"(?:,\s*|\s+)({PREPARATION})$", "", text)
+    text = re.sub(rf"\s*\(({PREPARATION})\)$", "", text)
+    if canonical in COUNTABLE:
+        text = re.sub(r"\s+(?:small|medium|large)$", "", text)
     match = re.fullmatch(rf"({NUMBER})\s*([a-z ]*)", text)
     if not match:
         raise ValueError("Unsupported measure")
     quantity = fraction(match[1])
     unit = match[2].strip()
-    if canonical == "egg" and unit in {"", "egg", "eggs"} and quantity % 1 == 0:
+    unit = UNIT_SPELLINGS.get(unit, unit)
+    if canonical in COUNTABLE and not unit and quantity % 1 == 0:
+        unit = "piece"
+    if canonical == "egg" and unit in {"egg", "eggs"} and quantity % 1 == 0:
+        unit = "piece"
+    if canonical == "garlic" and unit in {"clove", "cloves"} and quantity % 1 == 0:
         unit = "piece"
     if unit not in FACTORS:
         raise ValueError("Unsupported or ambiguous unit")
