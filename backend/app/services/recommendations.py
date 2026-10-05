@@ -25,7 +25,7 @@ def round_money(value: Decimal) -> Decimal:
 
 
 def reference_price(item: RecipeIngredient, currency: str) -> IngredientPrice | None:
-    """Newest usable same-unit/currency reference, with ID breaking timestamp ties."""
+    """Retail, then wholesale, then legacy; newest compatible reference within each."""
     usable = [
         price
         for price in item.ingredient.prices
@@ -39,6 +39,9 @@ def reference_price(item: RecipeIngredient, currency: str) -> IngredientPrice | 
     return max(
         usable,
         key=lambda price: (
+            {"retail": 2, "wholesale": 1}.get(
+                price.observation.kind if price.observation else "legacy", 0
+            ),
             # SQLite test data lacks timezone metadata; catalog timestamps are UTC.
             price.observed_at.replace(tzinfo=UTC)
             if price.observed_at.tzinfo is None

@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version in merged pubspec.yaml (for example 0.2.2)'
+        description: 'Optional planned version; leave empty to derive from the public release'
         type: string
-        required: true
+        required: false
       release_notes:
         description: 'Customer release notes; one item per line'
         type: string
@@ -45,23 +45,16 @@ jobs:
       - name: Test shared release checks
         shell: pwsh
         run: ./scripts/test-android-release.ps1
-      - name: Check proposed version and customer notes
+      - name: Check source version and optional PR notes
         if: github.event_name == 'pull_request'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           . ./scripts/android-release-checks.ps1
           $pr = (Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json).pull_request
-          $changed = @(git diff --name-only --no-renames "$($pr.base.sha)...$($pr.head.sha)" --)
-          if ($LASTEXITCODE -ne 0) { throw 'Could not inspect the PR changes.' }
-          $basePubspec = git show "$($pr.base.sha):pubspec.yaml"
-          if ($LASTEXITCODE -ne 0) { throw 'Could not inspect the base version.' }
-          $base = Get-AndroidReleaseVersion ($basePubspec -join "`n") ''
-          $release = Get-AndroidReleaseVersion (Get-Content pubspec.yaml -Raw) ''
-          $previous = Invoke-RestMethod "https://raw.githubusercontent.com/Valtern/Cravewise-Releases/main/latest.json?run=$env:GITHUB_RUN_ID&attempt=$env:GITHUB_RUN_ATTEMPT"
-          if (Assert-AndroidReleasePullRequest $release $base $previous $changed (Get-Content release-notes.md -Raw) $pr.body) {
-            Write-Output 'Proposed version and customer notes are ready for release after merge.'
-          } else { Write-Output 'Valid non-release PR; no new APK version was selected.' }
+          $null = Get-AndroidReleaseVersion (Get-Content pubspec.yaml -Raw) ''
+          $null = Get-AndroidPullRequestNotes $pr
+          Write-Output 'Every approved main merge releases; no manual patch or notes-file bump required.'
 
   release:
     name: Signed Android release
@@ -99,7 +92,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           . ./scripts/android-release-checks.ps1
           $head = (git rev-parse HEAD).Trim()
-          $release = Get-AndroidReleaseVersion (Get-Content pubspec.yaml -Raw) $env:RELEASE_VERSION
+          $source = Get-AndroidReleaseVersion (Get-Content pubspec.yaml -Raw) ''
           if ($env:GITHUB_EVENT_NAME -eq 'workflow_run') {
             $main = gh api repos/Valtern/Cravewise/commits/main --jq .sha 2>&1
             if ($LASTEXITCODE -ne 0) { throw 'Could not verify current main.' }
@@ -112,10 +105,9 @@ jobs:
             }
           }
           $previous = Invoke-RestMethod "https://raw.githubusercontent.com/Valtern/Cravewise-Releases/main/latest.json?run=$env:GITHUB_RUN_ID&attempt=$env:GITHUB_RUN_ATTEMPT"
-          if ($env:GITHUB_EVENT_NAME -eq 'workflow_run') {
-            if (-not (Test-AndroidReleaseCandidate $release $previous)) { Write-Output 'No new releasable version; skip build and publication.'; return }
-            $null = Get-AndroidReleaseNotes (Get-Content release-notes.md -Raw) $release.Version
-          } else { Assert-AndroidReleaseVersion $release.Version $release.Code $previous -VerifyOnly:($env:PUBLISH_RELEASE -ne 'true') }
+          $release = Get-AndroidAutomaticRelease $source $previous $head
+          if (-not $release) { Write-Output 'This merged source is already published; skip build and publication.'; return }
+          if ($env:RELEASE_VERSION -and $env:RELEASE_VERSION -cne $release.Version) { throw 'Requested version differs from the current release plan.' }
           "ready=true" >> $env:GITHUB_OUTPUT
           "version=$($release.Version)" >> $env:GITHUB_OUTPUT
       - uses: actions/setup-java@v5
@@ -167,10 +159,7 @@ jobs:
             $env:ANDROID_KEYSTORE_BASE64 = ''
             $env:ANDROID_SIGNING_PROPERTIES = ''
             $env:CRAVEWISE_SIGNING_PROPERTIES = $properties
-            . ./scripts/android-release-checks.ps1
-            $notes = if ($env:AUTOMATIC_RELEASE -eq 'true') {
-              @(Get-AndroidReleaseNotes (Get-Content release-notes.md -Raw) $env:RELEASE_VERSION)
-            } else { @($env:RELEASE_NOTES -split '\r?\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+            $notes = @($env:RELEASE_NOTES -split '\r?\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
             ./scripts/publish-android-release.ps1 -ReleaseVersion $env:RELEASE_VERSION -ReleaseNotes $notes -VerifyOnly:($env:PUBLISH_RELEASE -ne 'true') -Automatic:($env:AUTOMATIC_RELEASE -eq 'true')
           } finally {
             Remove-Item -LiteralPath $keystore, $properties -Force -ErrorAction SilentlyContinue

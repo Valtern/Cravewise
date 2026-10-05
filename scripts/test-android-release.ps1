@@ -40,47 +40,48 @@ Test-ReleaseCase 'regressing version despite higher code' { Test-AndroidReleaseC
 Test-ReleaseCase 'missing previous version' { Test-AndroidReleaseCandidate $candidate @{versionCode = 3} } -Reject
 Test-ReleaseCase 'invalid previous code' { Test-AndroidReleaseCandidate $candidate @{version = '0.2.1'; versionCode = '3'} } -Reject
 Test-ReleaseCase 'verify-only current version' { Assert-AndroidReleaseVersion '0.2.1' 3 $previous -VerifyOnly }
-$base = @{Version = '0.2.1'; Code = 3}
-$unchanged = $base.Clone()
-$customerNotes = "# 0.2.2`n- Clearer farm navigation"
-foreach ($path in @('lib/shared/layouts/primary_shell.dart', 'assets/farm.png', 'android/app/src/main/AndroidManifest.xml', 'pubspec.yaml', 'pubspec.lock')) {
-    Test-ReleaseCase "runtime change requires release: $path" {
-        Assert-AndroidReleasePullRequest $unchanged $base $previous @($path) $customerNotes ''
-    } -Reject
-}
-Test-ReleaseCase 'customer change with version and notes' {
-    if (-not (Assert-AndroidReleasePullRequest $candidate $base $previous @('lib/main.dart', 'pubspec.yaml', 'release-notes.md') $customerNotes '')) { throw 'Release missed.' }
-}
-Test-ReleaseCase 'version bump without updated notes file' {
-    Assert-AndroidReleasePullRequest $candidate $base $previous @('lib/main.dart', 'pubspec.yaml') $customerNotes ''
-} -Reject
-Test-ReleaseCase 'updated file with mismatched version heading' {
-    Assert-AndroidReleasePullRequest $candidate $base $previous @('lib/main.dart', 'release-notes.md') "# 0.2.1`n- Change" ''
-} -Reject
-Test-ReleaseCase 'release must also advance the pending main version' {
-    Assert-AndroidReleasePullRequest $candidate $candidate $previous @('lib/main.dart', 'release-notes.md') $customerNotes ''
-} -Reject
-foreach ($path in @('backend/app/main.py', 'README.md', 'Documentation/log.docx', 'test/widget_test.dart', '.github/workflows/ci.yml', 'scripts/publish-android-release.ps1', 'android/app/build.gradle.kts')) {
-    Test-ReleaseCase "non-runtime change without release: $path" {
-        if (Assert-AndroidReleasePullRequest $unchanged $base $previous @($path) '' '') { throw 'Release invented.' }
+# Every merge, regardless of changed paths, gets a build-time release.
+foreach ($source in @(@{Version='0.2.4';Code=6}, @{Version='0.2.1';Code=1})) {
+    Test-ReleaseCase 'next patch and monotonic code without source bump' {
+        $plan = Get-AndroidAutomaticRelease $source @{version='0.2.4';versionCode=6} $head
+        if ($plan.Version -cne '0.2.5' -or $plan.Code -ne 7) { throw 'Wrong automatic patch.' }
     }
 }
-Test-ReleaseCase 'explicit non-release with reason' {
-    if (Assert-AndroidReleasePullRequest $unchanged $base $previous @('lib/main.dart') '' "## Context`nAndroid release: not required - internal refactor only") { throw 'Release invented.' }
+Test-ReleaseCase 'multi-digit patch' {
+    $plan = Get-AndroidAutomaticRelease @{Version='0.2.4';Code=6} @{version='0.2.9';versionCode=11} $head
+    if ($plan.Version -cne '0.2.10' -or $plan.Code -ne 12) { throw 'Patch rollover changed minor.' }
 }
-Test-ReleaseCase 'empty non-release reason is rejected' {
-    Assert-AndroidReleasePullRequest $unchanged $base $previous @('lib/main.dart') '' 'Android release: not required - '
+foreach ($milestone in @('0.3.0','1.0.0')) {
+    Test-ReleaseCase "explicit milestone $milestone" {
+        $plan = Get-AndroidAutomaticRelease @{Version=$milestone;Code=20} @{version='0.2.9';versionCode=11} $head
+        if ($plan.Version -cne $milestone -or $plan.Code -ne 20) { throw 'Milestone ignored.' }
+    }
+}
+Test-ReleaseCase 'CI replay does not increment same SHA' {
+    if (Get-AndroidAutomaticRelease @{Version='0.2.4';Code=6} @{version='0.2.5';versionCode=7;sourceCommit=$head} $head) { throw 'Replay incremented.' }
+}
+Test-ReleaseCase 'new SHA increments despite unchanged pubspec' {
+    $plan = Get-AndroidAutomaticRelease @{Version='0.2.4';Code=6} @{version='0.2.5';versionCode=7;sourceCommit=('b'*40)} $head
+    if ($plan.Version -cne '0.2.6' -or $plan.Code -ne 8) { throw 'Next merge skipped.' }
+}
+Test-ReleaseCase 'exhausted Android code fails before build' {
+    Get-AndroidAutomaticRelease @{Version='0.2.4';Code=6} @{version='0.2.5';versionCode=2100000000} $head
 } -Reject
-Test-ReleaseCase 'non-release marker cannot bypass a partial bump' {
-    Assert-AndroidReleasePullRequest @{Version = '0.2.1'; Code = 4} $base $previous @('lib/main.dart') '' 'Android release: not required - internal refactor'
+Test-ReleaseCase 'malformed source identity rejected' {
+    Get-AndroidAutomaticRelease @{Version='0.2.4';Code=6} @{version='0.2.5';versionCode=7;sourceCommit='bad'} $head
 } -Reject
-Test-ReleaseCase 'non-release marker cannot regress a pending main version' {
-    Assert-AndroidReleasePullRequest $unchanged $candidate $previous @('lib/main.dart') '' 'Android release: not required - internal refactor'
-} -Reject
-Test-ReleaseCase 'new public candidate requires notes even for infrastructure' {
-    Assert-AndroidReleasePullRequest $candidate $base $previous @('.github/workflows/ci.yml') '' ''
-} -Reject
-$mergedPr = @{merged_at = '2026-10-03'; merge_commit_sha = $head; base = @{ref = 'main'}}
+Test-ReleaseCase 'PR customer notes only, stop before private section' {
+    $notes = @(Get-AndroidPullRequestNotes @{title='Title';body="## Customer release notes`n- First change`n- Second change`n`n## Internal details`nPrivate"})
+    if (($notes -join '|') -cne 'First change|Second change') { throw 'Private body copied.' }
+}
+Test-ReleaseCase 'PR title fallback without manual notes' {
+    $notes = @(Get-AndroidPullRequestNotes @{title='Improve reliability';body='Private details'})
+    if ($notes[0] -cne 'CraveWise update: Improve reliability') { throw 'Fallback changed.' }
+}
+foreach ($badNotesBody in @("## Customer release notes`n", "## Customer release notes`nUnstructured")) {
+    Test-ReleaseCase 'malformed explicit PR notes fail clearly' { Get-AndroidPullRequestNotes @{title='Title';body=$badNotesBody} } -Reject
+}
+$mergedPr = @{number = 17; title = 'Release check'; body = "## Customer release notes`n- Release check"; merged_at = '2026-10-03'; merge_commit_sha = $head; base = @{ref = 'main'}}
 Test-ReleaseCase 'merged main PR selected' { if (-not (Test-AndroidReleaseMerged $head @($mergedPr))) { throw 'Merged PR missed.' } }
 Test-ReleaseCase 'direct main push rejected' { if (Test-AndroidReleaseMerged $head @()) { throw 'Direct push selected.' } }
 foreach ($field in @('merged_at', 'merge_commit_sha', 'base')) {
@@ -106,9 +107,9 @@ Test-ReleaseCase 'wrong APK version' { Assert-AndroidReleaseApk $badging $signat
 Test-ReleaseCase 'debug signing' { Assert-AndroidReleaseApk $badging "Android Debug`n$signature" '0.2.2' 4 } -Reject
 Test-ReleaseCase 'different certificate' { Assert-AndroidReleaseApk $badging $signature.Replace($CraveWiseCertificate, ('0' * 64)) '0.2.2' 4 } -Reject
 Test-ReleaseCase 'extra signer' { Assert-AndroidReleaseApk $badging "$signature`nSigner #2 certificate SHA-256 digest: $CraveWiseCertificate" '0.2.2' 4 } -Reject
-$manifest = New-AndroidReleaseManifest '0.2.2' 4 ('a' * 64) @('Release check')
+$manifest = New-AndroidReleaseManifest '0.2.2' 4 ('a' * 64) @('Release check') $head 17
 Test-ReleaseCase 'updater JSON contract' { Assert-AndroidReleaseManifest ($manifest | ConvertTo-Json | ConvertFrom-Json) $manifest }
-foreach ($field in @('version', 'versionCode', 'apkUrl', 'sha256', 'releaseNotes')) {
+foreach ($field in @('version', 'versionCode', 'apkUrl', 'sha256', 'releaseNotes', 'sourceCommit', 'sourcePr')) {
     $bad = [ordered]@{}; foreach ($key in $manifest.Keys) { $bad[$key] = $manifest[$key] }; $bad[$field] = 'unexpected'
     Test-ReleaseCase "metadata $field mismatch" { Assert-AndroidReleaseManifest $bad $manifest } -Reject
 }
@@ -127,10 +128,10 @@ try {
     Set-Content -LiteralPath "$fixture/pubspec.yaml" -Value 'version: 0.2.2+4'
     $testApk = Join-Path $fixture 'build/app/outputs/flutter-apk/app-release.apk'
     [IO.File]::WriteAllText($testApk, 'test APK fixture')
-    $mockState = @{Digest = (Get-FileHash $testApk -Algorithm SHA256).Hash.ToLowerInvariant(); Writes = @(); Builds = 0; Previous = $previous; Pulls = @($mergedPr); CorruptUpload = $false; BadPublicUrl = $false; PublishedDraft = $false; CorruptPublicUpload = $false; Manifest = $null; SourceStatus = 404}
+    $mockState = @{Digest = (Get-FileHash $testApk -Algorithm SHA256).Hash.ToLowerInvariant(); Writes = @(); Builds = 0; Previous = $previous; Pulls = @($mergedPr); CorruptUpload = $false; BadPublicUrl = $false; PublishedDraft = $false; CorruptPublicUpload = $false; Manifest = $null; SourceStatus = 404; ExistingSource = ''; Main = $head; BuildArgs = @()}
     $env:GH_TOKEN = 'test-source-credential'; $env:CRAVEWISE_RELEASE_TOKEN = 'github_pat_test_fixture'; $env:GITHUB_ACTIONS = 'true'
     function git { if ($args[0] -eq 'rev-parse') { return $head }; $global:LASTEXITCODE = 0 }
-    function Mock-Flutter { $mockState.Builds++; $global:LASTEXITCODE = 0; return 'build complete' }
+    function Mock-Flutter { $mockState.BuildArgs = @($args); $mockState.Builds++; $global:LASTEXITCODE = 0; return 'build complete' }
     function aapt.exe { $global:LASTEXITCODE = 0; return $badging }
     function aapt { $global:LASTEXITCODE = 0; return $badging }
     function apksigner.bat { $global:LASTEXITCODE = 0; return $signature }
@@ -151,7 +152,7 @@ try {
         $cmd = $args -join ' '
         $source = $cmd -match 'repos/Valtern/Cravewise/'
         if ($env:GH_TOKEN -cne $(if ($source) { 'test-source-credential' } else { 'github_pat_test_fixture' })) { throw 'Incorrect credential route.' }
-        if ($cmd -match '/commits/main') { return $head }
+        if ($cmd -match '/commits/main') { return $mockState.Main }
         if ($cmd -match '/commits/.*/pulls') { return ConvertTo-Json -InputObject @($mockState.Pulls) -Depth 6 }
         if ($cmd -match '/actions/runs') { return (@{workflow_runs = @($run)} | ConvertTo-Json -Depth 6) }
         if ($cmd -match 'contents/README.md') { return (@{sha = 'readme'; content = 'UmVhZG1l'} | ConvertTo-Json) }
@@ -167,7 +168,7 @@ try {
         }
         if ($cmd -match '/releases\?per_page=100') {
             $digest = if ($mockState.CorruptUpload) { '0' * 64 } else { $mockState.Digest }
-            return (ConvertTo-Json -InputObject @(@{id = 122; tag_name = 'v0.2.1'; draft = $false; assets = @()}, @{id = 123; tag_name = 'v0.2.2'; draft = $true; assets = @(@{id = 456; name = 'cravewise-v0.2.2.apk'; digest = "sha256:$digest"; size = (Get-Item $testApk).Length; browser_download_url = 'https://github.com/Valtern/Cravewise-Releases/releases/download/untagged-test/cravewise-v0.2.2.apk'})}) -Depth 6)
+            return (ConvertTo-Json -InputObject @(@{id = 122; tag_name = 'v0.2.1'; body = $mockState.ExistingSource; draft = $false; assets = @()}, @{id = 123; tag_name = 'v0.2.2'; draft = $true; assets = @(@{id = 456; name = 'cravewise-v0.2.2.apk'; digest = "sha256:$digest"; size = (Get-Item $testApk).Length; browser_download_url = 'https://github.com/Valtern/Cravewise-Releases/releases/download/untagged-test/cravewise-v0.2.2.apk'})}) -Depth 6)
         }
         if ($cmd -match '/releases/123$') {
             $url = if ($mockState.BadPublicUrl) { 'https://example.com/wrong.apk' } else { $manifest.apkUrl }
@@ -192,11 +193,33 @@ try {
         $null = & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check' -Automatic
         if (($mockState.Writes -join ',') -cne 'draft,publish,manifest') { throw 'Automatic publication order changed.' }
     }
-    $mockState.Writes = @(); $mockState.Builds = 0; $mockState.Previous = @{version = '0.2.2'; versionCode = 4}
+    $mockState.Writes = @(); $mockState.Builds = 0; $mockState.Previous = @{version = '0.2.2'; versionCode = 4; sourceCommit = $head; sourcePr = 17}
     Test-ReleaseCase 'automatic rerun skips duplicate without build or writes' {
         $null = & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check' -Automatic
         if ($mockState.Writes.Count -or $mockState.Builds) { throw 'Duplicate built or published.' }
     }
+    Test-ReleaseCase 'same SHA interrupted publication refuses another version' {
+        $mockState.Previous = $previous
+        $mockState.ExistingSource = "Private source commit: $head"
+        & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -Automatic
+    } -Reject
+    if ($mockState.Writes.Count -or $mockState.Builds) { throw 'Interrupted release was duplicated.' }
+    $mockState.ExistingSource = ''
+    Test-ReleaseCase 'automatic build overrides version without changing pubspec' {
+        Set-Content -LiteralPath "$fixture/pubspec.yaml" -Value 'version: 0.2.0+1'
+        $mockState.Previous = $previous
+        $null = & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -Automatic
+        if (($mockState.BuildArgs -join ' ') -cne 'build apk --release --build-name 0.2.2 --build-number 4') { throw 'Build override missing.' }
+        if ((Get-Content "$fixture/pubspec.yaml" -Raw).Trim() -cne 'version: 0.2.0+1') { throw 'Source mutated.' }
+        if ($mockState.Manifest.sourceCommit -cne $head -or $mockState.Manifest.sourcePr -ne 17) { throw 'Release identity missing.' }
+    }
+    Set-Content -LiteralPath "$fixture/pubspec.yaml" -Value 'version: 0.2.2+4'
+    $mockState.Writes = @(); $mockState.Builds = 0; $mockState.Main = 'b' * 40
+    Test-ReleaseCase 'superseded automatic CI rejects before build' {
+        & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -Automatic
+    } -Reject
+    if ($mockState.Writes.Count -or $mockState.Builds) { throw 'Superseded source built.' }
+    $mockState.Main = $head
     $mockState.Previous = $previous; $mockState.Pulls = @()
     Test-ReleaseCase 'automatic publisher rejects direct push' {
         & $publisher -Flutter Mock-Flutter -GitHubCli Mock-GitHub -AndroidBuildTools mock-tools -ReleaseVersion '0.2.2' -ReleaseNotes 'Release check' -Automatic

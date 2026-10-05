@@ -74,6 +74,14 @@ Future<void> checked(UpdateController controller) async {
 }
 
 void main() {
+  test('compatible CD traceability fields preserve installed updater parsing', () {
+    final data = releaseData()
+      ..['sourceCommit'] = 'b' * 40
+      ..['sourcePr'] = 17;
+    final release = AppRelease.fromJson(data);
+    expect(release.versionCode, 3);
+    expect(release.releaseNotes, ['Session recovery improvements']);
+  });
   test('decodes GitHub raw manifest served as text/plain', () async {
     final dio = Dio()
       ..httpClientAdapter = MockHttpClientAdapter((options) async {

@@ -1,0 +1,206 @@
+"""Transactional staging and append-only, explicitly reviewed catalog promotion."""
+
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS
+from app.data.ingestion.mappings import CANONICAL
+from app.data.ingestion.parsers import Batch
+from app.models import (
+    ImportedRecipe,
+    Ingredient,
+    IngredientPrice,
+    PriceObservation,
+    Recipe,
+    RecipeIngredient,
+    RecipeTag,
+)
+
+
+def stage_batch(session: Session, batch: Batch, *, dry_run: bool = True) -> dict:
+    """Caller owns one transaction. A dry run never adds, flushes or changes objects."""
+    counts = {key: 0 for key in ("recipes_added", "recipes_updated", "prices_added", "unchanged")}
+    with session.no_autoflush:
+        for data in batch.recipes:
+            row = session.scalar(
+                select(ImportedRecipe).where(
+                    ImportedRecipe.source == "themealdb",
+                    ImportedRecipe.external_id == data["external_id"],
+                )
+            )
+            if row and row.content_hash == data["content_hash"]:
+                counts["unchanged"] += 1
+                continue
+            if row and row.recipe_id:
+                raise ValueError("Promoted recipe source changed; explicit re-curation required")
+            counts["recipes_updated" if row else "recipes_added"] += 1
+            if not dry_run:
+                fields = {
+                    "source": "themealdb",
+                    "external_id": data["external_id"],
+                    "source_url": data["source_url"],
+                    "fetched_at": datetime.fromisoformat(data["fetched_at"]),
+                    "content_hash": data["content_hash"],
+                    "data": data,
+                }
+                if row:
+                    for key, value in fields.items():
+                        setattr(row, key, value)
+                else:
+                    session.add(ImportedRecipe(**fields))
+        for data in batch.prices:
+            row = session.scalar(
+                select(PriceObservation).where(PriceObservation.fingerprint == data["fingerprint"])
+            )
+            if row:
+                counts["unchanged"] += 1
+                continue
+            counts["prices_added"] += 1
+            if not dry_run:
+                fields = dict(data)
+                for key in ("fetched_at", "observed_at"):
+                    fields[key] = datetime.fromisoformat(fields[key])
+                for key in ("price", "quantity", "source_quantity"):
+                    fields[key] = Decimal(fields[key])
+                session.add(PriceObservation(**fields))
+    return counts
+
+
+class RecipeReview(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    external_id: str = Field(pattern=r"^\d+$")
+    content_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    servings: int = Field(gt=0)
+    prep_minutes: int = Field(ge=0)
+    tags: list[str]
+    restrictions_reviewed: bool
+    rights_reviewed: bool
+
+
+class Promotion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    recipes: list[RecipeReview] = Field(default_factory=list, max_length=1000)
+    prices: list[str] = Field(default_factory=list, max_length=20000)
+
+
+def promote(
+    session: Session,
+    selection: Promotion,
+    *,
+    dry_run: bool = True,
+    allow_stale_prices: bool = False,
+    now: datetime | None = None,
+) -> dict:
+    """Validate ALL selected records before mutation; no deletion or inferred diets."""
+    now = now or datetime.now(UTC)
+    recipe_plan, price_plan = [], []
+    if len({r.external_id for r in selection.recipes}) != len(selection.recipes):
+        raise ValueError("Duplicate recipe selection")
+    if len(set(selection.prices)) != len(selection.prices):
+        raise ValueError("Duplicate price selection")
+    with session.no_autoflush:
+        for review in selection.recipes:
+            row = session.scalar(
+                select(ImportedRecipe).where(
+                    ImportedRecipe.source == "themealdb",
+                    ImportedRecipe.external_id == review.external_id,
+                )
+            )
+            if not row or row.content_hash != review.content_hash or row.data["issues"]:
+                raise ValueError("Recipe missing, quarantined or changed since review")
+            if not review.restrictions_reviewed or not review.rights_reviewed:
+                raise ValueError("Explicit restriction and content-rights review required")
+            known_tags = RESTRICTION_TAGS | {"vegetarian", "vegan"}
+            if not set(review.tags) <= known_tags or len(set(review.tags)) != len(review.tags):
+                raise ValueError("Invalid reviewed tags")
+            contains = {
+                tag
+                for item in row.data["ingredients"]
+                for tag in CANONICAL[item["canonical"]]["tags"]
+            }
+            if not contains <= set(review.tags):
+                raise ValueError("Review cannot remove curated contains-* classifications")
+            if "vegetarian" in review.tags or "vegan" in review.tags:
+                forbidden = ANIMAL_TAGS | (
+                    {"contains-dairy", "contains-egg"} if "vegan" in review.tags else set()
+                )
+                if forbidden & set(review.tags):
+                    raise ValueError("Diet review contradicts ingredients")
+            quantities = {}
+            for item in row.data["ingredients"]:
+                key = (item["canonical"], item["unit"])
+                quantities[key] = quantities.get(key, Decimal(0)) + Decimal(item["quantity"])
+            if len({name for name, _ in quantities}) != len(quantities):
+                raise ValueError("Same ingredient uses incompatible units")
+            if any(
+                q >= Decimal("1000000000") or q != q.quantize(Decimal(".001"))
+                for q in quantities.values()
+            ):
+                raise ValueError("Exact quantity exceeds catalog precision; do not round silently")
+            if len(row.data["name"]) > 200:
+                raise ValueError("Recipe name exceeds catalog limit")
+            if row.recipe_id:
+                if row.data.get("curation") != review.model_dump():
+                    raise ValueError("Previously promoted review differs; no automatic overwrite")
+            else:
+                recipe_plan.append((row, review, quantities))
+        for fingerprint in selection.prices:
+            row = session.scalar(
+                select(PriceObservation).where(PriceObservation.fingerprint == fingerprint)
+            )
+            if not row:
+                raise ValueError("Selected price observation does not exist")
+            if (
+                not row.price_id
+                and not allow_stale_prices
+                and now.date() - row.observed_at.date() > timedelta(days=30)
+            ):
+                raise ValueError("Stale price requires explicit --allow-stale-prices")
+            if not row.price_id:
+                price_plan.append(row)
+    if dry_run:
+        return {"recipes_added": len(recipe_plan), "prices_added": len(price_plan)}
+    ingredients = {item.normalized_name: item for item in session.scalars(select(Ingredient))}
+
+    def ingredient(name: str) -> Ingredient:
+        if name not in ingredients:
+            ingredients[name] = Ingredient(name=name, normalized_name=name)
+            session.add(ingredients[name])
+        return ingredients[name]
+
+    for row, review, quantities in recipe_plan:
+        recipe = Recipe(
+            name=row.data["name"],
+            instructions=row.data["instructions"],
+            prep_minutes=review.prep_minutes,
+            servings=review.servings,
+            source=f"TheMealDB V1 / {row.external_id}",
+        )
+        recipe.ingredients = [
+            RecipeIngredient(ingredient=ingredient(name), quantity=q, unit=unit, is_optional=False)
+            for (name, unit), q in sorted(quantities.items())
+        ]
+        recipe.tags = [RecipeTag(name=tag) for tag in sorted(review.tags)]
+        session.add(recipe)
+        session.flush()
+        row.recipe_id = recipe.id
+        row.data = row.data | {"curation": review.model_dump()}
+    for row in price_plan:
+        price = IngredientPrice(
+            ingredient=ingredient(row.canonical),
+            quantity=row.quantity,
+            unit=row.unit,
+            estimated_price=row.price,
+            currency=row.currency,
+            source=f"Official Taiwan {row.dataset} / {row.kind}",
+            observed_at=row.observed_at,
+        )
+        session.add(price)
+        row.price_record = price
+    return {"recipes_added": len(recipe_plan), "prices_added": len(price_plan)}
