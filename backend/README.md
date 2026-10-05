@@ -264,3 +264,76 @@ A reviewed selection has this small shape (replace IDs/hashes with actual staged
 Every selected recipe must have fully mapped/normalized quantities, fit exact catalog precision and include all curated contains-* classifications. Positive vegetarian/vegan claims must be reviewed and consistent; absence of a source tag does not establish safety. Repeated promotion adds nothing; incompatible re-curation fails instead of overwriting active recipes. Price coverage is reported by canonical **identity and unit** (egg prices per mass cannot price egg counts). Review [TheMealDB terms](https://www.themealdb.com/terms_of_use.php), production supporter-key guidance and third-party content rights before distributing imported recipes; Taiwan sources use Government Data Open License v1 attribution.
 
 The shared catalog remains synthetic. See [the measured first audit](docs/real-data-audit.md) for exact coverage and access limitations. CI uses hand-authored payloads and retained synthetic fixtures; no live APIs are needed.
+
+## Daily official Taiwan price synchronization
+
+`python -m app.data.price_sync` is a separate prices-only, run-and-exit job using the
+existing backend image. The default audits all three official feeds without connecting
+to a database. `--write` commits each source independently, requires `DATABASE_URL`
+with TLS and `PRICE_SYNC_EXPECTED_HOST` matching the verified Neon **development**
+endpoint. It never applies migrations or fetches recipes. There are no API startup,
+deployment or customer-request ingestion hooks; recommendations remain database-only.
+
+Migration `0005_daily_price_references` adds two small tables alongside unchanged
+`0004` observations: `price_source_rows` preserves original row values (including
+unmapped, zero and rejected data) with source, dataset, fetch time and content hash;
+`daily_price_references` links versioned derivations to `ingredient_prices`. Its JSON
+records the contributor observation fingerprints/raw-row hashes, exact native sum,
+sample count, quantity, range, date, kind and rounding policy. No recipe data changes.
+Commit and push the migration before any shared application; use the approved main
+API pre-deploy migration path. Production Neon remains untouched.
+
+**Filtering and derivation:** compact Taichung `YYYYMMDD` and MOA ROC dates are supported.
+Ignore unavailable/nonpositive/nonfinite or malformed quotes, missing location, future
+dates, values outside exact storage precision, explicitly `(停)` markets, MOA `rest`/休市
+or nonpositive trading volume, and means inconsistent with supplied positive low/high
+bounds. Deduplicate identical observations; conflicting quotes for the same
+market/product/date are preserved but excluded from that derivation. Do not trim valid
+variation using distribution thresholds. Group compatible observations by source,
+canonical ingredient, retail/wholesale kind, day and native quantity/unit. Every unique
+usable quote has equal weight, including mapped MOA crop variants. Classes and sources
+never blend. Sum exact Decimal native prices, take the arithmetic mean, normalize to
+**TWD per 100 g**, and round upward **once to TWD 0.01**. Existing per-purchase cent
+rounding remains unchanged; mass prices cannot price egg counts.
+
+The job preserves Taichung's returned history but derives only dates at most 30 days
+old. MOA requests cover the last four Taiwan calendar days, fetching at most 20 pages
+of 1,000 rows; incomplete or repeated pagination preserves staged rows without
+activating a partial-market average. The 8 MB response limit and two bounded fetch
+attempts remain. A failed source rolls back its transaction only, never erasing previous
+prices or another source's successful import. Reports include reachability, row and
+observation counts, duplicates/rejections, coverage, freshness and references.
+
+Unchanged reruns add no rows/references. A corrected complete snapshot recomputes that
+day using the new snapshot, retaining earlier inputs and references rather than mixing
+old and corrected quotes. The latest compatible reference per source stays current;
+older historical references are excluded from customer query loading. Unknown active
+ingredient identities never expand the catalog automatically. Usable retail references
+outrank wholesale, then legacy/synthetic fallback; within a class the newest wins with
+a deterministic fingerprint tie break. Derived references expire after 30 days.
+Uncovered or incompatible ingredients keep their fallback. Each missing-ingredient
+response adds `pricing` provenance identifying basis, price ID, source, class/date,
+fingerprint and reference quantity/price; existing Flutter fields stay compatible.
+
+### Railway job configuration
+
+Use a separate `cravewise-price-sync` service in the existing development environment:
+same repository, `/backend`, detected Dockerfile, no public domain, no healthcheck,
+no pre-deploy command, restart policy **Never**. New Railway services cannot opt into
+deprecated config-as-code, so configure these settings in the service UI.
+
+Before merge, an explicit deployment from `experimental` with start command
+`python -m app.data.price_sync` is a safe **no-database audit** of Railway connectivity.
+After approval/main deployment and migration, set its source to `main`, disable automatic
+deployment on commits (the schedule owns refresh), and set the start command to
+`python -m app.data.price_sync --write`. Reference only the API's verified development
+`DATABASE_URL`; set `PRICE_SYNC_EXPECTED_HOST` to that branch's direct hostname. Keep
+database credentials in service variables, never in logs/source. Run once explicitly
+and inspect coverage before enabling daily cron **`30 14 * * *`** (22:30 Taiwan).
+This is a practical evening refresh, not a guaranteed official publication time.
+Railway cron starts the process and skips overlapping runs; the process closes its
+database connections and exits. No daily manual downloads/imports are needed once
+enabled. A nonzero source-failure exit is reportable; successful source commits remain.
+
+Do not enable writes or claim daily automation is active merely because code exists.
+The final deployment audit/status is recorded in the development log.

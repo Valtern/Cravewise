@@ -159,6 +159,9 @@ def ingredient_alias(original: str) -> str | None:
 
 def observation_date(value: object) -> datetime:
     text = str(value).strip()
+    if re.fullmatch(r"\d{8}", text):
+        # Taichung publishes Gregorian YYYYMMDD, not a fetch-time timestamp.
+        return datetime.strptime(text, "%Y%m%d").replace(tzinfo=UTC)
     match = re.fullmatch(r"(\d{3,4})[./-](\d{1,2})[./-](\d{1,2})", text)
     if not match:
         raise ValueError("Unsupported observation date")

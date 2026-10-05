@@ -1,12 +1,13 @@
 """Deterministic restrictions, pantry coverage, additional cost and ranking."""
 
 from collections.abc import Iterable
-from datetime import UTC
+from datetime import UTC, datetime, timedelta
 from decimal import ROUND_CEILING, Decimal
 
 from sqlalchemy.orm import Session
 
 from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize_name
+from app.core.pricing import STALE_DAYS
 from app.models import IngredientPrice, Recipe, RecipeIngredient
 from app.repositories.recipes import list_recipe_candidates
 from app.schemas.constraints import MealSearchConstraints
@@ -14,6 +15,7 @@ from app.schemas.recipes import RecipeSummary
 from app.schemas.recommendations import (
     IngredientRequirement,
     MissingIngredient,
+    PricingProvenance,
     Recommendation,
     RecommendationResponse,
 )
@@ -24,8 +26,17 @@ def round_money(value: Decimal) -> Decimal:
     return value.quantize(Decimal("0.01"), rounding=ROUND_CEILING)
 
 
-def reference_price(item: RecipeIngredient, currency: str) -> IngredientPrice | None:
+def price_basis(price: IngredientPrice) -> str:
+    if price.daily_reference:
+        return "official_daily"
+    return "official_observation" if price.observation else "legacy_fallback"
+
+
+def reference_price(
+    item: RecipeIngredient, currency: str, *, now: datetime | None = None
+) -> IngredientPrice | None:
     """Retail, then wholesale, then legacy; newest compatible reference within each."""
+    today = ((now or datetime.now(UTC)).astimezone(UTC) + timedelta(hours=8)).date()
     usable = [
         price
         for price in item.ingredient.prices
@@ -35,18 +46,34 @@ def reference_price(item: RecipeIngredient, currency: str) -> IngredientPrice | 
         and price.quantity > 0
         and price.estimated_price.is_finite()
         and price.estimated_price >= 0
+        and (
+            price.daily_reference is None
+            or (
+                price.daily_reference.is_current
+                and 0 <= (today - price.observed_at.date()).days <= STALE_DAYS
+            )
+        )
     ]
     return max(
         usable,
         key=lambda price: (
             {"retail": 2, "wholesale": 1}.get(
-                price.observation.kind if price.observation else "legacy", 0
+                price.daily_reference.kind
+                if price.daily_reference
+                else price.observation.kind
+                if price.observation
+                else "legacy",
+                0,
             ),
             # SQLite test data lacks timezone metadata; catalog timestamps are UTC.
             price.observed_at.replace(tzinfo=UTC)
             if price.observed_at.tzinfo is None
             else price.observed_at.astimezone(UTC),
-            price.id,
+            price.daily_reference.fingerprint
+            if price.daily_reference
+            else price.observation.fingerprint or ""
+            if price.observation
+            else str(price.id or ""),
         ),
         default=None,
     )
@@ -92,7 +119,24 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         if price is None:
             return None
         cost = round_money(item.quantity * price.estimated_price / price.quantity)
-        missing.append(MissingIngredient(**fields, estimated_cost=cost))
+        origin = price.daily_reference or price.observation
+        missing.append(
+            MissingIngredient(
+                **fields,
+                estimated_cost=cost,
+                pricing=PricingProvenance(
+                    basis=price_basis(price),
+                    price_id=price.id,
+                    source=price.source,
+                    kind=origin.kind if origin else None,
+                    observed_at=price.observed_at,
+                    fingerprint=origin.fingerprint if origin else None,
+                    reference_quantity=price.quantity,
+                    reference_unit=price.unit,
+                    reference_price=price.estimated_price,
+                ),
+            )
+        )
         total += cost
     if total > constraints.budget:
         return None

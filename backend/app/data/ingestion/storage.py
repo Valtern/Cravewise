@@ -22,6 +22,16 @@ from app.models import (
 )
 
 
+def observation_fields(data: dict) -> dict:
+    fields = dict(data)
+    fields.pop("raw_row_hash", None)
+    for key in ("fetched_at", "observed_at"):
+        fields[key] = datetime.fromisoformat(fields[key])
+    for key in ("price", "quantity", "source_quantity"):
+        fields[key] = Decimal(fields[key])
+    return fields
+
+
 def stage_batch(session: Session, batch: Batch, *, dry_run: bool = True) -> dict:
     """Caller owns one transaction. A dry run never adds, flushes or changes objects."""
     counts = {key: 0 for key in ("recipes_added", "recipes_updated", "prices_added", "unchanged")}
@@ -62,12 +72,7 @@ def stage_batch(session: Session, batch: Batch, *, dry_run: bool = True) -> dict
                 continue
             counts["prices_added"] += 1
             if not dry_run:
-                fields = dict(data)
-                for key in ("fetched_at", "observed_at"):
-                    fields[key] = datetime.fromisoformat(fields[key])
-                for key in ("price", "quantity", "source_quantity"):
-                    fields[key] = Decimal(fields[key])
-                session.add(PriceObservation(**fields))
+                session.add(PriceObservation(**observation_fields(data)))
     return counts
 
 

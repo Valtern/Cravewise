@@ -1,5 +1,6 @@
 """Structured feasible meals, with costs already evaluated by the backend."""
 
+from datetime import datetime
 from decimal import Decimal
 from typing import Literal
 
@@ -15,8 +16,21 @@ class IngredientRequirement(BaseModel):
     unit: Unit
 
 
+class PricingProvenance(BaseModel):
+    basis: Literal["official_daily", "official_observation", "legacy_fallback"]
+    price_id: int | None
+    source: str | None
+    kind: Literal["retail", "wholesale"] | None
+    observed_at: datetime
+    fingerprint: str | None
+    reference_quantity: Decimal
+    reference_unit: Unit
+    reference_price: Decimal
+
+
 class MissingIngredient(IngredientRequirement):
     estimated_cost: Decimal
+    pricing: PricingProvenance
 
 
 class Recommendation(RecipeSummary):

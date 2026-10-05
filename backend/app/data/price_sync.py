@@ -1,0 +1,379 @@
+"""Prices-only, run-and-exit job. No startup hooks, recipe fetching or migrations."""
+
+import argparse
+import hashlib
+import json
+import sys
+from collections import Counter, defaultdict
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from sqlalchemy import or_, select, text
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session, joinedload
+
+from app.core.config import get_settings
+from app.core.database import engine_for_url
+from app.core.pricing import STALE_DAYS
+from app.data.ingestion.cli import fetch_json, fetch_price_source
+from app.data.ingestion.parsers import AGENCIES, DATASETS, PRICE_URLS, digest, parse_prices
+from app.data.ingestion.storage import observation_fields
+from app.data.seed_catalog import check_development_target
+from app.models import (
+    DailyPriceReference,
+    Ingredient,
+    IngredientPrice,
+    PriceObservation,
+    PriceSourceRow,
+)
+from app.repositories.recipes import list_recipe_candidates
+from app.services.recommendations import price_basis, reference_price
+
+POLICY = "official-daily-mean-v1"
+
+
+def source_url(source: str, now: datetime) -> str:
+    """Four Taiwan calendar days, including today, cover delayed/corrected MOA data."""
+    url = PRICE_URLS[source]
+    if source.startswith("moa-"):
+        today = (now.astimezone(UTC) + timedelta(hours=8)).date()
+
+        def roc(day):
+            return f"{day.year - 1911:03}.{day.month:02}.{day.day:02}"
+
+        parts = urlsplit(url)
+        params = dict(parse_qsl(parts.query)) | {
+            "StartDate": roc(today - timedelta(days=3)),
+            "EndDate": roc(today),
+        }
+        url = urlunsplit(parts._replace(query=urlencode(params)))
+    return url
+
+
+def derive_references(observations: list[dict], now: datetime) -> tuple[list[dict], dict]:
+    """Equal weight per unique observation; conflicting market/product quotes stay out."""
+    logical = defaultdict(list)
+    for row in {r["fingerprint"]: r for r in observations}.values():
+        key = tuple(
+            row[k]
+            for k in (
+                "source",
+                "dataset",
+                "location",
+                "source_market_code",
+                "original_product",
+                "source_product_code",
+                "kind",
+                "observed_at",
+                "unit",
+            )
+        )
+        logical[key].append(row)
+    groups = defaultdict(list)
+    rejected = Counter()
+    today = (now.astimezone(UTC) + timedelta(hours=8)).date()
+    for rows in logical.values():
+        if len(rows) != 1:
+            rejected["conflicting same-market/product/date quotes"] += len(rows)
+            continue
+        row = rows[0]
+        day = datetime.fromisoformat(row["observed_at"]).date()
+        if not 0 <= (today - day).days <= STALE_DAYS:
+            rejected["stale or future observation"] += 1
+            continue
+        key = (row["source"], row["canonical"], row["kind"], day.isoformat(), row["unit"])
+        groups[key].append(row)
+    references = []
+    for (source, canonical, kind, day, unit), rows in sorted(groups.items()):
+        quantities = {Decimal(r["quantity"]) for r in rows}
+        if len(quantities) != 1 or unit != "g":
+            rejected["incompatible native reference quantities/units"] += len(rows)
+            continue
+        native_quantity = quantities.pop()
+        total = sum((Decimal(r["price"]) for r in rows), Decimal(0))
+        # Mean TWD per 100g, rounded upward once to cents. Decimal divmod avoids
+        # rounding a recurring division before deciding the exact ceiling.
+        cents, remainder = divmod(total * Decimal(10000), len(rows) * native_quantity)
+        price = (cents + bool(remainder)) / Decimal(100)
+        data = {
+            "policy": POLICY,
+            "source": source,
+            "dataset": DATASETS[source],
+            "canonical": canonical,
+            "kind": kind,
+            "day": day,
+            "unit": unit,
+            "reference_quantity": "100",
+            "rounded_price": format(price, ".2f"),
+            "sample_count": len(rows),
+            "native_price_sum": str(total),
+            "native_quantity": str(native_quantity),
+            "native_min": str(min(Decimal(r["price"]) for r in rows)),
+            "native_max": str(max(Decimal(r["price"]) for r in rows)),
+            "observation_fingerprints": sorted(r["fingerprint"] for r in rows),
+        }
+        fingerprint = digest(data)
+        # Raw rows can change unrelated product columns without changing this price.
+        data["raw_row_hashes"] = sorted({r["raw_row_hash"] for r in rows})
+        references.append({"fingerprint": fingerprint, "data": data})
+    return references, {"derivation_exclusions": dict(rejected)}
+
+
+def save_source(
+    session: Session,
+    source: str,
+    url: str,
+    fetched: dict,
+    observations: list[dict],
+    references: list[dict],
+    now: datetime,
+) -> dict:
+    """Caller commits each source independently. Immutable inputs, versioned outputs."""
+    if session.bind.dialect.name == "postgresql":
+        lock = int.from_bytes(
+            hashlib.sha256(f"price-sync:{source}".encode()).digest()[:8], signed=True
+        )
+        session.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": lock})
+    raw = {}
+    for value in fetched["rows"]:
+        data = value if isinstance(value, dict) else {"malformed_row": value}
+        raw[digest(value)] = json.loads(json.dumps(data, ensure_ascii=False, default=str))
+    existing_raw = set(
+        session.scalars(
+            select(PriceSourceRow.content_hash).where(
+                PriceSourceRow.source == source, PriceSourceRow.content_hash.in_(raw)
+            )
+        )
+    )
+    session.add_all(
+        [
+            PriceSourceRow(
+                source=source,
+                dataset=DATASETS[source],
+                agency=AGENCIES[source],
+                source_url=url,
+                content_hash=hash_,
+                fetched_at=now,
+                data=data,
+            )
+            for hash_, data in raw.items()
+            if hash_ not in existing_raw
+        ]
+    )
+    # Bulk check before staging to avoid one round trip per historical observation.
+    existing_obs = set(
+        session.scalars(
+            select(PriceObservation.fingerprint).where(
+                PriceObservation.source == source,
+                PriceObservation.fingerprint.in_([r["fingerprint"] for r in observations]),
+            )
+        )
+    )
+    new_obs = [row for row in observations if row["fingerprint"] not in existing_obs]
+    session.add_all([PriceObservation(**observation_fields(row)) for row in new_obs])
+    ingredients = {i.normalized_name: i for i in session.scalars(select(Ingredient))}
+    old_refs = list(
+        session.scalars(
+            select(DailyPriceReference)
+            .where(
+                DailyPriceReference.source == source,
+                or_(
+                    DailyPriceReference.is_current.is_(True),
+                    DailyPriceReference.fingerprint.in_([r["fingerprint"] for r in references]),
+                ),
+            )
+            .options(joinedload(DailyPriceReference.price_record))
+        )
+    )
+    by_hash = {r.fingerprint: r for r in old_refs}
+    current = {(r.data["canonical"], r.kind, r.data["unit"]): r for r in old_refs if r.is_current}
+    added = activated = unavailable = 0
+    for reference in references:
+        data, hash_ = reference["data"], reference["fingerprint"]
+        ingredient = ingredients.get(data["canonical"])
+        if not ingredient:
+            unavailable += 1
+            continue  # No silent active ingredient/catalog expansion.
+        row = by_hash.get(hash_)
+        if row is None:
+            price = IngredientPrice(
+                ingredient=ingredient,
+                quantity=Decimal(100),
+                unit=data["unit"],
+                estimated_price=Decimal(data["rounded_price"]),
+                currency="TWD",
+                source=f"Official Taiwan daily {DATASETS[source]} / {data['kind']}",
+                observed_at=datetime.fromisoformat(data["day"]).replace(tzinfo=UTC),
+            )
+            row = DailyPriceReference(
+                fingerprint=hash_,
+                source=source,
+                dataset=DATASETS[source],
+                kind=data["kind"],
+                data=data,
+                price_record=price,
+                is_current=False,
+            )
+            session.add(row)
+            by_hash[hash_] = row
+            added += 1
+        key = (data["canonical"], data["kind"], data["unit"])
+        previous = current.get(key)
+        if previous and previous.data["day"] > data["day"]:
+            continue
+        if previous is not row:
+            if previous:
+                previous.is_current = False
+            row.is_current = True
+            current[key] = row
+            activated += 1
+    session.flush()
+    return {
+        "raw_rows_added": len(set(raw) - existing_raw),
+        "raw_duplicates_skipped": len(fetched["rows"]) - len(set(raw) - existing_raw),
+        "observations_added": len(new_obs),
+        "existing_observations_skipped": len(observations) - len(new_obs),
+        "references_added": added,
+        "references_activated": activated,
+        "references_without_active_ingredient": unavailable,
+    }
+
+
+def pricing_coverage(session: Session, now: datetime) -> dict:
+    pairs = {}
+    for recipe in list_recipe_candidates(session):
+        for item in recipe.ingredients:
+            if not item.is_optional:
+                pairs[(item.ingredient.normalized_name, item.unit)] = item
+    counts = Counter()
+    fallback = []
+    for (name, unit), item in sorted(pairs.items()):
+        price = reference_price(item, "TWD", now=now)
+        basis = price_basis(price) if price else "unpriced"
+        counts[basis] += 1
+        if basis in {"legacy_fallback", "unpriced"}:
+            fallback.append({"canonical": name, "unit": unit, "basis": basis})
+    return {
+        "required_ingredient_unit_pairs": len(pairs),
+        "counts": dict(counts),
+        "fallback_or_unpriced": fallback,
+    }
+
+
+def synchronize(
+    *,
+    fetch=fetch_json,
+    session_factory=None,
+    now: datetime | None = None,
+    sources: tuple[str, ...] = tuple(PRICE_URLS),
+    pages: int = 20,
+) -> dict:
+    now = now or datetime.now(UTC)
+    report = {
+        "fetched_at": now.isoformat(),
+        "write": session_factory is not None,
+        "sources": {},
+        "failures": {},
+        "policy": POLICY,
+    }
+    for source in sources:
+        url = source_url(source, now)
+        fetched = fetch_price_source(source, url, fetch=fetch, pages=pages)
+        outcome = {
+            "fetch_outcome": fetched["error"] or "JSON received",
+            "request_count": len(fetched["request_urls"]),
+            "complete": fetched["complete"],
+            "records_fetched": len(fetched["rows"]),
+        }
+        report["sources"][source] = outcome
+        if fetched["error"] or not fetched["complete"]:
+            report["failures"][source] = fetched["error"] or "Bounded fetch incomplete"
+        try:
+            observations, parsed = parse_prices(source, fetched["rows"], now)
+            for row in observations:
+                row["source_url"] = url
+            references, derived = derive_references(observations, now)
+            if not fetched["complete"]:
+                references = []  # Never activate an arbitrary partial-market average.
+            outcome.update(
+                parsed,
+                **derived,
+                daily_references_produced=len(references),
+                retail_references=sum(r["data"]["kind"] == "retail" for r in references),
+                wholesale_references=sum(r["data"]["kind"] == "wholesale" for r in references),
+                reference_ingredients=sorted({r["data"]["canonical"] for r in references}),
+                newest_reference_date=max((r["data"]["day"] for r in references), default=None),
+                oldest_reference_date=min((r["data"]["day"] for r in references), default=None),
+                reference_dates=sorted({r["data"]["day"] for r in references}),
+            )
+            if session_factory:
+                with session_factory() as session, session.begin():
+                    outcome["database"] = save_source(
+                        session, source, url, fetched, observations, references, now
+                    )
+        except (ValueError, SQLAlchemyError) as error:
+            # Driver exceptions may contain connection strings/parameters; log type only.
+            report["failures"][source] = type(error).__name__
+            outcome["error"] = type(error).__name__
+        # Keep logs bounded: counts remain complete, example maps do not grow with catalog size.
+        for field in ("unmapped_products", "rejections"):
+            if field in outcome:
+                outcome[field] = dict(
+                    sorted(outcome[field].items(), key=lambda p: (-p[1], p[0]))[:12]
+                )
+    if session_factory:
+        with session_factory() as session:
+            report["active_pricing_coverage"] = pricing_coverage(session, now)
+    else:
+        report["active_pricing_coverage"] = "Unmeasured: audit does not connect to database"
+    return report
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--write", action="store_true", help="Commit prices; default is no-DB audit"
+    )
+    parser.add_argument("--expected-host", help="Verified Neon development endpoint hostname")
+    parser.add_argument("--report", type=Path)
+    parser.add_argument("--sources", nargs="+", choices=tuple(PRICE_URLS))
+    parser.add_argument("--pages", type=int, default=20)
+    args = parser.parse_args()
+    engine = None
+    try:
+        factory = None
+        if args.write:
+            settings = get_settings()
+            if not settings.sqlalchemy_database_url:
+                raise ValueError("DATABASE_URL is required for price writes")
+            check_development_target(
+                settings.sqlalchemy_database_url,
+                args.expected_host or settings.price_sync_expected_host,
+            )
+            engine = engine_for_url(settings.sqlalchemy_database_url)
+
+            def factory():
+                return Session(engine)
+
+        report = synchronize(
+            session_factory=factory, sources=tuple(args.sources or PRICE_URLS), pages=args.pages
+        )
+        output = json.dumps(report, ensure_ascii=False, indent=2, default=str)
+        print(output)
+        if args.report:
+            args.report.write_text(output + "\n", encoding="utf-8")
+        if report["failures"]:
+            raise SystemExit(1)
+    except (ValueError, SQLAlchemyError) as error:
+        print(json.dumps({"price_sync_error": type(error).__name__}), file=sys.stderr)
+        raise SystemExit(1) from None
+    finally:
+        if engine:
+            engine.dispose()
+
+
+if __name__ == "__main__":
+    main()

@@ -87,6 +87,33 @@ def price_page_url(url: str, offset: int) -> str:
     return urlunsplit(parts._replace(query=urlencode(params)))
 
 
+def fetch_price_source(source: str, url: str, *, fetch=fetch_json, pages: int = 3) -> dict:
+    """One isolated source; partial rows are preserved but never called complete."""
+    if source not in PRICE_URLS or not 1 <= pages <= 20:
+        raise ValueError("Invalid price source/page bound")
+    result = {"rows": [], "request_urls": [], "complete": False, "error": None}
+    previous = None
+    try:
+        for index in range(pages if source.startswith("moa-") else 1):
+            page_url = price_page_url(url, index * 1000) if source.startswith("moa-") else url
+            result["request_urls"].append(page_url)
+            page = fetch(page_url)
+            if not isinstance(page, list) or len(page) > 20000:
+                raise ValueError("Expected bounded government row array")
+            if index and page == previous:
+                raise ValueError("Endpoint repeats page; pagination not honored")
+            result["rows"].extend(page)
+            previous = page
+            if len(page) < 1000 or source == "taichung":
+                result["complete"] = True
+                break
+            if len(page) > 1000:
+                break
+    except ValueError as error:
+        result["error"] = str(error)
+    return result
+
+
 def fetch_batch(
     key: str,
     *,
@@ -131,39 +158,25 @@ def fetch_batch(
     for source, url in urls.items():
         if source not in sources:
             continue
-        rows, requests, truncated = [], [], False
+        fetched = fetch_price_source(source, url, fetch=fetch, pages=price_pages)
+        rows = fetched["rows"]
+        if fetched["error"]:
+            batch.failures[source] = fetched["error"]
         try:
-            previous_page = None
-            for index in range(price_pages if source.startswith("moa-") else 1):
-                page_url = price_page_url(url, index * 1000) if source.startswith("moa-") else url
-                requests.append(page_url)
-                page = fetch(page_url)
-                if not isinstance(page, list) or len(page) > 20000:
-                    raise ValueError("Expected bounded government row array")
-                if index and page == previous_page:
-                    raise ValueError("Endpoint repeats page; pagination not honored")
-                rows.extend(page)
-                previous_page = page
-                if len(page) < 1000 or source == "taichung":
-                    break
-                truncated = index == price_pages - 1 or len(page) > 1000
-                if len(page) > 1000:
-                    break  # Endpoint ignored $top; do not duplicate its full response.
+            if not rows and fetched["error"]:
+                continue
             prices, report = parse_prices(source, rows, now)
             for price in prices:
                 price["source_url"] = url
-            report.update(request_urls=requests, request_success=True, truncated=truncated)
+            report.update(
+                request_urls=fetched["request_urls"],
+                request_success=not bool(fetched["error"]),
+                truncated=not fetched["complete"],
+            )
             batch.prices.extend(prices)
             batch.reports[source] = report
         except ValueError as error:
             batch.failures[source] = str(error)
-            if rows:
-                prices, report = parse_prices(source, rows, now)
-                for price in prices:
-                    price["source_url"] = url
-                report.update(request_urls=requests, request_success=False, truncated=True)
-                batch.prices.extend(prices)
-                batch.reports[source] = report
     audit = batch.audit(now)
     audit["selected_sources"] = list(sources)
     return batch, audit
