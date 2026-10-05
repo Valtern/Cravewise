@@ -1,5 +1,3 @@
-# 0.2.2
+# 0.2.3
 
-- Softer farm scenery and a brief welcome into CraveWise.
-- Smoother movement between Home, Pantry, Your Needs and Meals, with deliberate swipe navigation.
-- Improved saving feedback, keyboard focus and reduced-motion support.
+- Improved rendering efficiency during navigation and scrolling while preserving the paper texture, farm scenery and animations.

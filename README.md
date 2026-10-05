@@ -74,6 +74,21 @@ All screens share warm parchment, mustard gold and olive/charcoal, compact recta
 
 OS reduced motion removes lateral travel/parallax and makes custom feedback, chips, cards and cooking-sheet transitions immediate. Preference feedback and the update badge use brief native state transitions. The landscape stays still when idle. Physical Android performance remains to be checked when a phone is connected; web rendering and deterministic touch tests verify layout and interaction separately.
 
+### Rendering performance
+
+The deterministic paper grain is retained as one viewport-sized image per mounted background, at the current device pixel ratio. It is regenerated on size/DPR changes and disposed on replacement or unmount. Scenery, parallax, fades, timing and reduced motion are preserved; no graphics dependencies or renderer changes were added.
+
+On 5 October 2026, Flutter 3.47.6 **profile mode** on Windows/Impeller GLES measured the real app widgets with isolated network/session fixtures (74 ingredients, 59 meals, 374 × 805 viewport, DPR 1). Three repeats used `FrameTiming`; a separate VM timeline and grain-only diagnostic identified raster command replay as the main cost. Median per-run p95 raster times:
+
+| Interaction | Before | After |
+| --- | ---: | ---: |
+| Field entrance | 27.1 ms | 5.2 ms |
+| Tab navigation | 27.5 ms | 6.6 ms |
+| Pantry scrolling | 70.5 ms | 4.7 ms |
+| Meal scrolling | 81.8 ms | 4.2 ms |
+
+Idle generated zero frames. Reference artwork matched exactly at DPR 1 and 3. Large result creation still produces UI spikes (up to 126 ms in this fixture), and first texture creation has a one-time cost. The desktop reported a 240 Hz display; these results do **not** establish Android 60/120 Hz acceptance. No phone was connected. Validate the same interactions in Android profile mode before claiming phone smoothness.
+
 ## Code Map
 
 ```text
