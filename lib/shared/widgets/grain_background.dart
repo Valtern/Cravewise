@@ -1,10 +1,11 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Static paper and cached native artwork. Only layer transforms move.
+/// Static paper texture and native artwork. Only layer transforms move.
 class GrainBackground extends StatelessWidget {
   const GrainBackground({
     super.key,
@@ -23,11 +24,7 @@ class GrainBackground extends StatelessWidget {
       children: [
         const Positioned.fill(
           child: IgnorePointer(
-            child: ClipRect(
-              child: RepaintBoundary(
-                child: CustomPaint(painter: _GrainPainter()),
-              ),
-            ),
+            child: ClipRect(child: RepaintBoundary(child: _PaperTexture())),
           ),
         ),
         for (final layer in _LandscapeLayer.values)
@@ -57,6 +54,62 @@ class GrainBackground extends StatelessWidget {
           ),
         child,
       ],
+    );
+  }
+}
+
+/// Profiling found expensive raster replay of the retained grain display list.
+/// Keep one image at the current viewport size and DPR so moving scenery and
+/// content can composite it without replaying thousands of translucent marks.
+class _PaperTexture extends StatefulWidget {
+  const _PaperTexture();
+
+  @override
+  State<_PaperTexture> createState() => _PaperTextureState();
+}
+
+class _PaperTextureState extends State<_PaperTexture> {
+  ui.Image? _image;
+  Size? _size;
+  double? _pixelRatio;
+
+  @override
+  void dispose() {
+    _image?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+    return LayoutBuilder(
+      builder: (_, constraints) {
+        final size = constraints.biggest;
+        if (size.isEmpty) return const SizedBox.expand();
+        if (_size != size || _pixelRatio != pixelRatio) {
+          final recorder = ui.PictureRecorder();
+          final canvas = Canvas(recorder)..scale(pixelRatio);
+          const _GrainPainter().paint(canvas, size);
+          final picture = recorder.endRecording();
+          final image = picture.toImageSync(
+            (size.width * pixelRatio).ceil(),
+            (size.height * pixelRatio).ceil(),
+          );
+          picture.dispose();
+          _image?.dispose();
+          _image = image;
+          _size = size;
+          _pixelRatio = pixelRatio;
+        }
+        return RawImage(
+          image: _image,
+          width: size.width,
+          height: size.height,
+          scale: pixelRatio,
+          fit: BoxFit.fill,
+          filterQuality: FilterQuality.none,
+        );
+      },
     );
   }
 }
