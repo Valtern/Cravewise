@@ -300,6 +300,7 @@ def test_customer_recommendations_never_fetch_external_prices(catalog_client, mo
         pytest.fail("A customer recommendation requested an external price")
 
     monkeypatch.setattr("app.data.ingestion.cli.fetch_json", forbidden)
+    monkeypatch.setattr("app.data.ingestion.cli.build_opener", forbidden)
     monkeypatch.setattr("app.data.price_sync.fetch_json", forbidden)
     response = catalog_client.post("/api/v1/recommendations", json={"budget": "1000"})
     assert response.status_code == 200

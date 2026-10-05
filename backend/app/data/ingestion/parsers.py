@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
 
+from app.core.pricing import STALE_DAYS
 from app.data.ingestion.mappings import CANONICAL, MOA_PRODUCTS, RICE_PRODUCTS, TAICHUNG_PRODUCTS
 from app.data.ingestion.normalize import (
     decimal_amount,
@@ -304,7 +305,9 @@ def parse_prices(source: str, payload: object, fetched_at: datetime) -> tuple[li
             if observed.date() > (fetched_at + timedelta(hours=8)).date():
                 raise ValueError("future observation")
             dates.append(observed.date().isoformat())
-            is_stale = (fetched_at.date() - observed.date()).days > 30
+            is_stale = (
+                (fetched_at + timedelta(hours=8)).date() - observed.date()
+            ).days > STALE_DAYS
             stale_rows += is_stale
             location = row.get("CityName" if source == "moa-rice" else "市場名稱")
             if isinstance(location, str) and re.match(r"^\s*[（(]停[）)]", location):
@@ -425,7 +428,7 @@ def parse_prices(source: str, payload: object, fetched_at: datetime) -> tuple[li
         "newest_valid_observation": max((r["observed_at"][:10] for r in values), default=None),
         "stale_rows": stale_rows,
         "stale_mapped_observations": stale,
-        "stale_after_days": 30,
+        "stale_after_days": STALE_DAYS,
         "unmapped_observations": sum(unmapped.values()),
         "unmapped_products": dict(sorted(unmapped.items())),
         "rejected_observations_or_rows": sum(rejected.values()),

@@ -336,4 +336,32 @@ database connections and exits. No daily manual downloads/imports are needed onc
 enabled. A nonzero source-failure exit is reportable; successful source commits remain.
 
 Do not enable writes or claim daily automation is active merely because code exists.
-The final deployment audit/status is recorded in the development log.
+On 5 October 2026 at 18:28 Taiwan, an explicit Railway audit from `experimental`
+completed on service `cravewise-price-sync` (deployment
+`2e1cbd4d-1fcc-4ba7-9c44-d7a6dccbc5e1`, source `81579c4`). All sources returned complete
+JSON over official HTTPS; the job exited successfully without connecting to a DB.
+Structured log events keep each source's counts together.
+
+| Source | Rows | Valid mapped observations | Rejected rows/quotes | Canonical identities | Daily references | Newest date |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Taichung 84539 | 4,436 | 34,781 retail | 6,393 | 10 | 300 retail | 2026-10-04 |
+| MOA trade 8066 | 8,220 | 481 wholesale | 42 | 10 | 35 wholesale | 2026-10-05 |
+| MOA rice 17092 | 80 | 156 (78 each class) | 4 | 1 | 8 (4 each class) | 2026-10-05 |
+
+Rejections count mapped unusable quotes and whole invalid/stopped/closed rows; unmapped
+products are counted separately, not mislabeled as accepted or invalid. Taichung's
+returned history spans 2025-10-06–2026-10-04 (364 dates); derivations use
+2026-09-05–2026-10-04. Its 354 explicitly stopped-market rows were rejected, and
+31,849 valid but stale observations were preserved for staging, excluded from
+derivation. MOA windows span 2026-10-02–2026-10-05. No duplicate/conflicting quotes or
+published-range violations occurred in this audit; tests cover those cases. Only
+existing explicit mappings are used.
+
+**Activation remains pending PR19 approval:** the service has no DB credentials,
+command `python -u -m app.data.price_sync`, restart Never, no healthcheck/pre-deploy,
+no public domain, auto-deploy disabled, **no cron configured**. A read-only development
+check found revision 0004, 74 synthetic references and zero official observations.
+Potential compatible coverage against the unchanged 74-ingredient fixture is 14
+official and 60 fallback (egg mass is incompatible with recipe egg counts); this is
+an audit estimate, not a claim that shared pricing changed. After merge, apply the
+rollout steps above and verify actual DB coverage before enabling the schedule.

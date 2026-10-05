@@ -163,14 +163,20 @@ def save_source(
         ]
     )
     # Bulk check before staging to avoid one round trip per historical observation.
-    existing_obs = set(
-        session.scalars(
-            select(PriceObservation.fingerprint).where(
-                PriceObservation.source == source,
-                PriceObservation.fingerprint.in_([r["fingerprint"] for r in observations]),
+    existing_obs = set()
+    # One Taichung row has many product quotes. Bound query parameters even if
+    # the returned history grows; this is still far fewer round trips than row staging.
+    for offset in range(0, len(observations), 1000):
+        existing_obs.update(
+            session.scalars(
+                select(PriceObservation.fingerprint).where(
+                    PriceObservation.source == source,
+                    PriceObservation.fingerprint.in_(
+                        [r["fingerprint"] for r in observations[offset : offset + 1000]]
+                    ),
+                )
             )
         )
-    )
     new_obs = [row for row in observations if row["fingerprint"] not in existing_obs]
     session.add_all([PriceObservation(**observation_fields(row)) for row in new_obs])
     ingredients = {i.normalized_name: i for i in session.scalars(select(Ingredient))}

@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS
+from app.core.pricing import STALE_DAYS
 from app.data.ingestion.mappings import CANONICAL
 from app.data.ingestion.parsers import Batch
 from app.models import (
@@ -171,7 +172,7 @@ def promote(
             if (
                 not row.price_id
                 and not allow_stale_prices
-                and now.date() - row.observed_at.date() > timedelta(days=30)
+                and now.date() - row.observed_at.date() > timedelta(days=STALE_DAYS)
             ):
                 raise ValueError("Stale price requires explicit --allow-stale-prices")
             if not row.price_id:
