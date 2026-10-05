@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -77,27 +78,65 @@ final recommendationsProvider =
     );
 
 class RecommendationsController extends StateNotifier<RecommendationsState> {
-  RecommendationsController(this._ref) : super(const RecommendationsState()) {
+  RecommendationsController(this._ref, {DateTime Function()? now})
+    : _now = now ?? DateTime.now,
+      super(const RecommendationsState()) {
     // Mark previous recommendations stale whenever the user changes their pantry or constraints
     _ref.listen(pantryProvider, (previous, next) {
-      if (state.isSuccess && !setEquals(previous, next)) {
-        state = state.copyWith(isStale: true);
+      if (state.response != null && !setEquals(previous, next)) {
+        state = state.copyWith(isStale: _responseKey != _requestKey());
       }
     });
 
     _ref.listen(constraintsProvider, (previous, next) {
-      if (state.isSuccess && previous != next) {
-        state = state.copyWith(isStale: true);
+      if (state.response != null && previous != next) {
+        state = state.copyWith(isStale: _responseKey != _requestKey());
       }
     });
   }
 
   final Ref _ref;
   Timer? _cooldownTimer;
+  final DateTime Function() _now;
+  // Session-scoped LRU: at most eight bounded (100-meal) responses, never disk.
+  // Expiry permits catalog changes to be picked up without cache versioning.
+  final _cache =
+      <String, ({RecommendationResponse response, DateTime expires})>{};
+  String? _responseKey;
+  static const _limit = 100;
+
+  String _requestKey() {
+    final constraints = _ref.read(constraintsProvider);
+    return jsonEncode([
+      constraints.budget, 'TWD',
+      _ref.read(pantryProvider).toList()..sort(),
+      const <String>[], // excluded_ingredients in this flow
+      constraints.restrictions.toList()..sort(), _limit,
+    ]);
+  }
+
+  void _show(RecommendationResponse response, String key) {
+    _responseKey = key;
+    final stale = key != _requestKey();
+    // A repeated hit on the already displayed response needs no UI rebuild.
+    if (state.isSuccess &&
+        identical(state.response, response) &&
+        state.isStale == stale &&
+        state.errorMessage == null) {
+      return;
+    }
+    state = state.copyWith(
+      status: RecommendationStatus.success,
+      response: response,
+      isStale: stale,
+      clearError: true,
+    );
+  }
 
   @override
   void dispose() {
     _cooldownTimer?.cancel();
+    _cache.clear();
     super.dispose();
   }
 
@@ -105,6 +144,19 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     // Prevent duplicate calls if already loading
     if (state.isLoading) return;
 
+    final pantrySnapshot = _ref.read(pantryProvider);
+    final constraints = _ref.read(constraintsProvider);
+    final key = _requestKey();
+    final cached = _cache.remove(key);
+    if (cached != null && _now().isBefore(cached.expires)) {
+      _cache[key] = cached;
+      if (!force) {
+        _show(cached.response, key);
+        return;
+      }
+    }
+
+    // Cached reads do not consume the API quota; forced/unique requests obey it.
     // Respect rate limit cooldown
     if (state.isRateLimited) {
       final remaining = state.remainingCooldownSeconds;
@@ -124,8 +176,6 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
       clearRateLimit: true,
     );
 
-    final pantrySnapshot = _ref.read(pantryProvider);
-    final constraints = _ref.read(constraintsProvider);
     final service = _ref.read(recommendationsServiceProvider);
 
     try {
@@ -133,20 +183,20 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         budget: constraints.budget,
         availableIngredients: pantrySnapshot.toList(growable: false),
         restrictions: constraints.restrictions.toList(),
-        limit: 100,
+        limit: _limit,
       );
 
       if (!mounted) return;
-      state = state.copyWith(
-        status: RecommendationStatus.success,
+      _cache.remove(key);
+      _cache[key] = (
         response: response,
-        // These inputs are the exact snapshot sent to the backend. A late result
-        // may be shown for reference, but must require an explicit refresh.
-        isStale:
-            !setEquals(pantrySnapshot, _ref.read(pantryProvider)) ||
-            constraints != _ref.read(constraintsProvider),
-        clearError: true,
+        expires: _now().add(const Duration(minutes: 5)),
       );
+      while (_cache.length > 8) {
+        _cache.remove(_cache.keys.first);
+      }
+      // A late result remains labelled stale against the current inputs.
+      _show(response, key);
     } on ApiRateLimitException catch (e) {
       if (!mounted) return;
       final waitSec = e.retryAfterSeconds ?? 60;

@@ -43,14 +43,15 @@ For the Python API, database setup, migrations, tests and Railway configuration,
    - **Budget:** Maximum **additional purchase cost** in Taiwan Dollars (**NT$**), from NT$0 to **NT$1000**, in NT$10 slider increments with quick presets. Zero-budget (`NT$0`) pantry-only mode is fully supported.
    - **Restrictions:** Controlled canonical restriction filters (`pork`, `beef`, `chicken`, `seafood`, `dairy`, `egg`, `peanut`, `soy`, `gluten`, `vegetarian`, `vegan`) with friendly UI labels.
 4. **Feasible Meals (`POST /api/v1/recommendations`):** Sends canonical pantry ingredients, TWD budget, and restrictions to the deterministic backend recommendation engine. Feasible meals are returned ranked by additional cost, then missing ingredient count.
-   - **Navigation:** Requests `limit: 100` for the small development catalog. All returned meals remain in one bounded continuous list; shortcuts jump in groups of **5** using measured card positions, including expanded cards. Manual scrolling updates the current page. New responses reset navigation; scrolling and page changes make no API requests. Both navigators keep previous/current/next on one row, reducing visible numbers at narrow widths. Phone viewports naturally show fewer tall cards; group sizes define jump indices, not separate result pages.
+   - **Navigation:** Requests a bounded `limit: 100` result window, independent of catalog size. Native lazy slivers mount only nearby cards in one continuous list. Shortcuts jump in groups of **5** by anchoring the requested index without measuring intervening cards; variable heights and expansion state are supported. Manual scrolling updates the current page. New responses reset navigation; scrolling and page changes make no API requests. Both navigators keep previous/current/next on one row, reducing visible numbers at narrow widths. Phone viewports naturally show fewer tall cards; group sizes define jump indices, not separate result pages.
+   - **Cache and refresh:** A session-only LRU holds up to eight successful responses for five minutes. Its JSON identity includes budget, TWD currency, sorted pantry/restriction sets, exclusions and result limit. Equivalent ordering shares a cache entry; changed inputs have separate entries. Fresh hits show immediately without another API request. Forced refresh and expired entries fetch again while retaining existing results with subtle feedback; failures retain useful results. Cached reads work during a cooldown; new network requests still respect it. Logout clears the cache. No private history is stored on disk.
    - **Cards:** Compact bordered cards display name, prep time, servings, additional cost, ingredient chips, missing purchases and expandable pantry ingredients. The detail sheet includes the complete ingredient quantities and stored instructions; real recipe photos are not available.
    - **Cooking Instructions:** An animated, scrollable bottom sheet displays recipe name, prep time, servings, ingredient information and stored backend instructions verbatim. **Search tutorials on YouTube** opens a properly encoded recipe-name search in an external app/browser, with failure feedback. This is a search fallback, not a curated video or embedded player; no autoplay or YouTube API key is used.
    - **Empty results:** A 200 response with zero feasible meals provides actionable guidance to adjust budget, expand pantry, or relax restrictions.
    - **Rate limiting (429):** Reads `Retry-After`; one controller-owned timer updates the countdown each second and enables retry/refresh automatically at expiry without another request. The timer is cancelled when replaced or disposed.
    - **Error handling:** Dedicated handling for validation (422), rate limits (429), temporary unavailability (503), and network timeouts with retry options.
    - **Stale state detection:** Changing pantry items or constraints flags previous results as stale. Each request captures pantry/budget/restriction inputs; late responses with changed inputs require an explicit refresh.
-   - **Fluid animations:** Cards fade and rise 10 px over 260 ms, staggered by 35 ms (delay capped at 350 ms). Selected pantry chips fade/scale in and out over 180 ms. Built-in Flutter animations retain progress on ordinary rebuilds and dispose with their widgets.
+   - **Fluid animations:** Initial visible cards fade and rise 10 px over 260 ms, staggered by 35 ms. Later cards scroll into view immediately; returning to a previously visited card does not replay its entrance. Selected pantry chips fade/scale in and out over 180 ms. Built-in Flutter animations retain progress on ordinary rebuilds and dispose with their widgets.
 
 5. **Settings:** Available from the shared header. Customers can edit their name, read their email and log out. Email editing, password change/reset, email verification and profile pictures are intentionally absent.
 
@@ -87,7 +88,25 @@ On 5 October 2026, Flutter 3.47.6 **profile mode** on Windows/Impeller GLES meas
 | Pantry scrolling | 70.5 ms | 4.7 ms |
 | Meal scrolling | 81.8 ms | 4.2 ms |
 
-Idle generated zero frames. Reference artwork matched exactly at DPR 1 and 3. Large result creation still produces UI spikes (up to 126 ms in this fixture), and first texture creation has a one-time cost. The desktop reported a 240 Hz display; these results do **not** establish Android 60/120 Hz acceptance. No phone was connected. Validate the same interactions in Android profile mode before claiming phone smoothness.
+Idle generated zero frames. Reference artwork matched exactly at DPR 1 and 3. This earlier pass left large result creation UI spikes (up to 126 ms in that fixture), and first texture creation has a one-time cost. The desktop reported a 240 Hz display; these results do **not** establish Android 60/120 Hz acceptance. No phone was connected. Validate the same interactions in Android profile mode before claiming phone smoothness.
+
+### Recommendation performance
+
+The remaining result-creation spike came from mounting, laying out and animating every returned card, plus measuring every height for index navigation. Recommendations now use two native lazy `SliverList`s around a shortcut anchor; only visible cards and a small scroll buffer mount. Page tracking examines mounted cards only. Expansion is retained as small per-result state, while shared page controls remain unchanged. Distant shortcuts re-anchor immediately; jumping back to the current anchor can still animate. Tiny responses retain compact panel height. Pantry rendering and the scenery/grain cache are unchanged.
+
+On 5 October 2026, matching **profile-mode** fixtures measured 100 returned meals, 74 pantry ingredients and a controlled 300 ms response delay. Three repeats used `FrameTiming`; tracing ran separately. Windows used Impeller GLES at 374 x 805/DPR 1. Physical Android used the connected **Galaxy S24 Ultra (SM-S928B), Android 16, Impeller Vulkan, 1440 x 3120/DPR 3.75, reporting 120 Hz**. Median per-run measurements:
+
+| Measurement | Windows before / after | Phone before / after |
+| --- | ---: | ---: |
+| Result creation UI p95 | 14.4 / 1.4 ms | 19.8 / 1.9 ms |
+| Largest creation UI frame per run | 137.6 / 9.1 ms | 82.3 / 14.9 ms |
+| Repeated request completion, controlled latency | 335.5 / <1 ms | 340.8 / <1 ms |
+| Normal scroll UI p95, 950 px over 2 seconds | 1.0 / 0.4 ms | 1.8 / 0.9 ms |
+| Stress scroll UI p95, entire list over 0.9 seconds | 2.2 / 10.0 ms | 5.3 / 14.5 ms |
+
+All 100 cards were mounted before; four remained mounted after the measured result/scroll actions. Fresh repeated requests made **zero** network calls after caching. The phone also exercised remote page shortcuts with expansion surviving remount, the cooking sheet, and tab navigation. A separate profile fixture package preserved the installed app and account data; no test release was published. These timings measure real app widgets with controlled data, not live backend latency. Cold startup/shader costs and every animation are not guaranteed within a 120 Hz budget. Extreme sweeps trade eager upfront work for on-demand card creation and remain a bottleneck.
+
+The request remains bounded at 100; the list does not equate catalog size with returned count. A 1,000-result fixture verifies that remote shortcuts and continuous scrolling still mount fewer than ten cards. Future top-K or paged retrieval can feed a bounded result window without an eager catalog-sized widget tree. Server pagination, semantic retrieval, RAG, embeddings and cache versioning are not implemented. First unique requests still need the backend; catalog changes may remain cached for five minutes unless explicitly refreshed. Cache ordering, LRU eviction, expiry, forced refresh, failures/cooldowns, session invalidation and non-blocking refresh have focused tests alongside the full Flutter suite.
 
 ## Code Map
 

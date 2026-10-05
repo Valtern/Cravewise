@@ -6,11 +6,10 @@ import '../../../core/routing/app_routes.dart';
 import '../../../shared/layouts/app_scaffold.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
-import '../../../shared/widgets/scroll_index_list.dart';
 import '../../constraints/providers/constraints_provider.dart';
 import '../../pantry/providers/pantry_provider.dart';
 import '../providers/recommendations_provider.dart';
-import '../widgets/meal_card.dart';
+import '../widgets/meal_results_list.dart';
 
 class RecommendationsPage extends ConsumerStatefulWidget {
   const RecommendationsPage({super.key});
@@ -98,7 +97,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
         ),
 
         // Stale warning banner if user changed inputs
-        if (state.isStale && !state.isLoading) ...[
+        if (state.isStale) ...[
           const SizedBox(height: 14),
           AppPanel(
             color: AppPalette.gold.withValues(alpha: 0.22),
@@ -121,9 +120,11 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                   ),
                 ),
                 TextButton(
-                  onPressed: () => ref
-                      .read(recommendationsProvider.notifier)
-                      .fetchRecommendations(force: true),
+                  onPressed: state.isLoading || state.isRateLimited
+                      ? null
+                      : () => ref
+                            .read(recommendationsProvider.notifier)
+                            .fetchRecommendations(force: true),
                   child: const Text('Update now'),
                 ),
               ],
@@ -132,6 +133,26 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
         ],
 
         const SizedBox(height: 14),
+
+        if (state.response != null && state.isLoading) ...[
+          const LinearProgressIndicator(minHeight: 2),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 8),
+            child: Text('Refreshing meals...'),
+          ),
+        ],
+        if (state.response != null &&
+            (state.isError || state.isRateLimited)) ...[
+          AppPanel(
+            color: AppPalette.gold.withValues(alpha: 0.22),
+            child: Text(
+              state.isRateLimited
+                  ? 'Refresh available in ${state.remainingCooldownSeconds} seconds.'
+                  : state.errorMessage ?? 'Could not refresh meals.',
+            ),
+          ),
+          const SizedBox(height: 14),
+        ],
 
         // Result content with smooth AnimatedSwitcher
         AnimatedSwitcher(
@@ -143,7 +164,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
   }
 
   Widget _buildStateContent(BuildContext context, RecommendationsState state) {
-    if (state.isLoading) {
+    if (state.isLoading && state.response == null) {
       return AppPanel(
         key: const ValueKey('rec_loading'),
         padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 20),
@@ -173,7 +194,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
       );
     }
 
-    if (state.isError) {
+    if (state.isError && state.response == null) {
       final isRateLimit = state.isRateLimited;
       final remaining = state.remainingCooldownSeconds;
 
@@ -314,23 +335,10 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
       key: const ValueKey('rec_results'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ScrollIndexList(
+        MealResultsList(
           key: ObjectKey(response),
-          pageSize: 5,
-          maxHeight: (MediaQuery.sizeOf(context).height * 0.52).clamp(
-            260,
-            1000,
-          ),
-          spacing: 8,
-          children: [
-            for (var index = 0; index < meals.length; index++)
-              MealCard(
-                key: ValueKey(meals[index].id),
-                meal: meals[index],
-                number: index + 1,
-                animationDelay: Duration(milliseconds: index.clamp(0, 10) * 35),
-              ),
-          ],
+          height: (MediaQuery.sizeOf(context).height * 0.52).clamp(260, 1000),
+          meals: meals,
         ),
         const SizedBox(height: 16),
         Center(

@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import '../theme/app_motion.dart';
 import 'package:flutter/rendering.dart';
 
-import '../theme/app_theme.dart';
+import 'index_navigation.dart';
 
 /// A bounded continuous list with local index shortcuts for the small catalog.
-/// All children stay mounted, preserving card expansion and entrance animations.
+/// Pantry rows stay mounted. Recommendation cards use their own lazy slivers.
 class ScrollIndexList extends StatefulWidget {
   const ScrollIndexList({
     super.key,
@@ -159,90 +159,10 @@ class _ScrollIndexListState extends State<ScrollIndexList> {
             ),
           ),
         ),
-        const SizedBox(height: 12),
-        Text(
-          'Page $_page of $_pageCount',
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final pages = {
-              1,
-              _pageCount,
-              _page - 1,
-              _page,
-              _page + 1,
-            }.where((page) => page >= 1 && page <= _pageCount).toList()..sort();
-            double rowWidth() {
-              final gaps = List.generate(
-                pages.length - 1,
-                (i) => pages[i + 1] - pages[i] > 1 ? 1 : 0,
-              ).fold(0, (a, b) => a + b);
-              return 96 + pages.length * 48 + gaps * 24;
-            }
-
-            // Keep current/last shortcuts; drop neighbours before compact fallback.
-            for (final candidate in [_page - 1, _page + 1, 1]) {
-              if (rowWidth() <= constraints.maxWidth) break;
-              if (candidate != _page && candidate != _pageCount) {
-                pages.remove(candidate);
-              }
-            }
-            final compact = rowWidth() > constraints.maxWidth;
-            return Row(
-              key: const ValueKey('index_navigation_row'),
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconButton(
-                  tooltip: 'Previous page',
-                  onPressed: _page > 1 ? () => _jumpToPage(_page - 1) : null,
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                if (compact)
-                  Expanded(child: Center(child: Text('$_page / $_pageCount'))),
-                if (!compact)
-                  for (var i = 0; i < pages.length; i++) ...[
-                    if (i > 0 && pages[i] - pages[i - 1] > 1)
-                      const SizedBox(
-                        width: 24,
-                        child: Center(child: Text('…')),
-                      ),
-                    Semantics(
-                      selected: pages[i] == _page,
-                      child: AnimatedContainer(
-                        duration: AppMotion.duration(context, 180),
-                        decoration: BoxDecoration(
-                          color: pages[i] == _page
-                              ? AppPalette.gold
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: SizedBox(
-                          width: 48,
-                          height: 48,
-                          child: TextButton(
-                            key: ValueKey('index_page_${pages[i]}'),
-                            style: TextButton.styleFrom(
-                              minimumSize: const Size(48, 48),
-                              padding: EdgeInsets.zero,
-                            ),
-                            onPressed: () => _jumpToPage(pages[i]),
-                            child: Text('${pages[i]}'),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                IconButton(
-                  tooltip: 'Next page',
-                  onPressed: _page < _pageCount
-                      ? () => _jumpToPage(_page + 1)
-                      : null,
-                  icon: const Icon(Icons.chevron_right),
-                ),
-              ],
-            );
-          },
+        IndexNavigation(
+          page: _page,
+          pageCount: _pageCount,
+          onPageSelected: _jumpToPage,
         ),
       ],
     );
