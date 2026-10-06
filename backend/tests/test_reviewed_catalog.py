@@ -98,7 +98,9 @@ def test_real_recipes_pantry_attribution_restrictions_and_zero_http(db):
         assert sum(i["name"] == "silken tofu" for i in pantry) == 1
         real_ingredients = {"dark chocolate", "silken tofu", "egg", "cream", "sugar", "water"}
         request = {
-            "budget": "1000", "available_ingredients": [], "limit": 100,
+            "budget": "1000",
+            "available_ingredients": [],
+            "limit": 100,
             "excluded_ingredients": sorted({i["name"] for i in pantry} - real_ingredients),
         }
         result = client.post("/api/v1/recommendations", json=request)
