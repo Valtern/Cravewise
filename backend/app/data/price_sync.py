@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
+from types import SimpleNamespace
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from sqlalchemy import func, or_, select, text
@@ -18,8 +19,10 @@ from app.core.config import get_settings
 from app.core.database import engine_for_url
 from app.core.pricing import STALE_DAYS
 from app.data.ingestion.cli import fetch_json, fetch_price_source
+from app.data.ingestion.mappings import CANONICAL
 from app.data.ingestion.parsers import AGENCIES, DATASETS, PRICE_URLS, digest, parse_prices
 from app.data.ingestion.storage import observation_fields
+from app.data.price_conversions import converted_references
 from app.data.seed_catalog import check_development_target
 from app.models import (
     DailyPriceReference,
@@ -29,7 +32,7 @@ from app.models import (
     PriceSourceRow,
 )
 from app.repositories.recipes import list_recipe_candidates
-from app.services.recommendations import price_basis, reference_price
+from app.services.recommendations import price_basis, price_evidence, reference_price
 
 POLICY = "official-daily-consensus-v2"
 # Scale-independent safeguards, deliberately wider than ordinary market variation.
@@ -314,11 +317,15 @@ def save_source(
         if row is None:
             price = IngredientPrice(
                 ingredient=ingredient,
-                quantity=Decimal(100),
+                quantity=Decimal(data["reference_quantity"]),
                 unit=data["unit"],
                 estimated_price=Decimal(data["rounded_price"]),
                 currency="TWD",
-                source=f"Official Taiwan daily {DATASETS[source]} / {data['kind']}",
+                source=(
+                    f"Official Taiwan estimated standard-unit {DATASETS[source]} / {data['kind']}"
+                    if data.get("conversion")
+                    else f"Official Taiwan daily {DATASETS[source]} / {data['kind']}"
+                ),
                 observed_at=datetime.fromisoformat(data["day"]).replace(tzinfo=UTC),
             )
             row = DailyPriceReference(
@@ -355,19 +362,33 @@ def save_source(
     }
 
 
-def pricing_coverage(session: Session, now: datetime) -> dict:
+def pricing_coverage(session: Session, now: datetime, *, pantry: bool = False) -> dict:
     pairs = {}
     for recipe in list_recipe_candidates(session):
         for item in recipe.ingredients:
             if not item.is_optional:
                 pairs[(item.ingredient.normalized_name, item.unit)] = item
+    if pantry:
+        for ingredient in session.scalars(select(Ingredient)):
+            canonical = CANONICAL.get(ingredient.normalized_name)
+            if canonical:
+                pairs[(ingredient.normalized_name, canonical["unit"])] = SimpleNamespace(
+                    ingredient=ingredient, unit=canonical["unit"]
+                )
     counts = Counter()
     priorities = Counter()
+    evidence = Counter()
     official = []
     fallback = []
     for (name, unit), item in sorted(pairs.items()):
         price = reference_price(item, "TWD", now=now)
         basis = price_basis(price) if price else "unpriced"
+        origin = price.daily_reference or price.observation if price else None
+        evidence_class = price_evidence(price) if price else "unpriced"
+        category = (
+            f"direct_{origin.kind}" if evidence_class == "direct_official" else evidence_class
+        )
+        evidence[category] += 1
         counts[basis] += 1
         if price and price.daily_reference:
             priorities[f"official_{price.daily_reference.kind}"] += 1
@@ -378,6 +399,8 @@ def pricing_coverage(session: Session, now: datetime) -> dict:
                     "kind": price.daily_reference.kind,
                     "source": price.daily_reference.source,
                     "day": price.observed_at.date().isoformat(),
+                    "evidence_class": evidence_class,
+                    "conversion": price.daily_reference.data.get("conversion"),
                 }
             )
         else:
@@ -394,7 +417,19 @@ def pricing_coverage(session: Session, now: datetime) -> dict:
     today = (now.astimezone(UTC) + timedelta(hours=8)).date()
     return {
         "required_ingredient_unit_pairs": len(pairs),
+        "scope": "active_pantry" if pantry else "required_recipe_pairs",
         "counts": dict(counts),
+        "counts_by_evidence": {
+            k: evidence[k]
+            for k in (
+                "direct_retail",
+                "direct_wholesale",
+                "standard_unit",
+                "edible_yield",
+                "synthetic",
+                "unpriced",
+            )
+        },
         "counts_by_priority": {
             k: priorities[k]
             for k in ("official_retail", "official_wholesale", "legacy_fallback", "unpriced")
@@ -461,11 +496,14 @@ def synchronize(
             for row in observations:
                 row["source_url"] = url
             references, derived = derive_references(observations, now)
+            converted = converted_references(references)
+            references += converted
             if not fetched["complete"]:
                 references = []  # Never activate an arbitrary partial-market average.
             outcome.update(
                 parsed,
                 **derived,
+                converted_references_produced=len(converted) if fetched["complete"] else 0,
                 daily_references_produced=len(references),
                 retail_references=sum(r["data"]["kind"] == "retail" for r in references),
                 wholesale_references=sum(r["data"]["kind"] == "wholesale" for r in references),

@@ -44,6 +44,9 @@ class Recipe(Base):
     tags: Mapped[list[RecipeTag]] = relationship(
         back_populates="recipe", cascade="all, delete-orphan"
     )
+    import_record: Mapped[ImportedRecipe | None] = relationship(
+        back_populates="recipe", uselist=False
+    )
 
 
 class Ingredient(Base):
@@ -120,4 +123,4 @@ class RecipeTag(Base):
 
 
 if TYPE_CHECKING:
-    from app.models.imports import DailyPriceReference, PriceObservation
+    from app.models.imports import DailyPriceReference, ImportedRecipe, PriceObservation

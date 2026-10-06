@@ -6,6 +6,7 @@ These mappings establish identity, not an allergy-safety certification.
 """
 
 import json
+from pathlib import Path
 
 from app.data.seed_catalog import FIXTURE_DIR
 
@@ -13,6 +14,16 @@ CANONICAL = {
     item["name"]: item
     for item in json.loads((FIXTURE_DIR / "ingredients.json").read_text(encoding="utf-8"))
 }
+REVIEWED_INGREDIENTS = json.loads(
+    (Path(__file__).parent.parent / "reviewed_ingredients.json").read_text(encoding="utf-8")
+)
+# Reviewed identities are available to ingestion. Explicit catalog promotion,
+# never API startup or daily source discovery, makes them pantry-visible.
+CANONICAL.update({item["name"]: item for item in REVIEWED_INGREDIENTS})
+REVIEWED_RECIPES = json.loads(
+    (Path(__file__).parent.parent / "reviewed_recipes.json").read_text(encoding="utf-8")
+)
+CANONICAL.update({item["name"]: item for item in REVIEWED_RECIPES["new_ingredients"]})
 # Ingestion vocabulary only: does not seed or alter the operational catalog.
 # Tags declare known constituents, never absence of allergens/diets. Every
 # promotion still requires an explicit restriction review (including blends).
@@ -28,7 +39,6 @@ for name, unit, tags in [
     ("coriander leaf", "g", []),
     ("coriander seed", "g", []),
     ("lime", "g", []),
-    ("lemon", "g", []),
     ("caster sugar", "g", []),
     ("brown sugar", "g", []),
     ("icing sugar", "g", []),
@@ -40,7 +50,6 @@ for name, unit, tags in [
     ("cinnamon", "g", []),
     ("turmeric", "g", []),
     ("nutmeg", "g", []),
-    ("celery", "g", []),
     ("shallot", "g", []),
     ("white wine vinegar", "ml", []),
     ("red wine vinegar", "ml", []),
@@ -186,6 +195,73 @@ MOA_PRODUCTS = {
     "甜椒-青椒": "bell pepper",
     "甜椒-紅椒": "bell pepper",
     "甜椒-黃椒": "bell pepper",
+    # Narrow 0.4 review. Unspecified/processed/ornamental products do not
+    # inherit these identities; evidence and rejected neighbors are audited.
+    "蘋果-富士進口": "apple",
+    "蘋果-金冠": "apple",
+    "辣椒-紅小": "chili",
+    "辣椒-朝天椒": "chili",
+    "辣椒-青小": "chili",
+    "薑-老薑": "ginger",
+    "薑-嫩薑": "ginger",
+    "薑-粉薑": "ginger",
+    "敏豆-白豆": "green bean",
+    "敏豆-醜豆": "green bean",
+    "敏豆-粉豆": "green bean",
+    "萵苣菜-結球萵": "lettuce",
+    "萵苣菜-蘿美": "lettuce",
+    "萵苣菜-進口 結球萵": "lettuce",
+    "萵苣菜-進口 蘿美": "lettuce",
+    "洋菇": "mushroom",
+    "巴西利": "parsley",
+    "南瓜-圓形": "pumpkin",
+    "南瓜-木瓜形": "pumpkin",
+    "菠菜-角葉": "spinach",
+    "菠菜-圓葉": "spinach",
+    "甘薯-臺農57號": "sweet potato",
+    "甘薯-臺農66號": "sweet potato",
+    "番茄-牛番茄": "tomato",
+    "番茄-黑柿": "tomato",
+}
+for item in REVIEWED_INGREDIENTS:
+    for source, aliases in item["source_aliases"].items():
+        product_map = {"taichung": TAICHUNG_PRODUCTS, "moa-trade": MOA_PRODUCTS}[source]
+        for alias in aliases:
+            product_map[alias] = item["name"]
+
+# Explicit reviewed rejections near accepted aliases. Other unknown strings
+# remain unmapped by default; this ledger records why tempting matches fail.
+REJECTED_PRICE_PRODUCTS = {
+    "moa-trade": {
+        "休市": "Market status, not a food commodity.",
+        "LA百合-橙": "Ornamental cut flower, not a cooking ingredient.",
+        "玫瑰": "Unspecified cut-flower product, not food-grade rose petals.",
+        "海芋-紅": "Ornamental calla lily, not taro corm.",
+        "紅薑花": "Ornamental ginger flower, not ginger rhizome.",
+        "檸檬綠文心蘭": "Ornamental orchid, not lemon fruit.",
+        "敏豆-翼豆": "Winged bean is a distinct food identity from common green bean.",
+        "薑-薑黃": "Turmeric is a distinct rhizome, not cooking ginger.",
+        "南瓜-觀賞": "Ornamental pumpkin is not approved as a cooking pumpkin.",
+        "甘薯葉": "Sweet-potato leaves are distinct from the edible root.",
+        "蘿蔔-櫻桃": "Cherry radish is distinct from daikon.",
+        "蘿蔔-甜菜根": "Beetroot is distinct from daikon despite the source grouping.",
+        "蘿蔔乾": "Dried radish is a different preparation from raw daikon.",
+        "芋-芋莖": "Taro stem is a different edible part from the corm.",
+        "蓮藕-蓮子": "Lotus seed is distinct from lotus root.",
+        "毛豆-豆莢": "Pod mass cannot price shelled edamame without a reviewed yield.",
+        "韭菜-韭菜花": "Garlic-chive flowers are a distinct edible part.",
+        "韭菜-韭菜黃": "Blanched yellow chives are a distinct preparation.",
+        "豌豆-豌豆苗": "Pea shoots cannot price shelled peas.",
+        "芽菜類-豌豆芽": "Pea sprouts cannot price shelled peas.",
+        "豌豆-甜豌豆": "Edible pea pods do not establish shelled pea mass.",
+        "雜柑-黃金檸檬": "Meyer/golden lemon has a distinct culinary profile.",
+    },
+    "taichung": {
+        "肉雞": "Whole chicken does not directly establish breast or thigh value.",
+        "土雞": "Whole chicken does not directly establish breast or thigh value.",
+        "虱目魚": "Whole milkfish does not directly establish generic fillet mass.",
+        "金目鱸": "Whole barramundi does not directly establish generic fillet mass.",
+    },
 }
 # Only japonica finished white rice is currently mapped. Indica, glutinous
 # rice and paddy are reported separately, never folded into generic rice.

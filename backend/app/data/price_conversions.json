@@ -1,0 +1,20 @@
+{
+  "version": "reviewed-standard-units-v1",
+  "reviewed_at": "2026-10-06",
+  "rules": [
+    {
+      "id": "taiwan-standard-whole-egg-60g",
+      "source": "taichung",
+      "canonical": "egg",
+      "source_product": "雞蛋",
+      "source_unit": "g",
+      "target_unit": "piece",
+      "target_reference_quantity": "1",
+      "grams_per_target_unit": "60",
+      "evidence_class": "standard_unit",
+      "factor_source": "Taiwan Ministry of Agriculture 2023 Food Balance Table, note: chicken eggs converted at 60 grams per egg since 2009",
+      "factor_url": "https://eng.moa.gov.tw/upload/files/eng_web_structure/2505782/BB_B01_112.pdf",
+      "limitations": "A standardized whole-egg estimate. Actual egg mass varies; this is not a directly observed price per egg or an edible shell-free mass conversion."
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "policy": "reviewed-wikibooks-si-2026-10-06-v1",
+  "reviewed_at": "2026-10-06",
+  "recipes": [
+    {
+      "data": {
+        "source": "wikibooks",
+        "external_id": "223408",
+        "page_title": "Cookbook:Tofu Chocolate Mousse",
+        "revision_id": "4587409",
+        "revision_timestamp": "2025-10-26T23:35:35Z",
+        "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4587409",
+        "name": "Tofu Chocolate Mousse",
+        "instructions": "Use semi-sweet dark chocolate (or the source-permitted dark chocolate chips) and silken tofu. The source specifies 349 g for the entire package; package count is not converted using a guess.\nMelt the chocolate in a double boiler.\nEmpty the tofu into the blender and pulse several times.\nTransfer all chocolate from double boiler to blender.\nBlend until smooth and thoroughly combined. Stop blender and scrape sides with spatula if necessary.\nTransfer to single dish or individual serving bowl. Chill in refrigerator for 6–8 hours or overnight. (See Note)\n\nTiming: The source summary states 15 minutes; this is preparation/active work, not readiness. The source procedure additionally requires 6–8 hours or overnight refrigerated chilling.",
+        "ingredients": [
+          {
+            "original": "(12 oz) semi-sweet chocolate, chopped, or dark chocolate chips (see Note)",
+            "measure": "340 g",
+            "original_line": "* 340 [[Cookbook:Gram|g]] (12 [[Cookbook:Ounce|oz]]) semi-sweet [[Cookbook:Chocolate|chocolate]], chopped, or dark chocolate chips (see Note)",
+            "canonical": "dark chocolate",
+            "measure_rule": "reviewed-source-explicit-metric-or-egg-count",
+            "quantity": "340",
+            "unit": "g",
+            "reviewed_original": "340 g (12 oz) semi-sweet chocolate, chopped, or dark chocolate chips (see Note)"
+          },
+          {
+            "original": "package (349 g / 12.3 oz) firm silken tofu (see notes)",
+            "measure": "1",
+            "original_line": "* 1 package (349 g / 12.3 oz) firm silken [[Cookbook:Tofu|tofu]] (see notes)",
+            "canonical": "silken tofu",
+            "measure_rule": "source-explicit-package-net-mass",
+            "quantity": "349",
+            "unit": "g",
+            "reviewed_original": "1 package (349 g / 12.3 oz) firm silken tofu (see notes)"
+          }
+        ],
+        "issues": [],
+        "original_wikitext": "{{recipesummary|category=Recipes for dessert|servings=8|time=15 minutes|difficulty=1}}\n\n{{recipe}} | [[Cookbook:Dessert|Dessert]]\n\n'''Mousse au chocolat''' (French for \"chocolate foam\") is a sweet food, normally served as dessert. This is an eggless and creamless interpretation of that classic which uses tofu to add body. Because of this, it is not nearly as fluffy as the original, but it will also store much longer and has fewer calories.\n\n==Ingredients==\n\n* 340 [[Cookbook:Gram|g]] (12 [[Cookbook:Ounce|oz]]) semi-sweet [[Cookbook:Chocolate|chocolate]], chopped, or dark chocolate chips (see Note)\n* 1 package (349 g / 12.3 oz) firm silken [[Cookbook:Tofu|tofu]] (see notes)\n\n==Procedure==\n# Melt the chocolate in a [[Cookbook:Double Boiler|double boiler]].\n# Empty the tofu into the [[Cookbook: Blender|blender]] and pulse several times.\n# Transfer all chocolate from double boiler to blender.\n# Blend until smooth and thoroughly combined. Stop blender and scrape sides with spatula if necessary.\n# Transfer to single dish or individual serving bowl. Chill in refrigerator for 6–8 hours or overnight. (See Note)\n\n==Notes, tips and variations==\n\n* It is an immensely easy recipe for untrained cooks.\n* The chocolate used should not be too dark because the only sugar in this recipe comes from the chocolate itself, and the tofu will mute that sweetness. However, make sure that it is not too sweet as well because, in milk chocolates especially, once the sugar is muted there is not much flavor left.\n* It is absolutely possible to substitute vegan chocolate into this recipe so that it becomes vegan-friendly.\n* ''Firm'' silken tofu is not essential, but some sort of silken tofu absolutely is. It will come packaged in a simple cardboard rectangle, folded at the corners rather than the oversized plastic tub with a film covering it that you will find other tofu packaged in.\n* This mousse can be consumed and will be tasty at any point, but it's not at it's best until it's set up.\n* This recipe also makes a great filling for a graham cracker crust chocolate pie.\n\n[[Category:Recipes using tofu]]\n[[Category:Recipes for mousse]]\n[[Category:Recipes for dessert|{{PAGENAME}}]]\n[[Category:Recipes using dark chocolate]]\n[[Category:Inexpensive recipes|{{PAGENAME}}]]\n[[Category:Naturally gluten-free recipes]]\n[[Category:Recipes_with_metric_units|{{PAGENAME}}]]",
+        "license": {
+          "status": "reviewed",
+          "identifier": "CC-BY-SA-4.0",
+          "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Wikibooks contributors",
+          "attribution_url": "https://en.wikibooks.org/wiki/Cookbook:Tofu_Chocolate_Mousse",
+          "history_url": "https://en.wikibooks.org/wiki/Cookbook:Tofu_Chocolate_Mousse?action=history",
+          "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4587409",
+          "policy_url": "https://en.wikibooks.org/w/index.php?oldid=4622060",
+          "additional_attribution": [],
+          "images_copied": false,
+          "changes": "Wiki presentation markup removed; authored metric quantities and egg counts explicitly normalized; source-specific chocolate/tofu identity and chilling/warning notes retained; optional variants not activated.",
+          "obligations": "Display source/contributor credit, revision/source link and license link; indicate changes; distribute adapted recipe text under CC BY-SA 4.0. No endorsement or dietary safety certification."
+        },
+        "normalization_policy": "reviewed-wikibooks-si-2026-10-06-v1",
+        "source_url": "https://en.wikibooks.org/wiki/Cookbook:Tofu_Chocolate_Mousse",
+        "api_url": "https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions%7Cinfo&inprop=url&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&meta=siteinfo&siprop=rightsinfo&titles=Cookbook%3ATofu+Chocolate+Mousse%7CCookbook%3AChocolate+Mousse%7CCookbook%3AFlapjacks%7CCookbook%3ABasic+Flapjacks%7CCookbook%3AFlapjacks+%28Traditional+Scottish+Recipe%29%7CCookbook%3ACr%C3%A8me+Br%C3%BBl%C3%A9e+I%7CCookbook%3AFrench+Meringue%7CCookbook%3AShortbread%7CCookbook%3AFresh+Egg+Pasta+%28Pasta+Fresca+All%27uovo%29%7CCookbook%3ASemolina+Pudding%7CCookbook%3AMushroom+Bao+Buns%7CCookbook%3ASweet+Potatoes+Saut%C3%A9ed+with+Honey",
+        "fetched_at": "2026-10-06T00:57:43.365398+00:00",
+        "automated_parser_issues": [
+          "unmapped ingredient: (12 oz) semi-sweet chocolate, chopped, or dark chocolate chips (see Note)",
+          "unmapped ingredient: package (349 g / 12.3 oz) firm silken tofu (see notes)",
+          "unsupported measure: 1"
+        ],
+        "source_wikitext_sha256": "cec5cf5df212fba33d00d362dfec160bbeecaf69302bb48e642a5c5fbbcc5c45",
+        "timing_review": {
+          "source_summary_minutes": 15,
+          "source_summary_field": "Time",
+          "mandatory_chilling": "6–8 hours or overnight",
+          "note": "The source summary states 15 minutes; this is preparation/active work, not readiness. The source procedure additionally requires 6–8 hours or overnight refrigerated chilling.",
+          "servings_evidence": "recipesummary servings=8",
+          "preparation_minutes_evidence": "recipesummary time=15 minutes; procedure separately supplies chilling"
+        },
+        "restriction_review": {
+          "reviewed_at": "2026-10-06",
+          "contains_tags": [
+            "contains-soy"
+          ],
+          "uncertain_restrictions": [
+            "dairy",
+            "soy"
+          ],
+          "note": "Dairy/soy exclusions must fail closed for uncertain packaged chocolate; this is recorded uncertainty, not a false assertion of definite constituents. No vegan, vegetarian, gluten-free or medical dietary claims are inferred."
+        },
+        "content_hash": "73f68566e715ba0596723ce80ec71de8eb072e2d12a4cebd13dac83fd8b0b6e2"
+      },
+      "review": {
+        "source": "wikibooks",
+        "external_id": "223408",
+        "content_hash": "73f68566e715ba0596723ce80ec71de8eb072e2d12a4cebd13dac83fd8b0b6e2",
+        "servings": 8,
+        "prep_minutes": 15,
+        "tags": [
+          "contains-soy"
+        ],
+        "restrictions_reviewed": true,
+        "rights_reviewed": true,
+        "rights_review_note": "CC BY-SA 4.0 verified from official MediaWiki rightsinfo and Wikibooks Copyrights policy revision 4622060. Credit/source/history/revision/license/change notice retained; text-only, no images. Extra German origin credit retained for Chocolate Mousse.",
+        "uncertain_restrictions": [
+          "dairy",
+          "soy"
+        ]
+      }
+    },
+    {
+      "data": {
+        "source": "wikibooks",
+        "external_id": "8350",
+        "page_title": "Cookbook:Chocolate Mousse",
+        "revision_id": "4587252",
+        "revision_timestamp": "2025-10-26T23:34:35Z",
+        "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4587252",
+        "name": "Chocolate Mousse",
+        "instructions": "Use bittersweet dark chocolate, as specified by the source.\nMelt the chocolate in a double boiler.\nSeparate the eggs.\nWhip the egg whites and cream separately until very firm. Put both in the refrigerator.\nCombine the egg yolks and hot water in a mixing bowl; maximum tap water temperature is enough, approx. 50–60°C (120–140°F). Using a mixer, beat slowly while adding the sugar, then speed up the mixer until the mixture is thick and becomes a light yellow color.\nStir the melted chocolate into the yolk mixture (the chocolate should have cooled enough that it does not hurt if you insert your finger). Mix immediately, otherwise this will cook the egg yolks, and you'll have chocolate scrambled eggs!\nWith a whisk (from now on do not use the mixer) add the egg whites in three parts to the chocolate mixture, followed by the whipped cream.\nThe finished mousse should be light brown and very fluffy. While it is still liquid, divide it into individual serving dishes. Allow to chill in the refrigerator for 4–6 hours before serving. The mousse will be quite firm when ready.\n\nSource warnings: This mousse is best consumed within 24 hours. Do not keep substantially longer, even if refrigerated. The source method uses unheated eggs.\n\nTiming: The source summary states 30 minutes; this is preparation/active work, not readiness. The source procedure additionally requires 4–6 hours refrigerated chilling.",
+        "ingredients": [
+          {
+            "original": "(8 oz) bittersweet chocolate, chopped (see notes)",
+            "measure": "200 g",
+            "original_line": "* 200 [[Cookbook:Gram|g]] (8 [[Cookbook:Ounce|oz]]) [[Cookbook:Bittersweet chocolate|bittersweet chocolate]], [[Cookbook:Chopping|chopped]] (see notes)",
+            "canonical": "dark chocolate",
+            "measure_rule": "reviewed-source-explicit-metric-or-egg-count",
+            "quantity": "200",
+            "unit": "g",
+            "reviewed_original": "200 g (8 oz) bittersweet chocolate, chopped (see notes)"
+          },
+          {
+            "original": "eggs (see notes)",
+            "measure": "3",
+            "original_line": "* 3 [[Cookbook:Egg|egg]]s (see notes)",
+            "canonical": "egg",
+            "measure_rule": "reviewed-source-explicit-metric-or-egg-count",
+            "quantity": "3",
+            "unit": "piece",
+            "reviewed_original": "3 eggs (see notes)"
+          },
+          {
+            "original": "(1 cup) cream",
+            "measure": "250 ml",
+            "original_line": "* 250 [[Cookbook:Milliliter|ml]] (1 [[Cookbook:Cup|cup]]) [[Cookbook:Cream|cream]]",
+            "canonical": "cream",
+            "measure_rule": "reviewed-source-explicit-metric-or-egg-count",
+            "quantity": "250",
+            "unit": "ml",
+            "reviewed_original": "250 ml (1 cup) cream"
+          },
+          {
+            "original": "white granulated sugar",
+            "measure": "40 g",
+            "original_line": "* 40 g white granulated [[Cookbook:Sugar|sugar]]",
+            "canonical": "sugar",
+            "measure_rule": "reviewed-source-explicit-metric-or-egg-count",
+            "quantity": "40",
+            "unit": "g",
+            "reviewed_original": "40 g white granulated sugar"
+          },
+          {
+            "original": "(2 tablespoons) hot water",
+            "measure": "30 ml",
+            "original_line": "* 30 ml (2 [[Cookbook:Tablespoon|tablespoons]]) hot water",
+            "canonical": "water",
+            "measure_rule": "reviewed-source-explicit-metric-or-egg-count",
+            "quantity": "30",
+            "unit": "ml",
+            "reviewed_original": "30 ml (2 tablespoons) hot water"
+          }
+        ],
+        "issues": [],
+        "original_wikitext": "__NOTOC__\n{{recipesummary|category=Recipes for dessert|servings=4|time=30 minutes|difficulty=2}}\n\n{{Nutrition Summary|\n|ServingSize=1/4 of recipe (120 g)\n|Servings=4\n|Cals=599\n|FatCals=395\n|TotalFat=43.9 g\n|SatFat=27.85 g\n|Cholesterol=136 mg\n|Sodium=241 mg\n|Carbs=41.25 g\n|Fiber=0.96 g\n|Sugars=39.35 g\n|Protein=6.7 g\n|VitaminA=4%\n|VitaminC=5%\n|Calcium=11%\n|Iron=4%\n}}\n\n{{recipe}} | [[Cookbook:Cuisine of France|Cuisine of France]] | [[Cookbook:Dessert|Dessert]]\n\n'''Mousse au chocolat''' (French for \"chocolate foam\") is a sweet food, normally served as dessert.\n\n==Ingredients==\n\n* 200 [[Cookbook:Gram|g]] (8 [[Cookbook:Ounce|oz]]) [[Cookbook:Bittersweet chocolate|bittersweet chocolate]], [[Cookbook:Chopping|chopped]] (see notes)\n* 3 [[Cookbook:Egg|egg]]s (see notes)\n* 250 [[Cookbook:Milliliter|ml]] (1 [[Cookbook:Cup|cup]]) [[Cookbook:Cream|cream]]\n* 40 g white granulated [[Cookbook:Sugar|sugar]]\n* 30 ml (2 [[Cookbook:Tablespoon|tablespoons]]) hot water\n\n==Procedure==\n# Melt the chocolate in a [[Cookbook:Double Boiler|double boiler]].\n# Separate the eggs.\n# [[Cookbook:Whipping|Whip]] the egg whites and cream separately until very firm. Put both in the refrigerator.\n# Combine the egg yolks and hot water in a mixing bowl; maximum tap water temperature is enough, approx. 50–60°C (120–140°F). Using a [[Cookbook:Mixer|mixer]], [[Cookbook:Beating|beat]] slowly while adding the sugar, then speed up the mixer until the mixture is thick and becomes a light yellow color.\n# Stir the melted chocolate into the yolk mixture (the chocolate should have cooled enough that it does not hurt if you insert your finger). Mix immediately, otherwise this will cook the egg yolks, and you'll have chocolate scrambled eggs!\n# With a whisk (from now on do not use the mixer) add the egg whites in three parts to the chocolate mixture, followed by the whipped cream.\n# The finished mousse should be light brown and very fluffy. While it is still liquid, divide it into individual serving dishes. Allow to chill in the refrigerator for 4–6 hours before serving. The mousse will be quite firm when ready.\n\n==Notes, tips and variations==\n\n* This recipe is not the \"purest\" form, which contains only bittersweet chocolate and eggs: 6 eggs for 200 g (8 oz) of chocolate; no cream, no sugar.\n* It is one of the easiest recipes for untrained cooks. The only \"difficult\" parts are separating the eggs and folding the egg whites.\n* For the more advanced cook: use a fourth yolk (and ''only'' the yolk!); it ensures that the mousse becomes firm. However, the mixture must be worked faster, beginning with the addition of the chocolate to the yolk/sugar mixture.\n* Instead of the water, use an alcoholic spirit such as Cognac, Cointreau, Kahlua, Triple Sec, etc., for all or part of the 30 ml. However, the mousse is then not suitable for children or pregnant women.\n* Coffee can also be satisfyingly substituted for the liquid.\n* Almond powder, almond butter, or orange rind can also be used to add flavor to the mousse (one tablespoon per 6 eggs)\n* There is also an [[Cookbook:Atkins-friendly Chocolate Mousse|Atkins-friendly recipe]].\n\n==Warnings==\n\n* This mousse is best consumed within 24 hours.\n* Do not keep substantially longer, even if refrigerated.\n\n[[Category:Recipes using dark chocolate]]\n[[Category:Medium expensive recipes]]\n[[Category:Recipes_with_metric_units]]\n[[Category:Recipes using egg]]\n[[Category:Recipes for dessert]]\n[[Category:Recipes for mousse]]\n[[de:Kochbuch/ Mousse au chocolat]]\n[[fr:Livre de cuisine/Mousse au chocolat]]\n[[nl:Kookboek/Chocolademousse]]\n[[Category:Recipes using granulated sugar]]\n[[Category:Naturally gluten-free recipes]]\n[[Category:Recipes using whipped cream]]\n[[Category:Recipes using cream]]",
+        "license": {
+          "status": "reviewed",
+          "identifier": "CC-BY-SA-4.0",
+          "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "attribution": "Wikibooks contributors",
+          "attribution_url": "https://en.wikibooks.org/wiki/Cookbook:Chocolate_Mousse",
+          "history_url": "https://en.wikibooks.org/wiki/Cookbook:Chocolate_Mousse?action=history",
+          "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4587252",
+          "policy_url": "https://en.wikibooks.org/w/index.php?oldid=4622060",
+          "additional_attribution": [
+            {
+              "credit": "English source talk page identifies a translation from German Wikibooks Kochbuch/Mousse au chocolat; preserve this origin credit.",
+              "url": "https://de.wikibooks.org/wiki/Kochbuch/_Mousse_au_chocolat",
+              "evidence_url": "https://en.wikibooks.org/w/index.php?oldid=1980551"
+            }
+          ],
+          "images_copied": false,
+          "changes": "Wiki presentation markup removed; authored metric quantities and egg counts explicitly normalized; source-specific chocolate/tofu identity and chilling/warning notes retained; optional variants not activated.",
+          "obligations": "Display source/contributor credit, revision/source link and license link; indicate changes; distribute adapted recipe text under CC BY-SA 4.0. No endorsement or dietary safety certification."
+        },
+        "normalization_policy": "reviewed-wikibooks-si-2026-10-06-v1",
+        "source_url": "https://en.wikibooks.org/wiki/Cookbook:Chocolate_Mousse",
+        "api_url": "https://en.wikibooks.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions%7Cinfo&inprop=url&rvprop=ids%7Ctimestamp%7Ccontent&rvslots=main&meta=siteinfo&siprop=rightsinfo&titles=Cookbook%3ATofu+Chocolate+Mousse%7CCookbook%3AChocolate+Mousse%7CCookbook%3AFlapjacks%7CCookbook%3ABasic+Flapjacks%7CCookbook%3AFlapjacks+%28Traditional+Scottish+Recipe%29%7CCookbook%3ACr%C3%A8me+Br%C3%BBl%C3%A9e+I%7CCookbook%3AFrench+Meringue%7CCookbook%3AShortbread%7CCookbook%3AFresh+Egg+Pasta+%28Pasta+Fresca+All%27uovo%29%7CCookbook%3ASemolina+Pudding%7CCookbook%3AMushroom+Bao+Buns%7CCookbook%3ASweet+Potatoes+Saut%C3%A9ed+with+Honey",
+        "fetched_at": "2026-10-06T00:57:43.365398+00:00",
+        "automated_parser_issues": [
+          "unmapped ingredient: (8 oz) bittersweet chocolate, chopped (see notes)",
+          "unmapped ingredient: eggs (see notes)",
+          "unsupported measure: 3",
+          "unmapped ingredient: (1 cup) cream",
+          "unmapped ingredient: (2 tablespoons) hot water"
+        ],
+        "source_wikitext_sha256": "bf01e44def2d78925b3f418a11a83f4a6a23cdc67b45825858720c1d043c4491",
+        "timing_review": {
+          "source_summary_minutes": 30,
+          "source_summary_field": "Time",
+          "mandatory_chilling": "4–6 hours",
+          "note": "The source summary states 30 minutes; this is preparation/active work, not readiness. The source procedure additionally requires 4–6 hours refrigerated chilling.",
+          "servings_evidence": "recipesummary servings=4",
+          "preparation_minutes_evidence": "recipesummary time=30 minutes; procedure separately supplies chilling"
+        },
+        "restriction_review": {
+          "reviewed_at": "2026-10-06",
+          "contains_tags": [
+            "contains-dairy",
+            "contains-egg"
+          ],
+          "uncertain_restrictions": [
+            "dairy",
+            "soy"
+          ],
+          "note": "Dairy/soy exclusions must fail closed for uncertain packaged chocolate; this is recorded uncertainty, not a false assertion of definite constituents. No vegan, vegetarian, gluten-free or medical dietary claims are inferred."
+        },
+        "content_hash": "0349e42c948ed151589d2d3a83b50495f795d53d5cac077128041f7e8149d1e0"
+      },
+      "review": {
+        "source": "wikibooks",
+        "external_id": "8350",
+        "content_hash": "0349e42c948ed151589d2d3a83b50495f795d53d5cac077128041f7e8149d1e0",
+        "servings": 4,
+        "prep_minutes": 30,
+        "tags": [
+          "contains-dairy",
+          "contains-egg"
+        ],
+        "restrictions_reviewed": true,
+        "rights_reviewed": true,
+        "rights_review_note": "CC BY-SA 4.0 verified from official MediaWiki rightsinfo and Wikibooks Copyrights policy revision 4622060. Credit/source/history/revision/license/change notice retained; text-only, no images. Extra German origin credit retained for Chocolate Mousse.",
+        "uncertain_restrictions": [
+          "dairy",
+          "soy"
+        ]
+      }
+    }
+  ],
+  "new_ingredients": [
+    {
+      "name": "dark chocolate",
+      "unit": "g",
+      "tags": [],
+      "uncertain_restrictions": [
+        "dairy",
+        "soy"
+      ],
+      "review_note": "Bittersweet and semi-sweet chocolate are reviewed culinary variants of dark chocolate, separately retained in original ingredient text. Do not substitute 100% unsweetened baking chocolate, milk chocolate, white chocolate, cocoa powder or coatings. Packaged dark/semi-sweet chocolate does not establish dairy/soy absence; no vegan claim.",
+      "evidence": [
+        "https://en.wikibooks.org/w/index.php?oldid=4617679",
+        "https://www.fda.gov/food/food-allergies/survey-milk-dark-chocolate-products",
+        "https://www.verybestbaking.com/toll-house/products/semi-sweet-chocolate-morsels-12oz/"
+      ]
+    },
+    {
+      "name": "silken tofu",
+      "unit": "g",
+      "tags": [
+        "contains-soy"
+      ],
+      "uncertain_restrictions": [],
+      "review_note": "Soy-based silken tofu is a stable cooking identity with a distinct texture; keep it separate from generic tofu. Recipe states that firm silken tofu is preferred, but other silken tofu is permitted, while generic block tofu is not.",
+      "evidence": [
+        "https://en.wikibooks.org/w/index.php?oldid=4533573",
+        "https://en.wikibooks.org/w/index.php?oldid=4587409"
+      ]
+    }
+  ],
+  "audit": {
+    "revision_candidates_reviewed": 15,
+    "promotable": 2,
+    "promoted": 0,
+    "quarantined": 13,
+    "successful_official_api_requests": 3,
+    "response_bytes": 100732,
+    "programmatic_fetch_policy": {
+      "request_budget": 20,
+      "host_spacing_seconds": 2,
+      "timeout_seconds": 15,
+      "response_limit_bytes": 8000000,
+      "max_attempts": 2,
+      "max_redirects": 3
+    },
+    "network_note": "A sandbox DNS attempt failed before reaching the source; official request metrics count three successful explicit batches. No further Wikibooks requests are planned.",
+    "catalog_limitations": [
+      "First approved subset consists of two desserts, not broad savory meal coverage",
+      "Mandatory chilling is preserved in instructions and source timing notes; the displayed minute field is not time until ready",
+      "Chocolate dairy/soy uncertainty remains explicit; no medical safety or absence claim",
+      "New ingredients initially require explicitly identified synthetic price fallback unless a defensible official source appears"
+    ]
+  },
+  "candidates": [
+    {
+      "title": "Cookbook:Basic Flapjacks",
+      "page_id": "63850",
+      "revision_id": "4587307",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Basic_Flapjacks",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4587307",
+      "decision": "quarantined",
+      "reasons": [
+        "Dessert spoon syrup volume lacks explicit regional unit standard; no mass/density invented"
+      ]
+    },
+    {
+      "title": "Cookbook:Chapati",
+      "page_id": "7277",
+      "revision_id": "4630849",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Chapati",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4630849",
+      "decision": "quarantined",
+      "reasons": [
+        "Flour is unqualified cup volume; no density guessed",
+        "Salt and water are approximate/to taste/as required",
+        "Time is a range"
+      ]
+    },
+    {
+      "title": "Cookbook:Chocolate Mousse",
+      "page_id": "8350",
+      "revision_id": "4587252",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Chocolate_Mousse",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4587252",
+      "decision": "promotable",
+      "reasons": []
+    },
+    {
+      "title": "Cookbook:Crème Brûlée I",
+      "page_id": "3557",
+      "revision_id": "4658446",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Cr%C3%A8me_Br%C3%BBl%C3%A9e_I",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4658446",
+      "decision": "quarantined",
+      "reasons": [
+        "No explicit preparation duration",
+        "Topping sugar supplied only as a volume",
+        "Ingredient table needs separate curation and exact ounce conversion exceeds catalog precision"
+      ]
+    },
+    {
+      "title": "Cookbook:Flapjacks",
+      "page_id": "104177",
+      "revision_id": "4530174",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Flapjacks",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4530174",
+      "decision": "quarantined",
+      "reasons": [
+        "No explicit servings or preparation duration",
+        "Syrup culinary identity not specified"
+      ]
+    },
+    {
+      "title": "Cookbook:Flapjacks (Traditional Scottish Recipe)",
+      "page_id": "92008",
+      "revision_id": "4516980",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Flapjacks_(Traditional_Scottish_Recipe)",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4516980",
+      "decision": "quarantined",
+      "reasons": [
+        "No explicit servings or preparation duration",
+        "Sugar is a range",
+        "Butter or margarine alternatives and household syrup spoon"
+      ]
+    },
+    {
+      "title": "Cookbook:Flourless Chocolate Cake",
+      "page_id": "204139",
+      "revision_id": "4610154",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Flourless_Chocolate_Cake",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4610154",
+      "decision": "quarantined",
+      "reasons": [
+        "Source summary says 30 minutes plus overnight refrigeration, but procedure identifies 30 minutes as baking only; required preparation time is not established",
+        "Unspecified optional garnish cannot enter quantified base recipe"
+      ]
+    },
+    {
+      "title": "Cookbook:French Meringue",
+      "page_id": "447823",
+      "revision_id": "4515983",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:French_Meringue",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4515983",
+      "decision": "quarantined",
+      "reasons": [
+        "No explicit servings or preparation duration",
+        "Unqualified cream-of-tartar spoon or unquantified lemon juice alternative",
+        "Sugar identity alternatives"
+      ]
+    },
+    {
+      "title": "Cookbook:Fresh Egg Pasta (Pasta Fresca All'uovo)",
+      "page_id": "168039",
+      "revision_id": "4501508",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Fresh_Egg_Pasta_(Pasta_Fresca_All%27uovo)",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4501508",
+      "decision": "quarantined",
+      "reasons": [
+        "Unquantified water and extra working flour",
+        "Salt and oil use unqualified household spoons",
+        "Alternative flour identities"
+      ]
+    },
+    {
+      "title": "Cookbook:Mushroom Bao Buns",
+      "page_id": "470598",
+      "revision_id": "4610387",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Mushroom_Bao_Buns",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4610387",
+      "decision": "quarantined",
+      "reasons": [
+        "Ginger amount is a length without mass",
+        "Oil and garnishes partly unspecified",
+        "Servings and durations are ranges"
+      ]
+    },
+    {
+      "title": "Cookbook:Semolina Pudding",
+      "page_id": "414032",
+      "revision_id": "4587444",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Semolina_Pudding",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4587444",
+      "decision": "quarantined",
+      "reasons": [
+        "Unquantified zest and pinches",
+        "Vanilla sugar packet mass not supplied",
+        "Butter/oil and egg choices"
+      ]
+    },
+    {
+      "title": "Cookbook:Shortbread",
+      "page_id": "129695",
+      "revision_id": "4515326",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Shortbread",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4515326",
+      "decision": "quarantined",
+      "reasons": [
+        "Salt is an unqualified teaspoon volume with no authored mass; no density guessed"
+      ]
+    },
+    {
+      "title": "Cookbook:Socca (Italian Chickpea Flatbread)",
+      "page_id": "107543",
+      "revision_id": "4501211",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Socca_(Italian_Chickpea_Flatbread)",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4501211",
+      "decision": "quarantined",
+      "reasons": [
+        "Salt and oil are unqualified household spoons and pepper is to taste",
+        "Servings and duration not single explicit values"
+      ]
+    },
+    {
+      "title": "Cookbook:Sweet Potatoes Sautéed with Honey",
+      "page_id": "408629",
+      "revision_id": "4494190",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Sweet_Potatoes_Saut%C3%A9ed_with_Honey",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4494190",
+      "decision": "quarantined",
+      "reasons": [
+        "Medium sweet potato is counted but canonical requires mass; nutrition example is not a standardized item conversion",
+        "Oil supplied in grams while canonical cooking oil requires ml",
+        "Optional seasoning and extra finishing salt not consistently specified"
+      ]
+    },
+    {
+      "title": "Cookbook:Tofu Chocolate Mousse",
+      "page_id": "223408",
+      "revision_id": "4587409",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Tofu_Chocolate_Mousse",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4587409",
+      "decision": "promotable",
+      "reasons": []
+    }
+  ],
+  "rights_evidence": {
+    "site_rightsinfo": {
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "text": "Creative Commons Attribution-Share Alike 4.0"
+    },
+    "policy_revision_id": "4622060",
+    "policy_url": "https://en.wikibooks.org/w/index.php?oldid=4622060",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "extra_attribution_review": "Talk revision 1980551 records German Wikibooks translation origin for Chocolate Mousse; extra origin credit included."
+  }
+}

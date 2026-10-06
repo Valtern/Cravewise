@@ -26,6 +26,8 @@ class PricingProvenance(BaseModel):
     reference_quantity: Decimal
     reference_unit: Unit
     reference_price: Decimal
+    evidence_class: Literal["direct_official", "standard_unit", "edible_yield", "synthetic"]
+    conversion: dict | None = None
 
 
 class MissingIngredient(IngredientRequirement):

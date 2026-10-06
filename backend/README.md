@@ -446,3 +446,19 @@ The manual research command is `python -u -m app.data.ndc_audit --include-existi
 it does not connect to a database, import prices or change the daily source list.
 Next, review the evidenced MOA mapping gaps separately and obtain a current official
 structured supermarket resource with verified reuse terms before attempting NDC activation.
+
+### Reviewed 0.4 catalog
+
+The explicitly promoted local development catalog supports 93 pantry ingredients and
+two reviewed Wikibooks recipes alongside the unchanged 100 synthetic fixtures.
+Direct evidence, standard unit estimates, edible yield estimates and synthetic
+fallbacks are observable in recommendation provenance. The reviewed 60 g whole-egg
+standard provides an estimated piece price; explicit Taiwan jin is 600 g. No edible
+yield is activated without compatible preparation and acquisition evidence.
+
+`python -m app.data.promote_reviewed_catalog` validates a pinned offline promotion
+plan; `--write` is an explicit transaction, separate from daily pricing. PostgreSQL
+requires `--expected-host`. Shared activation must follow deployment of the new
+restriction-uncertainty guard and attribution API. See
+[the measured audit and rollout](../docs/catalog-0.4-rollout.md) for counts,
+source limitations, licensing and the deployment boundary.

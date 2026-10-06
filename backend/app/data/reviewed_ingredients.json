@@ -1,0 +1,295 @@
+[
+  {
+    "name": "bok choy",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "taichung": [
+        "青江白菜"
+      ],
+      "moa-trade": [
+        "青江白菜-大梗",
+        "青江白菜-小梗"
+      ]
+    },
+    "source_evidence": [
+      "https://www.moa.gov.tw/theme_list.php?keyword=Cabbage&sub_theme=common_agri&theme=dictionary&type=vegetables",
+      "https://fae.moa.gov.tw/map/food_item.php?id=28&type=AS01"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Fresh green-stemmed non-heading Chinese cabbage; distinct from napa cabbage and generic small white cabbage. Raw purchased vegetable mass, without an edible-yield claim."
+  },
+  {
+    "name": "napa cabbage",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "taichung": [
+        "結球白菜(山東白)"
+      ]
+    },
+    "source_evidence": [
+      "https://fae.moa.gov.tw/map/food_item.php?id=94&type=AS01",
+      "https://www.moa.gov.tw/theme_list.php?keyword=Cabbage&sub_theme=common_agri&theme=dictionary&type=vegetables"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Heading Chinese cabbage used in soups and kimchi; separate from cabbage and bok choy. Imported MOA sublabels are left unapproved in this narrow review."
+  },
+  {
+    "name": "daikon",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "taichung": [
+        "蘿蔔"
+      ],
+      "moa-trade": [
+        "蘿蔔-矸仔",
+        "蘿蔔-梅花"
+      ]
+    },
+    "source_evidence": [
+      "https://fae.moa.gov.tw/theme_data.php?id=4746&sub_theme=knowledge&theme=topics",
+      "https://www.tapmc.com.tw/Pages/Market/Rhizome"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Fresh white radish root. Cherry radish, beetroot and dried radish do not inherit this identity."
+  },
+  {
+    "name": "water spinach",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "taichung": [
+        "蕹菜(空心菜)"
+      ],
+      "moa-trade": [
+        "蕹菜-大葉",
+        "蕹菜-小葉",
+        "蕹菜-水蕹菜"
+      ]
+    },
+    "source_evidence": [
+      "https://kmweb.moa.gov.tw/redirect_files.php?id=309661",
+      "https://kmweb.moa.gov.tw/redirect_files.php?id=684026"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Ipomoea aquatica, a leafy vegetable cooked with its tender stems; distinct from Spinacia spinach. Feed describes food-market produce, not discarded stems sold as feed."
+  },
+  {
+    "name": "loofah",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "taichung": [
+        "絲瓜"
+      ],
+      "moa-trade": [
+        "絲瓜"
+      ]
+    },
+    "source_evidence": [
+      "https://fae.moa.gov.tw/map/food_item.php?id=96&type=AS01"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Fresh immature cooking fruit (sponge gourd), not a dried cleaning sponge. The accepted market label prices raw whole vegetable mass; peeled-flesh yields are not inferred."
+  },
+  {
+    "name": "winter melon",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "moa-trade": [
+        "冬瓜-白皮",
+        "冬瓜-青皮"
+      ]
+    },
+    "source_evidence": [
+      "https://fae.moa.gov.tw/theme_data.php?id=4598&sub_theme=knowledge&theme=topics",
+      "https://fae.moa.gov.tw/theme_data.php?id=843&sub_theme=recipe&theme=topics"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Raw winter melon used in soup and cooking, not sweetened winter-melon tea. Whole purchased mass does not imply a peeled-flesh yield or minimum whole-item size."
+  },
+  {
+    "name": "bitter melon",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "moa-trade": [
+        "苦瓜-白大米",
+        "苦瓜-青大米",
+        "苦瓜-翠綠"
+      ]
+    },
+    "source_evidence": [
+      "https://fae.moa.gov.tw/theme_data.php?id=1803&sub_theme=knowledge&theme=topics"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Ordinary cultivated bitter melon used in cooking. Mountain bitter melon is outside this narrow culinary grouping. No seed-removal yield is inferred."
+  },
+  {
+    "name": "taro",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "moa-trade": [
+        "芋-檳榔心芋"
+      ]
+    },
+    "source_evidence": [
+      "https://taft.moa.gov.tw/dl-246-154aeca3d01649a187ac213fefdf098c.html",
+      "https://www.tapmc.com.tw/Pages/Market/Rhizome"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Cooking taro corm; leaves/stems, floral calla lilies and unreviewed named formats are not mapped. Raw corm mass has no assumed peeling or cooking yield."
+  },
+  {
+    "name": "lotus root",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "moa-trade": [
+        "蓮藕",
+        "蓮藕-進口"
+      ]
+    },
+    "source_evidence": [
+      "https://taft.moa.gov.tw/dl-246-154aeca3d01649a187ac213fefdf098c.html",
+      "https://www.tapmc.com.tw/Pages/Market/Rhizome"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Fresh lotus rhizome used in soup and stir-fry. Lotus seed is a separate culinary ingredient and is rejected as a lotus-root alias."
+  },
+  {
+    "name": "celery",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "moa-trade": [
+        "芹菜-西洋芹菜"
+      ]
+    },
+    "source_evidence": [
+      "https://www.npgrc.tari.gov.tw/NPGRC/data/download/004-%E8%8A%B9%E8%8F%9C%20Celery.pdf",
+      "https://kmweb.moa.gov.tw/theme_data.php?id=168&theme=production_map"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Western stalk celery for the existing ingestion vocabulary. Thin-stemmed oriental celery and unspecified imported celery remain outside this exact mapping."
+  },
+  {
+    "name": "lemon",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "taichung": [
+        "檸檬"
+      ],
+      "moa-trade": [
+        "雜柑-檸檬",
+        "雜柑-無子檸檬"
+      ]
+    },
+    "source_evidence": [
+      "https://fae.moa.gov.tw/files/topics/3022/A02_2.pdf"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Fresh whole lemon fruit, including seedless lemon; not lemon juice in ml. Meyer/golden lemon and limes remain separate/unmapped, and no density or juice yield is guessed."
+  },
+  {
+    "name": "shiitake mushroom",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "moa-trade": [
+        "濕香菇"
+      ]
+    },
+    "source_evidence": [
+      "https://fae.moa.gov.tw/theme_data.php?id=4495&sub_theme=knowledge&theme=topics"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Fresh shiitake mushroom. Dry shiitake is a different preparation; no rehydration conversion."
+  },
+  {
+    "name": "enoki mushroom",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "moa-trade": [
+        "金絲菇-金針菇"
+      ]
+    },
+    "source_evidence": [
+      "https://www.moa.gov.tw/theme_list.php?sub_theme=common_agri&theme=dictionary&type=vegetables",
+      "https://fae.moa.gov.tw/theme_data.php?id=4495&sub_theme=knowledge&theme=topics"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Fresh golden-needle/enoki mushroom, distinct from daylily buds called 金針. No prepared-food or dehydrated equivalent is inferred."
+  },
+  {
+    "name": "king oyster mushroom",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "moa-trade": [
+        "杏鮑菇"
+      ]
+    },
+    "source_evidence": [
+      "https://www.tari.gov.tw/scholars/100up/2-%E6%8A%80%E8%A1%93%E6%9C%8D%E5%8B%99/%E7%AC%AC89%E6%9C%9F/3.pdf"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Pleurotus eryngii, not button mushroom, abalone or almond. Names mentioning abalone/almond do not imply contains-seafood/contains-almond constituents."
+  },
+  {
+    "name": "garlic chive",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "moa-trade": [
+        "韭菜-白頭",
+        "韭菜-青頭"
+      ]
+    },
+    "source_evidence": [
+      "https://www.moa.gov.tw/theme_list.php?keyword=chives&sub_theme=common_agri&theme=dictionary&type=vegetables",
+      "https://fae.moa.gov.tw/map/food_item.php?id=149"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Edible green Chinese garlic-chive leaves/stems. Chive flowers, blanched yellow chives, leek, spring onion and European chives do not inherit this identity."
+  },
+  {
+    "name": "edamame",
+    "unit": "g",
+    "tags": [
+      "contains-soy"
+    ],
+    "source_aliases": {
+      "moa-trade": [
+        "毛豆-豆仁"
+      ]
+    },
+    "source_evidence": [
+      "https://www.moa.gov.tw/theme_list.php?sub_theme=common_agri&theme=dictionary&type=vegetables"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Fresh shelled green soybeans only: 豆仁 means the bean kernels. 毛豆-豆莢 (whole pods) stays unmapped; no shelling or cooked/frozen yield is guessed."
+  },
+  {
+    "name": "taiwanese basil",
+    "unit": "g",
+    "tags": [],
+    "source_aliases": {
+      "moa-trade": [
+        "九層塔"
+      ]
+    },
+    "source_evidence": [
+      "https://fae.moa.gov.tw/theme_data.php?id=1835&sub_theme=knowledge&theme=topics",
+      "https://kids.moa.gov.tw/theme_data.php?id=312&sub_theme=food&theme=kids_school"
+    ],
+    "reviewed_at": "2026-10-06",
+    "review_note": "Taiwanese cooking basil (九層塔) used in three-cup dishes. It is kept separate from sweet basil in the existing basil/pasta identity and holy basil; the distinctions matter to recipes."
+  }
+]

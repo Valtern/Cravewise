@@ -2,6 +2,23 @@
 
 from pydantic import BaseModel, ConfigDict
 
+from app.core.recipe_rights import recipe_credit
+
+
+class RecipeAttribution(BaseModel):
+    source: str
+    page_title: str
+    source_url: str
+    revision_url: str
+    revision_id: str
+    history_url: str
+    license_name: str
+    license_url: str
+    credit: str
+    changes: str
+    additional_credit: str = ""
+    additional_source_url: str | None = None
+
 
 class RecipeSummary(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -12,3 +29,23 @@ class RecipeSummary(BaseModel):
     prep_minutes: int
     servings: int
     cuisine: str | None
+    attribution: RecipeAttribution | None = None
+
+
+def recipe_summary(recipe) -> RecipeSummary:
+    summary = RecipeSummary.model_validate(recipe)
+    row = recipe.import_record
+    if row and row.source == "wikibooks":
+        data = row.data
+        license_ = data.get("license", {})
+        attribution = RecipeAttribution(
+            source=row.source,
+            page_title=data.get("page_title", recipe.name),
+            source_url=row.source_url,
+            revision_url=data.get("revision_url", row.source_url),
+            revision_id=data.get("revision_id", ""),
+            history_url=license_.get("history_url", row.source_url + "?action=history"),
+            **recipe_credit(data),
+        )
+        summary = summary.model_copy(update={"attribution": attribution})
+    return summary

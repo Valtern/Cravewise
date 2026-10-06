@@ -352,10 +352,10 @@ def test_retail_beats_newer_wholesale_with_compatible_units():
     item = RecipeIngredient(ingredient=ingredient, unit="g", quantity=Decimal("100"))
     for index, (kind, date, unit) in enumerate(
         [
-            ("retail", "2025-01-01", "g"),
+            ("retail", "2026-10-01", "g"),
             ("wholesale", "2026-10-04", "g"),
             ("retail", "2026-10-05", "ml"),
-            ("retail", "2025-01-02", "g"),
+            ("retail", "2026-10-02", "g"),
         ],
         1,
     ):
@@ -370,7 +370,7 @@ def test_retail_beats_newer_wholesale_with_compatible_units():
                 observation=PriceObservation(kind=kind),
             )
         )
-    assert reference_price(item, "TWD").id == 4
+    assert reference_price(item, "TWD", now=NOW).id == 4
     ingredient.prices = ingredient.prices[1:2]
     assert reference_price(item, "TWD").id == 2
 

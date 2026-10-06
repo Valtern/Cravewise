@@ -1,0 +1,314 @@
+import 'package:cravewise/core/network/api_client.dart';
+import 'package:cravewise/modules/pantry/pages/pantry_page.dart';
+import 'package:cravewise/modules/pantry/providers/pantry_provider.dart';
+import 'package:cravewise/modules/pantry/widgets/ingredient_tile.dart';
+import 'package:cravewise/modules/recommendations/models/recommendation_response.dart';
+import 'package:cravewise/modules/recommendations/services/tutorial_links.dart';
+import 'package:cravewise/modules/recommendations/widgets/cooking_instructions_sheet.dart';
+import 'package:cravewise/shared/theme/app_theme.dart';
+import 'package:cravewise/shared/widgets/index_navigation.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'test_helpers.dart';
+
+Map<String, dynamic> reviewedMeal() => {
+  'id': 101,
+  'name': 'Chocolate Mousse',
+  'prep_minutes': 30,
+  'servings': 4,
+  'description': '30 minutes preparation plus 4–6 hours refrigerated chilling.',
+  'instructions': 'Whip the cream. Chill for 4–6 hours before serving.',
+  'estimated_additional_cost': '12.00',
+  'covered_ingredients': <Map<String, dynamic>>[],
+  'missing_ingredients': [
+    {
+      'name': 'egg',
+      'quantity': '3',
+      'unit': 'piece',
+      'estimated_cost': '12.00',
+      'pricing': {
+        'evidence_class': 'standard_unit',
+        'kind': 'retail',
+        'conversion': {
+          'grams_per_target_unit': '60',
+          'factor_source': 'Taiwan Ministry of Agriculture Food Balance Table',
+          'factor_url':
+              'https://eng.moa.gov.tw/upload/files/eng_web_structure/2505782/BB_B01_112.pdf',
+          'limitations':
+              'Actual egg mass varies; this is not a directly observed price per egg.',
+        },
+      },
+    },
+  ],
+  'attribution': {
+    'source': 'wikibooks',
+    'page_title': 'Cookbook:Chocolate Mousse',
+    'source_url': 'https://en.wikibooks.org/wiki/Cookbook:Chocolate_Mousse',
+    'revision_url': 'https://en.wikibooks.org/w/index.php?oldid=4587252',
+    'revision_id': '4587252',
+    'history_url':
+        'https://en.wikibooks.org/wiki/Cookbook:Chocolate_Mousse?action=history',
+    'license_name': 'Creative Commons Attribution-ShareAlike 4.0',
+    'license_url': 'https://creativecommons.org/licenses/by-sa/4.0/',
+    'credit': 'Wikibooks contributors',
+    'additional_credit': 'Translated from German Wikibooks contributors.',
+    'additional_source_url':
+        'https://de.wikibooks.org/wiki/Kochbuch/_Mousse_au_chocolat',
+    'changes': 'Ingredient quantities normalized; source chilling retained.',
+  },
+};
+
+Future<void> mountEvidence(
+  WidgetTester tester,
+  ProviderContainer container,
+  Widget page,
+) async {
+  tester.view.physicalSize = const Size(320, 844);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: MaterialApp(theme: AppTheme.light, home: page),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  test('optional evidence preserves older recommendation payloads', () {
+    final legacy = MealRecommendation.fromJson(
+      (mockRecommendationResponseJson['recommendations'] as List).first,
+    );
+    expect(legacy.attribution, isNull);
+    expect(legacy.missingIngredients.first.pricing, isNull);
+    expect(legacy.estimatedAdditionalCost, '1.44');
+    final reviewed = MealRecommendation.fromJson(reviewedMeal());
+    expect(reviewed.attribution!.revisionId, '4587252');
+    expect(
+      reviewed.attribution!.additionalCredit,
+      'Translated from German Wikibooks contributors.',
+    );
+    expect(
+      reviewed.missingIngredients.first.pricing!.label,
+      'Standard unit estimate',
+    );
+    expect(
+      reviewed
+          .missingIngredients
+          .first
+          .pricing!
+          .conversion!['grams_per_target_unit'],
+      '60',
+    );
+    expect(
+      MealRecommendation.fromJson({'attribution': null}).attribution,
+      isNull,
+    );
+  });
+
+  test(
+    'evidence links accept only HTTPS reviewed hosts without credentials',
+    () {
+      expect(
+        catalogEvidenceUri(
+          'https://en.wikibooks.org/w/index.php?oldid=4587252',
+        ),
+        isNotNull,
+      );
+      expect(
+        catalogEvidenceUri('https://creativecommons.org/licenses/by-sa/4.0/'),
+        isNotNull,
+      );
+      for (final url in [
+        'javascript:alert(1)',
+        'http://en.wikibooks.org/wiki/Cookbook:Chocolate_Mousse',
+        'https://en.wikibooks.org.evil.example/recipe',
+        'https://user@en.wikibooks.org/recipe',
+        'https://en.wikibooks.org:8443/recipe',
+        'https://example.com/evidence',
+      ]) {
+        expect(catalogEvidenceUri(url), isNull, reason: url);
+      }
+    },
+  );
+
+  testWidgets(
+    'reviewed recipe credit, license, timing and estimate are visible',
+    (tester) async {
+      final launched = <Uri>[];
+      final container = ProviderContainer(
+        overrides: [
+          tutorialLauncherProvider.overrideWithValue((uri) async {
+            launched.add(uri);
+            return true;
+          }),
+        ],
+      );
+      addTearDown(container.dispose);
+      await mountEvidence(
+        tester,
+        container,
+        Scaffold(
+          body: CookingInstructionsSheet(
+            meal: MealRecommendation.fromJson(reviewedMeal()),
+          ),
+        ),
+      );
+      expect(
+        find.textContaining('4–6 hours refrigerated chilling'),
+        findsOneWidget,
+      );
+      expect(find.text('Standard unit estimate'), findsOneWidget);
+      expect(find.text('Uses a 60 g whole egg standard.'), findsOneWidget);
+      expect(
+        find.textContaining('not a directly observed price per egg'),
+        findsOneWidget,
+      );
+      expect(find.text('Credit: Wikibooks contributors'), findsOneWidget);
+      expect(
+        find.text('Translated from German Wikibooks contributors.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('License: Creative Commons Attribution-ShareAlike 4.0'),
+        findsOneWidget,
+      );
+      expect(find.text('Reviewed revision: 4587252'), findsOneWidget);
+      expect(find.textContaining('Adapted for CraveWise:'), findsOneWidget);
+      expect(launched, isEmpty);
+
+      for (final label in [
+        'Conversion evidence',
+        'Original recipe source',
+        'Reviewed revision',
+        'Contributor history',
+        'CC BY-SA license',
+      ]) {
+        final link = find.widgetWithText(TextButton, label);
+        await tester.ensureVisible(link);
+        await tester.tap(link);
+        await tester.pumpAndSettle();
+      }
+      expect(launched.map((uri) => uri.host), [
+        'eng.moa.gov.tw',
+        'de.wikibooks.org',
+        'en.wikibooks.org',
+        'en.wikibooks.org',
+        'creativecommons.org',
+      ]);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('untrusted attribution links never reach the launcher', (
+    tester,
+  ) async {
+    var launches = 0;
+    final json = reviewedMeal();
+    json['missing_ingredients'] = <Map<String, dynamic>>[];
+    json['attribution'] = {
+      ...(json['attribution'] as Map<String, dynamic>),
+      'source_url': 'https://example.com/recipe',
+      'revision_url': 'javascript:alert(1)',
+      'history_url': 'http://en.wikibooks.org/history',
+      'license_url': 'https://creativecommons.org.evil.example/license',
+      'additional_source_url': 'https://example.com/original',
+    };
+    final container = ProviderContainer(
+      overrides: [
+        tutorialLauncherProvider.overrideWithValue((uri) async {
+          launches++;
+          return true;
+        }),
+      ],
+    );
+    addTearDown(container.dispose);
+    await mountEvidence(
+      tester,
+      container,
+      Scaffold(
+        body: CookingInstructionsSheet(meal: MealRecommendation.fromJson(json)),
+      ),
+    );
+    expect(find.widgetWithText(TextButton, 'Source recipe'), findsNothing);
+    expect(
+      find.widgetWithText(TextButton, 'Original recipe source'),
+      findsNothing,
+    );
+    expect(find.widgetWithText(TextButton, 'Reviewed revision'), findsNothing);
+    expect(
+      find.widgetWithText(TextButton, 'Contributor history'),
+      findsNothing,
+    );
+    expect(find.widgetWithText(TextButton, 'CC BY-SA license'), findsNothing);
+    expect(launches, 0);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    '93 API pantry choices remain reachable, searchable and selected',
+    (tester) async {
+      final catalog = [
+        ...List.generate(
+          91,
+          (index) => {
+            'id': index + 1,
+            'name': 'ingredient ${index.toString().padLeft(2, '0')}',
+          },
+        ),
+        {'id': 92, 'name': 'dark chocolate'},
+        {'id': 93, 'name': 'silken tofu'},
+      ];
+      var catalogRequests = 0;
+      final dio = Dio()
+        ..httpClientAdapter = MockHttpClientAdapter((options) async {
+          expect(options.path, '/api/v1/ingredients');
+          catalogRequests++;
+          return MockHttpClientAdapter.jsonResponse(catalog);
+        });
+      final container = ProviderContainer(
+        overrides: [dioProvider.overrideWithValue(dio)],
+      );
+      addTearDown(container.dispose);
+      await mountEvidence(tester, container, const PantryPage());
+      expect(find.byType(IngredientTile), findsNWidgets(93));
+      expect(
+        tester.widget<IndexNavigation>(find.byType(IndexNavigation)).pageCount,
+        7,
+      );
+      final lastPage = find.byKey(const ValueKey('index_page_7'));
+      await tester.ensureVisible(lastPage);
+      await tester.tap(lastPage);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<IndexNavigation>(find.byType(IndexNavigation)).page,
+        7,
+      );
+      final silken = find.byKey(const ValueKey('ingredient_silken tofu'));
+      await tester.ensureVisible(silken);
+      await tester.tap(silken);
+      await tester.pumpAndSettle();
+      expect(container.read(pantryProvider), {'silken tofu'});
+      await tester.enterText(find.byType(TextField), 'dark chocolate');
+      await tester.pumpAndSettle();
+      expect(find.byType(IngredientTile), findsOneWidget);
+      expect(find.text('Dark chocolate'), findsOneWidget);
+      expect(find.byKey(const ValueKey('chip_silken tofu')), findsOneWidget);
+      expect(
+        tester.widget<IndexNavigation>(find.byType(IndexNavigation)).page,
+        1,
+      );
+      await tester.enterText(find.byType(TextField), '');
+      await tester.pumpAndSettle();
+      expect(find.byType(IngredientTile), findsNWidgets(93));
+      expect(container.read(pantryProvider), {'silken tofu'});
+      expect(catalogRequests, 1);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

@@ -39,31 +39,45 @@ class CookingInstructionsSheet extends ConsumerStatefulWidget {
 class _CookingInstructionsSheetState
     extends ConsumerState<CookingInstructionsSheet> {
   bool _opening = false;
+  String _openingLabel = 'YouTube';
   String? _launchError;
 
-  Future<void> _openTutorial() async {
+  Future<void> _openExternal(Uri uri, String label) async {
     setState(() {
       _opening = true;
+      _openingLabel = label;
       _launchError = null;
     });
     var opened = false;
     try {
-      opened = await ref.read(tutorialLauncherProvider)(
-        youtubeSearchUri(widget.meal.name),
-      );
+      opened = await ref.read(tutorialLauncherProvider)(uri);
     } catch (_) {
       // Missing handlers and platform failures are recoverable in this view.
     }
     if (!mounted) return;
     setState(() {
       _opening = false;
-      if (!opened) _launchError = 'Could not open YouTube. Please try again.';
+      if (!opened) _launchError = 'Could not open $label. Please try again.';
     });
+  }
+
+  Future<void> _openTutorial() =>
+      _openExternal(youtubeSearchUri(widget.meal.name), 'YouTube');
+
+  Widget _evidenceLink(String url, String label) {
+    final uri = catalogEvidenceUri(url);
+    if (uri == null) return const SizedBox.shrink();
+    return TextButton.icon(
+      onPressed: _opening ? null : () => _openExternal(uri, label),
+      icon: const Icon(Icons.open_in_new, size: 16),
+      label: Text(label),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final meal = widget.meal;
+    final attribution = meal.attribution;
     final textTheme = Theme.of(context).textTheme;
     return DraggableScrollableSheet(
       expand: false,
@@ -106,8 +120,12 @@ class _CookingInstructionsSheetState
               Text(meal.name, style: textTheme.headlineMedium),
               const SizedBox(height: 8),
               Text(
-                '${meal.prepMinutes} min · ${meal.servings} ${meal.servings == 1 ? 'serving' : 'servings'} · ${meal.formattedCost} additional',
+                '${meal.prepMinutes} min${attribution == null ? '' : ' preparation'} · ${meal.servings} ${meal.servings == 1 ? 'serving' : 'servings'} · ${meal.formattedCost} additional',
               ),
+              if (meal.description.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(meal.description),
+              ],
               const SizedBox(height: 20),
               Text('Ingredients', style: textTheme.titleMedium),
               const SizedBox(height: 8),
@@ -156,6 +174,7 @@ class _CookingInstructionsSheetState
                                 name: item.displayName,
                                 detail:
                                     '${item.quantity} ${item.unit} · ${item.formattedCost}',
+                                evidenceLabel: item.pricing?.label,
                               ),
                             ),
                         ],
@@ -164,6 +183,40 @@ class _CookingInstructionsSheetState
                   ),
                 ],
               ),
+              for (final item in meal.missingIngredients)
+                if (item.pricing?.conversion case final conversion?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: AppPanel(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${item.displayName} estimate',
+                            style: textTheme.labelLarge,
+                          ),
+                          if (conversion['grams_per_target_unit'] != null &&
+                              item.name == 'egg')
+                            Text(
+                              'Uses a ${conversion['grams_per_target_unit']} g whole egg standard.',
+                            ),
+                          if (conversion['limitations'] is String)
+                            Text(conversion['limitations'] as String),
+                          if (conversion['factor_source'] is String)
+                            Text(
+                              conversion['factor_source'] as String,
+                              style: textTheme.bodySmall,
+                            ),
+                          if (conversion['factor_url'] is String)
+                            _evidenceLink(
+                              conversion['factor_url'] as String,
+                              'Conversion evidence',
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
               const SizedBox(height: 18),
               Text('Instructions', style: textTheme.titleMedium),
               const SizedBox(height: 8),
@@ -172,12 +225,45 @@ class _CookingInstructionsSheetState
                     ? 'Instructions are not available for this recipe yet.'
                     : meal.instructions,
               ),
+              if (attribution != null) ...[
+                const SizedBox(height: 20),
+                Text('Recipe source', style: textTheme.titleMedium),
+                const SizedBox(height: 8),
+                Text(attribution.pageTitle),
+                Text('Credit: ${attribution.credit}'),
+                if (attribution.additionalCredit.isNotEmpty)
+                  Text(attribution.additionalCredit),
+                Text('License: ${attribution.licenseName}'),
+                if (attribution.revisionId.isNotEmpty)
+                  Text('Reviewed revision: ${attribution.revisionId}'),
+                if (attribution.changes.isNotEmpty)
+                  Text('Adapted for CraveWise: ${attribution.changes}'),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    _evidenceLink(attribution.sourceUrl, 'Source recipe'),
+                    if (attribution.additionalSourceUrl != null)
+                      _evidenceLink(
+                        attribution.additionalSourceUrl!,
+                        'Original recipe source',
+                      ),
+                    _evidenceLink(attribution.revisionUrl, 'Reviewed revision'),
+                    _evidenceLink(
+                      attribution.historyUrl,
+                      'Contributor history',
+                    ),
+                    _evidenceLink(attribution.licenseUrl, 'CC BY-SA license'),
+                  ],
+                ),
+              ],
               const SizedBox(height: 24),
               FilledButton.icon(
                 onPressed: _opening ? null : _openTutorial,
                 icon: const Icon(Icons.open_in_new, size: 18),
                 label: Text(
-                  _opening ? 'Opening YouTube…' : 'Search tutorials on YouTube',
+                  _opening
+                      ? 'Opening $_openingLabel…'
+                      : 'Search tutorials on YouTube',
                 ),
               ),
               const SizedBox(height: 8),
@@ -210,10 +296,12 @@ class _IngredientLine extends StatelessWidget {
     required this.icon,
     required this.name,
     required this.detail,
+    this.evidenceLabel,
   });
   final IconData icon;
   final String name;
   final String detail;
+  final String? evidenceLabel;
   @override
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -236,6 +324,11 @@ class _IngredientLine extends StatelessWidget {
                 context,
               ).textTheme.bodySmall?.copyWith(color: AppPalette.muted),
             ),
+            if (evidenceLabel != null)
+              Text(
+                evidenceLabel!,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
           ],
         ),
       ),
