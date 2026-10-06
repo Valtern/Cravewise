@@ -13,6 +13,10 @@ FACTORS = {
     "gram": ("g", Decimal("1")),
     "grams": ("g", Decimal("1")),
     "kg": ("g", Decimal("1000")),
+    # BSMI distinguishes 600g Taiwan jin from 500g mainland shi-jin.
+    # https://www.bsmi.gov.tw/wSite/EpaperView.jsp?ctRootId=56&no=8
+    "台斤": ("g", Decimal("600")),
+    "臺斤": ("g", Decimal("600")),
     "oz": ("g", Decimal("28.349523125")),
     "ounce": ("g", Decimal("28.349523125")),
     "ounces": ("g", Decimal("28.349523125")),
@@ -132,7 +136,7 @@ def normalize_measure(measure: str, canonical: str | None) -> tuple[Decimal, str
     text = re.sub(rf"\s*\(({PREPARATION})\)$", "", text)
     if canonical in COUNTABLE:
         text = re.sub(r"\s+(?:small|medium|large)$", "", text)
-    match = re.fullmatch(rf"({NUMBER})\s*([a-z ]*)", text)
+    match = re.fullmatch(rf"({NUMBER})\s*([a-z ]*|台斤|臺斤)", text)
     if not match:
         raise ValueError("Unsupported measure")
     quantity = fraction(match[1])

@@ -1,0 +1,544 @@
+{
+  "reviewed_at": "2026-10-06",
+  "baseline_main": "ceaf7b0deefdf191224289aed5fba09dee35cde4",
+  "baseline_pr": 21,
+  "review": {
+    "source_label_pairs": 83,
+    "accepted_aliases": 57,
+    "rejected_aliases": 26,
+    "old_gaps_reviewed": 12,
+    "old_gaps_resolved": 11,
+    "new_feed_ingredients": 17,
+    "new_recipe_ingredients": 2
+  },
+  "shared_before": {
+    "ingredients": 74,
+    "real_recipes": 0,
+    "synthetic_recipes": 100,
+    "coverage": {
+      "direct_retail": 10,
+      "direct_wholesale": 4,
+      "standard_unit": 0,
+      "edible_yield": 0,
+      "synthetic": 60,
+      "unpriced": 0
+    }
+  },
+  "shared_after": "Unchanged; schema0005/counts/raw-observation-reference digests verified; API pantry74",
+  "local_active": {
+    "ingredients": 93,
+    "recipes": 102,
+    "real_recipes": 2,
+    "synthetic_recipes": 100,
+    "pantry_visible_count": 93
+  },
+  "local_pantry_coverage": {
+    "direct_retail": 16,
+    "direct_wholesale": 26,
+    "standard_unit": 1,
+    "edible_yield": 0,
+    "synthetic": 50,
+    "unpriced": 0
+  },
+  "local_required_76_pair_coverage": {
+    "direct_retail": 10,
+    "direct_wholesale": 15,
+    "standard_unit": 1,
+    "edible_yield": 0,
+    "synthetic": 50,
+    "unpriced": 0
+  },
+  "old_74_pair_coverage": {
+    "direct_retail": 10,
+    "direct_wholesale": 15,
+    "standard_unit": 1,
+    "edible_yield": 0,
+    "synthetic": 48,
+    "unpriced": 0
+  },
+  "old_fallbacks_gaining_official": [
+    {
+      "canonical": "apple",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-05",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "chili",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "egg",
+      "unit": "piece",
+      "kind": "retail",
+      "source": "taichung",
+      "day": "2026-10-04",
+      "evidence_class": "standard_unit",
+      "conversion": {
+        "id": "taiwan-standard-whole-egg-60g",
+        "source": "taichung",
+        "canonical": "egg",
+        "source_product": "雞蛋",
+        "source_unit": "g",
+        "target_unit": "piece",
+        "target_reference_quantity": "1",
+        "grams_per_target_unit": "60",
+        "evidence_class": "standard_unit",
+        "factor_source": "Taiwan Ministry of Agriculture 2023 Food Balance Table, note: chicken eggs converted at 60 grams per egg since 2009",
+        "factor_url": "https://eng.moa.gov.tw/upload/files/eng_web_structure/2505782/BB_B01_112.pdf",
+        "limitations": "A standardized whole-egg estimate. Actual egg mass varies; this is not a directly observed price per egg or an edible shell-free mass conversion.",
+        "registry_version": "reviewed-standard-units-v1",
+        "reviewed_at": "2026-10-06",
+        "parent_reference_fingerprint": "17324220b48b4eb1b73904b5cc4235154871981db55aa42d46c5e3398396bd10",
+        "arithmetic": "native_price_sum * grams_per_target_unit / (sample_count * native_quantity)",
+        "numerator": "10320.00",
+        "denominator": "1800",
+        "rounding": "upward once at the final target reference boundary"
+      }
+    },
+    {
+      "canonical": "ginger",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "green bean",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "lettuce",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "mushroom",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "parsley",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "pumpkin",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "spinach",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "sweet potato",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "tomato",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    }
+  ],
+  "new_official_ingredients": [
+    {
+      "canonical": "bitter melon",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-05",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "bok choy",
+      "unit": "g",
+      "kind": "retail",
+      "source": "taichung",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "celery",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "daikon",
+      "unit": "g",
+      "kind": "retail",
+      "source": "taichung",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "edamame",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "enoki mushroom",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "garlic chive",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "king oyster mushroom",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "lemon",
+      "unit": "g",
+      "kind": "retail",
+      "source": "taichung",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "loofah",
+      "unit": "g",
+      "kind": "retail",
+      "source": "taichung",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "lotus root",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "napa cabbage",
+      "unit": "g",
+      "kind": "retail",
+      "source": "taichung",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "shiitake mushroom",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "taiwanese basil",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "taro",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-05",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "water spinach",
+      "unit": "g",
+      "kind": "retail",
+      "source": "taichung",
+      "day": "2026-10-04",
+      "evidence_class": "direct_official",
+      "conversion": null
+    },
+    {
+      "canonical": "winter melon",
+      "unit": "g",
+      "kind": "wholesale",
+      "source": "moa-trade",
+      "day": "2026-10-05",
+      "evidence_class": "direct_official",
+      "conversion": null
+    }
+  ],
+  "sources": {
+    "moa-rice": {
+      "input": "retained complete official source snapshot",
+      "rows": 80,
+      "fetched_at": [
+        "2026-10-05T11:43:38.094681+00:00"
+      ],
+      "mapped_observations": 156,
+      "daily_references": 8,
+      "standard_references": 0,
+      "replay": {
+        "raw_rows_added": 0,
+        "raw_duplicates_skipped": 80,
+        "observations_added": 0,
+        "existing_observations_skipped": 156,
+        "references_added": 0,
+        "references_activated": 0,
+        "references_without_active_ingredient": 0
+      }
+    },
+    "moa-trade": {
+      "input": "retained complete official source snapshot",
+      "rows": 8220,
+      "fetched_at": [
+        "2026-10-05T11:43:38.094681+00:00"
+      ],
+      "mapped_observations": 1582,
+      "daily_references": 120,
+      "standard_references": 0,
+      "replay": {
+        "raw_rows_added": 0,
+        "raw_duplicates_skipped": 8220,
+        "observations_added": 0,
+        "existing_observations_skipped": 1582,
+        "references_added": 0,
+        "references_activated": 0,
+        "references_without_active_ingredient": 0
+      }
+    },
+    "taichung": {
+      "input": "retained complete official source snapshot",
+      "rows": 4436,
+      "fetched_at": [
+        "2026-10-05T11:43:38.094681+00:00"
+      ],
+      "mapped_observations": 55724,
+      "daily_references": 491,
+      "standard_references": 29,
+      "replay": {
+        "raw_rows_added": 0,
+        "raw_duplicates_skipped": 4436,
+        "observations_added": 0,
+        "existing_observations_skipped": 55724,
+        "references_added": 0,
+        "references_activated": 0,
+        "references_without_active_ingredient": 0
+      }
+    }
+  },
+  "source_scope": "Read-only development snapshot: all12736 raw rows came from one2026-10-05 complete collection; observed datesOct2-5(MOA) and historical Taichung endingOct4. Local replay atOct6 uses30day freshness. This is not a successful fresh HTTP fetch or shared activation.",
+  "fresh_fetch": {
+    "sources": {
+      "taichung": {
+        "complete": false,
+        "error": "Official source request failed (URLError/TimeoutError)",
+        "records_fetched": 0,
+        "http_requests": 2
+      },
+      "moa-trade": {
+        "complete": false,
+        "error": "Official source request failed (URLError/TimeoutError)",
+        "records_fetched": 0,
+        "http_requests": 2
+      },
+      "moa-rice": {
+        "complete": false,
+        "error": "Official source request failed (URLError/TimeoutError)",
+        "records_fetched": 0,
+        "http_requests": 2
+      }
+    },
+    "successful_sources": 0,
+    "references_activated": 0
+  },
+  "recipe_review": {
+    "candidates": 15,
+    "promotable": 2,
+    "promoted_local": 2,
+    "promoted_shared": 0,
+    "quarantined": 13,
+    "new_ingredients": [
+      "dark chocolate",
+      "silken tofu"
+    ],
+    "rights": "CC BY-SA4.0; source/revision/history/changes/German origin retained; no images",
+    "restriction_review": "Known contains tags retained; dairy/soy uncertainty fails closed; no inferred diet claims",
+    "limitations": "Two desserts; mandatory chilling separate from active minutes; Chocolate Mousse source uses unheated eggs"
+  },
+  "recipe_pricing": [
+    {
+      "name": "Chocolate Mousse",
+      "estimated_additional_cost": "173.82",
+      "ingredients": [
+        {
+          "name": "cream",
+          "unit": "ml",
+          "quantity": "250.000",
+          "estimated_cost": "55.00",
+          "evidence_class": "synthetic"
+        },
+        {
+          "name": "dark chocolate",
+          "unit": "g",
+          "quantity": "200.000",
+          "estimated_cost": "100.00",
+          "evidence_class": "synthetic"
+        },
+        {
+          "name": "egg",
+          "unit": "piece",
+          "quantity": "3.000",
+          "estimated_cost": "17.22",
+          "evidence_class": "standard_unit"
+        },
+        {
+          "name": "sugar",
+          "unit": "g",
+          "quantity": "40.000",
+          "estimated_cost": "1.60",
+          "evidence_class": "synthetic"
+        },
+        {
+          "name": "water",
+          "unit": "ml",
+          "quantity": "30.000",
+          "estimated_cost": "0.00",
+          "evidence_class": "synthetic"
+        }
+      ]
+    },
+    {
+      "name": "Tofu Chocolate Mousse",
+      "estimated_additional_cost": "239.80",
+      "ingredients": [
+        {
+          "name": "dark chocolate",
+          "unit": "g",
+          "quantity": "340.000",
+          "estimated_cost": "170.00",
+          "evidence_class": "synthetic"
+        },
+        {
+          "name": "silken tofu",
+          "unit": "g",
+          "quantity": "349.000",
+          "estimated_cost": "69.80",
+          "evidence_class": "synthetic"
+        }
+      ]
+    }
+  ],
+  "api_verification": {
+    "pantry_count": 93,
+    "deterministic_repeat": true,
+    "real_recipes_recommended": 2,
+    "dairy_soy_vegan_withheld": true,
+    "external_http_during_requests": 0
+  },
+  "promotion_replay": {
+    "dry_run": false,
+    "ingredients_added": 0,
+    "synthetic_prices_added": 0,
+    "recipes_added": 0,
+    "reviewed_recipe_count": 2,
+    "quarantined_candidate_count": 13,
+    "synthetic_price_policy": "CraveWise synthetic development catalog 0.4; placeholder, not a market quote"
+  },
+  "railway": {
+    "branch": "main",
+    "auto_deploy": "enabled as observed; unchanged",
+    "start": "python -u -m app.data.price_sync --write",
+    "cron": "30 14 * * *",
+    "taiwan_time": "22:30",
+    "last_run": "2026-10-05 MOA timeout; successful source commits/prior valid prices retained",
+    "changes_for_this_milestone": 0
+  },
+  "tests": {
+    "backend": 407,
+    "ruff": "passed",
+    "flutter_analyze": "passed",
+    "flutter_tests": 136,
+    "android_safety": 91
+  },
+  "version": {
+    "source": "0.4.0+11",
+    "public_latest": "0.2.8+10",
+    "expected_after_approved_merge": "0.4.0+11",
+    "post_merge_bump": "none"
+  },
+  "schema": "0005 unchanged; no migration; no production access"
+}

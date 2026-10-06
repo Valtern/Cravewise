@@ -41,12 +41,14 @@ class MealRecommendation {
     required this.missingIngredients,
     required this.estimatedAdditionalCost,
     this.instructions = '',
+    this.attribution,
   });
 
   final int id;
   final String name;
   final String description;
   final String instructions;
+  final RecipeAttribution? attribution;
   final int prepMinutes;
   final int servings;
   final String cuisine;
@@ -107,6 +109,9 @@ class MealRecommendation {
       name: (json['name'] as String?)?.trim() ?? 'Unnamed recipe',
       description: (json['description'] as String?)?.trim() ?? '',
       instructions: (json['instructions'] as String?) ?? '',
+      attribution: json['attribution'] is Map<String, dynamic>
+          ? RecipeAttribution.fromJson(json['attribution'])
+          : null,
       prepMinutes: (json['prep_minutes'] as num?)?.toInt() ?? 0,
       servings: (json['servings'] as num?)?.toInt() ?? 1,
       cuisine: (json['cuisine'] as String?)?.trim() ?? 'Everyday',
@@ -149,12 +154,14 @@ class RecipeMissingIngredientItem {
     required this.quantity,
     required this.unit,
     required this.estimatedCost,
+    this.pricing,
   });
 
   final String name;
   final String quantity;
   final String unit;
   final String estimatedCost;
+  final PricingProvenance? pricing;
 
   String get displayName {
     if (name.isEmpty) return name;
@@ -177,6 +184,109 @@ class RecipeMissingIngredientItem {
       quantity: json['quantity']?.toString() ?? '',
       unit: (json['unit'] as String?)?.trim() ?? '',
       estimatedCost: costStr,
+      pricing: json['pricing'] is Map<String, dynamic>
+          ? PricingProvenance.fromJson(json['pricing'])
+          : null,
     );
   }
+}
+
+class RecipeAttribution {
+  const RecipeAttribution({
+    required this.source,
+    required this.pageTitle,
+    required this.sourceUrl,
+    required this.revisionId,
+    required this.revisionUrl,
+    required this.historyUrl,
+    required this.licenseName,
+    required this.licenseUrl,
+    required this.credit,
+    required this.changes,
+    this.additionalCredit = '',
+    this.additionalSourceUrl,
+  });
+
+  final String source;
+  final String pageTitle;
+  final String sourceUrl;
+  final String revisionId;
+  final String revisionUrl;
+  final String historyUrl;
+  final String licenseName;
+  final String licenseUrl;
+  final String credit;
+  final String changes;
+  final String additionalCredit;
+  final String? additionalSourceUrl;
+
+  factory RecipeAttribution.fromJson(Map<String, dynamic> json) =>
+      RecipeAttribution(
+        source: json['source'] as String? ?? '',
+        pageTitle: json['page_title'] as String? ?? '',
+        sourceUrl: json['source_url'] as String? ?? '',
+        revisionId: json['revision_id'] as String? ?? '',
+        revisionUrl: json['revision_url'] as String? ?? '',
+        historyUrl: json['history_url'] as String? ?? '',
+        licenseName: json['license_name'] as String? ?? '',
+        licenseUrl: json['license_url'] as String? ?? '',
+        credit: json['credit'] as String? ?? '',
+        changes: json['changes'] as String? ?? '',
+        additionalCredit: json['additional_credit'] as String? ?? '',
+        additionalSourceUrl: json['additional_source_url'] as String?,
+      );
+}
+
+class PricingProvenance {
+  const PricingProvenance({
+    required this.evidenceClass,
+    required this.kind,
+    this.conversion,
+  });
+
+  final String evidenceClass;
+  final String? kind;
+  final Map<String, dynamic>? conversion;
+
+  String get label => switch (evidenceClass) {
+    'direct_official' => switch (kind) {
+      'wholesale' => 'Official wholesale price',
+      'retail' => 'Official retail price',
+      _ => 'Official price',
+    },
+    'standard_unit' => 'Standard unit estimate',
+    'edible_yield' => 'Reviewed edible yield estimate',
+    'synthetic' => 'Synthetic price estimate',
+    _ => 'Price estimate',
+  };
+
+  factory PricingProvenance.fromJson(Map<String, dynamic> json) =>
+      PricingProvenance(
+        evidenceClass: json['evidence_class'] as String? ?? '',
+        kind: json['kind'] as String?,
+        conversion: json['conversion'] is Map<String, dynamic>
+            ? Map.unmodifiable(json['conversion'] as Map<String, dynamic>)
+            : null,
+      );
+}
+
+// Only the reviewed cookbook, license and official conversion sources can open.
+Uri? catalogEvidenceUri(String value) {
+  final uri = Uri.tryParse(value);
+  const hosts = {
+    'en.wikibooks.org',
+    'de.wikibooks.org',
+    'creativecommons.org',
+    'eng.moa.gov.tw',
+    'www.moa.gov.tw',
+    'data.moa.gov.tw',
+  };
+  if (uri == null ||
+      uri.scheme != 'https' ||
+      !hosts.contains(uri.host) ||
+      uri.userInfo.isNotEmpty ||
+      (uri.hasPort && uri.port != 443)) {
+    return null;
+  }
+  return uri;
 }

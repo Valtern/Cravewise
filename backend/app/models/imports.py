@@ -34,6 +34,7 @@ class ImportedRecipe(Base):
     recipe_id: Mapped[int | None] = mapped_column(
         ForeignKey("recipes.id", ondelete="SET NULL"), unique=True
     )
+    recipe: Mapped["Recipe | None"] = relationship(back_populates="import_record")
 
 
 class PriceObservation(Base):
@@ -107,4 +108,4 @@ class DailyPriceReference(Base):
 
 
 if TYPE_CHECKING:
-    from app.models.catalog import IngredientPrice
+    from app.models.catalog import IngredientPrice, Recipe

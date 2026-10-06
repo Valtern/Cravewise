@@ -30,7 +30,7 @@ dev = [
 include = ["app*"]
 
 [tool.setuptools.package-data]
-"app.data" = ["fixtures/*.json"]
+"app.data" = ["fixtures/*.json", "*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

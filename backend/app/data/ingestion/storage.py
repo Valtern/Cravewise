@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS
 from app.core.pricing import STALE_DAYS
+from app.core.recipe_rights import recipe_credit
 from app.data.ingestion.mappings import CANONICAL
 from app.data.ingestion.parsers import Batch
 from app.models import (
@@ -89,6 +90,7 @@ class RecipeReview(BaseModel):
     restrictions_reviewed: bool
     rights_reviewed: bool
     rights_review_note: str = Field(default="", max_length=2000)
+    uncertain_restrictions: list[str] = Field(default_factory=list)
 
 
 class Promotion(BaseModel):
@@ -129,6 +131,8 @@ def promote(
                 raise ValueError(
                     "Wikibooks requires a recorded license/attribution/share-alike review"
                 )
+            if row.source == "wikibooks" and not recipe_credit(row.data)["license_url"]:
+                raise ValueError("Reviewed Wikibooks license URL required for distributed text")
             known_tags = RESTRICTION_TAGS | {"vegetarian", "vegan"}
             if not set(review.tags) <= known_tags or len(set(review.tags)) != len(review.tags):
                 raise ValueError("Invalid reviewed tags")
@@ -139,12 +143,26 @@ def promote(
             }
             if not contains <= set(review.tags):
                 raise ValueError("Review cannot remove curated contains-* classifications")
+            uncertainty = {
+                restriction
+                for item in row.data["ingredients"]
+                for restriction in CANONICAL[item["canonical"]].get("uncertain_restrictions", [])
+            }
+            valid_uncertainty = {tag.removeprefix("contains-") for tag in RESTRICTION_TAGS}
+            if (
+                not set(review.uncertain_restrictions) <= valid_uncertainty
+                or len(set(review.uncertain_restrictions)) != len(review.uncertain_restrictions)
+                or not uncertainty <= set(review.uncertain_restrictions)
+            ):
+                raise ValueError("Review must retain known ingredient restriction uncertainty")
             if "vegetarian" in review.tags or "vegan" in review.tags:
                 forbidden = ANIMAL_TAGS | (
                     {"contains-dairy", "contains-egg"} if "vegan" in review.tags else set()
                 )
                 if forbidden & set(review.tags):
                     raise ValueError("Diet review contradicts ingredients")
+                if {f"contains-{r}" for r in review.uncertain_restrictions} & forbidden:
+                    raise ValueError("Diet review has unresolved ingredient composition")
             quantities = {}
             for item in row.data["ingredients"]:
                 key = (item["canonical"], item["unit"])
@@ -188,9 +206,31 @@ def promote(
         return ingredients[name]
 
     for row, review, quantities in recipe_plan:
+        instructions = row.data["instructions"]
+        if row.source == "wikibooks":
+            credit = recipe_credit(row.data)
+            instructions += (
+                "\n\nAdapted from Wikibooks contributors: "
+                + row.data.get("revision_url", row.source_url)
+                + "\nLicense: "
+                + credit["license_url"]
+                + "\nChanges: "
+                + credit["changes"]
+            )
+            for extra in row.data["license"].get("additional_attribution", []):
+                instructions += "\n" + extra["credit"] + " " + extra["url"]
+            if review.uncertain_restrictions:
+                instructions += (
+                    "\nIngredient composition varies; this recipe is withheld for declared "
+                    + ", ".join(review.uncertain_restrictions)
+                    + " restrictions."
+                )
         recipe = Recipe(
             name=row.data["name"],
-            instructions=row.data["instructions"],
+            description=(
+                row.data.get("preparation_note") or row.data.get("timing_review", {}).get("note")
+            ),
+            instructions=instructions,
             prep_minutes=review.prep_minutes,
             servings=review.servings,
             source=f"{row.source} / {row.external_id} / {row.source_url}",

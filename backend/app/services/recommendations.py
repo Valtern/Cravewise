@@ -11,7 +11,7 @@ from app.core.pricing import STALE_DAYS
 from app.models import IngredientPrice, Recipe, RecipeIngredient
 from app.repositories.recipes import list_recipe_candidates
 from app.schemas.constraints import MealSearchConstraints
-from app.schemas.recipes import RecipeSummary
+from app.schemas.recipes import recipe_summary
 from app.schemas.recommendations import (
     IngredientRequirement,
     MissingIngredient,
@@ -32,10 +32,21 @@ def price_basis(price: IngredientPrice) -> str:
     return "official_observation" if price.observation else "legacy_fallback"
 
 
+def price_evidence(price: IngredientPrice) -> str:
+    if price.daily_reference:
+        conversion = price.daily_reference.data.get("conversion")
+        return conversion["evidence_class"] if conversion else "direct_official"
+    return "direct_official" if price.observation else "synthetic"
+
+
 def reference_price(
     item: RecipeIngredient, currency: str, *, now: datetime | None = None
 ) -> IngredientPrice | None:
-    """Retail, then wholesale, then legacy; newest compatible reference within each."""
+    """Direct evidence, then standard conversion, then yield estimate, then fallback.
+
+    Within an evidence class, prefer retail over wholesale, then newest/fingerprint.
+    Thus direct wholesale beats a retail proxy; compatible freshness still applies.
+    """
     today = ((now or datetime.now(UTC)).astimezone(UTC) + timedelta(hours=8)).date()
     usable = [
         price
@@ -46,17 +57,18 @@ def reference_price(
         and price.quantity > 0
         and price.estimated_price.is_finite()
         and price.estimated_price >= 0
+        and (price.daily_reference is None or price.daily_reference.is_current)
         and (
-            price.daily_reference is None
-            or (
-                price.daily_reference.is_current
-                and 0 <= (today - price.observed_at.date()).days <= STALE_DAYS
-            )
+            (price.daily_reference is None and price.observation is None)
+            or 0 <= (today - price.observed_at.date()).days <= STALE_DAYS
         )
     ]
     return max(
         usable,
         key=lambda price: (
+            {"direct_official": 3, "standard_unit": 2, "edible_yield": 1, "synthetic": 0}[
+                price_evidence(price)
+            ],
             {"retail": 2, "wholesale": 1}.get(
                 price.daily_reference.kind
                 if price.daily_reference
@@ -81,6 +93,13 @@ def reference_price(
 
 def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recommendation | None:
     tags = {tag.name for tag in recipe.tags}
+    uncertain = (
+        set(recipe.import_record.data.get("curation", {}).get("uncertain_restrictions", []))
+        if recipe.import_record
+        else set()
+    )
+    if uncertain & set(constraints.restrictions + constraints.excluded_ingredients):
+        return None
     excluded = set(constraints.excluded_ingredients)
     blocked_tags = {
         f"contains-{name}" for name in [*constraints.restrictions, *excluded]
@@ -134,6 +153,10 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
                     reference_quantity=price.quantity,
                     reference_unit=price.unit,
                     reference_price=price.estimated_price,
+                    evidence_class=price_evidence(price),
+                    conversion=price.daily_reference.data.get("conversion")
+                    if price.daily_reference
+                    else None,
                 ),
             )
         )
@@ -141,7 +164,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
     if total > constraints.budget:
         return None
     return Recommendation(
-        **RecipeSummary.model_validate(recipe).model_dump(),
+        **recipe_summary(recipe).model_dump(),
         instructions=recipe.instructions,
         tags=sorted(tags),
         covered_ingredients=covered,
