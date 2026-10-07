@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.core.config import get_settings
 from app.core.database import engine_for_url
+from app.core.modeled_prices import MODEL_SOURCE, usable_model
 from app.core.pricing import STALE_DAYS
 from app.data.ingestion.cli import fetch_json, fetch_price_source
 from app.data.ingestion.mappings import CANONICAL
@@ -301,7 +302,9 @@ def save_source(
                     DailyPriceReference.fingerprint.in_([r["fingerprint"] for r in references]),
                 ),
             )
-            .options(joinedload(DailyPriceReference.price_record))
+            .options(
+                joinedload(DailyPriceReference.price_record).joinedload(IngredientPrice.ingredient)
+            )
         )
     )
     by_hash = {r.fingerprint: r for r in old_refs}
@@ -450,7 +453,12 @@ def pricing_coverage(session: Session, now: datetime, *, pantry: bool = False) -
             .where(DailyPriceReference.is_current.is_(False))
         ),
         "stale_or_future_current_references": sum(
-            not 0 <= (today - r.price_record.observed_at.date()).days <= STALE_DAYS for r in current
+            (
+                not usable_model(r.price_record, today)
+                if r.source == MODEL_SOURCE
+                else not 0 <= (today - r.price_record.observed_at.date()).days <= STALE_DAYS
+            )
+            for r in current
         ),
         "incompatible_official_units": sorted(
             {
