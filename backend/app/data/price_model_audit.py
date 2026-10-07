@@ -57,7 +57,11 @@ def audit():
             )
 
     def counts(scope, prices):
-        return dict(Counter(prices.get(pair, {}).get("evidence", "unpriced") for pair in scope))
+        return dict(
+            sorted(
+                Counter(prices.get(pair, {}).get("evidence", "unpriced") for pair in scope).items()
+            )
+        )
 
     def cost(recipe, prices, pantry):
         total = Decimal(0)
@@ -102,6 +106,50 @@ def audit():
     b = [r["after"]["fixed_partial_pantry_cost"] for r in recipes]
     assert None not in a and None not in b
     differences = [y - x for x, y in zip(a, b, strict=True)]
+    # A single realistic pantry profile also permits meaningful ranking comparison.
+    common_pantry = {
+        "salt",
+        "sugar",
+        "butter",
+        "egg",
+        "water",
+        "plain flour",
+        "black pepper",
+        "cooking oil",
+        "milk",
+        "olive oil",
+        "baking powder",
+        "brown sugar",
+    }
+    profile = {}
+    for stage, prices in [("before", before), ("after", after)]:
+        totals = {r["id"]: cost(r, prices, common_pantry) for r in catalog["recipes"]}
+        ranked = sorted(
+            [r for r in catalog["recipes"] if totals[r["id"]] is not None],
+            key=lambda r: (
+                totals[r["id"]],
+                sum(
+                    not i["optional"] and i["canonical"] not in common_pantry
+                    for i in r["ingredients"]
+                ),
+                r["name"].lower(),
+                r["id"],
+            ),
+        )
+        profile[stage] = dict(
+            priceable=len(ranked),
+            budget_feasible={
+                str(budget): sum(v is not None and v <= budget for v in totals.values())
+                for budget in [20, 50, 100, 200]
+            },
+            ranked_ids=[r["id"] for r in ranked],
+        )
+    old_rank = {id: i for i, id in enumerate(profile["before"]["ranked_ids"])}
+    new_rank = {id: i for i, id in enumerate(profile["after"]["ranked_ids"])}
+    profile["changed_common_rank_positions"] = sum(
+        old_rank[id] != new_rank[id] for id in old_rank.keys() & new_rank.keys()
+    )
+    profile["available_ingredients"] = sorted(common_pantry)
     nearest = sorted(
         recipes,
         key=lambda r: (
@@ -167,6 +215,7 @@ def audit():
             str(budget): dict(before=sum(x <= budget for x in a), after=sum(x <= budget for x in b))
             for budget in [20, 50, 100, 200]
         },
+        common_pantry_profile=profile,
         nearest_to_complete=nearest,
         recipes=recipes,
         phase1_readiness=(

@@ -127,6 +127,15 @@ mean change −7.83, range −250…+125. Budget feasibility at 20/50/100/200 be
 diagnostic catalog rankings, not claimed semantic relevance improvements. All costs
 are independently checked against exact Fraction ceilings.
 
+A separate **single common pantry profile** contains the twelve most frequent
+ingredients: salt, sugar, butter, egg, water, plain flour, black pepper, cooking oil,
+milk, olive oil, baking powder and brown sugar. Priceable recipes increase 19→23;
+budget feasibility at 20/50/100/200 is 10→11 / 13→14 / 13→18 / 18→21. Nine shared
+recipe rank positions change. This profile permits a meaningful comparison of costs
+under the same pantry, rather than the recipe-specific diagnostic pantries above.
+Deployed API counts and the complete ranking match this profile at all four budgets;
+every returned ingredient line and total also passes independent exact ceilings.
+
 Nearest zero-fallback recipes include Swiss Meringue (zero quantity blockers),
 Microwaved Scrambled Egg, Sauerkraut I and Scribbled Eggs (one each), then Crêpes II
 and Fried Plantains (two each). [The audit](price-model-audit.json) includes all 212
@@ -163,8 +172,19 @@ creates immutable model rows and archives only its own replaced/removed dimensio
 Repeats add zero records; replaying archived inputs cannot roll back a newer version.
 No nightly retraining or automatic model regeneration is added. Review/refresh frozen
 inputs before the 90-day horizon; source-only measures need a separate curation milestone.
-Production price data remains untouched. Shared activation/deployment receipts are
-recorded separately after verification; offline counts above are projected until then.
+Production price data remains untouched. Controlled development activation added
+115 immutable model references; replay added zero. The selected development coverage
+matches the simulation above. Digests prove that 69,657 observations, 16,287 raw
+source rows and 941 official references are unchanged. The compatible development
+API deployment `acc8bd16-e594-4e4f-b0b7-9e561f81334f` runs `ad9e7d3`; repeated
+empty-pantry recommendations match, return eight feasible recipes and pass exact
+Fraction ceiling checks on every line and total. See the
+[development activation receipt](price-model-development.json).
+
+The required Word history received one concise development entry. All 39 previous
+pages are pixel-identical; appended pages 40–41 were rendered and visually reviewed.
+This entry records activation and the later authorized merge/release plan. The
+existing automatic release workflow targets 0.5.3+14 after successful main CI.
 
 Verification: 490 backend tests, Ruff check/format (96 files), 140 Flutter tests,
 Flutter analyze, 91 Android release safety checks. Checksum inversion makes three
