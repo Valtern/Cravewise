@@ -2489,7 +2489,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipesummary|\n| Category = Potato recipes\n| Servings = 4\n| Time = Prep: 20 minutes<br/> Cooking: 50 minutes\n| Rating = \n| Difficulty = 2\n| Image = [[Image:Pommes Anna.jpg|300px]]\n}}\n\n{{recipe}} | [[Cookbook:Cuisine of France|Cuisine of France]] | [[Cookbook:Side dishes|Side dishes]]\n\n'''Potatoes Anna''' (or ''pommes Anna'') is a classic French dish of sliced, layered potatoes cooked in a very large amount of melted butter. It can be eaten hot or cold.\n\n==Ingredients==\n* 4 [[cookbook:potato|potato]]es, optionally peeled\n* 100 [[Cookbook:Gram|g]] [[cookbook:butter|butter]]\n\n==Equipment==\n* [[Cookbook:Oven|Oven]]\n* 23 cm round [[Cookbook:Pie and Tart Pans|pie tin]]\n\n==Procedure==\n# Preheat the [[Cookbook:Oven|oven]] to 250 °C.\n# Melt the butter.\n# [[Cookbook:Slicing|Slice]] the potatoes thinly. Press slices against [[Cookbook:Paper Towel|absorbent paper]] to dry.\n# [[Cookbook:Brush|Brush]] the tin with melted butter. Layer the potato slices into the tin, brushing each layer with butter and ending with butter on the top.\n# Cover and [[Cookbook:Baking|bake]] in the oven for 20 minutes. Uncover and cook for a further 30 minutes.\n\n[[Category:Side dish recipes]]\n[[Category:Recipes using potato]]\n[[Category:French recipes]]\n[[Category:Baked recipes]]\n[[Category:Recipes with metric units]]\n[[Category:Recipes using butter]]",
-        "preparation_note": "Source yield: 4. Source timing: Prep: 20 minutes<br/> Cooking: 50 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 4. Source timing: Prep: 20 minutes; Cooking: 50 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -2500,7 +2500,7 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "d64888636a1fcd1879b24f7287988c420dd083145b9a8e41d37144d05fba360c",
+        "content_hash": "971cf26b952d139fcc5e82a92ce9791d5e9befbd082b847568218955cd80706c",
         "source_summary": {
           "servings": "4",
           "time": "Prep: 20 minutes<br/> Cooking: 50 minutes"
@@ -2515,7 +2515,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "150880",
-        "content_hash": "d64888636a1fcd1879b24f7287988c420dd083145b9a8e41d37144d05fba360c",
+        "content_hash": "971cf26b952d139fcc5e82a92ce9791d5e9befbd082b847568218955cd80706c",
         "servings": 4,
         "prep_minutes": null,
         "tags": [
@@ -3143,7 +3143,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipesummary|category=Cake recipes|servings=10|time=Prep: 20 minutes<br/>Baking: 60 minutes|difficulty=3|image=[[Image:GingerbreadCake.jpg|300px]]\n}}\n\n{{recipe}} | [[Cookbook:Dessert|Dessert]]\n\nThis recipe produces a soft '''gingerbread''' cake, not gingerbread cookies. Gingerbread is a type of spice cake. '''Parkin''', a variation traditionally eaten in [[Cookbook:Cuisine of the United Kingdom|England]] around Bonfire Night, is partially [[Cookbook:Oats|oat]]-based.\n\n==Ingredients==\n* 110 [[Cookbook:Gram|g]] (4 [[Cookbook:Ounce|oz]]) [[Cookbook:Butter|butter]]\n* 110 g (4 oz) [[Cookbook:Brown Sugar|brown sugar]]\n* 220 g (8 oz) [[Cookbook:Golden Syrup|golden syrup]]\n* 220 g (8 oz) [[Cookbook:All-purpose flour|all-purpose flour]]\n* 5 [[Cookbook:Milliliter|ml]] (1 [[Cookbook:Teaspoon|level teaspoon]]) [[Cookbook:Baking Powder|baking powder]]\n* 5 ml (1 level teaspoon) [[Cookbook:Mixed Spice|mixed spice]]\n* 10 ml (2 level teaspoon) ground [[Cookbook:Ginger|ginger]]\n* 2 [[Cookbook:Egg|eggs]]\n* 120 ml (4 [[Cookbook:Fluid Ounce|fluid oz]]) [[Cookbook:Milk|milk]]\n\n==Procedure==\n#Put the butter, sugar, and syrup in a [[Cookbook:Saucepan|saucepan]]. Heat gently until the butter melts.\n#Place the dry ingredients in a bowl. Pour the melted butter mixture into the bowl, and [[Cookbook:Beating|beat]] thoroughly.\n#Warm the milk in a saucepan (so it will dissolve the syrup).\n#Add the milk to the bowl, and beat thoroughly.\n#Beat the eggs, and then stir them in to the mixture.\n#Pour the mixture into an 8-[[Cookbook:Inch|inch]] (20 [[Cookbook:Centimetre (cm)|cm]]) greased square [[Cookbook:Cake Pan|cake tin]].\n#Bake at [[Cookbook:Oven_temperatures|170°C (325°F)]] for 1 hour.\n#Cool in the tin for 15 minutes, then remove.\n#Leave at least 1 day before cutting into squares. Serve.\n\n==Notes, tips, and variations==\n\n*To make parkin, replace half of the flour by weight with 110 g (4 oz) coarse oat flour.\n\n[[Category:Recipes for dessert]]\n[[Category:Recipes for cake]]\n[[Category:Recipes using ground ginger]]\n[[Category:Baking recipes]]\n[[Category:Recipes with metric units]]\n[[Category:Recipes using butter]]\n[[Category:Recipes using egg]]\n[[Category:Recipes using baking powder]]\n[[Category:Recipes using brown sugar]]\n[[Category:Recipes using all-purpose flour]]\n[[Category:Recipes using golden syrup]]\n[[Category:Recipes using cow milk]]",
-        "preparation_note": "Source yield: 10. Source timing: Prep: 20 minutes<br/>Baking: 60 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 10. Source timing: Prep: 20 minutes; Baking: 60 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -3154,7 +3154,7 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "ed38396739bfefff9fb5875188c9dc36986899d783981166015dce7755bdb829",
+        "content_hash": "7d0ca566dae6321e95d5e980042d2cadea4a7ddf3809810696a4e55de08f4ea0",
         "source_summary": {
           "servings": "10",
           "time": "Prep: 20 minutes<br/>Baking: 60 minutes"
@@ -3169,7 +3169,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "6973",
-        "content_hash": "ed38396739bfefff9fb5875188c9dc36986899d783981166015dce7755bdb829",
+        "content_hash": "7d0ca566dae6321e95d5e980042d2cadea4a7ddf3809810696a4e55de08f4ea0",
         "servings": null,
         "prep_minutes": null,
         "tags": [
@@ -5223,7 +5223,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipesummary|category=Recipes for dessert|yield=1.5 quarts|time=Prep: 30 seconds<br>Cooking: > 3 hours|difficulty=1|\n}}\n\n{{recipe}}<br />\n\n== Ingredients ==\n* 2 [[Cookbook:Cup|cups]] (480 [[Cookbook:Milliliter|ml]]) [[Cookbook:Half and Half|half-and-half]]\n* 2 cups (480 ml) [[Cookbook:Cream|whipping cream]]\n* 1 cup (240 ml) [[Cookbook:White Sugar|white sugar]]\n* 2 [[Cookbook:Teaspoon|teaspoons]] [[Cookbook:Vanilla|vanilla]] extract\n\n== Procedure ==\n# Combine all ingredients in an [[Cookbook:Ice Cream Machine|ice cream machine]].\n# Run the machine according to the manufacturer's directions.\n# Transfer ice cream to a container, and freeze for a few hours until solid.\n\n[[Category:Recipes for ice cream|{{PAGENAME}}]]\n[[Category:Recipes_with_metric_units|Metric Recipes]]\n[[Category:Recipes for dessert]]\n[[Category:Recipes for frozen desserts]]\n[[Category:Recipes using white sugar]]\n[[Category:Recipes using whipping cream]]\n[[Category:Recipes using half and half]]",
-        "preparation_note": "Source yield: 1.5 quarts. Source timing: Prep: 30 seconds<br>Cooking: > 3 hours. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 1.5 quarts. Source timing: Prep: 30 seconds; Cooking: > 3 hours. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -5234,7 +5234,7 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "7e9f93b92620e391a08a89007db3fa04f020c13b82b2db155d25055eed0c18b5",
+        "content_hash": "be82092fba87cf568bd7529aec58f2ffa6598bbef214a4c9caa30790324ce030",
         "source_summary": {
           "yield": "1.5 quarts",
           "time": "Prep: 30 seconds<br>Cooking: > 3 hours"
@@ -5249,7 +5249,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "95584",
-        "content_hash": "7e9f93b92620e391a08a89007db3fa04f020c13b82b2db155d25055eed0c18b5",
+        "content_hash": "be82092fba87cf568bd7529aec58f2ffa6598bbef214a4c9caa30790324ce030",
         "servings": null,
         "prep_minutes": null,
         "tags": [
@@ -8869,7 +8869,7 @@
         ],
         "issues": [],
         "original_wikitext": "__NOTOC__\n{{recipesummary|category=Fermented recipes||time=prep: 45 minutes<br/>Fermentation: at least 1 week|difficulty=2}}\n\n{{recipe}} | [[:Category:Fermented food recipes|Fermented food recipes]] | [[Cookbook:European cuisines|Europe]] | [[Cookbook:Cuisine of Germany|Cuisine of Germany]] | [[Cookbook:Midwestern cuisine|Midwestern U.S. cuisine]] | [[Cookbook:Vegetarian cuisine|Vegetarian Cuisine]]\n\n'''Sauerkraut''' is a traditional [[Cookbook:Fermentation|fermented]] vegetable food made from cabbage. This basic recipe produces a tangy sauerkraut with live bacteria. No cooking is required.\n\n== Ingredients ==\n* 1 large (2.5&nbsp;[[Cookbook:Kg|kg]] / 5 [[Cookbook:Pound|lb]]) fresh [[Cookbook:Cabbage|cabbage]]\n* 2–3 [[Cookbook:Tablespoon|tablespoons]] non-iodised [[Cookbook:Salt|salt]]\n\n== Procedure ==\n# Clean and dry a large (3 litres) preserves jar or crock, [[Cookbook:Cutting Board|chopping board]], and large bowls if needed.\n# Quarter the cabbage and remove the core.\n# [[Cookbook:Slicing|Slice]] the cabbage finely or thickly, as you prefer.\n# If desired, bruise the sliced cabbage by beating with a [[Cookbook:Rolling Pin|rolling pin]] or [[Cookbook:Mortar and Pestle|mortar and pestle]].\n# Layer the cabbage in the jar or crock, sprinkling salt in between the layers.\n# Pack tightly into the jar, leaving 1&nbsp;cm space at the top; don't seal the jar yet.\n# Juice should rise to top of jar as you tightly pack the cabbage in; if not, add a little chlorine-free [[Cookbook:Water|water]].\n# Cover the jar with a clean cloth or [[Cookbook:Plastic Wrap|cling-wrap]]. Set the jar in a bowl or on a plate, so that any juice that might overflow will be collected and won't make a mess. Don't seal the jar while it is fermenting, as it will build up gas pressure and might break the jar. \n# Every morning and evening, insert a narrow long object into the jar to let the air out, then collect the juice from the plate and re-add it to the jar. Ensure the temperature is kept constant during the fermentation—otherwise the fermentation may not proceed correctly, and the wrong bacteria may grow. If you don't heat your kitchen in winter then you will need to store the jar in your bedroom or another area with a steadier temperature throughout day and night.\n#The sauerkraut will be fermented in three days to about a week. Wipe any excess liquid from around the jar, and put the lid on tightly before moving it to a cool place (e.g. the refrigerator) to mature. It is ready to eat after the first week, but it will improve with age as the bacteria slowly consume the more complex sugars in the cabbage.\n\n== Notes, tips, and variations ==\n*The salt used should be non-iodised, since iodine can slightly inhibit the fermentation. Use what you've got, but best results will be obtained without the iodine.\n*Add other vegetables, fruits, or spices such as [[Cookbook:Juniper Berry|juniper berries]], cored and sliced [[Cookbook:Apple|apple]], diced [[Cookbook:Pineapple|pineapple]], [[Cookbook:Onion|onion]], [[Cookbook:Chili Powder|chili]], or [[Cookbook:Grater|grated]] [[Cookbook:Carrot|carrot]].\n*The cabbage can be quickly sliced to a regular thickness by using a [[Cookbook:Mandoline|mandoline]].\n\n==See also==\n*[[Cookbook:Kimchi|Kimchi]]\n\n[[Category:Fermented recipes]]\n[[Category:Vegan recipes]]\n[[Category:Recipes with metric units]]\n[[Category:Inexpensive recipes]]\n[[Category:German recipes]]\n[[Category:Midwestern U.S. recipes]]\n[[Category:Vegetarian recipes]]\n[[Category:Recipes using cabbage]]",
-        "preparation_note": "Source yield: not specified. Source timing: prep: 45 minutes<br/>Fermentation: at least 1 week. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: not specified. Source timing: prep: 45 minutes; Fermentation: at least 1 week. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -8880,7 +8880,7 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "040e9940c797f0b062d2ac48ded4641808daae25e8c19200db021b5e7a910830",
+        "content_hash": "259ba181890911014b007a1d0762c3754ac317b8da64a388570d7d32457e6d79",
         "source_summary": {
           "time": "prep: 45 minutes<br/>Fermentation: at least 1 week"
         },
@@ -8894,7 +8894,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "98431",
-        "content_hash": "040e9940c797f0b062d2ac48ded4641808daae25e8c19200db021b5e7a910830",
+        "content_hash": "259ba181890911014b007a1d0762c3754ac317b8da64a388570d7d32457e6d79",
         "servings": null,
         "prep_minutes": null,
         "tags": [
@@ -11742,7 +11742,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipesummary|category=Pancake recipes| Yield = 8 ea. {{convert|4|in|cm|adj=on}} pancakes|time=Prep: 10 minutes<br/>Cooking: 5 minutes per skillet of pancakes|difficulty=2}}\n{{recipe}} | [[Cookbook:Cuisine of the United States|American cuisine]] | [[Cookbook:Breakfast Recipes|Breakfast Cuisine]] | [[Cookbook:Vegetarian cuisine|Vegetarian Cuisine]] \n\n==Ingredients== \n\n* 1 [[Cookbook:Cup|cup]] (150 [[Cookbook:Gram|g]] / 5.3 [[Cookbook:Ounce|oz]]) bleached [[Cookbook:All-purpose flour|all-purpose flour]]\n* 2 [[Cookbook:Teaspoon|teaspoons]] granulated [[Cookbook:Sugar|sugar]]\n* ½ teaspoon [[Cookbook:Salt|salt]]\n* ½ teaspoon [[Cookbook:Baking Powder|baking powder]]\n* ¼ teaspoon [[Cookbook:Baking Soda|baking soda]]\n* ¾ cup (180 [[Cookbook:Milliliter|ml]] / 6.1 oz) [[Cookbook:Buttermilk|buttermilk]]\n* ¼ cup (60 ml / 2 oz) [[Cookbook:Milk|milk]]\n* 1 [[Cookbook:Egg|egg]]\n* 2 [[Cookbook:Tablespoon|tablespoons]] unsalted [[Cookbook:Butter|butter]], melted\n* 1 teaspoon [[Cookbook:Almond|almond]] extract\n* [[Cookbook:Vegetable oil|Vegetable oil]] for brushing [[Cookbook:Griddle|griddle]]\n\n==Procedure==\n\n# Heat a large non-stick [[Cookbook:Skillet|skillet]] or [[Cookbook:Griddle|griddle]] over low heat while preparing ingredients.\n# Mix flour, sugar, salt, baking powder, and baking soda in medium bowl.\n# [[Cookbook:Microwave Oven|Microwave]] buttermilk and milk in a 2-cup Pyrex measuring cup to room temperature, 20 to 30 seconds.\n# [[Cookbook:Whisk|Whisk]] in egg, butter, and almond extract.\n# Add wet ingredients to dry ingredients and whisk until just mixed.\n# Return batter to measuring cup, stirring in a teaspoon or two of [[Cookbook:Water|water]], if necessary, to make a thick, but pourable batter.\n# Increase heat to medium and generously [[Cookbook:Brush|brush]] skillet or griddle with oil.\n# When oil starts to spider, but before it starts to smoke, pour batter, about ¼ cup (60 ml) at a time.\n# Work in batches, if necessary, to avoid overcrowding.\n# When pancake bottoms are golden brown and tops start to bubble, 2 to 3 minutes, flip pancakes.\n# Cook until pancakes are golden brown on remaining side.\n# Repeat, brushing skillet or griddle with oil.\n# Serve hot.\n\n==Notes, tips, and variations==\n\n* Use all-purpose flour (which is softer than unbleached), not unbleached flour to make a tender pancake.\n* If using salted butter, reduce salt to ¼ teaspoon.\n* You can substitute a tablespoon of lemon juice or vinegar in milk for the buttermilk.\n* Pancake batter should pour, not glug. On the other hand, runny batter makes thin, oddly shaped pancakes that frequently collide on the griddle. Stir in a touch more flour into thin batter. For batter that's too thick, whisk in water, a teaspoon at a time.\n* The temperature of the pan or griddle is important: too hot and the pancakes are dark and raw; too cool and they're blond and hard. For tender, golden brown pancakes, heat the pan or griddle on low while you make the batter. Then increase the heat to medium and generously brush the pan or griddle with oil. It's ready when the oil starts to shimmer and, in any skillet or griddle other than non-stick, sends out tendrils that resemble and octopus or spider. But if the pan starts to smoke, set it down off the burner until the smoking subsides and the oil cools a bit.\n* This recipe easily doubles for a crowd.\n\n[[Category:Inexpensive recipes]]\n[[Category:North American recipes]]\n[[Category:Camping recipes]]\n[[Category:Breakfast recipes]]\n[[Category:Recipes for pancakes]]\n[[Category:Vegetarian recipes]]\n[[Category:Recipes using almond]]\n[[Category:Recipes using egg]]\n[[Category:Recipes using cow milk]]\n[[Category:Recipes using butter]]\n[[Category:Recipes using almond extract]]\n[[Category:Recipes using baking powder]]\n[[Category:Recipes using baking soda]]\n[[Category:Recipes using granulated sugar]]\n[[Category:Recipes using buttermilk]]\n[[Category:Recipes using all-purpose flour]]\n[[Category:Recipes using vegetable oil]]",
-        "preparation_note": "Source yield: 8 ea. {{convert. Source timing: Prep: 10 minutes<br/>Cooking: 5 minutes per skillet of pancakes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 8 ea. 4 in pancakes. Source timing: Prep: 10 minutes; Cooking: 5 minutes per skillet of pancakes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -11753,9 +11753,9 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "cc4418d6b449356dd6b6da18f1f7af05f0ef89efe6241f6df1dde881da7c1179",
+        "content_hash": "b5c1a67ea805af7eddfcdcf0eaa1c259a021fc691bb3131bfa34062f28d82161",
         "source_summary": {
-          "yield": "8 ea. {{convert",
+          "yield": "8 ea. {{convert|4|in|cm|adj=on}} pancakes",
           "time": "Prep: 10 minutes<br/>Cooking: 5 minutes per skillet of pancakes"
         },
         "discussion_review": {
@@ -11768,7 +11768,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "112827",
-        "content_hash": "cc4418d6b449356dd6b6da18f1f7af05f0ef89efe6241f6df1dde881da7c1179",
+        "content_hash": "b5c1a67ea805af7eddfcdcf0eaa1c259a021fc691bb3131bfa34062f28d82161",
         "servings": null,
         "prep_minutes": null,
         "tags": [
@@ -12673,7 +12673,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipesummary\n| category = Pancake recipes\n| Yield = 8 ea. {{convert|4|in|cm|adj=on}} pancakes\n| time = Prep: 10 minutes<br/>Cooking: 5 minutes per skillet\n| difficulty = 2\n}}{{Recipe}}\n\n== Ingredients ==\n* 1 [[Cookbook:Cup|cup]] (140 [[Cookbook:Gram|g]] / 4.9 [[Cookbook:Ounce|oz]]) [[Cookbook:All-purpose flour|all-purpose bleached flour]]\n* 2 [[Cookbook:Teaspoon|teaspoons]] white granulated [[Cookbook:Sugar|sugar]]\n* ½ teaspoon [[Cookbook:Salt|salt]]\n* ½ teaspoon [[Cookbook:Baking Powder|baking powder]]\n* ¼ teaspoon [[Cookbook:Baking Soda|baking soda]]\n* ¾ cup (185 [[Cookbook:Milliliter|ml]] / 6.3 oz) [[Cookbook:Buttermilk|buttermilk]]\n* ¼ cup (60 ml / 2 oz) [[Cookbook:Milk|milk]]\n* 1 standard (50 g) [[Cookbook:Egg|egg]]\n* 2 [[Cookbook:Tablespoon|tablespoons]] unsalted [[Cookbook:Butter|butter]], melted\n* 1 teaspoon [[Cookbook:Vanilla|vanilla extract]]\n* [[Cookbook:Vegetable oil|vegetable oil]] for brushing [[Cookbook:Griddle|griddle]]\n* 8 tablespoons miniature [[Cookbook:Chocolate Chips|chocolate chips]]\n\n== Procedure ==\n# Heat a large non-stick [[Cookbook:Skillet|skillet]] or griddle over low heat while preparing ingredients.\n# Mix flour, sugar, salt, baking powder, and baking soda in medium bowl.\n# [[Cookbook:Microwave Oven|Microwave]] buttermilk and milk in a 2-[[Cookbook:Cup|cup]] glass measuring cup until room temperature (20 to 30 seconds).\n# [[Cookbook:Whisk|Whisk]] in egg, butter, and vanilla.\n# Add wet ingredients to dry ingredients and whisk until just mixed.\n# Return [[Cookbook:Batter|batter]] to measuring cup, stirring in a teaspoon or two of [[Cookbook:Water|water]], if necessary, to make a thick but pourable batter.\n# Increase heat to medium and generously brush skillet or griddle with oil.\n# When oil starts to spider, but before it starts to smoke, pour in batter, about ¼ cup at a time, to make pancakes. Work in batches, if necessary, to avoid overcrowding.\n# Sprinkle 1 tablespoon miniature chocolate chips on uncooked side of each pancake as it cooks.\n# When pancake bottoms are golden brown and tops start to bubble (2 to 3 minutes), flip pancakes.\n# Cook until pancakes are golden brown on remaining side.\n# Repeat, brushing skillet or griddle with oil.\n# Serve hot.\n\n[[Category:Recipes for pancakes]]\n[[Category:Recipes using chocolate]]\n[[Category:Recipes using baking powder]]\n[[Category:Recipes using baking soda]]\n[[Category:Recipes using granulated sugar]]\n[[Category:Recipes using butter]]\n[[Category:Recipes using buttermilk]]\n[[Category:Recipes using egg]]\n[[Category:Recipes using all-purpose flour]]\n[[Category:Recipes using vegetable oil]]\n[[Category:Recipes using cow milk]]",
-        "preparation_note": "Source yield: 8 ea. {{convert. Source timing: Prep: 10 minutes<br/>Cooking: 5 minutes per skillet. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 8 ea. 4 in pancakes. Source timing: Prep: 10 minutes; Cooking: 5 minutes per skillet. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -12684,9 +12684,9 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "f4ce873b308d0e796920634036042bfb9d5ba9933291b9da9753665a1aab33f3",
+        "content_hash": "466c1e6ea8805d99506084665abecd8cf2a69c9164dcd0fda2da2d8985dd593b",
         "source_summary": {
-          "yield": "8 ea. {{convert",
+          "yield": "8 ea. {{convert|4|in|cm|adj=on}} pancakes",
           "time": "Prep: 10 minutes<br/>Cooking: 5 minutes per skillet"
         },
         "discussion_review": {
@@ -12699,7 +12699,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "462362",
-        "content_hash": "f4ce873b308d0e796920634036042bfb9d5ba9933291b9da9753665a1aab33f3",
+        "content_hash": "466c1e6ea8805d99506084665abecd8cf2a69c9164dcd0fda2da2d8985dd593b",
         "servings": null,
         "prep_minutes": null,
         "tags": [
@@ -17487,7 +17487,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipesummary|category=Potato recipes|servings=2|time=Preparation: 10 minutes<br>Baking: 30 minutes|difficulty=1\n}}\n{{recipe}} | [[Cookbook:Cuisine of the United States|American cuisine]] | [[Cookbook:Vegetarian cuisine|Vegetarian cuisine]] | [[Cookbook:Potatoes|Potatoes]]| [[Cookbook:Vegetables|Vegetables]]\n\n== Ingredients ==\n* 2 large [[Cookbook:Potato|potatoes]]\n* 2 [[Cookbook:Tablespoon|tablespoons]] [[Cookbook:Olive Oil|olive oil]]\n* ½ [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Thyme|thyme]]\n* [[Cookbook:Salt|Salt]] to taste\n* [[Cookbook:Pepper|Pepper]] to taste\n\n== Procedure ==\n# Preheat [[Cookbook:Oven|oven]] to [[Cookbook:Oven_temperatures|450°F]].\n# Wash, peel if you like, and cut potatoes into wedges longways.\n# [[Cookbook:Mixing#Tossing|Toss]] in large bowl with olive oil.\n# Sprinkle with thyme.\n# Place potatoes in [[Cookbook:Pots and Pans|baking pan]] in one layer.\n# [[Cookbook:Bake|Bake]] 15 minutes, turn, bake another 15 minutes.\n\n[[Category:Inexpensive recipes|{{PAGENAME}}]]\n[[Category:Recipes using potato|{{PAGENAME}}]]\n[[Category:Recipes using thyme]]\n[[Category:Vegan recipes|{{PAGENAME}}]]\n[[Category:Vegetarian recipes|{{PAGENAME}}]]\n[[Category:Gluten-free recipes|{{PAGENAME}}]]\n[[Category:Roasted recipes]]\n[[Category:Side dish recipes]]",
-        "preparation_note": "Source yield: 2. Source timing: Preparation: 10 minutes<br>Baking: 30 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 2. Source timing: Preparation: 10 minutes; Baking: 30 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -17498,7 +17498,7 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "bb58e2f866b8cf8a878377d466b7d6a0761dfe8390a1949b6a536e92b91b5973",
+        "content_hash": "b2b8ae909d68f3509fd6a556dd1776d3b019c7c941732000ddc2506bd79db278",
         "source_summary": {
           "servings": "2",
           "time": "Preparation: 10 minutes<br>Baking: 30 minutes"
@@ -17513,7 +17513,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "180018",
-        "content_hash": "bb58e2f866b8cf8a878377d466b7d6a0761dfe8390a1949b6a536e92b91b5973",
+        "content_hash": "b2b8ae909d68f3509fd6a556dd1776d3b019c7c941732000ddc2506bd79db278",
         "servings": null,
         "prep_minutes": null,
         "tags": [
@@ -20712,7 +20712,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipesummary\n| category = Breakfast recipes\n| yield = Four 4 section waffles\n| time = Prep: 10 minutes<br>Cooking:5 minutes per waffle\n| difficulty = 2\n}}\n{{recipe}}| [[Cookbook:Breakfast Recipes|Breakfast Recipes]] | [[Cookbook:Bread|Bread]]\n==Ingredients==\n\n* 1¼ [[Cookbook:Cup|cups]] [[Cookbook:Whole Wheat|whole wheat flour]]\n* 1 cup [[Cookbook:Wheat Germ|wheat germ]]\n* 2 [[Cookbook:Tablespoon|tablespoons]] white granulated [[Cookbook:Sugar|sugar]]\n* 1 tablespoon [[Cookbook:Baking Powder|baking powder]]\n* 1 tablespoon [[Cookbook:Nutmeg|nutmeg]]\n* 1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Salt|salt]]\n* 2 cups [[Cookbook:Milk|milk]]\n* ½ cup [[Cookbook:Vegetable Oil|vegetable oil]]\n* 2 [[Cookbook:Egg|eggs]]\n\n==Procedure==\n\n# Heat [[Cookbook:Waffle Iron|waffle iron]] according to the manufacturer's directions.\n# Combine dry ingredients and mix well.\n# Add milk, vegetable oil, and eggs, and mix until smooth.\n# Pour 1 cup of batter onto the oiled waffle iron, and cook according to the manufacturer's directions.\n\n==Notes, tips and variations==\n\n* Waffles are generally served with [[Cookbook:Butter|butter]] melted on top, then sweet [[Cookbook:Syrup|syrup]].\n* Fruit may be spread on top.\n\n[[Category:Breakfast recipes]]\n[[Category:Recipes for waffles]]\n[[Category:Recipes using egg]]\n[[Category:Recipes using nutmeg]]\n[[Category:Recipes using baking powder]]\n[[Category:Recipes using granulated sugar]]\n[[Category:Recipes using whole-wheat flour]]\n[[Category:Recipes using vegetable oil]]\n[[Category:Recipes using cow milk]]",
-        "preparation_note": "Source yield: Four 4 section waffles. Source timing: Prep: 10 minutes<br>Cooking:5 minutes per waffle. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: Four 4 section waffles. Source timing: Prep: 10 minutes; Cooking:5 minutes per waffle. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -20723,7 +20723,7 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "3d5676e8f295fc72fe67c8d6e305257e5f0f7c9b11218a53c48e8e3f66218408",
+        "content_hash": "5ee399c6adbab8003158d81d673dd1989fa1720979e16ea955f1bf4a064fffb8",
         "source_summary": {
           "yield": "Four 4 section waffles",
           "time": "Prep: 10 minutes<br>Cooking:5 minutes per waffle"
@@ -20738,7 +20738,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "95499",
-        "content_hash": "3d5676e8f295fc72fe67c8d6e305257e5f0f7c9b11218a53c48e8e3f66218408",
+        "content_hash": "5ee399c6adbab8003158d81d673dd1989fa1720979e16ea955f1bf4a064fffb8",
         "servings": null,
         "prep_minutes": null,
         "tags": [
@@ -22589,7 +22589,7 @@
         ],
         "issues": [],
         "original_wikitext": "__NOTOC__{{recipe summary\n| category = Chicken recipes\n| servings = 4\n| time = Prep: 10\nminutes</br>Cooking: 20 minutes</br>Total: 30 minutes\n| difficulty = 3\n| image = [[File:Barbecued chicken drumsticks-01.jpg|300px]]\n| energy = \n| note = \n}}\n{{recipe}}\n\n== Ingredients ==\n*1½ [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Paprika|paprika]]\n*1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Onion Powder|onion powder]]\n*½ [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Chili Powder|chilli powder]]\n*1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Salt|salt]]\n*1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Olive Oil|olive oil]]\n*6 [[Cookbook:Chicken|chicken]] drumsticks\n\n== Equipment ==\n*[[Cookbook:Oven|Oven]]\n*[[Cookbook:Paper Towel|Paper towels]]\n*[[Cookbook:Baking Dish|Baking dish]]\n\n== Procedure ==\n#Combine the paprika, onion powder, chili powder, and salt together in a bowl.\n#Preheat oven to 400°F.\n#Pat the chicken dry with paper towels. \n#Coat the chicken with oil and the prepared spice blend, ensuring all sides are well-coated. Transfer to a baking dish.\n#Bake the chicken drumsticks until the skin is brown and crispy (about 25 minutes).\n#Serve hot.\n\n[[Category:Recipes using chicken]]\n[[Category:Recipes using paprika]]\n[[Category:Recipes using onion powder]]\n[[Category:Recipes using chili powder]]\n[[Category:Recipes using salt]]\n[[Category:Recipes using olive oil]]\n[[Category:Baked recipes]]",
-        "preparation_note": "Source yield: 4. Source timing: Prep: 10. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 4. Source timing: Prep: 10 minutes</br>Cooking: 20 minutes</br>Total: 30 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -22600,10 +22600,10 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "861bf29ce9d0a7af683a27e5eb43e3b66a0a680cd4873a7d39bd37f1fc965f40",
+        "content_hash": "314ad3f370151d66b5de6fa0b2f88f8c089739cdc41b1bda26465118c57bfa2d",
         "source_summary": {
           "servings": "4",
-          "time": "Prep: 10"
+          "time": "Prep: 10\nminutes</br>Cooking: 20 minutes</br>Total: 30 minutes"
         },
         "discussion_review": {
           "title": "Cookbook talk:Roasted Spiced Chicken Drumsticks",
@@ -22615,7 +22615,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "457290",
-        "content_hash": "861bf29ce9d0a7af683a27e5eb43e3b66a0a680cd4873a7d39bd37f1fc965f40",
+        "content_hash": "314ad3f370151d66b5de6fa0b2f88f8c089739cdc41b1bda26465118c57bfa2d",
         "servings": 4,
         "prep_minutes": null,
         "tags": [
@@ -24782,7 +24782,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipe}} [[Category:Recipes for salad dressing]]\n[[Category:Recipes using vinegar]]\n[[Category:Recipes using Dijon mustard]]\n{{recipesummary|category=Salad dressing recipes|yield=½ cups ({{convert|125|ml|USoz|abbr=on|disp=s}})|time=5 minutes|difficulty=1}}\n{{nutritionsummary|1 tablespoon (15 ml)|8|91|90|10 g|1.1 g|0 mg|50 mg|0.2 g|0 g|0.1 g|0.1 g|0%|0%|0%|0%}}\n\nTraditionally, a 1:3 ratio of acid to fat is used in a vinaigrette. Mustard can keep it from separating.\n\n== Ingredients ==\n\n* 2 [[Cookbook:Tablespoon|tbsp]] red [[Cookbook:Wine vinegar|wine vinegar]]\n* 6 tbsp extra-virgin [[Cookbook:Olive Oil|olive oil]]\n* 2 [[Cookbook:Teaspoon|tsp]] [[Cookbook:Dijon Mustard|Dijon mustard]]\n* [[Cookbook:Salt|Salt]], to taste\n* [[Cookbook:Pepper|Pepper]], to taste\n\n== Procedure ==\n#[[Cookbook:Whisk|Whisk]] together vinegar and mustard.\n#Slowly stream in oil while whisking continuously.\n#Taste and check for seasoning; adjust as desired.\n#[[Cookbook:Tossing|Toss]] with salad greens and serve.",
-        "preparation_note": "Source yield: ½ cups ({{convert. Source timing: 5 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: ½ cups (125 ml). Source timing: 5 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -24793,9 +24793,9 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "a57f77eb24861c576334620570e3e0bea1b9b9c13ef530c1b304e3daff9cb88e",
+        "content_hash": "ba33c7c78690834ac04d6e294a696172cacfac4d372ddba81e011b458930f978",
         "source_summary": {
-          "yield": "½ cups ({{convert",
+          "yield": "½ cups ({{convert|125|ml|USoz|abbr=on|disp=s}})",
           "time": "5 minutes"
         },
         "discussion_review": {
@@ -24808,7 +24808,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "207001",
-        "content_hash": "a57f77eb24861c576334620570e3e0bea1b9b9c13ef530c1b304e3daff9cb88e",
+        "content_hash": "ba33c7c78690834ac04d6e294a696172cacfac4d372ddba81e011b458930f978",
         "servings": null,
         "prep_minutes": null,
         "tags": [],
@@ -25140,7 +25140,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipesummary|category=Salad dressing recipes|\n| yield = 3 cups ({{convert|750|ml|USpt|abbr=on|disp=s}})|time=35 minutes|difficulty=2\n}}\n{{recipe}} | [[Cookbook:Cuisine of France|French cuisine]] | [[Cookbook:Vegetarian cuisine|Vegetarian Cuisine]]\n{{nutritionsummary|1 tablespoon (15 ml)|50|82|80|8.9 g|1 g|0 mg|9 mg|0.3 g|0 g|0.2 g|0.1 g|0%|0%|0%|0%}}\n\n==Ingredients==\n\n* 1 [[Cookbook:Garlic|garlic clove]]\n* 1 [[Cookbook:Cup|cup]] [[Cookbook:Vinegar|champagne vinegar]]\n* ½ [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Pepper|freshly ground black pepper]]\n* 1 [[Cookbook:Pinch|pinch]] [[Cookbook:Salt|salt]]\n* 2 teaspoons [[Cookbook:Dijon Mustard|Dijon mustard]]\n* 2 cups [[Cookbook:Olive Oil|extra virgin olive oil]]\n\n==Procedure==\n\n# Crush garlic clove with the side of the blade of a chef's knife or other flat object. Transfer the clove, leaving it in one piece, to a mixing bowl.\n# Add the vinegar, pepper and salt, and allow to sit for 30 minutes.\n# Remove and discard the garlic. [[Cookbook:Whisk|Whisk]] in the mustard. Slowly add the oil, whisking constantly to emulsify.\n\n== Notes, tips, and variations ==\n\n* If not using immediately, store in a covered container in the refrigerator. Whisk again or shake container vigorously to re-emulsify before serving.\n\n[[Category:Inexpensive recipes]]\n[[Category:French recipes]]\n[[Category:Recipes using vinegar]]\n[[Category:Recipes using Dijon mustard]]\n[[Category:Recipes for salad dressing]]\n[[Category:Vegetarian recipes]]\n[[Category:Recipes using garlic]]",
-        "preparation_note": "Source yield: 3 cups ({{convert. Source timing: 35 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 3 cups (750 ml). Source timing: 35 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -25151,9 +25151,9 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "193578c891bfefc95c154f3694540a7cfd6e125b49773a32ccd69c3be127b615",
+        "content_hash": "d6f114b80c2f0dabf3ac5793fb12385b3e1c3e572fce6103b9c75df7ef910363",
         "source_summary": {
-          "yield": "3 cups ({{convert",
+          "yield": "3 cups ({{convert|750|ml|USpt|abbr=on|disp=s}})",
           "time": "35 minutes"
         },
         "discussion_review": {
@@ -25166,7 +25166,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "108360",
-        "content_hash": "193578c891bfefc95c154f3694540a7cfd6e125b49773a32ccd69c3be127b615",
+        "content_hash": "d6f114b80c2f0dabf3ac5793fb12385b3e1c3e572fce6103b9c75df7ef910363",
         "servings": null,
         "prep_minutes": null,
         "tags": [],
@@ -28915,7 +28915,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipesummary|category=Vegetable recipes|servings=4–6|time=Prep: 20 minutes<br/>Baking: ~90 minutes|difficulty=1\n}}\n\n{{recipe}}\n\n==Ingredients==\n*1 small [[Cookbook:Pumpkin|pumpkin]]\n*1 [[Cookbook:Pinch|pinch]] of [[Cookbook:Salt|salt]]\n*1 pinch of [[Cookbook:Pepper|pepper]]\n*About 1 [[Cookbook:Tablespoon|tablespoon]] [[Cookbook:Butter|butter]]\n\n==Procedure==\n#Clean your pumpkin well, being careful to remove manure, dirt, etc. Chop off the stem.\n#[[Cookbook:Baking|Bake]] the cleaned pumpkin in a 375 °F (190 C) [[Cookbook:Oven|oven]] for about 45 minutes per 250 g. A small pumpkin of less than 500 g works best.\n#Remove pumpkin and allow to rest for 5–10 minutes.\n#During this time, take out sea salt, butter, and your pepper mill.\n#Chop pumpkin in half with cleaver, butcher knife, or kitchen hatchet.\n#Remove seeds and guts; roast seeds and discard the rest.\n#Separate the skin from the flesh.\n#Place hot pumpkin flesh in a [[Cookbook:Food Processor|food processor]], along with salt, pepper, and butter to taste.\n\n==Notes, tips and variations==\n*If pumpkin is not soft when removed from oven, place back in for 10–15 minutes each time.\n*An alternative if you have no food processor is to mash the pumpkin flesh by hand until nearly smooth.\n\n[[Category:Recipes using pumpkin|{{PAGENAME}}]]\n[[Category:Baked recipes]]\n[[Category:Side dish recipes]]\n[[Category:Recipes using butter]]",
-        "preparation_note": "Source yield: 4–6. Source timing: Prep: 20 minutes<br/>Baking: ~90 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 4–6. Source timing: Prep: 20 minutes; Baking: ~90 minutes. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -28926,7 +28926,7 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "2cbaaaf9f29661907c758bc942bb32714f2b5b072888e536936347ae9502f048",
+        "content_hash": "aa6d7ff00bfd7ad387bb91a421271e3f4b6182e97a7239704a6a25c4bca1b23f",
         "source_summary": {
           "servings": "4–6",
           "time": "Prep: 20 minutes<br/>Baking: ~90 minutes"
@@ -28941,7 +28941,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "18543",
-        "content_hash": "2cbaaaf9f29661907c758bc942bb32714f2b5b072888e536936347ae9502f048",
+        "content_hash": "aa6d7ff00bfd7ad387bb91a421271e3f4b6182e97a7239704a6a25c4bca1b23f",
         "servings": null,
         "prep_minutes": null,
         "tags": [
@@ -29770,7 +29770,7 @@
         ],
         "issues": [],
         "original_wikitext": "__NOTOC__\n{{recipesummary|category=Beverage recipes|time=Preparation: 25 minutes <br/>Chilling: 4–10 hours|difficulty=2\n| Yield = 1 quart\n| Servings = Approximately 4\n| Rating = 2\n}}\n{{recipe}} | [[Cookbook:Vegan cuisine|Vegan cuisine]] | [[Cookbook:Beverages|Beverages]]\n\n'''Rice milk''' is one of the cheapest dairy alternatives to make at home. This simple but highly customizable recipe is great for anyone looking to avoid animal products, additives, and hormones.\n\n==Ingredients==\n*1 [[Cookbook:Cup|cup]] cooked [[Cookbook: Rice|rice]]\n*4 cups [[Cookbook:water|water]]\n\n==Procedure==\n#Combine ingredients in a [[Cookbook:Blender|blender]]. Add sweetener and variations (below) to taste.\n#Blend until smooth, roughly 1–2&nbsp;minutes\n#Refrigerate at least 4&nbsp;hours or overnight if possible, and use within 5&nbsp;days.\n\n==Notes, tips, and variations==\n\n* Rice milk is easy to customize. White, brown, or even [[Cookbook:Wild Rice|wild rice]] can be used. For new flavors, try adding [[Cookbook:Cocoa Powder|cocoa powder]], [[Cookbook:Vanilla|vanilla]], or [[Cookbook:Banana|banana]].\n* For a vegan [[Cookbook:Horchata|horchata]], add 1&nbsp;tablespoon vanilla and 2&nbsp;tablespoons [[Cookbook:Cinnamon|cinnamon]] to the rice milk.\n* This recipe's quantities can be adjusted, keeping a 1:4 ratio of rice to water.\n*If the milk seems too grainy, the rice can be soaked in water overnight before cooking, or strained through [[Cookbook:Cheesecloth|cheesecloth]] after blending.\n\n== See also ==\n\n* [[Cookbook:Horchata|Horchata]]\n\n[[Category:Recipes using rice]]\n[[Category:Recipes for plant milk]]\n[[Category:Refrigerated recipes]]",
-        "preparation_note": "Source yield: 1 quart. Source timing: Preparation: 25 minutes <br/>Chilling: 4–10 hours. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 1 quart. Source timing: Preparation: 25 minutes ; Chilling: 4–10 hours. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -29781,7 +29781,7 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "b905ca576056ef6ec454359cc42ad3bb2de888a29f06321cbfd83ed81dec0d40",
+        "content_hash": "d862d3bac3917ba666eb6f945de45f30def73e61d53e4010f1c5b25fab7ceafd",
         "source_summary": {
           "time": "Preparation: 25 minutes <br/>Chilling: 4–10 hours",
           "yield": "1 quart",
@@ -29797,7 +29797,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "302143",
-        "content_hash": "b905ca576056ef6ec454359cc42ad3bb2de888a29f06321cbfd83ed81dec0d40",
+        "content_hash": "d862d3bac3917ba666eb6f945de45f30def73e61d53e4010f1c5b25fab7ceafd",
         "servings": null,
         "prep_minutes": null,
         "tags": [
@@ -30298,7 +30298,7 @@
         ],
         "issues": [],
         "original_wikitext": "{{recipesummary\n| category = Fermented recipes|yield:5 pints<br>(1 pound of cabbage fills 1 pint jar)\n| time = 6–8 days in summer<br>12 days in winter\n| difficulty = 3\n}}{{Recipe}}\n\n== Ingredients ==\n* 5 [[Cookbook:Pound|pounds]] [[Cookbook:Cabbage|cabbage]]\n* 10 [[Cookbook:Teaspoon|teaspoons]] [[Cookbook:Salt|salt]]\n\n== Procedure ==\n# Remove old leaves from the cabbage heads.\n# Quarter heads and cut out the cores.\n# Shred cabbage.\n# Put cabbage and salt in large pan and mix with hands.\n# Gently pack into crock using a [[Cookbook:Potato Masher|potato masher]].\n# When crock is nearly full, cover with cloth, plate, and weight.\n# Check daily and remove scum.\n# When the kraut is sour enough, you can leave it in crock and seal it with paraffin wax; it can also be sealed in sterilized glass jars, adding enough brine to fill the jar. Process for 15 minutes below boiling point.\n\n[[Category:Fermented recipes]]\n[[Category:Recipes using cabbage]]",
-        "preparation_note": "Source yield: not specified. Source timing: 6–8 days in summer<br>12 days in winter. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
+        "preparation_note": "Source yield: 5 pints; (1 pound of cabbage fills 1 pint jar). Source timing: 6–8 days in summer; 12 days in winter. Costs cover the authored batch. Source-only measures require the ingredient already in the pantry; no density, package mass or unspecified amount was invented.",
         "normalization_policy": "reviewed-source-measures-v3",
         "license": {
           "name": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -30309,8 +30309,9 @@
           "images_copied": false,
           "changes": "Wiki presentation markup removed; explicit identity aliases and authored exact measures normalized. Other source amounts retained verbatim and require pantry coverage. Source timing/yield gaps remain unknown. Source instructions retained; no images copied."
         },
-        "content_hash": "6dd5389c5cf2c2f7b418cdf17eb943fd4f44e48a22563447aa84e9589a4b765a",
+        "content_hash": "d306dea79d96a73d9e0f1fdb4528403943df0fd95bd26bf6f26e62c39bd9b196",
         "source_summary": {
+          "yield": "5 pints<br>(1 pound of cabbage fills 1 pint jar)",
           "time": "6–8 days in summer<br>12 days in winter"
         },
         "discussion_review": {
@@ -30323,7 +30324,7 @@
       "review": {
         "source": "wikibooks",
         "external_id": "462086",
-        "content_hash": "6dd5389c5cf2c2f7b418cdf17eb943fd4f44e48a22563447aa84e9589a4b765a",
+        "content_hash": "d306dea79d96a73d9e0f1fdb4528403943df0fd95bd26bf6f26e62c39bd9b196",
         "servings": null,
         "prep_minutes": null,
         "tags": [
