@@ -191,3 +191,9 @@ def test_pinned_audit_and_source_inventory_are_complete():
     assert bun["review"]["prep_minutes"] is None
     cake = next(i for i in bun["data"]["ingredients"] if "cake fresh yeast" in i["original"])
     assert cake["canonical"] == "fresh yeast" and cake["quantity"] is None
+    for record in REAL_CATALOG["recipes"]:
+        assert "{{" not in record["data"].get("preparation_note", "")
+        assert "<br" not in record["data"].get("preparation_note", "")
+    pancake = next(r for r in REAL_CATALOG["recipes"] if r["data"]["name"] == "Almond Pancakes")
+    assert "8 ea. 4 in pancakes" in pancake["data"]["preparation_note"]
+    assert "{{convert|4|in|cm|adj=on}}" in pancake["data"]["source_summary"]["yield"]
