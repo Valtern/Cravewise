@@ -2,12 +2,12 @@
 
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
-from decimal import ROUND_CEILING, Decimal
+from decimal import Decimal
 
 from sqlalchemy.orm import Session
 
 from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize_name
-from app.core.pricing import STALE_DAYS
+from app.core.pricing import STALE_DAYS, purchase_cost
 from app.models import IngredientPrice, Recipe, RecipeIngredient
 from app.repositories.recipes import list_recipe_candidates
 from app.schemas.constraints import MealSearchConstraints
@@ -19,11 +19,6 @@ from app.schemas.recommendations import (
     Recommendation,
     RecommendationResponse,
 )
-
-
-def round_money(value: Decimal) -> Decimal:
-    """Round each purchase estimate up to cents, preserving positive tiny costs."""
-    return value.quantize(Decimal("0.01"), rounding=ROUND_CEILING)
 
 
 def price_basis(price: IngredientPrice) -> str:
@@ -122,7 +117,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
     pantry = set(constraints.available_ingredients)
     covered = []
     missing = []
-    total = Decimal("0.00")
+    total = Decimal(0)
     for item in sorted(recipe.ingredients, key=lambda item: item.ingredient.normalized_name):
         if item.is_optional:
             continue
@@ -148,13 +143,14 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         price = reference_price(item, constraints.currency)
         if price is None:
             return None
-        cost = round_money(item.quantity * price.estimated_price / price.quantity)
+        unrounded_cost, cost = purchase_cost(item.quantity, price.estimated_price, price.quantity)
         origin = price.daily_reference or price.observation
         missing.append(
             MissingIngredient(
                 **fields,
                 estimated_cost=cost,
                 pricing=PricingProvenance(
+                    unrounded_line_cost=unrounded_cost,
                     basis=price_basis(price),
                     price_id=price.id,
                     source=price.source,

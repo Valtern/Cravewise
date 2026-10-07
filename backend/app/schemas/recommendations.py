@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from app.core.ingredients import Unit
+from app.core.pricing import LINE_ROUNDING_POLICY
 from app.schemas.recipes import RecipeSummary
 
 
@@ -27,6 +28,8 @@ class PricingProvenance(BaseModel):
     reference_quantity: Decimal
     reference_unit: Unit
     reference_price: Decimal
+    unrounded_line_cost: Decimal
+    line_rounding_policy: Literal["whole-twd-line-ceiling-v1"] = LINE_ROUNDING_POLICY
     evidence_class: Literal["direct_official", "standard_unit", "edible_yield", "synthetic"]
     conversion: dict | None = None
 

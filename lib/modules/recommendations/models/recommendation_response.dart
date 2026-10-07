@@ -1,3 +1,8 @@
+// Hide zero fractional digits without recomputing backend costs. This also keeps
+// cached responses from earlier cent-based API versions internally consistent.
+String formatEstimatedTwd(String value) =>
+    'NT\$${value.replaceFirst(RegExp(r'\.0+$'), '')}';
+
 class RecommendationResponse {
   const RecommendationResponse({
     required this.currency,
@@ -61,19 +66,13 @@ class MealRecommendation {
   final List<RecipeIngredientItem> coveredIngredients;
   final List<RecipeMissingIngredientItem> missingIngredients;
 
-  /// String representation of additional cost in TWD (e.g. "1.44" or "0.00").
+  /// Backend-calculated whole-TWD additional cost; older cached cents are retained.
   final String estimatedAdditionalCost;
 
   double get additionalCostValue =>
       double.tryParse(estimatedAdditionalCost) ?? 0.0;
 
-  String get formattedCost {
-    final val = additionalCostValue;
-    if (val == 0.0) {
-      return 'NT\$0.00';
-    }
-    return 'NT\$$estimatedAdditionalCost';
-  }
+  String get formattedCost => formatEstimatedTwd(estimatedAdditionalCost);
 
   factory MealRecommendation.fromJson(Map<String, dynamic> json) {
     final covered = <RecipeIngredientItem>[];
@@ -178,7 +177,7 @@ class RecipeMissingIngredientItem {
     return name[0].toUpperCase() + name.substring(1);
   }
 
-  String get formattedCost => 'NT\$$estimatedCost';
+  String get formattedCost => formatEstimatedTwd(estimatedCost);
 
   factory RecipeMissingIngredientItem.fromJson(Map<String, dynamic> json) {
     dynamic cost = json['estimated_cost'];

@@ -468,3 +468,16 @@ The manual ingredient preprocessing command produces candidates and deterministi
 blocker results without database writes or external requests. It is independent of
 API startup, recommendations and nightly price synchronization. See
 [reproduction, licensing and evaluation](../docs/ingredient-preprocessing.md).
+
+## Retail source research and whole TWD estimates
+
+The 7 October 2026 milestone rounds every missing purchase line upward to whole
+TWD, then sums the lines for displayed totals and budget filtering. API provenance
+retains the unrounded Decimal and original source operands. Source references,
+freshness, conversion safeguards and synthetic evidence classes remain intact.
+
+NDC retail acquisition remains inactive: no current licensed structured invoice
+resource was obtained. Manual research can preserve immutable local bodies using
+`python -m app.data.ndc_audit --snapshot-dir .retail-research`; it never imports
+prices or connects to a database. See the [source decision and replay guide](../docs/retail-pricing.md)
+and [pinned coverage/rounding measurements](../docs/retail-pricing-audit.json).

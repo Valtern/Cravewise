@@ -505,7 +505,7 @@ void main() {
         expect(find.byType(CookingInstructionsSheet), findsOneWidget);
         expect(find.text(meal.instructions), findsOneWidget);
         expect(
-          find.text('35 min · 2 servings · NT\$1.44 additional'),
+          find.text('35 min · 2 servings · NT\$1.44 estimated additional'),
           findsOneWidget,
         );
         expect(find.text('From your pantry'), findsOneWidget);

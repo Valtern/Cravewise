@@ -120,7 +120,7 @@ class _CookingInstructionsSheetState
               Text(meal.name, style: textTheme.headlineMedium),
               const SizedBox(height: 8),
               Text(
-                '${meal.timingLabel}${attribution == null || meal.prepMinutes == null ? '' : ' preparation'} · ${meal.servingsLabel} · ${meal.formattedCost} additional',
+                '${meal.timingLabel}${attribution == null || meal.prepMinutes == null ? '' : ' preparation'} · ${meal.servingsLabel} · ${meal.formattedCost} estimated additional',
               ),
               if (meal.description.isNotEmpty) ...[
                 const SizedBox(height: 8),

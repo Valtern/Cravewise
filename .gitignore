@@ -50,6 +50,7 @@ app.*.map.json
 !.env.example
 backend/.venv/
 backend/.ingredient-cache/
+backend/.retail-research/
 **/__pycache__/
 *.py[cod]
 .pytest_cache/

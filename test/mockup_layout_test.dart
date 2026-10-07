@@ -133,7 +133,7 @@ void main() {
               findsOneWidget,
             );
             expect(
-              find.text('35 min · 2 servings · NT\$1.44 additional'),
+              find.text('35 min · 2 servings · NT\$1.44 estimated additional'),
               findsOneWidget,
             );
             await tester.tap(find.byTooltip('Close cooking instructions'));

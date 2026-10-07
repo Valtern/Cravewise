@@ -6,6 +6,7 @@ import json
 import sys
 from datetime import UTC, datetime
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, build_opener
@@ -40,7 +41,20 @@ class DownloadLinks(HTMLParser):
             self.links.add(url)
 
 
-def audit_ndc() -> dict:
+def archive_bytes(directory: Path, payload: bytes, suffix: str) -> str:
+    """Keep immutable, content-addressed research evidence outside version control."""
+    directory.mkdir(parents=True, exist_ok=True)
+    filename = hashlib.sha256(payload).hexdigest() + suffix
+    path = directory / filename
+    if path.exists():
+        if path.read_bytes() != payload:
+            raise ValueError("Existing research snapshot failed integrity verification")
+    else:
+        path.write_bytes(payload)
+    return filename
+
+
+def audit_ndc(*, snapshot_dir: Path | None = None, opener=None) -> dict:
     throttle = FetchThrottle(max_requests=12)
     reports = []
     for url in URLS:
@@ -57,7 +71,8 @@ def audit_ndc() -> dict:
                     "Accept-Encoding": "identity",
                 },
             )
-            with build_opener(OfficialRedirect(throttle)).open(request, timeout=15) as response:
+            client = opener or build_opener(OfficialRedirect(throttle))
+            with client.open(request, timeout=15) as response:
                 raw = response.read(MAX_BYTES + 1)
                 outcome.update(
                     status=response.status,
@@ -85,7 +100,9 @@ def audit_ndc() -> dict:
         except (URLError, OSError, ValueError) as error:
             outcome.update(error=type(error).__name__, availability="No usable price data")
         outcome.update(payload_bytes_read=len(raw), sha256=hashlib.sha256(raw).hexdigest())
-    return {
+        if snapshot_dir and len(raw) <= MAX_BYTES:
+            outcome["snapshot_file"] = archive_bytes(snapshot_dir, raw, ".response")
+    report = {
         "fetched_at": datetime.now(UTC).isoformat(),
         "write": False,
         "database_access": False,
@@ -106,14 +123,28 @@ def audit_ndc() -> dict:
         "products_package_units_freshness": "Unmeasured: no structured price parser activated",
         "coverage_improvement": "Unmeasured; no NDC prices eligible for activation",
     }
+    if snapshot_dir:
+        payload = (json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
+        report["manifest_file"] = archive_bytes(snapshot_dir, payload, ".json")
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--include-existing", action="store_true", help="Also audit existing feeds")
+    parser.add_argument(
+        "--snapshot-dir",
+        type=Path,
+        help="Immutable local research bodies/metadata; never an operational import",
+    )
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    print(json.dumps({"ndc_availability_audit": audit_ndc()}, ensure_ascii=False))
+    print(
+        json.dumps(
+            {"ndc_availability_audit": audit_ndc(snapshot_dir=args.snapshot_dir)},
+            ensure_ascii=False,
+        )
+    )
     if args.include_existing:
         from app.data.price_sync import synchronize
 

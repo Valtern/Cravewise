@@ -87,14 +87,14 @@ def test_normalization_and_unknown_pantry_do_not_change_cost():
 @pytest.mark.parametrize(
     "quantity,unit,reference_quantity,price,expected",
     [
-        ("220", "g", "100", "28", "61.60"),
+        ("220", "g", "100", "28", "62"),
         ("15", "ml", "100", "20", "3.00"),
         ("3", "piece", "1", "7", "21.00"),
-        ("1", "g", "3", "1", "0.34"),
-        ("1", "g", "1000", "0.01", "0.01"),
+        ("1", "g", "3", "1", "1"),
+        ("1", "g", "1000", "0.01", "1"),
     ],
 )
-def test_proportional_cost_and_conservative_cents(
+def test_proportional_cost_and_conservative_whole_twd(
     quantity, unit, reference_quantity, price, expected
 ):
     item = requirement(
@@ -105,7 +105,7 @@ def test_proportional_cost_and_conservative_cents(
     assert result.estimated_additional_cost == Decimal(expected)
 
 
-@pytest.mark.parametrize("budget,feasible", [("41.49", False), ("41.50", True), ("41.51", True)])
+@pytest.mark.parametrize("budget,feasible", [("41.99", False), ("42", True), ("42.01", True)])
 def test_summed_cost_and_exact_budget_boundary(budget, feasible):
     items = [
         requirement(),
@@ -115,12 +115,12 @@ def test_summed_cost_and_exact_budget_boundary(budget, feasible):
     result = evaluate_recipe(meal(items), MealSearchConstraints(budget=budget))
     assert (result is not None) == feasible
     if result:
-        assert result.estimated_additional_cost == Decimal("41.50")
-        assert sum(item.estimated_cost for item in result.missing_ingredients) == Decimal("41.50")
+        assert result.estimated_additional_cost == Decimal("42")
+        assert sum(item.estimated_cost for item in result.missing_ingredients) == Decimal("42")
     covered = evaluate_recipe(
         meal(items), MealSearchConstraints(budget=18, available_ingredients=["rice"])
     )
-    assert covered.estimated_additional_cost == Decimal("17.50")
+    assert covered.estimated_additional_cost == Decimal("18")
     assert [item.name for item in covered.covered_ingredients] == ["rice"]
     assert [item.name for item in covered.missing_ingredients] == ["cooking oil", "egg"]
 

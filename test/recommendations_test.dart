@@ -16,6 +16,39 @@ import 'test_helpers.dart';
 
 void main() {
   group('RecommendationResponse models', () {
+    test('whole TWD removes zero cents and preserves backend line sums', () {
+      final response = RecommendationResponse.fromJson({
+        'currency': 'TWD',
+        'total_feasible': 1,
+        'recommendations': [
+          {
+            'estimated_additional_cost': '24',
+            'missing_ingredients': [
+              {'name': 'rice', 'estimated_cost': '11'},
+              {'name': 'oil', 'estimated_cost': '8.00'},
+              {'name': 'egg', 'estimated_cost': 5},
+            ],
+          },
+        ],
+      });
+      final meal = response.recommendations.single;
+      expect(meal.formattedCost, 'NT\$24');
+      expect(meal.missingIngredients.map((i) => i.formattedCost), [
+        'NT\$11',
+        'NT\$8',
+        'NT\$5',
+      ]);
+      expect(
+        meal.missingIngredients.fold<double>(
+          0,
+          (sum, i) => sum + double.parse(i.estimatedCost),
+        ),
+        meal.additionalCostValue,
+      );
+      // Existing cached cent-based responses must retain their original arithmetic.
+      expect(formatEstimatedTwd('11.01'), 'NT\$11.01');
+    });
+
     test('deserializes JSON response with decimal money strings', () {
       final response = RecommendationResponse.fromJson(
         mockRecommendationResponseJson,
@@ -54,7 +87,7 @@ void main() {
       });
 
       expect(meal.additionalCostValue, 0.0);
-      expect(meal.formattedCost, 'NT\$0.00');
+      expect(meal.formattedCost, 'NT\$0');
     });
   });
 
@@ -179,7 +212,7 @@ void main() {
       expect(find.text('Feasible meals'), findsOneWidget);
       expect(find.text('Rice egg congee'), findsOneWidget);
       expect(find.text('1 feasible'), findsOneWidget);
-      expect(find.text('NT\$1.44 additional'), findsOneWidget);
+      expect(find.text('NT\$1.44 estimated additional'), findsOneWidget);
       expect(find.text('35 min'), findsOneWidget);
     });
 
