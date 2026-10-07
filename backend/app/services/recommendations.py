@@ -2,12 +2,13 @@
 
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
-from decimal import ROUND_CEILING, Decimal
+from decimal import Decimal
 
 from sqlalchemy.orm import Session
 
 from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize_name
-from app.core.pricing import STALE_DAYS
+from app.core.modeled_prices import EVIDENCE_PRIORITY, model_payload, usable_model
+from app.core.pricing import STALE_DAYS, purchase_cost
 from app.models import IngredientPrice, Recipe, RecipeIngredient
 from app.repositories.recipes import list_recipe_candidates
 from app.schemas.constraints import MealSearchConstraints
@@ -21,18 +22,17 @@ from app.schemas.recommendations import (
 )
 
 
-def round_money(value: Decimal) -> Decimal:
-    """Round each purchase estimate up to cents, preserving positive tiny costs."""
-    return value.quantize(Decimal("0.01"), rounding=ROUND_CEILING)
-
-
 def price_basis(price: IngredientPrice) -> str:
+    if model_payload(price) is not None:
+        return "modeled_reference"
     if price.daily_reference:
         return "official_daily"
     return "official_observation" if price.observation else "legacy_fallback"
 
 
 def price_evidence(price: IngredientPrice) -> str:
+    if model_payload(price) is not None:
+        return model_payload(price).get("evidence_class", "invalid")
     if price.daily_reference:
         conversion = price.daily_reference.data.get("conversion")
         return conversion["evidence_class"] if conversion else "direct_official"
@@ -59,16 +59,17 @@ def reference_price(
         and price.estimated_price >= 0
         and (price.daily_reference is None or price.daily_reference.is_current)
         and (
-            (price.daily_reference is None and price.observation is None)
+            usable_model(price, today)
+            if model_payload(price) is not None
+            else (price.daily_reference is None and price.observation is None)
             or 0 <= (today - price.observed_at.date()).days <= STALE_DAYS
         )
+        and price_evidence(price) in EVIDENCE_PRIORITY
     ]
     return max(
         usable,
         key=lambda price: (
-            {"direct_official": 3, "standard_unit": 2, "edible_yield": 1, "synthetic": 0}[
-                price_evidence(price)
-            ],
+            EVIDENCE_PRIORITY[price_evidence(price)],
             {"retail": 2, "wholesale": 1}.get(
                 price.daily_reference.kind
                 if price.daily_reference
@@ -122,7 +123,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
     pantry = set(constraints.available_ingredients)
     covered = []
     missing = []
-    total = Decimal("0.00")
+    total = Decimal(0)
     for item in sorted(recipe.ingredients, key=lambda item: item.ingredient.normalized_name):
         if item.is_optional:
             continue
@@ -148,18 +149,23 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         price = reference_price(item, constraints.currency)
         if price is None:
             return None
-        cost = round_money(item.quantity * price.estimated_price / price.quantity)
+        unrounded_cost, cost = purchase_cost(item.quantity, price.estimated_price, price.quantity)
         origin = price.daily_reference or price.observation
         missing.append(
             MissingIngredient(
                 **fields,
                 estimated_cost=cost,
                 pricing=PricingProvenance(
+                    unrounded_line_cost=unrounded_cost,
                     basis=price_basis(price),
                     price_id=price.id,
                     source=price.source,
                     kind=origin.kind if origin else None,
-                    observed_at=price.observed_at,
+                    observed_at=None if model_payload(price) is not None else price.observed_at,
+                    modeled_on=model_payload(price).get("modeled_on")
+                    if model_payload(price) is not None
+                    else None,
+                    model=model_payload(price),
                     fingerprint=origin.fingerprint if origin else None,
                     reference_quantity=price.quantity,
                     reference_unit=price.unit,

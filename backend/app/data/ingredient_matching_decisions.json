@@ -1,0 +1,37 @@
+{
+  "reviewed_at": "2026-10-07",
+  "license": "CC BY-SA 4.0; source attribution retained below",
+  "accepted_recipe_aliases": [
+    {
+      "label": "scallion",
+      "canonical": "green onion",
+      "reason": "FoodOn FOODON_00003697 lists green onions and scallion as exact synonyms; Wikibooks independently describes green onions or scallions as the immature stem vegetable. No leeks, chives, bulb onions, yield or unit conversion is inferred.",
+      "evidence": [
+        "https://raw.githubusercontent.com/FoodOntology/foodon/cd73540243a84bcd511a500d9a497d12d7dc02f6/foodon-synonyms.tsv#FOODON_00003697",
+        "https://en.wikibooks.org/w/index.php?oldid=4520553&title=Cookbook%3AGreen_Onion"
+      ],
+      "licenses": ["FoodOn CC BY 4.0", "Wikibooks CC BY-SA 4.0"]
+    },
+    {
+      "label": "scallions",
+      "canonical": "green onion",
+      "reason": "Reviewed regular English plural of scallion; identical purchased stem vegetable, no new canonical identity.",
+      "evidence": ["https://en.wikibooks.org/w/index.php?oldid=4520553&title=Cookbook%3AGreen_Onion"],
+      "licenses": ["Wikibooks CC BY-SA 4.0"]
+    }
+  ],
+  "preprocessing_quarantine": [
+    {
+      "label": "spring onion",
+      "source": "recipe",
+      "reason": "Regional term can mean immature green onion or bulb-bearing spring onion. The existing operational alias is retained for compatibility, but the new preprocessing tool requires source-form review before applying it.",
+      "evidence": ["https://en.wikibooks.org/w/index.php?oldid=4520553&title=Cookbook%3AGreen_Onion"]
+    },
+    {
+      "label": "spring onions",
+      "source": "recipe",
+      "reason": "Same regional/form uncertainty as singular spring onion; unresolved, not a negative training label.",
+      "evidence": ["https://en.wikibooks.org/w/index.php?oldid=4520553&title=Cookbook%3AGreen_Onion"]
+    }
+  ]
+}

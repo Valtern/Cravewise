@@ -10,6 +10,7 @@ from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 
 from app.core.database import Base
+from app.core.pricing import purchase_cost
 from app.data.ingestion import cli
 from app.data.ingestion.cli import fetch_batch, fetch_json
 from app.data.ingestion.mappings import CANONICAL, MEAL_ALIASES, MOA_PRODUCTS, TAICHUNG_PRODUCTS
@@ -23,7 +24,7 @@ from app.models import (
     PriceObservation,
     RecipeIngredient,
 )
-from app.services.recommendations import reference_price, round_money
+from app.services.recommendations import reference_price
 
 NOW = datetime(2026, 10, 5, tzinfo=UTC)
 URL = "https://www.themealdb.com/api/json/v1/{API_KEY}/search.php?f=r"
@@ -189,9 +190,11 @@ def test_price_unit_source_and_dates_not_fetch_time():
     assert value["source_market_code"] == "109" and value["source_product_code"] == "SA9"
     assert report["stale_mapped_observations"] == 1
     assert report["oldest_observation"] == report["newest_observation"] == "2025-01-02"
-    assert round_money(
-        Decimal("100") * Decimal(value["price"]) / Decimal(value["quantity"])
-    ) == Decimal("6.03")
+    unrounded, conservative = purchase_cost(
+        Decimal("100"), Decimal(value["price"]), Decimal(value["quantity"])
+    )
+    assert unrounded == Decimal("6.025")
+    assert conservative == Decimal("7")
 
 
 def test_taichung_jin_is_600g_and_zero_is_unavailable():

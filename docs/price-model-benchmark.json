@@ -1,0 +1,1260 @@
+{
+  "seed": 20261007,
+  "inputs_sha256": "9ab12bec89578f3569929b7f8477f8535fea1112882841dff38761548d02c9de",
+  "environment": {
+    "numpy": "2.2.6",
+    "scikit_learn": "1.7.2",
+    "cpu_only": true
+  },
+  "model_configuration": {
+    "ridge_alpha": 10,
+    "huber_epsilon": 1.35,
+    "huber_alpha": 1,
+    "forest_trees": 100,
+    "forest_depth": 3,
+    "forest_min_leaf": 5,
+    "correction_clip": [
+      0.5,
+      2
+    ],
+    "margin_candidates": [
+      1,
+      1.1,
+      1.15,
+      1.25,
+      1.5
+    ]
+  },
+  "training_n": 42,
+  "test_n": 12,
+  "truth": "54 compatible Taiwan direct mass references; not universal retail checkout truth",
+  "validation": "Five ingredient-disjoint folds within 42 development ingredients; 12 final ingredients untouched by fitting or margin selection",
+  "development_ingredients": [
+    "lemon",
+    "bok choy",
+    "orange",
+    "winter melon",
+    "papaya",
+    "grape",
+    "potato",
+    "carrot",
+    "pineapple",
+    "apple",
+    "daikon",
+    "eggplant",
+    "banana",
+    "garlic chive",
+    "taiwanese basil",
+    "edamame",
+    "glutinous rice",
+    "guava",
+    "lotus root",
+    "tomato",
+    "celery",
+    "king oyster mushroom",
+    "ginger",
+    "sweet potato",
+    "chili",
+    "bitter melon",
+    "pear",
+    "cabbage",
+    "cucumber",
+    "avocado",
+    "cauliflower",
+    "rice",
+    "strawberry",
+    "garlic",
+    "enoki mushroom",
+    "bell pepper",
+    "peach",
+    "lettuce",
+    "onion",
+    "spinach",
+    "shiitake mushroom",
+    "green bean"
+  ],
+  "test_ingredients": [
+    "shrimp",
+    "broccoli",
+    "mushroom",
+    "parsley",
+    "green onion",
+    "pumpkin",
+    "taro",
+    "loofah",
+    "beet",
+    "napa cabbage",
+    "plum",
+    "water spinach"
+  ],
+  "features": [
+    "log donor estimate",
+    "log donor count",
+    "reviewed family",
+    "reference kind"
+  ],
+  "algorithms": {
+    "deterministic": {
+      "margin": "1.1",
+      "cv": {
+        "n": 42,
+        "mae": 5.262547619047619,
+        "median_absolute_error": 2.372000000000001,
+        "mape": 1.126448695948571,
+        "median_percentage_error": 0.3778324311602732,
+        "rmse": 8.584596100824179,
+        "underestimation_rate": 0.3333333333333333,
+        "overestimation_rate": 0.6666666666666666,
+        "large_miss_rate": 0.42857142857142855,
+        "large_underestimate_rate": 0.09523809523809523,
+        "asymmetric_loss": 6.8666190476190465
+      },
+      "margin_sensitivity": {
+        "1": {
+          "n": 42,
+          "mae": 5.056904761904762,
+          "median_absolute_error": 1.9049999999999998,
+          "mape": 1.0530908662517102,
+          "median_percentage_error": 0.28906622766884305,
+          "rmse": 8.42065784671415,
+          "underestimation_rate": 0.42857142857142855,
+          "overestimation_rate": 0.5714285714285714,
+          "large_miss_rate": 0.38095238095238093,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 6.9159523809523815
+        },
+        "1.1": {
+          "n": 42,
+          "mae": 5.262547619047619,
+          "median_absolute_error": 2.372000000000001,
+          "mape": 1.126448695948571,
+          "median_percentage_error": 0.3778324311602732,
+          "rmse": 8.584596100824179,
+          "underestimation_rate": 0.3333333333333333,
+          "overestimation_rate": 0.6666666666666666,
+          "large_miss_rate": 0.42857142857142855,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 6.8666190476190465
+        },
+        "1.15": {
+          "n": 42,
+          "mae": 5.424392857142857,
+          "median_absolute_error": 2.702749999999999,
+          "mape": 1.1703093034742074,
+          "median_percentage_error": 0.44046117803119433,
+          "rmse": 8.69488830434296,
+          "underestimation_rate": 0.2857142857142857,
+          "overestimation_rate": 0.7142857142857143,
+          "large_miss_rate": 0.4523809523809524,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 6.930488095238096
+        },
+        "1.25": {
+          "n": 42,
+          "mae": 5.811130952380951,
+          "median_absolute_error": 3.3175,
+          "mape": 1.2662132433153914,
+          "median_percentage_error": 0.5123881378522468,
+          "rmse": 8.968636497539634,
+          "underestimation_rate": 0.21428571428571427,
+          "overestimation_rate": 0.7857142857142857,
+          "large_miss_rate": 0.5,
+          "large_underestimate_rate": 0.07142857142857142,
+          "asymmetric_loss": 7.152797619047618
+        },
+        "1.5": {
+          "n": 42,
+          "mae": 7.119880952380951,
+          "median_absolute_error": 5.04,
+          "mape": 1.5539212756014793,
+          "median_percentage_error": 0.6433684210526316,
+          "rmse": 9.924557714746452,
+          "underestimation_rate": 0.14285714285714285,
+          "overestimation_rate": 0.8571428571428571,
+          "large_miss_rate": 0.5952380952380952,
+          "large_underestimate_rate": 0.023809523809523808,
+          "asymmetric_loss": 8.221428571428572
+        }
+      },
+      "held_out": {
+        "n": 12,
+        "mae": 4.574166666666668,
+        "median_absolute_error": 3.6405000000000007,
+        "mape": 0.8030330355102292,
+        "median_percentage_error": 0.5472251291989665,
+        "rmse": 5.7760586619828125,
+        "underestimation_rate": 0.25,
+        "overestimation_rate": 0.75,
+        "large_miss_rate": 0.6666666666666666,
+        "large_underestimate_rate": 0.25,
+        "asymmetric_loss": 6.654666666666667
+      },
+      "per_category": {
+        "aromatics": {
+          "n": 1,
+          "mae": 8.401000000000003,
+          "median_absolute_error": 8.401000000000003,
+          "mape": 0.542700258397933,
+          "median_percentage_error": 0.542700258397933,
+          "rmse": 8.401000000000003,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 8.401000000000003
+        },
+        "fresh_herbs": {
+          "n": 1,
+          "mae": 4.4830000000000005,
+          "median_absolute_error": 4.4830000000000005,
+          "mape": 0.5330558858501784,
+          "median_percentage_error": 0.5330558858501784,
+          "rmse": 4.4830000000000005,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 1.0,
+          "asymmetric_loss": 8.966000000000001
+        },
+        "fruit": {
+          "n": 1,
+          "mae": 11.034999999999998,
+          "median_absolute_error": 11.034999999999998,
+          "mape": 0.55175,
+          "median_percentage_error": 0.55175,
+          "rmse": 11.034999999999998,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 1.0,
+          "asymmetric_loss": 22.069999999999997
+        },
+        "fruit_vegetables": {
+          "n": 3,
+          "mae": 4.501666666666668,
+          "median_absolute_error": 6.075000000000001,
+          "mape": 1.7243957452261955,
+          "median_percentage_error": 2.1020761245674744,
+          "rmse": 5.2443008749180935,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.6666666666666666,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 4.501666666666668
+        },
+        "leafy": {
+          "n": 2,
+          "mae": 0.9360000000000004,
+          "median_absolute_error": 0.9360000000000004,
+          "mape": 0.1263194421823368,
+          "median_percentage_error": 0.1263194421823368,
+          "rmse": 0.9471647164036469,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 0.9360000000000004
+        },
+        "mushrooms": {
+          "n": 1,
+          "mae": 9.448,
+          "median_absolute_error": 9.448,
+          "mape": 0.617516339869281,
+          "median_percentage_error": 0.617516339869281,
+          "rmse": 9.448,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 1.0,
+          "asymmetric_loss": 18.896
+        },
+        "roots": {
+          "n": 2,
+          "mae": 2.573000000000001,
+          "median_absolute_error": 2.573000000000001,
+          "mape": 0.9721356131087088,
+          "median_percentage_error": 0.9721356131087088,
+          "rmse": 2.582819002562898,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 2.573000000000001
+        },
+        "shellfish": {
+          "n": 1,
+          "mae": 1.0,
+          "median_absolute_error": 1.0,
+          "mape": 0.02127659574468085,
+          "median_percentage_error": 0.02127659574468085,
+          "rmse": 1.0,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 1.0
+        }
+      },
+      "test_rows": [
+        {
+          "canonical": "shrimp",
+          "actual": 47.0,
+          "predicted": 48.0,
+          "family": "shellfish"
+        },
+        {
+          "canonical": "broccoli",
+          "actual": 2.89,
+          "predicted": 8.965000000000002,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "mushroom",
+          "actual": 15.3,
+          "predicted": 5.852000000000001,
+          "family": "mushrooms"
+        },
+        {
+          "canonical": "parsley",
+          "actual": 8.41,
+          "predicted": 3.927,
+          "family": "fresh_herbs"
+        },
+        {
+          "canonical": "green onion",
+          "actual": 15.48,
+          "predicted": 23.881000000000004,
+          "family": "aromatics"
+        },
+        {
+          "canonical": "pumpkin",
+          "actual": 2.25,
+          "predicted": 8.965000000000002,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "taro",
+          "actual": 2.91,
+          "predicted": 5.258000000000001,
+          "family": "roots"
+        },
+        {
+          "canonical": "loofah",
+          "actual": 8.25,
+          "predicted": 8.965000000000002,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "beet",
+          "actual": 2.46,
+          "predicted": 5.258000000000001,
+          "family": "roots"
+        },
+        {
+          "canonical": "napa cabbage",
+          "actual": 7.58,
+          "predicted": 8.371,
+          "family": "leafy"
+        },
+        {
+          "canonical": "plum",
+          "actual": 20.0,
+          "predicted": 8.965000000000002,
+          "family": "fruit"
+        },
+        {
+          "canonical": "water spinach",
+          "actual": 7.29,
+          "predicted": 8.371,
+          "family": "leafy"
+        }
+      ]
+    },
+    "ridge": {
+      "margin": "1.15",
+      "cv": {
+        "n": 42,
+        "mae": 4.9949767721914045,
+        "median_absolute_error": 2.273452097828966,
+        "mape": 1.0684882260968946,
+        "median_percentage_error": 0.3795157172734761,
+        "rmse": 8.11643285971828,
+        "underestimation_rate": 0.35714285714285715,
+        "overestimation_rate": 0.6428571428571429,
+        "large_miss_rate": 0.38095238095238093,
+        "large_underestimate_rate": 0.09523809523809523,
+        "asymmetric_loss": 6.835873197170716
+      },
+      "margin_sensitivity": {
+        "1": {
+          "n": 42,
+          "mae": 4.742475032543065,
+          "median_absolute_error": 2.4172145544494916,
+          "mape": 0.9657479220375655,
+          "median_percentage_error": 0.3042105543626034,
+          "rmse": 8.122903154546252,
+          "underestimation_rate": 0.42857142857142855,
+          "overestimation_rate": 0.5714285714285714,
+          "large_miss_rate": 0.30952380952380953,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 6.922141899396617
+        },
+        "1.1": {
+          "n": 42,
+          "mae": 4.89483930479827,
+          "median_absolute_error": 2.288551718205444,
+          "mape": 1.0321559559545104,
+          "median_percentage_error": 0.3195367730441947,
+          "rmse": 8.104808702958694,
+          "underestimation_rate": 0.38095238095238093,
+          "overestimation_rate": 0.6190476190476191,
+          "large_miss_rate": 0.38095238095238093,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 6.840674099980485
+        },
+        "1.15": {
+          "n": 42,
+          "mae": 4.9949767721914045,
+          "median_absolute_error": 2.273452097828966,
+          "mape": 1.0684882260968946,
+          "median_percentage_error": 0.3795157172734761,
+          "rmse": 8.11643285971828,
+          "underestimation_rate": 0.35714285714285715,
+          "overestimation_rate": 0.6428571428571429,
+          "large_miss_rate": 0.38095238095238093,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 6.835873197170716
+        },
+        "1.25": {
+          "n": 42,
+          "mae": 5.220920400673656,
+          "median_absolute_error": 2.8567829654497916,
+          "mape": 1.1442918176719754,
+          "median_percentage_error": 0.49947360573203936,
+          "rmse": 8.180730219970329,
+          "underestimation_rate": 0.30952380952380953,
+          "overestimation_rate": 0.6904761904761905,
+          "large_miss_rate": 0.5,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 6.8647744320951505
+        },
+        "1.5": {
+          "n": 42,
+          "mae": 6.077799721560192,
+          "median_absolute_error": 4.57853485728846,
+          "mape": 1.3694057486376914,
+          "median_percentage_error": 0.6652579725353417,
+          "rmse": 8.57068873194657,
+          "underestimation_rate": 0.14285714285714285,
+          "overestimation_rate": 0.8571428571428571,
+          "large_miss_rate": 0.6190476190476191,
+          "large_underestimate_rate": 0.047619047619047616,
+          "asymmetric_loss": 7.3750578939276
+        }
+      },
+      "held_out": {
+        "n": 12,
+        "mae": 3.6633817762245706,
+        "median_absolute_error": 3.0110597269761543,
+        "mape": 0.6415570785859299,
+        "median_percentage_error": 0.46855203246627763,
+        "rmse": 4.88381582712321,
+        "underestimation_rate": 0.4166666666666667,
+        "overestimation_rate": 0.5833333333333334,
+        "large_miss_rate": 0.5,
+        "large_underestimate_rate": 0.16666666666666666,
+        "asymmetric_loss": 5.906085123564153
+      },
+      "per_category": {
+        "aromatics": {
+          "n": 1,
+          "mae": 2.9967500000000005,
+          "median_absolute_error": 2.9967500000000005,
+          "mape": 0.19358850129198968,
+          "median_percentage_error": 0.19358850129198968,
+          "rmse": 2.9967500000000005,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 5.993500000000001
+        },
+        "fresh_herbs": {
+          "n": 1,
+          "mae": 3.1429473878875305,
+          "median_absolute_error": 3.1429473878875305,
+          "mape": 0.3737155039105268,
+          "median_percentage_error": 0.3737155039105268,
+          "rmse": 3.1429473878875305,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 6.285894775775061
+        },
+        "fruit": {
+          "n": 1,
+          "mae": 11.267771220440569,
+          "median_absolute_error": 11.267771220440569,
+          "mape": 0.5633885610220284,
+          "median_percentage_error": 0.5633885610220284,
+          "rmse": 11.267771220440569,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 1.0,
+          "asymmetric_loss": 22.535542440881137
+        },
+        "fruit_vegetables": {
+          "n": 3,
+          "mae": 3.157621284419959,
+          "median_absolute_error": 4.180330170846778,
+          "mape": 1.2153622606920735,
+          "median_percentage_error": 1.4464810279746636,
+          "rmse": 3.6938561355130926,
+          "underestimation_rate": 0.3333333333333333,
+          "overestimation_rate": 0.6666666666666666,
+          "large_miss_rate": 0.6666666666666666,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 3.3150224549420653
+        },
+        "leafy": {
+          "n": 2,
+          "mae": 0.7233709485108464,
+          "median_absolute_error": 0.7233709485108464,
+          "mape": 0.09771016794209986,
+          "median_percentage_error": 0.09771016794209986,
+          "rmse": 0.7377604822362618,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 0.7233709485108464
+        },
+        "mushrooms": {
+          "n": 1,
+          "mae": 9.032768048180564,
+          "median_absolute_error": 9.032768048180564,
+          "mape": 0.5903769966131087,
+          "median_percentage_error": 0.5903769966131087,
+          "rmse": 9.032768048180564,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 1.0,
+          "asymmetric_loss": 18.06553609636113
+        },
+        "roots": {
+          "n": 2,
+          "mae": 2.800369453952308,
+          "median_absolute_error": 2.800369453952308,
+          "mape": 1.0574158332442023,
+          "median_percentage_error": 1.0574158332442023,
+          "rmse": 2.8093938988025777,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 2.800369453952308
+        },
+        "shellfish": {
+          "n": 1,
+          "mae": 1.0,
+          "median_absolute_error": 1.0,
+          "mape": 0.02127659574468085,
+          "median_percentage_error": 0.02127659574468085,
+          "rmse": 1.0,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 1.0
+        }
+      },
+      "test_rows": [
+        {
+          "canonical": "shrimp",
+          "actual": 47.0,
+          "predicted": 48.0,
+          "family": "shellfish"
+        },
+        {
+          "canonical": "broccoli",
+          "actual": 2.89,
+          "predicted": 7.070330170846779,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "mushroom",
+          "actual": 15.3,
+          "predicted": 6.2672319518194355,
+          "family": "mushrooms"
+        },
+        {
+          "canonical": "parsley",
+          "actual": 8.41,
+          "predicted": 5.26705261211247,
+          "family": "fresh_herbs"
+        },
+        {
+          "canonical": "green onion",
+          "actual": 15.48,
+          "predicted": 12.48325,
+          "family": "aromatics"
+        },
+        {
+          "canonical": "pumpkin",
+          "actual": 2.25,
+          "predicted": 7.070330170846779,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "taro",
+          "actual": 2.91,
+          "predicted": 5.485369453952308,
+          "family": "roots"
+        },
+        {
+          "canonical": "loofah",
+          "actual": 8.25,
+          "predicted": 7.7777964884336805,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "beet",
+          "actual": 2.46,
+          "predicted": 5.485369453952308,
+          "family": "roots"
+        },
+        {
+          "canonical": "napa cabbage",
+          "actual": 7.58,
+          "predicted": 8.158370948510846,
+          "family": "leafy"
+        },
+        {
+          "canonical": "plum",
+          "actual": 20.0,
+          "predicted": 8.732228779559431,
+          "family": "fruit"
+        },
+        {
+          "canonical": "water spinach",
+          "actual": 7.29,
+          "predicted": 8.158370948510846,
+          "family": "leafy"
+        }
+      ]
+    },
+    "huber": {
+      "margin": "1.25",
+      "cv": {
+        "n": 42,
+        "mae": 4.971348374867516,
+        "median_absolute_error": 2.7997047282200738,
+        "mape": 1.0473696447685312,
+        "median_percentage_error": 0.42607718933835104,
+        "rmse": 7.996002209966846,
+        "underestimation_rate": 0.35714285714285715,
+        "overestimation_rate": 0.6428571428571429,
+        "large_miss_rate": 0.4523809523809524,
+        "large_underestimate_rate": 0.09523809523809523,
+        "asymmetric_loss": 6.80948031347697
+      },
+      "margin_sensitivity": {
+        "1": {
+          "n": 42,
+          "mae": 4.742888528505154,
+          "median_absolute_error": 2.102176470682374,
+          "mape": 0.9250568963303478,
+          "median_percentage_error": 0.3553730785849387,
+          "rmse": 8.064450235924733,
+          "underestimation_rate": 0.5476190476190477,
+          "overestimation_rate": 0.4523809523809524,
+          "large_miss_rate": 0.2857142857142857,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 7.178013279412576
+        },
+        "1.1": {
+          "n": 42,
+          "mae": 4.734260318351032,
+          "median_absolute_error": 2.4723281801659933,
+          "mape": 0.9596007553991266,
+          "median_percentage_error": 0.363841760139609,
+          "rmse": 8.000722051823876,
+          "underestimation_rate": 0.47619047619047616,
+          "overestimation_rate": 0.5238095238095238,
+          "large_miss_rate": 0.35714285714285715,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 6.880581869989734
+        },
+        "1.15": {
+          "n": 42,
+          "mae": 4.781709369509372,
+          "median_absolute_error": 2.6170927840973137,
+          "mape": 0.9847806264572847,
+          "median_percentage_error": 0.3458855353494228,
+          "rmse": 7.986970145014848,
+          "underestimation_rate": 0.42857142857142855,
+          "overestimation_rate": 0.5714285714285714,
+          "large_miss_rate": 0.40476190476190477,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 6.809510899631414
+        },
+        "1.25": {
+          "n": 42,
+          "mae": 4.971348374867516,
+          "median_absolute_error": 2.7997047282200738,
+          "mape": 1.0473696447685312,
+          "median_percentage_error": 0.42607718933835104,
+          "rmse": 7.996002209966846,
+          "underestimation_rate": 0.35714285714285715,
+          "overestimation_rate": 0.6428571428571429,
+          "large_miss_rate": 0.4523809523809524,
+          "large_underestimate_rate": 0.09523809523809523,
+          "asymmetric_loss": 6.80948031347697
+        },
+        "1.5": {
+          "n": 42,
+          "mae": 5.634412133564203,
+          "median_absolute_error": 4.362461841717021,
+          "mape": 1.2275296813652807,
+          "median_percentage_error": 0.5696770736164904,
+          "rmse": 8.228249692323617,
+          "underestimation_rate": 0.2619047619047619,
+          "overestimation_rate": 0.7380952380952381,
+          "large_miss_rate": 0.5238095238095238,
+          "large_underestimate_rate": 0.07142857142857142,
+          "asymmetric_loss": 7.092853216042856
+        }
+      },
+      "held_out": {
+        "n": 12,
+        "mae": 2.9719293813283474,
+        "median_absolute_error": 1.5756663461796347,
+        "mape": 0.6189501074807621,
+        "median_percentage_error": 0.15468496646273322,
+        "rmse": 4.327286106322517,
+        "underestimation_rate": 0.25,
+        "overestimation_rate": 0.75,
+        "large_miss_rate": 0.3333333333333333,
+        "large_underestimate_rate": 0.08333333333333333,
+        "asymmetric_loss": 4.252919323408532
+      },
+      "per_category": {
+        "aromatics": {
+          "n": 1,
+          "mae": 1.911249999999999,
+          "median_absolute_error": 1.911249999999999,
+          "mape": 0.12346576227390174,
+          "median_percentage_error": 0.12346576227390174,
+          "rmse": 1.911249999999999,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 3.822499999999998
+        },
+        "fresh_herbs": {
+          "n": 1,
+          "mae": 0.5149999999999988,
+          "median_absolute_error": 0.5149999999999988,
+          "mape": 0.06123662306777631,
+          "median_percentage_error": 0.06123662306777631,
+          "rmse": 0.5149999999999988,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 0.5149999999999988
+        },
+        "fruit": {
+          "n": 1,
+          "mae": 11.460629304962222,
+          "median_absolute_error": 11.460629304962222,
+          "mape": 0.5730314652481111,
+          "median_percentage_error": 0.5730314652481111,
+          "rmse": 11.460629304962222,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 1.0,
+          "asymmetric_loss": 22.921258609924443
+        },
+        "fruit_vegetables": {
+          "n": 3,
+          "mae": 4.4437685529902655,
+          "median_absolute_error": 5.819624709650178,
+          "mape": 1.6707257520140912,
+          "median_percentage_error": 2.0137109721972934,
+          "rmse": 5.056402063461185,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.6666666666666666,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 4.4437685529902655
+        },
+        "leafy": {
+          "n": 2,
+          "mae": 1.1468174598239416,
+          "median_absolute_error": 1.1468174598239416,
+          "mape": 0.15468496646273322,
+          "median_percentage_error": 0.15468496646273322,
+          "rmse": 1.1559477869510533,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 1.1468174598239416
+        },
+        "mushrooms": {
+          "n": 1,
+          "mae": 2.0,
+          "median_absolute_error": 2.0,
+          "mape": 0.13071895424836602,
+          "median_percentage_error": 0.13071895424836602,
+          "rmse": 2.0,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 4.0
+        },
+        "roots": {
+          "n": 2,
+          "mae": 1.5756663461796347,
+          "median_absolute_error": 1.5756663461796347,
+          "mape": 0.5980623501092839,
+          "median_percentage_error": 0.5980623501092839,
+          "rmse": 1.591649909522531,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.5,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 1.5756663461796347
+        },
+        "shellfish": {
+          "n": 1,
+          "mae": 1.0,
+          "median_absolute_error": 1.0,
+          "mape": 0.02127659574468085,
+          "median_percentage_error": 0.02127659574468085,
+          "rmse": 1.0,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 1.0
+        }
+      },
+      "test_rows": [
+        {
+          "canonical": "shrimp",
+          "actual": 47.0,
+          "predicted": 48.0,
+          "family": "shellfish"
+        },
+        {
+          "canonical": "broccoli",
+          "actual": 2.89,
+          "predicted": 8.709624709650178,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "mushroom",
+          "actual": 15.3,
+          "predicted": 13.3,
+          "family": "mushrooms"
+        },
+        {
+          "canonical": "parsley",
+          "actual": 8.41,
+          "predicted": 8.924999999999999,
+          "family": "fresh_herbs"
+        },
+        {
+          "canonical": "green onion",
+          "actual": 15.48,
+          "predicted": 13.568750000000001,
+          "family": "aromatics"
+        },
+        {
+          "canonical": "pumpkin",
+          "actual": 2.25,
+          "predicted": 8.709624709650178,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "taro",
+          "actual": 2.91,
+          "predicted": 4.260666346179635,
+          "family": "roots"
+        },
+        {
+          "canonical": "loofah",
+          "actual": 8.25,
+          "predicted": 9.30205623967044,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "beet",
+          "actual": 2.46,
+          "predicted": 4.260666346179635,
+          "family": "roots"
+        },
+        {
+          "canonical": "napa cabbage",
+          "actual": 7.58,
+          "predicted": 8.581817459823942,
+          "family": "leafy"
+        },
+        {
+          "canonical": "plum",
+          "actual": 20.0,
+          "predicted": 8.539370695037778,
+          "family": "fruit"
+        },
+        {
+          "canonical": "water spinach",
+          "actual": 7.29,
+          "predicted": 8.581817459823942,
+          "family": "leafy"
+        }
+      ]
+    },
+    "forest": {
+      "margin": "1.15",
+      "cv": {
+        "n": 42,
+        "mae": 5.48034374548983,
+        "median_absolute_error": 3.5183750000000007,
+        "mape": 1.1603175414817624,
+        "median_percentage_error": 0.4521329381924356,
+        "rmse": 8.500099584597766,
+        "underestimation_rate": 0.42857142857142855,
+        "overestimation_rate": 0.5714285714285714,
+        "large_miss_rate": 0.42857142857142855,
+        "large_underestimate_rate": 0.07142857142857142,
+        "asymmetric_loss": 7.627229333086697
+      },
+      "margin_sensitivity": {
+        "1": {
+          "n": 42,
+          "mae": 5.254201718292897,
+          "median_absolute_error": 2.9571685604708104,
+          "mape": 1.0643287967022923,
+          "median_percentage_error": 0.42274432648370475,
+          "rmse": 8.448345087867066,
+          "underestimation_rate": 0.5,
+          "overestimation_rate": 0.5,
+          "large_miss_rate": 0.38095238095238093,
+          "large_underestimate_rate": 0.14285714285714285,
+          "asymmetric_loss": 7.744780341906879
+        },
+        "1.1": {
+          "n": 42,
+          "mae": 5.392295673739755,
+          "median_absolute_error": 3.632887844422343,
+          "mape": 1.1259785190282363,
+          "median_percentage_error": 0.4558553807505422,
+          "rmse": 8.469397938711548,
+          "underestimation_rate": 0.42857142857142855,
+          "overestimation_rate": 0.5714285714285714,
+          "large_miss_rate": 0.38095238095238093,
+          "large_underestimate_rate": 0.07142857142857142,
+          "asymmetric_loss": 7.647411908666776
+        },
+        "1.15": {
+          "n": 42,
+          "mae": 5.48034374548983,
+          "median_absolute_error": 3.5183750000000007,
+          "mape": 1.1603175414817624,
+          "median_percentage_error": 0.4521329381924356,
+          "rmse": 8.500099584597766,
+          "underestimation_rate": 0.42857142857142855,
+          "overestimation_rate": 0.5714285714285714,
+          "large_miss_rate": 0.42857142857142855,
+          "large_underestimate_rate": 0.07142857142857142,
+          "asymmetric_loss": 7.627229333086697
+        },
+        "1.25": {
+          "n": 42,
+          "mae": 5.68752014654036,
+          "median_absolute_error": 3.4759824665021837,
+          "mape": 1.234599985801509,
+          "median_percentage_error": 0.5117309316699401,
+          "rmse": 8.601133195272938,
+          "underestimation_rate": 0.35714285714285715,
+          "overestimation_rate": 0.6428571428571429,
+          "large_miss_rate": 0.5238095238095238,
+          "large_underestimate_rate": 0.07142857142857142,
+          "asymmetric_loss": 7.633484568252099
+        },
+        "1.5": {
+          "n": 42,
+          "mae": 6.474099368900896,
+          "median_absolute_error": 5.33991888951457,
+          "mape": 1.4563399509858437,
+          "median_percentage_error": 0.7354027704853796,
+          "rmse": 9.07191189814624,
+          "underestimation_rate": 0.23809523809523808,
+          "overestimation_rate": 0.7619047619047619,
+          "large_miss_rate": 0.5476190476190477,
+          "large_underestimate_rate": 0.047619047619047616,
+          "asymmetric_loss": 8.052079985766934
+        }
+      },
+      "held_out": {
+        "n": 12,
+        "mae": 4.200083808701952,
+        "median_absolute_error": 2.8967921709987965,
+        "mape": 0.6047446517466307,
+        "median_percentage_error": 0.5416531217710145,
+        "rmse": 5.528183877245082,
+        "underestimation_rate": 0.4166666666666667,
+        "overestimation_rate": 0.5833333333333334,
+        "large_miss_rate": 0.5833333333333334,
+        "large_underestimate_rate": 0.25,
+        "asymmetric_loss": 7.004455376820256
+      },
+      "per_category": {
+        "aromatics": {
+          "n": 1,
+          "mae": 2.9967500000000005,
+          "median_absolute_error": 2.9967500000000005,
+          "mape": 0.19358850129198968,
+          "median_percentage_error": 0.19358850129198968,
+          "rmse": 2.9967500000000005,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 5.993500000000001
+        },
+        "fresh_herbs": {
+          "n": 1,
+          "mae": 4.245125908512136,
+          "median_absolute_error": 4.245125908512136,
+          "mape": 0.5047712138539995,
+          "median_percentage_error": 0.5047712138539995,
+          "rmse": 4.245125908512136,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 1.0,
+          "asymmetric_loss": 8.490251817024271
+        },
+        "fruit": {
+          "n": 1,
+          "mae": 14.438639333301353,
+          "median_absolute_error": 14.438639333301353,
+          "mape": 0.7219319666650676,
+          "median_percentage_error": 0.7219319666650676,
+          "rmse": 14.438639333301353,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 1.0,
+          "asymmetric_loss": 28.877278666602706
+        },
+        "fruit_vegetables": {
+          "n": 3,
+          "mae": 2.6251831643920602,
+          "median_absolute_error": 2.6975959358984376,
+          "mape": 0.7630425351231169,
+          "median_percentage_error": 0.7119709120755838,
+          "rmse": 2.6612876929600233,
+          "underestimation_rate": 0.3333333333333333,
+          "overestimation_rate": 0.6666666666666666,
+          "large_miss_rate": 0.6666666666666666,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 3.665302371518495
+        },
+        "leafy": {
+          "n": 2,
+          "mae": 2.47484316560586,
+          "median_absolute_error": 2.47484316560586,
+          "mape": 0.333371046039856,
+          "median_percentage_error": 0.333371046039856,
+          "rmse": 2.4790872704174887,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 2.47484316560586
+        },
+        "mushrooms": {
+          "n": 1,
+          "mae": 8.851585954226856,
+          "median_absolute_error": 8.851585954226856,
+          "mape": 0.5785350296880297,
+          "median_percentage_error": 0.5785350296880297,
+          "rmse": 8.851585954226856,
+          "underestimation_rate": 1.0,
+          "overestimation_rate": 0.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 1.0,
+          "asymmetric_loss": 17.70317190845371
+        },
+        "roots": {
+          "n": 2,
+          "mae": 3.0218343419975926,
+          "median_absolute_error": 3.0218343419975926,
+          "mape": 1.1404814081333692,
+          "median_percentage_error": 1.1404814081333692,
+          "rmse": 3.030199298804622,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 1.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 3.0218343419975926
+        },
+        "shellfish": {
+          "n": 1,
+          "mae": 1.0,
+          "median_absolute_error": 1.0,
+          "mape": 0.02127659574468085,
+          "median_percentage_error": 0.02127659574468085,
+          "rmse": 1.0,
+          "underestimation_rate": 0.0,
+          "overestimation_rate": 1.0,
+          "large_miss_rate": 0.0,
+          "large_underestimate_rate": 0.0,
+          "asymmetric_loss": 1.0
+        }
+      },
+      "test_rows": [
+        {
+          "canonical": "shrimp",
+          "actual": 47.0,
+          "predicted": 48.0,
+          "family": "shellfish"
+        },
+        {
+          "canonical": "broccoli",
+          "actual": 2.89,
+          "predicted": 4.947595935898438,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "mushroom",
+          "actual": 15.3,
+          "predicted": 6.448414045773144,
+          "family": "mushrooms"
+        },
+        {
+          "canonical": "parsley",
+          "actual": 8.41,
+          "predicted": 4.164874091487865,
+          "family": "fresh_herbs"
+        },
+        {
+          "canonical": "green onion",
+          "actual": 15.48,
+          "predicted": 12.48325,
+          "family": "aromatics"
+        },
+        {
+          "canonical": "pumpkin",
+          "actual": 2.25,
+          "predicted": 4.947595935898438,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "taro",
+          "actual": 2.91,
+          "predicted": 5.706834341997593,
+          "family": "roots"
+        },
+        {
+          "canonical": "loofah",
+          "actual": 8.25,
+          "predicted": 5.129642378620694,
+          "family": "fruit_vegetables"
+        },
+        {
+          "canonical": "beet",
+          "actual": 2.46,
+          "predicted": 5.706834341997593,
+          "family": "roots"
+        },
+        {
+          "canonical": "napa cabbage",
+          "actual": 7.58,
+          "predicted": 9.90984316560586,
+          "family": "leafy"
+        },
+        {
+          "canonical": "plum",
+          "actual": 20.0,
+          "predicted": 5.561360666698646,
+          "family": "fruit"
+        },
+        {
+          "canonical": "water spinach",
+          "actual": 7.29,
+          "predicted": 9.90984316560586,
+          "family": "leafy"
+        }
+      ]
+    }
+  },
+  "legacy_held_out": {
+    "n": 12,
+    "mae": 14.261666666666668,
+    "median_absolute_error": 15.795,
+    "mape": 3.1159755063235934,
+    "median_percentage_error": 2.601772781320938,
+    "rmse": 17.46559904497982,
+    "underestimation_rate": 0.08333333333333333,
+    "overestimation_rate": 0.9166666666666666,
+    "large_miss_rate": 0.6666666666666666,
+    "large_underestimate_rate": 0.0,
+    "asymmetric_loss": 14.55166666666667
+  },
+  "historical_temporal": {
+    "n": 19,
+    "adjusted": {
+      "n": 19,
+      "mae": 1.303865826121908,
+      "median_absolute_error": 1.068552336028751,
+      "mape": 0.14067173489836904,
+      "median_percentage_error": 0.10071042825771001,
+      "rmse": 1.7697943427705247,
+      "underestimation_rate": 0.5263157894736842,
+      "overestimation_rate": 0.47368421052631576,
+      "large_miss_rate": 0.0,
+      "large_underestimate_rate": 0.0,
+      "asymmetric_loss": 1.814063105877901
+    },
+    "unadjusted": {
+      "n": 19,
+      "mae": 1.30719298245614,
+      "median_absolute_error": 0.9933333333333332,
+      "mape": 0.13983437649870162,
+      "median_percentage_error": 0.10926365795724464,
+      "rmse": 1.74247807003744,
+      "underestimation_rate": 0.5263157894736842,
+      "overestimation_rate": 0.47368421052631576,
+      "large_miss_rate": 0.0,
+      "large_underestimate_rate": 0.0,
+      "asymmetric_loss": 1.8698245614035078
+    },
+    "decision": "Seasonal produce CPI transfer is diagnostic only; not deployed"
+  },
+  "leave_family_out": {
+    "n": 54,
+    "mae": 12.954074074074075,
+    "median_absolute_error": 9.555,
+    "mape": 2.7853979946872234,
+    "median_percentage_error": 1.499514091350826,
+    "rmse": 16.66377497136517,
+    "underestimation_rate": 0.1111111111111111,
+    "overestimation_rate": 0.8888888888888888,
+    "large_miss_rate": 0.6481481481481481,
+    "large_underestimate_rate": 0.0,
+    "asymmetric_loss": 13.242592592592594
+  },
+  "ml_retained": false,
+  "ml_decision": "No deployment: CV asymmetric-loss improvement below the 10% materiality gate; small, produce-dominated sample does not establish calibration transfer to packaged foods/cuts. Numeric gate candidates: []"
+}

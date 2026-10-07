@@ -107,7 +107,7 @@ class _MealCardState extends State<MealCard>
                 _Detail(Icons.people_outline, meal.servingsLabel),
                 _Detail(
                   Icons.shopping_bag_outlined,
-                  '${meal.formattedCost} additional',
+                  '${meal.formattedCost} estimated additional',
                 ),
               ],
             ),

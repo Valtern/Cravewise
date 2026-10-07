@@ -42,13 +42,13 @@ def test_valid_api_response_contains_partitioned_requirements_and_exact_cost(cat
     )
     # 220 g thigh (25/100 g), 12 g ginger (14/100 g), 15 ml sauce (10/100 ml),
     # 10 ml oil (10/100 ml), and free water; rice is already in the pantry.
-    assert rice_meal["estimated_additional_cost"] == "59.18"
+    assert rice_meal["estimated_additional_cost"] == "60"
     assert {q["name"]: q["estimated_cost"] for q in rice_meal["missing_ingredients"]} == {
-        "chicken thigh": "55.00",
-        "ginger": "1.68",
-        "soy sauce": "1.50",
-        "cooking oil": "1.00",
-        "water": "0.00",
+        "chicken thigh": "55",
+        "ginger": "2",
+        "soy sauce": "2",
+        "cooking oil": "1",
+        "water": "0",
     }
 
 
@@ -118,10 +118,10 @@ def test_api_exact_exclusion_and_legacy_category_exclusion(catalog_client):
 def test_api_enforces_exact_development_price_budget_boundary(catalog_client):
     payload = {"available_ingredients": ["rice"], "limit": 100}
     at_boundary = catalog_client.post(
-        "/api/v1/recommendations", json={**payload, "budget": "59.18"}
+        "/api/v1/recommendations", json={**payload, "budget": "60"}
     ).json()
     below_boundary = catalog_client.post(
-        "/api/v1/recommendations", json={**payload, "budget": "59.17"}
+        "/api/v1/recommendations", json={**payload, "budget": "59.99"}
     ).json()
     assert "Ginger chicken rice" in {meal["name"] for meal in at_boundary["recommendations"]}
     assert "Ginger chicken rice" not in {meal["name"] for meal in below_boundary["recommendations"]}
@@ -138,9 +138,7 @@ def test_zero_budget_empty_and_full_pantry(catalog_client):
     )
     assert full.status_code == 200
     assert full.json()["total_feasible"] == len(full.json()["recommendations"]) == 100
-    assert all(
-        item["estimated_additional_cost"] == "0.00" for item in full.json()["recommendations"]
-    )
+    assert all(item["estimated_additional_cost"] == "0" for item in full.json()["recommendations"])
     assert all(item["missing_ingredients"] == [] for item in full.json()["recommendations"])
 
 

@@ -1,0 +1,6205 @@
+{
+  "api_compatible": true,
+  "health": {
+    "status": "ok"
+  },
+  "before": {
+    "immutable": {
+      "price_observations": [
+        69657,
+        "57de918a62961385846070415f98ebb0"
+      ],
+      "price_source_rows": [
+        16287,
+        "f576609a6f0aee50c46c3f9d02c065bf"
+      ],
+      "daily_price_references": [
+        941,
+        "e62db82a057062d9e03742e2509544ea"
+      ]
+    },
+    "required": {
+      "required_ingredient_unit_pairs": 257,
+      "scope": "required_recipe_pairs",
+      "counts": {
+        "legacy_fallback": 185,
+        "official_daily": 29,
+        "unpriced": 43
+      },
+      "counts_by_evidence": {
+        "direct_retail": 13,
+        "direct_wholesale": 15,
+        "standard_unit": 1,
+        "edible_yield": 0,
+        "modeled": 0,
+        "category_estimate": 0,
+        "synthetic": 185,
+        "unpriced": 43
+      },
+      "counts_by_priority": {
+        "official_retail": 14,
+        "official_wholesale": 15,
+        "modeled_reference": 0,
+        "legacy_fallback": 185,
+        "unpriced": 43
+      },
+      "selected_official_prices": [
+        {
+          "canonical": "apple",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "avocado",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "bell pepper",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "bok choy",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cabbage",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "carrot",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cauliflower",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "celery",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cucumber",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "egg",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "egg",
+          "unit": "piece",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "standard_unit",
+          "conversion": {
+            "id": "taiwan-standard-whole-egg-60g",
+            "source": "taichung",
+            "canonical": "egg",
+            "source_product": "雞蛋",
+            "source_unit": "g",
+            "target_unit": "piece",
+            "target_reference_quantity": "1",
+            "grams_per_target_unit": "60",
+            "evidence_class": "standard_unit",
+            "factor_source": "Taiwan Ministry of Agriculture 2023 Food Balance Table, note: chicken eggs converted at 60 grams per egg since 2009",
+            "factor_url": "https://eng.moa.gov.tw/upload/files/eng_web_structure/2505782/BB_B01_112.pdf",
+            "limitations": "A standardized whole-egg estimate. Actual egg mass varies; this is not a directly observed price per egg or an edible shell-free mass conversion.",
+            "registry_version": "reviewed-standard-units-v1",
+            "reviewed_at": "2026-10-06",
+            "parent_reference_fingerprint": "033c31b6fc6f8172d2f872254d49990f6e990db6eb0aafba88d7430b8c26ae09",
+            "arithmetic": "native_price_sum * grams_per_target_unit / (sample_count * native_quantity)",
+            "numerator": "24360.00",
+            "denominator": "4800",
+            "rounding": "upward once at the final target reference boundary"
+          }
+        },
+        {
+          "canonical": "garlic",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "ginger",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "green onion",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "lemon",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "mushroom",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "onion",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "orange",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "parsley",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "peach",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pear",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-03",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pineapple",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "potato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pumpkin",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "rice",
+          "unit": "g",
+          "kind": "retail",
+          "source": "moa-rice",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "spinach",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "strawberry",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "sweet potato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "tomato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        }
+      ],
+      "active_daily_references": 72,
+      "archived_daily_references": 869,
+      "stale_or_future_current_references": 0,
+      "incompatible_official_units": [
+        [
+          "banana",
+          "g"
+        ],
+        [
+          "chili",
+          "g"
+        ],
+        [
+          "eggplant",
+          "g"
+        ],
+        [
+          "glutinous rice",
+          "g"
+        ]
+      ],
+      "fallback_or_unpriced": [
+        {
+          "canonical": "active dry yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "allspice",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond meal",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "apple",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "apple cider",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "apple juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "baking powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "baking powder",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "baking soda",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "balsamic vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "banana",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "basil",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bay leaf",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "beef stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bell pepper",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "black pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bourbon",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "brandy",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bread",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bread crumbs",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bread flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "brown sugar",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "brown sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "bulgur",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "butter",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "butter",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "buttermilk",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned chickpea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canola oil",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "canola oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cardamom",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "carrot",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "cashew",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "caster sugar",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cayenne pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "champagne vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cheddar cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken breast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken drumstick",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken wingette",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chickpea flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chili",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "chili flake",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chili powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chipotle powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chive",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cider vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cinnamon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cinnamon",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "clove",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cocoa powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coconut milk",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coffee liqueur",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cooked rice",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cooking oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coriander leaf",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coriander seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cornmeal",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cornstarch",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "couscous",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cream",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cream cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cucumber",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "cumin",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cumin seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "currant",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "dark chocolate",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "date",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "date",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "desiccated coconut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dill",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried apricot",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried basil",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried black-eyed pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried chickpea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried cranberry",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried lemon peel",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried minced onion",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried oregano",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried rosemary",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried sage",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried thyme",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dry split pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "duck",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "egg white",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "egg white",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "egg yolk",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "eggplant",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "fresh coconut flesh",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "fresh yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "frozen corn",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "garlic",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "garlic powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "garlic salt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ghee",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "glutinous rice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "golden syrup",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "golden syrup",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "green onion",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "ground ginger",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ground ginger",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "ground pork",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "half-and-half",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ham",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "hazelnut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "honey",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "hot sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "icing sugar",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "icing sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "instant coffee",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "instant yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "italian seasoning",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lamb",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "lemon juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon zest",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lentil",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lime",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "malt vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "maple syrup",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "maple syrup",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "margarine",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mascarpone",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mayonnaise",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "milk",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "milk",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "milk powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mint",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mixed spice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "molasses",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mustard powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mustard seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "nutmeg",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "nutmeg",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "oats",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "olive oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "onion",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "onion powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "onion salt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "orange juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "orange zest",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "oregano",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "paprika",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "parmesan cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "parsley",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "pasta",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peanut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peanut butter",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peanut butter",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "peanut oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pecan",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peppermint extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pickled cucumber",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "piper pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pistachio",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "plain flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "plain flour",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "plantain",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "potato",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "prepared mustard",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "puff pastry",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "raisin",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "raspberry",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red kidney bean",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red wine",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red wine vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "rice cereal",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rice flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rice vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ricotta cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rosemary",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rum",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "salmon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "salt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "salt",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "semolina",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame paste",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "silken tofu",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "smoked paprika",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "smoked salmon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sour cream",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sourdough starter",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "soy sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sugar",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "sunflower oil",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "sunflower oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sweetened chocolate chip",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sweetened condensed milk",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tangerine",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "thyme",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tofu",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tomato",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "tomato",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "tomato ketchup",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tomato paste",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tuna",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "turmeric",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla bean",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla essence",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vegetable shortening",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vegetable stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "walnut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "walnut",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "water",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "water",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "wheat bran",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "wheat bran",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "wheat germ",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "whiskey",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "white pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "white vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "whole wheat flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "worcestershire sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yogurt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yogurt",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "zucchini",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        }
+      ]
+    },
+    "pantry": {
+      "required_ingredient_unit_pairs": 307,
+      "scope": "active_pantry",
+      "counts": {
+        "legacy_fallback": 208,
+        "official_daily": 56,
+        "unpriced": 43
+      },
+      "counts_by_evidence": {
+        "direct_retail": 22,
+        "direct_wholesale": 33,
+        "standard_unit": 1,
+        "edible_yield": 0,
+        "modeled": 0,
+        "category_estimate": 0,
+        "synthetic": 208,
+        "unpriced": 43
+      },
+      "counts_by_priority": {
+        "official_retail": 23,
+        "official_wholesale": 33,
+        "modeled_reference": 0,
+        "legacy_fallback": 208,
+        "unpriced": 43
+      },
+      "selected_official_prices": [
+        {
+          "canonical": "apple",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "avocado",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "banana",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "beet",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "bell pepper",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "bitter melon",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "bok choy",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "broccoli",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cabbage",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "carrot",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cauliflower",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "celery",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "chili",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cucumber",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "daikon",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "edamame",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "egg",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "egg",
+          "unit": "piece",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "standard_unit",
+          "conversion": {
+            "id": "taiwan-standard-whole-egg-60g",
+            "source": "taichung",
+            "canonical": "egg",
+            "source_product": "雞蛋",
+            "source_unit": "g",
+            "target_unit": "piece",
+            "target_reference_quantity": "1",
+            "grams_per_target_unit": "60",
+            "evidence_class": "standard_unit",
+            "factor_source": "Taiwan Ministry of Agriculture 2023 Food Balance Table, note: chicken eggs converted at 60 grams per egg since 2009",
+            "factor_url": "https://eng.moa.gov.tw/upload/files/eng_web_structure/2505782/BB_B01_112.pdf",
+            "limitations": "A standardized whole-egg estimate. Actual egg mass varies; this is not a directly observed price per egg or an edible shell-free mass conversion.",
+            "registry_version": "reviewed-standard-units-v1",
+            "reviewed_at": "2026-10-06",
+            "parent_reference_fingerprint": "033c31b6fc6f8172d2f872254d49990f6e990db6eb0aafba88d7430b8c26ae09",
+            "arithmetic": "native_price_sum * grams_per_target_unit / (sample_count * native_quantity)",
+            "numerator": "24360.00",
+            "denominator": "4800",
+            "rounding": "upward once at the final target reference boundary"
+          }
+        },
+        {
+          "canonical": "eggplant",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "enoki mushroom",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "garlic",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "garlic chive",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "ginger",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "glutinous rice",
+          "unit": "g",
+          "kind": "retail",
+          "source": "moa-rice",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "grape",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "green bean",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "green onion",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "guava",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "king oyster mushroom",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "lemon",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "lettuce",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "loofah",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "lotus root",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "mushroom",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "napa cabbage",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "onion",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "orange",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "papaya",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "parsley",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "peach",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pear",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-03",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pineapple",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "plum",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "potato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pumpkin",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "rice",
+          "unit": "g",
+          "kind": "retail",
+          "source": "moa-rice",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "shiitake mushroom",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "shrimp",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "spinach",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "strawberry",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "sweet potato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "taiwanese basil",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "taro",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "tomato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "water spinach",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "winter melon",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        }
+      ],
+      "active_daily_references": 72,
+      "archived_daily_references": 869,
+      "stale_or_future_current_references": 0,
+      "incompatible_official_units": [],
+      "fallback_or_unpriced": [
+        {
+          "canonical": "active dry yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "allspice",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond meal",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "apple",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "apple cider",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "apple juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "baking powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "baking powder",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "baking soda",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "balsamic vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "banana",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "basil",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bay leaf",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "beef stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "beef strips",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bell pepper",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "black bean",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "black pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bourbon",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "brandy",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bread",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bread crumbs",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bread flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "brown sugar",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "brown sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "bulgur",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bulgur",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "butter",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "butter",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "buttermilk",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned chickpea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned sardine",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned tomato",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned tuna",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canola oil",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "canola oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cardamom",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "carrot",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "cashew",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "caster sugar",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cayenne pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "champagne vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cheddar cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken breast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken drumstick",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken thigh",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken wingette",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chickpea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chickpea flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chili",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "chili flake",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chili powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chipotle powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chive",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cider vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cinnamon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cinnamon",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "clove",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cocoa powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coconut milk",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coffee liqueur",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cooked rice",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cooking oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coriander leaf",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coriander seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cornmeal",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cornstarch",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "couscous",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cream",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cream cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cucumber",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "cumin",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cumin seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "currant",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "currant",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "curry powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dark chocolate",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "date",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "date",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "desiccated coconut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dill",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried apricot",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried basil",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried black-eyed pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried chickpea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried cranberry",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried lemon peel",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried minced onion",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried oregano",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried rosemary",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried sage",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried thyme",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dry split pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "duck",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "egg white",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "egg white",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "egg yolk",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "eggplant",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "flour tortilla",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "fresh coconut flesh",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "fresh yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "frozen corn",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "garlic",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "garlic powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "garlic salt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ghee",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "glutinous rice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "golden syrup",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "golden syrup",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "green onion",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "ground beef",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ground ginger",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ground ginger",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "ground pork",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "half-and-half",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ham",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "hazelnut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "honey",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "hot sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "icing sugar",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "icing sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "instant coffee",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "instant yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "italian seasoning",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lamb",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "lemon juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon zest",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lentil",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lime",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lime",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "malt vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "maple syrup",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "maple syrup",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "margarine",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mascarpone",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mayonnaise",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "milk",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "milk",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "milk powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mint",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mixed spice",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mixed spice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "molasses",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mustard powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mustard seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "nutmeg",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "nutmeg",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "oats",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "olive oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "onion",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "onion powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "onion salt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "orange juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "orange zest",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "oregano",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pandan leaf",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "paprika",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "parmesan cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "parsley",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "pasta",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peanut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peanut butter",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peanut butter",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "peanut oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pecan",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peppermint extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pickled cucumber",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "piper pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pistachio",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "plain flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "plain flour",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "plantain",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pork shoulder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pork strips",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "potato",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "prepared mustard",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "puff pastry",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "raisin",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "raspberry",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red kidney bean",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red wine",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red wine vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "rice cereal",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rice flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rice noodles",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rice vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ricotta cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rosemary",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rum",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "saffron",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "salmon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "salt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "salt",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "seaweed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "semolina",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame paste",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "silken tofu",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "smoked paprika",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "smoked salmon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sour cream",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sourdough starter",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "soy sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sugar",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "sunflower oil",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "sunflower oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sweet corn",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sweetened chocolate chip",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sweetened condensed milk",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tangerine",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "thyme",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tofu",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tomato",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "tomato",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "tomato ketchup",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tomato paste",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tuna",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "turmeric",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla bean",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla essence",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vegetable shortening",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vegetable stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "walnut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "walnut",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "water",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "water",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "wheat bran",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "wheat bran",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "wheat germ",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "wheat noodles",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "whiskey",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "white fish",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "white pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "white vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "whole wheat flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "worcestershire sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yogurt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yogurt",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "zucchini",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        }
+      ]
+    },
+    "ingredient_count": 263,
+    "active_recipes": 212
+  },
+  "write": true,
+  "activation": {
+    "added": 115,
+    "activated": 115,
+    "model_source": "price-model-v2",
+    "observations_modified": 0
+  },
+  "replay": {
+    "added": 0,
+    "activated": 0,
+    "model_source": "price-model-v2",
+    "observations_modified": 0
+  },
+  "after": {
+    "immutable": {
+      "price_observations": [
+        69657,
+        "57de918a62961385846070415f98ebb0"
+      ],
+      "price_source_rows": [
+        16287,
+        "f576609a6f0aee50c46c3f9d02c065bf"
+      ],
+      "daily_price_references": [
+        941,
+        "e62db82a057062d9e03742e2509544ea"
+      ]
+    },
+    "required": {
+      "required_ingredient_unit_pairs": 257,
+      "scope": "required_recipe_pairs",
+      "counts": {
+        "legacy_fallback": 133,
+        "official_daily": 29,
+        "unpriced": 42,
+        "modeled_reference": 53
+      },
+      "counts_by_evidence": {
+        "direct_retail": 13,
+        "direct_wholesale": 15,
+        "standard_unit": 1,
+        "edible_yield": 0,
+        "modeled": 4,
+        "category_estimate": 49,
+        "synthetic": 133,
+        "unpriced": 42
+      },
+      "counts_by_priority": {
+        "official_retail": 14,
+        "official_wholesale": 15,
+        "modeled_reference": 53,
+        "legacy_fallback": 133,
+        "unpriced": 42
+      },
+      "selected_official_prices": [
+        {
+          "canonical": "apple",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "avocado",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "bell pepper",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "bok choy",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cabbage",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "carrot",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cauliflower",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "celery",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cucumber",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "egg",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "egg",
+          "unit": "piece",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "standard_unit",
+          "conversion": {
+            "id": "taiwan-standard-whole-egg-60g",
+            "source": "taichung",
+            "canonical": "egg",
+            "source_product": "雞蛋",
+            "source_unit": "g",
+            "target_unit": "piece",
+            "target_reference_quantity": "1",
+            "grams_per_target_unit": "60",
+            "evidence_class": "standard_unit",
+            "factor_source": "Taiwan Ministry of Agriculture 2023 Food Balance Table, note: chicken eggs converted at 60 grams per egg since 2009",
+            "factor_url": "https://eng.moa.gov.tw/upload/files/eng_web_structure/2505782/BB_B01_112.pdf",
+            "limitations": "A standardized whole-egg estimate. Actual egg mass varies; this is not a directly observed price per egg or an edible shell-free mass conversion.",
+            "registry_version": "reviewed-standard-units-v1",
+            "reviewed_at": "2026-10-06",
+            "parent_reference_fingerprint": "033c31b6fc6f8172d2f872254d49990f6e990db6eb0aafba88d7430b8c26ae09",
+            "arithmetic": "native_price_sum * grams_per_target_unit / (sample_count * native_quantity)",
+            "numerator": "24360.00",
+            "denominator": "4800",
+            "rounding": "upward once at the final target reference boundary"
+          }
+        },
+        {
+          "canonical": "garlic",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "ginger",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "green onion",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "lemon",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "mushroom",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "onion",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "orange",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "parsley",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "peach",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pear",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-03",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pineapple",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "potato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pumpkin",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "rice",
+          "unit": "g",
+          "kind": "retail",
+          "source": "moa-rice",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "spinach",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "strawberry",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "sweet potato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "tomato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        }
+      ],
+      "active_daily_references": 187,
+      "archived_daily_references": 869,
+      "stale_or_future_current_references": 0,
+      "incompatible_official_units": [
+        [
+          "banana",
+          "g"
+        ],
+        [
+          "bulgur",
+          "g"
+        ],
+        [
+          "chili",
+          "g"
+        ],
+        [
+          "eggplant",
+          "g"
+        ],
+        [
+          "glutinous rice",
+          "g"
+        ],
+        [
+          "lime",
+          "g"
+        ]
+      ],
+      "fallback_or_unpriced": [
+        {
+          "canonical": "active dry yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "allspice",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond meal",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "apple",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "apple cider",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "apple juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "baking powder",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "baking soda",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "balsamic vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "banana",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "bay leaf",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "beef stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bell pepper",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "bourbon",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "brandy",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bread",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bread crumbs",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "brown sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "bulgur",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "butter",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "canned chickpea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canola oil",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "cardamom",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "carrot",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "cashew",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cayenne pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "champagne vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cheddar cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chickpea flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chili",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "chili flake",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chili powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chipotle powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cider vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cinnamon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cinnamon",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "clove",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cocoa powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coconut milk",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coffee liqueur",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cooked rice",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coriander seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cream cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cucumber",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "cumin",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cumin seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "currant",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "dark chocolate",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "date",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "date",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "desiccated coconut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried apricot",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried basil",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried black-eyed pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried chickpea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried cranberry",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried lemon peel",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried minced onion",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried oregano",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried rosemary",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried sage",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried thyme",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dry split pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "duck",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "egg white",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "egg yolk",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "eggplant",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "fresh coconut flesh",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "fresh yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "frozen corn",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "garlic",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "garlic powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "garlic salt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "glutinous rice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "golden syrup",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "golden syrup",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "green onion",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "ground ginger",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ground ginger",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "ham",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "hazelnut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "honey",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "hot sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "icing sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "instant coffee",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "instant yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "italian seasoning",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lamb",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "lemon juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon zest",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lentil",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lime",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "malt vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "maple syrup",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "maple syrup",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mascarpone",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mayonnaise",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "milk",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "milk powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mixed spice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "molasses",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mustard powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mustard seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "nutmeg",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "nutmeg",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "onion",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "onion powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "onion salt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "orange juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "orange zest",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "paprika",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "parmesan cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "parsley",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "peanut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peanut butter",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peanut butter",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "pecan",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peppermint extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pickled cucumber",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pistachio",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "plain flour",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "potato",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "prepared mustard",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "puff pastry",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "raisin",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red kidney bean",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red wine",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red wine vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "rice vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ricotta cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rum",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "salmon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "salt",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "sesame oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame paste",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "silken tofu",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "smoked paprika",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "smoked salmon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sour cream",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sourdough starter",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "soy sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "sunflower oil",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "sweetened chocolate chip",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sweetened condensed milk",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tofu",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tomato",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "tomato",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "tomato ketchup",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tomato paste",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tuna",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "turmeric",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla bean",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla essence",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vegetable stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "walnut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "walnut",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "water",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "water",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "wheat bran",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "whiskey",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "white vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "worcestershire sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yogurt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yogurt",
+          "unit": "ml",
+          "basis": "unpriced"
+        }
+      ]
+    },
+    "pantry": {
+      "required_ingredient_unit_pairs": 307,
+      "scope": "active_pantry",
+      "counts": {
+        "legacy_fallback": 147,
+        "official_daily": 56,
+        "unpriced": 42,
+        "modeled_reference": 62
+      },
+      "counts_by_evidence": {
+        "direct_retail": 22,
+        "direct_wholesale": 33,
+        "standard_unit": 1,
+        "edible_yield": 0,
+        "modeled": 4,
+        "category_estimate": 58,
+        "synthetic": 147,
+        "unpriced": 42
+      },
+      "counts_by_priority": {
+        "official_retail": 23,
+        "official_wholesale": 33,
+        "modeled_reference": 62,
+        "legacy_fallback": 147,
+        "unpriced": 42
+      },
+      "selected_official_prices": [
+        {
+          "canonical": "apple",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "avocado",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "banana",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "beet",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "bell pepper",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "bitter melon",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "bok choy",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "broccoli",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cabbage",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "carrot",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cauliflower",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "celery",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "chili",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "cucumber",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "daikon",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "edamame",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "egg",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "egg",
+          "unit": "piece",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "standard_unit",
+          "conversion": {
+            "id": "taiwan-standard-whole-egg-60g",
+            "source": "taichung",
+            "canonical": "egg",
+            "source_product": "雞蛋",
+            "source_unit": "g",
+            "target_unit": "piece",
+            "target_reference_quantity": "1",
+            "grams_per_target_unit": "60",
+            "evidence_class": "standard_unit",
+            "factor_source": "Taiwan Ministry of Agriculture 2023 Food Balance Table, note: chicken eggs converted at 60 grams per egg since 2009",
+            "factor_url": "https://eng.moa.gov.tw/upload/files/eng_web_structure/2505782/BB_B01_112.pdf",
+            "limitations": "A standardized whole-egg estimate. Actual egg mass varies; this is not a directly observed price per egg or an edible shell-free mass conversion.",
+            "registry_version": "reviewed-standard-units-v1",
+            "reviewed_at": "2026-10-06",
+            "parent_reference_fingerprint": "033c31b6fc6f8172d2f872254d49990f6e990db6eb0aafba88d7430b8c26ae09",
+            "arithmetic": "native_price_sum * grams_per_target_unit / (sample_count * native_quantity)",
+            "numerator": "24360.00",
+            "denominator": "4800",
+            "rounding": "upward once at the final target reference boundary"
+          }
+        },
+        {
+          "canonical": "eggplant",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "enoki mushroom",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "garlic",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "garlic chive",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "ginger",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "glutinous rice",
+          "unit": "g",
+          "kind": "retail",
+          "source": "moa-rice",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "grape",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "green bean",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "green onion",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "guava",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "king oyster mushroom",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "lemon",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "lettuce",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "loofah",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "lotus root",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "mushroom",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "napa cabbage",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "onion",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "orange",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "papaya",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "parsley",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "peach",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pear",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-03",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pineapple",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "plum",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "potato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "pumpkin",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "rice",
+          "unit": "g",
+          "kind": "retail",
+          "source": "moa-rice",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "shiitake mushroom",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "shrimp",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "spinach",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "strawberry",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-04",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "sweet potato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "taiwanese basil",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "taro",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "tomato",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "water spinach",
+          "unit": "g",
+          "kind": "retail",
+          "source": "taichung",
+          "day": "2026-10-05",
+          "evidence_class": "direct_official",
+          "conversion": null
+        },
+        {
+          "canonical": "winter melon",
+          "unit": "g",
+          "kind": "wholesale",
+          "source": "moa-trade",
+          "day": "2026-10-06",
+          "evidence_class": "direct_official",
+          "conversion": null
+        }
+      ],
+      "active_daily_references": 187,
+      "archived_daily_references": 869,
+      "stale_or_future_current_references": 0,
+      "incompatible_official_units": [],
+      "fallback_or_unpriced": [
+        {
+          "canonical": "active dry yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "allspice",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "almond meal",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "apple",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "apple cider",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "apple juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "baking powder",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "baking soda",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "balsamic vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "banana",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "bay leaf",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "beef stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bell pepper",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "black bean",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bourbon",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "brandy",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bread",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "bread crumbs",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "brown sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "bulgur",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "butter",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "canned chickpea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned sardine",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned tomato",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canned tuna",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "canola oil",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "cardamom",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "carrot",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "cashew",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cayenne pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "champagne vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cheddar cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chicken thigh",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chickpea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chickpea flour",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chili",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "chili flake",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chili powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "chipotle powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cider vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cinnamon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cinnamon",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "clove",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cocoa powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coconut milk",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coffee liqueur",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cooked rice",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "coriander seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cream cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cucumber",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "cumin",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "cumin seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "currant",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "currant",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "curry powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dark chocolate",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "date",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "date",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "desiccated coconut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried apricot",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried basil",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried black-eyed pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried chickpea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried cranberry",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried lemon peel",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried minced onion",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried oregano",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried rosemary",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried sage",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dried thyme",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "dry split pea",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "duck",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "egg white",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "egg yolk",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "eggplant",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "flour tortilla",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "fresh coconut flesh",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "fresh yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "frozen corn",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "garlic",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "garlic powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "garlic salt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "glutinous rice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "golden syrup",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "golden syrup",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "green onion",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "ground ginger",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ground ginger",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "ham",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "hazelnut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "honey",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "hot sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "icing sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "instant coffee",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "instant yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "italian seasoning",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lamb",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "lemon juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon pepper",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lemon zest",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lentil",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "lime",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "malt vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "maple syrup",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "maple syrup",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mascarpone",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mayonnaise",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "milk",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "milk powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mixed spice",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mixed spice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "molasses",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mustard powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "mustard seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "nutmeg",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "nutmeg",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "onion",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "onion powder",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "onion salt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "orange juice",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "orange zest",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "paprika",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "parmesan cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "parsley",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "peanut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peanut butter",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peanut butter",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "pecan",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "peppermint extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pickled cucumber",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "pistachio",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "plain flour",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "potato",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "prepared mustard",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "puff pastry",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "raisin",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red kidney bean",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red wine",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "red wine vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rice",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "rice vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "ricotta cheese",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "rum",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "saffron",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "salmon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "salt",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "seaweed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame oil",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame paste",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sesame seed",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "silken tofu",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "smoked paprika",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "smoked salmon",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sour cream",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sourdough starter",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "soy sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sugar",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "sunflower oil",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "sweet corn",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sweetened chocolate chip",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "sweetened condensed milk",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tofu",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tomato",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "tomato",
+          "unit": "piece",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "tomato ketchup",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tomato paste",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "tuna",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "turmeric",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla bean",
+          "unit": "piece",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla essence",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vanilla extract",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "vegetable stock",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "walnut",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "walnut",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "water",
+          "unit": "g",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "water",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "wheat bran",
+          "unit": "ml",
+          "basis": "unpriced"
+        },
+        {
+          "canonical": "whiskey",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "white fish",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "white vinegar",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "worcestershire sauce",
+          "unit": "ml",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yeast",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yogurt",
+          "unit": "g",
+          "basis": "legacy_fallback"
+        },
+        {
+          "canonical": "yogurt",
+          "unit": "ml",
+          "basis": "unpriced"
+        }
+      ]
+    },
+    "ingredient_count": 263,
+    "active_recipes": 212
+  },
+  "unchanged_observed_evidence": true,
+  "recommendations_identical": true,
+  "empty_pantry_feasible": 8,
+  "customer_evidence_classes": [
+    "category_estimate",
+    "modeled",
+    "standard_unit",
+    "synthetic"
+  ],
+  "deployed_whole_twd_fraction_verified": true,
+  "api_deployment_id": "acc8bd16-e594-4e4f-b0b7-9e561f81334f",
+  "verified_code_sha": "ad9e7d3c10bfd394930f314ef647b338dabff015",
+  "production_price_writes": 0,
+  "common_pantry_profile": {
+    "available_ingredients": [
+      "baking powder",
+      "black pepper",
+      "brown sugar",
+      "butter",
+      "cooking oil",
+      "egg",
+      "milk",
+      "olive oil",
+      "plain flour",
+      "salt",
+      "sugar",
+      "water"
+    ],
+    "results": {
+      "20": {
+        "total_feasible": 11,
+        "ranked_ids": [
+          203,
+          143,
+          128,
+          267,
+          113,
+          147,
+          291,
+          196,
+          301,
+          151,
+          153
+        ]
+      },
+      "50": {
+        "total_feasible": 14,
+        "ranked_ids": [
+          203,
+          143,
+          128,
+          267,
+          113,
+          147,
+          291,
+          196,
+          301,
+          151,
+          153,
+          115,
+          152,
+          111
+        ]
+      },
+      "100": {
+        "total_feasible": 18,
+        "ranked_ids": [
+          203,
+          143,
+          128,
+          267,
+          113,
+          147,
+          291,
+          196,
+          301,
+          151,
+          153,
+          115,
+          152,
+          111,
+          104,
+          105,
+          109,
+          116
+        ]
+      },
+      "200": {
+        "total_feasible": 21,
+        "ranked_ids": [
+          203,
+          143,
+          128,
+          267,
+          113,
+          147,
+          291,
+          196,
+          301,
+          151,
+          153,
+          115,
+          152,
+          111,
+          104,
+          105,
+          109,
+          116,
+          130,
+          102,
+          148
+        ]
+      },
+      "10000": {
+        "total_feasible": 23,
+        "ranked_ids": [
+          203,
+          143,
+          128,
+          267,
+          113,
+          147,
+          291,
+          196,
+          301,
+          151,
+          153,
+          115,
+          152,
+          111,
+          104,
+          105,
+          109,
+          116,
+          130,
+          102,
+          148,
+          101,
+          110
+        ]
+      }
+    },
+    "audit_ranking_matches": true,
+    "whole_twd_fraction_verified": true
+  }
+}
