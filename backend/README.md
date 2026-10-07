@@ -487,3 +487,16 @@ minimal manually reviewed product facts and a read-only catalog what-if:
 `python -m app.data.retail_web_audit --as-of 2026-10-07` (optionally `--catalog`).
 Source reuse remains unresolved; every output is research-only and no retailer
 price, adapter, write command or recurring acquisition is enabled.
+
+## Modeled pricing v2
+
+The subsequent [modeled pricing milestone](../docs/price-model-v2.md) uses minimal
+reviewed facts as explicit model inputs, preserving the older direct-feed quarantine.
+Offline deterministic references replace 61 canonical fallbacks in simulation; direct
+official anchors remain preferred. Historical food CPI, a US chicken premium ratio,
+reviewed egg fractions and same-dimensional family medians retain exact provenance.
+ML calibration was evaluated locally and rejected; no sklearn runtime is installed.
+Use `python -m app.data.price_model_audit --output ../docs/price-model-audit.json` for
+the pinned recipe audit. `price_model_promote` defaults to no writes; its explicit
+write command permits only the verified development endpoint. No schema migration
+or customer external price lookup is introduced.

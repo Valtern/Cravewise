@@ -172,7 +172,7 @@ def audit():
         phase1_readiness=(
             "Pricing is sufficient for controlled Phase 1 experiments using "
             "declared pantry coverage and quantified recipes; full empty-pantry catalog remains "
-            "blocked by source-only quantities. Estimates are not guarantees of checkout affordability."
+            "blocked by source-only quantities. Estimates do not guarantee checkout affordability."
         ),
     )
     return report

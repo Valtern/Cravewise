@@ -26,6 +26,7 @@ def test_promotion_replay_and_source_version_changes_are_immutable():
         changed[0]["data"]["input_hash"] = "1" * 64
         changed[0]["fingerprint"] = checksum(changed[0]["data"])
         assert save_models(session, changed, NOW)["activated"] == 1
+        assert save_models(session, refs, NOW)["activated"] == 0
         rows = list(session.scalars(select(DailyPriceReference)))
         assert len(rows) == 2
         assert sum(r.is_current for r in rows) == 1

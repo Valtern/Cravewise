@@ -71,6 +71,8 @@ def save_models(session: Session, references: list[dict], now: datetime) -> dict
         if previous and previous.data["modeled_on"] > data["modeled_on"]:
             continue
         row = by_hash.get(ref["fingerprint"])
+        if row is not None and not row.is_current:
+            continue  # Replaying an archived manifest cannot roll back a newer input version.
         if row is None:
             row = candidate
             row.price_record.ingredient = ingredients[data["canonical"]]
@@ -83,6 +85,9 @@ def save_models(session: Session, references: list[dict], now: datetime) -> dict
             row.is_current = True
             current[key] = row
             activated += 1
+    for key, row in current.items():
+        if key not in keys:
+            row.is_current = False
     session.flush()
     return dict(
         added=added, activated=activated, model_source=MODEL_SOURCE, observations_modified=0

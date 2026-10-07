@@ -80,6 +80,24 @@ Future<void> mountEvidence(
 }
 
 void main() {
+  test(
+    'modeled references are clearly separated from official observations',
+    () {
+      expect(
+        PricingProvenance.fromJson({
+          'evidence_class': 'modeled',
+          'kind': 'retail',
+        }).label,
+        'Modeled Taiwan price estimate',
+      );
+      expect(
+        PricingProvenance.fromJson({
+          'evidence_class': 'category_estimate',
+        }).label,
+        'Category price estimate',
+      );
+    },
+  );
   test('unknown source metadata and pantry measures stay honest', () {
     final meal = MealRecommendation.fromJson(
       reviewedMeal()..addAll({

@@ -12,9 +12,9 @@
   },
   "canonical_after": {
     "synthetic": 147,
-    "modeled": 3,
-    "direct_official": 54,
     "category_estimate": 58,
+    "direct_official": 54,
+    "modeled": 3,
     "standard_unit": 1
   },
   "required_pairs": 257,
@@ -26,24 +26,24 @@
   },
   "required_after": {
     "synthetic": 133,
-    "modeled": 4,
-    "category_estimate": 49,
     "unpriced": 42,
     "direct_official": 28,
+    "category_estimate": 49,
+    "modeled": 4,
     "standard_unit": 1
   },
   "all_pairs": 307,
   "all_before": {
-    "synthetic": 208,
-    "direct_official": 55,
     "unpriced": 43,
+    "direct_official": 55,
+    "synthetic": 208,
     "standard_unit": 1
   },
   "all_after": {
-    "modeled": 4,
-    "synthetic": 147,
-    "direct_official": 55,
     "unpriced": 42,
+    "direct_official": 55,
+    "synthetic": 147,
+    "modeled": 4,
     "category_estimate": 58,
     "standard_unit": 1
   },
@@ -528,16 +528,16 @@
       "required_lines": 2,
       "before": {
         "composition": {
-          "synthetic": 1,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 150
       },
       "after": {
         "composition": {
-          "category_estimate": 1,
-          "modeled": 1
+          "modeled": 1,
+          "category_estimate": 1
         },
         "empty_pantry_cost": 66,
         "fixed_partial_pantry_cost": 25
@@ -550,16 +550,16 @@
       "required_lines": 2,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 1
+          "synthetic": 1,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 1
+          "category_estimate": 1,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
@@ -616,16 +616,16 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 5
+          "synthetic": 5,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 260
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 4,
+          "standard_unit": 1,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -682,16 +682,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 87
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 133
@@ -724,16 +724,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 16
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 16
@@ -746,16 +746,16 @@
       "required_lines": 5,
       "before": {
         "composition": {
-          "synthetic": 3,
-          "direct_official": 2
+          "direct_official": 2,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 23
       },
       "after": {
         "composition": {
-          "category_estimate": 3,
-          "direct_official": 2
+          "direct_official": 2,
+          "category_estimate": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 23
@@ -768,16 +768,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 16
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 16
@@ -790,16 +790,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
@@ -819,8 +819,8 @@
       },
       "after": {
         "composition": {
-          "modeled": 1,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "modeled": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -840,8 +840,8 @@
       },
       "after": {
         "composition": {
-          "modeled": 1,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "modeled": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -879,18 +879,18 @@
       "required_lines": 11,
       "before": {
         "composition": {
-          "unpriced": 4,
-          "synthetic": 7
+          "synthetic": 7,
+          "unpriced": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "unpriced": 4,
-          "synthetic": 4,
           "category_estimate": 2,
-          "modeled": 1
+          "synthetic": 4,
+          "modeled": 1,
+          "unpriced": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -911,9 +911,9 @@
       },
       "after": {
         "composition": {
+          "synthetic": 1,
           "category_estimate": 1,
-          "modeled": 1,
-          "synthetic": 1
+          "modeled": 1
         },
         "empty_pantry_cost": 62,
         "fixed_partial_pantry_cost": 42
@@ -926,16 +926,16 @@
       "required_lines": 11,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 10
+          "synthetic": 10,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 111
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 7,
+          "standard_unit": 1,
           "synthetic": 2,
           "modeled": 1
         },
@@ -957,8 +957,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 4,
-          "category_estimate": 4
+          "category_estimate": 4,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -971,17 +971,17 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "synthetic": 5,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 5
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "synthetic": 3,
+          "direct_official": 1,
           "category_estimate": 2,
-          "direct_official": 1
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -994,18 +994,18 @@
       "required_lines": 11,
       "before": {
         "composition": {
+          "synthetic": 9,
           "standard_unit": 1,
-          "unpriced": 1,
-          "synthetic": 9
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 29
       },
       "after": {
         "composition": {
+          "category_estimate": 7,
           "standard_unit": 1,
           "unpriced": 1,
-          "category_estimate": 7,
           "modeled": 1,
           "synthetic": 1
         },
@@ -1020,16 +1020,16 @@
       "required_lines": 7,
       "before": {
         "composition": {
-          "direct_official": 2,
-          "synthetic": 5
+          "synthetic": 5,
+          "direct_official": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "direct_official": 2,
-          "category_estimate": 5
+          "category_estimate": 5,
+          "direct_official": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -1042,8 +1042,8 @@
       "required_lines": 9,
       "before": {
         "composition": {
-          "direct_official": 2,
           "synthetic": 6,
+          "direct_official": 2,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -1051,9 +1051,9 @@
       },
       "after": {
         "composition": {
-          "direct_official": 2,
-          "synthetic": 4,
           "category_estimate": 2,
+          "synthetic": 4,
+          "direct_official": 2,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -1067,17 +1067,17 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "direct_official": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "direct_official": 1,
           "category_estimate": 1,
-          "synthetic": 2
+          "synthetic": 2,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -1090,16 +1090,16 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 7
+          "synthetic": 7,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 226
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 6,
+          "standard_unit": 1,
           "synthetic": 1
         },
         "empty_pantry_cost": null,
@@ -1113,8 +1113,8 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "direct_official": 2,
           "synthetic": 5,
+          "direct_official": 2,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -1122,8 +1122,8 @@
       },
       "after": {
         "composition": {
-          "direct_official": 2,
           "category_estimate": 3,
+          "direct_official": 2,
           "synthetic": 2,
           "unpriced": 1
         },
@@ -1138,16 +1138,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 16
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 16
@@ -1167,8 +1167,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "synthetic": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -1181,16 +1181,16 @@
       "required_lines": 3,
       "before": {
         "composition": {
-          "synthetic": 2,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "category_estimate": 1,
           "unpriced": 1,
+          "category_estimate": 1,
           "synthetic": 1
         },
         "empty_pantry_cost": null,
@@ -1224,16 +1224,16 @@
       "required_lines": 7,
       "before": {
         "composition": {
-          "synthetic": 6,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 6
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "category_estimate": 5,
           "direct_official": 1,
+          "category_estimate": 5,
           "synthetic": 1
         },
         "empty_pantry_cost": null,
@@ -1247,18 +1247,18 @@
       "required_lines": 9,
       "before": {
         "composition": {
-          "standard_unit": 1,
           "synthetic": 5,
-          "unpriced": 3
+          "unpriced": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 60
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 4,
           "unpriced": 3,
+          "standard_unit": 1,
           "synthetic": 1
         },
         "empty_pantry_cost": null,
@@ -1279,8 +1279,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 5,
-          "category_estimate": 4
+          "category_estimate": 4,
+          "synthetic": 5
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 239
@@ -1316,16 +1316,16 @@
       "required_lines": 7,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 6
+          "synthetic": 6,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 26
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 4,
+          "standard_unit": 1,
           "modeled": 1,
           "synthetic": 1
         },
@@ -1348,10 +1348,10 @@
       },
       "after": {
         "composition": {
-          "modeled": 1,
-          "direct_official": 1,
           "category_estimate": 2,
-          "synthetic": 1
+          "direct_official": 1,
+          "synthetic": 1,
+          "modeled": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 57
@@ -1397,8 +1397,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
           "category_estimate": 2,
+          "synthetic": 2,
           "direct_official": 1
         },
         "empty_pantry_cost": null,
@@ -1412,17 +1412,17 @@
       "required_lines": 11,
       "before": {
         "composition": {
-          "direct_official": 2,
-          "synthetic": 9
+          "synthetic": 9,
+          "direct_official": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 382
       },
       "after": {
         "composition": {
-          "direct_official": 2,
           "category_estimate": 4,
           "synthetic": 4,
+          "direct_official": 2,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -1436,8 +1436,8 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "direct_official": 1,
           "synthetic": 6,
+          "direct_official": 1,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -1445,9 +1445,9 @@
       },
       "after": {
         "composition": {
-          "direct_official": 1,
-          "synthetic": 2,
           "category_estimate": 4,
+          "synthetic": 2,
+          "direct_official": 1,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -1482,17 +1482,17 @@
       "required_lines": 7,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 6
+          "synthetic": 6,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
       },
       "after": {
         "composition": {
+          "category_estimate": 2,
           "standard_unit": 1,
-          "synthetic": 4,
-          "category_estimate": 2
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
@@ -1505,16 +1505,16 @@
       "required_lines": 5,
       "before": {
         "composition": {
-          "synthetic": 3,
-          "direct_official": 2
+          "direct_official": 2,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 23
       },
       "after": {
         "composition": {
-          "category_estimate": 3,
-          "direct_official": 2
+          "direct_official": 2,
+          "category_estimate": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 23
@@ -1550,16 +1550,16 @@
       "required_lines": 5,
       "before": {
         "composition": {
-          "synthetic": 4,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 84
       },
       "after": {
         "composition": {
-          "synthetic": 4,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 84
@@ -1572,16 +1572,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "unpriced": 2,
-          "synthetic": 2
+          "synthetic": 2,
+          "unpriced": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "unpriced": 2,
           "category_estimate": 1,
+          "unpriced": 2,
           "synthetic": 1
         },
         "empty_pantry_cost": null,
@@ -1595,8 +1595,8 @@
       "required_lines": 5,
       "before": {
         "composition": {
-          "standard_unit": 1,
           "synthetic": 3,
+          "standard_unit": 1,
           "direct_official": 1
         },
         "empty_pantry_cost": null,
@@ -1604,10 +1604,10 @@
       },
       "after": {
         "composition": {
+          "category_estimate": 1,
           "standard_unit": 1,
           "synthetic": 2,
-          "direct_official": 1,
-          "category_estimate": 1
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
@@ -1621,8 +1621,8 @@
       "before": {
         "composition": {
           "synthetic": 6,
-          "direct_official": 1,
-          "unpriced": 1
+          "unpriced": 1,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -1631,8 +1631,8 @@
         "composition": {
           "category_estimate": 4,
           "synthetic": 2,
-          "direct_official": 1,
-          "unpriced": 1
+          "unpriced": 1,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -1673,8 +1673,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 6,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "synthetic": 6
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -1687,17 +1687,17 @@
       "required_lines": 9,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 8
+          "synthetic": 8,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 102
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 5,
-          "synthetic": 3
+          "synthetic": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 84
@@ -1719,9 +1719,9 @@
       "after": {
         "composition": {
           "category_estimate": 7,
+          "direct_official": 1,
           "synthetic": 3,
-          "modeled": 1,
-          "direct_official": 1
+          "modeled": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 35
@@ -1734,16 +1734,16 @@
       "required_lines": 5,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 4
+          "synthetic": 4,
+          "standard_unit": 1
         },
         "empty_pantry_cost": 173,
         "fixed_partial_pantry_cost": 173
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "synthetic": 2,
+          "standard_unit": 1,
           "category_estimate": 2
         },
         "empty_pantry_cost": 184,
@@ -1778,9 +1778,9 @@
       "required_lines": 13,
       "before": {
         "composition": {
-          "standard_unit": 1,
           "synthetic": 10,
           "direct_official": 1,
+          "standard_unit": 1,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -1788,12 +1788,12 @@
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 5,
           "direct_official": 1,
-          "unpriced": 1,
+          "standard_unit": 1,
+          "synthetic": 4,
           "modeled": 1,
-          "synthetic": 4
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 126
@@ -1806,19 +1806,19 @@
       "required_lines": 9,
       "before": {
         "composition": {
-          "direct_official": 1,
           "synthetic": 6,
-          "unpriced": 2
+          "unpriced": 2,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 8
       },
       "after": {
         "composition": {
-          "direct_official": 1,
-          "synthetic": 2,
           "category_estimate": 4,
-          "unpriced": 2
+          "synthetic": 2,
+          "unpriced": 2,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 3
@@ -1838,8 +1838,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "synthetic": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -1852,17 +1852,17 @@
       "required_lines": 14,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 13
+          "synthetic": 13,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 7,
-          "synthetic": 6
+          "synthetic": 6,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
@@ -1884,8 +1884,8 @@
       "after": {
         "composition": {
           "synthetic": 2,
-          "standard_unit": 1,
-          "category_estimate": 1
+          "category_estimate": 1,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 106
@@ -1949,8 +1949,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 5,
-          "category_estimate": 1
+          "category_estimate": 1,
+          "synthetic": 5
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -1992,8 +1992,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 3,
-          "category_estimate": 5
+          "category_estimate": 5,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2006,16 +2006,16 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 5
+          "synthetic": 5,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 260
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 4,
+          "standard_unit": 1,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -2029,17 +2029,17 @@
       "required_lines": 3,
       "before": {
         "composition": {
-          "synthetic": 2,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "category_estimate": 1,
+          "unpriced": 1,
           "synthetic": 1,
-          "unpriced": 1
+          "category_estimate": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2052,16 +2052,16 @@
       "required_lines": 5,
       "before": {
         "composition": {
-          "unpriced": 3,
-          "synthetic": 2
+          "synthetic": 2,
+          "unpriced": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "unpriced": 3,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "unpriced": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2081,8 +2081,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 4,
-          "category_estimate": 5
+          "category_estimate": 5,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 207
@@ -2104,10 +2104,10 @@
       },
       "after": {
         "composition": {
-          "synthetic": 3,
-          "unpriced": 1,
           "category_estimate": 3,
-          "direct_official": 1
+          "unpriced": 1,
+          "direct_official": 1,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2152,8 +2152,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 4,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2173,8 +2173,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 4,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2195,9 +2195,9 @@
       },
       "after": {
         "composition": {
+          "category_estimate": 5,
           "synthetic": 5,
-          "standard_unit": 1,
-          "category_estimate": 5
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 373
@@ -2232,16 +2232,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 16
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 16
@@ -2254,18 +2254,18 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "unpriced": 2,
+          "synthetic": 5,
           "standard_unit": 1,
-          "synthetic": 5
+          "unpriced": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 260
       },
       "after": {
         "composition": {
-          "unpriced": 2,
-          "standard_unit": 1,
           "synthetic": 3,
+          "standard_unit": 1,
+          "unpriced": 2,
           "category_estimate": 2
         },
         "empty_pantry_cost": null,
@@ -2279,19 +2279,19 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "unpriced": 1,
+          "synthetic": 3,
           "direct_official": 2,
-          "synthetic": 3
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "unpriced": 1,
-          "direct_official": 2,
           "category_estimate": 2,
-          "synthetic": 1
+          "synthetic": 1,
+          "direct_official": 2,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2304,18 +2304,18 @@
       "required_lines": 9,
       "before": {
         "composition": {
+          "synthetic": 5,
           "direct_official": 2,
-          "unpriced": 2,
-          "synthetic": 5
+          "unpriced": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
+          "category_estimate": 4,
           "direct_official": 2,
           "unpriced": 2,
-          "category_estimate": 4,
           "synthetic": 1
         },
         "empty_pantry_cost": null,
@@ -2337,9 +2337,9 @@
       },
       "after": {
         "composition": {
+          "category_estimate": 3,
           "synthetic": 1,
-          "unpriced": 2,
-          "category_estimate": 3
+          "unpriced": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2360,9 +2360,9 @@
       },
       "after": {
         "composition": {
+          "category_estimate": 1,
           "synthetic": 2,
-          "unpriced": 1,
-          "category_estimate": 1
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2382,8 +2382,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 5,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "synthetic": 5
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2396,16 +2396,16 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 5
+          "synthetic": 5,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 151
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "synthetic": 2,
+          "standard_unit": 1,
           "category_estimate": 3
         },
         "empty_pantry_cost": null,
@@ -2440,16 +2440,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
@@ -2511,8 +2511,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "synthetic": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2534,8 +2534,8 @@
       "after": {
         "composition": {
           "category_estimate": 3,
-          "synthetic": 3,
-          "unpriced": 3
+          "unpriced": 3,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2569,18 +2569,18 @@
       "required_lines": 9,
       "before": {
         "composition": {
-          "standard_unit": 1,
+          "synthetic": 4,
           "unpriced": 4,
-          "synthetic": 4
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 152
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
+          "category_estimate": 4,
           "unpriced": 4,
-          "category_estimate": 4
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 98
@@ -2600,8 +2600,8 @@
       },
       "after": {
         "composition": {
-          "modeled": 1,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "modeled": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2614,17 +2614,17 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 5
+          "synthetic": 5,
+          "standard_unit": 1
         },
         "empty_pantry_cost": 92,
         "fixed_partial_pantry_cost": 92
       },
       "after": {
         "composition": {
+          "category_estimate": 3,
           "standard_unit": 1,
-          "synthetic": 2,
-          "category_estimate": 3
+          "synthetic": 2
         },
         "empty_pantry_cost": 84,
         "fixed_partial_pantry_cost": 84
@@ -2637,17 +2637,17 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 7
+          "synthetic": 7,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
+          "synthetic": 1,
           "category_estimate": 6,
-          "synthetic": 1
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
@@ -2661,8 +2661,8 @@
       "before": {
         "composition": {
           "synthetic": 4,
-          "unpriced": 1,
-          "direct_official": 1
+          "direct_official": 1,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2670,8 +2670,8 @@
       "after": {
         "composition": {
           "category_estimate": 4,
-          "unpriced": 1,
-          "direct_official": 1
+          "direct_official": 1,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2692,9 +2692,9 @@
       },
       "after": {
         "composition": {
-          "synthetic": 3,
           "category_estimate": 5,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2714,8 +2714,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 1,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2758,8 +2758,8 @@
       "after": {
         "composition": {
           "category_estimate": 2,
-          "synthetic": 1,
-          "modeled": 1
+          "modeled": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": 281,
         "fixed_partial_pantry_cost": 200
@@ -2814,17 +2814,17 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "unpriced": 1,
-          "synthetic": 7
+          "synthetic": 7,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 5
       },
       "after": {
         "composition": {
-          "unpriced": 1,
           "category_estimate": 3,
-          "synthetic": 4
+          "synthetic": 4,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
@@ -2837,16 +2837,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "direct_official": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "direct_official": 1,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2866,8 +2866,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 4,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2887,8 +2887,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 4,
           "category_estimate": 3,
+          "synthetic": 4,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -2909,8 +2909,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 4,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2956,8 +2956,8 @@
           "unpriced": 6,
           "standard_unit": 1,
           "synthetic": 3,
-          "category_estimate": 2,
-          "modeled": 1
+          "modeled": 1,
+          "category_estimate": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 24
@@ -2979,8 +2979,8 @@
       "after": {
         "composition": {
           "category_estimate": 2,
-          "direct_official": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -2993,8 +2993,8 @@
       "required_lines": 10,
       "before": {
         "composition": {
-          "standard_unit": 1,
           "synthetic": 8,
+          "standard_unit": 1,
           "direct_official": 1
         },
         "empty_pantry_cost": null,
@@ -3002,11 +3002,11 @@
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 5,
+          "standard_unit": 1,
+          "modeled": 1,
           "synthetic": 2,
-          "direct_official": 1,
-          "modeled": 1
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 16
@@ -3040,20 +3040,20 @@
       "required_lines": 11,
       "before": {
         "composition": {
-          "unpriced": 4,
           "synthetic": 6,
-          "direct_official": 1
+          "direct_official": 1,
+          "unpriced": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "unpriced": 4,
+          "category_estimate": 1,
           "synthetic": 4,
           "modeled": 1,
-          "category_estimate": 1,
-          "direct_official": 1
+          "direct_official": 1,
+          "unpriced": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3066,8 +3066,8 @@
       "required_lines": 9,
       "before": {
         "composition": {
-          "synthetic": 5,
           "direct_official": 2,
+          "synthetic": 5,
           "unpriced": 2
         },
         "empty_pantry_cost": null,
@@ -3075,9 +3075,9 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
-          "category_estimate": 2,
           "direct_official": 2,
+          "category_estimate": 2,
+          "synthetic": 2,
           "modeled": 1,
           "unpriced": 2
         },
@@ -3093,18 +3093,18 @@
       "before": {
         "composition": {
           "synthetic": 7,
-          "unpriced": 1,
-          "direct_official": 1
+          "direct_official": 1,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "synthetic": 5,
           "category_estimate": 2,
-          "unpriced": 1,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 5,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3125,8 +3125,8 @@
       "after": {
         "composition": {
           "category_estimate": 3,
-          "synthetic": 1,
-          "modeled": 1
+          "modeled": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 33
@@ -3162,17 +3162,17 @@
       "required_lines": 3,
       "before": {
         "composition": {
-          "synthetic": 2,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 20
       },
       "after": {
         "composition": {
-          "synthetic": 1,
+          "modeled": 1,
           "category_estimate": 1,
-          "modeled": 1
+          "synthetic": 1
         },
         "empty_pantry_cost": 66,
         "fixed_partial_pantry_cost": 25
@@ -3194,8 +3194,8 @@
       "after": {
         "composition": {
           "category_estimate": 2,
-          "synthetic": 4,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3208,17 +3208,17 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "synthetic": 7,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 7
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 66
       },
       "after": {
         "composition": {
+          "unpriced": 1,
           "category_estimate": 5,
           "synthetic": 1,
-          "unpriced": 1,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -3240,9 +3240,9 @@
       },
       "after": {
         "composition": {
-          "synthetic": 5,
           "category_estimate": 2,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 5
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3255,16 +3255,16 @@
       "required_lines": 7,
       "before": {
         "composition": {
-          "synthetic": 6,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 6
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "category_estimate": 5,
           "unpriced": 1,
+          "category_estimate": 5,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -3278,17 +3278,17 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 5
+          "synthetic": 5,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 138
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 3,
           "synthetic": 1,
+          "standard_unit": 1,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -3309,8 +3309,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
           "category_estimate": 3,
+          "synthetic": 2,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -3344,17 +3344,17 @@
       "required_lines": 5,
       "before": {
         "composition": {
-          "synthetic": 4,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 130
       },
       "after": {
         "composition": {
-          "synthetic": 2,
+          "unpriced": 1,
           "category_estimate": 2,
-          "unpriced": 1
+          "synthetic": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 173
@@ -3367,16 +3367,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "unpriced": 2,
-          "synthetic": 2
+          "synthetic": 2,
+          "unpriced": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 135
       },
       "after": {
         "composition": {
-          "unpriced": 2,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "unpriced": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 33
@@ -3389,18 +3389,18 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "standard_unit": 1,
           "unpriced": 2,
-          "synthetic": 1
+          "synthetic": 1,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 29
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "unpriced": 2,
-          "category_estimate": 1
+          "category_estimate": 1,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 24
@@ -3420,9 +3420,9 @@
       },
       "after": {
         "composition": {
-          "modeled": 1,
           "category_estimate": 1,
-          "synthetic": 1
+          "synthetic": 1,
+          "modeled": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3435,19 +3435,19 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "direct_official": 1,
           "synthetic": 5,
-          "unpriced": 2
+          "unpriced": 2,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "direct_official": 1,
-          "synthetic": 2,
           "category_estimate": 3,
-          "unpriced": 2
+          "synthetic": 2,
+          "unpriced": 2,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3488,8 +3488,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 3,
-          "category_estimate": 4
+          "category_estimate": 4,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 180
@@ -3523,19 +3523,19 @@
       "required_lines": 10,
       "before": {
         "composition": {
+          "synthetic": 8,
           "standard_unit": 1,
-          "direct_official": 1,
-          "synthetic": 8
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "direct_official": 1,
           "category_estimate": 4,
+          "standard_unit": 1,
           "modeled": 1,
+          "direct_official": 1,
           "synthetic": 3
         },
         "empty_pantry_cost": null,
@@ -3556,9 +3556,9 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
           "category_estimate": 4,
-          "modeled": 1
+          "modeled": 1,
+          "synthetic": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3578,8 +3578,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 1,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3599,8 +3599,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 3,
           "category_estimate": 5,
+          "synthetic": 3,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -3614,16 +3614,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "synthetic": 3,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "synthetic": 3,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3667,8 +3667,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 3,
           "category_estimate": 4,
+          "synthetic": 3,
           "direct_official": 1
         },
         "empty_pantry_cost": null,
@@ -3704,16 +3704,16 @@
       "required_lines": 2,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 1
+          "synthetic": 1,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 1
+          "category_estimate": 1,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
@@ -3734,8 +3734,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 5,
           "category_estimate": 3,
+          "synthetic": 5,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -3798,8 +3798,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
           "category_estimate": 2,
+          "synthetic": 2,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -3841,8 +3841,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 1,
-          "category_estimate": 1
+          "category_estimate": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3883,8 +3883,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 1,
-          "category_estimate": 1
+          "category_estimate": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3920,16 +3920,16 @@
       "required_lines": 5,
       "before": {
         "composition": {
-          "unpriced": 1,
-          "synthetic": 4
+          "synthetic": 4,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "unpriced": 1,
-          "category_estimate": 4
+          "category_estimate": 4,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -3972,8 +3972,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 5,
-          "category_estimate": 4
+          "category_estimate": 4,
+          "synthetic": 5
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 50
@@ -3986,17 +3986,17 @@
       "required_lines": 3,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 2
+          "synthetic": 2,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 26
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 1,
-          "synthetic": 1
+          "synthetic": 1,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 26
@@ -4031,19 +4031,19 @@
       "required_lines": 9,
       "before": {
         "composition": {
-          "standard_unit": 1,
+          "synthetic": 3,
           "unpriced": 5,
-          "synthetic": 3
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "unpriced": 5,
+          "category_estimate": 1,
           "synthetic": 2,
-          "category_estimate": 1
+          "unpriced": 5,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
@@ -4063,8 +4063,8 @@
       },
       "after": {
         "composition": {
-          "modeled": 1,
           "category_estimate": 2,
+          "modeled": 1,
           "synthetic": 1
         },
         "empty_pantry_cost": null,
@@ -4078,20 +4078,20 @@
       "required_lines": 10,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "direct_official": 3,
           "synthetic": 3,
-          "unpriced": 3
+          "unpriced": 3,
+          "direct_official": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 36
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "direct_official": 3,
           "category_estimate": 3,
-          "unpriced": 3
+          "unpriced": 3,
+          "direct_official": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 36
@@ -4105,8 +4105,8 @@
       "before": {
         "composition": {
           "unpriced": 1,
-          "synthetic": 1,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4114,8 +4114,8 @@
       "after": {
         "composition": {
           "unpriced": 1,
-          "synthetic": 1,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4128,17 +4128,17 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 5
+          "synthetic": 5,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 4,
-          "synthetic": 1
+          "synthetic": 1,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
@@ -4194,16 +4194,16 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 5
+          "synthetic": 5,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 31
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 4,
+          "standard_unit": 1,
           "synthetic": 1
         },
         "empty_pantry_cost": null,
@@ -4217,8 +4217,8 @@
       "required_lines": 9,
       "before": {
         "composition": {
-          "synthetic": 7,
           "standard_unit": 1,
+          "synthetic": 7,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -4226,11 +4226,11 @@
       },
       "after": {
         "composition": {
-          "synthetic": 1,
           "standard_unit": 1,
+          "modeled": 1,
           "category_estimate": 5,
-          "unpriced": 1,
-          "modeled": 1
+          "synthetic": 1,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 63
@@ -4292,9 +4292,9 @@
       },
       "after": {
         "composition": {
+          "category_estimate": 3,
           "synthetic": 8,
-          "direct_official": 1,
-          "category_estimate": 3
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 30
@@ -4337,8 +4337,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 3,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4358,9 +4358,9 @@
       },
       "after": {
         "composition": {
-          "modeled": 1,
           "category_estimate": 2,
-          "synthetic": 2
+          "synthetic": 2,
+          "modeled": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4373,16 +4373,16 @@
       "required_lines": 7,
       "before": {
         "composition": {
-          "synthetic": 4,
-          "direct_official": 3
+          "direct_official": 3,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "synthetic": 2,
           "direct_official": 3,
+          "synthetic": 2,
           "category_estimate": 2
         },
         "empty_pantry_cost": null,
@@ -4405,8 +4405,8 @@
       "after": {
         "composition": {
           "standard_unit": 1,
-          "category_estimate": 3,
-          "synthetic": 1
+          "synthetic": 1,
+          "category_estimate": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 326
@@ -4419,8 +4419,8 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "synthetic": 3,
           "unpriced": 3,
+          "synthetic": 3,
           "direct_official": 2
         },
         "empty_pantry_cost": null,
@@ -4428,10 +4428,10 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
           "unpriced": 3,
-          "category_estimate": 1,
-          "direct_official": 2
+          "synthetic": 2,
+          "direct_official": 2,
+          "category_estimate": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 338
@@ -4488,9 +4488,9 @@
       "required_lines": 6,
       "before": {
         "composition": {
+          "synthetic": 2,
           "standard_unit": 1,
           "unpriced": 2,
-          "synthetic": 2,
           "direct_official": 1
         },
         "empty_pantry_cost": null,
@@ -4498,11 +4498,11 @@
       },
       "after": {
         "composition": {
+          "category_estimate": 1,
           "standard_unit": 1,
-          "unpriced": 2,
           "modeled": 1,
-          "direct_official": 1,
-          "category_estimate": 1
+          "unpriced": 2,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4544,8 +4544,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 3,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4558,17 +4558,17 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "direct_official": 2,
-          "synthetic": 4
+          "synthetic": 4,
+          "direct_official": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "direct_official": 2,
+          "category_estimate": 1,
           "synthetic": 3,
-          "category_estimate": 1
+          "direct_official": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4581,16 +4581,16 @@
       "required_lines": 7,
       "before": {
         "composition": {
-          "direct_official": 2,
-          "synthetic": 5
+          "synthetic": 5,
+          "direct_official": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "direct_official": 2,
           "category_estimate": 4,
+          "direct_official": 2,
           "synthetic": 1
         },
         "empty_pantry_cost": null,
@@ -4633,8 +4633,8 @@
       },
       "after": {
         "composition": {
-          "category_estimate": 3,
-          "synthetic": 1
+          "synthetic": 1,
+          "category_estimate": 3
         },
         "empty_pantry_cost": 129,
         "fixed_partial_pantry_cost": 129
@@ -4654,8 +4654,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 1,
-          "category_estimate": 1
+          "category_estimate": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4677,10 +4677,10 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
-          "direct_official": 1,
           "category_estimate": 2,
+          "synthetic": 2,
           "modeled": 1,
+          "direct_official": 1,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -4715,17 +4715,17 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "direct_official": 2,
-          "synthetic": 6
+          "synthetic": 6,
+          "direct_official": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 118
       },
       "after": {
         "composition": {
-          "direct_official": 2,
           "category_estimate": 2,
-          "synthetic": 4
+          "synthetic": 4,
+          "direct_official": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 118
@@ -4738,17 +4738,17 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 7
+          "synthetic": 7,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 75
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
+          "category_estimate": 3,
           "synthetic": 4,
-          "category_estimate": 3
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 75
@@ -4761,17 +4761,17 @@
       "required_lines": 11,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 10
+          "synthetic": 10,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
       },
       "after": {
         "composition": {
+          "category_estimate": 4,
           "standard_unit": 1,
           "synthetic": 5,
-          "category_estimate": 4,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -4794,8 +4794,8 @@
       "after": {
         "composition": {
           "category_estimate": 1,
-          "direct_official": 1,
-          "synthetic": 2
+          "synthetic": 2,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4815,8 +4815,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 5,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "synthetic": 5
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4836,8 +4836,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 7,
           "category_estimate": 2,
+          "synthetic": 7,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -4858,9 +4858,9 @@
       },
       "after": {
         "composition": {
+          "category_estimate": 2,
           "synthetic": 2,
-          "modeled": 1,
-          "category_estimate": 2
+          "modeled": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 75
@@ -4880,8 +4880,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 2,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "synthetic": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4938,16 +4938,16 @@
       "required_lines": 2,
       "before": {
         "composition": {
-          "unpriced": 1,
-          "synthetic": 1
+          "synthetic": 1,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "unpriced": 1,
-          "synthetic": 1
+          "synthetic": 1,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4960,16 +4960,16 @@
       "required_lines": 2,
       "before": {
         "composition": {
-          "synthetic": 1,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "synthetic": 1,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -4982,8 +4982,8 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "standard_unit": 1,
           "synthetic": 6,
+          "standard_unit": 1,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -4991,8 +4991,8 @@
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 6,
+          "standard_unit": 1,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -5015,8 +5015,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 3,
           "category_estimate": 6,
+          "synthetic": 3,
           "unpriced": 1,
           "direct_official": 1
         },
@@ -5031,19 +5031,19 @@
       "required_lines": 5,
       "before": {
         "composition": {
+          "synthetic": 3,
           "unpriced": 1,
-          "direct_official": 1,
-          "synthetic": 3
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 9
       },
       "after": {
         "composition": {
-          "unpriced": 1,
-          "direct_official": 1,
           "category_estimate": 2,
-          "synthetic": 1
+          "synthetic": 1,
+          "unpriced": 1,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 10
@@ -5077,16 +5077,16 @@
       "required_lines": 2,
       "before": {
         "composition": {
-          "synthetic": 1,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 150
       },
       "after": {
         "composition": {
-          "category_estimate": 1,
-          "modeled": 1
+          "modeled": 1,
+          "category_estimate": 1
         },
         "empty_pantry_cost": 66,
         "fixed_partial_pantry_cost": 25
@@ -5099,16 +5099,16 @@
       "required_lines": 7,
       "before": {
         "composition": {
-          "unpriced": 4,
-          "synthetic": 3
+          "synthetic": 3,
+          "unpriced": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 15
       },
       "after": {
         "composition": {
-          "unpriced": 4,
           "category_estimate": 2,
+          "unpriced": 4,
           "synthetic": 1
         },
         "empty_pantry_cost": null,
@@ -5123,19 +5123,19 @@
       "before": {
         "composition": {
           "synthetic": 3,
-          "direct_official": 1,
-          "unpriced": 1
+          "unpriced": 1,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
-          "synthetic": 1,
-          "direct_official": 1,
+          "category_estimate": 1,
           "unpriced": 1,
           "modeled": 1,
-          "category_estimate": 1
+          "direct_official": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -5169,16 +5169,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "synthetic": 3,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 3
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 80
       },
       "after": {
         "composition": {
-          "synthetic": 1,
           "unpriced": 1,
+          "synthetic": 1,
           "category_estimate": 2
         },
         "empty_pantry_cost": null,
@@ -5192,16 +5192,16 @@
       "required_lines": 4,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 3
+          "synthetic": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 87
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 3
+          "category_estimate": 3,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 133
@@ -5243,8 +5243,8 @@
       "after": {
         "composition": {
           "synthetic": 3,
-          "category_estimate": 2,
-          "direct_official": 1
+          "direct_official": 1,
+          "category_estimate": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -5264,8 +5264,8 @@
       },
       "after": {
         "composition": {
-          "synthetic": 4,
-          "category_estimate": 1
+          "category_estimate": 1,
+          "synthetic": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -5279,8 +5279,8 @@
       "before": {
         "composition": {
           "synthetic": 3,
-          "unpriced": 1,
-          "direct_official": 2
+          "direct_official": 2,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 62
@@ -5288,8 +5288,8 @@
       "after": {
         "composition": {
           "category_estimate": 3,
-          "unpriced": 1,
-          "direct_official": 2
+          "direct_official": 2,
+          "unpriced": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 62
@@ -5302,9 +5302,9 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "standard_unit": 1,
           "direct_official": 1,
           "synthetic": 3,
+          "standard_unit": 1,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -5312,9 +5312,9 @@
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "direct_official": 1,
           "category_estimate": 3,
+          "standard_unit": 1,
           "unpriced": 1
         },
         "empty_pantry_cost": null,
@@ -5355,8 +5355,8 @@
       },
       "after": {
         "composition": {
-          "modeled": 1,
-          "category_estimate": 2
+          "category_estimate": 2,
+          "modeled": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -5369,16 +5369,16 @@
       "required_lines": 2,
       "before": {
         "composition": {
-          "synthetic": 1,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 25
       },
       "after": {
         "composition": {
-          "synthetic": 1,
-          "direct_official": 1
+          "direct_official": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 25
@@ -5391,17 +5391,17 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "unpriced": 2,
-          "synthetic": 4
+          "synthetic": 4,
+          "unpriced": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
       },
       "after": {
         "composition": {
+          "category_estimate": 3,
           "unpriced": 2,
-          "synthetic": 1,
-          "category_estimate": 3
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -5435,16 +5435,16 @@
       "required_lines": 7,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 6
+          "synthetic": 6,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 121
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
-          "category_estimate": 6
+          "category_estimate": 6,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 76
@@ -5465,9 +5465,9 @@
       },
       "after": {
         "composition": {
-          "synthetic": 1,
           "category_estimate": 2,
-          "unpriced": 1
+          "unpriced": 1,
+          "synthetic": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 162
@@ -5488,10 +5488,10 @@
       },
       "after": {
         "composition": {
+          "category_estimate": 1,
           "synthetic": 4,
           "unpriced": 3,
-          "modeled": 1,
-          "category_estimate": 1
+          "modeled": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 0
@@ -5531,8 +5531,8 @@
       },
       "after": {
         "composition": {
-          "category_estimate": 4,
-          "synthetic": 4
+          "synthetic": 4,
+          "category_estimate": 4
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 40
@@ -5545,16 +5545,16 @@
       "required_lines": 9,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 8
+          "synthetic": 8,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 11
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 6,
+          "standard_unit": 1,
           "modeled": 1,
           "synthetic": 1
         },
@@ -5569,17 +5569,17 @@
       "required_lines": 8,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 7
+          "synthetic": 7,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
       },
       "after": {
         "composition": {
+          "category_estimate": 5,
           "standard_unit": 1,
-          "synthetic": 2,
-          "category_estimate": 5
+          "synthetic": 2
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 6
@@ -5592,21 +5592,21 @@
       "required_lines": 7,
       "before": {
         "composition": {
-          "standard_unit": 1,
           "synthetic": 4,
-          "direct_official": 1,
-          "unpriced": 1
+          "standard_unit": 1,
+          "unpriced": 1,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 21
       },
       "after": {
         "composition": {
+          "category_estimate": 2,
           "standard_unit": 1,
           "synthetic": 2,
-          "direct_official": 1,
-          "category_estimate": 2,
-          "unpriced": 1
+          "unpriced": 1,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 21
@@ -5619,17 +5619,17 @@
       "required_lines": 10,
       "before": {
         "composition": {
-          "standard_unit": 1,
-          "synthetic": 9
+          "synthetic": 9,
+          "standard_unit": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 16
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 5,
           "synthetic": 3,
+          "standard_unit": 1,
           "modeled": 1
         },
         "empty_pantry_cost": null,
@@ -5643,8 +5643,8 @@
       "required_lines": 6,
       "before": {
         "composition": {
-          "standard_unit": 1,
           "synthetic": 4,
+          "standard_unit": 1,
           "direct_official": 1
         },
         "empty_pantry_cost": null,
@@ -5652,15 +5652,15 @@
       },
       "after": {
         "composition": {
-          "standard_unit": 1,
           "category_estimate": 2,
-          "direct_official": 1,
-          "synthetic": 2
+          "standard_unit": 1,
+          "synthetic": 2,
+          "direct_official": 1
         },
         "empty_pantry_cost": null,
         "fixed_partial_pantry_cost": 90
       }
     }
   ],
-  "phase1_readiness": "Pricing is sufficient for controlled Phase 1 experiments using declared pantry coverage and quantified recipes; full empty-pantry catalog remains blocked by source-only quantities. Estimates are not guarantees of checkout affordability."
+  "phase1_readiness": "Pricing is sufficient for controlled Phase 1 experiments using declared pantry coverage and quantified recipes; full empty-pantry catalog remains blocked by source-only quantities. Estimates do not guarantee checkout affordability."
 }
