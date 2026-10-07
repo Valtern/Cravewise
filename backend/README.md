@@ -481,3 +481,9 @@ resource was obtained. Manual research can preserve immutable local bodies using
 `python -m app.data.ndc_audit --snapshot-dir .retail-research`; it never imports
 prices or connects to a database. See the [source decision and replay guide](../docs/retail-pricing.md)
 and [pinned coverage/rounding measurements](../docs/retail-pricing-audit.json).
+
+The subsequent [targeted retailer-page audit](../docs/retail-web-pricing.md) replays
+minimal manually reviewed product facts and a read-only catalog what-if:
+`python -m app.data.retail_web_audit --as-of 2026-10-07` (optionally `--catalog`).
+Source reuse remains unresolved; every output is research-only and no retailer
+price, adapter, write command or recurring acquisition is enabled.

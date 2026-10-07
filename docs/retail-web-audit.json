@@ -1,0 +1,1260 @@
+{
+  "activation_ready": false,
+  "as_of": "2026-10-07",
+  "derivation": "upper-median-ordinary-regular-package-v1",
+  "hypothetical_references": [
+    {
+      "canonical": "butter",
+      "package_quantity": "1000",
+      "regular_price": "460",
+      "research_only": true,
+      "selected_product": "cfbs-1814",
+      "supporting_products": [
+        "cfbs-1814"
+      ],
+      "unit": "g"
+    },
+    {
+      "canonical": "cream",
+      "package_quantity": "1000",
+      "regular_price": "240",
+      "research_only": true,
+      "selected_product": "cfbs-3646",
+      "supporting_products": [
+        "cfbs-3599",
+        "cfbs-3646"
+      ],
+      "unit": "ml"
+    },
+    {
+      "canonical": "milk",
+      "package_quantity": "1000",
+      "regular_price": "65",
+      "research_only": true,
+      "selected_product": "cfbs-1240",
+      "supporting_products": [
+        "cfbs-1240"
+      ],
+      "unit": "ml"
+    },
+    {
+      "canonical": "plain flour",
+      "package_quantity": "1000",
+      "regular_price": "75",
+      "research_only": true,
+      "selected_product": "cfbs-2756",
+      "supporting_products": [
+        "cfbs-2756",
+        "cfbs-3604"
+      ],
+      "unit": "g"
+    },
+    {
+      "canonical": "sugar",
+      "package_quantity": "1000",
+      "regular_price": "44",
+      "research_only": true,
+      "selected_product": "cfbs-1376",
+      "supporting_products": [
+        "cfbs-1376"
+      ],
+      "unit": "g"
+    }
+  ],
+  "max_age_days": 90,
+  "operational_references": [],
+  "records": [
+    {
+      "activation_ready": false,
+      "facts_sha256": "98c6d9aa51af37e9d3f8cb4505f926fc351f5723eef8aea6ae63c07db9130c0e",
+      "id": "cfbs-1240",
+      "normalized_package_quantity": "1000",
+      "normalized_unit": "ml",
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted"
+      ],
+      "regular_price": "65"
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "5fead66effcf159ddeab55aa7483d0efd1f0f4691abfd7f17a92c8296dc36134",
+      "id": "cfbs-1376",
+      "normalized_package_quantity": "1000",
+      "normalized_unit": "g",
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted"
+      ],
+      "regular_price": "44"
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "9052944bfb9b8740c1ad60eb4b1ea6dc8b549dfdaa6b65df09987419454bfed1",
+      "id": "cfbs-1814",
+      "normalized_package_quantity": "1000",
+      "normalized_unit": "g",
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted"
+      ],
+      "regular_price": "460"
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "7b36b65e588319315df9b6185a6c6f4ac893a70c55b3561da5d2a579dfad3b60",
+      "id": "cfbs-2346",
+      "normalized_package_quantity": "1000",
+      "normalized_unit": "ml",
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted",
+        "availability_unresolved"
+      ],
+      "regular_price": "70"
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "5810dcf58687944ec8a992dc453cdcc56fb1264dfc260841fc649c167d7f7199",
+      "id": "cfbs-2756",
+      "normalized_package_quantity": "1000",
+      "normalized_unit": "g",
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted"
+      ],
+      "regular_price": "75"
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "933024dc9ceb666e14e5a1098351dabfede95910e4395d6ea464c3e9eaeefd3e",
+      "id": "cfbs-3599",
+      "normalized_package_quantity": "1000",
+      "normalized_unit": "ml",
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted"
+      ],
+      "regular_price": "210"
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "681353924e3ac5497879999c6b922bc04314e77d37ec0b87830c307c6ab3c001",
+      "id": "cfbs-3604",
+      "normalized_package_quantity": "1000",
+      "normalized_unit": "g",
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted"
+      ],
+      "regular_price": "65"
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "0304d3b6f94f376a05a024b88ce70f666fabfc0f83df165600e9b5df281cbf64",
+      "id": "cfbs-3646",
+      "normalized_package_quantity": "1000",
+      "normalized_unit": "ml",
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted"
+      ],
+      "regular_price": "240"
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "e5a96d45a9d5e070d4c7423d94d2791445974883457fcb4d50e3441feff1be75",
+      "id": "cfbs-3887",
+      "normalized_package_quantity": "907",
+      "normalized_unit": "g",
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted",
+        "identity_incompatible",
+        "nonordinary_population"
+      ],
+      "regular_price": "140"
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "3ed78beb0943edd7235675d44b9b6b6259bc37d3950575a442dd9fd7dd922ac9",
+      "id": "gagi-oil",
+      "normalized_package_quantity": null,
+      "normalized_unit": null,
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted",
+        "outside_manual_research_preview_scope",
+        "identity_unresolved",
+        "nonordinary_population",
+        "availability_unresolved",
+        "discovery_only",
+        "package_or_regular_price_unresolved"
+      ],
+      "regular_price": null
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "acab4c14fac355dfd3fad5794d4ae2fce4044ecbdb076454055e8cd63feb1b7d",
+      "id": "pxgo-4710311010211",
+      "normalized_package_quantity": null,
+      "normalized_unit": null,
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted",
+        "outside_manual_research_preview_scope",
+        "identity_incompatible",
+        "nonordinary_population",
+        "availability_unresolved",
+        "package_or_regular_price_unresolved"
+      ],
+      "regular_price": null
+    },
+    {
+      "activation_ready": false,
+      "facts_sha256": "b9fad0ab43ad98c1adf370dbfcafbf1871cae38cd2fed28cce6f497c85bcd333",
+      "id": "uni-1474001600101",
+      "normalized_package_quantity": "1000",
+      "normalized_unit": "g",
+      "quarantine_reasons": [
+        "source_reuse_unresolved_or_restricted",
+        "outside_manual_research_preview_scope"
+      ],
+      "regular_price": "75"
+    }
+  ],
+  "schema": "retail-web-research-replay-v1",
+  "snapshot_sha256": "a753c03a21abab5f8208673185e8eca5b4da0d225aa3b7337ed75cbf08082e69",
+  "catalog": {
+    "active_recipe_count": 212,
+    "budget_thresholds": [
+      {
+        "actual_empty_pantry": 0,
+        "actual_partial_pantry": 112,
+        "budget": 0,
+        "hypothetical_empty_pantry": 0,
+        "hypothetical_partial_pantry": 112
+      },
+      {
+        "actual_empty_pantry": 0,
+        "actual_partial_pantry": 137,
+        "budget": 20,
+        "hypothetical_empty_pantry": 0,
+        "hypothetical_partial_pantry": 138
+      },
+      {
+        "actual_empty_pantry": 0,
+        "actual_partial_pantry": 155,
+        "budget": 50,
+        "hypothetical_empty_pantry": 0,
+        "hypothetical_partial_pantry": 158
+      },
+      {
+        "actual_empty_pantry": 1,
+        "actual_partial_pantry": 172,
+        "budget": 100,
+        "hypothetical_empty_pantry": 1,
+        "hypothetical_partial_pantry": 175
+      },
+      {
+        "actual_empty_pantry": 3,
+        "actual_partial_pantry": 197,
+        "budget": 200,
+        "hypothetical_empty_pantry": 2,
+        "hypothetical_partial_pantry": 197
+      },
+      {
+        "actual_empty_pantry": 4,
+        "actual_partial_pantry": 212,
+        "budget": 500,
+        "hypothetical_empty_pantry": 4,
+        "hypothetical_partial_pantry": 212
+      },
+      {
+        "actual_empty_pantry": 4,
+        "actual_partial_pantry": 212,
+        "budget": 1000,
+        "hypothetical_empty_pantry": 4,
+        "hypothetical_partial_pantry": 212
+      }
+    ],
+    "canonical": {
+      "actual": {
+        "direct_retail": 21,
+        "direct_wholesale": 33,
+        "standard_unit": 1,
+        "synthetic": 208
+      },
+      "hypothetical": {
+        "direct_retail": 21,
+        "direct_wholesale": 33,
+        "hypothetical_retail_web": 5,
+        "standard_unit": 1,
+        "synthetic": 203
+      }
+    },
+    "fully_priceable_empty_pantry_actual": 4,
+    "fully_priceable_empty_pantry_hypothetical": 4,
+    "hypothetical_recipes_gaining_quantified_evidence": 46,
+    "pantry_pairs": {
+      "actual": {
+        "direct_retail": 22,
+        "direct_wholesale": 33,
+        "standard_unit": 1,
+        "synthetic": 208,
+        "unpriced": 43
+      },
+      "hypothetical": {
+        "direct_retail": 22,
+        "direct_wholesale": 33,
+        "hypothetical_retail_web": 5,
+        "standard_unit": 1,
+        "synthetic": 203,
+        "unpriced": 43
+      }
+    },
+    "required_frequency": [
+      [
+        "salt",
+        134
+      ],
+      [
+        "sugar",
+        59
+      ],
+      [
+        "butter",
+        52
+      ],
+      [
+        "egg",
+        50
+      ],
+      [
+        "water",
+        49
+      ],
+      [
+        "plain flour",
+        47
+      ],
+      [
+        "black pepper",
+        40
+      ],
+      [
+        "cooking oil",
+        39
+      ],
+      [
+        "milk",
+        32
+      ],
+      [
+        "olive oil",
+        32
+      ],
+      [
+        "baking powder",
+        26
+      ],
+      [
+        "brown sugar",
+        26
+      ],
+      [
+        "garlic",
+        21
+      ],
+      [
+        "onion",
+        19
+      ],
+      [
+        "cinnamon",
+        17
+      ],
+      [
+        "baking soda",
+        15
+      ],
+      [
+        "piper pepper",
+        14
+      ],
+      [
+        "cayenne pepper",
+        13
+      ],
+      [
+        "paprika",
+        12
+      ],
+      [
+        "tomato",
+        12
+      ],
+      [
+        "potato",
+        12
+      ],
+      [
+        "vanilla extract",
+        12
+      ],
+      [
+        "lemon juice",
+        11
+      ],
+      [
+        "honey",
+        10
+      ],
+      [
+        "nutmeg",
+        10
+      ],
+      [
+        "rice",
+        10
+      ],
+      [
+        "oats",
+        9
+      ],
+      [
+        "garlic powder",
+        9
+      ],
+      [
+        "cream",
+        9
+      ],
+      [
+        "cider vinegar",
+        9
+      ],
+      [
+        "cumin",
+        8
+      ],
+      [
+        "apple",
+        8
+      ],
+      [
+        "raisin",
+        8
+      ],
+      [
+        "cucumber",
+        8
+      ],
+      [
+        "parmesan cheese",
+        7
+      ],
+      [
+        "carrot",
+        7
+      ],
+      [
+        "icing sugar",
+        7
+      ],
+      [
+        "cornmeal",
+        7
+      ],
+      [
+        "mayonnaise",
+        6
+      ],
+      [
+        "egg white",
+        6
+      ],
+      [
+        "buttermilk",
+        6
+      ],
+      [
+        "clove",
+        6
+      ],
+      [
+        "cream cheese",
+        6
+      ],
+      [
+        "dried rosemary",
+        6
+      ],
+      [
+        "smoked paprika",
+        6
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "dried thyme",
+        5
+      ],
+      [
+        "sour cream",
+        5
+      ],
+      [
+        "tomato ketchup",
+        5
+      ],
+      [
+        "green onion",
+        5
+      ],
+      [
+        "yogurt",
+        5
+      ],
+      [
+        "egg yolk",
+        5
+      ],
+      [
+        "banana",
+        5
+      ],
+      [
+        "lemon",
+        4
+      ],
+      [
+        "bell pepper",
+        4
+      ],
+      [
+        "coriander seed",
+        4
+      ],
+      [
+        "caster sugar",
+        4
+      ],
+      [
+        "golden syrup",
+        4
+      ],
+      [
+        "prepared mustard",
+        4
+      ],
+      [
+        "onion powder",
+        4
+      ],
+      [
+        "rum",
+        4
+      ],
+      [
+        "walnut",
+        4
+      ],
+      [
+        "sweetened chocolate chip",
+        4
+      ],
+      [
+        "chili",
+        4
+      ],
+      [
+        "rosemary",
+        4
+      ],
+      [
+        "thyme",
+        4
+      ],
+      [
+        "molasses",
+        4
+      ],
+      [
+        "parsley",
+        4
+      ],
+      [
+        "plantain",
+        4
+      ],
+      [
+        "ghee",
+        4
+      ],
+      [
+        "cashew",
+        4
+      ],
+      [
+        "soy sauce",
+        4
+      ],
+      [
+        "almond",
+        4
+      ],
+      [
+        "bay leaf",
+        4
+      ],
+      [
+        "red wine vinegar",
+        3
+      ],
+      [
+        "margarine",
+        3
+      ],
+      [
+        "cabbage",
+        3
+      ],
+      [
+        "canola oil",
+        3
+      ],
+      [
+        "white vinegar",
+        3
+      ],
+      [
+        "sweet potato",
+        3
+      ],
+      [
+        "coriander leaf",
+        3
+      ],
+      [
+        "ricotta cheese",
+        3
+      ],
+      [
+        "basil",
+        3
+      ],
+      [
+        "chili flake",
+        3
+      ],
+      [
+        "chipotle powder",
+        3
+      ],
+      [
+        "dried lemon peel",
+        3
+      ],
+      [
+        "vanilla essence",
+        3
+      ],
+      [
+        "dark chocolate",
+        3
+      ],
+      [
+        "cocoa powder",
+        3
+      ],
+      [
+        "cornstarch",
+        3
+      ],
+      [
+        "lamb",
+        3
+      ],
+      [
+        "sunflower oil",
+        3
+      ],
+      [
+        "pea",
+        3
+      ],
+      [
+        "mustard powder",
+        3
+      ],
+      [
+        "peach",
+        3
+      ],
+      [
+        "brandy",
+        3
+      ],
+      [
+        "sesame paste",
+        3
+      ],
+      [
+        "allspice",
+        3
+      ],
+      [
+        "ground ginger",
+        3
+      ],
+      [
+        "hazelnut",
+        3
+      ],
+      [
+        "white pepper",
+        3
+      ],
+      [
+        "tomato paste",
+        3
+      ],
+      [
+        "worcestershire sauce",
+        3
+      ],
+      [
+        "spinach",
+        3
+      ],
+      [
+        "active dry yeast",
+        3
+      ],
+      [
+        "lemon zest",
+        3
+      ],
+      [
+        "desiccated coconut",
+        2
+      ],
+      [
+        "bread crumbs",
+        2
+      ],
+      [
+        "fresh yeast",
+        2
+      ],
+      [
+        "orange",
+        2
+      ],
+      [
+        "wheat bran",
+        2
+      ],
+      [
+        "oregano",
+        2
+      ],
+      [
+        "pineapple",
+        2
+      ],
+      [
+        "malt vinegar",
+        2
+      ],
+      [
+        "red wine",
+        2
+      ],
+      [
+        "date",
+        2
+      ],
+      [
+        "peanut oil",
+        2
+      ],
+      [
+        "mint",
+        2
+      ],
+      [
+        "dill",
+        2
+      ],
+      [
+        "celery",
+        2
+      ],
+      [
+        "eggplant",
+        2
+      ],
+      [
+        "puff pastry",
+        2
+      ],
+      [
+        "instant yeast",
+        2
+      ],
+      [
+        "bread",
+        2
+      ],
+      [
+        "coconut milk",
+        2
+      ],
+      [
+        "dried chickpea",
+        2
+      ],
+      [
+        "peanut butter",
+        2
+      ],
+      [
+        "semolina",
+        2
+      ],
+      [
+        "sesame seed",
+        2
+      ],
+      [
+        "chickpea flour",
+        2
+      ],
+      [
+        "pistachio",
+        2
+      ],
+      [
+        "maple syrup",
+        2
+      ],
+      [
+        "chicken breast",
+        2
+      ],
+      [
+        "chive",
+        2
+      ],
+      [
+        "whole wheat flour",
+        2
+      ],
+      [
+        "cooked rice",
+        2
+      ],
+      [
+        "tofu",
+        2
+      ],
+      [
+        "sesame oil",
+        2
+      ],
+      [
+        "smoked salmon",
+        2
+      ],
+      [
+        "garlic salt",
+        1
+      ],
+      [
+        "almond meal",
+        1
+      ],
+      [
+        "almond extract",
+        1
+      ],
+      [
+        "pear",
+        1
+      ],
+      [
+        "dried apricot",
+        1
+      ],
+      [
+        "avocado",
+        1
+      ],
+      [
+        "balsamic vinegar",
+        1
+      ],
+      [
+        "dry split pea",
+        1
+      ],
+      [
+        "dried sage",
+        1
+      ],
+      [
+        "ground pork",
+        1
+      ],
+      [
+        "apple juice",
+        1
+      ],
+      [
+        "vanilla bean",
+        1
+      ],
+      [
+        "vegetable stock",
+        1
+      ],
+      [
+        "canned pea",
+        1
+      ],
+      [
+        "ham",
+        1
+      ],
+      [
+        "champagne vinegar",
+        1
+      ],
+      [
+        "dried cranberry",
+        1
+      ],
+      [
+        "cumin seed",
+        1
+      ],
+      [
+        "milk powder",
+        1
+      ],
+      [
+        "pecan",
+        1
+      ],
+      [
+        "raspberry",
+        1
+      ],
+      [
+        "sourdough starter",
+        1
+      ],
+      [
+        "lemon pepper",
+        1
+      ],
+      [
+        "peppermint extract",
+        1
+      ],
+      [
+        "dried black-eyed pea",
+        1
+      ],
+      [
+        "orange juice",
+        1
+      ],
+      [
+        "orange zest",
+        1
+      ],
+      [
+        "cheddar cheese",
+        1
+      ],
+      [
+        "mixed spice",
+        1
+      ],
+      [
+        "vegetable shortening",
+        1
+      ],
+      [
+        "instant coffee",
+        1
+      ],
+      [
+        "apple cider",
+        1
+      ],
+      [
+        "chicken wingette",
+        1
+      ],
+      [
+        "hot sauce",
+        1
+      ],
+      [
+        "bourbon",
+        1
+      ],
+      [
+        "currant",
+        1
+      ],
+      [
+        "fresh coconut flesh",
+        1
+      ],
+      [
+        "rice flour",
+        1
+      ],
+      [
+        "peanut",
+        1
+      ],
+      [
+        "mushroom",
+        1
+      ],
+      [
+        "lentil",
+        1
+      ],
+      [
+        "red kidney bean",
+        1
+      ],
+      [
+        "turmeric",
+        1
+      ],
+      [
+        "dried basil",
+        1
+      ],
+      [
+        "dried oregano",
+        1
+      ],
+      [
+        "italian seasoning",
+        1
+      ],
+      [
+        "cardamom",
+        1
+      ],
+      [
+        "coffee liqueur",
+        1
+      ],
+      [
+        "mascarpone",
+        1
+      ],
+      [
+        "strawberry",
+        1
+      ],
+      [
+        "pumpkin",
+        1
+      ],
+      [
+        "bok choy",
+        1
+      ],
+      [
+        "cauliflower",
+        1
+      ],
+      [
+        "rice cereal",
+        1
+      ],
+      [
+        "chicken drumstick",
+        1
+      ],
+      [
+        "chili powder",
+        1
+      ],
+      [
+        "salmon",
+        1
+      ],
+      [
+        "frozen corn",
+        1
+      ],
+      [
+        "sweetened condensed milk",
+        1
+      ],
+      [
+        "dried minced onion",
+        1
+      ],
+      [
+        "pasta",
+        1
+      ],
+      [
+        "yeast",
+        1
+      ],
+      [
+        "canned chickpea",
+        1
+      ],
+      [
+        "duck",
+        1
+      ],
+      [
+        "beef stock",
+        1
+      ],
+      [
+        "glutinous rice",
+        1
+      ],
+      [
+        "rice vinegar",
+        1
+      ],
+      [
+        "tuna",
+        1
+      ],
+      [
+        "bulgur",
+        1
+      ],
+      [
+        "lime",
+        1
+      ],
+      [
+        "tangerine",
+        1
+      ],
+      [
+        "silken tofu",
+        1
+      ],
+      [
+        "couscous",
+        1
+      ],
+      [
+        "half-and-half",
+        1
+      ],
+      [
+        "pickled cucumber",
+        1
+      ],
+      [
+        "chicken stock",
+        1
+      ],
+      [
+        "whiskey",
+        1
+      ],
+      [
+        "mustard seed",
+        1
+      ],
+      [
+        "onion salt",
+        1
+      ],
+      [
+        "wheat germ",
+        1
+      ],
+      [
+        "bread flour",
+        1
+      ],
+      [
+        "zucchini",
+        1
+      ]
+    ],
+    "required_pairs": {
+      "actual": {
+        "direct_retail": 13,
+        "direct_wholesale": 15,
+        "standard_unit": 1,
+        "synthetic": 185,
+        "unpriced": 43
+      },
+      "hypothetical": {
+        "direct_retail": 13,
+        "direct_wholesale": 15,
+        "hypothetical_retail_web": 5,
+        "standard_unit": 1,
+        "synthetic": 180,
+        "unpriced": 43
+      }
+    },
+    "research_only": true
+  },
+  "baseline_at": "2026-10-07T08:22:58.472098+00:00",
+  "starting_head": "8743838e19569baae2dca8e69a3855ba23d9c49d",
+  "schema_revision": "0006_reviewed_real_catalog",
+  "catalog_counts": {
+    "ingredients": 263,
+    "real_active": 212,
+    "synthetic_active": 0,
+    "synthetic_retained": 100
+  },
+  "actual_coverage_after": {
+    "direct_retail": 21,
+    "direct_wholesale": 33,
+    "standard_unit": 1,
+    "synthetic": 208
+  },
+  "actual_coverage_unchanged": true,
+  "independent_arithmetic_verification": {
+    "cases": 212,
+    "all_actual_costs_match_fresh_baseline": true,
+    "all_hypothetical_costs_match_independent_fraction_ceiling": true,
+    "increased": 21,
+    "decreased": 25,
+    "unchanged": 166,
+    "mean_twd_change": "-3.075471698113207547169811321",
+    "min_twd_change": "-128",
+    "max_twd_change": "63"
+  },
+  "verification": {
+    "backend_tests": 465,
+    "retail_audit_tests": 20,
+    "flutter_tests": 139,
+    "android_release_safety": 91,
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "flutter_analyze": "passed",
+    "mutation_failures": 5,
+    "mutation_restored_byte_identically": true,
+    "customer_retail_http_calls": 0,
+    "shared_database_writes": 0,
+    "recurring_acquisition": false
+  },
+  "documentation": {
+    "entry": "CraveWise Targeted Retail-Web Price Evidence",
+    "previous_pages_preserved_pixel_identically": 37,
+    "final_pages": 39,
+    "new_pages_visually_inspected": [
+      38,
+      39
+    ]
+  }
+}
