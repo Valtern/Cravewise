@@ -390,7 +390,7 @@ def pricing_coverage(session: Session, now: datetime, *, pantry: bool = False) -
         )
         evidence[category] += 1
         counts[basis] += 1
-        if price and price.daily_reference:
+        if price and price.daily_reference and basis != "modeled_reference":
             priorities[f"official_{price.daily_reference.kind}"] += 1
             official.append(
                 {
@@ -426,13 +426,21 @@ def pricing_coverage(session: Session, now: datetime, *, pantry: bool = False) -
                 "direct_wholesale",
                 "standard_unit",
                 "edible_yield",
+                "modeled",
+                "category_estimate",
                 "synthetic",
                 "unpriced",
             )
         },
         "counts_by_priority": {
             k: priorities[k]
-            for k in ("official_retail", "official_wholesale", "legacy_fallback", "unpriced")
+            for k in (
+                "official_retail",
+                "official_wholesale",
+                "modeled_reference",
+                "legacy_fallback",
+                "unpriced",
+            )
         },
         "selected_official_prices": official,
         "active_daily_references": len(current),

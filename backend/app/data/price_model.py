@@ -93,6 +93,7 @@ def modeled_references(inputs: dict, pairs: set[tuple[str, str]]) -> list[dict]:
     result = []
     input_hash = checksum(inputs)
     donors = inputs["anchors"] + inputs["seeds"]
+    donors = [{k: v for k, v in r.items() if k != "provenance"} for r in donors]
     seed_ids = {r["id"]: r for r in inputs["seeds"]}
     if len(seed_ids) != len(inputs["seeds"]):
         raise ValueError("Duplicate model seed")

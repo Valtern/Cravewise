@@ -265,6 +265,8 @@ class PricingProvenance {
     },
     'standard_unit' => 'Standard unit estimate',
     'edible_yield' => 'Reviewed edible yield estimate',
+    'modeled' => 'Modeled Taiwan price estimate',
+    'category_estimate' => 'Category price estimate',
     'synthetic' => 'Synthetic price estimate',
     _ => 'Price estimate',
   };
