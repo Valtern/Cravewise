@@ -103,11 +103,8 @@ class _MealCardState extends State<MealCard>
               spacing: 12,
               runSpacing: 4,
               children: [
-                _Detail(Icons.schedule_outlined, '${meal.prepMinutes} min'),
-                _Detail(
-                  Icons.people_outline,
-                  '${meal.servings} ${meal.servings == 1 ? 'serving' : 'servings'}',
-                ),
+                _Detail(Icons.schedule_outlined, meal.timingLabel),
+                _Detail(Icons.people_outline, meal.servingsLabel),
                 _Detail(
                   Icons.shopping_bag_outlined,
                   '${meal.formattedCost} additional',
@@ -185,10 +182,7 @@ class _MealCardState extends State<MealCard>
                         padding: const EdgeInsets.only(bottom: 6),
                         child: Text(
                           meal.coveredIngredients
-                              .map(
-                                (e) =>
-                                    '${e.displayName} (${e.quantity} ${e.unit})',
-                              )
+                              .map((e) => '${e.displayName} (${e.amountLabel})')
                               .join(', '),
                           style: const TextStyle(fontSize: 11),
                         ),

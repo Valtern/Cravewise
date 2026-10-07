@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS
+from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS
 from app.core.pricing import STALE_DAYS
 from app.core.recipe_rights import recipe_credit
 from app.data.ingestion.mappings import CANONICAL
@@ -84,8 +84,8 @@ class RecipeReview(BaseModel):
     source: Literal["themealdb", "wikibooks", "manual"] = "themealdb"
     external_id: str = Field(min_length=1, max_length=80)
     content_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
-    servings: int = Field(gt=0)
-    prep_minutes: int = Field(ge=0)
+    servings: int | None = Field(gt=0)
+    prep_minutes: int | None = Field(ge=0)
     tags: list[str]
     restrictions_reviewed: bool
     rights_reviewed: bool
@@ -136,6 +136,11 @@ def promote(
             known_tags = RESTRICTION_TAGS | {"vegetarian", "vegan"}
             if not set(review.tags) <= known_tags or len(set(review.tags)) != len(review.tags):
                 raise ValueError("Invalid reviewed tags")
+            if any(
+                item.get("canonical") not in CANONICAL or item.get("unit") not in UNITS
+                for item in row.data["ingredients"]
+            ):
+                raise ValueError("Recipe requires a reviewed canonical identity and unit")
             contains = {
                 tag
                 for item in row.data["ingredients"]
@@ -164,23 +169,49 @@ def promote(
                 if {f"contains-{r}" for r in review.uncertain_restrictions} & forbidden:
                     raise ValueError("Diet review has unresolved ingredient composition")
             quantities = {}
+            measures = {}
+            optional = {}
             for item in row.data["ingredients"]:
                 key = (item["canonical"], item["unit"])
-                quantities[key] = quantities.get(key, Decimal(0)) + Decimal(item["quantity"])
+                optional[key] = optional.get(key, True) and item.get("is_optional", False)
+                quantity = item.get("quantity")
+                if quantity is None:
+                    if (
+                        item.get("quantity_policy") != "source-measure-pantry-required"
+                        or not item.get("source_measure", "").strip()
+                    ):
+                        raise ValueError(
+                            "Unpriced source measure requires an explicit pantry-only review"
+                        )
+                    quantities[key] = None
+                elif isinstance(quantity, (float, bool)):
+                    raise ValueError("Reviewed quantities must use exact decimal strings")
+                elif key not in quantities or quantities[key] is not None:
+                    quantities[key] = quantities.get(key, Decimal(0)) + Decimal(quantity)
+                if item.get("source_measure"):
+                    measures.setdefault(key, []).append(item["source_measure"])
             if len({name for name, _ in quantities}) != len(quantities):
                 raise ValueError("Same ingredient uses incompatible units")
             if any(
-                q >= Decimal("1000000000") or q != q.quantize(Decimal(".001"))
+                q is not None
+                and (
+                    not q.is_finite()
+                    or q <= 0
+                    or q >= Decimal("1000000000")
+                    or q != q.quantize(Decimal(".001"))
+                )
                 for q in quantities.values()
             ):
                 raise ValueError("Exact quantity exceeds catalog precision; do not round silently")
             if len(row.data["name"]) > 200:
                 raise ValueError("Recipe name exceeds catalog limit")
+            if len(f"{row.source} / {row.external_id} / {row.source_url}") > 300:
+                raise ValueError("Recipe source identity exceeds catalog limit")
             if row.recipe_id:
                 if row.data.get("curation") != review.model_dump():
                     raise ValueError("Previously promoted review differs; no automatic overwrite")
             else:
-                recipe_plan.append((row, review, quantities))
+                recipe_plan.append((row, review, quantities, measures, optional))
         for fingerprint in selection.prices:
             row = session.scalar(
                 select(PriceObservation).where(PriceObservation.fingerprint == fingerprint)
@@ -205,7 +236,7 @@ def promote(
             session.add(ingredients[name])
         return ingredients[name]
 
-    for row, review, quantities in recipe_plan:
+    for row, review, quantities, measures, optional in recipe_plan:
         instructions = row.data["instructions"]
         if row.source == "wikibooks":
             credit = recipe_credit(row.data)
@@ -236,7 +267,13 @@ def promote(
             source=f"{row.source} / {row.external_id} / {row.source_url}",
         )
         recipe.ingredients = [
-            RecipeIngredient(ingredient=ingredient(name), quantity=q, unit=unit, is_optional=False)
+            RecipeIngredient(
+                ingredient=ingredient(name),
+                quantity=q,
+                unit=unit,
+                source_measure="; ".join(measures.get((name, unit), [])) or None,
+                is_optional=optional[name, unit],
+            )
             for (name, unit), q in sorted(quantities.items())
         ]
         recipe.tags = [RecipeTag(name=tag) for tag in sorted(review.tags)]

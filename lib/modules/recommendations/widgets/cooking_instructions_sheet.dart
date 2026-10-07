@@ -120,7 +120,7 @@ class _CookingInstructionsSheetState
               Text(meal.name, style: textTheme.headlineMedium),
               const SizedBox(height: 8),
               Text(
-                '${meal.prepMinutes} min${attribution == null ? '' : ' preparation'} · ${meal.servings} ${meal.servings == 1 ? 'serving' : 'servings'} · ${meal.formattedCost} additional',
+                '${meal.timingLabel}${attribution == null || meal.prepMinutes == null ? '' : ' preparation'} · ${meal.servingsLabel} · ${meal.formattedCost} additional',
               ),
               if (meal.description.isNotEmpty) ...[
                 const SizedBox(height: 8),
@@ -148,7 +148,7 @@ class _CookingInstructionsSheetState
                               child: _IngredientLine(
                                 icon: Icons.check_box,
                                 name: item.displayName,
-                                detail: '${item.quantity} ${item.unit}',
+                                detail: item.amountLabel,
                               ),
                             ),
                         ],

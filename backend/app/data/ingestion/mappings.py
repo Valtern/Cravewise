@@ -70,6 +70,10 @@ for name, unit, tags in [
     ("leek", "g", []),
 ]:
     CANONICAL[name] = {"name": name, "unit": unit, "tags": tags}
+REAL_CATALOG = json.loads(
+    (Path(__file__).parent.parent / "real_catalog.json").read_text(encoding="utf-8")
+)
+CANONICAL.update({item["name"]: item for item in REAL_CATALOG["new_ingredients"]})
 MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "onions": "onion",
     "carrots": "carrot",
@@ -228,6 +232,11 @@ for item in REVIEWED_INGREDIENTS:
         product_map = {"taichung": TAICHUNG_PRODUCTS, "moa-trade": MOA_PRODUCTS}[source]
         for alias in aliases:
             product_map[alias] = item["name"]
+for item in REAL_CATALOG["new_ingredients"]:
+    for source, aliases in item.get("source_aliases", {}).items():
+        product_map = {"taichung": TAICHUNG_PRODUCTS, "moa-trade": MOA_PRODUCTS}[source]
+        for alias in aliases:
+            product_map[alias] = item["name"]
 
 # Explicit reviewed rejections near accepted aliases. Other unknown strings
 # remain unmapped by default; this ledger records why tempting matches fail.
@@ -244,7 +253,6 @@ REJECTED_PRICE_PRODUCTS = {
         "南瓜-觀賞": "Ornamental pumpkin is not approved as a cooking pumpkin.",
         "甘薯葉": "Sweet-potato leaves are distinct from the edible root.",
         "蘿蔔-櫻桃": "Cherry radish is distinct from daikon.",
-        "蘿蔔-甜菜根": "Beetroot is distinct from daikon despite the source grouping.",
         "蘿蔔乾": "Dried radish is a different preparation from raw daikon.",
         "芋-芋莖": "Taro stem is a different edible part from the corm.",
         "蓮藕-蓮子": "Lotus seed is distinct from lotus root.",
@@ -263,9 +271,13 @@ REJECTED_PRICE_PRODUCTS = {
         "金目鱸": "Whole barramundi does not directly establish generic fillet mass.",
     },
 }
-# Only japonica finished white rice is currently mapped. Indica, glutinous
-# rice and paddy are reported separately, never folded into generic rice.
+# Glutinous finished grain is its own identity; paddy and unspecified grain
+# remain excluded. Dataset 17092 specifies retail kg and wholesale 100 kg.
 RICE_PRODUCTS = {
     "pt_1japt_price": ("rice", "稉種白米零售價格", "retail", "1", "kg"),
     "pt_2japt_price": ("rice", "稉種白米躉售價格", "wholesale", "100", "kg"),
+    "pt_1glutrt_price": ("glutinous rice", "圓糯白米零售價格", "retail", "1", "kg"),
+    "pt_1glutlt_price": ("glutinous rice", "長糯白米零售價格", "retail", "1", "kg"),
+    "pt_2glutrt_price": ("glutinous rice", "圓糯白米躉售價格", "wholesale", "100", "kg"),
+    "pt_2glutlt_price": ("glutinous rice", "長糯白米躉售價格", "wholesale", "100", "kg"),
 }

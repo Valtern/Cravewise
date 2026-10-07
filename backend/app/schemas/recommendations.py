@@ -12,8 +12,9 @@ from app.schemas.recipes import RecipeSummary
 
 class IngredientRequirement(BaseModel):
     name: str
-    quantity: Decimal
+    quantity: Decimal | None
     unit: Unit
+    source_measure: str | None = None
 
 
 class PricingProvenance(BaseModel):
@@ -31,6 +32,7 @@ class PricingProvenance(BaseModel):
 
 
 class MissingIngredient(IngredientRequirement):
+    quantity: Decimal
     estimated_cost: Decimal
     pricing: PricingProvenance
 

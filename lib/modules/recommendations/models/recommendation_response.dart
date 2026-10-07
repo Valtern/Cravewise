@@ -49,8 +49,13 @@ class MealRecommendation {
   final String description;
   final String instructions;
   final RecipeAttribution? attribution;
-  final int prepMinutes;
-  final int servings;
+  final int? prepMinutes;
+  final int? servings;
+  String get timingLabel =>
+      prepMinutes == null ? 'Time unspecified' : '$prepMinutes min';
+  String get servingsLabel => servings == null
+      ? 'Yield unspecified'
+      : '$servings ${servings == 1 ? 'serving' : 'servings'}';
   final String cuisine;
   final List<String> tags;
   final List<RecipeIngredientItem> coveredIngredients;
@@ -112,8 +117,8 @@ class MealRecommendation {
       attribution: json['attribution'] is Map<String, dynamic>
           ? RecipeAttribution.fromJson(json['attribution'])
           : null,
-      prepMinutes: (json['prep_minutes'] as num?)?.toInt() ?? 0,
-      servings: (json['servings'] as num?)?.toInt() ?? 1,
+      prepMinutes: (json['prep_minutes'] as num?)?.toInt(),
+      servings: (json['servings'] as num?)?.toInt(),
       cuisine: (json['cuisine'] as String?)?.trim() ?? 'Everyday',
       tags: List.unmodifiable(tagsList),
       coveredIngredients: List.unmodifiable(covered),
@@ -128,11 +133,15 @@ class RecipeIngredientItem {
     required this.name,
     required this.quantity,
     required this.unit,
+    this.sourceMeasure,
   });
 
   final String name;
   final String quantity;
   final String unit;
+  final String? sourceMeasure;
+  String get amountLabel =>
+      sourceMeasure?.isNotEmpty == true ? sourceMeasure! : '$quantity $unit';
 
   String get displayName {
     if (name.isEmpty) return name;
@@ -144,6 +153,7 @@ class RecipeIngredientItem {
       name: (json['name'] as String?)?.trim() ?? '',
       quantity: json['quantity']?.toString() ?? '',
       unit: (json['unit'] as String?)?.trim() ?? '',
+      sourceMeasure: json['source_measure'] as String?,
     );
   }
 }

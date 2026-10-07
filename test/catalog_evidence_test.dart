@@ -80,6 +80,61 @@ Future<void> mountEvidence(
 }
 
 void main() {
+  test('unknown source metadata and pantry measures stay honest', () {
+    final meal = MealRecommendation.fromJson(
+      reviewedMeal()..addAll({
+        'prep_minutes': null,
+        'servings': null,
+        'covered_ingredients': [
+          {
+            'name': 'sugar',
+            'quantity': null,
+            'unit': 'g',
+            'source_measure': '1–2 cups sugar, to taste',
+          },
+        ],
+      }),
+    );
+    expect(meal.prepMinutes, isNull);
+    expect(meal.servings, isNull);
+    expect(meal.timingLabel, 'Time unspecified');
+    expect(meal.servingsLabel, 'Yield unspecified');
+    expect(
+      meal.coveredIngredients.single.amountLabel,
+      '1–2 cups sugar, to taste',
+    );
+  });
+
+  testWidgets('cooking view renders unknown source values at phone width', (
+    tester,
+  ) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final meal = MealRecommendation.fromJson(
+      reviewedMeal()..addAll({
+        'prep_minutes': null,
+        'servings': null,
+        'covered_ingredients': [
+          {
+            'name': 'sugar',
+            'quantity': null,
+            'unit': 'g',
+            'source_measure': '1–2 cups sugar, to taste',
+          },
+        ],
+      }),
+    );
+    await mountEvidence(
+      tester,
+      container,
+      Scaffold(body: CookingInstructionsSheet(meal: meal)),
+    );
+    expect(find.textContaining('Time unspecified'), findsOneWidget);
+    expect(find.textContaining('Yield unspecified'), findsOneWidget);
+    expect(find.textContaining('1–2 cups sugar, to taste'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   test('optional evidence preserves older recommendation payloads', () {
     final legacy = MealRecommendation.fromJson(
       (mockRecommendationResponseJson['recommendations'] as List).first,

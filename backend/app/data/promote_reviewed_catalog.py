@@ -22,8 +22,8 @@ SOURCE = "CraveWise synthetic development catalog 0.4; placeholder, not a market
 OBSERVED_AT = datetime(2026, 10, 6, tzinfo=UTC)
 
 
-def reviewed_selection() -> tuple[Batch, Promotion]:
-    records = REVIEWED_RECIPES["recipes"]
+def reviewed_selection(records: list[dict] | None = None) -> tuple[Batch, Promotion]:
+    records = REVIEWED_RECIPES["recipes"] if records is None else records
     for row in records:
         data = row["data"]
         if digest({k: v for k, v in data.items() if k != "content_hash"}) != data["content_hash"]:
