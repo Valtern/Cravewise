@@ -85,6 +85,9 @@ MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "spring onions": "green onion",
     "spring onion": "green onion",
     "green onions": "green onion",
+    # Independent FoodOn/Wikibooks identity review; see ingredient_matching_decisions.json.
+    "scallion": "green onion",
+    "scallions": "green onion",
     "chicken breasts": "chicken breast",
     "chicken thighs": "chicken thigh",
     "minced beef": "ground beef",

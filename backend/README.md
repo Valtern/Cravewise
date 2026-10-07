@@ -462,3 +462,9 @@ requires `--expected-host`. Shared activation must follow deployment of the new
 restriction-uncertainty guard and attribution API. See
 [the measured audit and rollout](../docs/catalog-0.4-rollout.md) for counts,
 source limitations, licensing and the deployment boundary.
+# Offline ingredient review
+
+The manual ingredient preprocessing command produces candidates and deterministic
+blocker results without database writes or external requests. It is independent of
+API startup, recommendations and nightly price synchronization. See
+[reproduction, licensing and evaluation](../docs/ingredient-preprocessing.md).

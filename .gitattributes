@@ -1,0 +1,2 @@
+# Frozen artifact SHA-256 covers exact bytes on every platform.
+backend/app/data/ingredient_matcher.json -text

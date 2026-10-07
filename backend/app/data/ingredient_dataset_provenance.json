@@ -1,0 +1,44 @@
+{
+  "reviewed_at": "2026-10-07",
+  "foodbench": {
+    "record": "https://zenodo.org/records/17798877",
+    "metadata": "https://zenodo.org/api/records/17798877",
+    "version": "v1.0",
+    "doi": "10.5281/zenodo.17798877",
+    "authors": "Tome Eftimov, Ana Gjorgjevikj, Matej Martinc, Gjorgjina Cenikj, Darko Sasanski, Riste Stojanov, Sašo Džeroski and Barbara Koroušić Seljak",
+    "file": "ingredient_synonyms_identification.txt",
+    "bytes": 2739113,
+    "rows": 11463,
+    "sha256": "b04f5b05dd5f4f18e65c7c81cd81aca441f59773bd98f06461c51c787366807c",
+    "published_md5": "03e5abdc959a49973db2b8ac8e491b0c",
+    "dataset_license": "CC BY 4.0, independently verified in Zenodo metadata. Attribution, license link and change indication required; redistribution/adaptation including derivative models permitted within the licensor's rights.",
+    "code_license": "MIT, separately verified in the code repository",
+    "code_snapshot": "67033b74d4d151bee8ab996bd9f3c97c0d5386e3",
+    "decision": "Excluded from fitting and deployment. This USDA food-composition linking task is not a reliable same-purchased-ingredient relation. No Chinese label support was found in this file. Other FoodBench/Recipe1M+/SNOMED/NER or measurement datasets were not acquired or assumed redistributable.",
+    "observed_counterexamples": [
+      {"source": "1% low - fat milk", "target": "milk dessert bar, frozen, made from lowfat milk", "reason": "Fluid ingredient versus frozen finished product"},
+      {"source": "13 bean soup mix", "target": "restaurant, latino, black bean soup", "reason": "Dry mix versus prepared restaurant dish"},
+      {"source": "10 - minute Success rice", "target": "wild rice, raw", "reason": "Brand/cooking-time label does not establish wild-rice species or purchase form"}
+    ]
+  },
+  "foodon": {
+    "repository": "https://github.com/FoodOntology/foodon",
+    "snapshot": "cd73540243a84bcd511a500d9a497d12d7dc02f6",
+    "file": "foodon-synonyms.tsv",
+    "bytes": 10089343,
+    "sha256": "1900fb2c80d834287cfdd0b52a98957b18269e86c197617711bc3a5d8541deb2",
+    "license": "CC BY 4.0 for FoodOn material. Imported AGRO/NCBITaxon/other ontology terms retain their own provenance/rights; no blanket redistribution claim is made for imports.",
+    "license_url": "https://raw.githubusercontent.com/FoodOntology/foodon/cd73540243a84bcd511a500d9a497d12d7dc02f6/LICENSE.txt",
+    "decision": "No bulk ontology labels fitted. Exact/broad/narrow synonyms, raw/processed classes, organism classes and repeated surface forms require scope review. Only FOODON_00003697 scallion/green-onions identity informed an independently verified explicit alias review.",
+    "attribution": "FoodOn contributors; https://foodon.org/; changes: two individually reviewed English recipe aliases, no hierarchy imported",
+    "reviewed_native_class": "http://purl.obolibrary.org/obo/FOODON_00003697"
+  },
+  "first_party": {
+    "basis": "Existing version-controlled reviewed mappings and 212 pinned accepted recipe revisions; operational promoted vocabulary only, not seven ingestion-only staging identities.",
+    "recipe_license": "CC BY-SA 4.0. Wikibooks contributors credited by revision and page history URLs in real_catalog.json; normalized labels and fitting are adaptations. No images copied.",
+    "official_license": "Taiwan Government Open Data License 1.0; source/agency/dataset attribution retained by original ledgers and catalog source documentation.",
+    "new_alias_review": "ingredient_matching_decisions.json; FoodOn CC BY 4.0 and Wikibooks CC BY-SA 4.0",
+    "artifact_license": "CC BY-SA 4.0, with input/license/change attribution in the manifest, row evidence and reproducibility document",
+    "quarantine_semantics": "880 official source labels remain quarantined; 25 have explicit rejection reasons and 855 remain unresolved. Unresolved price labels, rights/unit failures and quarantined recipes are not negative training labels. Two regional spring-onion aliases are separately unresolved in new preprocessing."
+  }
+}

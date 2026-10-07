@@ -1,0 +1,40 @@
+{
+  "version": "unicode-labels-v1",
+  "algorithm": "char-tfidf-max",
+  "selected_ngrams": [
+    2,
+    4
+  ],
+  "input_sha256": {
+    "fixtures/ingredients.json": "d4d2b82c052b8cd8f98a2ea54e6cadb899a871293fd410159e8abc90aa881d5e",
+    "reviewed_ingredients.json": "8871a45bd5626c10bee1f8d609ff81086def444fa02e2d4b2a868ba02a715ae4",
+    "reviewed_recipes.json": "9fc4676996ba846877c8e5503626098b5838596829869ba62ab8a08251605f22",
+    "real_catalog.json": "6432354c72cd4147ef4bbd932d5217e2745034cf915521cb06ef3d55a4f24e65",
+    "real_catalog_audit.json": "6498bf5e8bc527ff499c129ca171712029127151263b5c27d0312321a04980f5",
+    "ingestion/mappings.py": "94cc7da67904f0d576cd6dfb593af7c3ebff4ba57c2f57715956f43bd521a72c",
+    "ingredient_matching.py": "82678cdd58ec16a51eab3163edd90033b25c189eb0829826b1e433667575a22e",
+    "ingredient_matching_train.py": "0656d84aae68288ccb5ea6934ecf394f28cb53380ddfe4b7e586e2f8a65e5437",
+    "ingredient_matching_decisions.json": "319f16cc5738c4ee984796913bf1774670c6e6a833790f2716ff99f701766424"
+  },
+  "seed": "cravewise-ingredient-groups-v1",
+  "artifact_bytes": 396911,
+  "artifact_sha256": "82ba9d53a67f85eefb7888fe3cdde9155dfc7c320f9f336aaf8912b373558548",
+  "environment": {
+    "python": "3.11.2",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "training_dependencies": "Python standard library",
+    "compute": "CPU"
+  },
+  "training_seconds": 20.258,
+  "generated_at": "2026-10-07T06:20:11.676243+00:00",
+  "licenses": {
+    "review_decisions": "CraveWise project-owned curation",
+    "recipe_labels": "CC BY-SA 4.0; revision URLs retained in each row",
+    "official_labels": "Taiwan Government Open Data License 1.0",
+    "artifact": "CC BY-SA 4.0; attribution in rows and provenance document",
+    "external_dataset_rows_in_artifact": 0,
+    "independently_reviewed_external_synonyms": 2,
+    "external_synonym_attribution": "FoodOn contributors, snapshot cd735402; Wikibooks contributors, Cookbook:Green Onion revision 4520553"
+  },
+  "role": "audit/review assistance; no database mutation or customer inference"
+}

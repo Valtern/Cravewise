@@ -1,0 +1,685 @@
+{
+  "canonical_count_before": 263,
+  "canonical_count_after": 263,
+  "confirmed_duplicate_merges": 0,
+  "exact_normalized_name_duplicates": 0,
+  "canonical_names": [
+    "active dry yeast",
+    "allspice",
+    "almond",
+    "almond extract",
+    "almond meal",
+    "apple",
+    "apple cider",
+    "apple juice",
+    "avocado",
+    "baking powder",
+    "baking soda",
+    "balsamic vinegar",
+    "banana",
+    "basil",
+    "bay leaf",
+    "beef stock",
+    "beef strips",
+    "beet",
+    "bell pepper",
+    "bitter melon",
+    "black bean",
+    "black pepper",
+    "bok choy",
+    "bourbon",
+    "brandy",
+    "bread",
+    "bread crumbs",
+    "bread flour",
+    "broccoli",
+    "brown sugar",
+    "bulgur",
+    "butter",
+    "buttermilk",
+    "cabbage",
+    "canned chickpea",
+    "canned pea",
+    "canned sardine",
+    "canned tomato",
+    "canned tuna",
+    "canola oil",
+    "cardamom",
+    "carrot",
+    "cashew",
+    "caster sugar",
+    "cauliflower",
+    "cayenne pepper",
+    "celery",
+    "champagne vinegar",
+    "cheddar cheese",
+    "chicken breast",
+    "chicken drumstick",
+    "chicken stock",
+    "chicken thigh",
+    "chicken wingette",
+    "chickpea",
+    "chickpea flour",
+    "chili",
+    "chili flake",
+    "chili powder",
+    "chipotle powder",
+    "chive",
+    "cider vinegar",
+    "cinnamon",
+    "clove",
+    "cocoa powder",
+    "coconut milk",
+    "coffee liqueur",
+    "cooked rice",
+    "cooking oil",
+    "coriander leaf",
+    "coriander seed",
+    "cornmeal",
+    "cornstarch",
+    "couscous",
+    "cream",
+    "cream cheese",
+    "cucumber",
+    "cumin",
+    "cumin seed",
+    "currant",
+    "curry powder",
+    "daikon",
+    "dark chocolate",
+    "date",
+    "desiccated coconut",
+    "dill",
+    "dried apricot",
+    "dried basil",
+    "dried black-eyed pea",
+    "dried chickpea",
+    "dried cranberry",
+    "dried lemon peel",
+    "dried minced onion",
+    "dried oregano",
+    "dried rosemary",
+    "dried sage",
+    "dried thyme",
+    "dry split pea",
+    "duck",
+    "edamame",
+    "egg",
+    "egg white",
+    "egg yolk",
+    "eggplant",
+    "enoki mushroom",
+    "flour tortilla",
+    "fresh coconut flesh",
+    "fresh yeast",
+    "frozen corn",
+    "garlic",
+    "garlic chive",
+    "garlic powder",
+    "garlic salt",
+    "ghee",
+    "ginger",
+    "glutinous rice",
+    "golden syrup",
+    "grape",
+    "green bean",
+    "green onion",
+    "ground beef",
+    "ground ginger",
+    "ground pork",
+    "guava",
+    "half-and-half",
+    "ham",
+    "hazelnut",
+    "honey",
+    "hot sauce",
+    "icing sugar",
+    "instant coffee",
+    "instant yeast",
+    "italian seasoning",
+    "king oyster mushroom",
+    "lamb",
+    "lemon",
+    "lemon juice",
+    "lemon pepper",
+    "lemon zest",
+    "lentil",
+    "lettuce",
+    "lime",
+    "loofah",
+    "lotus root",
+    "malt vinegar",
+    "maple syrup",
+    "margarine",
+    "mascarpone",
+    "mayonnaise",
+    "milk",
+    "milk powder",
+    "mint",
+    "mixed spice",
+    "molasses",
+    "mushroom",
+    "mustard powder",
+    "mustard seed",
+    "napa cabbage",
+    "nutmeg",
+    "oats",
+    "olive oil",
+    "onion",
+    "onion powder",
+    "onion salt",
+    "orange",
+    "orange juice",
+    "orange zest",
+    "oregano",
+    "pandan leaf",
+    "papaya",
+    "paprika",
+    "parmesan cheese",
+    "parsley",
+    "pasta",
+    "pea",
+    "peach",
+    "peanut",
+    "peanut butter",
+    "peanut oil",
+    "pear",
+    "pecan",
+    "peppermint extract",
+    "pickled cucumber",
+    "pineapple",
+    "piper pepper",
+    "pistachio",
+    "plain flour",
+    "plantain",
+    "plum",
+    "pork shoulder",
+    "pork strips",
+    "potato",
+    "prepared mustard",
+    "puff pastry",
+    "pumpkin",
+    "raisin",
+    "raspberry",
+    "red kidney bean",
+    "red wine",
+    "red wine vinegar",
+    "rice",
+    "rice cereal",
+    "rice flour",
+    "rice noodles",
+    "rice vinegar",
+    "ricotta cheese",
+    "rosemary",
+    "rum",
+    "saffron",
+    "salmon",
+    "salt",
+    "seaweed",
+    "semolina",
+    "sesame oil",
+    "sesame paste",
+    "sesame seed",
+    "shiitake mushroom",
+    "shrimp",
+    "silken tofu",
+    "smoked paprika",
+    "smoked salmon",
+    "sour cream",
+    "sourdough starter",
+    "soy sauce",
+    "spinach",
+    "strawberry",
+    "sugar",
+    "sunflower oil",
+    "sweet corn",
+    "sweet potato",
+    "sweetened chocolate chip",
+    "sweetened condensed milk",
+    "taiwanese basil",
+    "tangerine",
+    "taro",
+    "thyme",
+    "tofu",
+    "tomato",
+    "tomato ketchup",
+    "tomato paste",
+    "tuna",
+    "turmeric",
+    "vanilla bean",
+    "vanilla essence",
+    "vanilla extract",
+    "vegetable shortening",
+    "vegetable stock",
+    "walnut",
+    "water",
+    "water spinach",
+    "wheat bran",
+    "wheat germ",
+    "wheat noodles",
+    "whiskey",
+    "white fish",
+    "white pepper",
+    "white vinegar",
+    "whole wheat flour",
+    "winter melon",
+    "worcestershire sauce",
+    "yeast",
+    "yogurt",
+    "zucchini"
+  ],
+  "focused_family_reviews": [
+    {
+      "canonical_names": [
+        "cumin",
+        "cumin seed"
+      ],
+      "decision": "quarantine_merge",
+      "reason": "Legacy generic cumin and explicit whole seed overlap linguistically; acquisition/grinding state is insufficiently consistent to migrate current recipe/price references.",
+      "evidence": {
+        "cumin": [
+          "https://en.wikibooks.org/w/index.php?oldid=4507348",
+          "https://en.wikibooks.org/w/index.php?oldid=4513019",
+          "https://en.wikibooks.org/w/index.php?oldid=4515479",
+          "https://en.wikibooks.org/w/index.php?oldid=4517082",
+          "https://en.wikibooks.org/w/index.php?oldid=4518625"
+        ],
+        "cumin seed": [
+          "https://en.wikibooks.org/w/index.php?oldid=4531773",
+          "promoted vocabulary; pinned input digests"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "oregano",
+        "dried oregano"
+      ],
+      "decision": "quarantine_merge",
+      "reason": "The older recipe alias dried oregano -> oregano conflicts with the later distinct dried identity. Excluded from fitting; original records and operational maps are preserved pending explicit re-curation.",
+      "evidence": {
+        "oregano": [
+          "https://en.wikibooks.org/w/index.php?oldid=4516380",
+          "https://en.wikibooks.org/w/index.php?oldid=4615134",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "dried oregano": [
+          "https://en.wikibooks.org/w/index.php?oldid=4516477",
+          "promoted vocabulary; pinned input digests"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "chickpea",
+        "dried chickpea",
+        "canned chickpea"
+      ],
+      "decision": "quarantine_merge",
+      "reason": "The legacy chickpea identity lacks a preparation assertion; dry/canned references must not inherit one another.",
+      "evidence": {
+        "chickpea": [
+          "ingestion/mappings.py#MEAL_ALIASES; reviewed identity only",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "dried chickpea": [
+          "https://en.wikibooks.org/w/index.php?oldid=4515564",
+          "https://en.wikibooks.org/w/index.php?oldid=4630237",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "canned chickpea": [
+          "https://en.wikibooks.org/w/index.php?oldid=4613373",
+          "promoted vocabulary; pinned input digests"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "rosemary",
+        "dried rosemary"
+      ],
+      "decision": "quarantine_merge",
+      "reason": "Legacy generic herb versus explicitly dried form; no reviewed yield or uniform source-form evidence.",
+      "evidence": {
+        "rosemary": [
+          "https://en.wikibooks.org/w/index.php?oldid=4497913",
+          "https://en.wikibooks.org/w/index.php?oldid=4506008",
+          "https://en.wikibooks.org/w/index.php?oldid=4508858",
+          "https://en.wikibooks.org/w/index.php?oldid=4512106",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "dried rosemary": [
+          "https://en.wikibooks.org/w/index.php?oldid=4494704",
+          "https://en.wikibooks.org/w/index.php?oldid=4516590",
+          "https://en.wikibooks.org/w/index.php?oldid=4516592",
+          "https://en.wikibooks.org/w/index.php?oldid=4516624",
+          "https://en.wikibooks.org/w/index.php?oldid=4523946"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "thyme",
+        "dried thyme"
+      ],
+      "decision": "quarantine_merge",
+      "reason": "Generic herb and explicit dried form need source-form clarification, not similarity-based migration.",
+      "evidence": {
+        "thyme": [
+          "https://en.wikibooks.org/w/index.php?oldid=4497913",
+          "https://en.wikibooks.org/w/index.php?oldid=4505987",
+          "https://en.wikibooks.org/w/index.php?oldid=4506008",
+          "https://en.wikibooks.org/w/index.php?oldid=4512106",
+          "ingestion/mappings.py#MEAL_ALIASES; reviewed identity only"
+        ],
+        "dried thyme": [
+          "https://en.wikibooks.org/w/index.php?oldid=4494704",
+          "https://en.wikibooks.org/w/index.php?oldid=4516590",
+          "https://en.wikibooks.org/w/index.php?oldid=4516609",
+          "https://en.wikibooks.org/w/index.php?oldid=4523946",
+          "https://en.wikibooks.org/w/index.php?oldid=4663024"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "piper pepper",
+        "black pepper",
+        "white pepper"
+      ],
+      "decision": "quarantine_merge",
+      "reason": "Generic Piper seasoning does not establish black/white processing state. Capsicum bell pepper/chili is a distinct botanical and culinary identity.",
+      "evidence": {
+        "piper pepper": [
+          "https://en.wikibooks.org/w/index.php?oldid=4500299",
+          "https://en.wikibooks.org/w/index.php?oldid=4502456",
+          "https://en.wikibooks.org/w/index.php?oldid=4502782",
+          "https://en.wikibooks.org/w/index.php?oldid=4505837",
+          "https://en.wikibooks.org/w/index.php?oldid=4505987"
+        ],
+        "black pepper": [
+          "https://en.wikibooks.org/w/index.php?oldid=4493843",
+          "https://en.wikibooks.org/w/index.php?oldid=4494179",
+          "https://en.wikibooks.org/w/index.php?oldid=4494704",
+          "https://en.wikibooks.org/w/index.php?oldid=4497443",
+          "https://en.wikibooks.org/w/index.php?oldid=4497913"
+        ],
+        "white pepper": [
+          "https://en.wikibooks.org/w/index.php?oldid=4518950",
+          "https://en.wikibooks.org/w/index.php?oldid=4519035",
+          "https://en.wikibooks.org/w/index.php?oldid=4595930",
+          "https://en.wikibooks.org/w/index.php?oldid=4615130",
+          "promoted vocabulary; pinned input digests"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "basil",
+        "dried basil",
+        "taiwanese basil"
+      ],
+      "decision": "preserve_distinct",
+      "reason": "Taiwanese basil has a separately reviewed culinary species/variety identity; dried leaf is a separate acquisition form.",
+      "evidence": {
+        "basil": [
+          "https://en.wikibooks.org/w/index.php?oldid=4493843",
+          "https://en.wikibooks.org/w/index.php?oldid=4517652",
+          "https://en.wikibooks.org/w/index.php?oldid=4615134",
+          "ingestion/mappings.py#MEAL_ALIASES; reviewed identity only",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "dried basil": [
+          "https://en.wikibooks.org/w/index.php?oldid=4516477",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "taiwanese basil": [
+          "ingestion/mappings.py + reviewed source_alias_decisions",
+          "promoted vocabulary; pinned input digests"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "coriander leaf",
+        "coriander seed"
+      ],
+      "decision": "preserve_distinct",
+      "reason": "Different edible parts and restriction/usage meanings cannot share quantities or prices.",
+      "evidence": {
+        "coriander leaf": [
+          "https://en.wikibooks.org/w/index.php?oldid=4518097",
+          "https://en.wikibooks.org/w/index.php?oldid=4518365",
+          "https://en.wikibooks.org/w/index.php?oldid=4531773",
+          "ingestion/mappings.py#MEAL_ALIASES; reviewed identity only",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "coriander seed": [
+          "https://en.wikibooks.org/w/index.php?oldid=4516592",
+          "https://en.wikibooks.org/w/index.php?oldid=4518365",
+          "https://en.wikibooks.org/w/index.php?oldid=4518844",
+          "https://en.wikibooks.org/w/index.php?oldid=4541084",
+          "ingestion/mappings.py#MEAL_ALIASES; reviewed identity only"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "yeast",
+        "fresh yeast",
+        "instant yeast",
+        "active dry yeast"
+      ],
+      "decision": "preserve_distinct",
+      "reason": "Distinct live/compressed and dry preparations; generic yeast remains unresolved rather than inheriting a mass conversion.",
+      "evidence": {
+        "yeast": [
+          "https://en.wikibooks.org/w/index.php?oldid=4540974",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "fresh yeast": [
+          "https://en.wikibooks.org/w/index.php?oldid=4524023",
+          "https://en.wikibooks.org/w/index.php?oldid=4630228",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "instant yeast": [
+          "https://en.wikibooks.org/w/index.php?oldid=4504954",
+          "https://en.wikibooks.org/w/index.php?oldid=4517737",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "active dry yeast": [
+          "https://en.wikibooks.org/w/index.php?oldid=4512462",
+          "https://en.wikibooks.org/w/index.php?oldid=4517745",
+          "https://en.wikibooks.org/w/index.php?oldid=4638976",
+          "promoted vocabulary; pinned input digests"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "apple",
+        "apple juice",
+        "apple cider",
+        "cider vinegar"
+      ],
+      "decision": "preserve_distinct",
+      "reason": "Fruit, juice, fermented drink and vinegar are different finished products. Cider vinegar is not the drink apple cider.",
+      "evidence": {
+        "apple": [
+          "https://en.wikibooks.org/w/index.php?oldid=4510628",
+          "https://en.wikibooks.org/w/index.php?oldid=4516882",
+          "https://en.wikibooks.org/w/index.php?oldid=4522759",
+          "https://en.wikibooks.org/w/index.php?oldid=4522771",
+          "https://en.wikibooks.org/w/index.php?oldid=4587284"
+        ],
+        "apple juice": [
+          "https://en.wikibooks.org/w/index.php?oldid=4587284",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "apple cider": [
+          "https://en.wikibooks.org/w/index.php?oldid=4509201",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "cider vinegar": [
+          "https://en.wikibooks.org/w/index.php?oldid=4505189",
+          "https://en.wikibooks.org/w/index.php?oldid=4505208",
+          "https://en.wikibooks.org/w/index.php?oldid=4505209",
+          "https://en.wikibooks.org/w/index.php?oldid=4508858",
+          "https://en.wikibooks.org/w/index.php?oldid=4509201"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "mushroom",
+        "enoki mushroom",
+        "shiitake mushroom",
+        "king oyster mushroom"
+      ],
+      "decision": "preserve_distinct",
+      "reason": "Generic/commodity mushroom and named species retain their reviewed identities; no species substitution or dried-yield inference.",
+      "evidence": {
+        "mushroom": [
+          "https://en.wikibooks.org/w/index.php?oldid=4518627",
+          "ingestion/mappings.py + reviewed source_alias_decisions",
+          "ingestion/mappings.py#MEAL_ALIASES; reviewed identity only",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "enoki mushroom": [
+          "ingestion/mappings.py + reviewed source_alias_decisions",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "shiitake mushroom": [
+          "ingestion/mappings.py + reviewed source_alias_decisions",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "king oyster mushroom": [
+          "ingestion/mappings.py + reviewed source_alias_decisions",
+          "promoted vocabulary; pinned input digests"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "vanilla extract",
+        "vanilla essence"
+      ],
+      "decision": "quarantine_merge",
+      "reason": "Essence may describe a different formulation or ambiguous extract; recipe-source names alone do not establish compositional equivalence.",
+      "evidence": {
+        "vanilla extract": [
+          "https://en.wikibooks.org/w/index.php?oldid=4502092",
+          "https://en.wikibooks.org/w/index.php?oldid=4515273",
+          "https://en.wikibooks.org/w/index.php?oldid=4517181",
+          "https://en.wikibooks.org/w/index.php?oldid=4517708",
+          "https://en.wikibooks.org/w/index.php?oldid=4522752"
+        ],
+        "vanilla essence": [
+          "https://en.wikibooks.org/w/index.php?oldid=4517754",
+          "https://en.wikibooks.org/w/index.php?oldid=4519184",
+          "https://en.wikibooks.org/w/index.php?oldid=4525009",
+          "promoted vocabulary; pinned input digests"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "milk",
+        "cream",
+        "milk powder",
+        "sweetened condensed milk"
+      ],
+      "decision": "preserve_distinct",
+      "reason": "Different dairy compositions and acquisition forms; no guessed density or concentration conversion.",
+      "evidence": {
+        "milk": [
+          "https://en.wikibooks.org/w/index.php?oldid=4502456",
+          "https://en.wikibooks.org/w/index.php?oldid=4512462",
+          "https://en.wikibooks.org/w/index.php?oldid=4515911",
+          "https://en.wikibooks.org/w/index.php?oldid=4517708",
+          "https://en.wikibooks.org/w/index.php?oldid=4518729"
+        ],
+        "cream": [
+          "https://en.wikibooks.org/w/index.php?oldid=4509365",
+          "https://en.wikibooks.org/w/index.php?oldid=4516793",
+          "https://en.wikibooks.org/w/index.php?oldid=4518977",
+          "https://en.wikibooks.org/w/index.php?oldid=4541026",
+          "https://en.wikibooks.org/w/index.php?oldid=4587252"
+        ],
+        "milk powder": [
+          "https://en.wikibooks.org/w/index.php?oldid=4523307",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "sweetened condensed milk": [
+          "https://en.wikibooks.org/w/index.php?oldid=4587148",
+          "promoted vocabulary; pinned input digests"
+        ]
+      }
+    },
+    {
+      "canonical_names": [
+        "tomato",
+        "canned tomato",
+        "tomato paste",
+        "tomato puree",
+        "tomato ketchup"
+      ],
+      "decision": "preserve_distinct",
+      "reason": "Fresh, canned and processed/concentrated products differ; puree/paste names do not establish interchangeable solids or units.",
+      "evidence": {
+        "tomato": [
+          "https://en.wikibooks.org/w/index.php?oldid=4493843",
+          "https://en.wikibooks.org/w/index.php?oldid=4493922",
+          "https://en.wikibooks.org/w/index.php?oldid=4500566",
+          "https://en.wikibooks.org/w/index.php?oldid=4515479",
+          "https://en.wikibooks.org/w/index.php?oldid=4518082"
+        ],
+        "canned tomato": [
+          "promoted vocabulary; pinned input digests"
+        ],
+        "tomato paste": [
+          "https://en.wikibooks.org/w/index.php?oldid=4505208",
+          "https://en.wikibooks.org/w/index.php?oldid=4516477",
+          "https://en.wikibooks.org/w/index.php?oldid=4598705",
+          "promoted vocabulary; pinned input digests"
+        ],
+        "tomato puree": [],
+        "tomato ketchup": [
+          "https://en.wikibooks.org/w/index.php?oldid=4517394",
+          "https://en.wikibooks.org/w/index.php?oldid=4518910",
+          "https://en.wikibooks.org/w/index.php?oldid=4519020",
+          "https://en.wikibooks.org/w/index.php?oldid=4519057",
+          "https://en.wikibooks.org/w/index.php?oldid=4519059"
+        ]
+      }
+    }
+  ],
+  "unresolved_merge_families": 7,
+  "operational_mappings_added": 2,
+  "operational_mappings_changed": 0,
+  "known_alias_conflicts_excluded": [
+    {
+      "label": "dried oregano",
+      "canonical": "oregano",
+      "source": "recipe",
+      "reason": "Alias equals another promoted canonical identity",
+      "evidence": "ingestion/mappings.py#MEAL_ALIASES; reviewed identity only"
+    }
+  ],
+  "source_decisions": {
+    "quarantine": 880,
+    "accepted": 117
+  },
+  "source_quarantine_is_not_negative_training_data": true,
+  "source_audit_seconds": 1.255,
+  "source_only_recipe_lines": 958,
+  "policy": "No hierarchy/schema added. Candidate evidence goes to explicit review and existing protected promotion; nothing is activated automatically.",
+  "accepted_recipe_aliases": [
+    "scallion",
+    "scallions"
+  ],
+  "additional_preprocessing_quarantine": [
+    "spring onion",
+    "spring onions"
+  ]
+}
