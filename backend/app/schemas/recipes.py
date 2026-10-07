@@ -26,8 +26,8 @@ class RecipeSummary(BaseModel):
     id: int
     name: str
     description: str | None
-    prep_minutes: int
-    servings: int
+    prep_minutes: int | None
+    servings: int | None
     cuisine: str | None
     attribution: RecipeAttribution | None = None
 

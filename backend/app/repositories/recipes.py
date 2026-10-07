@@ -9,6 +9,7 @@ from app.models import DailyPriceReference, Ingredient, IngredientPrice, Recipe,
 def list_recipes(session: Session, *, limit: int) -> list[Recipe]:
     statement = (
         select(Recipe)
+        .where(Recipe.is_active.is_(True))
         .options(joinedload(Recipe.import_record))
         .order_by(Recipe.name, Recipe.id)
         .limit(limit)
@@ -20,6 +21,7 @@ def list_recipe_candidates(session: Session) -> list[Recipe]:
     """Load the small catalog and its evaluation inputs without per-recipe queries."""
     statement = (
         select(Recipe)
+        .where(Recipe.is_active.is_(True))
         .options(
             joinedload(Recipe.import_record),
             selectinload(Recipe.tags),

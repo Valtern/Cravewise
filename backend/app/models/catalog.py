@@ -16,6 +16,7 @@ from sqlalchemy import (
     String,
     Text,
     func,
+    true,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -32,8 +33,11 @@ class Recipe(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str | None] = mapped_column(Text)
-    prep_minutes: Mapped[int] = mapped_column(Integer, nullable=False)
-    servings: Mapped[int] = mapped_column(Integer, nullable=False)
+    prep_minutes: Mapped[int | None] = mapped_column(Integer)
+    servings: Mapped[int | None] = mapped_column(Integer)
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=True, server_default=true()
+    )
     instructions: Mapped[str] = mapped_column(Text, nullable=False)
     cuisine: Mapped[str | None] = mapped_column(String(80))
     source: Mapped[str | None] = mapped_column(String(300))
@@ -74,7 +78,8 @@ class RecipeIngredient(Base):
     ingredient_id: Mapped[int] = mapped_column(
         ForeignKey("ingredients.id", ondelete="RESTRICT"), primary_key=True
     )
-    quantity: Mapped[Decimal] = mapped_column(Numeric(12, 3), nullable=False)
+    quantity: Mapped[Decimal | None] = mapped_column(Numeric(12, 3))
+    source_measure: Mapped[str | None] = mapped_column(Text)
     unit: Mapped[str] = mapped_column(String(32), nullable=False)
     is_optional: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
 

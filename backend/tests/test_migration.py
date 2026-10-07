@@ -1,14 +1,73 @@
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import pytest
 from alembic.config import Config
-from sqlalchemy import create_engine, inspect, text
+from sqlalchemy import MetaData, create_engine, inspect, text
 from sqlalchemy.orm import Session
 
 from alembic import command
 from app.core.config import get_settings
-from app.data.seed_catalog import load_catalog, seed_catalog
+from app.data.seed_catalog import load_catalog
 from app.models.accounts import Customer, CustomerSession
+
+
+def seed_legacy_catalog(session):
+    """Insert the fixture into the schema under test, without today's ORM columns."""
+    metadata = MetaData()
+    metadata.reflect(bind=session.connection())
+    tables = metadata.tables
+    catalog = load_catalog()
+    ids = {}
+    for item in catalog.ingredients:
+        result = session.execute(
+            tables["ingredients"].insert().values(name=item.name, normalized_name=item.name)
+        )
+        ids[item.name] = result.inserted_primary_key[0]
+    for item in catalog.prices:
+        fields = item.model_dump(exclude={"ingredient"})
+        session.execute(
+            tables["ingredient_prices"]
+            .insert()
+            .values(ingredient_id=ids[item.ingredient], **fields)
+        )
+    for item in catalog.recipes:
+        result = session.execute(
+            tables["recipes"].insert().values(**item.model_dump(exclude={"ingredients", "tags"}))
+        )
+        recipe_id = result.inserted_primary_key[0]
+        for ingredient in item.ingredients:
+            session.execute(
+                tables["recipe_ingredients"]
+                .insert()
+                .values(
+                    recipe_id=recipe_id,
+                    ingredient_id=ids[ingredient.ingredient],
+                    quantity=ingredient.quantity,
+                    unit=ingredient.unit,
+                    is_optional=False,
+                )
+            )
+        for tag in item.tags:
+            session.execute(tables["recipe_tags"].insert().values(recipe_id=recipe_id, name=tag))
+
+
+def legacy_snapshot(engine, tables):
+    columns = {table: [c["name"] for c in inspect(engine).get_columns(table)] for table in tables}
+
+    def snapshot():
+        with engine.connect() as connection:
+            return {
+                table: sorted(
+                    map(
+                        repr,
+                        connection.execute(text(f"SELECT {', '.join(names)} FROM {table}")).all(),
+                    )
+                )
+                for table, names in columns.items()
+            }
+
+    return snapshot
 
 
 def test_initial_migration_creates_catalog_tables(tmp_path: Path, monkeypatch) -> None:
@@ -36,6 +95,46 @@ def test_initial_migration_creates_catalog_tables(tmp_path: Path, monkeypatch) -
             engine.dispose()
         command.downgrade(config, "base")
     finally:
+        get_settings.cache_clear()
+
+
+def test_unknown_recipe_values_survive_and_block_lossy_downgrade(tmp_path, monkeypatch):
+    url = f"sqlite:///{(tmp_path / 'unknown-values.db').as_posix()}"
+    monkeypatch.setenv("DATABASE_URL", url)
+    get_settings.cache_clear()
+    config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+    engine = create_engine(url)
+    try:
+        command.upgrade(config, "head")
+        with engine.begin() as connection:
+            connection.execute(
+                text(
+                    "INSERT INTO recipes (name, instructions, is_active) "
+                    "VALUES ('Source recipe', 'Preserved method', true)"
+                )
+            )
+            connection.execute(
+                text("INSERT INTO ingredients (name, normalized_name) VALUES ('salt', 'salt')")
+            )
+            connection.execute(
+                text(
+                    "INSERT INTO recipe_ingredients "
+                    "(recipe_id, ingredient_id, quantity, unit, source_measure, is_optional) "
+                    "VALUES (1, 1, NULL, 'g', 'Salt to taste', false)"
+                )
+            )
+        with pytest.raises(ValueError, match="explicitly retired"):
+            command.downgrade(config, "0005_daily_price_references")
+        with engine.connect() as connection:
+            assert connection.execute(text("SELECT prep_minutes, servings FROM recipes")).one() == (
+                None,
+                None,
+            )
+            assert connection.execute(
+                text("SELECT quantity, source_measure FROM recipe_ingredients")
+            ).one() == (None, "Salt to taste")
+    finally:
+        engine.dispose()
         get_settings.cache_clear()
 
 
@@ -87,7 +186,7 @@ def test_daily_reference_migration_preserves_provenance_and_catalog(tmp_path, mo
     try:
         command.upgrade(config, "0004_catalog_provenance")
         with Session(engine) as session, session.begin():
-            seed_catalog(session, load_catalog())
+            seed_legacy_catalog(session)
             rows, _ = parse_prices(
                 "taichung",
                 [{"市場名稱": "第二市場", "訪價日期": "20261004", "胡蘿蔔": "60"}],
@@ -96,14 +195,7 @@ def test_daily_reference_migration_preserves_provenance_and_catalog(tmp_path, mo
             stage_batch(session, Batch(prices=rows), dry_run=False)
         tables = set(inspect(engine).get_table_names()) - {"alembic_version"}
 
-        def snapshot():
-            with engine.connect() as connection:
-                return {
-                    table: sorted(
-                        map(repr, connection.execute(text(f"SELECT * FROM {table}")).all())
-                    )
-                    for table in tables
-                }
+        snapshot = legacy_snapshot(engine, tables)
 
         before = snapshot()
         command.upgrade(config, "head")
@@ -149,7 +241,7 @@ def test_preference_migration_preserves_preexisting_accounts_and_catalog(tmp_pat
     try:
         command.upgrade(config, "0002_customer_auth")
         with Session(engine) as db, db.begin():
-            seed_catalog(db, load_catalog())
+            seed_legacy_catalog(db)
             customer = Customer(
                 name="Existing customer",
                 email="migration@example.com",
@@ -201,17 +293,10 @@ def test_provenance_migration_preserves_all_existing_data(tmp_path, monkeypatch)
     try:
         command.upgrade(config, "0003_customer_preferences")
         with Session(engine) as session, session.begin():
-            seed_catalog(session, load_catalog())
+            seed_legacy_catalog(session)
         tables = set(inspect(engine).get_table_names()) - {"alembic_version"}
 
-        def snapshot():
-            with engine.connect() as connection:
-                return {
-                    table: sorted(
-                        map(repr, connection.execute(text(f"SELECT * FROM {table}")).all())
-                    )
-                    for table in tables
-                }
+        snapshot = legacy_snapshot(engine, tables)
 
         before = snapshot()
         command.upgrade(config, "head")

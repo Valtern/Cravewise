@@ -92,6 +92,8 @@ def reference_price(
 
 
 def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recommendation | None:
+    if recipe.is_active is False:
+        return None
     tags = {tag.name for tag in recipe.tags}
     uncertain = (
         set(recipe.import_record.data.get("curation", {}).get("uncertain_restrictions", []))
@@ -124,16 +126,25 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
     for item in sorted(recipe.ingredients, key=lambda item: item.ingredient.normalized_name):
         if item.is_optional:
             continue
-        if item.unit not in UNITS or not item.quantity.is_finite() or item.quantity <= 0:
+        if item.unit not in UNITS:
+            return None
+        if item.quantity is not None and (not item.quantity.is_finite() or item.quantity <= 0):
+            return None
+        if item.quantity is None and not item.source_measure:
             return None
         fields = {
             "name": item.ingredient.normalized_name,
             "quantity": item.quantity,
             "unit": item.unit,
+            "source_measure": item.source_measure,
         }
         if fields["name"] in pantry:
             covered.append(IngredientRequirement(**fields))
             continue
+        # A source-only measure is usable with the existing binary pantry model,
+        # but cannot be assigned a defensible purchase amount or price.
+        if item.quantity is None:
+            return None
         price = reference_price(item, constraints.currency)
         if price is None:
             return None

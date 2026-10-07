@@ -127,7 +127,8 @@ def test_ambiguous_measures_quarantined(measure):
 
 def test_exact_aliases_not_fuzzy_translation():
     assert ingredient_alias("  Spring   Onions ") == "green onion"
-    assert ingredient_alias("onion powder") is None
+    assert ingredient_alias("onion powder") == "onion powder"
+    assert ingredient_alias("onion flakes blend") is None
     assert ingredient_alias("洋蔥") is None
     assert ingredient_alias("mixed sauce") is None
     assert set(MEAL_ALIASES.values()) <= set(CANONICAL)
@@ -213,7 +214,7 @@ def test_taichung_jin_is_600g_and_zero_is_unavailable():
     assert report["unmapped_observations"] == 1
 
 
-def test_rice_retail_and_wholesale_not_paddy_or_glutinous():
+def test_finished_glutinous_rice_is_distinct_from_japonica_and_paddy():
     values, report = parse_prices(
         "moa-rice",
         [
@@ -228,13 +229,15 @@ def test_rice_retail_and_wholesale_not_paddy_or_glutinous():
         ],
         NOW,
     )
-    assert {row["canonical"] for row in values} == {"rice"}
+    assert {row["canonical"] for row in values} == {"rice", "glutinous rice"}
     assert {(row["quantity"], row["price"]) for row in values} == {
         ("1000", "48.18"),
         ("100000", "3973.00"),
+        ("1000", "58.29"),
     }
-    assert report["retail_observations"] == report["wholesale_observations"] == 1
-    assert report["unmapped_observations"] == 2
+    assert report["retail_observations"] == 2
+    assert report["wholesale_observations"] == 1
+    assert report["unmapped_observations"] == 1
 
 
 @pytest.mark.parametrize(
