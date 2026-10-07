@@ -3,11 +3,11 @@ from fractions import Fraction
 from unittest.mock import patch
 
 import pytest
+from test_recommendations import meal, requirement
 
 from app.core.pricing import purchase_cost
 from app.schemas.constraints import MealSearchConstraints
 from app.services.recommendations import evaluate_recipe
-from tests.test_recommendations import meal, requirement
 
 
 @pytest.mark.parametrize(
