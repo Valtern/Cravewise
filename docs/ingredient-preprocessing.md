@@ -200,8 +200,19 @@ with the Railway validation results.
 Railway development currently has a 2-vCPU/1-GB replica limit and trial credit.
 The selected architecture is a manual run-and-exit command in the existing
 backend container. It requires no additional service, plan, startup command,
-schedule, model-serving infrastructure or retraining on Railway. Final deployment
-and resource observations are recorded after the committed frozen artifact is
-verified on development. Production stays untouched. The public release remains
+schedule, model-serving infrastructure or retraining on Railway. The committed
+`f31cd4f` package was SHA-256 verified and run from `/tmp` through the existing
+development console: 25 rows, 43.0-ms load, 3.2-ms median/9.5-ms maximum inference,
+30.4-MiB process peak RSS. The actual cgroup permits 2 CPUs and 999,997,440 bytes.
+No replacement API image or permanent service configuration was deployed before
+approval. Temporary files survive only this container; after an approved merge,
+the existing Docker/package-data rules ship the command durably. See
+`ingredient-preprocessing-verification.json` for measured limits and state.
+Read-only remeasurement preserves every canonical coverage class above; all 307
+pantry/active-recipe unit pairs remain 22 retail, 33 wholesale, one standard-unit,
+zero yield-derived, 208 synthetic and 43 unpriced. Backend 428, Flutter 138 and
+release-safety 91 checks passed, with clean Ruff/analyzer/format checks. Disabling
+the blockers made ten safety tests fail, then the file was restored exactly.
+Production stays untouched. The public release remains
 0.5.1+13 until a future user-approved main merge runs the existing release-owned
 workflow. The PR is deliberately left unmerged.
