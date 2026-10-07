@@ -27,7 +27,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "allspice",
@@ -53,7 +54,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "almond",
@@ -79,7 +81,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "almond extract",
@@ -105,7 +108,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "almond meal",
@@ -131,7 +135,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "apple",
@@ -157,7 +162,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "8.15",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "6568d6c68a667bdbf0e335a4ed02293944a2a8d33a44524493670d66c9269f25",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "apple cider",
@@ -183,7 +201,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "apple juice",
@@ -209,7 +228,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "avocado",
@@ -235,7 +255,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "5.50",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "814e5e5e33320672153addc4f428f880391127182efaf6f5b8351ecd175df6c6",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "baking powder",
@@ -261,7 +294,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "baking soda",
@@ -287,7 +321,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "balsamic vinegar",
@@ -313,7 +348,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "banana",
@@ -339,7 +375,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "5.77",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "0883be9beef99850dffd177030a426f23808ff0af107aa3b40dffc666c22aad6",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "1.84",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "7dd11044c17789e851ead28e5e09ba102984ce2f79db1b7e7cd3c5db117e22f9",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "basil",
@@ -365,7 +425,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "bay leaf",
@@ -391,7 +452,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "beef stock",
@@ -417,7 +479,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "beef strips",
@@ -443,7 +506,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "beet",
@@ -469,7 +533,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.46",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-04T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "683b99eab908b87ca947d05326c7212b1e0f97d3be625bf3cced6d20788c25c6",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "bell pepper",
@@ -495,7 +572,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "7.90",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "6a260c84e3eef8a2ae2377565d849f8c4be77aa9e7ceb9cb99cf58a011d88a5e",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "bitter melon",
@@ -521,7 +611,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "4.87",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "8bdd02b3b65a7b186c542aa34335985c949d576dde840e4b1327a745216547d0",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "black bean",
@@ -547,7 +650,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "black pepper",
@@ -573,7 +677,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "bok choy",
@@ -599,7 +704,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.01",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "70850146c14236d5a9dfd768d0f062577989cfdb669ff067cca240482b3ccbb6",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "9.20",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "ba5d540f113506cadd39bce0b68208a96375dc29c073dc0138053390a49ac929",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "bourbon",
@@ -625,7 +754,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "brandy",
@@ -651,7 +781,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "bread",
@@ -677,7 +808,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "bread crumbs",
@@ -703,7 +835,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "bread flour",
@@ -729,7 +862,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "broccoli",
@@ -755,7 +889,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.89",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-04T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "a90b973729b6920143386db4aff82390e7bdacd78c7e3be31f10ebe278e3d4b2",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "brown sugar",
@@ -781,7 +928,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "bulgur",
@@ -807,7 +955,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "butter",
@@ -833,7 +982,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "buttermilk",
@@ -859,7 +1009,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cabbage",
@@ -885,7 +1036,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "7.67",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "dcd31a1923d4f8b07a6f1192dfea1cf844dac8db84d6a378d21aed49457aca2c",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "3.12",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "ed270319e79b96f0b783f7f18e0529c0337c9ac5ec97e32bd304cfbc27a73abb",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "canned chickpea",
@@ -911,7 +1086,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "canned pea",
@@ -937,7 +1113,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "canned sardine",
@@ -963,7 +1140,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "canned tomato",
@@ -989,7 +1167,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "canned tuna",
@@ -1015,7 +1194,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "canola oil",
@@ -1041,7 +1221,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cardamom",
@@ -1067,7 +1248,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "carrot",
@@ -1093,7 +1275,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.05",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "cc4a41bf7a1f43223817ee6e0b71cc07ebe2d6fc4138f5fae9b9cc9e4dbd1d38",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "4.80",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "c1ad315236dc436d0ad12b2b4e50edaaaf49969c92e9ceb53e3cb752c5b338ac",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "cashew",
@@ -1119,7 +1325,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "caster sugar",
@@ -1145,7 +1352,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cauliflower",
@@ -1171,7 +1379,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "3.83",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "464737258bbe79c2b64473b0ddc2d3be8e6de9b03848016b10ea40e679fc8164",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "8.93",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "e68ab6d479530439f015eabf008b98e4eb038f346ec9e9a86689fdd86c953f11",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "cayenne pepper",
@@ -1197,7 +1429,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "celery",
@@ -1223,7 +1456,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.50",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "b5bb47c49c95ad1910c3633b4ec874b4b66979821219bb3ecf07118f55c99589",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "champagne vinegar",
@@ -1249,7 +1495,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cheddar cheese",
@@ -1275,7 +1522,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chicken breast",
@@ -1301,7 +1549,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chicken drumstick",
@@ -1327,7 +1576,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chicken stock",
@@ -1353,7 +1603,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chicken thigh",
@@ -1379,7 +1630,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chicken wingette",
@@ -1405,7 +1657,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chickpea",
@@ -1431,7 +1684,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chickpea flour",
@@ -1457,7 +1711,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chili",
@@ -1483,7 +1738,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "9.34",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "1a515bdcc9aa47a7c33ac622837a50867cd922e346d04245ea03000fd76e08cf",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "chili flake",
@@ -1509,7 +1777,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chili powder",
@@ -1535,7 +1804,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chipotle powder",
@@ -1561,7 +1831,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "chive",
@@ -1587,7 +1858,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cider vinegar",
@@ -1613,7 +1885,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cinnamon",
@@ -1639,7 +1912,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "clove",
@@ -1665,7 +1939,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cocoa powder",
@@ -1691,7 +1966,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "coconut milk",
@@ -1717,7 +1993,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "coffee liqueur",
@@ -1743,7 +2020,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cooked rice",
@@ -1769,7 +2047,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cooking oil",
@@ -1795,7 +2074,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "coriander leaf",
@@ -1821,7 +2101,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "coriander seed",
@@ -1847,7 +2128,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cornmeal",
@@ -1873,7 +2155,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cornstarch",
@@ -1899,7 +2182,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "couscous",
@@ -1925,7 +2209,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cream",
@@ -1951,7 +2236,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cream cheese",
@@ -1977,7 +2263,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cucumber",
@@ -2003,7 +2290,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "3.10",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "61b8b6881a24a8582347ee4610ad3f71e6f0275a6aa352c6a2f838f7a5ed281c",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "8.42",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "82555ce52ac57b427b44ae6ed069806f3f9e6317d6e2377b272f60d7fd3976d0",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "cumin",
@@ -2029,7 +2340,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "cumin seed",
@@ -2055,7 +2367,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "currant",
@@ -2081,7 +2394,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "curry powder",
@@ -2107,7 +2421,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "daikon",
@@ -2133,7 +2448,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "5.42",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "7aafae875f8b3b823f56a7650793a005df79d9a7f88259be4b488e02fff161fb",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "1.28",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "dc9d59a231e51bf4c786275c0bab1b1d07f50d08ceecac2591b8eda8a0fd66fc",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "dark chocolate",
@@ -2159,7 +2498,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "date",
@@ -2185,7 +2525,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "desiccated coconut",
@@ -2211,7 +2552,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dill",
@@ -2237,7 +2579,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried apricot",
@@ -2263,7 +2606,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried basil",
@@ -2289,7 +2633,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried black-eyed pea",
@@ -2315,7 +2660,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried chickpea",
@@ -2341,7 +2687,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried cranberry",
@@ -2367,7 +2714,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried lemon peel",
@@ -2393,7 +2741,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried minced onion",
@@ -2419,7 +2768,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried oregano",
@@ -2445,7 +2795,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried rosemary",
@@ -2471,7 +2822,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried sage",
@@ -2497,7 +2849,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dried thyme",
@@ -2523,7 +2876,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "dry split pea",
@@ -2549,7 +2903,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "duck",
@@ -2575,7 +2930,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "edamame",
@@ -2601,7 +2957,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "26.33",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "abdb8fc711289370bac374ac9fe9dd526daac92931d6680d4bc24a70c8e62acf",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "egg",
@@ -2627,7 +2996,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "1.000",
+          "unit": "piece",
+          "price": "5.08",
+          "source": "Official Taiwan estimated standard-unit 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "standard_unit",
+          "kind": "retail",
+          "fingerprint": "6817f40c9fdc44e8833872e58956ff4204d92839dd7d8d6d2ffd2affe73ddbef",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "8.46",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "033c31b6fc6f8172d2f872254d49990f6e990db6eb0aafba88d7430b8c26ae09",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "egg white",
@@ -2653,7 +3046,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "egg yolk",
@@ -2679,7 +3073,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "eggplant",
@@ -2705,7 +3100,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "3.43",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "d3c70629566c11b35b56aee42d24c6ac09c969964543a2d20138b755ad187753",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "enoki mushroom",
@@ -2731,7 +3139,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.40",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "0791e713567584d18ac2ff5843d088ad5900ca2cc6456815b331fbd3810ab5f1",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "flour tortilla",
@@ -2757,7 +3178,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "fresh coconut flesh",
@@ -2783,7 +3205,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "fresh yeast",
@@ -2809,7 +3232,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "frozen corn",
@@ -2835,7 +3259,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "garlic",
@@ -2861,7 +3286,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "21.71",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "8ff83f31facb4a23e05bf6408bf109394c2713ee17c65b4c12f0478ca5109d5b",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "garlic chive",
@@ -2887,7 +3325,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "6.07",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "cef81982d4713ee2d86aea30f265a48caa4e0e9e56a83219cce61e77cbb0cb01",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "garlic powder",
@@ -2913,7 +3364,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "garlic salt",
@@ -2939,7 +3391,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "ghee",
@@ -2965,7 +3418,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "ginger",
@@ -2991,7 +3445,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "7.57",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "95d71ff9d17c4728e292a45da0bb53289d7f76763b75471d869027dd05bef43b",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "glutinous rice",
@@ -3017,7 +3484,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "5.68",
+          "source": "Official Taiwan daily 17092 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "bfe11bc19560be92685291ea8491d124516988b7b15b728075ec8528395043ce",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "4.86",
+          "source": "Official Taiwan daily 17092 / wholesale",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "9506c47592a20d2e56ac640c3233acea289a701aa3b0a477c799b118aaf9ed68",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "golden syrup",
@@ -3043,7 +3534,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "grape",
@@ -3069,7 +3561,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "11.15",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "25dfea0ae23f518c196ff124e6c32f64f943d8ab2ad75d047e2411b5d578760f",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "green bean",
@@ -3095,7 +3600,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "8.97",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "6f190897ceb22040bd48def6db7028b8e31ec5c8922b296f943439a015b3543f",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "green onion",
@@ -3121,7 +3639,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "15.48",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "e1d1fdb05443aba84369106228727c24aca7defc3e6737da65f05f804d6f530a",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "ground beef",
@@ -3147,7 +3678,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "ground ginger",
@@ -3173,7 +3705,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "ground pork",
@@ -3199,7 +3732,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "guava",
@@ -3225,7 +3759,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "9.17",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-04T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "037ac55cebf7927306e3e9e9217afef4b0f99507f5175f962d7426175cc1cf18",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "half-and-half",
@@ -3251,7 +3798,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "ham",
@@ -3277,7 +3825,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "hazelnut",
@@ -3303,7 +3852,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "honey",
@@ -3329,7 +3879,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "hot sauce",
@@ -3355,7 +3906,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "icing sugar",
@@ -3381,7 +3933,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "instant coffee",
@@ -3407,7 +3960,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "instant yeast",
@@ -3433,7 +3987,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "italian seasoning",
@@ -3459,7 +4014,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "king oyster mushroom",
@@ -3485,7 +4041,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "5.32",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "c128aaee1b26ce0f0c4348df6217462ad6cc603deb69af1414b22f8d1c0047b5",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "lamb",
@@ -3511,7 +4080,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "lemon",
@@ -3537,7 +4107,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "6.84",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "cb591f289e1cf9642a0421503391642408779abec68ed30d02faaba455fceb8f",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "3.60",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "652a8be632a1b7ac75dbfdca98e4e83b57b6ed5ae87f178ec6b68e6950a4c174",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "lemon juice",
@@ -3563,7 +4157,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "lemon pepper",
@@ -3589,7 +4184,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "lemon zest",
@@ -3615,7 +4211,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "lentil",
@@ -3641,7 +4238,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "lettuce",
@@ -3667,7 +4265,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "6.06",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "f3b338d5ad70e647125998b5f7ab9dbc0ec025ed74c8e1371f0daa02e9359c04",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "lime",
@@ -3693,7 +4304,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "loofah",
@@ -3719,7 +4331,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "8.25",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "c9b7654ac7a4926d29466a70eabdb950e46f25f969c79c04a080ec6ba63bfdf3",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.79",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "ece1b7fad78ccf0a087e525551afa6d5e5b53e86259d67e8841d62fd508ce65f",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "lotus root",
@@ -3745,7 +4381,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "3.85",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "883d72d06c1d088850be32a95960000f1764bfa15e015fc588d522478d1ebf99",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "malt vinegar",
@@ -3771,7 +4420,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "maple syrup",
@@ -3797,7 +4447,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "margarine",
@@ -3823,7 +4474,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "mascarpone",
@@ -3849,7 +4501,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "mayonnaise",
@@ -3875,7 +4528,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "milk",
@@ -3901,7 +4555,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "milk powder",
@@ -3927,7 +4582,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "mint",
@@ -3953,7 +4609,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "mixed spice",
@@ -3979,7 +4636,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "molasses",
@@ -4005,7 +4663,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "mushroom",
@@ -4031,7 +4690,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "15.30",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "d956aafcb8b2720b01e155df4eb5cd6002055b6dfbc77fc379238f5a236049fe",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "mustard powder",
@@ -4057,7 +4729,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "mustard seed",
@@ -4083,7 +4756,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "napa cabbage",
@@ -4109,7 +4783,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "7.58",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "e424aa51f0c2c92aaee12f764d4e6058cea817d1b01d94567dce818ef640596b",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "nutmeg",
@@ -4135,7 +4822,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "oats",
@@ -4161,7 +4849,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "olive oil",
@@ -4187,7 +4876,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "onion",
@@ -4213,7 +4903,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.29",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "0b3689ca82c8057faed4bf62554031277a4ffde0262bdfd48959486ec5f5cb18",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "4.78",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "d023aef2cef70951e4ad2ae50c1ba3937cf523ac590a28d7a5d9bb89da774b58",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "onion powder",
@@ -4239,7 +4953,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "onion salt",
@@ -4265,7 +4980,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "orange",
@@ -4291,7 +5007,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "7.60",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "92a5513cc7e16c30584f581dacf18b5fd52d963fb030a387664276490afbb233",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "6.92",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-04T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "92cb7267b4f619ef665ada6320066375492bd872fcd0c4e44aab08bebd77c4b4",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "orange juice",
@@ -4317,7 +5057,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "orange zest",
@@ -4343,7 +5084,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "oregano",
@@ -4369,7 +5111,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "pandan leaf",
@@ -4395,7 +5138,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "papaya",
@@ -4421,7 +5165,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "3.30",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "50635f6891d75d0d8f467c3027256257c83caef1d4bd8f8cdc913059de04a9d8",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "7.50",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-04T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "b64318709a7d13e05c418eac2345fa908e3215bca8d2608b294374d4bad37fdd",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "paprika",
@@ -4447,7 +5215,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "parmesan cheese",
@@ -4473,7 +5242,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "parsley",
@@ -4499,7 +5269,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "8.41",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "c0bb95cc37ae39c9f8c6012b66c2476bcc6812334d689b95eed6ac4ba5a85b65",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "pasta",
@@ -4525,7 +5308,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "pea",
@@ -4551,7 +5335,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "peach",
@@ -4577,7 +5362,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "25.00",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-04T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "d7f9e058bd34cb68da317a6cd2ef3d32a797bdf9965fe99867ebcdab6c7285b6",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "peanut",
@@ -4603,7 +5401,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "peanut butter",
@@ -4629,7 +5428,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "peanut oil",
@@ -4655,7 +5455,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "pear",
@@ -4681,7 +5482,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "8.21",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-03T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "e733b26dcf4a6ad852e7d4668f0d2f9b6aa1c1874be2518035fc6e338447e1a9",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "pecan",
@@ -4707,7 +5521,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "peppermint extract",
@@ -4733,7 +5548,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "pickled cucumber",
@@ -4759,7 +5575,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "pineapple",
@@ -4785,7 +5602,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "4.73",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-04T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "1f55671052c745d2dd454c61bcdad04414f2801b461ee89a8b4aa238447b6af9",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.00",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "7db29d22dafc8bb88b3be2787d20e230532db241027c1b7b6b51db735dfc1380",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "piper pepper",
@@ -4811,7 +5652,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "pistachio",
@@ -4837,7 +5679,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "plain flour",
@@ -4863,7 +5706,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "plantain",
@@ -4889,7 +5733,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "plum",
@@ -4915,7 +5760,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "20.00",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-04T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "553e5058d93b4810e5190a6a3ecf11124fc63b7e0ac3bbec28ee87bd0df8134a",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "pork shoulder",
@@ -4941,7 +5799,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "pork strips",
@@ -4967,7 +5826,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "potato",
@@ -4993,7 +5853,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.67",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "14d1e23c328584d2e1a45e290d61e1d6c41e1dd906cf48836d841d871e94274c",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "prepared mustard",
@@ -5019,7 +5892,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "puff pastry",
@@ -5045,7 +5919,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "pumpkin",
@@ -5071,7 +5946,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.25",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "80d1df68af07030690c107c5d706b8fb1f02700220b05536192ee2a239468ea7",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "raisin",
@@ -5097,7 +5985,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "raspberry",
@@ -5123,7 +6012,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "red kidney bean",
@@ -5149,7 +6039,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "red wine",
@@ -5175,7 +6066,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "red wine vinegar",
@@ -5201,7 +6093,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "rice",
@@ -5227,7 +6120,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "4.12",
+          "source": "Official Taiwan daily 17092 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "ba46b67d7aad27f6fc2c35ff042d7f7c55eb30cf379bdf92d602fb5141acb543",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "4.82",
+          "source": "Official Taiwan daily 17092 / retail",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "e4158dd1168a54a8577aa86c202ea4c24d204536bea905c4072e91d82791a1e4",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "rice cereal",
@@ -5253,7 +6170,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "rice flour",
@@ -5279,7 +6197,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "rice noodles",
@@ -5305,7 +6224,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "rice vinegar",
@@ -5331,7 +6251,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "ricotta cheese",
@@ -5357,7 +6278,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "rosemary",
@@ -5383,7 +6305,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "rum",
@@ -5409,7 +6332,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "saffron",
@@ -5435,7 +6359,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "salmon",
@@ -5461,7 +6386,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "salt",
@@ -5487,7 +6413,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "seaweed",
@@ -5513,7 +6440,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "semolina",
@@ -5539,7 +6467,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "sesame oil",
@@ -5565,7 +6494,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "sesame paste",
@@ -5591,7 +6521,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "sesame seed",
@@ -5617,7 +6548,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "shiitake mushroom",
@@ -5643,7 +6575,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "13.13",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "78060e5a6a9a17c90cad8722fc9b6354c8a170999ecd0635b60c1663974a586d",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "shrimp",
@@ -5669,7 +6614,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "47.00",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "fda1c3485666145e704cd83b4ea3bea133689d5d0d455b958cc843e3bf2b8047",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "silken tofu",
@@ -5695,7 +6653,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "smoked paprika",
@@ -5721,7 +6680,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "smoked salmon",
@@ -5747,7 +6707,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "sour cream",
@@ -5773,7 +6734,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "sourdough starter",
@@ -5799,7 +6761,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "soy sauce",
@@ -5825,7 +6788,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "spinach",
@@ -5851,7 +6815,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "7.61",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "1b5dc90d57b2e4a32a67d056ff27425dc17e93f7bda59e870f4b1b2de1dd5f88",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "strawberry",
@@ -5877,7 +6854,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "20.00",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-04T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "cbd95d1fd7717faf107283ddd378d8688f4e196b1828c233d821da7f1d9dc5a1",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "sugar",
@@ -5903,7 +6893,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "sunflower oil",
@@ -5929,7 +6920,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "sweet corn",
@@ -5955,7 +6947,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "sweet potato",
@@ -5981,7 +6974,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "1.50",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "586dee59effb11bbe77dcb6247a88e6d94a1a97d41f9a5dc9f8dda8eff9065e1",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "sweetened chocolate chip",
@@ -6007,7 +7013,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "sweetened condensed milk",
@@ -6033,7 +7040,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "taiwanese basil",
@@ -6059,7 +7067,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "3.57",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "dc7e823fc4117549afeb10270c56d29ead8311556502164995ced380bdb25687",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "tangerine",
@@ -6085,7 +7106,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "taro",
@@ -6111,7 +7133,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.91",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "7f08624dda8d993288d3131e442c5be474b9dafaebd7405746b45cc73c8f4a89",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "thyme",
@@ -6137,7 +7172,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "tofu",
@@ -6163,7 +7199,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "tomato",
@@ -6189,7 +7226,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "8.15",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "3daa1729f4ef5ef34b42de9ed48be55e75b7b154504833538b9ab716ab5008b7",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "tomato ketchup",
@@ -6215,7 +7265,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "tomato paste",
@@ -6241,7 +7292,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "tuna",
@@ -6267,7 +7319,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "turmeric",
@@ -6293,7 +7346,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "vanilla bean",
@@ -6319,7 +7373,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "vanilla essence",
@@ -6345,7 +7400,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "vanilla extract",
@@ -6371,7 +7427,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "vegetable shortening",
@@ -6397,7 +7454,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "vegetable stock",
@@ -6423,7 +7481,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "walnut",
@@ -6449,7 +7508,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "water",
@@ -6475,7 +7535,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "water spinach",
@@ -6501,7 +7562,31 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "2.81",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "095b9c2dfec0fd9fc3c3d526b54ac7c368630c3505f27c06cfcce6325d0b64cf",
+          "provenance": {}
+        },
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "7.29",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "56401a563cbaca3ea6defc4514585229a7e928eb44d134803a1bb99a5f986e1f",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "wheat bran",
@@ -6527,7 +7612,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "wheat germ",
@@ -6553,7 +7639,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "wheat noodles",
@@ -6579,7 +7666,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "whiskey",
@@ -6605,7 +7693,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "white fish",
@@ -6631,7 +7720,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "white pepper",
@@ -6657,7 +7747,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "white vinegar",
@@ -6683,7 +7774,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "whole wheat flour",
@@ -6709,7 +7801,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "winter melon",
@@ -6735,7 +7828,20 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": [
+        {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "1.71",
+          "source": "Official Taiwan daily 8066 / wholesale",
+          "date": "2026-10-06T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "wholesale",
+          "fingerprint": "4a8a8774394d9ae4ee075e1efa8d81a19aab00b3bbce899ca5866e12ea314be7",
+          "provenance": {}
+        }
+      ]
     },
     {
       "canonical": "worcestershire sauce",
@@ -6761,7 +7867,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "yeast",
@@ -6787,7 +7894,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "yogurt",
@@ -6813,7 +7921,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     },
     {
       "canonical": "zucchini",
@@ -6839,7 +7948,8 @@
         "kind": null,
         "fingerprint": null,
         "provenance": {}
-      }
+      },
+      "current_evidence": []
     }
   ],
   "recipes": [

@@ -1,0 +1,5666 @@
+{
+  "policy": "price-model-v2.1",
+  "input_hash": "9ab12bec89578f3569929b7f8477f8535fea1112882841dff38761548d02c9de",
+  "catalog_hash": "2e48a7e9baf543e797e4d6615a800e451b95bd7a4ae988dc376a4f9cd424a774",
+  "deployment": "Offline simulation; no shared database changes",
+  "canonical_count": 263,
+  "active_recipes": 212,
+  "canonical_before": {
+    "synthetic": 208,
+    "direct_official": 54,
+    "standard_unit": 1
+  },
+  "canonical_after": {
+    "synthetic": 147,
+    "modeled": 3,
+    "direct_official": 54,
+    "category_estimate": 58,
+    "standard_unit": 1
+  },
+  "required_pairs": 257,
+  "required_before": {
+    "synthetic": 185,
+    "unpriced": 43,
+    "direct_official": 28,
+    "standard_unit": 1
+  },
+  "required_after": {
+    "synthetic": 133,
+    "modeled": 4,
+    "category_estimate": 49,
+    "unpriced": 42,
+    "direct_official": 28,
+    "standard_unit": 1
+  },
+  "all_pairs": 307,
+  "all_before": {
+    "synthetic": 208,
+    "direct_official": 55,
+    "unpriced": 43,
+    "standard_unit": 1
+  },
+  "all_after": {
+    "modeled": 4,
+    "synthetic": 147,
+    "direct_official": 55,
+    "unpriced": 42,
+    "category_estimate": 58,
+    "standard_unit": 1
+  },
+  "modeled_references_produced": 115,
+  "model_examples": {
+    "cooking oil": {
+      "policy": "price-model-v2.1",
+      "input_hash": "9ab12bec89578f3569929b7f8477f8535fea1112882841dff38761548d02c9de",
+      "canonical": "cooking oil",
+      "unit": "ml",
+      "reference_quantity": "100",
+      "rounded_price": "6.31",
+      "modeled_on": "2026-10-07",
+      "valid_days": 90,
+      "method": "historical_food_cpi",
+      "evidence_class": "modeled",
+      "confidence": "low",
+      "safety_factor": "1.10",
+      "exact_reference_price": "6.3061000735835172921265636497424576894775570272261",
+      "formula": "upper_median(normalized_rates) * safety_factor; ceiling to cents",
+      "operands": {
+        "family": "neutral_oils",
+        "donors": [
+          {
+            "id": "taisugar-oil-2026",
+            "canonical": "cooking oil",
+            "family": "neutral_oils",
+            "unit": "ml",
+            "quantity": "3000",
+            "price": "169",
+            "date": "2026-01-30",
+            "kind": "retail",
+            "source": "TaiSugar dated ordinary retail price statement",
+            "url": "https://www.taisugar.com.tw/chinese/News_detail.aspx?n=10017&p=1&s=14667",
+            "old_index": "117.78",
+            "new_index": "119.86",
+            "index_periods": [
+              "2026-01",
+              "2026-08"
+            ],
+            "limitation": "Published non-increased ordinary oil price separated from the February promotional section. Broad food CPI, not oil-specific, with a modeled margin. Soybean-to-other-neutral-oil transfer is a low-confidence category estimate."
+          }
+        ],
+        "normalized_donor_rates": [
+          "5.7328182487122884473877851361295069904341427520237"
+        ],
+        "inflation_series": {
+          "series": "Taiwan national Food CPI, 2021=100, includes dining out",
+          "source": "DGBAS via MOEA Department of Statistics published table",
+          "url": "https://service.moea.gov.tw/EE521/common/Common.aspx?code=K&no=2",
+          "old_period": "2025-10",
+          "old_index": "118.72",
+          "new_period": "2026-08",
+          "new_index": "119.86",
+          "limitation": "Latest published broad food index is a coarse proxy; detailed food-category downloads failed. No extrapolation to October."
+        }
+      }
+    },
+    "chicken breast": {
+      "policy": "price-model-v2.1",
+      "input_hash": "9ab12bec89578f3569929b7f8477f8535fea1112882841dff38761548d02c9de",
+      "canonical": "chicken breast",
+      "unit": "g",
+      "reference_quantity": "100",
+      "rounded_price": "37.67",
+      "modeled_on": "2026-10-07",
+      "valid_days": 90,
+      "method": "cross_market_ratio",
+      "evidence_class": "modeled",
+      "confidence": "low",
+      "safety_factor": "1.10",
+      "exact_reference_price": "37.669457569711475041544687062935082167597588134058",
+      "formula": "upper_median(normalized_rates) * safety_factor; ceiling to cents",
+      "operands": {
+        "anchor": {
+          "id": "whole-chicken",
+          "canonical": null,
+          "family": "poultry",
+          "unit": "g",
+          "quantity": "600",
+          "price": "100",
+          "date": "2026-10-05",
+          "kind": "retail",
+          "source": "Taichung whole-form upper market median",
+          "url": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=495aff49-3547-4055-aacd-f0781c6f733e",
+          "original_product": "肉雞",
+          "quotes": [
+            {
+              "price": "100",
+              "market": "東光市場",
+              "raw_hash": "c072904622060740db641c14a9e2c61597b0d2bba1e2d2f0403b30b72abc6fa3"
+            },
+            {
+              "price": "75",
+              "market": "南屯市場",
+              "raw_hash": "a0ac4fa85c5513d354056d4747dc625308fd6b3d382e58d5fb020644f86acb24"
+            },
+            {
+              "price": "125",
+              "market": "豐原第一市場",
+              "raw_hash": "16574fe28407bc19d173e2b75ae287ed5a7d04d88e06446452f85651c2617a5b"
+            },
+            {
+              "price": "105",
+              "market": "清水第一市場",
+              "raw_hash": "76aea0a8a6105e639dfd42ca5e37199b1f04f79e776b852c979f7163668b2bbd"
+            },
+            {
+              "price": "100",
+              "market": "(停)建國市場",
+              "raw_hash": "defb6b62190c9ad499d56214f752181f40de07a0dd248f2230ba63cdb11e498d"
+            },
+            {
+              "price": "98",
+              "market": "中義市場",
+              "raw_hash": "4371e91efb3d9025ca82559f8e466c48dca7d3844c0b00bb9bc1c58d13d10df8"
+            }
+          ],
+          "limitation": "Whole or named source form only; category transfer and cut premiums are modeled, never direct target observations."
+        },
+        "relative_ratio": "2.0546976856206259113569829307055499364144138982213",
+        "comparison": {
+          "target": "chicken breast",
+          "anchor_id": "whole-chicken",
+          "pairs": [
+            {
+              "market": "US BLS urban retail",
+              "period": "2026-03",
+              "target_price": "4.172",
+              "anchor_price": "2.033",
+              "target_unit": "lb",
+              "anchor_unit": "lb",
+              "target_currency": "USD",
+              "anchor_currency": "USD"
+            },
+            {
+              "market": "US BLS urban retail",
+              "period": "2026-04",
+              "target_price": "4.168",
+              "anchor_price": "2.026",
+              "target_unit": "lb",
+              "anchor_unit": "lb",
+              "target_currency": "USD",
+              "anchor_currency": "USD"
+            },
+            {
+              "market": "US BLS urban retail",
+              "period": "2026-05",
+              "target_price": "4.171",
+              "anchor_price": "2.036",
+              "target_unit": "lb",
+              "anchor_unit": "lb",
+              "target_currency": "USD",
+              "anchor_currency": "USD"
+            },
+            {
+              "market": "US BLS urban retail",
+              "period": "2026-06",
+              "target_price": "4.181",
+              "anchor_price": "2.044",
+              "target_unit": "lb",
+              "anchor_unit": "lb",
+              "target_currency": "USD",
+              "anchor_currency": "USD"
+            },
+            {
+              "market": "US BLS urban retail",
+              "period": "2026-07",
+              "target_price": "4.153",
+              "anchor_price": "2.005",
+              "target_unit": "lb",
+              "anchor_unit": "lb",
+              "target_currency": "USD",
+              "anchor_currency": "USD"
+            },
+            {
+              "market": "US BLS urban retail",
+              "period": "2026-08",
+              "target_price": "4.173",
+              "anchor_price": "2.012",
+              "target_unit": "lb",
+              "anchor_unit": "lb",
+              "target_currency": "USD",
+              "anchor_currency": "USD"
+            }
+          ],
+          "urls": [
+            "https://fred.stlouisfed.org/data/APU0000FF1101",
+            "https://fred.stlouisfed.org/data/APU0000706111"
+          ],
+          "limitation": "US nationwide six monthly relative price pairs, one source market, not six independent markets. Whole fresh vs breast including frozen/organic; cross-market transfer has low confidence and is not FX conversion."
+        }
+      }
+    },
+    "egg white": {
+      "policy": "price-model-v2.1",
+      "input_hash": "9ab12bec89578f3569929b7f8477f8535fea1112882841dff38761548d02c9de",
+      "canonical": "egg white",
+      "unit": "g",
+      "reference_quantity": "100",
+      "rounded_price": "16.05",
+      "modeled_on": "2026-10-07",
+      "valid_days": 90,
+      "method": "yield_acquisition_equivalent",
+      "evidence_class": "modeled",
+      "confidence": "low",
+      "safety_factor": "1.10",
+      "exact_reference_price": "16.044827586206896551724137931034482758620689655172",
+      "formula": "upper_median(normalized_rates) * safety_factor; ceiling to cents",
+      "operands": {
+        "anchor": {
+          "quantity": "100.000",
+          "unit": "g",
+          "price": "8.46",
+          "source": "Official Taiwan daily 84539 / retail",
+          "date": "2026-10-05T00:00:00+00:00",
+          "evidence": "direct_official",
+          "kind": "retail",
+          "fingerprint": "033c31b6fc6f8172d2f872254d49990f6e990db6eb0aafba88d7430b8c26ae09",
+          "provenance": {
+            "policy": "official-daily-consensus-v2",
+            "source": "taichung",
+            "dataset": "84539",
+            "canonical": "egg",
+            "kind": "retail",
+            "day": "2026-10-05",
+            "unit": "g",
+            "reference_quantity": "100",
+            "rounded_price": "8.46",
+            "sample_count": 8,
+            "native_price_sum": "406.00",
+            "native_quantity": "600",
+            "native_min": "40.00",
+            "native_max": "68.00",
+            "observation_fingerprints": [
+              "550798d52d7bf551fff461aa8db632bcf5d8a17f1f7a90abc2d1072b0ec35178",
+              "81daf2dac79a8cb2f09815e5001c6e832422c09bcbffb8c066f1ddcb8280936d",
+              "8da1d1cc96eed77e7c6027e69a5e0d13a4a2e06d2586be0e7e6034dac1b3b435",
+              "92e55ddaa08cada430b102ff51357353d8326a709dd38a9971d93f8fb5a07c89",
+              "a95ad6dcc1909a21881eeeb1e783479c8ea406d6ae1a6eff3e07105c39f07624",
+              "adfbd4eac2d46d2c25b6307bd513a0a346b6849c3f249d03fb1270c2aaa537cf",
+              "c5e2f111c63e6bb5c9b109f48117254d34a1e9f60c68ac7ab704139b8ee626f6",
+              "d1958146c9395871d63dc4617a5cc7052e20c65ff36cbc8ef4350be47b335203"
+            ],
+            "candidate_observation_fingerprints": [
+              "550798d52d7bf551fff461aa8db632bcf5d8a17f1f7a90abc2d1072b0ec35178",
+              "81daf2dac79a8cb2f09815e5001c6e832422c09bcbffb8c066f1ddcb8280936d",
+              "8da1d1cc96eed77e7c6027e69a5e0d13a4a2e06d2586be0e7e6034dac1b3b435",
+              "92e55ddaa08cada430b102ff51357353d8326a709dd38a9971d93f8fb5a07c89",
+              "a95ad6dcc1909a21881eeeb1e783479c8ea406d6ae1a6eff3e07105c39f07624",
+              "adfbd4eac2d46d2c25b6307bd513a0a346b6849c3f249d03fb1270c2aaa537cf",
+              "c5e2f111c63e6bb5c9b109f48117254d34a1e9f60c68ac7ab704139b8ee626f6",
+              "d1958146c9395871d63dc4617a5cc7052e20c65ff36cbc8ef4350be47b335203"
+            ],
+            "excluded_observations": [],
+            "raw_row_hashes": [
+              "16574fe28407bc19d173e2b75ae287ed5a7d04d88e06446452f85651c2617a5b",
+              "3589f5a20f51b64afe91eb5a0d8e63b4d183c3157293dc3456cd04eff38eceaf",
+              "3c8e0d159910184bd4da2b2f0d85efd31bc66d0a8f43f22ab4fe7b95f800f388",
+              "4371e91efb3d9025ca82559f8e466c48dca7d3844c0b00bb9bc1c58d13d10df8",
+              "76aea0a8a6105e639dfd42ca5e37199b1f04f79e776b852c979f7163668b2bbd",
+              "a0ac4fa85c5513d354056d4747dc625308fd6b3d382e58d5fb020644f86acb24",
+              "c072904622060740db641c14a9e2c61597b0d2bba1e2d2f0403b30b72abc6fa3",
+              "c62299a6c4e75d3206ea0173c681f6a6c820edd644706de75272689c2a8b3e84"
+            ]
+          }
+        },
+        "yield_fraction": "0.58",
+        "yield_source": {
+          "source": "USDA AMS Egg Grading Manual chapter III",
+          "url": "https://www.ams.usda.gov/sites/default/files/EggGradingManual.pdf",
+          "whole_edible": "0.89",
+          "white": "0.58",
+          "yolk": "0.31",
+          "limitation": "Approximate chicken egg weight composition. Conservative acquisition-equivalent portions give no credit for unused co-products, not retail cut prices."
+        }
+      }
+    },
+    "plain flour": {
+      "policy": "price-model-v2.1",
+      "input_hash": "9ab12bec89578f3569929b7f8477f8535fea1112882841dff38761548d02c9de",
+      "canonical": "plain flour",
+      "unit": "g",
+      "reference_quantity": "100",
+      "rounded_price": "7.15",
+      "modeled_on": "2026-10-07",
+      "valid_days": 90,
+      "method": "family_upper_median",
+      "evidence_class": "category_estimate",
+      "confidence": "low",
+      "safety_factor": "1.10",
+      "exact_reference_price": "7.150",
+      "formula": "upper_median(normalized_rates) * safety_factor; ceiling to cents",
+      "operands": {
+        "family": "grain_dry",
+        "donors": [
+          {
+            "id": "glutinous rice",
+            "canonical": "glutinous rice",
+            "family": "grain_dry",
+            "unit": "g",
+            "price": "5.68",
+            "quantity": "100.000",
+            "date": "2026-10-05",
+            "kind": "retail",
+            "source": "Official Taiwan daily 17092 / retail",
+            "fingerprint": "bfe11bc19560be92685291ea8491d124516988b7b15b728075ec8528395043ce"
+          },
+          {
+            "id": "rice",
+            "canonical": "rice",
+            "family": "grain_dry",
+            "unit": "g",
+            "price": "4.82",
+            "quantity": "100.000",
+            "date": "2026-10-06",
+            "kind": "retail",
+            "source": "Official Taiwan daily 17092 / retail",
+            "fingerprint": "e4158dd1168a54a8577aa86c202ea4c24d204536bea905c4072e91d82791a1e4"
+          },
+          {
+            "id": "cfbs-3604",
+            "canonical": "plain flour",
+            "family": "grain_dry",
+            "unit": "g",
+            "quantity": "1000",
+            "price": "65",
+            "date": "2026-10-07",
+            "kind": "retail",
+            "source": "Manually reviewed public model seed",
+            "url": "https://www.cfbs.com.tw/webc/html/product/show.aspx?num=3604&kw=%E4%B8%AD%E7%AD%8B&Page=1",
+            "limitation": "Single Taiwan web example; reused only as an input to an explicit category model. Not promoted as an observed feed. Freight excluded."
+          },
+          {
+            "id": "cfbs-2756",
+            "canonical": "plain flour",
+            "family": "grain_dry",
+            "unit": "g",
+            "quantity": "1000",
+            "price": "75",
+            "date": "2026-10-07",
+            "kind": "retail",
+            "source": "Manually reviewed public model seed",
+            "url": "https://www.cfbs.com.tw/webc/html/product/show.aspx?num=2756&kw=%E4%B8%AD%E7%AD%8B&Page=1",
+            "limitation": "Single Taiwan web example; reused only as an input to an explicit category model. Not promoted as an observed feed. Freight excluded."
+          }
+        ],
+        "normalized_donor_rates": [
+          "5.68",
+          "4.82",
+          "6.5",
+          "7.5"
+        ]
+      }
+    }
+  },
+  "high_frequency": [
+    [
+      "salt",
+      134
+    ],
+    [
+      "sugar",
+      59
+    ],
+    [
+      "butter",
+      52
+    ],
+    [
+      "egg",
+      50
+    ],
+    [
+      "water",
+      49
+    ],
+    [
+      "plain flour",
+      47
+    ],
+    [
+      "black pepper",
+      40
+    ],
+    [
+      "cooking oil",
+      39
+    ],
+    [
+      "milk",
+      32
+    ],
+    [
+      "olive oil",
+      32
+    ],
+    [
+      "baking powder",
+      26
+    ],
+    [
+      "brown sugar",
+      26
+    ],
+    [
+      "garlic",
+      21
+    ],
+    [
+      "onion",
+      19
+    ],
+    [
+      "cinnamon",
+      17
+    ],
+    [
+      "baking soda",
+      15
+    ],
+    [
+      "piper pepper",
+      14
+    ],
+    [
+      "cayenne pepper",
+      13
+    ],
+    [
+      "paprika",
+      12
+    ],
+    [
+      "tomato",
+      12
+    ]
+  ],
+  "required_source_only": 922,
+  "zero_legacy_recipes": {
+    "before": 0,
+    "after": 35
+  },
+  "complete_empty_pantry": {
+    "before": 4,
+    "after": 8
+  },
+  "cost_changes": {
+    "increased": 22,
+    "decreased": 34,
+    "unchanged": 156,
+    "mean_change": -7.834905660377358,
+    "min_change": -250,
+    "max_change": 125,
+    "before_mean": 47.735849056603776,
+    "after_mean": 39.90094339622642,
+    "changed_rank_positions": 83
+  },
+  "fixed_partial_budget": {
+    "20": {
+      "before": 137,
+      "after": 139
+    },
+    "50": {
+      "before": 155,
+      "after": 162
+    },
+    "100": {
+      "before": 172,
+      "after": 180
+    },
+    "200": {
+      "before": 197,
+      "after": 202
+    }
+  },
+  "nearest_to_complete": [
+    {
+      "id": 116,
+      "name": "Swiss Meringue",
+      "source_only": 0,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 150
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": 66,
+        "fixed_partial_pantry_cost": 25
+      }
+    },
+    {
+      "id": 147,
+      "name": "Microwaved Scrambled Egg",
+      "source_only": 1,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      }
+    },
+    {
+      "id": 148,
+      "name": "Sauerkraut I",
+      "source_only": 1,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 192
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 192
+      }
+    },
+    {
+      "id": 196,
+      "name": "Scribbled Eggs",
+      "source_only": 1,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 1,
+          "standard_unit": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "standard_unit": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      }
+    },
+    {
+      "id": 128,
+      "name": "Crêpes II",
+      "source_only": 2,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 260
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 4,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 140
+      }
+    },
+    {
+      "id": 286,
+      "name": "Ngoundja (Fried Plantains)",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 296,
+      "name": "Sauerkraut II",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 151,
+      "name": "Thin Waffles",
+      "source_only": 2,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 87
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 133
+      }
+    },
+    {
+      "id": 239,
+      "name": "Tostones (Fried Plantains)",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 203,
+      "name": "Basic Scrambled Eggs",
+      "source_only": 3,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      }
+    },
+    {
+      "id": 168,
+      "name": "Champ (Irish Mashed Potato with Scallion)",
+      "source_only": 3,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "direct_official": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 23
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "direct_official": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 23
+      }
+    },
+    {
+      "id": 189,
+      "name": "Egg Butter",
+      "source_only": 3,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      }
+    },
+    {
+      "id": 190,
+      "name": "Fried Eggs (Olive Oil-basted)",
+      "source_only": 3,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      }
+    },
+    {
+      "id": 265,
+      "name": "Gonja (Ugandan Fried Plantains)",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 236,
+      "name": "Tostón (Fried Plantains)",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "id": 237,
+      "name": "'Out of Salad Dressing' Salad Dressing",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "direct_official": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 158,
+      "name": "Akarange (Rwandan Tomato Sauce)",
+      "source_only": 7,
+      "required_lines": 11,
+      "before": {
+        "composition": {
+          "unpriced": 4,
+          "synthetic": 7
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "unpriced": 4,
+          "synthetic": 4,
+          "category_estimate": 2,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 104,
+      "name": "Almond Meringue",
+      "source_only": 0,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 2,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 72
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "modeled": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": 62,
+        "fixed_partial_pantry_cost": 42
+      }
+    },
+    {
+      "id": 167,
+      "name": "Almond Pancakes",
+      "source_only": 7,
+      "required_lines": 11,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 10
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 111
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 7,
+          "synthetic": 2,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 35
+      }
+    },
+    {
+      "id": 250,
+      "name": "Anzac Biscuits II",
+      "source_only": 8,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 8
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 251,
+      "name": "Apple Brown Betty",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 5,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 2,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 183,
+      "name": "Apple Streusel Muffins",
+      "source_only": 7,
+      "required_lines": 11,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "unpriced": 1,
+          "synthetic": 9
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 29
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "unpriced": 1,
+          "category_estimate": 7,
+          "modeled": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 23
+      }
+    },
+    {
+      "id": 252,
+      "name": "Apple-Pear Crumble",
+      "source_only": 7,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "direct_official": 2,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 2,
+          "category_estimate": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 224,
+      "name": "Apricot Wine",
+      "source_only": 8,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "direct_official": 2,
+          "synthetic": 6,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 2,
+          "synthetic": 4,
+          "category_estimate": 2,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 253,
+      "name": "Avocado Relish",
+      "source_only": 4,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "direct_official": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 1,
+          "category_estimate": 1,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 132,
+      "name": "Baked Oatmeal",
+      "source_only": 3,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 7
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 226
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 6,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 154
+      }
+    },
+    {
+      "id": 218,
+      "name": "Balsamic Glaze",
+      "source_only": 7,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "direct_official": 2,
+          "synthetic": 5,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 2,
+          "category_estimate": 3,
+          "synthetic": 2,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 203,
+      "name": "Basic Scrambled Eggs",
+      "source_only": 3,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      }
+    },
+    {
+      "id": 254,
+      "name": "Basic Vinaigrette",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 143,
+      "name": "Black Pepper Syrup",
+      "source_only": 1,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 2,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "unpriced": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 172,
+      "name": "Boiled Yellow Split Peas",
+      "source_only": 2,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 68
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 68
+      }
+    },
+    {
+      "id": 240,
+      "name": "Boxty (Irish Potato Cakes)",
+      "source_only": 7,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "synthetic": 6,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 5,
+          "direct_official": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 140,
+      "name": "Bran Muffins",
+      "source_only": 4,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 5,
+          "unpriced": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 60
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 4,
+          "unpriced": 3,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 19
+      }
+    },
+    {
+      "id": 223,
+      "name": "Bulk Sausage",
+      "source_only": 8,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 9
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 220
+      },
+      "after": {
+        "composition": {
+          "synthetic": 5,
+          "category_estimate": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 239
+      }
+    },
+    {
+      "id": 219,
+      "name": "Buttermilk Ranch Dressing",
+      "source_only": 7,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 7,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 3,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 225,
+      "name": "Buñuelos (Sweet Fried Pastry)",
+      "source_only": 6,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 26
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 4,
+          "modeled": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 26
+      }
+    },
+    {
+      "id": 159,
+      "name": "Cabbage Salad",
+      "source_only": 3,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 69
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "direct_official": 1,
+          "category_estimate": 2,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 57
+      }
+    },
+    {
+      "id": 210,
+      "name": "Candied Sweet Potatoes",
+      "source_only": 5,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "unpriced": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "unpriced": 1,
+          "direct_official": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 255,
+      "name": "Caramelized Pineapple",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 2,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 118,
+      "name": "Carrot Cake II",
+      "source_only": 2,
+      "required_lines": 11,
+      "before": {
+        "composition": {
+          "direct_official": 2,
+          "synthetic": 9
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 382
+      },
+      "after": {
+        "composition": {
+          "direct_official": 2,
+          "category_estimate": 4,
+          "synthetic": 4,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 304
+      }
+    },
+    {
+      "id": 166,
+      "name": "Carrot and Coriander Soup",
+      "source_only": 5,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "direct_official": 1,
+          "synthetic": 6,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 60
+      },
+      "after": {
+        "composition": {
+          "direct_official": 1,
+          "synthetic": 2,
+          "category_estimate": 4,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 60
+      }
+    },
+    {
+      "id": 256,
+      "name": "Cayenne Hot Sauce",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 215,
+      "name": "Cazuela Gallega (Egg, Ham, and Cheese Casserole)",
+      "source_only": 6,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 4,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      }
+    },
+    {
+      "id": 168,
+      "name": "Champ (Irish Mashed Potato with Scallion)",
+      "source_only": 3,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "direct_official": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 23
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "direct_official": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 23
+      }
+    },
+    {
+      "id": 257,
+      "name": "Champagne Vinaigrette",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 5,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 2,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 160,
+      "name": "Charoset (Ashkenazi)",
+      "source_only": 3,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 84
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 84
+      }
+    },
+    {
+      "id": 144,
+      "name": "Charoset (Iraqi)",
+      "source_only": 2,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "unpriced": 2,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "unpriced": 2,
+          "category_estimate": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 205,
+      "name": "Cheese Ravioli Filling",
+      "source_only": 4,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 3,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 2,
+          "direct_official": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      }
+    },
+    {
+      "id": 220,
+      "name": "Cheese Stuffed Tomatoes",
+      "source_only": 7,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 6,
+          "direct_official": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 4,
+          "synthetic": 2,
+          "direct_official": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 173,
+      "name": "Chilli Oil",
+      "source_only": 2,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 15
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 15
+      }
+    },
+    {
+      "id": 258,
+      "name": "Chipotle BBQ Rub",
+      "source_only": 8,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 8
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 6,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 141,
+      "name": "Chocolate Chip Cookies II",
+      "source_only": 4,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 8
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 102
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 5,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 84
+      }
+    },
+    {
+      "id": 174,
+      "name": "Chocolate Chip Pancakes II",
+      "source_only": 8,
+      "required_lines": 12,
+      "before": {
+        "composition": {
+          "synthetic": 11,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 109
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 7,
+          "synthetic": 3,
+          "modeled": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 35
+      }
+    },
+    {
+      "id": 102,
+      "name": "Chocolate Mousse",
+      "source_only": 0,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": 173,
+        "fixed_partial_pantry_cost": 173
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 2,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": 184,
+        "fixed_partial_pantry_cost": 184
+      }
+    },
+    {
+      "id": 145,
+      "name": "Chocolate Sour-Cream Icing",
+      "source_only": 3,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 125
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 139
+      }
+    },
+    {
+      "id": 133,
+      "name": "Chunky Cran Apple Bran Muffins",
+      "source_only": 5,
+      "required_lines": 13,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 10,
+          "direct_official": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 296
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 5,
+          "direct_official": 1,
+          "unpriced": 1,
+          "modeled": 1,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 126
+      }
+    },
+    {
+      "id": 155,
+      "name": "Churri (Indian Yogurt Herb Sauce)",
+      "source_only": 5,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "direct_official": 1,
+          "synthetic": 6,
+          "unpriced": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 8
+      },
+      "after": {
+        "composition": {
+          "direct_official": 1,
+          "synthetic": 2,
+          "category_estimate": 4,
+          "unpriced": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 3
+      }
+    },
+    {
+      "id": 241,
+      "name": "Cocoa Mix",
+      "source_only": 4,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 235,
+      "name": "Coffee Cake",
+      "source_only": 13,
+      "required_lines": 14,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 13
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 7,
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      }
+    },
+    {
+      "id": 135,
+      "name": "Coquitos (Coconut Macaroons)",
+      "source_only": 1,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "standard_unit": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 104
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "standard_unit": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 106
+      }
+    },
+    {
+      "id": 105,
+      "name": "Corn Bread (Lombardy)",
+      "source_only": 0,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 196
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 82
+      }
+    },
+    {
+      "id": 259,
+      "name": "Cornstarch Slurry",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 242,
+      "name": "Country Roast Chicken Seasoning",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 5,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 106,
+      "name": "Cream Cheese Mints",
+      "source_only": 0,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "unpriced": 2,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 39
+      },
+      "after": {
+        "composition": {
+          "unpriced": 2,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 39
+      }
+    },
+    {
+      "id": 260,
+      "name": "Crown Roast of Lamb",
+      "source_only": 8,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 8
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 128,
+      "name": "Crêpes II",
+      "source_only": 2,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 260
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 4,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 140
+      }
+    },
+    {
+      "id": 175,
+      "name": "Cucumber Bits in Yogurt",
+      "source_only": 2,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 2,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "synthetic": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 134,
+      "name": "Cucumber and Tomato Salad",
+      "source_only": 2,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "unpriced": 3,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "unpriced": 3,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 136,
+      "name": "Date Squares",
+      "source_only": 4,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 9
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 374
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 207
+      }
+    },
+    {
+      "id": 221,
+      "name": "Dill Cucumber Salad",
+      "source_only": 7,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 6,
+          "unpriced": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "unpriced": 1,
+          "category_estimate": 3,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 157,
+      "name": "Double Pea Soup",
+      "source_only": 4,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 1,
+          "unpriced": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 50
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 1,
+          "direct_official": 1,
+          "unpriced": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 145
+      }
+    },
+    {
+      "id": 243,
+      "name": "Dry Rub",
+      "source_only": 7,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "synthetic": 7
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 261,
+      "name": "Eastern North Carolina Barbecue Sauce",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 131,
+      "name": "Easy Christmas Fruit Cake",
+      "source_only": 4,
+      "required_lines": 11,
+      "before": {
+        "composition": {
+          "synthetic": 10,
+          "standard_unit": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 440
+      },
+      "after": {
+        "composition": {
+          "synthetic": 5,
+          "standard_unit": 1,
+          "category_estimate": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 373
+      }
+    },
+    {
+      "id": 262,
+      "name": "Easy Peach Cobbler",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 5,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 5,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 189,
+      "name": "Egg Butter",
+      "source_only": 3,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      }
+    },
+    {
+      "id": 107,
+      "name": "Eggnog",
+      "source_only": 0,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "unpriced": 2,
+          "standard_unit": 1,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 260
+      },
+      "after": {
+        "composition": {
+          "unpriced": 2,
+          "standard_unit": 1,
+          "synthetic": 3,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 272
+      }
+    },
+    {
+      "id": 211,
+      "name": "Eggplant and Tahini (Moutabbal)",
+      "source_only": 5,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "unpriced": 1,
+          "direct_official": 2,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "unpriced": 1,
+          "direct_official": 2,
+          "category_estimate": 2,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 200,
+      "name": "Egyptian Tomato Salad",
+      "source_only": 7,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "direct_official": 2,
+          "unpriced": 2,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 2,
+          "unpriced": 2,
+          "category_estimate": 4,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 176,
+      "name": "Ensalada Rusa (Uruguayan Potato Salad)",
+      "source_only": 4,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "unpriced": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "unpriced": 2,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 206,
+      "name": "Eve's Apple (Cinnamon Raisin-stuffed Apple)",
+      "source_only": 3,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "unpriced": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 244,
+      "name": "Firecracker Rub",
+      "source_only": 8,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 8
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 5,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 119,
+      "name": "Flan Patissier",
+      "source_only": 1,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 151
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 2,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 126
+      }
+    },
+    {
+      "id": 146,
+      "name": "Flapjacks (Traditional Scottish Recipe)",
+      "source_only": 2,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 42
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 51
+      }
+    },
+    {
+      "id": 190,
+      "name": "Fried Eggs (Olive Oil-basted)",
+      "source_only": 3,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      }
+    },
+    {
+      "id": 263,
+      "name": "Fry Sauce",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 245,
+      "name": "Funkaso (Hausa Fritters)",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 4,
+          "modeled": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 246,
+      "name": "Garlic Croutons III",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 177,
+      "name": "Garlic, Tomato and Cheddar Sandwich",
+      "source_only": 6,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 6,
+          "unpriced": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 3,
+          "unpriced": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 264,
+      "name": "Ginger Snaps",
+      "source_only": 10,
+      "required_lines": 10,
+      "before": {
+        "composition": {
+          "synthetic": 10
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 4,
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 108,
+      "name": "Gingerbread",
+      "source_only": 0,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "unpriced": 4,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 152
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "unpriced": 4,
+          "category_estimate": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 98
+      }
+    },
+    {
+      "id": 265,
+      "name": "Gonja (Ugandan Fried Plantains)",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 109,
+      "name": "Grandma's Pie Crust",
+      "source_only": 0,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": 92,
+        "fixed_partial_pantry_cost": 92
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 2,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": 84,
+        "fixed_partial_pantry_cost": 84
+      }
+    },
+    {
+      "id": 230,
+      "name": "Grandmother Grout's Cake",
+      "source_only": 7,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 7
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 6,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      }
+    },
+    {
+      "id": 212,
+      "name": "Grilled Eggplant with Garlic Butter",
+      "source_only": 5,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "unpriced": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 4,
+          "unpriced": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 266,
+      "name": "Grilled Lamb Chops",
+      "source_only": 9,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 8,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 5,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 267,
+      "name": "Halva (Wheat-based)",
+      "source_only": 4,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 268,
+      "name": "Haupia (Hawaiian Coconut Pudding)",
+      "source_only": 4,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 110,
+      "name": "Hazelnut Meringue",
+      "source_only": 0,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 450
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2,
+          "synthetic": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": 281,
+        "fixed_partial_pantry_cost": 200
+      }
+    },
+    {
+      "id": 178,
+      "name": "Hazelnut Torte",
+      "source_only": 4,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 115
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 126
+      }
+    },
+    {
+      "id": 184,
+      "name": "Hollandaise Sauce",
+      "source_only": 5,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "synthetic": 7
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 78
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 117
+      }
+    },
+    {
+      "id": 191,
+      "name": "Homemade Ketchup",
+      "source_only": 6,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "unpriced": 1,
+          "synthetic": 7
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 5
+      },
+      "after": {
+        "composition": {
+          "unpriced": 1,
+          "category_estimate": 3,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      }
+    },
+    {
+      "id": 269,
+      "name": "Homestyle Fried Potatoes",
+      "source_only": 4,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "direct_official": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 270,
+      "name": "Honey Apple Marinade",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 271,
+      "name": "Honey BBQ Hot Wings",
+      "source_only": 8,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 8
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 3,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 272,
+      "name": "Honey Bourbon Marinade",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 179,
+      "name": "Hot Chocolate",
+      "source_only": 2,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 22
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 18
+      }
+    },
+    {
+      "id": 125,
+      "name": "Hot Cross Bun",
+      "source_only": 4,
+      "required_lines": 13,
+      "before": {
+        "composition": {
+          "unpriced": 6,
+          "standard_unit": 1,
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 28
+      },
+      "after": {
+        "composition": {
+          "unpriced": 6,
+          "standard_unit": 1,
+          "synthetic": 3,
+          "category_estimate": 2,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 24
+      }
+    },
+    {
+      "id": 273,
+      "name": "Hummus III",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 5,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2,
+          "direct_official": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 232,
+      "name": "Hush Puppies",
+      "source_only": 9,
+      "required_lines": 10,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 8,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 5,
+          "synthetic": 2,
+          "direct_official": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      }
+    },
+    {
+      "id": 247,
+      "name": "Idiyappam (South Indian Rice Noodles)",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 163,
+      "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+      "source_only": 7,
+      "required_lines": 11,
+      "before": {
+        "composition": {
+          "unpriced": 4,
+          "synthetic": 6,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "unpriced": 4,
+          "synthetic": 4,
+          "modeled": 1,
+          "category_estimate": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 201,
+      "name": "Ifisashi n'Ubwoko (Rwandan Peanut Spinach Stew with Mushroom)",
+      "source_only": 7,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 5,
+          "direct_official": 2,
+          "unpriced": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 2,
+          "direct_official": 2,
+          "modeled": 1,
+          "unpriced": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 226,
+      "name": "Indian Beans",
+      "source_only": 8,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 7,
+          "unpriced": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 5,
+          "category_estimate": 2,
+          "unpriced": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 207,
+      "name": "Indian Hard Tack (Baati)",
+      "source_only": 4,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 135
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 33
+      }
+    },
+    {
+      "id": 274,
+      "name": "Indian Rice",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 5,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 111,
+      "name": "Italian Meringue",
+      "source_only": 0,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 2,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 20
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "category_estimate": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": 66,
+        "fixed_partial_pantry_cost": 25
+      }
+    },
+    {
+      "id": 275,
+      "name": "Italian Tomato Sauce",
+      "source_only": 7,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "synthetic": 6,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2,
+          "synthetic": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 165,
+      "name": "Jamaican Banana Fritters",
+      "source_only": 5,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 7,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 66
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 5,
+          "synthetic": 1,
+          "unpriced": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 20
+      }
+    },
+    {
+      "id": 276,
+      "name": "Jamaican Jerk Spice II",
+      "source_only": 8,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 7,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 5,
+          "category_estimate": 2,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 216,
+      "name": "Kabalagala (Ugandan Pancakes)",
+      "source_only": 6,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "synthetic": 6,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 5,
+          "unpriced": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 127,
+      "name": "Kal Kals (Sweet Curled Fritters)",
+      "source_only": 2,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 138
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 3,
+          "synthetic": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 41
+      }
+    },
+    {
+      "id": 277,
+      "name": "Kala (Liberian Fritters)",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 3,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 278,
+      "name": "Kansas City Barbecue Sauce",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 112,
+      "name": "Kele Ka Halwa (Fried Bananas in Milk)",
+      "source_only": 0,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 130
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 2,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 173
+      }
+    },
+    {
+      "id": 122,
+      "name": "Kesra (Algerian Semolina Flatbread)",
+      "source_only": 1,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "unpriced": 2,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 135
+      },
+      "after": {
+        "composition": {
+          "unpriced": 2,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 33
+      }
+    },
+    {
+      "id": 113,
+      "name": "Knoephla (Small Flour Dumplings)",
+      "source_only": 0,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "unpriced": 2,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 29
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "unpriced": 2,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 24
+      }
+    },
+    {
+      "id": 279,
+      "name": "Kondowole (Malawian Toasted Sesame Seeds)",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "category_estimate": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 187,
+      "name": "Kuddi (Spiced Yogurt Sauce)",
+      "source_only": 6,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "direct_official": 1,
+          "synthetic": 5,
+          "unpriced": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 1,
+          "synthetic": 2,
+          "category_estimate": 3,
+          "unpriced": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 248,
+      "name": "Kulfi (South Asian Frozen Custard)",
+      "source_only": 4,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 185,
+      "name": "Lemon Custard Pastry Cups (Pastel de Nada)",
+      "source_only": 5,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "synthetic": 7
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 180
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 180
+      }
+    },
+    {
+      "id": 192,
+      "name": "Lemon Icing",
+      "source_only": 3,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 10
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 10
+      }
+    },
+    {
+      "id": 231,
+      "name": "Liberian Fried Sweet Potato Puffs",
+      "source_only": 9,
+      "required_lines": 10,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "direct_official": 1,
+          "synthetic": 8
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "direct_official": 1,
+          "category_estimate": 4,
+          "modeled": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      }
+    },
+    {
+      "id": 280,
+      "name": "M'semen (Layered Algerian Flatbread)",
+      "source_only": 7,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "synthetic": 7
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 4,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 281,
+      "name": "Makki di Roti (Indian Cornmeal Flatbread)",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 282,
+      "name": "Mandazi (East African Doughnuts)",
+      "source_only": 9,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 9
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 5,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 193,
+      "name": "Maple Cumin Glazed Grilled Bananas",
+      "source_only": 3,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 114,
+      "name": "Marinated Cucumbers and Onions",
+      "source_only": 0,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "unpriced": 4,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 145
+      },
+      "after": {
+        "composition": {
+          "unpriced": 4,
+          "modeled": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 145
+      }
+    },
+    {
+      "id": 283,
+      "name": "Mascarpone Glazed Strawberries",
+      "source_only": 8,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 7,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 284,
+      "name": "Mashed Pumpkin",
+      "source_only": 4,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 147,
+      "name": "Microwaved Scrambled Egg",
+      "source_only": 1,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      }
+    },
+    {
+      "id": 202,
+      "name": "Middle Eastern Lamb Kabobs",
+      "source_only": 7,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 8,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 135
+      },
+      "after": {
+        "composition": {
+          "synthetic": 5,
+          "category_estimate": 3,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 135
+      }
+    },
+    {
+      "id": 285,
+      "name": "Mishti Doi (Bengali Sweetened Yogurt)",
+      "source_only": 4,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 161,
+      "name": "Mock Hollandaise Sauce II",
+      "source_only": 3,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 100
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 155
+      }
+    },
+    {
+      "id": 162,
+      "name": "Mukhbaza",
+      "source_only": 3,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 150
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 2,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 36
+      }
+    },
+    {
+      "id": 286,
+      "name": "Ngoundja (Fried Plantains)",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 169,
+      "name": "Nshima",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 287,
+      "name": "Oat Bran Cereal",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 142,
+      "name": "Oat Milk (Homemade)",
+      "source_only": 1,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 288,
+      "name": "Omo tuo",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 2,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "direct_official": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 208,
+      "name": "Oven-Roasted Potatoes",
+      "source_only": 4,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "unpriced": 1,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "unpriced": 1,
+          "category_estimate": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 289,
+      "name": "Pan-Seared Chicken Breast",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "direct_official": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 227,
+      "name": "Parmesan Cheese Soufflé",
+      "source_only": 8,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 9
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 50
+      },
+      "after": {
+        "composition": {
+          "synthetic": 5,
+          "category_estimate": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 50
+      }
+    },
+    {
+      "id": 180,
+      "name": "Passover Hazelnut Loaf Cake",
+      "source_only": 2,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 26
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 26
+      }
+    },
+    {
+      "id": 290,
+      "name": "Peach Cobbler",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 129,
+      "name": "Peanut Butter Cookies",
+      "source_only": 3,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "unpriced": 5,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "unpriced": 5,
+          "synthetic": 2,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      }
+    },
+    {
+      "id": 291,
+      "name": "Piadina (Thin Italian Flatbread)",
+      "source_only": 4,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "category_estimate": 2,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 137,
+      "name": "Pineapple Fried Rice",
+      "source_only": 4,
+      "required_lines": 10,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "direct_official": 3,
+          "synthetic": 3,
+          "unpriced": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 36
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "direct_official": 3,
+          "category_estimate": 3,
+          "unpriced": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 36
+      }
+    },
+    {
+      "id": 188,
+      "name": "Polish Cauliflower with Breadcrumbs",
+      "source_only": 2,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "unpriced": 1,
+          "synthetic": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "unpriced": 1,
+          "synthetic": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 213,
+      "name": "Polvorones (Spanish Shortbread)",
+      "source_only": 5,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 4,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      }
+    },
+    {
+      "id": 103,
+      "name": "Potatoes Anna",
+      "source_only": 0,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "unpriced": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 28
+      },
+      "after": {
+        "composition": {
+          "unpriced": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 51
+      }
+    },
+    {
+      "id": 249,
+      "name": "Pralin",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 214,
+      "name": "Quiche Batter",
+      "source_only": 5,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 31
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 4,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 31
+      }
+    },
+    {
+      "id": 120,
+      "name": "Raisin Oatmeal Muffins",
+      "source_only": 2,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 7,
+          "standard_unit": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 134
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "standard_unit": 1,
+          "category_estimate": 5,
+          "unpriced": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 63
+      }
+    },
+    {
+      "id": 194,
+      "name": "Rice Bubble Cake",
+      "source_only": 3,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 28
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 51
+      }
+    },
+    {
+      "id": 292,
+      "name": "Rice Milk",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 195,
+      "name": "Rice with Tofu and Nuts",
+      "source_only": 9,
+      "required_lines": 12,
+      "before": {
+        "composition": {
+          "synthetic": 11,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 30
+      },
+      "after": {
+        "composition": {
+          "synthetic": 8,
+          "direct_official": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 30
+      }
+    },
+    {
+      "id": 293,
+      "name": "Roasted Redskin Potatoes",
+      "source_only": 8,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "direct_official": 2,
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 2,
+          "category_estimate": 3,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 238,
+      "name": "Roasted Spiced Chicken Drumsticks",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 294,
+      "name": "Rosemary Grilled Salmon Steaks",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "category_estimate": 2,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 295,
+      "name": "Russian Salad",
+      "source_only": 7,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "direct_official": 3,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 130,
+      "name": "Russian-style Waffle Cake",
+      "source_only": 2,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 246
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 3,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 326
+      }
+    },
+    {
+      "id": 139,
+      "name": "Sangría",
+      "source_only": 3,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "unpriced": 3,
+          "direct_official": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 338
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "unpriced": 3,
+          "category_estimate": 1,
+          "direct_official": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 338
+      }
+    },
+    {
+      "id": 148,
+      "name": "Sauerkraut I",
+      "source_only": 1,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 192
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 192
+      }
+    },
+    {
+      "id": 296,
+      "name": "Sauerkraut II",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 170,
+      "name": "Scrambled Eggs with Vegetables",
+      "source_only": 4,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "unpriced": 2,
+          "synthetic": 2,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "unpriced": 2,
+          "modeled": 1,
+          "direct_official": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 196,
+      "name": "Scribbled Eggs",
+      "source_only": 1,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 1,
+          "standard_unit": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "standard_unit": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      }
+    },
+    {
+      "id": 297,
+      "name": "Seasoned Pepper",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 298,
+      "name": "Sesame Ginger Marinade",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "direct_official": 2,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 2,
+          "synthetic": 3,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 299,
+      "name": "Sesame Noodle Salad",
+      "source_only": 7,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "direct_official": 2,
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 2,
+          "category_estimate": 4,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 300,
+      "name": "Simple Boiled Chickpeas",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "direct_official": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "direct_official": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 115,
+      "name": "Simple Buttercream",
+      "source_only": 0,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 4
+        },
+        "empty_pantry_cost": 196,
+        "fixed_partial_pantry_cost": 196
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": 129,
+        "fixed_partial_pantry_cost": 129
+      }
+    },
+    {
+      "id": 301,
+      "name": "Simple Syrup",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 217,
+      "name": "Sinasir (Nigerian Rice Pancake)",
+      "source_only": 6,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "synthetic": 5,
+          "direct_official": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "direct_official": 1,
+          "category_estimate": 2,
+          "modeled": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 149,
+      "name": "Sindhi Chickpea Confection",
+      "source_only": 3,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 231
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 285
+      }
+    },
+    {
+      "id": 164,
+      "name": "Smoked Salmon Dip",
+      "source_only": 5,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "direct_official": 2,
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 118
+      },
+      "after": {
+        "composition": {
+          "direct_official": 2,
+          "category_estimate": 2,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 118
+      }
+    },
+    {
+      "id": 197,
+      "name": "Smoked Salmon Ravioli Filling",
+      "source_only": 6,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 7
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 75
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 4,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 75
+      }
+    },
+    {
+      "id": 233,
+      "name": "Snappy Ginger Muffins",
+      "source_only": 10,
+      "required_lines": 11,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 10
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 5,
+          "category_estimate": 4,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      }
+    },
+    {
+      "id": 302,
+      "name": "Soso (Coconut Rice)",
+      "source_only": 4,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "direct_official": 1,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 303,
+      "name": "Spice Rub",
+      "source_only": 8,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 8
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 5,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 304,
+      "name": "Spice Rubbed Grilled Chicken Breast",
+      "source_only": 10,
+      "required_lines": 10,
+      "before": {
+        "composition": {
+          "synthetic": 10
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 7,
+          "category_estimate": 2,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 209,
+      "name": "Spicy Chickpeas",
+      "source_only": 4,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 75
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "modeled": 1,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 75
+      }
+    },
+    {
+      "id": 305,
+      "name": "Spicy Grilled Duck Breasts",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 306,
+      "name": "Steakhouse Marinade",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 171,
+      "name": "Steamed Basmati Rice",
+      "source_only": 2,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 20
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "synthetic": 2,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 20
+      }
+    },
+    {
+      "id": 181,
+      "name": "Steamed Rice",
+      "source_only": 1,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "unpriced": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "unpriced": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 150,
+      "name": "Steamed Sweet Rice",
+      "source_only": 1,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 121,
+      "name": "Sweet Cornbread",
+      "source_only": 2,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 6,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 198
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 6,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 111
+      }
+    },
+    {
+      "id": 234,
+      "name": "Sweet Onion Ranch Dressing",
+      "source_only": 10,
+      "required_lines": 11,
+      "before": {
+        "composition": {
+          "synthetic": 9,
+          "unpriced": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 6,
+          "unpriced": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 117,
+      "name": "Sweet Potatoes Sautéed with Honey",
+      "source_only": 1,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "unpriced": 1,
+          "direct_official": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 9
+      },
+      "after": {
+        "composition": {
+          "unpriced": 1,
+          "direct_official": 1,
+          "category_estimate": 2,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 10
+      }
+    },
+    {
+      "id": 307,
+      "name": "Sweet and Sour Grilled Tuna",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 116,
+      "name": "Swiss Meringue",
+      "source_only": 0,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 150
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 1,
+          "modeled": 1
+        },
+        "empty_pantry_cost": 66,
+        "fixed_partial_pantry_cost": 25
+      }
+    },
+    {
+      "id": 126,
+      "name": "Tabbouleh VI",
+      "source_only": 2,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "unpriced": 4,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 15
+      },
+      "after": {
+        "composition": {
+          "unpriced": 4,
+          "category_estimate": 2,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 15
+      }
+    },
+    {
+      "id": 204,
+      "name": "Tahdiq (Crisped Persian Rice)",
+      "source_only": 4,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "direct_official": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "direct_official": 1,
+          "unpriced": 1,
+          "modeled": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 308,
+      "name": "Tahini Cookies",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 123,
+      "name": "Tangerine Jelly",
+      "source_only": 1,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 80
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "unpriced": 1,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 97
+      }
+    },
+    {
+      "id": 151,
+      "name": "Thin Waffles",
+      "source_only": 2,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 87
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 133
+      }
+    },
+    {
+      "id": 101,
+      "name": "Tofu Chocolate Mousse",
+      "source_only": 0,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": 240,
+        "fixed_partial_pantry_cost": 240
+      },
+      "after": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": 240,
+        "fixed_partial_pantry_cost": 240
+      }
+    },
+    {
+      "id": 309,
+      "name": "Tofu and Couscous",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 5,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 2,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 310,
+      "name": "Tomato Ketchup",
+      "source_only": 5,
+      "required_lines": 5,
+      "before": {
+        "composition": {
+          "synthetic": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 182,
+      "name": "Tomato Salad",
+      "source_only": 4,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "unpriced": 1,
+          "direct_official": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 62
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 3,
+          "unpriced": 1,
+          "direct_official": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 62
+      }
+    },
+    {
+      "id": 138,
+      "name": "Tortilla Española de Patatas",
+      "source_only": 2,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "direct_official": 1,
+          "synthetic": 3,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 215
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "direct_official": 1,
+          "category_estimate": 3,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 340
+      }
+    },
+    {
+      "id": 239,
+      "name": "Tostones (Fried Plantains)",
+      "source_only": 2,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 236,
+      "name": "Tostón (Fried Plantains)",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "modeled": 1,
+          "category_estimate": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 152,
+      "name": "Tuwo Shinkafa (Nigerian Mashed Rice)",
+      "source_only": 1,
+      "required_lines": 2,
+      "before": {
+        "composition": {
+          "synthetic": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 25
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 25
+      }
+    },
+    {
+      "id": 198,
+      "name": "Tzatziki",
+      "source_only": 4,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "unpriced": 2,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "unpriced": 2,
+          "synthetic": 1,
+          "category_estimate": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 311,
+      "name": "Ugali (Rwandan Cornmeal Porridge)",
+      "source_only": 3,
+      "required_lines": 3,
+      "before": {
+        "composition": {
+          "synthetic": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 2,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 153,
+      "name": "Ukrainian Cornmeal Stuffing (Nachynka)",
+      "source_only": 4,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 121
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 76
+      }
+    },
+    {
+      "id": 124,
+      "name": "Vanilla Ice Cream (Egg-Free)",
+      "source_only": 1,
+      "required_lines": 4,
+      "before": {
+        "composition": {
+          "synthetic": 3,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 250
+      },
+      "after": {
+        "composition": {
+          "synthetic": 1,
+          "category_estimate": 2,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 162
+      }
+    },
+    {
+      "id": 156,
+      "name": "Vegetarian Rassolnik",
+      "source_only": 5,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "synthetic": 6,
+          "unpriced": 3
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 4,
+          "unpriced": 3,
+          "modeled": 1,
+          "category_estimate": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 312,
+      "name": "Whiskey Barbecue Sauce",
+      "source_only": 6,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      },
+      "after": {
+        "composition": {
+          "synthetic": 6
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 0
+      }
+    },
+    {
+      "id": 199,
+      "name": "White Sauce",
+      "source_only": 6,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "synthetic": 8
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 62
+      },
+      "after": {
+        "composition": {
+          "category_estimate": 4,
+          "synthetic": 4
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 40
+      }
+    },
+    {
+      "id": 228,
+      "name": "Whole Wheat Waffles",
+      "source_only": 8,
+      "required_lines": 9,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 8
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 6,
+          "modeled": 1,
+          "synthetic": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 11
+      }
+    },
+    {
+      "id": 222,
+      "name": "Yeasted Rolls I",
+      "source_only": 7,
+      "required_lines": 8,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 7
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 2,
+          "category_estimate": 5
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 6
+      }
+    },
+    {
+      "id": 186,
+      "name": "Zippuli (Italian Potato Cheese Fritters)",
+      "source_only": 5,
+      "required_lines": 7,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 4,
+          "direct_official": 1,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 21
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 2,
+          "direct_official": 1,
+          "category_estimate": 2,
+          "unpriced": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 21
+      }
+    },
+    {
+      "id": 229,
+      "name": "Zucchini Bread",
+      "source_only": 9,
+      "required_lines": 10,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 9
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 5,
+          "synthetic": 3,
+          "modeled": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 16
+      }
+    },
+    {
+      "id": 154,
+      "name": "Zuppa alla Modenese",
+      "source_only": 3,
+      "required_lines": 6,
+      "before": {
+        "composition": {
+          "standard_unit": 1,
+          "synthetic": 4,
+          "direct_official": 1
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 70
+      },
+      "after": {
+        "composition": {
+          "standard_unit": 1,
+          "category_estimate": 2,
+          "direct_official": 1,
+          "synthetic": 2
+        },
+        "empty_pantry_cost": null,
+        "fixed_partial_pantry_cost": 90
+      }
+    }
+  ],
+  "phase1_readiness": "Pricing is sufficient for controlled Phase 1 experiments using declared pantry coverage and quantified recipes; full empty-pantry catalog remains blocked by source-only quantities. Estimates are not guarantees of checkout affordability."
+}
