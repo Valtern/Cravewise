@@ -16,6 +16,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'test_helpers.dart';
 
 void main() {
+  test(
+    'No limit has its own cache identity and switching back reuses numeric results',
+    () async {
+      final budgets = <dynamic>[];
+      final dio = Dio()
+        ..httpClientAdapter = MockHttpClientAdapter((options) async {
+          budgets.add((options.data as Map)['budget']);
+          return MockHttpClientAdapter.jsonResponse(
+            mockRecommendationResponseJson,
+          );
+        });
+      final container = ProviderContainer(
+        overrides: [dioProvider.overrideWithValue(dio)],
+      );
+      addTearDown(container.dispose);
+      final controller = container.read(recommendationsProvider.notifier);
+      await controller.fetchRecommendations();
+      container.read(constraintsProvider.notifier).setNoLimit();
+      expect(container.read(recommendationsProvider).isStale, isTrue);
+      await controller.fetchRecommendations();
+      container.read(constraintsProvider.notifier).setBudget(100);
+      await controller.fetchRecommendations();
+      expect(budgets, [100, null]);
+    },
+  );
   test('a failed unique request is retried instead of cached', () async {
     var calls = 0;
     final dio = Dio()

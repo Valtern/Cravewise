@@ -36,7 +36,9 @@ class ConstraintsPage extends ConsumerWidget {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          constraints.budget == 0
+                          constraints.budget == null
+                              ? 'Spending does not filter recipes'
+                              : constraints.budget == 0
                               ? 'pantry only (zero additional spend)'
                               : 'Maximum additional purchase cost (NT\$)',
                           style: Theme.of(context).textTheme.bodySmall,
@@ -48,7 +50,9 @@ class ConstraintsPage extends ConsumerWidget {
                   AnimatedSwitcher(
                     duration: AppMotion.duration(context, 200),
                     child: Text(
-                      'NT\$${constraints.budget}',
+                      constraints.budget == null
+                          ? 'No limit'
+                          : 'NT\$${constraints.budget}',
                       key: ValueKey(constraints.budget),
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
@@ -63,11 +67,13 @@ class ConstraintsPage extends ConsumerWidget {
                   trackHeight: 4,
                 ),
                 child: Slider(
-                  value: constraints.budget.toDouble(),
+                  value: (constraints.budget ?? 100).toDouble(),
                   min: 0,
                   max: 1000,
                   divisions: 100,
-                  label: 'NT\$${constraints.budget}',
+                  label: constraints.budget == null
+                      ? 'Select a limit'
+                      : 'NT\$${constraints.budget}',
                   onChanged: (value) => ref
                       .read(constraintsProvider.notifier)
                       .setBudget(value.round()),
@@ -85,6 +91,12 @@ class ConstraintsPage extends ConsumerWidget {
                 spacing: 6,
                 runSpacing: 4,
                 children: [
+                  ChoiceChip(
+                    label: const Text('No limit'),
+                    selected: constraints.budget == null,
+                    onSelected: (_) =>
+                        ref.read(constraintsProvider.notifier).setNoLimit(),
+                  ),
                   for (final preset in _budgetPresets)
                     SizedBox(
                       width: 84,

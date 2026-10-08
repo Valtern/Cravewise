@@ -107,6 +107,11 @@ MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "bananas": "banana",
     "apples": "apple",
     "peanuts": "peanut",
+    # 2026-10-08 source-label review: spelling/plural only, same edible form.
+    # No flour, dairy, grain-form or prepared-mixture substitutions approved.
+    "walnuts": "walnut",
+    "hazelnuts": "hazelnut",
+    "breadcrumbs": "bread crumbs",
     "prawns": "shrimp",
     "chilli": "chili",
     "chillies": "chili",

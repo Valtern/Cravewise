@@ -48,5 +48,5 @@ class CustomerPreference(Base):
         ForeignKey("customers.id", ondelete="CASCADE"), primary_key=True
     )
     pantry: Mapped[list[str]] = mapped_column(JSON, nullable=False)
-    budget: Mapped[int] = mapped_column(Integer, nullable=False)
+    budget: Mapped[int | None] = mapped_column(Integer, nullable=True)
     restrictions: Mapped[list[str]] = mapped_column(JSON, nullable=False)

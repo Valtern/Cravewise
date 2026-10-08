@@ -117,10 +117,10 @@ void main() {
       await tester.pumpAndSettle();
 
       // Recommendations screen
-      expect(find.text('Feasible meals'), findsOneWidget);
+      expect(find.text('Meals for you'), findsOneWidget);
       expect(find.text('Rice egg congee'), findsOneWidget);
       expect(find.text('NT\$1.44 estimated additional'), findsOneWidget);
-      expect(find.text('1 feasible'), findsOneWidget);
+      expect(find.text('1 within budget'), findsOneWidget);
     },
   );
 }

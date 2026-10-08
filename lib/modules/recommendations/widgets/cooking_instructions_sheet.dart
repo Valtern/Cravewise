@@ -120,7 +120,7 @@ class _CookingInstructionsSheetState
               Text(meal.name, style: textTheme.headlineMedium),
               const SizedBox(height: 8),
               Text(
-                '${meal.timingLabel}${attribution == null || meal.prepMinutes == null ? '' : ' preparation'} · ${meal.servingsLabel} · ${meal.formattedCost} estimated additional',
+                '${meal.timingLabel}${attribution == null || meal.prepMinutes == null ? '' : ' preparation'} · ${meal.servingsLabel} · ${meal.estimatedAdditionalCost == null ? 'Total cost unavailable' : '${meal.formattedCost} estimated additional'}',
               ),
               if (meal.description.isNotEmpty) ...[
                 const SizedBox(height: 8),
@@ -173,7 +173,7 @@ class _CookingInstructionsSheetState
                                 icon: Icons.check_box_outline_blank,
                                 name: item.displayName,
                                 detail:
-                                    '${item.quantity} ${item.unit} · ${item.formattedCost}',
+                                    '${item.amountLabel} · ${item.formattedCost}',
                                 evidenceLabel: item.pricing?.label,
                               ),
                             ),

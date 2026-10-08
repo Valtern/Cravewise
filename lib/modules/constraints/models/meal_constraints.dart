@@ -4,17 +4,20 @@ class MealConstraints {
     this.restrictions = const <String>{},
   });
 
-  /// Nonnegative additional spending limit in TWD. 0 TWD represents
-  /// pantry-only recommendations without additional ingredient purchases.
-  final int budget;
+  /// Null is No limit; zero is pantry only; positive values are hard TWD limits.
+  final int? budget;
 
   /// Set of canonical backend restriction keys:
   /// pork, beef, chicken, seafood, dairy, egg, peanut, soy, gluten, vegetarian, vegan.
   final Set<String> restrictions;
 
-  MealConstraints copyWith({int? budget, Set<String>? restrictions}) {
+  MealConstraints copyWith({
+    int? budget,
+    bool noLimit = false,
+    Set<String>? restrictions,
+  }) {
     return MealConstraints(
-      budget: budget ?? this.budget,
+      budget: noLimit ? null : budget ?? this.budget,
       restrictions: restrictions ?? this.restrictions,
     );
   }

@@ -3,6 +3,7 @@
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from fractions import Fraction
 
 from sqlalchemy.orm import Session
 
@@ -92,9 +93,11 @@ def reference_price(
     )
 
 
-def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recommendation | None:
+def safety_blockers(recipe: Recipe, constraints: MealSearchConstraints) -> set[str]:
+    """Shared hard identity/restriction gate, independent of price capability."""
+    reasons = set()
     if recipe.is_active is False:
-        return None
+        reasons.add("inactive")
     tags = {tag.name for tag in recipe.tags}
     uncertain = (
         set(recipe.import_record.data.get("curation", {}).get("uncertain_restrictions", []))
@@ -102,7 +105,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         else set()
     )
     if uncertain & set(constraints.restrictions + constraints.excluded_ingredients):
-        return None
+        reasons.add("uncertain_restriction")
     excluded = set(constraints.excluded_ingredients)
     blocked_tags = {
         f"contains-{name}" for name in [*constraints.restrictions, *excluded]
@@ -111,27 +114,37 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         blocked_tags |= ANIMAL_TAGS
         diet = "vegan" if "vegan" in constraints.restrictions else "vegetarian"
         if diet not in tags:
-            return None
+            reasons.add("diet_not_declared")
     if "vegan" in constraints.restrictions:
         blocked_tags |= {"contains-dairy", "contains-egg"}
-    if tags & blocked_tags or not recipe.ingredients:
-        return None
+    if tags & blocked_tags:
+        reasons.add("restriction")
+    if not recipe.ingredients:
+        reasons.add("no_ingredients")
     # Hard exclusions still apply to optional ingredients declared by the recipe.
     if any(item.ingredient.normalized_name in excluded for item in recipe.ingredients):
-        return None
+        reasons.add("explicit_exclusion")
+    return reasons
 
+
+def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recommendation | None:
+    if safety_blockers(recipe, constraints):
+        return None
+    tags = {tag.name for tag in recipe.tags}
+    unlimited = constraints.budget is None
     pantry = set(constraints.available_ingredients)
     covered = []
     missing = []
     total = Decimal(0)
+    cost_complete = True
     for item in sorted(recipe.ingredients, key=lambda item: item.ingredient.normalized_name):
         if item.is_optional:
             continue
-        if item.unit not in UNITS:
+        if item.unit not in UNITS and not unlimited:
             return None
         if item.quantity is not None and (not item.quantity.is_finite() or item.quantity <= 0):
             return None
-        if item.quantity is None and not item.source_measure:
+        if item.quantity is None and not item.source_measure and not unlimited:
             return None
         fields = {
             "name": item.ingredient.normalized_name,
@@ -142,13 +155,26 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         if fields["name"] in pantry:
             covered.append(IngredientRequirement(**fields))
             continue
-        # A source-only measure is usable with the existing binary pantry model,
-        # but cannot be assigned a defensible purchase amount or price.
-        if item.quantity is None:
-            return None
-        price = reference_price(item, constraints.currency)
-        if price is None:
-            return None
+        reason = (
+            "unknown_quantity"
+            if item.quantity is None
+            else "unsupported_unit"
+            if item.unit not in UNITS
+            else None
+        )
+        price = reference_price(item, constraints.currency) if reason is None else None
+        if reason is None and price is None:
+            reason = "unpriced"
+        if reason is not None:
+            if not unlimited:
+                return None
+            missing.append(
+                MissingIngredient(
+                    **fields, estimated_cost=None, pricing=None, cost_unavailable_reason=reason
+                )
+            )
+            cost_complete = False
+            continue
         unrounded_cost, cost = purchase_cost(item.quantity, price.estimated_price, price.quantity)
         origin = price.daily_reference or price.observation
         missing.append(
@@ -178,7 +204,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
             )
         )
         total += cost
-    if total > constraints.budget:
+    if not unlimited and total > constraints.budget:
         return None
     return Recommendation(
         **recipe_summary(recipe).model_dump(),
@@ -186,7 +212,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         tags=sorted(tags),
         covered_ingredients=covered,
         missing_ingredients=missing,
-        estimated_additional_cost=total,
+        estimated_additional_cost=total if cost_complete else None,
     )
 
 
@@ -200,7 +226,14 @@ def recommend_from_candidates(
             feasible.append(result)
     feasible.sort(
         key=lambda result: (
-            result.estimated_additional_cost,
+            -Fraction(
+                len(result.covered_ingredients),
+                max(1, len(result.covered_ingredients) + len(result.missing_ingredients)),
+            ),
+            -len(result.covered_ingredients),
+            # No limit ranks by overlap and simplicity, independent of optional
+            # costability. Numeric modes prefer lower cost after pantry relevance.
+            result.estimated_additional_cost if constraints.budget is not None else Decimal(0),
             len(result.missing_ingredients),
             normalize_name(result.name),
             result.id,

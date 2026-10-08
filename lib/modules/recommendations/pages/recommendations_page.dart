@@ -41,8 +41,10 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
     return AppScaffold(
       currentRoute: AppRoutes.recommendations,
       eyebrow: 'Step 03 / Meals',
-      title: 'Feasible meals',
-      subtitle: 'Here are meals you can make with your ingredients and budget.',
+      title: 'Meals for you',
+      subtitle: constraints.budget == null
+          ? 'Recipes matching your food restrictions, with pantry matches first.'
+          : 'Recipes with a complete missing-ingredient estimate within your budget.',
       children: [
         // Active parameters summary
         AppPanel(
@@ -61,7 +63,9 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                     ),
                     _ParamBadge(
                       icon: Icons.account_balance_wallet_outlined,
-                      label: constraints.budget == 0
+                      label: constraints.budget == null
+                          ? 'No spending limit'
+                          : constraints.budget == 0
                           ? 'NT\$0 budget (pantry only)'
                           : 'NT\$${constraints.budget} max spend',
                     ),
@@ -74,7 +78,8 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                     if (state.response != null)
                       _ParamBadge(
                         icon: Icons.restaurant_menu,
-                        label: '${state.response!.totalFeasible} feasible',
+                        label:
+                            '${state.response!.totalFeasible} ${constraints.budget == null ? 'matching recipes' : 'within budget'}',
                       ),
                   ],
                 ),
@@ -179,7 +184,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
               ),
               const SizedBox(height: 16),
               Text(
-                'Evaluating feasible recipes...',
+                'Finding matching recipes...',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 6),
@@ -277,7 +282,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
             ),
             const SizedBox(height: 12),
             Text(
-              'No recipes in the current catalog are feasible with your pantry items, budget, and dietary restrictions.',
+              'No recipes match this setup. A spending limit also requires complete missing-ingredient cost estimates. Try No limit to include recipes with unavailable costs.',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 16),

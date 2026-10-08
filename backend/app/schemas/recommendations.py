@@ -14,7 +14,7 @@ from app.schemas.recipes import RecipeSummary
 class IngredientRequirement(BaseModel):
     name: str
     quantity: Decimal | None
-    unit: Unit
+    unit: str
     source_measure: str | None = None
 
 
@@ -44,9 +44,11 @@ class PricingProvenance(BaseModel):
 
 
 class MissingIngredient(IngredientRequirement):
-    quantity: Decimal
-    estimated_cost: Decimal
-    pricing: PricingProvenance
+    estimated_cost: Decimal | None
+    pricing: PricingProvenance | None
+    cost_unavailable_reason: Literal["unknown_quantity", "unsupported_unit", "unpriced"] | None = (
+        None
+    )
 
 
 class Recommendation(RecipeSummary):
@@ -54,7 +56,8 @@ class Recommendation(RecipeSummary):
     tags: list[str]
     covered_ingredients: list[IngredientRequirement]
     missing_ingredients: list[MissingIngredient]
-    estimated_additional_cost: Decimal
+    # Null means an incomplete total, never zero or the sum of priced lines.
+    estimated_additional_cost: Decimal | None
 
 
 class RecommendationResponse(BaseModel):

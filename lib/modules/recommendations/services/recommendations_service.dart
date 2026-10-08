@@ -10,7 +10,7 @@ class RecommendationsService {
   final Dio _dio;
 
   Future<RecommendationResponse> getRecommendations({
-    required int budget,
+    required int? budget,
     required List<String> availableIngredients,
     List<String> excludedIngredients = const [],
     List<String> restrictions = const [],

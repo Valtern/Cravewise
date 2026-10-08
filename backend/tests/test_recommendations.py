@@ -49,6 +49,105 @@ def meal(items, *, name="Rice meal", id=1, tags=()):
     )
 
 
+@pytest.mark.parametrize("problem", ["quantity", "price", "unit"])
+def test_no_limit_preserves_unknown_cost_and_source_measure(problem):
+    item = requirement(price=None if problem == "price" else "12")
+    if problem == "quantity":
+        item.quantity, item.source_measure = None, "a handful"
+    if problem == "unit":
+        item.unit, item.source_measure = "cup", "1 cup"
+    recipe = meal([item])
+    assert evaluate_recipe(recipe, MealSearchConstraints(budget=1000)) is None
+    result = evaluate_recipe(recipe, MealSearchConstraints(budget=None))
+    assert result.estimated_additional_cost is None
+    missing = result.missing_ingredients[0]
+    assert missing.estimated_cost is None and missing.pricing is None
+    assert missing.source_measure == item.source_measure
+    assert (
+        missing.cost_unavailable_reason
+        == {"quantity": "unknown_quantity", "price": "unpriced", "unit": "unsupported_unit"}[
+            problem
+        ]
+    )
+
+
+def test_unknown_cost_total_is_not_a_partial_sum_or_zero():
+    recipe = meal([requirement(), requirement("egg", price=None)])
+    result = evaluate_recipe(recipe, MealSearchConstraints(budget=None))
+    assert result.estimated_additional_cost is None
+    assert [i.estimated_cost for i in result.missing_ingredients] == [None, Decimal(24)]
+    assert evaluate_recipe(recipe, MealSearchConstraints(budget=1000)) is None
+
+
+def test_no_limit_restrictions_exclusions_and_invalid_amounts_stay_hard():
+    item = requirement(quantity="0", price=None)
+    assert evaluate_recipe(meal([item]), MealSearchConstraints(budget=None)) is None
+    item.quantity = None
+    item.source_measure = "to taste"
+    recipe = meal([item], tags=["contains-egg"])
+    assert evaluate_recipe(recipe, MealSearchConstraints(budget=None, restrictions=["egg"])) is None
+    assert (
+        evaluate_recipe(recipe, MealSearchConstraints(budget=None, restrictions=["vegan"])) is None
+    )
+    assert (
+        evaluate_recipe(recipe, MealSearchConstraints(budget=None, excluded_ingredients=["rice"]))
+        is None
+    )
+    assert evaluate_recipe(recipe, MealSearchConstraints(budget=0, available_ingredients=["rice"]))
+    assert evaluate_recipe(recipe, MealSearchConstraints(budget=0)) is None
+
+
+@pytest.mark.parametrize("budget", [None, 1000])
+def test_pantry_coverage_ranks_first_with_stable_ties(budget):
+    candidates = [
+        meal([requirement("egg", price="1")], name="A cheap meal", id=1),
+        meal([requirement(), requirement("egg")], name="Uses rice", id=2),
+        meal([requirement()], name="Rice only", id=3),
+    ]
+    constraints = MealSearchConstraints(budget=budget, available_ingredients=["rice"])
+    result = recommend_from_candidates(candidates, constraints)
+    assert [r.id for r in result.recommendations] == [3, 2, 1]
+    assert recommend_from_candidates(reversed(candidates), constraints) == result
+
+
+def test_empty_pantry_no_limit_returns_unpriced_recipes_deterministically():
+    candidates = [
+        meal([requirement(price=None)], name="B", id=2),
+        meal([requirement(price=None)], name="A", id=1),
+    ]
+    result = recommend_from_candidates(candidates, MealSearchConstraints(budget=None))
+    assert result.total_feasible == 2
+    assert [r.id for r in result.recommendations] == [1, 2]
+
+
+@pytest.mark.parametrize("budget", [None, 1000])
+def test_customer_evaluation_cannot_open_external_connections(seeded_engine, monkeypatch, budget):
+    import socket
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Customer evaluation attempted an external connection")
+
+    monkeypatch.setattr(socket.socket, "connect", forbidden)
+    with Session(seeded_engine) as session:
+        first = recommend_meals(session, MealSearchConstraints(budget=budget, limit=100))
+        assert first.total_feasible == 100
+        assert recommend_meals(session, MealSearchConstraints(budget=budget, limit=100)) == first
+
+
+def test_capability_audit_separates_multiple_blockers_using_same_evaluator():
+    from app.data.recommendation_audit import audit_candidates
+
+    item = requirement(price=None)
+    item.quantity, item.source_measure = None, "to taste"
+    recipes = [meal([item]), meal([requirement()], id=2)]
+    report = audit_candidates(recipes)
+    assert report["pantry_usable"] == 2
+    assert report["empty_pantry_cost_complete"] == 1
+    assert report["blocker_combinations"] == {"none": 1, "unknown_quantity+unpriced": 1}
+    assert report["setups"]["empty_no_limit"]["total"] == 2
+    assert report["setups"]["empty_1000"]["total"] == 1
+
+
 def test_instructions_preserve_whitespace_without_affecting_evaluation():
     recipe = meal([requirement()], tags=["vegetarian"])
     constraints = MealSearchConstraints(budget=100)

@@ -88,7 +88,7 @@ void main() {
         for (final page in [
           (AppRoutes.pantry, 'Your ingredients'),
           (AppRoutes.constraints, 'Set your preferences'),
-          (AppRoutes.recommendations, 'Feasible meals'),
+          (AppRoutes.recommendations, 'Meals for you'),
           (AppRoutes.settings, 'Settings'),
         ]) {
           navigator.pushNamed(page.$1);
