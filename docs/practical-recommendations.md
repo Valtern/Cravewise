@@ -161,3 +161,34 @@ Replays add no recipes/prices and change no estimates. Scoped price promotion us
 promotion to install this supplement. Development activation and final verification
 are recorded in the audit. Production remains untouched. Proceed to formal Phase 1
 evaluation with quantity censoring and fallback-quality strata, then semantic work.
+
+## Verified development result
+
+Implementation `10c9804` passed backend/Flutter CI and Android safety CI; Railway
+development API deployment `cc085adf-c07a-40b9-a58a-14d538f00581` succeeded.
+One guarded transaction on 8 October 2026 appended 34 recipes, 31 ingredients,
+seven category references and 28 fallback dimensions, and stored 1,172 estimates
+across 262 recipes. Ordered checksums preserved all old catalog records, 1,455
+prices, 1,192 daily references, 71,120 observations and 20,939 source rows, allowing
+only the documented operational quantity namespace in old imports. Replay added
+or changed nothing. A fresh read-only session confirmed all simulation counts.
+
+Hosted checks returned 300 unique recipes as 100/100/100/0 under one revision;
+all six budget/pantry modes replayed identically. Empty-pantry NT$1,000 returned
+86 explicitly approximate results; common-pantry NT$1,000 returned 104; zero
+spend remained 0/11. Exact line ceilings, total sums, ingredient exclusions and
+beef restrictions passed. Single hosted requests took 2.26–3.03 seconds after
+the first 7.41-second request; these include network/database time and are not
+Android frame measurements. The audit retains the individual measurements.
+
+Local verification passed 545 backend tests, Ruff/formatting, Flutter analyze,
+151 Flutter tests and 91 Android release-safety checks. PR #28 remains open and
+unmerged on `experimental`; the public release remains `0.5.4+15`. Production was
+not accessed or modified. The existing MOA worker failure is separate from this
+successful API deployment, and its schedule/command remain unchanged.
+
+The milestone is ready for user-approved merge and formal Phase 1 evaluation.
+Evaluate quantity censoring and evidence-quality strata explicitly: 214 recipes
+still lack complete empty-pantry costs, and final placeholder prices do not
+establish real checkout affordability. Additional Android device measurements
+remain useful, but no Android performance improvement is claimed.
