@@ -230,15 +230,24 @@ class _PrimaryShellState extends State<PrimaryShell>
 class _PrimaryObserver extends NavigatorObserver {
   _PrimaryObserver(this.onChanged);
   final ValueChanged<String> onChanged;
+
+  void _pageChanged(Route<dynamic>? route) {
+    // Dropdowns, menus and dialogs are PopupRoutes, even when named. Their
+    // lifecycle does not navigate away from the underlying content page.
+    if (route is PageRoute && route.settings.name != null) {
+      onChanged(route.settings.name!);
+    }
+  }
+
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) =>
-      onChanged(route.settings.name ?? AppRoutes.dashboard);
+      _pageChanged(route);
   @override
   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) =>
-      onChanged(previousRoute?.settings.name ?? AppRoutes.dashboard);
+      _pageChanged(previousRoute);
   @override
   void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) =>
-      onChanged(newRoute?.settings.name ?? AppRoutes.dashboard);
+      _pageChanged(newRoute);
 }
 
 /// Wait beyond a normal control's slop: sliders and vertical lists win first.

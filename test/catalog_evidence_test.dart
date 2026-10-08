@@ -242,6 +242,11 @@ void main() {
         find.textContaining('not a directly observed price per egg'),
         findsOneWidget,
       );
+      await tester.scrollUntilVisible(
+        find.text('Credit: Wikibooks contributors'),
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Credit: Wikibooks contributors'), findsOneWidget);
       expect(
         find.text('Translated from German Wikibooks contributors.'),
@@ -251,7 +256,17 @@ void main() {
         find.text('License: Creative Commons Attribution-ShareAlike 4.0'),
         findsOneWidget,
       );
+      await tester.scrollUntilVisible(
+        find.text('Reviewed revision: 4587252'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Reviewed revision: 4587252'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.textContaining('Adapted for CraveWise:'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.textContaining('Adapted for CraveWise:'), findsOneWidget);
       expect(launched, isEmpty);
 
@@ -263,7 +278,18 @@ void main() {
         'CC BY-SA license',
       ]) {
         final link = find.widgetWithText(TextButton, label);
+        final scroll = tester.state<ScrollableState>(
+          find.byType(Scrollable).first,
+        );
+        scroll.position.jumpTo(0);
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          link,
+          100,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.ensureVisible(link);
+        await tester.pumpAndSettle();
         await tester.tap(link);
         await tester.pumpAndSettle();
       }

@@ -253,22 +253,26 @@ class _NavItem extends StatelessWidget {
     width: (MediaQuery.sizeOf(context).width / 4 - 12).clamp(60, 76),
     height: 52,
     decoration: BoxDecoration(
-      color: active ? AppPalette.gold : Colors.transparent,
-      borderRadius: BorderRadius.circular(5),
+      color: Colors.transparent,
+      border: Border.all(
+        color: active ? AppPalette.amber : Colors.transparent,
+        width: 1.2,
+      ),
+      borderRadius: BorderRadius.circular(7),
     ),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(icon, size: 23, color: AppPalette.charcoal),
+        Icon(icon, size: active ? 25 : 23, color: AppPalette.charcoal),
         const SizedBox(height: 3),
         Text(
           label,
           maxLines: 1,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 10,
             height: 1.1,
             color: AppPalette.charcoal,
-            fontWeight: FontWeight.w600,
+            fontWeight: active ? FontWeight.w800 : FontWeight.w500,
           ),
         ),
       ],

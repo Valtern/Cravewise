@@ -8,6 +8,15 @@ from app.data.seed_catalog import load_catalog
 from app.main import create_app
 
 
+def test_explicit_no_limit_is_deterministic_and_omission_remains_invalid(catalog_client):
+    payload = {"budget": None, "limit": 100}
+    first = catalog_client.post("/api/v1/recommendations", json=payload)
+    assert first.status_code == 200
+    assert first.json()["total_feasible"] == 100
+    assert catalog_client.post("/api/v1/recommendations", json=payload).json() == first.json()
+    assert catalog_client.post("/api/v1/recommendations", json={}).status_code == 422
+
+
 def test_valid_api_response_contains_partitioned_requirements_and_exact_cost(catalog_client):
     payload = {"budget": "100", "available_ingredients": ["rice", "egg", "onion"], "limit": 100}
     response = catalog_client.post("/api/v1/recommendations", json=payload)

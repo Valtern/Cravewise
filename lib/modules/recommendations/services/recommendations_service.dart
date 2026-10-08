@@ -10,11 +10,12 @@ class RecommendationsService {
   final Dio _dio;
 
   Future<RecommendationResponse> getRecommendations({
-    required int budget,
+    required int? budget,
     required List<String> availableIngredients,
     List<String> excludedIngredients = const [],
     List<String> restrictions = const [],
     int limit = 100,
+    int offset = 0,
   }) async {
     try {
       final response = await _dio.post<dynamic>(
@@ -26,6 +27,7 @@ class RecommendationsService {
           'excluded_ingredients': excludedIngredients,
           'restrictions': restrictions,
           'limit': limit,
+          'offset': offset,
         },
       );
 

@@ -74,6 +74,10 @@ REAL_CATALOG = json.loads(
     (Path(__file__).parent.parent / "real_catalog.json").read_text(encoding="utf-8")
 )
 CANONICAL.update({item["name"]: item for item in REAL_CATALOG["new_ingredients"]})
+DISCOVERY_CATALOG = json.loads(
+    (Path(__file__).parent.parent / "discovery_catalog.json").read_text(encoding="utf-8")
+)
+CANONICAL.update({item["name"]: item for item in DISCOVERY_CATALOG["new_ingredients"]})
 MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "onions": "onion",
     "carrots": "carrot",
@@ -107,6 +111,11 @@ MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "bananas": "banana",
     "apples": "apple",
     "peanuts": "peanut",
+    # 2026-10-08 source-label review: spelling/plural only, same edible form.
+    # No flour, dairy, grain-form or prepared-mixture substitutions approved.
+    "walnuts": "walnut",
+    "hazelnuts": "hazelnut",
+    "breadcrumbs": "bread crumbs",
     "prawns": "shrimp",
     "chilli": "chili",
     "chillies": "chili",
@@ -163,6 +172,13 @@ MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "sesame seed oil": "sesame oil",
     "leeks": "leek",
 }
+MEAL_ALIASES.update(
+    {
+        alias: name
+        for alias, name in DISCOVERY_CATALOG["reviewed_exact_aliases"].items()
+        if name in CANONICAL
+    }
+)
 
 TAICHUNG_PRODUCTS = {
     "胡蘿蔔": "carrot",

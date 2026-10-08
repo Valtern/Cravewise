@@ -20,6 +20,19 @@ void main() {
       expect(controller.state.budget, 0);
     });
 
+    test(
+      'No limit survives restriction edits and returns to a numeric limit',
+      () {
+        final controller = ConstraintsController();
+        controller.setNoLimit();
+        controller.toggleRestriction('egg');
+        expect(controller.state.budget, isNull);
+        expect(controller.state.restrictions, {'egg'});
+        controller.setBudget(300);
+        expect(controller.state.budget, 300);
+      },
+    );
+
     test('toggles canonical restrictions and formats friendly labels', () {
       final controller = ConstraintsController();
       controller.toggleRestriction('vegetarian');
@@ -56,11 +69,15 @@ void main() {
         expect(find.text('NT\$100'), findsWidgets);
         expect(find.byType(DropdownButtonFormField<String>), findsOneWidget);
 
+        await tester.tap(find.text('No limit'));
+        await tester.pumpAndSettle();
+        expect(find.text('Spending does not filter recipes'), findsOneWidget);
+
         // Tap preset NT$0 (Pantry only)
         await tester.tap(find.text('NT\$0'));
         await tester.pumpAndSettle();
 
-        expect(find.byKey(const ValueKey<int>(0)), findsOneWidget);
+        expect(find.byKey(const ValueKey<int?>(0)), findsOneWidget);
         expect(
           find.text('pantry only (zero additional spend)'),
           findsOneWidget,

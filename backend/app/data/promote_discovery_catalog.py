@@ -1,0 +1,84 @@
+"""Append the pinned reviewed discovery bundle to development; no prices or existing edits."""
+
+import argparse
+import json
+from pathlib import Path
+
+from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from app.core.config import get_settings
+from app.core.database import engine_for_url
+from app.data.ingestion.mappings import DISCOVERY_CATALOG
+from app.data.ingestion.storage import Promotion, promote, stage_batch
+from app.data.promote_reviewed_catalog import reviewed_selection
+from app.data.seed_catalog import check_development_target
+from app.models import ImportedRecipe, Ingredient
+
+
+def promote_discovery_catalog(session: Session, *, dry_run: bool = True) -> dict:
+    # Validate every hash, food identity, rights/restriction review and nullable
+    # quantity locally before any target mutation. No discovery runs on startup.
+    batch, selection = reviewed_selection(DISCOVERY_CATALOG["recipes"])
+    existing = {(r.source, r.external_id): r for r in session.scalars(select(ImportedRecipe))}
+    for data in batch.recipes:
+        row = existing.get((data["source"], data["external_id"]))
+        if row and row.content_hash != data["content_hash"]:
+            raise ValueError("Existing import differs from pinned discovery revision")
+        if row and row.recipe_id and not row.recipe.is_active:
+            raise ValueError("Existing recipe is inactive; separate re-curation required")
+    promote(
+        session,
+        Promotion(recipes=[r for r in selection.recipes if (r.source, r.external_id) in existing]),
+    )
+    ingredients = {i.normalized_name for i in session.scalars(select(Ingredient))}
+    used = {i["canonical"] for r in batch.recipes for i in r["ingredients"]}
+    result = {
+        "policy": DISCOVERY_CATALOG["policy"],
+        "dry_run": dry_run,
+        "recipes_added": sum(
+            not (row := existing.get((r.source, r.external_id))) or not row.recipe_id
+            for r in selection.recipes
+        ),
+        "ingredients_added": len(used - ingredients),
+        "prices_added": 0,
+        "existing_recipes_changed": 0,
+    }
+    if not dry_run:
+        stage_batch(session, batch, dry_run=False)
+        session.flush()
+        promote(session, selection, dry_run=False)
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--expected-host")
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    engine = None
+    try:
+        url = get_settings().sqlalchemy_database_url
+        if not url:
+            raise ValueError("Configure the existing development database")
+        check_development_target(url, args.expected_host)
+        engine = engine_for_url(url)
+        with Session(engine) as session, session.begin():
+            result = promote_discovery_catalog(session, dry_run=not args.write)
+        output = json.dumps(result, indent=2)
+        if args.report:
+            args.report.write_text(output + "\n", encoding="utf-8")
+        print(output)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"Discovery activation failed: {error}\n")
+    except SQLAlchemyError:
+        parser.exit(1, "Discovery activation failed: database operation rolled back\n")
+    finally:
+        if engine:
+            engine.dispose()
+
+
+if __name__ == "__main__":
+    main()

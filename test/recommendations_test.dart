@@ -16,6 +16,25 @@ import 'test_helpers.dart';
 
 void main() {
   group('RecommendationResponse models', () {
+    test('unknown total and authored missing measure never become free', () {
+      final meal = MealRecommendation.fromJson({
+        'estimated_additional_cost': null,
+        'missing_ingredients': [
+          {
+            'name': 'butter',
+            'quantity': null,
+            'unit': 'g',
+            'source_measure': 'a knob',
+            'estimated_cost': null,
+            'pricing': null,
+          },
+        ],
+      });
+      expect(meal.additionalCostValue, isNull);
+      expect(meal.formattedCost, 'Cost unavailable');
+      expect(meal.missingIngredients.single.formattedCost, 'Cost unavailable');
+      expect(meal.missingIngredients.single.amountLabel, 'a knob');
+    });
     test('whole TWD removes zero cents and preserves backend line sums', () {
       final response = RecommendationResponse.fromJson({
         'currency': 'TWD',
@@ -41,7 +60,7 @@ void main() {
       expect(
         meal.missingIngredients.fold<double>(
           0,
-          (sum, i) => sum + double.parse(i.estimatedCost),
+          (sum, i) => sum + double.parse(i.estimatedCost!),
         ),
         meal.additionalCostValue,
       );
@@ -209,9 +228,9 @@ void main() {
       await tester.pump();
       await tester.pumpAndSettle();
 
-      expect(find.text('Feasible meals'), findsOneWidget);
+      expect(find.text('Meals for you'), findsOneWidget);
       expect(find.text('Rice egg congee'), findsOneWidget);
-      expect(find.text('1 feasible'), findsOneWidget);
+      expect(find.text('1 within budget'), findsOneWidget);
       expect(find.text('NT\$1.44 estimated additional'), findsOneWidget);
       expect(find.text('35 min'), findsOneWidget);
     });

@@ -9,6 +9,14 @@ PATH = "/api/v1/auth/preferences"
 DEFAULT = {"pantry": [], "budget": 100, "restrictions": []}
 
 
+def test_no_limit_preferences_round_trip_and_numeric_preferences_still_work(catalog_client):
+    _, headers = account(catalog_client)
+    for budget in [300, None, 0, 1000]:
+        desired = {**DEFAULT, "budget": budget}
+        assert catalog_client.put(PATH, headers=headers, json=desired).status_code == 200
+        assert catalog_client.get(PATH, headers=headers).json() == desired
+
+
 def account(client):
     response = client.post(
         "/api/v1/auth/register",

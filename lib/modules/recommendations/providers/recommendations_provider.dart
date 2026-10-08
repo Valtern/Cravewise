@@ -22,6 +22,7 @@ class RecommendationsState {
     this.rateLimitedUntil,
     this.remainingCooldownSeconds = 0,
     this.isStale = false,
+    this.pageOffset = 0,
   });
 
   final RecommendationStatus status;
@@ -31,6 +32,7 @@ class RecommendationsState {
   final DateTime? rateLimitedUntil;
   final int remainingCooldownSeconds;
   final bool isStale;
+  final int pageOffset;
 
   bool get isLoading => status == RecommendationStatus.loading;
   bool get isSuccess => status == RecommendationStatus.success;
@@ -47,6 +49,7 @@ class RecommendationsState {
     DateTime? rateLimitedUntil,
     int? remainingCooldownSeconds,
     bool? isStale,
+    int? pageOffset,
     bool clearError = false,
     bool clearRateLimit = false,
   }) {
@@ -64,6 +67,7 @@ class RecommendationsState {
           ? 0
           : (remainingCooldownSeconds ?? this.remainingCooldownSeconds),
       isStale: isStale ?? this.isStale,
+      pageOffset: pageOffset ?? this.pageOffset,
     );
   }
 }
@@ -115,7 +119,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     ]);
   }
 
-  void _show(RecommendationResponse response, String key) {
+  void _show(RecommendationResponse response, String key, int offset) {
     _responseKey = key;
     final stale = key != _requestKey();
     // A repeated hit on the already displayed response needs no UI rebuild.
@@ -129,6 +133,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
       status: RecommendationStatus.success,
       response: response,
       isStale: stale,
+      pageOffset: offset,
       clearError: true,
     );
   }
@@ -140,18 +145,22 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     super.dispose();
   }
 
-  Future<void> fetchRecommendations({bool force = false}) async {
+  Future<void> fetchRecommendations({
+    bool force = false,
+    int offset = 0,
+  }) async {
     // Prevent duplicate calls if already loading
     if (state.isLoading) return;
 
     final pantrySnapshot = _ref.read(pantryProvider);
     final constraints = _ref.read(constraintsProvider);
     final key = _requestKey();
-    final cached = _cache.remove(key);
+    final cacheKey = '$key:$offset';
+    final cached = _cache.remove(cacheKey);
     if (cached != null && _now().isBefore(cached.expires)) {
-      _cache[key] = cached;
+      _cache[cacheKey] = cached;
       if (!force) {
-        _show(cached.response, key);
+        _show(cached.response, key, offset);
         return;
       }
     }
@@ -184,11 +193,12 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         availableIngredients: pantrySnapshot.toList(growable: false),
         restrictions: constraints.restrictions.toList(),
         limit: _limit,
+        offset: offset,
       );
 
       if (!mounted) return;
-      _cache.remove(key);
-      _cache[key] = (
+      _cache.remove(cacheKey);
+      _cache[cacheKey] = (
         response: response,
         expires: _now().add(const Duration(minutes: 5)),
       );
@@ -196,7 +206,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         _cache.remove(_cache.keys.first);
       }
       // A late result remains labelled stale against the current inputs.
-      _show(response, key);
+      _show(response, key, offset);
     } on ApiRateLimitException catch (e) {
       if (!mounted) return;
       final waitSec = e.retryAfterSeconds ?? 60;

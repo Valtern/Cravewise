@@ -88,6 +88,49 @@ double _translation(WidgetTester tester, String route) => tester
     .dx;
 
 void main() {
+  testWidgets(
+    'restriction popup retains Your Needs before, during and after use',
+    (tester) async {
+      final container = await _mount(tester, route: AppRoutes.constraints);
+      int selected() => tester
+          .widget<NavigationBar>(find.byType(NavigationBar))
+          .selectedIndex;
+      final dropdown = find.byType(DropdownButtonFormField<String>);
+      expect(selected(), 2);
+      await tester.ensureVisible(dropdown);
+      await tester.tap(dropdown);
+      await tester.pumpAndSettle();
+      expect(selected(), 2);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      expect(selected(), 2);
+      await tester.tap(dropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Egg-free').last);
+      await tester.pumpAndSettle();
+      expect(container.read(constraintsProvider).restrictions, contains('egg'));
+      expect(selected(), 2);
+
+      // Even a named transient route cannot impersonate a primary page.
+      final context = tester.element(
+        find.byType(DropdownButtonFormField<String>),
+      );
+      unawaited(
+        showDialog<void>(
+          context: context,
+          useRootNavigator: false,
+          routeSettings: const RouteSettings(name: AppRoutes.dashboard),
+          builder: (_) => const AlertDialog(content: Text('Transient dialog')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(selected(), 2);
+      Navigator.of(context).pop();
+      await tester.pumpAndSettle();
+      expect(selected(), 2);
+    },
+  );
+
   for (final register in [false, true]) {
     testWidgets(
       '${register ? 'signup' : 'login'} enters the farm without waiting for motion',
@@ -254,7 +297,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 45));
       expect(_translation(tester, AppRoutes.recommendations), greaterThan(0));
       await tester.pumpAndSettle();
-      expect(find.text('Feasible meals'), findsOneWidget);
+      expect(find.text('Meals for you'), findsOneWidget);
       expectBlendedNavigation();
       expect(tester.takeException(), isNull);
       expect(tester.binding.hasScheduledFrame, isFalse);
@@ -333,7 +376,7 @@ void main() {
     );
     await _tab(tester, 3);
     await tester.pump();
-    expect(find.text('Feasible meals'), findsOneWidget);
+    expect(find.text('Meals for you'), findsOneWidget);
     final background = tester.widget<GrainBackground>(
       find.byType(GrainBackground),
     );

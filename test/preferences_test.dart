@@ -76,6 +76,23 @@ Future<ProviderContainer> start(PreferenceServer server) async {
 
 void main() {
   test(
+    'explicit null budget restores, persists, and reaches recommendations',
+    () async {
+      final server = PreferenceServer();
+      server.stored[1]!['budget'] = null;
+      final container = await start(server);
+      expect(container.read(constraintsProvider).budget, isNull);
+      container.read(constraintsProvider.notifier).toggleRestriction('egg');
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+      expect(server.stored[1]!['budget'], isNull);
+      await container
+          .read(recommendationsProvider.notifier)
+          .fetchRecommendations();
+      expect(server.recommendationPayload!.containsKey('budget'), isTrue);
+      expect(server.recommendationPayload!['budget'], isNull);
+    },
+  );
+  test(
     'restores pantry, budget and restrictions; meal request uses restored values',
     () async {
       final server = PreferenceServer();

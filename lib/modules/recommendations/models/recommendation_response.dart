@@ -67,12 +67,15 @@ class MealRecommendation {
   final List<RecipeMissingIngredientItem> missingIngredients;
 
   /// Backend-calculated whole-TWD additional cost; older cached cents are retained.
-  final String estimatedAdditionalCost;
+  final String? estimatedAdditionalCost;
 
-  double get additionalCostValue =>
-      double.tryParse(estimatedAdditionalCost) ?? 0.0;
+  double? get additionalCostValue => estimatedAdditionalCost == null
+      ? null
+      : double.tryParse(estimatedAdditionalCost!);
 
-  String get formattedCost => formatEstimatedTwd(estimatedAdditionalCost);
+  String get formattedCost => estimatedAdditionalCost == null
+      ? 'Cost unavailable'
+      : formatEstimatedTwd(estimatedAdditionalCost!);
 
   factory MealRecommendation.fromJson(Map<String, dynamic> json) {
     final covered = <RecipeIngredientItem>[];
@@ -101,7 +104,7 @@ class MealRecommendation {
     }
 
     dynamic rawCost = json['estimated_additional_cost'];
-    String costStr = '0.00';
+    String? costStr;
     if (rawCost is String) {
       costStr = rawCost;
     } else if (rawCost is num) {
@@ -164,24 +167,33 @@ class RecipeMissingIngredientItem {
     required this.unit,
     required this.estimatedCost,
     this.pricing,
+    this.sourceMeasure,
   });
 
   final String name;
   final String quantity;
   final String unit;
-  final String estimatedCost;
+  final String? estimatedCost;
   final PricingProvenance? pricing;
+  final String? sourceMeasure;
+  String get amountLabel => sourceMeasure?.isNotEmpty == true
+      ? sourceMeasure!
+      : quantity.isEmpty
+      ? 'Quantity unspecified'
+      : '$quantity $unit';
 
   String get displayName {
     if (name.isEmpty) return name;
     return name[0].toUpperCase() + name.substring(1);
   }
 
-  String get formattedCost => formatEstimatedTwd(estimatedCost);
+  String get formattedCost => estimatedCost == null
+      ? 'Cost unavailable'
+      : formatEstimatedTwd(estimatedCost!);
 
   factory RecipeMissingIngredientItem.fromJson(Map<String, dynamic> json) {
     dynamic cost = json['estimated_cost'];
-    String costStr = '0.00';
+    String? costStr;
     if (cost is String) {
       costStr = cost;
     } else if (cost is num) {
@@ -193,6 +205,7 @@ class RecipeMissingIngredientItem {
       quantity: json['quantity']?.toString() ?? '',
       unit: (json['unit'] as String?)?.trim() ?? '',
       estimatedCost: costStr,
+      sourceMeasure: json['source_measure'] as String?,
       pricing: json['pricing'] is Map<String, dynamic>
           ? PricingProvenance.fromJson(json['pricing'])
           : null,

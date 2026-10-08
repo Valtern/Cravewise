@@ -28,7 +28,9 @@ Restriction = Literal[
 class MealSearchConstraints(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    budget: Decimal = Field(ge=0, max_digits=10, decimal_places=2)
+    # Explicit null means No limit; omission remains invalid. Zero retains the
+    # existing zero additional spend semantics.
+    budget: Decimal | None = Field(ge=0, max_digits=10, decimal_places=2)
     currency: Literal["TWD"] = "TWD"
     available_ingredients: list[IngredientName] = Field(
         default_factory=list, max_length=INGREDIENT_ENTRY_LIMIT
@@ -40,6 +42,7 @@ class MealSearchConstraints(BaseModel):
         default_factory=list, max_length=RESTRICTION_ENTRY_LIMIT
     )
     limit: int = Field(default=20, ge=1, le=100, strict=True)
+    offset: int = Field(default=0, ge=0, le=100000, strict=True)
 
     @field_validator("currency", mode="before")
     @classmethod

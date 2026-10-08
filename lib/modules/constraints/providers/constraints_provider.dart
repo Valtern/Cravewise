@@ -46,6 +46,8 @@ class ConstraintsController extends StateNotifier<MealConstraints> {
     state = state.copyWith(budget: budget.clamp(0, 1000));
   }
 
+  void setNoLimit() => state = state.copyWith(noLimit: true);
+
   void toggleRestriction(String canonicalKey) {
     final next = {...state.restrictions};
     if (!next.add(canonicalKey)) {

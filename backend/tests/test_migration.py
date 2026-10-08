@@ -12,6 +12,46 @@ from app.data.seed_catalog import load_catalog
 from app.models.accounts import Customer, CustomerSession
 
 
+def test_nullable_budget_migration_preserves_values_and_guards_downgrade(tmp_path, monkeypatch):
+    backend_dir = Path(__file__).resolve().parents[1]
+    url = f"sqlite+pysqlite:///{(tmp_path / 'no-limit.db').as_posix()}"
+    monkeypatch.setenv("DATABASE_URL", url)
+    get_settings.cache_clear()
+    config = Config(str(backend_dir / "alembic.ini"))
+    engine = create_engine(url)
+    try:
+        command.upgrade(config, "0006_reviewed_real_catalog")
+        with engine.begin() as connection:
+            connection.execute(
+                text(
+                    "INSERT INTO customers (id, name, email, password_hash) "
+                    "VALUES (1, 'Fixture', 'fixture@example.com', 'test-only')"
+                )
+            )
+            connection.execute(
+                text(
+                    "INSERT INTO customer_preferences (customer_id, pantry, budget, restrictions) "
+                    "VALUES (1, '[]', 300, '[]')"
+                )
+            )
+        command.upgrade(config, "head")
+        command.check(config)
+        with engine.begin() as connection:
+            assert connection.scalar(text("SELECT budget FROM customer_preferences")) == 300
+            connection.execute(text("UPDATE customer_preferences SET budget = NULL"))
+        with pytest.raises(ValueError, match="Resolve No limit"):
+            command.downgrade(config, "0006_reviewed_real_catalog")
+        with engine.begin() as connection:
+            assert connection.scalar(text("SELECT budget FROM customer_preferences")) is None
+            connection.execute(text("UPDATE customer_preferences SET budget = 0"))
+        command.downgrade(config, "0006_reviewed_real_catalog")
+        with engine.connect() as connection:
+            assert connection.scalar(text("SELECT budget FROM customer_preferences")) == 0
+    finally:
+        engine.dispose()
+        get_settings.cache_clear()
+
+
 def seed_legacy_catalog(session):
     """Insert the fixture into the schema under test, without today's ORM columns."""
     metadata = MetaData()

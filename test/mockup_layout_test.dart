@@ -82,13 +82,17 @@ void main() {
         final active = tester.widget<AnimatedContainer>(
           find.byKey(const ValueKey('nav_Home_true')),
         );
-        expect((active.decoration as BoxDecoration).color, AppPalette.gold);
+        expect((active.decoration as BoxDecoration).color, Colors.transparent);
+        expect(
+          ((active.decoration as BoxDecoration).border! as Border).top.color,
+          AppPalette.amber,
+        );
         expect(active.constraints!.minHeight, 52);
         final navigator = Navigator.of(tester.element(find.text('My pantry')));
         for (final page in [
           (AppRoutes.pantry, 'Your ingredients'),
           (AppRoutes.constraints, 'Set your preferences'),
-          (AppRoutes.recommendations, 'Feasible meals'),
+          (AppRoutes.recommendations, 'Meals for you'),
           (AppRoutes.settings, 'Settings'),
         ]) {
           navigator.pushNamed(page.$1);

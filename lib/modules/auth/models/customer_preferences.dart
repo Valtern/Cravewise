@@ -19,9 +19,8 @@ class CustomerPreferences {
     if (pantry is! List ||
         pantry.length > 200 ||
         pantry.any((e) => e is! String || !canonicalNames.contains(e)) ||
-        budget is! int ||
-        budget < 0 ||
-        budget > 1000 ||
+        !json.containsKey('budget') ||
+        (budget != null && (budget is! int || budget < 0 || budget > 1000)) ||
         restrictions is! List ||
         restrictions.length > 20 ||
         restrictions.any(
@@ -32,7 +31,7 @@ class CustomerPreferences {
     return CustomerPreferences(
       pantry: Set.unmodifiable(pantry.cast<String>()),
       constraints: MealConstraints(
-        budget: budget,
+        budget: budget as int?,
         restrictions: Set.unmodifiable(restrictions.cast<String>()),
       ),
     );
