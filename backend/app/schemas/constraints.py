@@ -42,6 +42,7 @@ class MealSearchConstraints(BaseModel):
         default_factory=list, max_length=RESTRICTION_ENTRY_LIMIT
     )
     limit: int = Field(default=20, ge=1, le=100, strict=True)
+    offset: int = Field(default=0, ge=0, le=100000, strict=True)
 
     @field_validator("currency", mode="before")
     @classmethod

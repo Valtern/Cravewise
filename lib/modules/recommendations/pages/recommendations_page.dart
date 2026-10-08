@@ -274,7 +274,9 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'No matching meals found',
+                    state.pageOffset > 0
+                        ? 'This recipe page is empty'
+                        : 'No matching meals found',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
@@ -282,10 +284,21 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
             ),
             const SizedBox(height: 12),
             Text(
-              'No recipes match this setup. A spending limit also requires complete missing-ingredient cost estimates. Try No limit to include recipes with unavailable costs.',
+              state.pageOffset > 0
+                  ? 'The catalog may have changed. Return to the first recipes to browse the current results.'
+                  : 'No recipes match this setup. A spending limit also requires complete missing-ingredient cost estimates. Try No limit to include recipes with unavailable costs.',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 16),
+            if (state.pageOffset > 0)
+              OutlinedButton(
+                onPressed: state.isLoading || state.isRateLimited
+                    ? null
+                    : () => ref
+                          .read(recommendationsProvider.notifier)
+                          .fetchRecommendations(force: true),
+                child: const Text('First recipes'),
+              ),
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
@@ -346,9 +359,46 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
           meals: meals,
         ),
         const SizedBox(height: 16),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 12,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            OutlinedButton.icon(
+              onPressed:
+                  state.pageOffset == 0 ||
+                      state.isLoading ||
+                      state.isStale ||
+                      state.isRateLimited
+                  ? null
+                  : () => ref
+                        .read(recommendationsProvider.notifier)
+                        .fetchRecommendations(offset: state.pageOffset - 100),
+              icon: const Icon(Icons.chevron_left),
+              label: const Text('Previous recipes'),
+            ),
+            Text(
+              'Recipes ${state.pageOffset + 1}–${state.pageOffset + meals.length} of ${response.totalFeasible}',
+            ),
+            OutlinedButton.icon(
+              onPressed:
+                  state.pageOffset + meals.length >= response.totalFeasible ||
+                      state.isLoading ||
+                      state.isStale ||
+                      state.isRateLimited
+                  ? null
+                  : () => ref
+                        .read(recommendationsProvider.notifier)
+                        .fetchRecommendations(offset: state.pageOffset + 100),
+              icon: const Icon(Icons.chevron_right),
+              label: const Text('Next recipes'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
         Center(
           child: Text(
-            'Costs are synthetic development estimates proportional to ingredient consumption in TWD.',
+            'Costs estimate ingredient portions in TWD. Each priced ingredient shows its evidence; unavailable costs stay unknown.',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: 12,

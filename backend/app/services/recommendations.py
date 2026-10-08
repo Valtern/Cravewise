@@ -240,7 +240,8 @@ def recommend_from_candidates(
         )
     )
     return RecommendationResponse(
-        total_feasible=len(feasible), recommendations=feasible[: constraints.limit]
+        total_feasible=len(feasible),
+        recommendations=feasible[constraints.offset : constraints.offset + constraints.limit],
     )
 
 
