@@ -103,6 +103,39 @@ audit uses an explicit read-only transaction. CI uses authored deterministic
 fixtures, never live source data. Run backend pytest/Ruff, Flutter analyze/tests
 and scripts/test-android-release.ps1 before deployment.
 
+## Development verification
+
+Implementation 2ce276e follows starting commit 9ebe8d7 (merged PR 25). PR 26
+contains this milestone. Public release remains 0.5.3+14; no manual release or
+source version bump occurred. Development migration 0007 was applied only after
+the migration was committed and pushed. Its pre/post checks preserve recipe,
+ingredient, price, observation and daily-reference counts; numeric preferences
+retain their values. No recipe or price activation occurred.
+
+Railway development API deployment 07041514-336c-4b9b-96ee-d863df635ef1 passed
+build, normal pre-deploy migration and health checks. It follows experimental,
+with Wait for CI still enabled and the existing 2-vCPU/1-GB limits. Production
+was not changed. Hosted health reports ok. Repeated stateless requests reproduce
+empty-pantry No limit / NT$1,000 / zero counts of 212 / 8 / 0, and common-pantry
+No limit / NT$100 / zero counts of 212 / 18 / 10. Explicit egg exclusion yields
+110 recipes. Every returned known line passes the exact whole-TWD ceiling and
+sum checks; unknown lines and incomplete totals remain null. The API returns
+at most 100 rows while total_feasible reports the complete candidate count.
+
+The final implementation passes 508 backend tests, Ruff and formatting,
+145 Flutter tests, Flutter analyze and 91 Android release safety checks.
+Implementation CI run 37710975010 and release safety run 37710975023 pass.
+Socket-blocked tests exercise both modes without customer external HTTP.
+The navigation regression first reproduced the failure, then passed with the
+observer fix. Frozen source replay is byte-identical; the final code review
+found no additional blocking implementation issue.
+
+The requested Word development history has one appended entry. Original body
+XML and section properties are unchanged; all 41 historical pages are pixel-identical
+to a fresh baseline, and the two appended pages pass visual review. PR 26 remains open while the pre-existing worker
+failure below is unresolved, despite the user's permission to merge after
+verification. No branch was created, switched, deleted or rebased.
+
 ## Existing worker failure
 
 The 2026-10-07 22:34 Taipei cron execution 9de079ae-96fc-4288-aa1d-a74954c87d3d
