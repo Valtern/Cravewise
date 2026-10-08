@@ -23,6 +23,16 @@ class Settings(BaseSettings):
     refresh_token_days: int = Field(default=30, ge=1, le=90)
     rate_limit_window_seconds: int = Field(default=60, gt=0)
     max_request_body_bytes: int = Field(default=65536, gt=0)
+    api_docs_enabled: bool = False
+    global_api_rate_limit: int = Field(default=600, gt=0)
+    global_recommendation_rate_limit: int = Field(default=120, gt=0)
+    global_auth_rate_limit: int = Field(default=30, gt=0)
+    max_concurrent_requests: int = Field(default=8, ge=1, le=32)
+    max_concurrent_recommendations: int = Field(default=2, ge=1, le=8)
+    max_concurrent_auth: int = Field(default=2, ge=1, le=4)
+    request_body_timeout_seconds: float = Field(default=10, gt=0, le=30)
+    login_account_rate_limit: int = Field(default=10, gt=0)
+    login_account_window_seconds: int = Field(default=900, gt=0)
     # Railway supplies this marker; only its public ingress is trusted for X-Real-IP.
     railway_environment_id: str | None = None
 

@@ -12,6 +12,27 @@ from app.models.accounts import Customer, CustomerSession
 from app.services.auth import passwords, token_hash
 
 PASSWORD = "a useful long passphrase"
+
+
+def test_login_sessions_are_bounded_and_oldest_tokens_revoked(auth_client):
+    first = register(auth_client)
+    sessions = []
+    for _ in range(6):
+        response = auth_client.post(
+            "/api/v1/auth/login",
+            json={
+                "email": "alex@example.com",
+                "password": PASSWORD,
+            },
+        )
+        assert response.status_code == 200
+        sessions.append(response.json())
+    with Session(auth_client.auth_engine) as db:
+        assert len(db.scalars(select(CustomerSession)).all()) == 5
+    assert auth_client.get("/api/v1/auth/me", headers=bearer(first)).status_code == 401
+    assert auth_client.get("/api/v1/auth/me", headers=bearer(sessions[-1])).status_code == 200
+
+
 ACCOUNT = {"name": "  Alex   Chen ", "email": " Alex@Example.COM ", "password": PASSWORD}
 
 

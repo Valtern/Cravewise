@@ -1,0 +1,3676 @@
+{
+  "policy": "recipe-quality-v1",
+  "reviewer": "Existing Codex AI assisted source review; engineering adjudication, not independent human gold labels. No model trained.",
+  "basis": "Pinned ingredient lists, cooking methods and names; rules flag structural/effort issues; source categories are advisory. Difficulty and equipment are heuristic, not guarantees.",
+  "decisions": [
+    {
+      "source": "wikibooks",
+      "external_id": "150880",
+      "content_hash": "971cf26b952d139fcc5e82a92ce9791d5e9befbd082b847568218955cd80706c",
+      "name": "Potatoes Anna",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "447822",
+      "content_hash": "9f49987364b61fc9645316fc7a280ff68d08e2732c03299a816c657a75bbf996",
+      "name": "Almond Meringue",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "414856",
+      "content_hash": "ec8d9872ee9ec61152fc9ce9f0daf0be9a1cc1669ca0852550a97435df5bc50c",
+      "name": "Corn Bread (Lombardy)",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "132291",
+      "content_hash": "09f3f45991f53a8ea7b240c65791a6e020249f3401198c3f4531d7d853d5b2b4",
+      "name": "Cream Cheese Mints",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "97479",
+      "content_hash": "1c4ddc0b7bfd503b02c79bb5cabed7aee1aca75b30fd2bdc752c54907663fb47",
+      "name": "Eggnog",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [
+        "mixer"
+      ],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "6973",
+      "content_hash": "7d0ca566dae6321e95d5e980042d2cadea4a7ddf3809810696a4e55de08f4ea0",
+      "name": "Gingerbread",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "28927",
+      "content_hash": "4f2dc46874099d69f24bca62dbf8e724efe0b2989c512c1aa6b478bb45d1167a",
+      "name": "Grandma's Pie Crust",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "447807",
+      "content_hash": "29f6bfa15132599255e12b62be14687d204b0402dd352316636114a4a13955f4",
+      "name": "Hazelnut Meringue",
+      "category": "dessert",
+      "difficulty": "intermediate",
+      "equipment": [
+        "oven",
+        "mixer"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "447808",
+      "content_hash": "6e239cea42df67be028552476c1d0c3d3c344655e6b676777279e538e538a7ed",
+      "name": "Italian Meringue",
+      "category": "component",
+      "difficulty": "advanced",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "195728",
+      "content_hash": "24d99df7cfb44ae288dee7f08278dae970b90f5154f164c04c73cf810d5f206f",
+      "name": "Kele Ka Halwa (Fried Bananas in Milk)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "102571",
+      "content_hash": "588bd8c1dece190085d92f4c4d548f70db1c19988876fc880b19c3920eeacb07",
+      "name": "Knoephla (Small Flour Dumplings)",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "110796",
+      "content_hash": "62ccb85327d9236fecf28979a36c39d8127f64dd5ed0220bc7891f34588a51e8",
+      "name": "Marinated Cucumbers and Onions",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "220520",
+      "content_hash": "9a40cd86b31887bb796a78d50094ce5123fc8296d7f6da05fb630b90c552f18b",
+      "name": "Simple Buttercream",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [
+        "mixer"
+      ],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "447824",
+      "content_hash": "08d7866a1f32312570382d48285ea74c0f98c0a8f9669a78db181ddd8bdb0234",
+      "name": "Swiss Meringue",
+      "category": "component",
+      "difficulty": "advanced",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "408629",
+      "content_hash": "f30643eff57084163211b517dd82a72804b05cc38eecae5fcc3713eb6c3c9d3f",
+      "name": "Sweet Potatoes Sautéed with Honey",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "462359",
+      "content_hash": "cd9356b918e9867889e62a08fcf31c7107f4d9c4ca361bb9d89e1fda1e264c1c",
+      "name": "Carrot Cake II",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "254805",
+      "content_hash": "164a7c44986793988895bf09b98e79ee6af5c13399fca4b158990d0159b81d72",
+      "name": "Flan Patissier",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "21780",
+      "content_hash": "7f683e356c32745fb0a2f0208b9f4c1769461644621542838e45869c903e083f",
+      "name": "Raisin Oatmeal Muffins",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "26545",
+      "content_hash": "f8b4987d12be5c35f2925f6aaff19a009a53ce824abce3c32a3e23968a0d6e41",
+      "name": "Sweet Cornbread",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven",
+        "blender"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "414627",
+      "content_hash": "a34121a900370790e27407284f3a7bd912d4b6541bb51422e49f5ddea84bc1f1",
+      "name": "Kesra (Algerian Semolina Flatbread)",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "30450",
+      "content_hash": "7222d2da1e819cf7eb87bc1b845527769446c42510c1d5b1b930f4b18370b22c",
+      "name": "Tangerine Jelly",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "95584",
+      "content_hash": "be82092fba87cf568bd7529aec58f2ffa6598bbef214a4c9caa30790324ce030",
+      "name": "Vanilla Ice Cream (Egg-Free)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "190948",
+      "content_hash": "e27f4713edbdeb7f80024ce567cc3a41aa829666d6204888bc9be025b6365645",
+      "name": "Hot Cross Bun",
+      "category": "dessert",
+      "difficulty": "intermediate",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "462079",
+      "content_hash": "ed9f3da55c1477bc8de7e2294e50b4283add9da7e8c23e86d0f9417fdbc0fd42",
+      "name": "Tabbouleh VI",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "7441",
+      "content_hash": "32890f9bbe87b9e98af4f1c0005cc4823dce4e604d7d971837c11cd30a525bff",
+      "name": "Kal Kals (Sweet Curled Fritters)",
+      "category": "dessert",
+      "difficulty": "intermediate",
+      "equipment": [
+        "deep_fryer_or_pot"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "452562",
+      "content_hash": "2d3ded8a0a12b1d9e528200b535b6f39c499db27008e9d7f84298ee7c2b82417",
+      "name": "Crêpes II",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "34828",
+      "content_hash": "ed7b936029bb6bf0267db54d60892680bb2e732d497445a17cfaebd77ced3d5f",
+      "name": "Peanut Butter Cookies",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "416516",
+      "content_hash": "bcaf815bd3d589703e6ec22052b9a90d534fa4ac2e0f5491e09c58d204d52c0d",
+      "name": "Russian-style Waffle Cake",
+      "category": "dessert",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "104342",
+      "content_hash": "bd7a2f793c24f7ccbc73d63dce058bb5e275b721394f232c8f0250d22ec29e15",
+      "name": "Easy Christmas Fruit Cake",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "39237",
+      "content_hash": "49c3b389ba4c2d002437100f6b15e83595dc551dbd90701bfdfaa31fc8fa7213",
+      "name": "Baked Oatmeal",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "62606",
+      "content_hash": "97cd3695e7eb61b2e05bb6012025e2a1658b175a57ca8674b13b43ad09d20a73",
+      "name": "Chunky Cran Apple Bran Muffins",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "199080",
+      "content_hash": "e0c16ec7655529a9a28a29cc99c85aaea33e8a76e3e3b9d6f8c510d065ce7e00",
+      "name": "Cucumber and Tomato Salad",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "293428",
+      "content_hash": "5cc5e1cd70efcc90e91ef54f69fb0e09ab6aea2db18da0be60b34403fef0a30e",
+      "name": "Coquitos (Coconut Macaroons)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "64884",
+      "content_hash": "53f583cc60f1f205a4a2ef247cf8a5a93a42e1c307e20017cf5e13dfd7f9da02",
+      "name": "Date Squares",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "198784",
+      "content_hash": "ce10400dab37046294b042406f2de929f8c37d4bbde819112e78cb608dc0173f",
+      "name": "Pineapple Fried Rice",
+      "category": "incomplete",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Source specifies hot cooked rice but the operational identity is uncooked rice; withheld pending explicit form re-curation."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "159968",
+      "content_hash": "4b7483aeef5a85b88571dd2b93ef2bff417a386244c25f1c9465c933663ab226",
+      "name": "Tortilla Española de Patatas",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "102054",
+      "content_hash": "82d32f57f73d1353ef07efda38d1e8a0e89f698573528c79ef71de153c7b8bff",
+      "name": "Sangría",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "62467",
+      "content_hash": "d3311a7b9b6dd9f0a6aa59030f5e402166e82d860417894f29261f214ce9e2e1",
+      "name": "Bran Muffins",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "217149",
+      "content_hash": "a97b04b7af8d9e2a879b569da3d1dd26d2e415cb6142f083246813bac38481b7",
+      "name": "Chocolate Chip Cookies II",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "221049",
+      "content_hash": "ad82167abd9fca3e27e4d883f8b5c46e2f64c95c7ebf3f78485e4646c0dad709",
+      "name": "Oat Milk (Homemade)",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "82747",
+      "content_hash": "2c280256f6a62540c51aa1cce1c587d1e3e5a042dc771276b12a50ab8630dc8f",
+      "name": "Black Pepper Syrup",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "125873",
+      "content_hash": "284ff03515af5da69125a5f40daf6853ac25663d8e30ee3c8abaffcd6b2264c1",
+      "name": "Charoset (Iraqi)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "72968",
+      "content_hash": "4155d310c6e843ff8b6875f9bc0457c8c3b40ef4c4d134dedc5f056dd4da5937",
+      "name": "Chocolate Sour-Cream Icing",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "92008",
+      "content_hash": "d07efb98e81f2fee30ba14f6ac0c00d4df1e0d2128df6254103c8f7121668e83",
+      "name": "Flapjacks (Traditional Scottish Recipe)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven",
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "139837",
+      "content_hash": "41f50e02d3ace1000634cb2f1e59a44cbaf20047d0cccc83a631e5c2478d6d66",
+      "name": "Microwaved Scrambled Egg",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "98431",
+      "content_hash": "259ba181890911014b007a1d0762c3754ac317b8da64a388570d7d32457e6d79",
+      "name": "Sauerkraut I",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "453112",
+      "content_hash": "32beb94ffa35f23d496d6a534b2e8b3803ff9b7158638192d1345450478d848e",
+      "name": "Sindhi Chickpea Confection",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "97954",
+      "content_hash": "89cbafe917408dda95e0708b71caef8ab7fac251c6ba6c189a94bcb8f33954cb",
+      "name": "Steamed Sweet Rice",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "416638",
+      "content_hash": "ec24e99793c57c40a95679d265a57b32de0f992a1eb68e62eaf9a6a900a0c41f",
+      "name": "Thin Waffles",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "446249",
+      "content_hash": "d370ed2173f85520f5f51b8555a4d37ff4ad1e35b16f13d2db675a449f82e236",
+      "name": "Tuwo Shinkafa (Nigerian Mashed Rice)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "18447",
+      "content_hash": "8c215c1244d69f2b8df031b0eec1807da308b9301ecf21aafb0d62f836eea327",
+      "name": "Ukrainian Cornmeal Stuffing (Nachynka)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "38126",
+      "content_hash": "797c8b242c55f9ba2cce62ae8c5a24d179da037314b474b68a80e57c406e7efb",
+      "name": "Zuppa alla Modenese",
+      "category": "incomplete",
+      "difficulty": "advanced",
+      "equipment": [
+        "pot_with_heatable_lid"
+      ],
+      "flags": [
+        "essential_ingredient_missing"
+      ],
+      "reason": "The method requires boiling stock but the ingredient list contains no stock identity or amount. Withheld pending source-completeness re-curation."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "136686",
+      "content_hash": "18cdaed2314d92d35b8c0ed13dd4e07de0c2c7b8716e9e21d8abdd723d9eac63",
+      "name": "Churri (Indian Yogurt Herb Sauce)",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "461727",
+      "content_hash": "9099e1725ce64ded8c3e3909b200b64ae81751dce907517bf23d219e604a2348",
+      "name": "Vegetarian Rassolnik",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "285226",
+      "content_hash": "538beda2da93b3711a4f5c936873b4a15d1bd1b1244a744ad9b1f9599fb0dbdf",
+      "name": "Double Pea Soup",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457471",
+      "content_hash": "e3813c8c309ef73d13bc697d9d639d9dee74ba772e1310f410545160238805f6",
+      "name": "Akarange (Rwandan Tomato Sauce)",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "33382",
+      "content_hash": "c3cbb969efda8b6ec8ac9a86298275d3c32e660ee09eb3f2c2701f97780af48f",
+      "name": "Cabbage Salad",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "452455",
+      "content_hash": "736b28755f34db50466512860719939a628212e8c50c61523e8e071ce233eb34",
+      "name": "Charoset (Ashkenazi)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457028",
+      "content_hash": "d6ba28128410143d00db79a6615056038f2dcba13ec05bdfd075c6b59c837acd",
+      "name": "Mock Hollandaise Sauce II",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "483798",
+      "content_hash": "596b100cca57fcbdefc562a4deb95752774bbaf8311ecee423d161eee36685a5",
+      "name": "Mukhbaza",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457523",
+      "content_hash": "3585eadb5ae5d42ba225d4e8ffaf5e83070b819188698c67f7559d8ad325385e",
+      "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "252223",
+      "content_hash": "605228a47f70bb8588d60a004fbd6933fa661510da872aa13eaa15144665a1e3",
+      "name": "Smoked Salmon Dip",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "386980",
+      "content_hash": "19d06f5ae20285543aea1a325fcdc5ac22e13d900bd554a51ee12a1125226152",
+      "name": "Jamaican Banana Fritters",
+      "category": "snack",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "218519",
+      "content_hash": "cf1a1469046f2bd78b3700ad39ed41ffdd4ec70c76c211c38803bf945454c1fb",
+      "name": "Carrot and Coriander Soup",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "112827",
+      "content_hash": "b5c1a67ea805af7eddfcdcf0eaa1c259a021fc691bb3131bfa34062f28d82161",
+      "name": "Almond Pancakes",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "222569",
+      "content_hash": "4c973c578221335b64b34ff841d150cd51db3e35648cb10a2291fd4cef4dc58a",
+      "name": "Champ (Irish Mashed Potato with Scallion)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "483127",
+      "content_hash": "fd4b52accdb5d69282d7b1dfdd827b08a35f4cf4d907c2a947c4103e58cf852e",
+      "name": "Nshima",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "443384",
+      "content_hash": "36265b86a051ed0fbe600bd00b79996f3eabf5d1a4ac772d7ae198daf33fcd9b",
+      "name": "Scrambled Eggs with Vegetables",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "22130",
+      "content_hash": "0634cb9473abe13af26e03c0557b155996a8f33cf14898a189f63491b599d7c7",
+      "name": "Steamed Basmati Rice",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "124611",
+      "content_hash": "bbffc26815cf1cfc38ce0f7029c5a2a3b508886a531c014d7353905db352989b",
+      "name": "Boiled Yellow Split Peas",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "477071",
+      "content_hash": "6961d03d3afc38882770123a52d693f8c26fdc36c60f194b8a1d85a179fc1479",
+      "name": "Chilli Oil",
+      "category": "component",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "462362",
+      "content_hash": "466c1e6ea8805d99506084665abecd8cf2a69c9164dcd0fda2da2d8985dd593b",
+      "name": "Chocolate Chip Pancakes II",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "285181",
+      "content_hash": "dce3c6307401503f2313cb5cfb63a38cef32ec0e78550ddda4245115df0e7687",
+      "name": "Cucumber Bits in Yogurt",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "293425",
+      "content_hash": "d6341368c81d96b68159a01983ff091935166daba16da12f9f2b92926118087a",
+      "name": "Ensalada Rusa (Uruguayan Potato Salad)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "12294",
+      "content_hash": "0528894b7db90b36d55f26b7e391093114b34bf754ed98fa16540934f1446423",
+      "name": "Garlic, Tomato and Cheddar Sandwich",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "98340",
+      "content_hash": "7c4317345d30e9a3114a641b7035ebdbf825548fb851c7fbe09bc4fa14d9878b",
+      "name": "Hazelnut Torte",
+      "category": "dessert",
+      "difficulty": "intermediate",
+      "equipment": [
+        "oven",
+        "mixer"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "185742",
+      "content_hash": "8cac8d55bb0db33b212d2e344f88d406f725786e4815714529fe53f018d18ce6",
+      "name": "Hot Chocolate",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "461277",
+      "content_hash": "3c45a0538965ee8edf2b8665ee6ef5bace50d392c197593838fa6820557db6fd",
+      "name": "Passover Hazelnut Loaf Cake",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "149410",
+      "content_hash": "7eb9f49d36b63599587ff590f0d05b9a4df6a3d129eb93ab2c274a6b37865ab4",
+      "name": "Steamed Rice",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "7261",
+      "content_hash": "90e7484310bcda36216dc342b3a8ed4b4399f4b87fb0c12df7257b5f569209eb",
+      "name": "Tomato Salad",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "62625",
+      "content_hash": "0680a856fc10d18fbe573606bca07835e4f5144a09d062d1c66e582e7180d4dd",
+      "name": "Apple Streusel Muffins",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "43097",
+      "content_hash": "a457d6fdc8a98e5f27298a4515b6d1be7a8a45bdbe99c1567b8729ac3da49a70",
+      "name": "Hollandaise Sauce",
+      "category": "component",
+      "difficulty": "advanced",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "85599",
+      "content_hash": "07c8cae5f150c1543e5cb3a0ba51889efc8f54712606edd74bb8fd8449191968",
+      "name": "Lemon Custard Pastry Cups (Pastel de Nada)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "381542",
+      "content_hash": "f6aaf8a2e68b7690db3bfc1ce669f7a52654edeba86e85f090ce746b272dc253",
+      "name": "Zippuli (Italian Potato Cheese Fritters)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "77526",
+      "content_hash": "666937420054c062938540103643d89eeac3dcd7bcdca62819ee9ecf6c0202da",
+      "name": "Kuddi (Spiced Yogurt Sauce)",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "98250",
+      "content_hash": "984f4bcd90daa5ac2fe9c4f632d852e85c5b8b45dda42441bc8a01c493b55ece",
+      "name": "Polish Cauliflower with Breadcrumbs",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "23259",
+      "content_hash": "3e2daa06abd76073a184067e368e3125c2a7bfbbe3a345a595e1b6ad2d10c1fb",
+      "name": "Egg Butter",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456095",
+      "content_hash": "4d369d580ac03bef0b096e8f3a9880330fe447e50a261b7806fd5d3c086ff66c",
+      "name": "Fried Eggs (Olive Oil-basted)",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456109",
+      "content_hash": "6db48a7c3f7850edb9b4480060fb7ead76839e4ed28d09b2e89310f255f310a3",
+      "name": "Homemade Ketchup",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "110051",
+      "content_hash": "fff9b9b1fbf546e33f26c7deebab71e4c948ab67e44c560db4a8023d714ce633",
+      "name": "Lemon Icing",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "199870",
+      "content_hash": "d4e3bb526969a36d74880ad230dff34a7f046e004034f39cde87aa229d1b8a91",
+      "name": "Maple Cumin Glazed Grilled Bananas",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "grill"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "53434",
+      "content_hash": "414f1a0b0e52ffbc8525dd00afed38caa401f43c9d04b5a78d076b2ee5a5e34d",
+      "name": "Rice Bubble Cake",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "39287",
+      "content_hash": "9fc4ee7bc9d198270c7d38e9c66365af4ba47fb47fa6241f398280083ab4493c",
+      "name": "Rice with Tofu and Nuts",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "211228",
+      "content_hash": "caa31520e11ea75353f713bca4bcaa54a2d0b73a91710865363dca70f500c924",
+      "name": "Scribbled Eggs",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "168575",
+      "content_hash": "3fe2dbb2d90c012ab5c4ae5da61d4515f5a887cbb40616bb6f309b2e0d0a98b0",
+      "name": "Smoked Salmon Ravioli Filling",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "128463",
+      "content_hash": "1f1a0a6065b3338df79171e08209661963e0fe70a753ace3e165d6499b43a42a",
+      "name": "Tzatziki",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "41708",
+      "content_hash": "afaeff321ac6094e7007f13ce09b368da139b9891aedd9c826a9fc6286ee4c14",
+      "name": "White Sauce",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456927",
+      "content_hash": "1aa0c25ee5baad3e9e886ee4b07a86c7122fee301e956bd2aff22aff88af549b",
+      "name": "Egyptian Tomato Salad",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457408",
+      "content_hash": "b37ccc5d5171fe35b3278e2f8b16dae216d40b9dbbfeeda52a604536143ca9fd",
+      "name": "Ifisashi n'Ubwoko (Rwandan Peanut Spinach Stew with Mushroom)",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "205964",
+      "content_hash": "e8009c9680a821916700b64e77dc558b4c478b2f9ba60c056b89287781284686",
+      "name": "Middle Eastern Lamb Kabobs",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "grill"
+      ],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "13260",
+      "content_hash": "362aad2877dd78817bfd8634bc94317594560a810b6ed73c5cfbd6cf45957c63",
+      "name": "Basic Scrambled Eggs",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "96900",
+      "content_hash": "02efcab653bf947212f8214b1197df09724fc5d5020976176fed9ffe570b032f",
+      "name": "Tahdiq (Crisped Persian Rice)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "168570",
+      "content_hash": "1e6f3fbccf2e98d3b73862865f260de85ad960d8e582854b20ca1dd776526dc8",
+      "name": "Cheese Ravioli Filling",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "205500",
+      "content_hash": "c18c95b62cac0022c3ed6064c93031532bcb70ee0c4ddd56a370981efa62d175",
+      "name": "Eve's Apple (Cinnamon Raisin-stuffed Apple)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "7988",
+      "content_hash": "9e20c0d487a7eddf10c94ac94401e53e74cbf2a066317b45df78d8daeb804876",
+      "name": "Indian Hard Tack (Baati)",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "180018",
+      "content_hash": "b2b8ae909d68f3509fd6a556dd1776d3b019c7c941732000ddc2506bd79db278",
+      "name": "Oven-Roasted Potatoes",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "40734",
+      "content_hash": "5be70c2e096e27b80ebd732796d799d13799cd7414f08ad17fceb8d428ec1b51",
+      "name": "Spicy Chickpeas",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "38739",
+      "content_hash": "47afedabe2dca14b9f66bb557329b5553247a3d96aca3b75897a836526867223",
+      "name": "Candied Sweet Potatoes",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "72550",
+      "content_hash": "85ed9ca40f2ebf752680efb3c99bec85fec2dd9e1aade31be126bade15584e56",
+      "name": "Eggplant and Tahini (Moutabbal)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven",
+        "blender"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "205536",
+      "content_hash": "3d355e8f228f96a1fa7f08b4f4a2149b81ac4f6a479955eb26a5e3e2a2066df4",
+      "name": "Grilled Eggplant with Garlic Butter",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "grill"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "110406",
+      "content_hash": "66a4b80405bae9859e2fc28fe762e83dcab6fa00125e62e17cc9f728b1511830",
+      "name": "Polvorones (Spanish Shortbread)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "477595",
+      "content_hash": "b979347ac368e1d5fd9fb7120c25de9d1de8e81d8e72580a4a077c61d1ca73e8",
+      "name": "Quiche Batter",
+      "category": "component",
+      "difficulty": "advanced",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "164412",
+      "content_hash": "9ecf2295eaaf5a26b567b546bc94d1cfa6050172117719082e389ada8e98e084",
+      "name": "Cazuela Gallega (Egg, Ham, and Cheese Casserole)",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457607",
+      "content_hash": "9897fd1bcbe2d7f5db907799368e1709ed3668105abac69c07063415d7d84ba1",
+      "name": "Kabalagala (Ugandan Pancakes)",
+      "category": "breakfast",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456733",
+      "content_hash": "22c07c881a3b947290eb49c8c7d6e4d15f17d8ae634d9f7ee1fb3278a5afca8c",
+      "name": "Sinasir (Nigerian Rice Pancake)",
+      "category": "breakfast",
+      "difficulty": "intermediate",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "110600",
+      "content_hash": "91c2797c8542bc84b1ea2019a4c6f49abe9af40151963d3e1847b4819d17d567",
+      "name": "Balsamic Glaze",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "28669",
+      "content_hash": "0be91f94619efb2ec5c44d0a150564c28ad2a0714f7c8837500a8a8c670e1a8b",
+      "name": "Buttermilk Ranch Dressing",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "204563",
+      "content_hash": "1d074aeb07dc523efd8e7114dde1960b59e831e448acdd4a2681dedab8d0ed2a",
+      "name": "Cheese Stuffed Tomatoes",
+      "category": "snack",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "30959",
+      "content_hash": "e11b1f87d78249c7beb4538da1d43d590eef2a70c7e35b054abd11f1fc1f5663",
+      "name": "Dill Cucumber Salad",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "437770",
+      "content_hash": "6809cd153c748d5f621184a3c4323be555ff5757aa1093c08c8f011e59021e1b",
+      "name": "Yeasted Rolls I",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "485354",
+      "content_hash": "a5dd3769b20d613e686546c6b382f0ce640b740b837fa2a8d8ac3b7a11bf58f7",
+      "name": "Bulk Sausage",
+      "category": "component",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "110878",
+      "content_hash": "3594ed9f47cb77e5f8aeae10b0fa3479a3039a605ad93a91ee88048bb0f56913",
+      "name": "Apricot Wine",
+      "category": "beverage",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "180536",
+      "content_hash": "c916445cd394c4c5bfbfa5dc25e7f25d8662c9c0bdd71047a1703932806e105f",
+      "name": "Buñuelos (Sweet Fried Pastry)",
+      "category": "snack",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "13951",
+      "content_hash": "b1da21ff3488dc095e06cf899257734c772dd738ef1a9a421f754ad6f37edf5b",
+      "name": "Indian Beans",
+      "category": "incomplete",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Canned lentils/kidney beans/tomatoes were mapped to incompatible plain forms; sauteing fat is also absent. Withheld pending ingredient and method re-curation."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "110499",
+      "content_hash": "88a397d0bf33875c3c6bdbf8bcf8bf0c98b89e812bcd226597a86cfb282902be",
+      "name": "Parmesan Cheese Soufflé",
+      "category": "main",
+      "difficulty": "advanced",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "95499",
+      "content_hash": "5ee399c6adbab8003158d81d673dd1989fa1720979e16ea955f1bf4a064fffb8",
+      "name": "Whole Wheat Waffles",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "77026",
+      "content_hash": "57115f791326fbdf64db05dcfea8b5d21e3c23e377d92ea7a0cdd15d30a0c8aa",
+      "name": "Zucchini Bread",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "217080",
+      "content_hash": "7d20ef23234fcee951963d6110d84ef5281220d8cd2831b589a957b405245211",
+      "name": "Grandmother Grout's Cake",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457486",
+      "content_hash": "72305c498bb514e67f93cca6d47546c522bf55432d20ca3486642b3ffc48905f",
+      "name": "Liberian Fried Sweet Potato Puffs",
+      "category": "snack",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "130024",
+      "content_hash": "3f5a9ec3bb9379aebfa694033fa7dcd5855dc93140ffb8e4e783d07b560d46d0",
+      "name": "Hush Puppies",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "138212",
+      "content_hash": "4cb20c844be2132aefb251ec46a5d5f259d4ca4f04ed16544cbf3d330537e6db",
+      "name": "Snappy Ginger Muffins",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "461731",
+      "content_hash": "16cdf1ddfa013b9c8c4eda303e3a8d2fb3d018c28ece46de408dc442315cf674",
+      "name": "Sweet Onion Ranch Dressing",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "369257",
+      "content_hash": "d1585ff3de96b7a35baca9a7833bfe42b5af016eca98c16af12dd040fb9b72ed",
+      "name": "Coffee Cake",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "66137",
+      "content_hash": "bedff7614feed74578c932a3813d4e3f4dfa5091b5776d04b280a9f1844e8308",
+      "name": "Tostón (Fried Plantains)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "104758",
+      "content_hash": "87a9a51b76639c7d9d1bc43023f25953a2c68949f019ceaff5490547a8e3caac",
+      "name": "'Out of Salad Dressing' Salad Dressing",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457290",
+      "content_hash": "314ad3f370151d66b5de6fa0b2f88f8c089739cdc41b1bda26465118c57bfa2d",
+      "name": "Roasted Spiced Chicken Drumsticks",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven",
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "417718",
+      "content_hash": "824cbf0873004cd2ac495d600d19fa657db1107678c83085461d420c3b824294",
+      "name": "Tostones (Fried Plantains)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "164314",
+      "content_hash": "689b52ad04fc85376b6f7221782a3cdeb727062c08669b5781e4ca9e56f1b7dc",
+      "name": "Boxty (Irish Potato Cakes)",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "205147",
+      "content_hash": "bb702999044c677749e6ab87886eb0eec4b209796d3ef527877f1617f87e3211",
+      "name": "Cocoa Mix",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "199773",
+      "content_hash": "21b423d4f4d088c71d77ba4c4fc7b1a1318bdb1222f2e085647e48c1396abc7f",
+      "name": "Country Roast Chicken Seasoning",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "31507",
+      "content_hash": "3f60be0cbe554ec5682f0f3b170783cc5ebcfa0718d7337cb28a5486ef7c50ae",
+      "name": "Dry Rub",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "199447",
+      "content_hash": "21b8546627a1ce5adf5fa27328b80e3177a1c8c1e55d4a2d7194ff88d5a1129d",
+      "name": "Firecracker Rub",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "470588",
+      "content_hash": "1f404f8e849c045ae6bd07f1c01931d37fbff14e6c786db6f97af091504f9882",
+      "name": "Funkaso (Hausa Fritters)",
+      "category": "snack",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "461376",
+      "content_hash": "8971014dd406247a41e7708c43b02a7d4087469c5e4b8193c60e6aa5fe668e43",
+      "name": "Garlic Croutons III",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "48584",
+      "content_hash": "4f2b28d529ff66cf856fd760545b3c364cb239c84292db1989de671146248867",
+      "name": "Idiyappam (South Indian Rice Noodles)",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "264763",
+      "content_hash": "740bdfec6020f8df633000a4655f44905a28726f2db9759eae7e06e6b2b88186",
+      "name": "Kulfi (South Asian Frozen Custard)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "169241",
+      "content_hash": "40395f8506e50283a4a51e5315ff9d14498555dbb3818790a8763a98a72bb74b",
+      "name": "Pralin",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [
+        "oven",
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "126470",
+      "content_hash": "c517dfcf35e8cc56023fd463e9d7004400bbaec5dc1254bc5377de1c52c5d292",
+      "name": "Anzac Biscuits II",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "138105",
+      "content_hash": "8d7a071bd017af1bdd72b1ec3ef6c04d31c926ac95c9ea3cc8f463a6d0ab70eb",
+      "name": "Apple Brown Betty",
+      "category": "dessert",
+      "difficulty": "intermediate",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "451676",
+      "content_hash": "67158fdf4cf63b5780f141cae3110b7e9523fc7adc602aa9d4ad355037fe397e",
+      "name": "Apple-Pear Crumble",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "446112",
+      "content_hash": "220d40a7c56e5d94ac59c5372610e596be24e10d130f8db4066ea2fcdd704c76",
+      "name": "Avocado Relish",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "207001",
+      "content_hash": "ba33c7c78690834ac04d6e294a696172cacfac4d372ddba81e011b458930f978",
+      "name": "Basic Vinaigrette",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "199532",
+      "content_hash": "4c05cfee2171e6bb218c2c85deef1d6acacaa1aa26e82a531896f88c01549952",
+      "name": "Caramelized Pineapple",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "200855",
+      "content_hash": "e3a16a76ee4d9db72fff3a37b84406d916b3a0b14dbbb12277b227de0675a96d",
+      "name": "Cayenne Hot Sauce",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "108360",
+      "content_hash": "d6f114b80c2f0dabf3ac5793fb12385b3e1c3e572fce6103b9c75df7ef910363",
+      "name": "Champagne Vinaigrette",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "199310",
+      "content_hash": "e4896341f9584e34035c0874329dd8410e59b6477ea7d55c29699da091235dda",
+      "name": "Chipotle BBQ Rub",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "213639",
+      "content_hash": "51f12563b7fd3ce038cb06594277482e0db6a9b3a442c429e3919fa22148efd1",
+      "name": "Cornstarch Slurry",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "202499",
+      "content_hash": "60a3fb77309854d749b45268c9d6e53036620723fc01b93c70a95aa8ff278ebe",
+      "name": "Crown Roast of Lamb",
+      "category": "main",
+      "difficulty": "advanced",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "127095",
+      "content_hash": "548fbe673ad9e4cc6d0d277f8ab8f24338e96c63c28d55f95f82c01b350da803",
+      "name": "Eastern North Carolina Barbecue Sauce",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "138402",
+      "content_hash": "d380491ed9331f8ee1e81c2ce34b645c3bb49bfe34a236af3ce13bdb4e0c0da9",
+      "name": "Easy Peach Cobbler",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "393189",
+      "content_hash": "5d1a57438a104666b5b3782cc4f2e2309fb1fd2aede5778353cc9d6083db3159",
+      "name": "Fry Sauce",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "53454",
+      "content_hash": "5c90bcac3702c1d3db7255a7f8e6c03125295211676bb80bea2de8a4aa9d5516",
+      "name": "Ginger Snaps",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457602",
+      "content_hash": "e8c492550ba7bfa3c1df7985b00cf5226e5dfddd4e4833c747e8b5d3196dcf46",
+      "name": "Gonja (Ugandan Fried Plantains)",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "202500",
+      "content_hash": "ae13022af178404136a574bc7dff3384f006810f87a1c5d9b6ca786f77c01d14",
+      "name": "Grilled Lamb Chops",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "grill"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "451073",
+      "content_hash": "a9165b041f5d4ffe40747dcf9c7334898a82ab698b8b039cf649a9f8c2949f1d",
+      "name": "Halva (Wheat-based)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "266650",
+      "content_hash": "1d8c3c90c95c99c73a701ea826adee6a0502d7f10e1361a6799c28b716712ea0",
+      "name": "Haupia (Hawaiian Coconut Pudding)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "209707",
+      "content_hash": "fa8eca166f8408bdead97fc41778faf65088c26f819626cbac9e7b6d0ac2f519",
+      "name": "Homestyle Fried Potatoes",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [
+        "deep_fryer_or_pot"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "205010",
+      "content_hash": "471b53f37c621d6f68d3d4b35843086cb66219fd53c11eea818a581a966e1679",
+      "name": "Honey Apple Marinade",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "199490",
+      "content_hash": "1bc6c820f623e803068e8f70a627e625b556268b960953a07b7c6c35529fbb7b",
+      "name": "Honey BBQ Hot Wings",
+      "category": "main",
+      "difficulty": "intermediate",
+      "equipment": [
+        "deep_fryer_or_pot"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "202369",
+      "content_hash": "3d7fe1cb8ae06612c653ad87526edc20fadaeceba3b91744aaa848d1e36c762d",
+      "name": "Honey Bourbon Marinade",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "191218",
+      "content_hash": "b13ca6dc67a74886a710336526223742bf00da94fbe39291f517e08ef5b7a718",
+      "name": "Hummus III",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "13950",
+      "content_hash": "565eb7590a5ec6ca940bbeb5c331582dfa9e32a5ccf225085685e2a36dac8c9c",
+      "name": "Indian Rice",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "202377",
+      "content_hash": "12626fe9e66241e2d836576f9f5739074c3e27547a2c1eacf79345feff2f31fb",
+      "name": "Italian Tomato Sauce",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457027",
+      "content_hash": "609d9d7e073e697f90c5f38261446953aadc065c9c47d2e8c0faa7e207c029a4",
+      "name": "Jamaican Jerk Spice II",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457391",
+      "content_hash": "d30dca15e9ccf4121e6a34a7376ef701dbbb762e912ffb608a34dfc6e16b382c",
+      "name": "Kala (Liberian Fritters)",
+      "category": "snack",
+      "difficulty": "intermediate",
+      "equipment": [
+        "mixer"
+      ],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "199897",
+      "content_hash": "5b68b209b838af114b310f4be2c3a4efa8e1003a51181bbf0696f3f66e07b672",
+      "name": "Kansas City Barbecue Sauce",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457554",
+      "content_hash": "482001b02b89becefbb095177037b8682ef2621902686b79d5cda3ec500e8d00",
+      "name": "Kondowole (Malawian Toasted Sesame Seeds)",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "452684",
+      "content_hash": "3b7ee4e2faabda2d1f81774cd580baa0c187cde0ff193d83334e3e87ba9a4db0",
+      "name": "M'semen (Layered Algerian Flatbread)",
+      "category": "breakfast",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "96861",
+      "content_hash": "f63db692c744d77d9fe17b5a2f497addb6af7fc066971cfc9c46c9afd3a99dd4",
+      "name": "Makki di Roti (Indian Cornmeal Flatbread)",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456739",
+      "content_hash": "4461a3b2a68f1cc13c4a2616515fed8cb4a668c23ad1f923936cd295050c2d7f",
+      "name": "Mandazi (East African Doughnuts)",
+      "category": "snack",
+      "difficulty": "intermediate",
+      "equipment": [
+        "deep_fryer_or_pot"
+      ],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "200093",
+      "content_hash": "4a151b0a808d8b8b94ca6f7e1b69802aca0d6a229b847c597cb6608926e8b843",
+      "name": "Mascarpone Glazed Strawberries",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "18543",
+      "content_hash": "aa6d7ff00bfd7ad387bb91a421271e3f4b6182e97a7239704a6a25c4bca1b23f",
+      "name": "Mashed Pumpkin",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "381087",
+      "content_hash": "3869e8c22eb08c043f5fdcea94f41cab6b3cdee839ab626a2685f88cb3dcda75",
+      "name": "Mishti Doi (Bengali Sweetened Yogurt)",
+      "category": "dessert",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457345",
+      "content_hash": "fcdc449575b1225d908f2e21430e52a9eb64b92975a122a6c7634dcc114042ac",
+      "name": "Ngoundja (Fried Plantains)",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "109476",
+      "content_hash": "10497d1596da54c1c5d1a392fd05ad17000075e4f99b902f927b823e453ffbb5",
+      "name": "Oat Bran Cereal",
+      "category": "incomplete",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "Source oat bran was mapped to oats; withheld pending explicit identity review."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "476554",
+      "content_hash": "9a4e525290463ae07f7577047d31ff56e1f6c8592e68aa425efa2116ade4a786",
+      "name": "Omo tuo",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "203884",
+      "content_hash": "f4730c8a80b49eb4c394508baec41babcc9eb99b850f30c4c42e69571e953448",
+      "name": "Pan-Seared Chicken Breast",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "11561",
+      "content_hash": "cb19f4066e55b166c6e65dc7a8db8e8f074b6529ff7f207960b4490a8f12f072",
+      "name": "Peach Cobbler",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "423943",
+      "content_hash": "a5b3729ce89206a8bc2706389e136545b1f81eaaad24a2330afc3d359887b969",
+      "name": "Piadina (Thin Italian Flatbread)",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "302143",
+      "content_hash": "d862d3bac3917ba666eb6f945de45f30def73e61d53e4010f1c5b25fab7ceafd",
+      "name": "Rice Milk",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "199857",
+      "content_hash": "c12ec40ad797dfb547addcbe9c7dc69f0f57367e98e725719ce4741600994fdb",
+      "name": "Roasted Redskin Potatoes",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "252227",
+      "content_hash": "602b15145b5a44a7da04332f3c9b4d00f833ed298a440a2bc5d1b35ced533ad4",
+      "name": "Rosemary Grilled Salmon Steaks",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "grill"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "299146",
+      "content_hash": "9117a923c0c359c247b3a87050d4ca9193d472dce1c9a7a233363f1e708bd50d",
+      "name": "Russian Salad",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "462086",
+      "content_hash": "d306dea79d96a73d9e0f1fdb4528403943df0fd95bd26bf6f26e62c39bd9b196",
+      "name": "Sauerkraut II",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "203940",
+      "content_hash": "6561e90f41aca7fd2f8a206a469697d0761a797efa4a36ec61165182a35a93d8",
+      "name": "Seasoned Pepper",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "204373",
+      "content_hash": "1b0baf8857fd7ba4ec901185c66ba11f62afad85702eafc30028065eec64d326",
+      "name": "Sesame Ginger Marinade",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "22809",
+      "content_hash": "d6292ac72d8d469e233f5a4cfd9fa889cb6aa0702725590ba8f01852e2d35a39",
+      "name": "Sesame Noodle Salad",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "465624",
+      "content_hash": "72fc89745a99b5f6f91ae475670cf6ca028a2569cc234a35bd353109708b8ec3",
+      "name": "Simple Boiled Chickpeas",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "178220",
+      "content_hash": "66c7b747f58da66d847a81feb3f652582b035fb568e27443151004889f554121",
+      "name": "Simple Syrup",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457385",
+      "content_hash": "d222a42eb303423e18dc171a5d5e736cceb73fe4a17ec84ceaa9f94d09362731",
+      "name": "Soso (Coconut Rice)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "200054",
+      "content_hash": "d2e9ae5ffaf6ba7f1a3ddbd86e332d1aa2828a2c31c5969aa5f62cbf5b42c555",
+      "name": "Spice Rub",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "200941",
+      "content_hash": "2e429570d810a6b3dabcb7fd51f89f5c855cb0534f2caaa56525c62b86735482",
+      "name": "Spice Rubbed Grilled Chicken Breast",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "grill"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "203934",
+      "content_hash": "2d9e00aee2e53ced4b784f008b76354312faf55e0413190e15850d5f19f298b4",
+      "name": "Spicy Grilled Duck Breasts",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "grill"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "201342",
+      "content_hash": "2e77a25a4f35c25886ab9e38ded6b9b6824fcf208a501e78bb199851e292e91c",
+      "name": "Steakhouse Marinade",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "205973",
+      "content_hash": "52f12c99b4ca59e4ab40cac510974c8fe1bf1e00c2b4c278a733fdd3d463f96c",
+      "name": "Sweet and Sour Grilled Tuna",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "191154",
+      "content_hash": "618686947043573d1acc79b50426f7cacee6f03c17c0e9bf147645510226c015",
+      "name": "Tahini Cookies",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "133600",
+      "content_hash": "40c72145d4bc21515a4428303d6dc556779a1c800109ad0c1361544594454fbb",
+      "name": "Tofu and Couscous",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "204933",
+      "content_hash": "642d0ec25d2e39b7dcbebc60f6491d5bd3fdb04a6cf5806d8b3be1a534eab274",
+      "name": "Tomato Ketchup",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457302",
+      "content_hash": "6dd308c5c060c6f323508362feaa7695f9665b1517b4a7c2643f00933533849e",
+      "name": "Ugali (Rwandan Cornmeal Porridge)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "199943",
+      "content_hash": "80617dd8f07e3bc779bc8c6ed0a7c5c14d05ed00da81178c62878623ea805a88",
+      "name": "Whiskey Barbecue Sauce",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "223408",
+      "content_hash": "73f68566e715ba0596723ce80ec71de8eb072e2d12a4cebd13dac83fd8b0b6e2",
+      "name": "Tofu Chocolate Mousse",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "8350",
+      "content_hash": "0349e42c948ed151589d2d3a83b50495f795d53d5cac077128041f7e8149d1e0",
+      "name": "Chocolate Mousse",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "mixer"
+      ],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "113826",
+      "content_hash": "7992ba28d0eeb65f9d50aa9e03b2bd37c6b72228a7ae6a6d1587caf9076e6235",
+      "name": "Baked Brunch Omelet",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "27591",
+      "content_hash": "4f991a6503d2e21695ff7c4a87d983a21694485ed3d7c6a5b5efa6b321124ed4",
+      "name": "Cheesecake Cups",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "101882",
+      "content_hash": "2c1252e171d58d37bb76e8bc52af5c92efdcc1b965d13db0d5f9221f8dad8f68",
+      "name": "Brandy Butter",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "483749",
+      "content_hash": "d5a372aa20547ac2159e7826ca5873dfa20e18d972d8a22dcda624c5120a8065",
+      "name": "Chipsi mayai",
+      "category": "main",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "136628",
+      "content_hash": "3414389c19760008e21922b7a1b4085bb934d9559e54263024fd08f5554bc3b3",
+      "name": "Rice with Coconut (Arroz con Coco)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "122648",
+      "content_hash": "27f0c8f7ec3dac8d05dac441946c277e569a91c4850d5a5135e99a415be60a42",
+      "name": "Latino Scramble",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "473348",
+      "content_hash": "08154e053428147e817c3d86043c4b706b79c92e6d5965dfe7cddbc8b2109c7f",
+      "name": "Algerian Coca",
+      "category": "main",
+      "difficulty": "intermediate",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457406",
+      "content_hash": "e04b697b62d3c4ff5fd96377535fef08d37dc3269481dad06512b46cf4ea10b5",
+      "name": "Ibijumba n'Ubwoko (Rwandan Sweet Potato and Mushroom Dish)",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "414654",
+      "content_hash": "7b9af8a3ad5d46d54a47b10419e93e820b53279a04f4fd4e7649ff0ddf2794a6",
+      "name": "Lekhchef (Algerian Raisin Drink)",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "108441",
+      "content_hash": "edcf30c329e90594acdb109095ba1f086d9859a779e7ade9158fd492675b8441",
+      "name": "Deep Fried Chickpea Dough with Lemon (Panissa)",
+      "category": "snack",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "77523",
+      "content_hash": "40531d97099282bcf28ebd2a76869f566c6c259b412251a8321adca15024986a",
+      "name": "Gajjar Halwa (Carrot Pudding)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "443538",
+      "content_hash": "cade5e4013610a919b922b4534cf6961ac8a3ae8fbe43a94e1c4a81189031731",
+      "name": "Steamed Salmon",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457608",
+      "content_hash": "61595a69c5a0261b1ab3c770189efd1216e66809753cdb7bdbabc9afdc2ea257",
+      "name": "Muceere (Ugandan Pumpkin Stew)",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "257890",
+      "content_hash": "04421543501c83c0725a520ebd8e5c81c084a9ab9f19e57c405b1b9f81345ca3",
+      "name": "Kabab Barg (Persian Grilled Meat)",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "grill"
+      ],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "22764",
+      "content_hash": "34279a3549b63c120c84f104431353c78cb7ee7446f56489ad4d12822a581146",
+      "name": "Hobo Burgers",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "128617",
+      "content_hash": "a1f739979fefc1ae6406cf1f1318f65e564475fba870f3cf8084ca8971ad252f",
+      "name": "Daigakuimo (Japanese Candied Sweet Potato)",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "464043",
+      "content_hash": "0cea8db1683c2479254ade664928305ffe72d43fbdf6e01bff54e7f81bc198b5",
+      "name": "Biscuit Cake",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "169116",
+      "content_hash": "9970caa67181cd45a2271c0250028cd22cd89436f804a9312948a1197de33016",
+      "name": "Crème Pâtissière",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "204236",
+      "content_hash": "f53e3626c06a99c06a5471cdee3b17ef2a254b923b31a889ee878a2fb024122d",
+      "name": "Garlic Butter Sauce",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "18904",
+      "content_hash": "5cdd1038da2ffc6ebc360a671b34677f45a1630e693a63dacbc026360bfa3bfe",
+      "name": "Portobello Eggs",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456648",
+      "content_hash": "170e9db1fac8e521bae4431542bb76a7d443d9bca07c92a961de1f162dfb8e4d",
+      "name": "Chapati Za Maji (Tanzanian Pancakes)",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "43109",
+      "content_hash": "8777d32d084650756ca959d12b99d96a51c279a78c8916ed0b2b326cd5df02e7",
+      "name": "Fresh Mozzarella Bruschetta",
+      "category": "snack",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "205007",
+      "content_hash": "6d22e8c02faf2ab118b3fe7d3d259d91232861981d29103233cacf579d05eca9",
+      "name": "Garlic Shrimp with Lemon Butter Sauce",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457095",
+      "content_hash": "b57fcec11fd10b206e7e04ee16929ce4415576def683897f0331c37a3cd5cf18",
+      "name": "Pancakes with Honey",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "3283",
+      "content_hash": "7b2f01486dc52c60d5cac47dc0847960fcb006c15ac7404a4dd32477ff738d25",
+      "name": "Apple Cobbler",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "414626",
+      "content_hash": "03bb41cd7b33b7980f78a08576a6f685b15343ea8a03d7ac49925219da59f721",
+      "name": "Algerian Mint Tea",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "99896",
+      "content_hash": "88ad04b73cf0a8ef86fa29210f1c24b991ffb5343521acbfe247e1545b18a95a",
+      "name": "Ayran (Turkish Yogurt Drink)",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "462329",
+      "content_hash": "e5ca4d58ba230ef62d8eda37231ad9f2b6bc85c80852d4506cfbe984aa45a2ad",
+      "name": "Apple Crisp II",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "81031",
+      "content_hash": "490374c1f8d5172670fcf8d13399a3b63ad9bbe8180d056158f2d92a2b5c141b",
+      "name": "Loukoumas (Greek Donuts with Honey) II",
+      "category": "snack",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457044",
+      "content_hash": "c3845f8ee33c209433ec8b609525f3529e7bc667f8f44b209ac2cd8890030fe5",
+      "name": "Fried Plantain and Egg",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457055",
+      "content_hash": "13e5d4fe43967a6a514b07f9348d175f88b641cb1ecd60102a5c0363a740d6fb",
+      "name": "Fried Potatoes",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "414646",
+      "content_hash": "79eb13ebba951c6d3dce5c742571f126c10364505b0cc7d84686a48a09ed365d",
+      "name": "Habet Hlawa (Algerian Anise Beverage)",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "165554",
+      "content_hash": "ddefdef3b8632d41dc57c8186ec9106f2d78159079a4b3ba58a69ee5c396c9c4",
+      "name": "Bumbleberry Souffle",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "23144",
+      "content_hash": "fc0fdec4287d6d4964919f52bc733dab8b17e1ed13e4018e9a1ea194912a34a2",
+      "name": "French Dressing",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "21805",
+      "content_hash": "08ab0c07d0b816e3320d9832b5f68b93fb7e98ea58ca362371eabbea3aa85abd",
+      "name": "Grilled Cheese Sandwich II",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "grill"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "447533",
+      "content_hash": "8e0911f65d03bb9a8cb84eb46bb25901d54eb920b84760348c3f254a4d26506b",
+      "name": "Homemade Tahini",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "243030",
+      "content_hash": "333a214853d06d0924882a17b0cea36f1b214a33607f8f3e58df57b778b32df8",
+      "name": "Honey Garlic Chicken",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "20695",
+      "content_hash": "5216a51f380bc2e431de3c54e35eec4ce3c98d8656cacdde7e9d33401b31111e",
+      "name": "Maklubi (Rice with Meat and Vegetables)",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "453109",
+      "content_hash": "dae74f1e05ba1c66e7b277126b8f5c6153bd28ecba853120cd0860120333c485",
+      "name": "Mustard and Curry Leaf Lassi",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "446964",
+      "content_hash": "efd1005f6494e17ae60d2d30c4f3c3d9f407aac3414d2e9ae3d6e15c0f600c09",
+      "name": "Nigerian Coleslaw",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "446366",
+      "content_hash": "abc019150470a96ec32dc63c4408d6cb3f6d15c5a4bd81ada078622b7a829a3f",
+      "name": "Nigerian Fried Cheese Curds (Wara)",
+      "category": "snack",
+      "difficulty": "intermediate",
+      "equipment": [
+        "deep_fryer_or_pot"
+      ],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "455787",
+      "content_hash": "050154dea509357ab7762a950585bfe7fff847d3ef86ed4ce2458150d0fe3ec0",
+      "name": "Papaya Lassi",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [
+        "brief_method"
+      ],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "447340",
+      "content_hash": "c6ce783357d0e9f91f00920387df34119d694ac4cc7aacc3d31fd70f5dd70842",
+      "name": "Pineapple Juice",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "453099",
+      "content_hash": "4bb3bf868236e3c4f24baa81ae8d8788d3d2b33ae2acbbbfd3615392e87931a7",
+      "name": "Plain Lassi",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "447607",
+      "content_hash": "4a1bc6f8c08412657d265bda961277f0f6310832906b8ca4e1cabf70a02db45a",
+      "name": "Potato Chips",
+      "category": "snack",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "451977",
+      "content_hash": "d09e0273fd8b42353e1b84116451bf1f6bf068433b15a186af8023fe14123e01",
+      "name": "Potatoes Colcannon",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "447643",
+      "content_hash": "1188774aeef042030aa6918d555e779625900f6ba8654dd28b594baaaca6bb25",
+      "name": "Pumpkin Chips",
+      "category": "snack",
+      "difficulty": "intermediate",
+      "equipment": [],
+      "flags": [],
+      "reason": "A snack portion or fritter; retained for deliberate snack browsing."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456249",
+      "content_hash": "2b4321dcbe26d2b3691f5b5cc14800509dad6b6d25c2d2c7b9ea3aece711a13a",
+      "name": "Quick Guacamole II",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "200679",
+      "content_hash": "c3de73fd8a17130b64a46dfe5c6d0ea3ee4a4916a6a676dd85f25ca159db4e0e",
+      "name": "Rosemary Balsamic Chicken Wings",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [
+        "extended_wait"
+      ],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "257889",
+      "content_hash": "39b1c70daeade4e0c2353311665da179da53e920b39c215afa2c6c6397b6c016",
+      "name": "Salad Shirazi",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "446867",
+      "content_hash": "82f7c6f15bb02fca7bd368e26b1ae97ddf7f2830fc586396613abb1ce13e53e4",
+      "name": "Simple Flatbread",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "453098",
+      "content_hash": "4d360747a99ec72ce5740d76c03bc3f6522ce2eeabaa1153ebe00d6063ff6a23",
+      "name": "Sindhi Fried Potatoes",
+      "category": "side",
+      "difficulty": "intermediate",
+      "equipment": [
+        "deep_fryer_or_pot"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "447638",
+      "content_hash": "0900287fbfcd9ae82e2c1e6d9a4122349dc39b6bbfc2008e5ff19395f0dda42d",
+      "name": "Sweet Carrot Juice",
+      "category": "beverage",
+      "difficulty": "easy",
+      "equipment": [
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A drink rather than a meal; retained in the beverage category."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456950",
+      "content_hash": "52b838299b4e128a533ede84485461fe6b81421b1f4b8994a2924df6e4af932b",
+      "name": "Tuwo Alkama (Wheat Swallow)",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p19",
+      "content_hash": "26ce6520eba8159396a558efab1eb7f2af02ba0550c2a2c989e1d2ab518cca73",
+      "name": "Green Onion Omelet",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p23",
+      "content_hash": "7a6c40aa61b8d99d53e29b43d23cb54dd676c305967a046bbb5e5a4f9f92d8a8",
+      "name": "Rice Pudding",
+      "category": "dessert",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A sweet dish or confection; retained for deliberate dessert browsing."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p33",
+      "content_hash": "7ceb48e36b2955f3c550ea26f1fa96a6de56d63be0425aec91bd2f35b2bf0239",
+      "name": "Raisin Muffins",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p35",
+      "content_hash": "9713506cf9326efb406fc3908b1511ae19e41694e2f8ad70eb86320253bf7d41",
+      "name": "Beef and Vegetable Soup",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p39",
+      "content_hash": "7d4ab8c1046659d006b405c2a70ca981c23566fcc00522da2731f33792f4cc65",
+      "name": "Corn Soup",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p43",
+      "content_hash": "4b71965aa0fa76565809ec82fe016f9663152e9732666d8bf0d88d8ec14d29c5",
+      "name": "Hearty Beef Soup",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p45",
+      "content_hash": "761b271c4824ba1890a8e1a0bf21e96672974a71004421b04efa97777044a1b9",
+      "name": "Potato Soup with Chicken",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p47",
+      "content_hash": "f8a32ef87ab20f7af5c14ce4ce79c026189b779e5d0a592dd8a3da46fe4151db",
+      "name": "Pumpkin Soup with Beef",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p49",
+      "content_hash": "3fb650c9f46a62c54a56347bf40edeb419814c51ba758439c1c3c4b77446af23",
+      "name": "Vegetable Soup with Chicken",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p51",
+      "content_hash": "fc2a73c8d8cdb6b77022ee26cf27c5c124fc6c3046c50c1523446ee02bb42ec6",
+      "name": "Chicken Posole",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p55",
+      "content_hash": "f1bae64f59f7a7729fc2ba04ae33b5f866e4643df785c4aed2f10fbd77ebe9e9",
+      "name": "Fresh Tomato Salsa with Apple",
+      "category": "component",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p57",
+      "content_hash": "83712e09ca778725dcaf6546338f5efab911b0b2ed3f7f0fcce78e98b3288a0e",
+      "name": "Garden Pasta Salad",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p59",
+      "content_hash": "231d6ffadea777915d27912fb16b01cd61b9ff0e38f04bb244a12ca06cb67735",
+      "name": "Green Bean and Rice Casserole",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p61",
+      "content_hash": "53ba79412d1422b5536986d42c413f1517c37d49bc166cb0837e9908e6927192",
+      "name": "Mash’d Taters",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p63",
+      "content_hash": "7b994ecefe918b3fb145e2beee9938bae0eb83247bea715361472dfd55ba4335",
+      "name": "Roasted Potatoes with Onion and Pepper",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p65",
+      "content_hash": "c8fa6369d52766a89b718dce4a598fe087e8e9cb6265e3d55278416e5d10dfdf",
+      "name": "Sweet Potato Casserole with Oats",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p67",
+      "content_hash": "96b1c7e8fa72f4502fb0522f8f092241f8031f8bf294442c94627dc8a76be1a5",
+      "name": "Baked Fish with Onion",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p69",
+      "content_hash": "b876091d1d1904d9b05d19e56bd3702ffcc2e4a6c05dc277787f4ce4141ec8b1",
+      "name": "Beef and Vegetables with Rice",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p71",
+      "content_hash": "38e3dc06b3d27b7ccc61a74a194b25fe6f87087e8f7be909b03517da49807375",
+      "name": "Chicken and Pasta Casserole",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p73",
+      "content_hash": "0417eee7bfcf520f4aed1faad801e481a104c283107656428bfbbb23398b44ef",
+      "name": "Chicken Salad with Apple and Raisins",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p75",
+      "content_hash": "d0f6a1159731ce5c4d4bf44b8f726674902bdb6c2cad64ded406d85fde501124",
+      "name": "Chicken Stir-Fry with Rice",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p77",
+      "content_hash": "59d46a03f2903a23303d4862136e2eaded8bbb6d035590729f2b3d546c5bd030",
+      "name": "Citrus Tuna Melt",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p79",
+      "content_hash": "d0b8512c240006b10d7e2aaf39df545a0644ed47c2f7bca2ca54496fda1a080b",
+      "name": "Easy Beef Supper",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p83",
+      "content_hash": "4770380760a6c891722d627534562f6e2f632ca888bfd825df13183de370ab6f",
+      "name": "Pot Roasted Beef",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p87",
+      "content_hash": "a1f7dab8c78da4fd14f8a90f11591a24f927429ffbb453a3c04a0ad16c74b8a4",
+      "name": "Spicy Beef Quesadillas",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "usda",
+      "external_id": "harvest-2013-p95",
+      "content_hash": "fb3ffa73185e5e6593c92815302f31acf455f7511cadda47e9f34704ede66fe7",
+      "name": "Winter Stew",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "191119",
+      "content_hash": "f7cd3be91a443a8a029bb6e9868e71fe65ef117ca5a113a1967142c653ac2c27",
+      "name": "Baked Eggplant",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457469",
+      "content_hash": "09ddd9f3b8356d101a21eb0e594e164c6ecb90981e3f9690a5dad3d8f6aa6e58",
+      "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457279",
+      "content_hash": "2e90a9d6df9825a0b38372b06593b333336d279bf5ca77677dc5eb893e8f16f8",
+      "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456926",
+      "content_hash": "1f7f301e69309ef65f135d2db5573d9019005413c9bf89d4ecf84bea508f4a77",
+      "name": "Egyptian Lentil Soup",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven",
+        "blender"
+      ],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "4160",
+      "content_hash": "3d6640703849e43668ab8bcd03c3c26de4510f5a8889a9307c436addeee81c28",
+      "name": "Not Quite Eggs Benedict",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "205936",
+      "content_hash": "a5aaf4615ddd37a600c73c7d561f71a24f23accc4333c7823ae106df20e79b04",
+      "name": "Chicken Soup with Cream and Lemon",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "442280",
+      "content_hash": "39b1d7ca05f4ba4bc2e8e221d5c04f48d694c104bedf1a512096ab49d10cee7b",
+      "name": "Chickpea Omelette",
+      "category": "breakfast",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "A complete breakfast dish or ready-to-eat breakfast bake."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "451655",
+      "content_hash": "88f63d018f7f4336b8e47f88a0cb3dd3b83b2e9e44a8112fea0d31fd1ef21695",
+      "name": "Fried Potato Slices",
+      "category": "side",
+      "difficulty": "easy",
+      "equipment": [],
+      "flags": [],
+      "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal."
+    },
+    {
+      "source": "nhlbi",
+      "external_id": "10-2921-page-40",
+      "content_hash": "0f9d7b1850e57784a81b1cf70609e49c4b66624418a86315e0ea11d99cbc3fda",
+      "name": "Chicken and Celery Stir-Fry",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "stovetop"
+      ],
+      "flags": [],
+      "reason": "Professionally developed and university-tested publication; complete everyday main dish, compatible reviewed ingredients and coherent authored method."
+    },
+    {
+      "source": "nhlbi",
+      "external_id": "10-2921-page-43",
+      "content_hash": "40a3b056a40589bb5d1766743e1b6a323680ee6fd791a3877e23825440df8aa0",
+      "name": "Chicken Ratatouille",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "stovetop"
+      ],
+      "flags": [],
+      "reason": "Professionally developed and university-tested publication; complete everyday main dish, compatible reviewed ingredients and coherent authored method."
+    },
+    {
+      "source": "nhlbi",
+      "external_id": "10-2921-page-66",
+      "content_hash": "2a1330c3d31a56377028b1208ec1ddd12339e29be0a93162b6570c643f27d966",
+      "name": "Baked Salmon Dijon",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "oven"
+      ],
+      "flags": [],
+      "reason": "Professionally developed and university-tested publication; complete everyday main dish, compatible reviewed ingredients and coherent authored method."
+    },
+    {
+      "source": "nhlbi",
+      "external_id": "10-2921-page-80",
+      "content_hash": "19ac8fee71acdaf9f03ac8b0e6b363bcc7e63cef9cf8d9c98bc4e70622fb9dee",
+      "name": "Mushroom Penne",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "stovetop"
+      ],
+      "flags": [],
+      "reason": "Professionally developed and university-tested publication; complete everyday main dish, compatible reviewed ingredients and coherent authored method."
+    },
+    {
+      "source": "nhlbi",
+      "external_id": "10-2921-page-83",
+      "content_hash": "ea868aae0704381416309aa0b5461c1b538a2ea669da84facaf19a10f2ee7131",
+      "name": "Pasta Caprese",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "stovetop"
+      ],
+      "flags": [],
+      "reason": "Professionally developed and university-tested publication; complete everyday main dish, compatible reviewed ingredients and coherent authored method."
+    },
+    {
+      "source": "nhlbi",
+      "external_id": "10-2921-page-104",
+      "content_hash": "d28b8d9fb6a98bc360789b0bc47efcd88392107e23838b3cc49a221ce18ae8c6",
+      "name": "Broccoli with Asian Tofu",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "stovetop"
+      ],
+      "flags": [],
+      "reason": "Professionally developed and university-tested publication; complete everyday main dish, compatible reviewed ingredients and coherent authored method."
+    },
+    {
+      "source": "nhlbi",
+      "external_id": "10-2921-page-109",
+      "content_hash": "0a70e9a365e288b4a3b37108794448f87fa529e85141abe21769471f4765e014",
+      "name": "Edamame Stew",
+      "category": "main",
+      "difficulty": "easy",
+      "equipment": [
+        "stovetop"
+      ],
+      "flags": [],
+      "reason": "Professionally developed and university-tested publication; complete everyday main dish, compatible reviewed ingredients and coherent authored method."
+    }
+  ]
+}

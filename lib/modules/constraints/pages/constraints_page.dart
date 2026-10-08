@@ -9,7 +9,7 @@ import '../providers/constraints_provider.dart';
 
 class ConstraintsPage extends ConsumerWidget {
   const ConstraintsPage({super.key});
-  static const _budgetPresets = [0, 100, 300, 500, 1000];
+  static const _budgetPresets = <int?>[null, 0, 100, 300, 500, 1000];
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final constraints = ref.watch(constraintsProvider);
@@ -67,6 +67,10 @@ class ConstraintsPage extends ConsumerWidget {
                   trackHeight: 4,
                 ),
                 child: Slider(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 14,
+                  ),
                   value: (constraints.budget ?? 100).toDouble(),
                   min: 0,
                   max: 1000,
@@ -79,24 +83,24 @@ class ConstraintsPage extends ConsumerWidget {
                       .setBudget(value.round()),
                 ),
               ),
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('0', style: TextStyle(fontSize: 11)),
-                  Text('1,000', style: TextStyle(fontSize: 11)),
-                ],
+              Transform.translate(
+                offset: const Offset(0, -6),
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 24),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('0', style: TextStyle(fontSize: 11)),
+                      Text('1,000', style: TextStyle(fontSize: 11)),
+                    ],
+                  ),
+                ),
               ),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 6,
                 runSpacing: 4,
                 children: [
-                  ChoiceChip(
-                    label: const Text('No limit'),
-                    selected: constraints.budget == null,
-                    onSelected: (_) =>
-                        ref.read(constraintsProvider.notifier).setNoLimit(),
-                  ),
                   for (final preset in _budgetPresets)
                     SizedBox(
                       width: 84,
@@ -106,13 +110,18 @@ class ConstraintsPage extends ConsumerWidget {
                           borderRadius: BorderRadius.circular(5),
                         ),
                         label: Text(
-                          'NT\$$preset',
+                          preset == null ? 'No limit' : 'NT\$$preset',
                           style: const TextStyle(fontSize: 10),
                         ),
                         selected: constraints.budget == preset,
-                        onSelected: (_) => ref
-                            .read(constraintsProvider.notifier)
-                            .setBudget(preset),
+                        onSelected: (_) {
+                          final controller = ref.read(
+                            constraintsProvider.notifier,
+                          );
+                          preset == null
+                              ? controller.setNoLimit()
+                              : controller.setBudget(preset);
+                        },
                       ),
                     ),
                 ],

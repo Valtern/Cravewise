@@ -13,6 +13,7 @@ from app.core.pricing import STALE_DAYS
 from app.core.recipe_rights import recipe_credit
 from app.data.ingestion.mappings import CANONICAL
 from app.data.ingestion.parsers import Batch
+from app.data.recipe_quality import review_for
 from app.models import (
     ImportedRecipe,
     Ingredient,
@@ -81,7 +82,7 @@ def stage_batch(session: Session, batch: Batch, *, dry_run: bool = True) -> dict
 class RecipeReview(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    source: Literal["themealdb", "wikibooks", "usda", "manual"] = "themealdb"
+    source: Literal["themealdb", "wikibooks", "usda", "nhlbi", "manual"] = "themealdb"
     external_id: str = Field(min_length=1, max_length=80)
     content_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
     servings: int | None = Field(gt=0)
@@ -127,11 +128,17 @@ def promote(
                 raise ValueError("Recipe missing, quarantined or changed since review")
             if not review.restrictions_reviewed or not review.rights_reviewed:
                 raise ValueError("Explicit restriction and content-rights review required")
-            if row.source in {"wikibooks", "usda"} and not review.rights_review_note.strip():
+            if (
+                row.source in {"wikibooks", "usda", "nhlbi"}
+                and not review.rights_review_note.strip()
+            ):
                 raise ValueError(
                     "Wikibooks requires a recorded license/attribution/share-alike review"
                 )
-            if row.source in {"wikibooks", "usda"} and not recipe_credit(row.data)["license_url"]:
+            if (
+                row.source in {"wikibooks", "usda", "nhlbi"}
+                and not recipe_credit(row.data)["license_url"]
+            ):
                 raise ValueError("Reviewed Wikibooks license URL required for distributed text")
             known_tags = RESTRICTION_TAGS | {"vegetarian", "vegan"}
             if not set(review.tags) <= known_tags or len(set(review.tags)) != len(review.tags):
@@ -238,7 +245,7 @@ def promote(
 
     for row, review, quantities, measures, optional in recipe_plan:
         instructions = row.data["instructions"]
-        if row.source in {"wikibooks", "usda"}:
+        if row.source in {"wikibooks", "usda", "nhlbi"}:
             credit = recipe_credit(row.data)
             instructions += (
                 (
@@ -285,6 +292,9 @@ def promote(
         session.flush()
         row.recipe_id = recipe.id
         row.data = row.data | {"curation": review.model_dump()}
+        quality = review_for(row.data)
+        if quality:
+            row.data = row.data | {"quality_review": quality}
     for row in price_plan:
         price = IngredientPrice(
             ingredient=ingredient(row.canonical),

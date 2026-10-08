@@ -1,0 +1,511 @@
+{
+  "policy": "recipe-quality-v1",
+  "offline": true,
+  "input_sha256": {
+    "real_catalog.json": "8e7be7d0527594decedbb63b4e67ee16d16442a6242a868ce998ae8a30b391bd",
+    "discovery_catalog.json": "dacb37b6196384a060c608ce3ee22cf21fa943b856b2fbced5d7cb21576d7934",
+    "practical_catalog.json": "8997ec5f5397c1670d3f64137f8804e97c4c8f035480e4b298d53b0f7b336bec",
+    "professional_catalog.json": "d0926096af8e61f1e7506296d95a29b77866b4c78da44d735b731c7593236ef0",
+    "recipe_quality_reviews.json": "0120abf2b1e4b733dd34afad04328e75febca00c287e822479a86428384fc4cf"
+  },
+  "starting_catalog": 300,
+  "starting_offered_as_meals": 300,
+  "starting_genuine_meals_after_audit": 88,
+  "active_records_after": 307,
+  "default_meals_after": 95,
+  "browseable_after": 303,
+  "categories": {
+    "beverage": 13,
+    "breakfast": 28,
+    "component": 69,
+    "dessert": 53,
+    "incomplete": 4,
+    "main": 67,
+    "side": 60,
+    "snack": 13
+  },
+  "withheld": [
+    {
+      "name": "Pineapple Fried Rice",
+      "reason": "Source specifies hot cooked rice but the operational identity is uncooked rice; withheld pending explicit form re-curation."
+    },
+    {
+      "name": "Zuppa alla Modenese",
+      "reason": "The method requires boiling stock but the ingredient list contains no stock identity or amount. Withheld pending source-completeness re-curation."
+    },
+    {
+      "name": "Indian Beans",
+      "reason": "Canned lentils/kidney beans/tomatoes were mapped to incompatible plain forms; sauteing fat is also absent. Withheld pending ingredient and method re-curation."
+    },
+    {
+      "name": "Oat Bran Cereal",
+      "reason": "Source oat bran was mapped to oats; withheld pending explicit identity review."
+    }
+  ],
+  "new_recipes": 7,
+  "new_canonical_identities": 0,
+  "new_ingredient_lines": 77,
+  "possible_same_ingredient_families": [
+    [
+      "Sauerkraut I",
+      "Sauerkraut II"
+    ],
+    [
+      "Steamed Rice",
+      "Omo tuo"
+    ],
+    [
+      "Tostón (Fried Plantains)",
+      "Gonja (Ugandan Fried Plantains)",
+      "Ngoundja (Fried Plantains)"
+    ],
+    [
+      "Kondowole (Malawian Toasted Sesame Seeds)",
+      "Homemade Tahini"
+    ]
+  ],
+  "duplicate_action": "Retained source variants; identical ingredient sets alone do not prove duplicate methods or quantities.",
+  "review_benchmark": {
+    "cases": 48,
+    "exact_category_agreement": 21,
+    "title_rule_false_meal_offers": 23,
+    "title_rule_missed_meals": 1,
+    "method": "Existing Codex conversational AI assisted offline engineering review of pinned source ingredients and methods. No training or automated AI endpoint. Title rules flag candidates; final decisions are pinned and source-bound.",
+    "limitation": "Internal adjudication comparison, not blinded independent human gold or a held-out model accuracy estimate. Difficulty/equipment remain heuristic; no dietary or ingredient authority delegated to AI.",
+    "decision": "Keep deterministic metadata at runtime and AI only as an advisory offline assistant; no autonomous reviewer service adopted.",
+    "records": [
+      {
+        "name": "Potatoes Anna",
+        "source_hash": "971cf26b952d139fcc5e82a92ce9791d5e9befbd082b847568218955cd80706c",
+        "title_rule": "side",
+        "adjudicated_category": "side",
+        "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Corn Bread (Lombardy)",
+        "source_hash": "ec8d9872ee9ec61152fc9ce9f0daf0be9a1cc1669ca0852550a97435df5bc50c",
+        "title_rule": "main",
+        "adjudicated_category": "side",
+        "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Grandma's Pie Crust",
+        "source_hash": "4f2dc46874099d69f24bca62dbf8e724efe0b2989c512c1aa6b478bb45d1167a",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Italian Meringue",
+        "source_hash": "6e239cea42df67be028552476c1d0c3d3c344655e6b676777279e538e538a7ed",
+        "title_rule": "dessert",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Knoephla (Small Flour Dumplings)",
+        "source_hash": "588bd8c1dece190085d92f4c4d548f70db1c19988876fc880b19c3920eeacb07",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Simple Buttercream",
+        "source_hash": "9a40cd86b31887bb796a78d50094ce5123fc8296d7f6da05fb630b90c552f18b",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Tangerine Jelly",
+        "source_hash": "7222d2da1e819cf7eb87bc1b845527769446c42510c1d5b1b930f4b18370b22c",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Baked Oatmeal",
+        "source_hash": "49c3b389ba4c2d002437100f6b15e83595dc551dbd90701bfdfaa31fc8fa7213",
+        "title_rule": "breakfast",
+        "adjudicated_category": "breakfast",
+        "reason": "A complete breakfast dish or ready-to-eat breakfast bake.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Pineapple Fried Rice",
+        "source_hash": "ce10400dab37046294b042406f2de929f8c37d4bbde819112e78cb608dc0173f",
+        "title_rule": "main",
+        "adjudicated_category": "incomplete",
+        "reason": "Source specifies hot cooked rice but the operational identity is uncooked rice; withheld pending explicit form re-curation.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Oat Milk (Homemade)",
+        "source_hash": "ad82167abd9fca3e27e4d883f8b5c46e2f64c95c7ebf3f78485e4646c0dad709",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Microwaved Scrambled Egg",
+        "source_hash": "41f50e02d3ace1000634cb2f1e59a44cbaf20047d0cccc83a631e5c2478d6d66",
+        "title_rule": "breakfast",
+        "adjudicated_category": "breakfast",
+        "reason": "A complete breakfast dish or ready-to-eat breakfast bake.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Thin Waffles",
+        "source_hash": "ec24e99793c57c40a95679d265a57b32de0f992a1eb68e62eaf9a6a900a0c41f",
+        "title_rule": "breakfast",
+        "adjudicated_category": "breakfast",
+        "reason": "A complete breakfast dish or ready-to-eat breakfast bake.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Zuppa alla Modenese",
+        "source_hash": "797c8b242c55f9ba2cce62ae8c5a24d179da037314b474b68a80e57c406e7efb",
+        "title_rule": "main",
+        "adjudicated_category": "incomplete",
+        "reason": "The method requires boiling stock but the ingredient list contains no stock identity or amount. Withheld pending source-completeness re-curation.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Churri (Indian Yogurt Herb Sauce)",
+        "source_hash": "18cdaed2314d92d35b8c0ed13dd4e07de0c2c7b8716e9e21d8abdd723d9eac63",
+        "title_rule": "component",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Akarange (Rwandan Tomato Sauce)",
+        "source_hash": "e3813c8c309ef73d13bc697d9d639d9dee74ba772e1310f410545160238805f6",
+        "title_rule": "component",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Mukhbaza",
+        "source_hash": "596b100cca57fcbdefc562a4deb95752774bbaf8311ecee423d161eee36685a5",
+        "title_rule": "main",
+        "adjudicated_category": "side",
+        "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+        "source_hash": "3585eadb5ae5d42ba225d4e8ffaf5e83070b819188698c67f7559d8ad325385e",
+        "title_rule": "main",
+        "adjudicated_category": "main",
+        "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Steamed Basmati Rice",
+        "source_hash": "0634cb9473abe13af26e03c0557b155996a8f33cf14898a189f63491b599d7c7",
+        "title_rule": "beverage",
+        "adjudicated_category": "side",
+        "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Chilli Oil",
+        "source_hash": "6961d03d3afc38882770123a52d693f8c26fdc36c60f194b8a1d85a179fc1479",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Hollandaise Sauce",
+        "source_hash": "a457d6fdc8a98e5f27298a4515b6d1be7a8a45bdbe99c1567b8729ac3da49a70",
+        "title_rule": "component",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Egg Butter",
+        "source_hash": "3e2daa06abd76073a184067e368e3125c2a7bfbbe3a345a595e1b6ad2d10c1fb",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Smoked Salmon Ravioli Filling",
+        "source_hash": "3fe2dbb2d90c012ab5c4ae5da61d4515f5a887cbb40616bb6f309b2e0d0a98b0",
+        "title_rule": "component",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Tzatziki",
+        "source_hash": "1f1a0a6065b3338df79171e08209661963e0fe70a753ace3e165d6499b43a42a",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "White Sauce",
+        "source_hash": "afaeff321ac6094e7007f13ce09b368da139b9891aedd9c826a9fc6286ee4c14",
+        "title_rule": "component",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Middle Eastern Lamb Kabobs",
+        "source_hash": "e8009c9680a821916700b64e77dc558b4c478b2f9ba60c056b89287781284686",
+        "title_rule": "main",
+        "adjudicated_category": "main",
+        "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Quiche Batter",
+        "source_hash": "b979347ac368e1d5fd9fb7120c25de9d1de8e81d8e72580a4a077c61d1ca73e8",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Balsamic Glaze",
+        "source_hash": "91c2797c8542bc84b1ea2019a4c6f49abe9af40151963d3e1847b4819d17d567",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Cheese Stuffed Tomatoes",
+        "source_hash": "1d074aeb07dc523efd8e7114dde1960b59e831e448acdd4a2681dedab8d0ed2a",
+        "title_rule": "main",
+        "adjudicated_category": "snack",
+        "reason": "A snack portion or fritter; retained for deliberate snack browsing.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Indian Beans",
+        "source_hash": "b1da21ff3488dc095e06cf899257734c772dd738ef1a9a421f754ad6f37edf5b",
+        "title_rule": "main",
+        "adjudicated_category": "incomplete",
+        "reason": "Canned lentils/kidney beans/tomatoes were mapped to incompatible plain forms; sauteing fat is also absent. Withheld pending ingredient and method re-curation.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Parmesan Cheese Soufflé",
+        "source_hash": "88a397d0bf33875c3c6bdbf8bcf8bf0c98b89e812bcd226597a86cfb282902be",
+        "title_rule": "main",
+        "adjudicated_category": "main",
+        "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Cocoa Mix",
+        "source_hash": "bb702999044c677749e6ab87886eb0eec4b209796d3ef527877f1617f87e3211",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Funkaso (Hausa Fritters)",
+        "source_hash": "1f404f8e849c045ae6bd07f1c01931d37fbff14e6c786db6f97af091504f9882",
+        "title_rule": "main",
+        "adjudicated_category": "snack",
+        "reason": "A snack portion or fritter; retained for deliberate snack browsing.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Cornstarch Slurry",
+        "source_hash": "51f12563b7fd3ce038cb06594277482e0db6a9b3a442c429e3919fa22148efd1",
+        "title_rule": "component",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Hummus III",
+        "source_hash": "b13ca6dc67a74886a710336526223742bf00da94fbe39291f517e08ef5b7a718",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Kondowole (Malawian Toasted Sesame Seeds)",
+        "source_hash": "482001b02b89becefbb095177037b8682ef2621902686b79d5cda3ec500e8d00",
+        "title_rule": "main",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Oat Bran Cereal",
+        "source_hash": "10497d1596da54c1c5d1a392fd05ad17000075e4f99b902f927b823e453ffbb5",
+        "title_rule": "breakfast",
+        "adjudicated_category": "incomplete",
+        "reason": "Source oat bran was mapped to oats; withheld pending explicit identity review.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Pan-Seared Chicken Breast",
+        "source_hash": "f4730c8a80b49eb4c394508baec41babcc9eb99b850f30c4c42e69571e953448",
+        "title_rule": "main",
+        "adjudicated_category": "main",
+        "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Simple Syrup",
+        "source_hash": "66c7b747f58da66d847a81feb3f652582b035fb568e27443151004889f554121",
+        "title_rule": "component",
+        "adjudicated_category": "component",
+        "reason": "A cooking input, condiment, filling or ingredient preparation; choose Preparations explicitly.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Soso (Coconut Rice)",
+        "source_hash": "d222a42eb303423e18dc171a5d5e736cceb73fe4a17ec84ceaa9f94d09362731",
+        "title_rule": "main",
+        "adjudicated_category": "side",
+        "reason": "Useful accompaniment or plain staple; retained as a side rather than a standalone meal.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Spicy Grilled Duck Breasts",
+        "source_hash": "2d9e00aee2e53ced4b784f008b76354312faf55e0413190e15850d5f19f298b4",
+        "title_rule": "main",
+        "adjudicated_category": "main",
+        "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Tofu and Couscous",
+        "source_hash": "40c72145d4bc21515a4428303d6dc556779a1c800109ad0c1361544594454fbb",
+        "title_rule": "main",
+        "adjudicated_category": "main",
+        "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Baked Brunch Omelet",
+        "source_hash": "7992ba28d0eeb65f9d50aa9e03b2bd37c6b72228a7ae6a6d1587caf9076e6235",
+        "title_rule": "breakfast",
+        "adjudicated_category": "main",
+        "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Steamed Salmon",
+        "source_hash": "cade5e4013610a919b922b4534cf6961ac8a3ae8fbe43a94e1c4a81189031731",
+        "title_rule": "beverage",
+        "adjudicated_category": "main",
+        "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base.",
+        "rule_would_offer_as_meal": false,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Fresh Mozzarella Bruschetta",
+        "source_hash": "8777d32d084650756ca959d12b99d96a51c279a78c8916ed0b2b326cd5df02e7",
+        "title_rule": "main",
+        "adjudicated_category": "snack",
+        "reason": "A snack portion or fritter; retained for deliberate snack browsing.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": false
+      },
+      {
+        "name": "Grilled Cheese Sandwich II",
+        "source_hash": "08ab0c07d0b816e3320d9832b5f68b93fb7e98ea58ca362371eabbea3aa85abd",
+        "title_rule": "main",
+        "adjudicated_category": "main",
+        "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Green Onion Omelet",
+        "source_hash": "26ce6520eba8159396a558efab1eb7f2af02ba0550c2a2c989e1d2ab518cca73",
+        "title_rule": "breakfast",
+        "adjudicated_category": "breakfast",
+        "reason": "A complete breakfast dish or ready-to-eat breakfast bake.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Easy Beef Supper",
+        "source_hash": "d0b8512c240006b10d7e2aaf39df545a0644ed47c2f7bca2ca54496fda1a080b",
+        "title_rule": "main",
+        "adjudicated_category": "main",
+        "reason": "A coherent ready-to-eat savoury dish with substantive protein, legumes or a mixed meal base.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      },
+      {
+        "name": "Chickpea Omelette",
+        "source_hash": "39b1d7ca05f4ba4bc2e8e221d5c04f48d694c104bedf1a512096ab49d10cee7b",
+        "title_rule": "breakfast",
+        "adjudicated_category": "breakfast",
+        "reason": "A complete breakfast dish or ready-to-eat breakfast bake.",
+        "rule_would_offer_as_meal": true,
+        "reviewed_meal_suitable": true
+      }
+    ]
+  }
+}

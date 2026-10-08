@@ -47,7 +47,23 @@ def _tokens(row: CustomerSession, customer: Customer, settings: Settings) -> Ses
 
 
 def _new_session(session: Session, customer: Customer, settings: Settings) -> SessionResponse:
-    session.execute(delete(CustomerSession).where(CustomerSession.expires_at <= datetime.now(UTC)))
+    # Serialize per-account session creation; avoid global cleanup work on login.
+    session.scalar(select(Customer.id).where(Customer.id == customer.id).with_for_update())
+    session.execute(
+        delete(CustomerSession).where(
+            CustomerSession.customer_id == customer.id,
+            CustomerSession.expires_at <= datetime.now(UTC),
+        )
+    )
+    existing = session.scalars(
+        select(CustomerSession)
+        .where(
+            CustomerSession.customer_id == customer.id,
+        )
+        .order_by(CustomerSession.expires_at.desc(), CustomerSession.id)
+    ).all()
+    for old in existing[4:]:
+        session.delete(old)
     row = CustomerSession(
         id=str(uuid4()),
         customer_id=customer.id,

@@ -267,7 +267,7 @@ class _CookingInstructionsSheetState
                 if (attribution.additionalCredit.isNotEmpty)
                   Text(attribution.additionalCredit),
                 Text(
-                  '${attribution.source == 'usda' ? 'Content basis' : 'License'}: ${attribution.licenseName}',
+                  '${attribution.source != 'wikibooks' ? 'Content basis' : 'License'}: ${attribution.licenseName}',
                 ),
                 if (attribution.revisionId.isNotEmpty)
                   Text('Reviewed revision: ${attribution.revisionId}'),
@@ -285,7 +285,7 @@ class _CookingInstructionsSheetState
                     _evidenceLink(attribution.revisionUrl, 'Reviewed revision'),
                     _evidenceLink(
                       attribution.historyUrl,
-                      attribution.source == 'usda'
+                      attribution.source != 'wikibooks'
                           ? 'Source publication'
                           : 'Contributor history',
                     ),

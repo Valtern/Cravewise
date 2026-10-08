@@ -70,15 +70,17 @@ def test_practical_append_prices_quantities_replay_and_all_300_reachable(real_en
             assert len(recipes) == 300
             pages = [
                 recommend_from_candidates(
-                    recipes, MealSearchConstraints(budget=None, limit=100, offset=n)
+                    recipes,
+                    MealSearchConstraints(budget=None, recipe_scope="all", limit=100, offset=n),
                 )
                 for n in (0, 100, 200, 300)
             ]
-            assert [len(p.recommendations) for p in pages] == [100, 100, 100, 0]
-            assert len({r.id for p in pages for r in p.recommendations}) == 300
+            assert [len(p.recommendations) for p in pages] == [100, 100, 96, 0]
+            assert len({r.id for p in pages for r in p.recommendations}) == 296
             assert len({p.catalog_revision for p in pages}) == 1
             assert pages[2] == recommend_from_candidates(
-                reversed(recipes), MealSearchConstraints(budget=None, limit=100, offset=200)
+                reversed(recipes),
+                MealSearchConstraints(budget=None, recipe_scope="all", limit=100, offset=200),
             )
             for recipe in recipes:
                 pantry = [i.ingredient.normalized_name for i in recipe.ingredients]
@@ -110,7 +112,7 @@ def test_practical_append_prices_quantities_replay_and_all_300_reachable(real_en
             recipes[0].description = "Changed catalog detail"
             assert (
                 recommend_from_candidates(
-                    recipes, MealSearchConstraints(budget=None)
+                    recipes, MealSearchConstraints(budget=None, recipe_scope="all")
                 ).catalog_revision
                 != first_revision
             )

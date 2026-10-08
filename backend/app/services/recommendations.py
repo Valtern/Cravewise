@@ -13,6 +13,7 @@ from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize
 from app.core.modeled_prices import EVIDENCE_PRIORITY, model_payload, usable_model
 from app.core.pricing import STALE_DAYS, purchase_cost
 from app.core.quantity_estimates import usable_quantity_estimate
+from app.core.recipe_quality import in_recipe_scope
 from app.models import IngredientPrice, Recipe, RecipeIngredient
 from app.repositories.recipes import list_recipe_candidates
 from app.schemas.constraints import MealSearchConstraints
@@ -257,6 +258,8 @@ def recommend_from_candidates(
 ) -> RecommendationResponse:
     feasible = []
     for recipe in candidates:
+        if not in_recipe_scope(recipe, constraints.recipe_scope):
+            continue
         result = evaluate_recipe(recipe, constraints)
         if result is not None:
             feasible.append(result)
@@ -289,4 +292,6 @@ def recommend_from_candidates(
 
 
 def recommend_meals(session: Session, constraints: MealSearchConstraints) -> RecommendationResponse:
-    return recommend_from_candidates(list_recipe_candidates(session), constraints)
+    return recommend_from_candidates(
+        list_recipe_candidates(session, scope=constraints.recipe_scope), constraints
+    )

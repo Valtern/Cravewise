@@ -115,7 +115,12 @@ def test_real_api_budget_restrictions_exclusions_order_and_source_gaps(real_engi
         patch("urllib.request.urlopen", side_effect=AssertionError("HTTP forbidden")),
     ):
         assert len(client.get("/api/v1/ingredients").json()) == 263
-        body = {"budget": "0", "available_ingredients": ["potato", "butter"], "limit": 100}
+        body = {
+            "recipe_scope": "all",
+            "budget": "0",
+            "available_ingredients": ["potato", "butter"],
+            "limit": 100,
+        }
         first = client.post("/api/v1/recommendations", json=body)
         assert first.status_code == 200
         assert first.json() == client.post("/api/v1/recommendations", json=body).json()
@@ -144,6 +149,7 @@ def test_real_api_budget_restrictions_exclusions_order_and_source_gaps(real_engi
             json={
                 "budget": "0",
                 "available_ingredients": ["sugar", "water"],
+                "recipe_scope": "component",
                 "restrictions": ["vegan"],
             },
         ).json()

@@ -38,7 +38,7 @@ def test_rate_limits_scopes_cors_health_and_recovery(catalog_client):
             headers={**origin, "Access-Control-Request-Method": "POST"},
         )
         assert preflight.status_code == 200
-    assert catalog_client.get("/docs").status_code == 200
+    assert catalog_client.get("/docs").status_code == 404
     now[0] += 59.1
     assert catalog_client.post("/api/v1/recommendations", json={}).headers["retry-after"] == "1"
     now[0] += 0.9

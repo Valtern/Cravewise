@@ -2,6 +2,7 @@
 
 from pydantic import BaseModel, ConfigDict
 
+from app.core.recipe_quality import recipe_quality
 from app.core.recipe_rights import recipe_credit
 
 
@@ -30,12 +31,16 @@ class RecipeSummary(BaseModel):
     servings: int | None
     cuisine: str | None
     attribution: RecipeAttribution | None = None
+    recipe_kind: str | None = None
 
 
 def recipe_summary(recipe) -> RecipeSummary:
     summary = RecipeSummary.model_validate(recipe)
     row = recipe.import_record
-    if row and row.source in {"wikibooks", "usda"}:
+    quality = recipe_quality(recipe)
+    if quality:
+        summary = summary.model_copy(update={"recipe_kind": quality["category"]})
+    if row and row.source in {"wikibooks", "usda", "nhlbi"}:
         data = row.data
         license_ = data.get("license", {})
         attribution = RecipeAttribution(

@@ -122,7 +122,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
   String _requestKey() {
     final constraints = _ref.read(constraintsProvider);
     return jsonEncode([
-      constraints.budget, 'TWD',
+      constraints.budget, 'TWD', constraints.recipeScope,
       _ref.read(pantryProvider).toList()..sort(),
       const <String>[], // excluded_ingredients in this flow
       constraints.restrictions.toList()..sort(), _limit,
@@ -241,6 +241,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     try {
       final response = await service.getRecommendations(
         budget: constraints.budget,
+        recipeScope: constraints.recipeScope,
         availableIngredients: pantrySnapshot.toList(growable: false),
         restrictions: constraints.restrictions.toList(),
         limit: _limit,

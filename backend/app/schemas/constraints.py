@@ -32,6 +32,9 @@ class MealSearchConstraints(BaseModel):
     # existing zero additional spend semantics.
     budget: Decimal | None = Field(ge=0, max_digits=10, decimal_places=2)
     currency: Literal["TWD"] = "TWD"
+    recipe_scope: Literal[
+        "meals", "all", "main", "breakfast", "side", "snack", "dessert", "beverage", "component"
+    ] = "meals"
     available_ingredients: list[IngredientName] = Field(
         default_factory=list, max_length=INGREDIENT_ENTRY_LIMIT
     )
