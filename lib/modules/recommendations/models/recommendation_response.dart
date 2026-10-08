@@ -8,11 +8,13 @@ class RecommendationResponse {
     required this.currency,
     required this.totalFeasible,
     required this.recommendations,
+    this.catalogRevision,
   });
 
   final String currency;
   final int totalFeasible;
   final List<MealRecommendation> recommendations;
+  final String? catalogRevision;
 
   factory RecommendationResponse.fromJson(Map<String, dynamic> json) {
     final recList = json['recommendations'];
@@ -29,6 +31,7 @@ class RecommendationResponse {
       currency: (json['currency'] as String?)?.trim() ?? 'TWD',
       totalFeasible: (json['total_feasible'] as num?)?.toInt() ?? list.length,
       recommendations: List.unmodifiable(list),
+      catalogRevision: json['catalog_revision'] as String?,
     );
   }
 }
@@ -47,6 +50,7 @@ class MealRecommendation {
     required this.estimatedAdditionalCost,
     this.instructions = '',
     this.attribution,
+    this.costIsApproximate = false,
   });
 
   final int id;
@@ -54,6 +58,7 @@ class MealRecommendation {
   final String description;
   final String instructions;
   final RecipeAttribution? attribution;
+  final bool costIsApproximate;
   final int? prepMinutes;
   final int? servings;
   String get timingLabel =>
@@ -75,7 +80,7 @@ class MealRecommendation {
 
   String get formattedCost => estimatedAdditionalCost == null
       ? 'Cost unavailable'
-      : formatEstimatedTwd(estimatedAdditionalCost!);
+      : '${costIsApproximate ? 'Approx. ' : ''}${formatEstimatedTwd(estimatedAdditionalCost!)}';
 
   factory MealRecommendation.fromJson(Map<String, dynamic> json) {
     final covered = <RecipeIngredientItem>[];
@@ -126,6 +131,7 @@ class MealRecommendation {
       coveredIngredients: List.unmodifiable(covered),
       missingIngredients: List.unmodifiable(missing),
       estimatedAdditionalCost: costStr,
+      costIsApproximate: json['cost_is_approximate'] == true,
     );
   }
 }
@@ -168,6 +174,7 @@ class RecipeMissingIngredientItem {
     required this.estimatedCost,
     this.pricing,
     this.sourceMeasure,
+    this.quantityEstimate,
   });
 
   final String name;
@@ -176,6 +183,10 @@ class RecipeMissingIngredientItem {
   final String? estimatedCost;
   final PricingProvenance? pricing;
   final String? sourceMeasure;
+  final Map<String, dynamic>? quantityEstimate;
+  String? get quantityEstimateLabel => quantityEstimate == null
+      ? null
+      : 'Cost uses approx. ${quantityEstimate!['quantity'].toString().replaceFirst(RegExp(r'\.0+$'), '')} ${quantityEstimate!['unit']}';
   String get amountLabel => sourceMeasure?.isNotEmpty == true
       ? sourceMeasure!
       : quantity.isEmpty
@@ -206,6 +217,9 @@ class RecipeMissingIngredientItem {
       unit: (json['unit'] as String?)?.trim() ?? '',
       estimatedCost: costStr,
       sourceMeasure: json['source_measure'] as String?,
+      quantityEstimate: json['quantity_estimate'] is Map<String, dynamic>
+          ? json['quantity_estimate'] as Map<String, dynamic>
+          : null,
       pricing: json['pricing'] is Map<String, dynamic>
           ? PricingProvenance.fromJson(json['pricing'])
           : null,
@@ -302,6 +316,7 @@ Uri? catalogEvidenceUri(String value) {
     'de.wikibooks.org',
     'creativecommons.org',
     'eng.moa.gov.tw',
+    'fns-prod.azureedge.us',
     'www.moa.gov.tw',
     'data.moa.gov.tw',
   };

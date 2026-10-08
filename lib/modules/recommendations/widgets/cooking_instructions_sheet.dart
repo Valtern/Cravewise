@@ -128,6 +128,12 @@ class _CookingInstructionsSheetState
               const SizedBox(height: 8),
               Text(meal.description),
             ],
+            if (meal.costIsApproximate) ...[
+              const SizedBox(height: 8),
+              const Text(
+                'Approximate portion costs use modeled prices or quantities. Check the recipe amounts before buying; full pack checkout costs can differ.',
+              ),
+            ],
             const SizedBox(height: 20),
             Text('Ingredients', style: textTheme.titleMedium),
             const SizedBox(height: 8),
@@ -176,7 +182,10 @@ class _CookingInstructionsSheetState
                               name: item.displayName,
                               detail:
                                   '${item.amountLabel} · ${item.formattedCost}',
-                              evidenceLabel: item.pricing?.label,
+                              evidenceLabel: [
+                                item.pricing?.label,
+                                item.quantityEstimateLabel,
+                              ].whereType<String>().join(' · '),
                             ),
                           ),
                       ],
@@ -235,7 +244,9 @@ class _CookingInstructionsSheetState
               Text('Credit: ${attribution.credit}'),
               if (attribution.additionalCredit.isNotEmpty)
                 Text(attribution.additionalCredit),
-              Text('License: ${attribution.licenseName}'),
+              Text(
+                '${attribution.source == 'usda' ? 'Content basis' : 'License'}: ${attribution.licenseName}',
+              ),
               if (attribution.revisionId.isNotEmpty)
                 Text('Reviewed revision: ${attribution.revisionId}'),
               if (attribution.changes.isNotEmpty)
@@ -250,8 +261,18 @@ class _CookingInstructionsSheetState
                       'Original recipe source',
                     ),
                   _evidenceLink(attribution.revisionUrl, 'Reviewed revision'),
-                  _evidenceLink(attribution.historyUrl, 'Contributor history'),
-                  _evidenceLink(attribution.licenseUrl, 'CC BY-SA license'),
+                  _evidenceLink(
+                    attribution.historyUrl,
+                    attribution.source == 'usda'
+                        ? 'Source publication'
+                        : 'Contributor history',
+                  ),
+                  _evidenceLink(
+                    attribution.licenseUrl,
+                    attribution.source == 'wikibooks'
+                        ? 'CC BY-SA license'
+                        : 'Source rights',
+                  ),
                 ],
               ),
             ],

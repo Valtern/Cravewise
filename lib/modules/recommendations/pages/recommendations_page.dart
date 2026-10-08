@@ -44,7 +44,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
       title: 'Meals for you',
       subtitle: constraints.budget == null
           ? 'Recipes matching your food restrictions, with pantry matches first.'
-          : 'Recipes with a complete missing-ingredient estimate within your budget.',
+          : 'Recipes whose estimated missing-ingredient costs fit your budget.',
       children: [
         // Active parameters summary
         AppPanel(
@@ -91,7 +91,10 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                   size: 20,
                   color: AppPalette.olive,
                 ),
-                onPressed: state.isLoading || state.isRateLimited
+                onPressed:
+                    state.isLoading ||
+                        state.isLoadingMore ||
+                        state.isRateLimited
                     ? null
                     : () => ref
                           .read(recommendationsProvider.notifier)
@@ -354,51 +357,38 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         MealResultsList(
-          key: ObjectKey(response),
+          key: ValueKey('meals_generation_${state.generation}'),
           height: (MediaQuery.sizeOf(context).height * 0.52).clamp(260, 1000),
           meals: meals,
-        ),
-        const SizedBox(height: 16),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 12,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            OutlinedButton.icon(
-              onPressed:
-                  state.pageOffset == 0 ||
-                      state.isLoading ||
-                      state.isStale ||
-                      state.isRateLimited
-                  ? null
-                  : () => ref
-                        .read(recommendationsProvider.notifier)
-                        .fetchRecommendations(offset: state.pageOffset - 100),
-              icon: const Icon(Icons.chevron_left),
-              label: const Text('Previous recipes'),
-            ),
-            Text(
-              'Recipes ${state.pageOffset + 1}–${state.pageOffset + meals.length} of ${response.totalFeasible}',
-            ),
-            OutlinedButton.icon(
-              onPressed:
-                  state.pageOffset + meals.length >= response.totalFeasible ||
-                      state.isLoading ||
-                      state.isStale ||
-                      state.isRateLimited
-                  ? null
-                  : () => ref
-                        .read(recommendationsProvider.notifier)
-                        .fetchRecommendations(offset: state.pageOffset + 100),
-              icon: const Icon(Icons.chevron_right),
-              label: const Text('Next recipes'),
-            ),
-          ],
+          loadingMore: state.isLoadingMore,
+          onLoadMore:
+              state.hasMore &&
+                  !state.isStale &&
+                  !state.isLoading &&
+                  !state.isError &&
+                  !state.isRateLimited
+              ? () => ref.read(recommendationsProvider.notifier).loadMore()
+              : null,
+          footer: state.hasMore && state.isError && !state.isStale
+              ? TextButton.icon(
+                  onPressed: state.isRateLimited
+                      ? null
+                      : () => ref
+                            .read(recommendationsProvider.notifier)
+                            .loadMore(),
+                  icon: const Icon(Icons.refresh),
+                  label: Text(
+                    state.isRateLimited
+                        ? 'Wait to load more recipes'
+                        : 'Retry loading more recipes',
+                  ),
+                )
+              : null,
         ),
         const SizedBox(height: 12),
         Center(
           child: Text(
-            'Costs estimate ingredient portions in TWD. Each priced ingredient shows its evidence; unavailable costs stay unknown.',
+            'Portion estimates, not full pack checkout costs. Approximate amounts are marked; unresolved costs stay unknown.',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: 12,

@@ -111,8 +111,7 @@ void main() {
             ).navigationBarTheme.backgroundColor,
             Colors.transparent,
           );
-          if (page.$1 == AppRoutes.pantry ||
-              page.$1 == AppRoutes.recommendations) {
+          if (page.$1 == AppRoutes.pantry) {
             await tester.ensureVisible(
               find.byKey(const ValueKey('index_navigation_row')),
             );
