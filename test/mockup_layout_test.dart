@@ -131,10 +131,13 @@ void main() {
             await tester.ensureVisible(find.text('Cooking Instructions').first);
             await tester.tap(find.text('Cooking Instructions').first);
             await tester.pumpAndSettle();
-            expect(
-              find.text('1. Rinse rice.\n2. Cook until tender.'),
-              findsOneWidget,
+            expect(find.text('Rinse rice.'), findsOneWidget);
+            await tester.scrollUntilVisible(
+              find.text('Cook until tender.'),
+              100,
+              scrollable: find.byType(Scrollable).last,
             );
+            expect(find.text('Cook until tender.'), findsOneWidget);
             expect(
               find.text('35 min · 2 servings · NT\$1.44 estimated additional'),
               findsOneWidget,

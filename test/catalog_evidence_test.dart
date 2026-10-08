@@ -250,9 +250,19 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('Credit: Wikibooks contributors'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Translated from German Wikibooks contributors.'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(
         find.text('Translated from German Wikibooks contributors.'),
         findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.text('License: Creative Commons Attribution-ShareAlike 4.0'),
+        100,
+        scrollable: find.byType(Scrollable).first,
       );
       expect(
         find.text('License: Creative Commons Attribution-ShareAlike 4.0'),

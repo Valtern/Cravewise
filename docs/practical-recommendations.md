@@ -162,7 +162,7 @@ promotion to install this supplement. Development activation and final verificat
 are recorded in the audit. Production remains untouched. Proceed to formal Phase 1
 evaluation with quantity censoring and fallback-quality strata, then semantic work.
 
-## Verified development result
+## Verified development result (before the approved cooking follow-up merge)
 
 Implementation `10c9804` passed backend/Flutter CI and Android safety CI; Railway
 development API deployment `cc085adf-c07a-40b9-a58a-14d538f00581` succeeded.
