@@ -1,0 +1,250 @@
+{
+  "source_url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/HarvestofRecipes.pdf",
+  "source_sha256": "36582eae02afef1fbb3e9b5ae3e1a2409c73bb84a60e8c40d53e486fad56169e",
+  "policy": "Twice the largest published batch or per-serving seasoning dose, plus the household margin. Economic allowance only; not a cooking instruction or calibrated upper bound.",
+  "observations": [
+    {
+      "ingredient": "salt",
+      "pdf_page": 19,
+      "servings": 4,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 23,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 25,
+      "servings": 6,
+      "authored_measure": "1 teaspoon salt",
+      "grams": "6"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 27,
+      "servings": 12,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 29,
+      "servings": 12,
+      "authored_measure": "1 teaspoon salt",
+      "grams": "6"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 31,
+      "servings": 4,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 33,
+      "servings": 12,
+      "authored_measure": "\u00bd teaspoon salt",
+      "grams": "3.0"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 37,
+      "servings": 6,
+      "authored_measure": "\u00bd teaspoon salt",
+      "grams": "3.0"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 39,
+      "servings": 6,
+      "authored_measure": "\u00bd teaspoon salt",
+      "grams": "3.0"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 39,
+      "servings": 6,
+      "authored_measure": "\u00bd teaspoon black pepper",
+      "grams": "1.15"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 43,
+      "servings": 6,
+      "authored_measure": "\u00bd teaspoon salt",
+      "grams": "3.0"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 43,
+      "servings": 6,
+      "authored_measure": "\u00bd teaspoon black pepper",
+      "grams": "1.15"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 47,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 51,
+      "servings": 6,
+      "authored_measure": "\u00bd teaspoon salt",
+      "grams": "3.0"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 55,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 57,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 63,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 67,
+      "servings": 4,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 67,
+      "servings": 4,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 73,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 77,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 79,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 81,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 81,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 83,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 83,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 85,
+      "servings": 4,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 85,
+      "servings": 4,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 87,
+      "servings": 4,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 89,
+      "servings": 6,
+      "authored_measure": "\u00bc\tteaspoon\tsalt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "salt",
+      "pdf_page": 93,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon salt",
+      "grams": "1.50"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 93,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    },
+    {
+      "ingredient": "black pepper",
+      "pdf_page": 95,
+      "servings": 6,
+      "authored_measure": "\u00bc teaspoon black pepper",
+      "grams": "0.575"
+    }
+  ],
+  "allowances": {
+    "salt": {
+      "batch_grams": "12",
+      "grams_per_serving": "2",
+      "donor_count": 20
+    },
+    "black pepper": {
+      "batch_grams": "2.30",
+      "grams_per_serving": "0.38333333333333333333333333333333333333333333333334",
+      "donor_count": 13
+    }
+  }
+}

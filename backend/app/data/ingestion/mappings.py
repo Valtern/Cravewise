@@ -78,6 +78,10 @@ DISCOVERY_CATALOG = json.loads(
     (Path(__file__).parent.parent / "discovery_catalog.json").read_text(encoding="utf-8")
 )
 CANONICAL.update({item["name"]: item for item in DISCOVERY_CATALOG["new_ingredients"]})
+PRACTICAL_CATALOG = json.loads(
+    (Path(__file__).parent.parent / "practical_catalog.json").read_text(encoding="utf-8")
+)
+CANONICAL.update({item["name"]: item for item in PRACTICAL_CATALOG["new_ingredients"]})
 MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "onions": "onion",
     "carrots": "carrot",

@@ -18,7 +18,9 @@ from app.models import DailyPriceReference, Ingredient, IngredientPrice
 DEVELOPMENT_HOST = "ep-jolly-forest-b3r3tnoz.c-4.ap-southeast-1.aws.neon.tech"
 
 
-def save_models(session: Session, references: list[dict], now: datetime) -> dict:
+def save_models(
+    session: Session, references: list[dict], now: datetime, *, replace_all: bool = True
+) -> dict:
     """Immutable model records; archive only this source, never source observations."""
     ingredients = {r.normalized_name: r for r in session.scalars(select(Ingredient))}
     old = list(
@@ -86,7 +88,7 @@ def save_models(session: Session, references: list[dict], now: datetime) -> dict
             current[key] = row
             activated += 1
     for key, row in current.items():
-        if key not in keys:
+        if replace_all and key not in keys:
             row.is_current = False
     session.flush()
     return dict(

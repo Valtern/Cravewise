@@ -65,7 +65,12 @@ def test_append_replay_and_all_pages_preserve_safety_and_existing_data(real_engi
                         )
                         is None
                     )
-                if any(i.quantity is None and not i.is_optional for i in recipe.ingredients):
+                if any(
+                    i.quantity is None
+                    and not i.is_optional
+                    and i.ingredient.normalized_name != "water"
+                    for i in recipe.ingredients
+                ):
                     assert evaluate_recipe(recipe, MealSearchConstraints(budget=1000000)) is None
             shirazi = next(r for r in candidates if r.name == "Salad Shirazi")
             assert (

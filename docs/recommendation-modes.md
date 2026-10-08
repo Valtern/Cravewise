@@ -1,5 +1,8 @@
 # Pantry matching and budget modes
 
+The initial measurements below are historical. The subsequent offline quantity
+model and 300-recipe results are in [practical recommendations](practical-recommendations.md).
+
 The evaluator separates hard ingredient and dietary safety from optional costability.
 With the unchanged development catalog, empty pantry and NT$1,000 still returns
 8 recipes; No limit returns 212. It does not manufacture quantities or free costs.
