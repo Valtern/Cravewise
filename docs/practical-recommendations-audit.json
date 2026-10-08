@@ -1,0 +1,1321 @@
+{
+  "state": "development activated and hosted verified; experimental PR 28 open and unmerged",
+  "baseline_commit": "24dbc3d93670089d0933d13897358e6d07a868c9",
+  "before": {
+    "active_recipes": 266,
+    "complete_costs": 8,
+    "approximate_complete": 0,
+    "blocker_lines": {
+      "unknown_quantity": 1191,
+      "unpriced": 133
+    },
+    "unpriced_pairs": 45,
+    "modes": {
+      "empty_None": 266,
+      "empty_1000": 8,
+      "empty_0": 0,
+      "common12_None": 266,
+      "common12_1000": 24,
+      "common12_0": 11
+    },
+    "median_complete_cost": "106.5",
+    "max_complete_cost": "281",
+    "nearest_to_complete": [
+      {
+        "name": "Brandy Butter",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Cheesecake Cups",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Coquitos (Coconut Macaroons)",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Corn Bread (Lombardy)",
+        "blockers": 1,
+        "unknown": 0,
+        "unpriced": 1
+      },
+      {
+        "name": "Flan Patissier",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Kele Ka Halwa (Fried Bananas in Milk)",
+        "blockers": 1,
+        "unknown": 0,
+        "unpriced": 1
+      },
+      {
+        "name": "Microwaved Scrambled Egg",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Oat Milk (Homemade)",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Pineapple Juice",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Potatoes Anna",
+        "blockers": 1,
+        "unknown": 0,
+        "unpriced": 1
+      },
+      {
+        "name": "Sauerkraut I",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Scribbled Eggs",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      }
+    ]
+  },
+  "after": {
+    "active_recipes": 300,
+    "complete_costs": 86,
+    "approximate_complete": 86,
+    "blocker_lines": {
+      "unknown_quantity": 371,
+      "unpriced": 78
+    },
+    "unpriced_pairs": 43,
+    "modes": {
+      "empty_None": 300,
+      "empty_1000": 86,
+      "empty_0": 0,
+      "common12_None": 300,
+      "common12_1000": 104,
+      "common12_0": 11
+    },
+    "median_complete_cost": "105",
+    "max_complete_cost": "773",
+    "nearest_to_complete": [
+      {
+        "name": "'Out of Salad Dressing' Salad Dressing",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Algerian Coca",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Algerian Mint Tea",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Almond Pancakes",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Anzac Biscuits II",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Apple Brown Betty",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Apple Streusel Muffins",
+        "blockers": 1,
+        "unknown": 0,
+        "unpriced": 1
+      },
+      {
+        "name": "Apple-Pear Crumble",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Baked Fish with Onion",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Black Pepper Syrup",
+        "blockers": 1,
+        "unknown": 0,
+        "unpriced": 1
+      },
+      {
+        "name": "Buttermilk Ranch Dressing",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      },
+      {
+        "name": "Carrot and Coriander Soup",
+        "blockers": 1,
+        "unknown": 1,
+        "unpriced": 0
+      }
+    ],
+    "quantity_diagnostic": {
+      "lines": 45,
+      "ingredients": 13,
+      "median_absolute_percentage_error": 14.661764705882362,
+      "underestimate_rate": 0.4,
+      "overestimate_rate": 0.6,
+      "large_over_2x": 1,
+      "limitation": "Small nonrepresentative authored dual-measure diagnostic; no calibrated confidence or package checkout accuracy. Fixed policy, no training."
+    },
+    "quantity_estimates": 1172
+  },
+  "margin_sensitivity": {
+    "1.00": {
+      "active_recipes": 300,
+      "complete_costs": 86,
+      "approximate_complete": 86,
+      "blocker_lines": {
+        "unknown_quantity": 371,
+        "unpriced": 78
+      },
+      "unpriced_pairs": 43,
+      "modes": {
+        "empty_None": 300,
+        "empty_1000": 86,
+        "empty_0": 0,
+        "common12_None": 300,
+        "common12_1000": 104,
+        "common12_0": 11
+      },
+      "median_complete_cost": "91.5",
+      "max_complete_cost": "698",
+      "nearest_to_complete": [
+        {
+          "name": "'Out of Salad Dressing' Salad Dressing",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Algerian Coca",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Algerian Mint Tea",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Almond Pancakes",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Anzac Biscuits II",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Apple Brown Betty",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Apple Streusel Muffins",
+          "blockers": 1,
+          "unknown": 0,
+          "unpriced": 1
+        },
+        {
+          "name": "Apple-Pear Crumble",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Baked Fish with Onion",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Black Pepper Syrup",
+          "blockers": 1,
+          "unknown": 0,
+          "unpriced": 1
+        },
+        {
+          "name": "Buttermilk Ranch Dressing",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Carrot and Coriander Soup",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        }
+      ],
+      "quantity_diagnostic": {
+        "lines": 45,
+        "ingredients": 13,
+        "median_absolute_percentage_error": 13.194444444444443,
+        "underestimate_rate": 0.7555555555555555,
+        "overestimate_rate": 0.24444444444444444,
+        "large_over_2x": 0,
+        "limitation": "Small nonrepresentative authored dual-measure diagnostic; no calibrated confidence or package checkout accuracy. Fixed policy, no training."
+      },
+      "quantity_estimates": 1172
+    },
+    "1.15": {
+      "active_recipes": 300,
+      "complete_costs": 86,
+      "approximate_complete": 86,
+      "blocker_lines": {
+        "unknown_quantity": 371,
+        "unpriced": 78
+      },
+      "unpriced_pairs": 43,
+      "modes": {
+        "empty_None": 300,
+        "empty_1000": 86,
+        "empty_0": 0,
+        "common12_None": 300,
+        "common12_1000": 104,
+        "common12_0": 11
+      },
+      "median_complete_cost": "105",
+      "max_complete_cost": "773",
+      "nearest_to_complete": [
+        {
+          "name": "'Out of Salad Dressing' Salad Dressing",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Algerian Coca",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Algerian Mint Tea",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Almond Pancakes",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Anzac Biscuits II",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Apple Brown Betty",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Apple Streusel Muffins",
+          "blockers": 1,
+          "unknown": 0,
+          "unpriced": 1
+        },
+        {
+          "name": "Apple-Pear Crumble",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Baked Fish with Onion",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Black Pepper Syrup",
+          "blockers": 1,
+          "unknown": 0,
+          "unpriced": 1
+        },
+        {
+          "name": "Buttermilk Ranch Dressing",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Carrot and Coriander Soup",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        }
+      ],
+      "quantity_diagnostic": {
+        "lines": 45,
+        "ingredients": 13,
+        "median_absolute_percentage_error": 14.661764705882362,
+        "underestimate_rate": 0.4,
+        "overestimate_rate": 0.6,
+        "large_over_2x": 1,
+        "limitation": "Small nonrepresentative authored dual-measure diagnostic; no calibrated confidence or package checkout accuracy. Fixed policy, no training."
+      },
+      "quantity_estimates": 1172
+    },
+    "1.25": {
+      "active_recipes": 300,
+      "complete_costs": 86,
+      "approximate_complete": 86,
+      "blocker_lines": {
+        "unknown_quantity": 371,
+        "unpriced": 78
+      },
+      "unpriced_pairs": 43,
+      "modes": {
+        "empty_None": 300,
+        "empty_1000": 86,
+        "empty_0": 0,
+        "common12_None": 300,
+        "common12_1000": 104,
+        "common12_0": 11
+      },
+      "median_complete_cost": "110.5",
+      "max_complete_cost": "822",
+      "nearest_to_complete": [
+        {
+          "name": "'Out of Salad Dressing' Salad Dressing",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Algerian Coca",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Algerian Mint Tea",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Almond Pancakes",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Anzac Biscuits II",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Apple Brown Betty",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Apple Streusel Muffins",
+          "blockers": 1,
+          "unknown": 0,
+          "unpriced": 1
+        },
+        {
+          "name": "Apple-Pear Crumble",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Baked Fish with Onion",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Black Pepper Syrup",
+          "blockers": 1,
+          "unknown": 0,
+          "unpriced": 1
+        },
+        {
+          "name": "Buttermilk Ranch Dressing",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        },
+        {
+          "name": "Carrot and Coriander Soup",
+          "blockers": 1,
+          "unknown": 1,
+          "unpriced": 0
+        }
+      ],
+      "quantity_diagnostic": {
+        "lines": 45,
+        "ingredients": 13,
+        "median_absolute_percentage_error": 23.155381944444443,
+        "underestimate_rate": 0.26666666666666666,
+        "overestimate_rate": 0.7333333333333333,
+        "large_over_2x": 1,
+        "limitation": "Small nonrepresentative authored dual-measure diagnostic; no calibrated confidence or package checkout accuracy. Fixed policy, no training."
+      },
+      "quantity_estimates": 1172
+    }
+  },
+  "catalog_activation": {
+    "policy": "practical-catalog-v1",
+    "dry_run": false,
+    "recipes_added": 34,
+    "ingredients_added": 31,
+    "prices_added": 0,
+    "existing_recipes_changed": 0
+  },
+  "price_activation": {
+    "dry_run": false,
+    "category_references": 7,
+    "fallback_dimensions_added": 28,
+    "fallback_policy": "CraveWise practical catalog fallback v1; placeholder, not a market quote",
+    "fallback_rate": "30 TWD / 100 canonical units; unvalidated final placeholder",
+    "source_observations_changed": 0,
+    "existing_references_archived": 0
+  },
+  "ingredients_before": 276,
+  "ingredients_after": 307,
+  "unlocked": [
+    "Apple Cobbler",
+    "Apple Crisp II",
+    "Ayran (Turkish Yogurt Drink)",
+    "Baked Oatmeal",
+    "Balsamic Glaze",
+    "Basic Scrambled Eggs",
+    "Basic Vinaigrette",
+    "Beef and Vegetable Soup",
+    "Beef and Vegetables with Rice",
+    "Boiled Yellow Split Peas",
+    "Boxty (Irish Potato Cakes)",
+    "Brandy Butter",
+    "Bu\u00c3\u00b1uelos (Sweet Fried Pastry)",
+    "Cabbage Salad",
+    "Carrot Cake II",
+    "Cayenne Hot Sauce",
+    "Charoset (Ashkenazi)",
+    "Chicken Posole",
+    "Chicken Salad with Apple and Raisins",
+    "Chicken and Pasta Casserole",
+    "Chickpea Omelette",
+    "Chilli Oil",
+    "Citrus Tuna Melt",
+    "Coquitos (Coconut Macaroons)",
+    "Cornstarch Slurry",
+    "Cr\u00c3\u00a8me P\u00c3\u00a2tissi\u00c3\u00a8re",
+    "Date Squares",
+    "Egg Butter",
+    "Egyptian Lentil Soup",
+    "Ensalada Rusa (Uruguayan Potato Salad)",
+    "Flan Patissier",
+    "Flapjacks (Traditional Scottish Recipe)",
+    "French Dressing",
+    "Fresh Tomato Salsa with Apple",
+    "Fried Eggs (Olive Oil-basted)",
+    "Fry Sauce",
+    "Garden Pasta Salad",
+    "Grandmother Grout's Cake",
+    "Green Bean and Rice Casserole",
+    "Halva (Wheat-based)",
+    "Haupia (Hawaiian Coconut Pudding)",
+    "Hearty Beef Soup",
+    "Honey Bourbon Marinade",
+    "Hot Chocolate",
+    "Kal Kals (Sweet Curled Fritters)",
+    "Kansas City Barbecue Sauce",
+    "Kele Ka Halwa (Fried Bananas in Milk)",
+    "Maple Cumin Glazed Grilled Bananas",
+    "Mishti Doi (Bengali Sweetened Yogurt)",
+    "Nshima",
+    "Oat Bran Cereal",
+    "Oat Milk (Homemade)",
+    "Omo tuo",
+    "Piadina (Thin Italian Flatbread)",
+    "Potatoes Anna",
+    "Pralin",
+    "Pumpkin Soup with Beef",
+    "Rice Milk",
+    "Rice Pudding",
+    "Roasted Potatoes with Onion and Pepper",
+    "Russian-style Waffle Cake",
+    "Sauerkraut I",
+    "Sauerkraut II",
+    "Sesame Ginger Marinade",
+    "Simple Boiled Chickpeas",
+    "Snappy Ginger Muffins",
+    "Spicy Chickpeas",
+    "Steamed Basmati Rice",
+    "Sweet Potato Casserole with Oats",
+    "Sweet and Sour Grilled Tuna",
+    "Thin Waffles",
+    "Tomato Ketchup",
+    "Tortilla Espa\u00c3\u00b1ola de Patatas",
+    "Tuwo Shinkafa (Nigerian Mashed Rice)",
+    "Ugali (Rwandan Cornmeal Porridge)",
+    "Whiskey Barbecue Sauce",
+    "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+    "Zippuli (Italian Potato Cheese Fritters)"
+  ],
+  "previous_complete_cost_changes": [],
+  "all_pages": {
+    "sizes": [
+      100,
+      100,
+      100,
+      0
+    ],
+    "unique_ids": 300,
+    "single_revision": true
+  },
+  "backend_compute_ms": {
+    "median": 445.69370010867715,
+    "max": 511.61670009605587,
+    "runs": 5,
+    "location": "Local Windows CPU, already loaded SQLite snapshot; excludes database and network; not Android."
+  },
+  "verification": {
+    "backend_tests": 545,
+    "flutter_tests": 151,
+    "flutter_analyze": "passed",
+    "ruff": "passed",
+    "android_release_safety": 91,
+    "mutation_test": "checksum inversion caught; original restored",
+    "android_performance": "Not measured; available AVD remained ADB-offline.",
+    "documentation": {
+      "entries_appended": 1,
+      "body_xml_preserved": true,
+      "section_properties_preserved": true,
+      "historical_pages_pixel_identical": 45,
+      "new_pages_visually_verified": 2,
+      "final_pages": 47,
+      "docx_sha256": "ff78c153a65e0ab070de2683eeeea353cb6b9fa9bdf6df9767c7566111ef7e39"
+    }
+  },
+  "shared_development_activation": {
+    "activated_at": "2026-10-08T09:39:44.495342+00:00",
+    "environment": "development",
+    "implementation_commit": "10c9804f4c6e738a3435b8b251b9da15c158bc2c",
+    "catalog": {
+      "policy": "practical-catalog-v1",
+      "dry_run": false,
+      "recipes_added": 34,
+      "ingredients_added": 31,
+      "prices_added": 0,
+      "existing_recipes_changed": 0
+    },
+    "prices": {
+      "dry_run": false,
+      "category_references": 7,
+      "fallback_dimensions_added": 28,
+      "fallback_policy": "CraveWise practical catalog fallback v1; placeholder, not a market quote",
+      "fallback_rate": "30 TWD / 100 canonical units; unvalidated final placeholder",
+      "source_observations_changed": 0,
+      "existing_references_archived": 0
+    },
+    "quantities": {
+      "dry_run": false,
+      "input_hash": "e72dde9940136c397972ff53226623f4e3b6666262fff00b6b72e2387c31ac2c",
+      "recipes_updated": 262,
+      "quantity_estimates": 1172,
+      "authored_quantities_changed": 0,
+      "source_hashes_changed": 0,
+      "prices_changed": 0
+    },
+    "before_sizes": {
+      "ingredients": 276,
+      "recipes": 366,
+      "recipe_ingredients": 2218,
+      "recipe_tags": 909,
+      "imported_recipes": 266,
+      "ingredient_prices": 1455,
+      "daily_price_references": 1192,
+      "price_observations": 71120,
+      "price_source_rows": 20939
+    },
+    "after_sizes": {
+      "ingredients": 307,
+      "recipes": 400,
+      "recipe_ingredients": 2531,
+      "recipe_tags": 963,
+      "imported_recipes": 300,
+      "ingredient_prices": 1490,
+      "daily_price_references": 1199,
+      "price_observations": 71120,
+      "price_source_rows": 20939
+    },
+    "protected_existing_rows": {
+      "ingredients": {
+        "max_id": 276,
+        "rows": 276,
+        "checksum": "36edc0896ec00d180b6080a3291a9d9b"
+      },
+      "recipes": {
+        "max_id": 366,
+        "rows": 366,
+        "checksum": "5d959d2ab4912de038023c264adcacd3"
+      },
+      "recipe_ingredients": {
+        "max_id": 366,
+        "rows": 2218,
+        "checksum": "78f59dec155f1c6a897d7bf25c0ac782"
+      },
+      "recipe_tags": {
+        "max_id": 366,
+        "rows": 909,
+        "checksum": "73ae36138afacd643d4997b645b653de"
+      },
+      "imported_recipes": {
+        "max_id": 266,
+        "rows": 266,
+        "checksum": "b0a17cbb6285b1fb6631aa2637fa4c73"
+      },
+      "ingredient_prices": {
+        "max_id": 1455,
+        "rows": 1455,
+        "checksum": "513218cc56e09f4c435623b15af5ac4d"
+      },
+      "daily_price_references": {
+        "max_id": 1192,
+        "rows": 1192,
+        "checksum": "fb6e994c60a307f48ec808381b1e4c82"
+      },
+      "price_observations": {
+        "max_id": 71120,
+        "rows": 71120,
+        "checksum": "b3b1fae6dd8ca12fcd5643f170789774"
+      },
+      "price_source_rows": {
+        "max_id": 20939,
+        "rows": 20939,
+        "checksum": "5e1e08e83356c628e537bdc4a89eb209"
+      }
+    },
+    "protected_rows_unchanged": true,
+    "replay": {
+      "catalog": {
+        "policy": "practical-catalog-v1",
+        "dry_run": false,
+        "recipes_added": 0,
+        "ingredients_added": 0,
+        "prices_added": 0,
+        "existing_recipes_changed": 0
+      },
+      "prices": {
+        "dry_run": false,
+        "category_references": 7,
+        "fallback_dimensions_added": 0,
+        "fallback_policy": "CraveWise practical catalog fallback v1; placeholder, not a market quote",
+        "fallback_rate": "30 TWD / 100 canonical units; unvalidated final placeholder",
+        "source_observations_changed": 0,
+        "existing_references_archived": 0
+      },
+      "quantities": {
+        "dry_run": false,
+        "input_hash": "e72dde9940136c397972ff53226623f4e3b6666262fff00b6b72e2387c31ac2c",
+        "recipes_updated": 0,
+        "quantity_estimates": 1172,
+        "authored_quantities_changed": 0,
+        "source_hashes_changed": 0,
+        "prices_changed": 0
+      },
+      "zero_added_rows": true
+    },
+    "source_observations_changed": 0,
+    "production_modified": false,
+    "migration_applied": false
+  },
+  "production_modified": false,
+  "development_live_audit": {
+    "active_recipes": 300,
+    "sources": {
+      "wikibooks": 274,
+      "usda": 26
+    },
+    "complete_costs": 86,
+    "approximate_complete": 86,
+    "quantity_estimates": 1172,
+    "blocker_lines": {
+      "unknown_quantity": 371,
+      "unpriced": 78
+    },
+    "unpriced_pairs": 43,
+    "unpriced_dimensions": [
+      [
+        "apple",
+        "piece"
+      ],
+      [
+        "baking powder",
+        "ml"
+      ],
+      [
+        "banana",
+        "piece"
+      ],
+      [
+        "bell pepper",
+        "piece"
+      ],
+      [
+        "brown sugar",
+        "ml"
+      ],
+      [
+        "bulgur",
+        "ml"
+      ],
+      [
+        "butter",
+        "ml"
+      ],
+      [
+        "canola oil",
+        "g"
+      ],
+      [
+        "chili",
+        "piece"
+      ],
+      [
+        "cinnamon",
+        "ml"
+      ],
+      [
+        "cucumber",
+        "piece"
+      ],
+      [
+        "currant",
+        "ml"
+      ],
+      [
+        "date",
+        "ml"
+      ],
+      [
+        "eggplant",
+        "piece"
+      ],
+      [
+        "glutinous rice",
+        "ml"
+      ],
+      [
+        "golden syrup",
+        "g"
+      ],
+      [
+        "green onion",
+        "ml"
+      ],
+      [
+        "ground ginger",
+        "ml"
+      ],
+      [
+        "icing sugar",
+        "ml"
+      ],
+      [
+        "lime",
+        "piece"
+      ],
+      [
+        "maple syrup",
+        "g"
+      ],
+      [
+        "milk",
+        "g"
+      ],
+      [
+        "mixed spice",
+        "ml"
+      ],
+      [
+        "mozzarella cheese",
+        "g"
+      ],
+      [
+        "nutmeg",
+        "ml"
+      ],
+      [
+        "onion",
+        "ml"
+      ],
+      [
+        "onion",
+        "piece"
+      ],
+      [
+        "parsley",
+        "ml"
+      ],
+      [
+        "peanut butter",
+        "ml"
+      ],
+      [
+        "plain flour",
+        "ml"
+      ],
+      [
+        "potato",
+        "piece"
+      ],
+      [
+        "rice",
+        "ml"
+      ],
+      [
+        "salt",
+        "ml"
+      ],
+      [
+        "shallot",
+        "piece"
+      ],
+      [
+        "sugar",
+        "ml"
+      ],
+      [
+        "sunflower oil",
+        "g"
+      ],
+      [
+        "sweet potato",
+        "piece"
+      ],
+      [
+        "tomato",
+        "ml"
+      ],
+      [
+        "tomato",
+        "piece"
+      ],
+      [
+        "walnut",
+        "ml"
+      ],
+      [
+        "water",
+        "g"
+      ],
+      [
+        "wheat bran",
+        "ml"
+      ],
+      [
+        "yogurt",
+        "ml"
+      ]
+    ],
+    "required_line_evidence": {
+      "direct_official": 201,
+      "synthetic": 480,
+      "category_estimate": 655,
+      "modeled": 46,
+      "standard_unit": 59
+    },
+    "recipes_zero_synthetic_lines": 67,
+    "recipes_majority_supported_lines": 169,
+    "modes": {
+      "empty_None": 300,
+      "empty_1000": 86,
+      "empty_0": 0,
+      "common12_None": 300,
+      "common12_1000": 104,
+      "common12_0": 11
+    },
+    "common_pantry": [
+      "salt",
+      "sugar",
+      "butter",
+      "egg",
+      "water",
+      "plain flour",
+      "black pepper",
+      "cooking oil",
+      "milk",
+      "olive oil",
+      "baking powder",
+      "brown sugar"
+    ],
+    "highest_frequency_required": [
+      [
+        "salt",
+        187
+      ],
+      [
+        "water",
+        81
+      ],
+      [
+        "sugar",
+        76
+      ],
+      [
+        "cooking oil",
+        67
+      ],
+      [
+        "butter",
+        67
+      ],
+      [
+        "black pepper",
+        64
+      ],
+      [
+        "egg",
+        63
+      ],
+      [
+        "plain flour",
+        56
+      ],
+      [
+        "onion",
+        50
+      ],
+      [
+        "olive oil",
+        45
+      ],
+      [
+        "milk",
+        44
+      ],
+      [
+        "garlic",
+        40
+      ],
+      [
+        "baking powder",
+        30
+      ],
+      [
+        "brown sugar",
+        29
+      ],
+      [
+        "cinnamon",
+        27
+      ]
+    ],
+    "nearest_to_complete": [
+      {
+        "id": 237,
+        "name": "'Out of Salad Dressing' Salad Dressing",
+        "composition": {
+          "unknown_quantity": 1,
+          "direct_official": 1,
+          "synthetic": 2,
+          "category_estimate": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 319,
+        "name": "Algerian Coca",
+        "composition": {
+          "synthetic": 4,
+          "direct_official": 4,
+          "unknown_quantity": 1,
+          "category_estimate": 5
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 338,
+        "name": "Algerian Mint Tea",
+        "composition": {
+          "unknown_quantity": 1,
+          "synthetic": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 167,
+        "name": "Almond Pancakes",
+        "composition": {
+          "synthetic": 2,
+          "category_estimate": 7,
+          "unknown_quantity": 1,
+          "standard_unit": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 250,
+        "name": "Anzac Biscuits II",
+        "composition": {
+          "synthetic": 3,
+          "category_estimate": 4,
+          "unknown_quantity": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 251,
+        "name": "Apple Brown Betty",
+        "composition": {
+          "direct_official": 1,
+          "unknown_quantity": 1,
+          "category_estimate": 2,
+          "synthetic": 2
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 183,
+        "name": "Apple Streusel Muffins",
+        "composition": {
+          "unpriced": 1,
+          "category_estimate": 7,
+          "synthetic": 1,
+          "modeled": 1,
+          "standard_unit": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 252,
+        "name": "Apple-Pear Crumble",
+        "composition": {
+          "direct_official": 1,
+          "category_estimate": 5,
+          "unknown_quantity": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 383,
+        "name": "Baked Fish with Onion",
+        "composition": {
+          "category_estimate": 2,
+          "modeled": 1,
+          "unknown_quantity": 1,
+          "direct_official": 1,
+          "synthetic": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 143,
+        "name": "Black Pepper Syrup",
+        "composition": {
+          "category_estimate": 1,
+          "unpriced": 1,
+          "synthetic": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 219,
+        "name": "Buttermilk Ranch Dressing",
+        "composition": {
+          "category_estimate": 3,
+          "direct_official": 1,
+          "synthetic": 3,
+          "unknown_quantity": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 166,
+        "name": "Carrot and Coriander Soup",
+        "composition": {
+          "category_estimate": 3,
+          "direct_official": 2,
+          "unknown_quantity": 1,
+          "synthetic": 2
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 168,
+        "name": "Champ (Irish Mashed Potato with Scallion)",
+        "composition": {
+          "category_estimate": 2,
+          "direct_official": 2,
+          "unknown_quantity": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 257,
+        "name": "Champagne Vinaigrette",
+        "composition": {
+          "category_estimate": 3,
+          "synthetic": 2,
+          "unknown_quantity": 1
+        },
+        "complete_cost": null
+      },
+      {
+        "id": 333,
+        "name": "Chapati Za Maji (Tanzanian Pancakes)",
+        "composition": {
+          "unknown_quantity": 1,
+          "standard_unit": 1,
+          "category_estimate": 4,
+          "synthetic": 1
+        },
+        "complete_cost": null
+      }
+    ],
+    "all_pages": {
+      "sizes": [
+        100,
+        100,
+        100,
+        0
+      ],
+      "unique_ids": 300,
+      "single_revision": true
+    },
+    "exact_line_sums_verified": true
+  },
+  "hosted_verification": {
+    "health": {
+      "status": "ok"
+    },
+    "modes": {
+      "empty_no_limit": {
+        "total": 300,
+        "returned": 100,
+        "deterministic": true,
+        "latency_ms_single_request": 7405.92,
+        "approximate_returned": 43
+      },
+      "empty_1000": {
+        "total": 86,
+        "returned": 86,
+        "deterministic": true,
+        "latency_ms_single_request": 3027.34,
+        "approximate_returned": 86
+      },
+      "empty_zero": {
+        "total": 0,
+        "returned": 0,
+        "deterministic": true,
+        "latency_ms_single_request": 2309.52,
+        "approximate_returned": 0
+      },
+      "common12_no_limit": {
+        "total": 300,
+        "returned": 100,
+        "deterministic": true,
+        "latency_ms_single_request": 2709.11,
+        "approximate_returned": 33
+      },
+      "common12_1000": {
+        "total": 104,
+        "returned": 100,
+        "deterministic": true,
+        "latency_ms_single_request": 2754.49,
+        "approximate_returned": 87
+      },
+      "common12_zero": {
+        "total": 11,
+        "returned": 11,
+        "deterministic": true,
+        "latency_ms_single_request": 2263.99,
+        "approximate_returned": 0
+      }
+    },
+    "all_pages": {
+      "sizes": [
+        100,
+        100,
+        100,
+        0
+      ],
+      "unique_ids": 300,
+      "single_revision": true
+    },
+    "hard_filters": {
+      "egg_exclusion_total": 150,
+      "beef_restriction_total": 272
+    },
+    "canonical_ingredients": 307,
+    "whole_twd_and_filter_sums_verified": true
+  },
+  "deployment": {
+    "implementation_commit": "10c9804f4c6e738a3435b8b251b9da15c158bc2c",
+    "ci": "success",
+    "ci_run": 37757074406,
+    "backend_job": "success",
+    "flutter_job": "success",
+    "android_release_safety": "success",
+    "android_safety_run": 37757074390,
+    "signed_android_release": "skipped",
+    "railway_api": "active_successful",
+    "railway_deployment": "cc085adf-c07a-40b9-a58a-14d538f00581",
+    "railway_worker": "existing MOA trade timeout; no worker changes in this milestone",
+    "pull_request": 28,
+    "pr_merged": false,
+    "production_modified": false,
+    "public_version": "0.5.4+15"
+  }
+}

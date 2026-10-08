@@ -139,7 +139,12 @@ def test_api_enforces_exact_development_price_budget_boundary(catalog_client):
 def test_zero_budget_empty_and_full_pantry(catalog_client):
     empty = catalog_client.post("/api/v1/recommendations", json={"budget": 0})
     assert empty.status_code == 200
-    assert empty.json() == {"currency": "TWD", "total_feasible": 0, "recommendations": []}
+    assert empty.json() == {
+        "currency": "TWD",
+        "total_feasible": 0,
+        "recommendations": [],
+        "catalog_revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    }
     pantry = [item.name for item in load_catalog().ingredients]
     full = catalog_client.post(
         "/api/v1/recommendations",

@@ -1,5 +1,8 @@
 # Reviewed catalog expansion and full discovery
 
+This entry records the prior PR #27 stage. The subsequent 300-recipe/continuous
+browsing milestone is documented in [practical recommendations](practical-recommendations.md).
+
 This stage expands the development catalog with 54 additional reviewed Wikibooks
 preparations and makes every feasible recipe reachable in bounded result pages.
 It starts from experimental `e6de36f`, 212 active recipes, 263 operational

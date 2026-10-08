@@ -1,15 +1,18 @@
 """Deterministic restrictions, pantry coverage, additional cost and ranking."""
 
+import json
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
+from hashlib import sha256
 
 from sqlalchemy.orm import Session
 
 from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize_name
 from app.core.modeled_prices import EVIDENCE_PRIORITY, model_payload, usable_model
 from app.core.pricing import STALE_DAYS, purchase_cost
+from app.core.quantity_estimates import usable_quantity_estimate
 from app.models import IngredientPrice, Recipe, RecipeIngredient
 from app.repositories.recipes import list_recipe_candidates
 from app.schemas.constraints import MealSearchConstraints
@@ -41,7 +44,7 @@ def price_evidence(price: IngredientPrice) -> str:
 
 
 def reference_price(
-    item: RecipeIngredient, currency: str, *, now: datetime | None = None
+    item: RecipeIngredient, currency: str, *, now: datetime | None = None, unit: str | None = None
 ) -> IngredientPrice | None:
     """Direct evidence, then standard conversion, then yield estimate, then fallback.
 
@@ -53,7 +56,7 @@ def reference_price(
         price
         for price in item.ingredient.prices
         if price.currency == currency
-        and price.unit == item.unit
+        and price.unit == (unit or item.unit)
         and price.quantity.is_finite()
         and price.quantity > 0
         and price.estimated_price.is_finite()
@@ -137,6 +140,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
     missing = []
     total = Decimal(0)
     cost_complete = True
+    approximate = False
     for item in sorted(recipe.ingredients, key=lambda item: item.ingredient.normalized_name):
         if item.is_optional:
             continue
@@ -165,24 +169,55 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         price = reference_price(item, constraints.currency) if reason is None else None
         if reason is None and price is None:
             reason = "unpriced"
+        quantity = item.quantity
+        estimate = None
+        if reason in {"unknown_quantity", "unpriced"}:
+            estimate = usable_quantity_estimate(item)
+            if estimate:
+                quantity = Decimal(estimate["quantity"])
+                price = reference_price(item, constraints.currency, unit=estimate["unit"])
+                reason = None if price else "unpriced"
+        # The existing zero-valued water reference proves zero portion cost
+        # independently of amount. Keep the amount unknown, never invent water.
+        zero_water = False
+        if reason == "unknown_quantity" and fields["name"] == "water":
+            price = reference_price(item, constraints.currency)
+            if price and price.estimated_price == 0:
+                zero_water, reason = True, None
         if reason is not None:
             if not unlimited:
                 return None
             missing.append(
                 MissingIngredient(
-                    **fields, estimated_cost=None, pricing=None, cost_unavailable_reason=reason
+                    **fields,
+                    estimated_cost=None,
+                    pricing=None,
+                    quantity_estimate=estimate,
+                    cost_unavailable_reason=reason,
                 )
             )
             cost_complete = False
             continue
-        unrounded_cost, cost = purchase_cost(item.quantity, price.estimated_price, price.quantity)
+        unrounded_cost, cost = (
+            (Decimal(0), Decimal(0))
+            if zero_water
+            else purchase_cost(quantity, price.estimated_price, price.quantity)
+        )
+        approximate |= estimate is not None or price_evidence(price) in {
+            "modeled",
+            "category_estimate",
+            "synthetic",
+            "edible_yield",
+        }
         origin = price.daily_reference or price.observation
         missing.append(
             MissingIngredient(
                 **fields,
                 estimated_cost=cost,
+                quantity_estimate=estimate,
                 pricing=PricingProvenance(
                     unrounded_line_cost=unrounded_cost,
+                    quantity_independent_zero=zero_water,
                     basis=price_basis(price),
                     price_id=price.id,
                     source=price.source,
@@ -213,6 +248,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         covered_ingredients=covered,
         missing_ingredients=missing,
         estimated_additional_cost=total if cost_complete else None,
+        cost_is_approximate=approximate if cost_complete else False,
     )
 
 
@@ -240,6 +276,13 @@ def recommend_from_candidates(
         )
     )
     return RecommendationResponse(
+        catalog_revision=sha256(
+            json.dumps(
+                [r.model_dump(mode="json") for r in feasible],
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode()
+        ).hexdigest(),
         total_feasible=len(feasible),
         recommendations=feasible[constraints.offset : constraints.offset + constraints.limit],
     )

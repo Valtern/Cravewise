@@ -184,31 +184,33 @@ void main() {
     );
   });
 
-  test(
-    'evidence links accept only HTTPS reviewed hosts without credentials',
-    () {
-      expect(
-        catalogEvidenceUri(
-          'https://en.wikibooks.org/w/index.php?oldid=4587252',
-        ),
-        isNotNull,
-      );
-      expect(
-        catalogEvidenceUri('https://creativecommons.org/licenses/by-sa/4.0/'),
-        isNotNull,
-      );
-      for (final url in [
-        'javascript:alert(1)',
-        'http://en.wikibooks.org/wiki/Cookbook:Chocolate_Mousse',
-        'https://en.wikibooks.org.evil.example/recipe',
-        'https://user@en.wikibooks.org/recipe',
-        'https://en.wikibooks.org:8443/recipe',
-        'https://example.com/evidence',
-      ]) {
-        expect(catalogEvidenceUri(url), isNull, reason: url);
-      }
-    },
-  );
+  test('evidence links accept only HTTPS reviewed hosts without credentials', () {
+    expect(
+      catalogEvidenceUri('https://en.wikibooks.org/w/index.php?oldid=4587252'),
+      isNotNull,
+    );
+    expect(
+      catalogEvidenceUri('https://creativecommons.org/licenses/by-sa/4.0/'),
+      isNotNull,
+    );
+    expect(
+      catalogEvidenceUri(
+        'https://fns-prod.azureedge.us/sites/default/files/resource-files/HarvestofRecipes.pdf#page=71',
+      ),
+      isNotNull,
+    );
+    for (final url in [
+      'javascript:alert(1)',
+      'http://en.wikibooks.org/wiki/Cookbook:Chocolate_Mousse',
+      'https://en.wikibooks.org.evil.example/recipe',
+      'https://fns-prod.azureedge.us.evil.example/recipe',
+      'https://user@en.wikibooks.org/recipe',
+      'https://en.wikibooks.org:8443/recipe',
+      'https://example.com/evidence',
+    ]) {
+      expect(catalogEvidenceUri(url), isNull, reason: url);
+    }
+  });
 
   testWidgets(
     'reviewed recipe credit, license, timing and estimate are visible',
@@ -248,9 +250,19 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('Credit: Wikibooks contributors'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Translated from German Wikibooks contributors.'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(
         find.text('Translated from German Wikibooks contributors.'),
         findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.text('License: Creative Commons Attribution-ShareAlike 4.0'),
+        100,
+        scrollable: find.byType(Scrollable).first,
       );
       expect(
         find.text('License: Creative Commons Attribution-ShareAlike 4.0'),

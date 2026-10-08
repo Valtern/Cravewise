@@ -23,6 +23,8 @@ class RecommendationsState {
     this.remainingCooldownSeconds = 0,
     this.isStale = false,
     this.pageOffset = 0,
+    this.generation = 0,
+    this.isLoadingMore = false,
   });
 
   final RecommendationStatus status;
@@ -33,6 +35,10 @@ class RecommendationsState {
   final int remainingCooldownSeconds;
   final bool isStale;
   final int pageOffset;
+  final int generation;
+  final bool isLoadingMore;
+  bool get hasMore =>
+      response != null && pageOffset + 100 < response!.totalFeasible;
 
   bool get isLoading => status == RecommendationStatus.loading;
   bool get isSuccess => status == RecommendationStatus.success;
@@ -50,6 +56,8 @@ class RecommendationsState {
     int? remainingCooldownSeconds,
     bool? isStale,
     int? pageOffset,
+    int? generation,
+    bool? isLoadingMore,
     bool clearError = false,
     bool clearRateLimit = false,
   }) {
@@ -68,6 +76,8 @@ class RecommendationsState {
           : (remainingCooldownSeconds ?? this.remainingCooldownSeconds),
       isStale: isStale ?? this.isStale,
       pageOffset: pageOffset ?? this.pageOffset,
+      generation: generation ?? this.generation,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     );
   }
 }
@@ -119,7 +129,41 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     ]);
   }
 
-  void _show(RecommendationResponse response, String key, int offset) {
+  void _show(
+    RecommendationResponse response,
+    String key,
+    int offset, {
+    bool append = false,
+  }) {
+    if (append) {
+      // Never combine pages from different constraints or changed catalogs.
+      if (state.isStale || _responseKey != key || key != _requestKey()) {
+        state = state.copyWith(isLoadingMore: false);
+        return;
+      }
+      final previous = state.response!;
+      if (previous.totalFeasible != response.totalFeasible ||
+          previous.catalogRevision != response.catalogRevision) {
+        state = state.copyWith(
+          status: RecommendationStatus.error,
+          isLoadingMore: false,
+          isStale: true,
+          errorMessage:
+              'Recipes changed. Refresh to browse the latest results.',
+        );
+        return;
+      }
+      final ids = previous.recommendations.map((m) => m.id).toSet();
+      response = RecommendationResponse(
+        currency: response.currency,
+        totalFeasible: response.totalFeasible,
+        catalogRevision: response.catalogRevision,
+        recommendations: [
+          ...previous.recommendations,
+          ...response.recommendations.where((m) => ids.add(m.id)),
+        ],
+      );
+    }
     _responseKey = key;
     final stale = key != _requestKey();
     // A repeated hit on the already displayed response needs no UI rebuild.
@@ -134,6 +178,8 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
       response: response,
       isStale: stale,
       pageOffset: offset,
+      generation: append ? state.generation : state.generation + 1,
+      isLoadingMore: false,
       clearError: true,
     );
   }
@@ -148,9 +194,11 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
   Future<void> fetchRecommendations({
     bool force = false,
     int offset = 0,
+    bool append = false,
   }) async {
     // Prevent duplicate calls if already loading
-    if (state.isLoading) return;
+    if (state.isLoading || state.isLoadingMore) return;
+    if (append && (!state.hasMore || state.isStale)) return;
 
     final pantrySnapshot = _ref.read(pantryProvider);
     final constraints = _ref.read(constraintsProvider);
@@ -160,7 +208,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     if (cached != null && _now().isBefore(cached.expires)) {
       _cache[cacheKey] = cached;
       if (!force) {
-        _show(cached.response, key, offset);
+        _show(cached.response, key, offset, append: append);
         return;
       }
     }
@@ -180,7 +228,10 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     _cooldownTimer?.cancel();
     _cooldownTimer = null;
     state = state.copyWith(
-      status: RecommendationStatus.loading,
+      status: append
+          ? RecommendationStatus.success
+          : RecommendationStatus.loading,
+      isLoadingMore: append,
       clearError: true,
       clearRateLimit: true,
     );
@@ -197,6 +248,9 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
       );
 
       if (!mounted) return;
+      if (force && offset == 0) {
+        _cache.removeWhere((cachedKey, _) => cachedKey.startsWith('$key:'));
+      }
       _cache.remove(cacheKey);
       _cache[cacheKey] = (
         response: response,
@@ -206,13 +260,14 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         _cache.remove(_cache.keys.first);
       }
       // A late result remains labelled stale against the current inputs.
-      _show(response, key, offset);
+      _show(response, key, offset, append: append);
     } on ApiRateLimitException catch (e) {
       if (!mounted) return;
       final waitSec = e.retryAfterSeconds ?? 60;
       _cooldownTimer?.cancel();
       state = state.copyWith(
         status: RecommendationStatus.error,
+        isLoadingMore: false,
         errorMessage: e.message,
         retryAfterSeconds: waitSec,
         rateLimitedUntil: DateTime.now().add(Duration(seconds: waitSec)),
@@ -239,14 +294,19 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
       if (!mounted) return;
       state = state.copyWith(
         status: RecommendationStatus.error,
+        isLoadingMore: false,
         errorMessage: e.message,
       );
     } catch (_) {
       if (!mounted) return;
       state = state.copyWith(
         status: RecommendationStatus.error,
+        isLoadingMore: false,
         errorMessage: 'An unexpected error occurred while loading meals.',
       );
     }
   }
+
+  Future<void> loadMore() =>
+      fetchRecommendations(offset: state.pageOffset + _limit, append: true);
 }

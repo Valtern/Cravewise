@@ -35,7 +35,7 @@ class RecipeSummary(BaseModel):
 def recipe_summary(recipe) -> RecipeSummary:
     summary = RecipeSummary.model_validate(recipe)
     row = recipe.import_record
-    if row and row.source == "wikibooks":
+    if row and row.source in {"wikibooks", "usda"}:
         data = row.data
         license_ = data.get("license", {})
         attribution = RecipeAttribution(

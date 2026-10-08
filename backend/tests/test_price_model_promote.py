@@ -48,3 +48,21 @@ def test_bad_batch_fails_before_any_reference_is_staged():
         assert list(session.scalars(select(DailyPriceReference))) == []
         assert list(session.scalars(select(IngredientPrice))) == []
     engine.dispose()
+
+
+def test_supplementary_scope_does_not_archive_unrelated_current_models():
+    engine = create_engine("sqlite://")
+    Base.metadata.create_all(engine)
+    with Session(engine) as session, session.begin():
+        session.add_all([Ingredient(name=n, normalized_name=n) for n in ["salt", "plain flour"]])
+        salt = modeled_references(load_inputs(), {("salt", "g")})
+        flour = modeled_references(load_inputs(), {("plain flour", "g")})
+        save_models(session, salt, NOW)
+        save_models(session, flour, NOW, replace_all=False)
+        assert {
+            r.data["canonical"]
+            for r in session.scalars(select(DailyPriceReference))
+            if r.is_current
+        } == {"salt", "plain flour"}
+        assert save_models(session, flour, NOW, replace_all=False)["added"] == 0
+    engine.dispose()

@@ -16,6 +16,31 @@ import 'test_helpers.dart';
 
 void main() {
   group('RecommendationResponse models', () {
+    test(
+      'approximate costs retain authored measures and expose modeled quantity',
+      () {
+        final meal = MealRecommendation.fromJson({
+          'estimated_additional_cost': '12',
+          'cost_is_approximate': true,
+          'missing_ingredients': [
+            {
+              'name': 'plain flour',
+              'quantity': null,
+              'unit': 'g',
+              'source_measure': '1 cup flour',
+              'estimated_cost': '12',
+              'quantity_estimate': {'quantity': '149.740', 'unit': 'g'},
+            },
+          ],
+        });
+        expect(meal.formattedCost, 'Approx. NT\$12');
+        expect(meal.missingIngredients.single.amountLabel, '1 cup flour');
+        expect(
+          meal.missingIngredients.single.quantityEstimateLabel,
+          'Cost uses approx. 149.740 g',
+        );
+      },
+    );
     test('unknown total and authored missing measure never become free', () {
       final meal = MealRecommendation.fromJson({
         'estimated_additional_cost': null,

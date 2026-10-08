@@ -81,7 +81,7 @@ def stage_batch(session: Session, batch: Batch, *, dry_run: bool = True) -> dict
 class RecipeReview(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    source: Literal["themealdb", "wikibooks", "manual"] = "themealdb"
+    source: Literal["themealdb", "wikibooks", "usda", "manual"] = "themealdb"
     external_id: str = Field(min_length=1, max_length=80)
     content_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
     servings: int | None = Field(gt=0)
@@ -127,11 +127,11 @@ def promote(
                 raise ValueError("Recipe missing, quarantined or changed since review")
             if not review.restrictions_reviewed or not review.rights_reviewed:
                 raise ValueError("Explicit restriction and content-rights review required")
-            if row.source == "wikibooks" and not review.rights_review_note.strip():
+            if row.source in {"wikibooks", "usda"} and not review.rights_review_note.strip():
                 raise ValueError(
                     "Wikibooks requires a recorded license/attribution/share-alike review"
                 )
-            if row.source == "wikibooks" and not recipe_credit(row.data)["license_url"]:
+            if row.source in {"wikibooks", "usda"} and not recipe_credit(row.data)["license_url"]:
                 raise ValueError("Reviewed Wikibooks license URL required for distributed text")
             known_tags = RESTRICTION_TAGS | {"vegetarian", "vegan"}
             if not set(review.tags) <= known_tags or len(set(review.tags)) != len(review.tags):
@@ -238,12 +238,16 @@ def promote(
 
     for row, review, quantities, measures, optional in recipe_plan:
         instructions = row.data["instructions"]
-        if row.source == "wikibooks":
+        if row.source in {"wikibooks", "usda"}:
             credit = recipe_credit(row.data)
             instructions += (
-                "\n\nAdapted from Wikibooks contributors: "
+                (
+                    "\n\nAdapted from Wikibooks contributors: "
+                    if row.source == "wikibooks"
+                    else "\n\nSource: " + credit["credit"] + ": "
+                )
                 + row.data.get("revision_url", row.source_url)
-                + "\nLicense: "
+                + ("\nLicense: " if row.source == "wikibooks" else "\nSource publication: ")
                 + credit["license_url"]
                 + "\nChanges: "
                 + credit["changes"]

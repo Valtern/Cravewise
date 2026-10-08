@@ -41,9 +41,11 @@ class PricingProvenance(BaseModel):
         "synthetic",
     ]
     conversion: dict | None = None
+    quantity_independent_zero: bool = False
 
 
 class MissingIngredient(IngredientRequirement):
+    quantity_estimate: dict | None = None
     estimated_cost: Decimal | None
     pricing: PricingProvenance | None
     cost_unavailable_reason: Literal["unknown_quantity", "unsupported_unit", "unpriced"] | None = (
@@ -58,9 +60,11 @@ class Recommendation(RecipeSummary):
     missing_ingredients: list[MissingIngredient]
     # Null means an incomplete total, never zero or the sum of priced lines.
     estimated_additional_cost: Decimal | None
+    cost_is_approximate: bool = False
 
 
 class RecommendationResponse(BaseModel):
     currency: Literal["TWD"] = "TWD"
+    catalog_revision: str | None = None
     total_feasible: int
     recommendations: list[Recommendation]

@@ -10,17 +10,20 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.database import engine_for_url
-from app.data.ingestion.mappings import DISCOVERY_CATALOG
+from app.data.ingestion.mappings import DISCOVERY_CATALOG, PRACTICAL_CATALOG
 from app.data.ingestion.storage import Promotion, promote, stage_batch
 from app.data.promote_reviewed_catalog import reviewed_selection
 from app.data.seed_catalog import check_development_target
 from app.models import ImportedRecipe, Ingredient
 
 
-def promote_discovery_catalog(session: Session, *, dry_run: bool = True) -> dict:
+def promote_discovery_catalog(
+    session: Session, *, dry_run: bool = True, bundle: dict | None = None
+) -> dict:
     # Validate every hash, food identity, rights/restriction review and nullable
     # quantity locally before any target mutation. No discovery runs on startup.
-    batch, selection = reviewed_selection(DISCOVERY_CATALOG["recipes"])
+    bundle = DISCOVERY_CATALOG if bundle is None else bundle
+    batch, selection = reviewed_selection(bundle["recipes"])
     existing = {(r.source, r.external_id): r for r in session.scalars(select(ImportedRecipe))}
     for data in batch.recipes:
         row = existing.get((data["source"], data["external_id"]))
@@ -35,7 +38,7 @@ def promote_discovery_catalog(session: Session, *, dry_run: bool = True) -> dict
     ingredients = {i.normalized_name for i in session.scalars(select(Ingredient))}
     used = {i["canonical"] for r in batch.recipes for i in r["ingredients"]}
     result = {
-        "policy": DISCOVERY_CATALOG["policy"],
+        "policy": bundle["policy"],
         "dry_run": dry_run,
         "recipes_added": sum(
             not (row := existing.get((r.source, r.external_id))) or not row.recipe_id
@@ -57,6 +60,7 @@ def main() -> None:
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--expected-host")
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--bundle", choices=["discovery", "practical"], default="discovery")
     args = parser.parse_args()
     engine = None
     try:
@@ -66,7 +70,11 @@ def main() -> None:
         check_development_target(url, args.expected_host)
         engine = engine_for_url(url)
         with Session(engine) as session, session.begin():
-            result = promote_discovery_catalog(session, dry_run=not args.write)
+            result = promote_discovery_catalog(
+                session,
+                dry_run=not args.write,
+                bundle=PRACTICAL_CATALOG if args.bundle == "practical" else DISCOVERY_CATALOG,
+            )
         output = json.dumps(result, indent=2)
         if args.report:
             args.report.write_text(output + "\n", encoding="utf-8")

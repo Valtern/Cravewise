@@ -1,5 +1,9 @@
 # CraveWise backend
 
+The current experimental milestone adds continuous browsing, 300 reviewed recipes
+and offline quantity estimates. See [practical recommendations](../docs/practical-recommendations.md)
+for frozen sources, limitations, exact costing and guarded development promotion.
+
 The backend is a small FastAPI modular monolith with a deterministic Phase 1 recommendation engine, canonical ingredient catalog and lightweight public API safeguards. The Flutter app calls this API through Dio with Riverpod session state.
 
 ## Structure

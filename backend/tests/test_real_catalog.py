@@ -91,7 +91,12 @@ def test_every_pinned_real_recipe_feasible_with_its_pantry_and_zero_budget(real_
                 assert result.attribution.revision_id
                 assert result.attribution.license_url
                 assert not result.missing_ingredients
-                if any(i.quantity is None and not i.is_optional for i in recipe.ingredients):
+                if any(
+                    i.quantity is None
+                    and not i.is_optional
+                    and i.ingredient.normalized_name != "water"
+                    for i in recipe.ingredients
+                ):
                     assert evaluate_recipe(recipe, MealSearchConstraints(budget=1000000)) is None
     finally:
         event.remove(real_engine, "before_cursor_execute", query)

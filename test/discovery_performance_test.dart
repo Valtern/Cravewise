@@ -25,7 +25,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(MealCard).evaluate().length, lessThan(12));
     await tester.fling(
-      find.byType(CustomScrollView),
+      find.byKey(const ValueKey('meal_scroll')),
       const Offset(0, -1500),
       2000,
     );

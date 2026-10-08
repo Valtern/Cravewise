@@ -234,81 +234,49 @@ void main() {
     },
   );
 
-  testWidgets(
-    'meals jump by five using actual variable heights without API calls',
-    (tester) async {
-      var calls = 0;
-      final dio = Dio()
-        ..httpClientAdapter = MockHttpClientAdapter((options) async {
-          calls++;
-          final body = options.data is String
-              ? jsonDecode(options.data)
-              : options.data;
-          expect(body['limit'], 100);
-          return MockHttpClientAdapter.jsonResponse(mealResults(21));
-        });
-      final container = ProviderContainer(
-        overrides: [dioProvider.overrideWithValue(dio)],
-      );
-      addTearDown(container.dispose);
-      await mount(tester, container, const RecommendationsPage());
-      expect(find.byType(MealCard).evaluate().length, lessThan(10));
-      expectPage(tester, 1, 5);
-      final scroll = find.byKey(const ValueKey('indexed_scroll'));
-      final controller = tester.widget<CustomScrollView>(scroll).controller!;
-      controller.jumpTo(100);
-      await tester.pumpAndSettle();
-      await pageJump(tester, 1);
-      expect(controller.offset, 0);
-      await pageJump(tester, 2);
-      expectPage(tester, 2, 5);
-      expect(
-        tester.getTopLeft(find.byKey(const ValueKey(6))).dy,
-        closeTo(tester.getTopLeft(scroll).dy, 2),
-      );
-      // Expand a card; jumping must account for its changed layout height.
-      final details = find.descendant(
-        of: find.byKey(const ValueKey(6)),
-        matching: find.text('Uses 2 from your pantry'),
-      );
-      await tester.ensureVisible(details);
-      await tester.tap(details);
-      await tester.pumpAndSettle();
-      await pageJump(tester, 3);
-      expect(
-        tester.getTopLeft(find.byKey(const ValueKey(11))).dy,
-        closeTo(tester.getTopLeft(scroll).dy, 2),
-      );
-      await pageJump(tester, 5);
-      expectPage(tester, 5, 5);
-      expect(
-        tester.getTopLeft(find.byKey(const ValueKey(21))).dy,
-        closeTo(tester.getTopLeft(scroll).dy, 2),
-      );
-      await tester.ensureVisible(scroll);
-      await tester.timedDrag(
-        scroll,
-        const Offset(0, 700),
-        const Duration(seconds: 2),
-      );
-      await tester.pumpAndSettle();
-      expectPage(tester, 4, 5);
-      await pageJump(tester, 3);
-      await pageJump(tester, 2);
-      expect(
-        find.descendant(
-          of: find.byKey(const ValueKey(6)),
-          matching: find.text('Hide pantry ingredients'),
-        ),
-        findsOneWidget,
-      );
-      expect(calls, 1);
-      expect(tester.takeException(), isNull);
-    },
-  );
+  testWidgets('meals scroll naturally and retain expanded details', (
+    tester,
+  ) async {
+    var calls = 0;
+    final dio = Dio()
+      ..httpClientAdapter = MockHttpClientAdapter((_) async {
+        calls++;
+        return MockHttpClientAdapter.jsonResponse(mealResults(21));
+      });
+    final container = ProviderContainer(
+      overrides: [dioProvider.overrideWithValue(dio)],
+    );
+    addTearDown(container.dispose);
+    await mount(tester, container, const RecommendationsPage());
+    expect(find.byType(IndexNavigation), findsNothing);
+    expect(find.text('Previous recipes'), findsNothing);
+    expect(find.text('Next recipes'), findsNothing);
+    final card = find.byKey(const ValueKey(1));
+    final details = find.descendant(
+      of: card,
+      matching: find.text('Uses 2 from your pantry'),
+    );
+    await tester.ensureVisible(details);
+    await tester.tap(details);
+    await tester.pumpAndSettle();
+    final scroll = find.byKey(const ValueKey('meal_scroll'));
+    final controller = tester.widget<ListView>(scroll).controller!;
+    controller.jumpTo(controller.position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey(21)), findsOneWidget);
+    expect(find.byType(MealCard).evaluate().length, lessThan(12));
+    controller.jumpTo(0);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: card, matching: find.text('Hide pantry ingredients')),
+      findsOneWidget,
+    );
+    expect(calls, 1);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
-    'new response resets meal pagination and changed budget remains stale',
+    'changed constraints stay stale until refresh resets continuous results',
     (tester) async {
       var calls = 0;
       final dio = Dio()
@@ -321,88 +289,22 @@ void main() {
         overrides: [dioProvider.overrideWithValue(dio)],
       );
       addTearDown(container.dispose);
-      await mount(tester, container, const RecommendationsPage());
-      await pageJump(tester, 6);
-      expectPage(tester, 6, 6);
+      await mount(tester, container, const RecommendationsPage(), width: 320);
+      final scroll = find.byKey(const ValueKey('meal_scroll'));
+      var controller = tester.widget<ListView>(scroll).controller!;
+      controller.jumpTo(controller.position.maxScrollExtent);
+      await tester.pumpAndSettle();
       container.read(constraintsProvider.notifier).setBudget(1000);
       await tester.pumpAndSettle();
       expect(container.read(recommendationsProvider).isStale, isTrue);
-      expectPage(tester, 6, 6);
+      expect(controller.offset, greaterThan(0));
       expect(calls, 1);
       await tester.ensureVisible(find.text('Update now'));
       await tester.tap(find.text('Update now'));
       await tester.pumpAndSettle();
-      expectPage(tester, 1, 2);
-      expect(
-        tester
-            .widget<CustomScrollView>(
-              find.byKey(const ValueKey('indexed_scroll')),
-            )
-            .controller!
-            .offset,
-        0,
-      );
+      controller = tester.widget<ListView>(scroll).controller!;
+      expect(controller.offset, 0);
       expect(calls, 2);
-      expect(tester.takeException(), isNull);
-    },
-  );
-
-  testWidgets('100 results have compact controls without overflow at 320px', (
-    tester,
-  ) async {
-    final dio = Dio()
-      // Large mock JSON otherwise invokes a real decoding isolate, outside
-      // the widget test's deterministic clock.
-      ..transformer = SyncTransformer()
-      ..httpClientAdapter = MockHttpClientAdapter(
-        (_) async => MockHttpClientAdapter.jsonResponse(mealResults(100)),
-      );
-    final container = ProviderContainer(
-      overrides: [dioProvider.overrideWithValue(dio)],
-    );
-    addTearDown(container.dispose);
-    await mount(tester, container, const RecommendationsPage(), width: 320);
-    expectPage(tester, 1, 20);
-    expect(find.byKey(const ValueKey('index_page_20')), findsOneWidget);
-    expect(find.byKey(const ValueKey('index_page_12')), findsNothing);
-    await pageJump(tester, 20);
-    expectPage(tester, 20, 20);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets(
-    '1000 returned meals mount only nearby cards, including remote shortcuts',
-    (tester) async {
-      final dio = Dio()
-        ..transformer = SyncTransformer()
-        ..httpClientAdapter = MockHttpClientAdapter(
-          (_) async => MockHttpClientAdapter.jsonResponse(mealResults(1000)),
-        );
-      final container = ProviderContainer(
-        overrides: [dioProvider.overrideWithValue(dio)],
-      );
-      addTearDown(container.dispose);
-      await mount(tester, container, const RecommendationsPage());
-      expectPage(tester, 1, 200);
-      expect(find.byType(MealCard).evaluate().length, lessThan(10));
-      expect(find.byKey(const ValueKey(996)), findsNothing);
-      await pageJump(tester, 200);
-      expectPage(tester, 200, 200);
-      expect(find.byType(MealCard).evaluate().length, lessThan(10));
-      final scroll = find.byKey(const ValueKey('indexed_scroll'));
-      expect(
-        tester.getTopLeft(find.byKey(const ValueKey(996))).dy,
-        closeTo(tester.getTopLeft(scroll).dy, 2),
-      );
-      await tester.ensureVisible(scroll);
-      await tester.timedDrag(
-        scroll,
-        const Offset(0, 700),
-        const Duration(seconds: 2),
-      );
-      await tester.pumpAndSettle();
-      expectPage(tester, 199, 200);
-      expect(find.byType(MealCard).evaluate().length, lessThan(10));
       expect(tester.takeException(), isNull);
     },
   );
@@ -503,7 +405,8 @@ void main() {
         await tester.tap(action);
         await tester.pumpAndSettle();
         expect(find.byType(CookingInstructionsSheet), findsOneWidget);
-        expect(find.text(meal.instructions), findsOneWidget);
+        expect(find.text('Rinse rice.'), findsOneWidget);
+        expect(find.text('Simmer gently; serve.'), findsOneWidget);
         expect(
           find.text('35 min · 2 servings · NT\$1.44 estimated additional'),
           findsOneWidget,
