@@ -1,0 +1,3781 @@
+{
+  "audit_version": "catalog-discovery-v1",
+  "captured_at": "2026-10-08T02:09:58.515189+00:00",
+  "starting_commit": "e6de36ff68f85a03fc05c62f274cf3f817ee7573",
+  "implementation_commit": "893e6316644801e52d45ad590f5c5c510ef53319",
+  "branch": "experimental",
+  "pull_request": 27,
+  "superseded_pull_request": {
+    "number": 26,
+    "closed_unmerged": true
+  },
+  "bundle_sha256": "dacb37b6196384a060c608ce3ee22cf21fa943b856b2fbced5d7cb21576d7934",
+  "source_review": {
+    "selected_source": "Wikibooks",
+    "cached_pages_screened": 3798,
+    "first_pass_new_candidates": 80,
+    "exact_preparation_aliases": 16,
+    "additional_candidates_after_aliases": 8,
+    "selected": 54,
+    "quarantined": 34,
+    "new_matching_ml": false,
+    "new_recipe_roles_manual_not_database_cuisine": {
+      "savory_meals_or_sides": 29,
+      "sweet_preparations": 12,
+      "drinks": 9,
+      "savory_sauces_or_ingredient_preparations": 4
+    },
+    "active_source_distribution": {
+      "before": {
+        "wikibooks": 212
+      },
+      "after": {
+        "wikibooks": 266
+      }
+    },
+    "themealdb_candidates_research_only": 790,
+    "other_sources": "Schema.org describes structure, not republication permission; broad site acquisition not retained.",
+    "new_operational_ingredients": [
+      "anise seed",
+      "blackberry",
+      "caraway seed",
+      "cured olive",
+      "curry leaf",
+      "dried mint",
+      "green tea",
+      "lime juice",
+      "mozzarella cheese",
+      "orange blossom water",
+      "rose water",
+      "shallot",
+      "white wine vinegar"
+    ],
+    "uncertain_identity_policy": "Quarantine; no fuzzy match automatically promoted.",
+    "unknown_quantity_policy": "Retain authored measure; no fabricated amount or cost."
+  },
+  "catalog": {
+    "before": {
+      "recipes": 212,
+      "pantry_usable": 212,
+      "empty_pantry_cost_complete": 8,
+      "blocker_combinations": {
+        "none": 8,
+        "unknown_quantity": 140,
+        "unknown_quantity+unpriced": 56,
+        "unpriced": 8
+      },
+      "blocked_line_counts": {
+        "unknown_quantity": 922,
+        "unpriced": 113
+      },
+      "unpriced_required_pairs": 42,
+      "inactive_recipes": 100,
+      "setups": {
+        "empty_1000": {
+          "total": 8,
+          "top_ten": [
+            {
+              "id": 104,
+              "name": "Almond Meringue",
+              "covered": 0,
+              "missing": 3,
+              "cost": "62"
+            },
+            {
+              "id": 116,
+              "name": "Swiss Meringue",
+              "covered": 0,
+              "missing": 2,
+              "cost": "66"
+            },
+            {
+              "id": 111,
+              "name": "Italian Meringue",
+              "covered": 0,
+              "missing": 3,
+              "cost": "66"
+            },
+            {
+              "id": 109,
+              "name": "Grandma's Pie Crust",
+              "covered": 0,
+              "missing": 6,
+              "cost": "84"
+            },
+            {
+              "id": 115,
+              "name": "Simple Buttercream",
+              "covered": 0,
+              "missing": 4,
+              "cost": "129"
+            },
+            {
+              "id": 102,
+              "name": "Chocolate Mousse",
+              "covered": 0,
+              "missing": 5,
+              "cost": "184"
+            },
+            {
+              "id": 101,
+              "name": "Tofu Chocolate Mousse",
+              "covered": 0,
+              "missing": 2,
+              "cost": "240"
+            },
+            {
+              "id": 110,
+              "name": "Hazelnut Meringue",
+              "covered": 0,
+              "missing": 4,
+              "cost": "281"
+            }
+          ]
+        },
+        "empty_no_limit": {
+          "total": 212,
+          "top_ten": [
+            {
+              "id": 259,
+              "name": "Cornstarch Slurry",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 263,
+              "name": "Fry Sauce",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 147,
+              "name": "Microwaved Scrambled Egg",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 286,
+              "name": "Ngoundja (Fried Plantains)",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 169,
+              "name": "Nshima",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 142,
+              "name": "Oat Milk (Homemade)",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 103,
+              "name": "Potatoes Anna",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 292,
+              "name": "Rice Milk",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 148,
+              "name": "Sauerkraut I",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 296,
+              "name": "Sauerkraut II",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            }
+          ]
+        },
+        "empty_zero": {
+          "total": 0,
+          "top_ten": []
+        },
+        "common_no_limit": {
+          "total": 212,
+          "top_ten": [
+            {
+              "id": 128,
+              "name": "Crêpes II",
+              "covered": 6,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 203,
+              "name": "Basic Scrambled Eggs",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 267,
+              "name": "Halva (Wheat-based)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 113,
+              "name": "Knoephla (Small Flour Dumplings)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 291,
+              "name": "Piadina (Thin Italian Flatbread)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 151,
+              "name": "Thin Waffles",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 143,
+              "name": "Black Pepper Syrup",
+              "covered": 3,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 147,
+              "name": "Microwaved Scrambled Egg",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 196,
+              "name": "Scribbled Eggs",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 301,
+              "name": "Simple Syrup",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            }
+          ]
+        },
+        "common_100": {
+          "total": 18,
+          "top_ten": [
+            {
+              "id": 128,
+              "name": "Crêpes II",
+              "covered": 6,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 203,
+              "name": "Basic Scrambled Eggs",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 267,
+              "name": "Halva (Wheat-based)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 113,
+              "name": "Knoephla (Small Flour Dumplings)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 291,
+              "name": "Piadina (Thin Italian Flatbread)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 151,
+              "name": "Thin Waffles",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 143,
+              "name": "Black Pepper Syrup",
+              "covered": 3,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 147,
+              "name": "Microwaved Scrambled Egg",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 196,
+              "name": "Scribbled Eggs",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 301,
+              "name": "Simple Syrup",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            }
+          ]
+        },
+        "common_zero": {
+          "total": 10,
+          "top_ten": [
+            {
+              "id": 128,
+              "name": "Crêpes II",
+              "covered": 6,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 203,
+              "name": "Basic Scrambled Eggs",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 267,
+              "name": "Halva (Wheat-based)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 113,
+              "name": "Knoephla (Small Flour Dumplings)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 291,
+              "name": "Piadina (Thin Italian Flatbread)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 151,
+              "name": "Thin Waffles",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 143,
+              "name": "Black Pepper Syrup",
+              "covered": 3,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 147,
+              "name": "Microwaved Scrambled Egg",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 196,
+              "name": "Scribbled Eggs",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 301,
+              "name": "Simple Syrup",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            }
+          ]
+        }
+      },
+      "operational_ingredients": 263
+    },
+    "after": {
+      "recipes": 266,
+      "pantry_usable": 266,
+      "empty_pantry_cost_complete": 8,
+      "blocker_combinations": {
+        "none": 8,
+        "unknown_quantity": 176,
+        "unknown_quantity+unpriced": 74,
+        "unpriced": 8
+      },
+      "blocked_line_counts": {
+        "unknown_quantity": 1191,
+        "unpriced": 145
+      },
+      "unpriced_required_pairs": 56,
+      "inactive_recipes": 100,
+      "setups": {
+        "empty_1000": {
+          "total": 8,
+          "top_ten": [
+            {
+              "id": 104,
+              "name": "Almond Meringue",
+              "covered": 0,
+              "missing": 3,
+              "cost": "62"
+            },
+            {
+              "id": 116,
+              "name": "Swiss Meringue",
+              "covered": 0,
+              "missing": 2,
+              "cost": "66"
+            },
+            {
+              "id": 111,
+              "name": "Italian Meringue",
+              "covered": 0,
+              "missing": 3,
+              "cost": "66"
+            },
+            {
+              "id": 109,
+              "name": "Grandma's Pie Crust",
+              "covered": 0,
+              "missing": 6,
+              "cost": "84"
+            },
+            {
+              "id": 115,
+              "name": "Simple Buttercream",
+              "covered": 0,
+              "missing": 4,
+              "cost": "129"
+            },
+            {
+              "id": 102,
+              "name": "Chocolate Mousse",
+              "covered": 0,
+              "missing": 5,
+              "cost": "184"
+            },
+            {
+              "id": 101,
+              "name": "Tofu Chocolate Mousse",
+              "covered": 0,
+              "missing": 2,
+              "cost": "240"
+            },
+            {
+              "id": 110,
+              "name": "Hazelnut Meringue",
+              "covered": 0,
+              "missing": 4,
+              "cost": "281"
+            }
+          ]
+        },
+        "empty_no_limit": {
+          "total": 266,
+          "top_ten": [
+            {
+              "id": 355,
+              "name": "Pineapple Juice",
+              "covered": 0,
+              "missing": 1,
+              "cost": null
+            },
+            {
+              "id": 338,
+              "name": "Algerian Mint Tea",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 259,
+              "name": "Cornstarch Slurry",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 263,
+              "name": "Fry Sauce",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 147,
+              "name": "Microwaved Scrambled Egg",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 286,
+              "name": "Ngoundja (Fried Plantains)",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 169,
+              "name": "Nshima",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 142,
+              "name": "Oat Milk (Homemade)",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 103,
+              "name": "Potatoes Anna",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            },
+            {
+              "id": 292,
+              "name": "Rice Milk",
+              "covered": 0,
+              "missing": 2,
+              "cost": null
+            }
+          ]
+        },
+        "empty_zero": {
+          "total": 0,
+          "top_ten": []
+        },
+        "common_no_limit": {
+          "total": 266,
+          "top_ten": [
+            {
+              "id": 128,
+              "name": "Crêpes II",
+              "covered": 6,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 203,
+              "name": "Basic Scrambled Eggs",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 267,
+              "name": "Halva (Wheat-based)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 113,
+              "name": "Knoephla (Small Flour Dumplings)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 291,
+              "name": "Piadina (Thin Italian Flatbread)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 151,
+              "name": "Thin Waffles",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 143,
+              "name": "Black Pepper Syrup",
+              "covered": 3,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 363,
+              "name": "Simple Flatbread",
+              "covered": 3,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 147,
+              "name": "Microwaved Scrambled Egg",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 196,
+              "name": "Scribbled Eggs",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            }
+          ]
+        },
+        "common_100": {
+          "total": 19,
+          "top_ten": [
+            {
+              "id": 128,
+              "name": "Crêpes II",
+              "covered": 6,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 203,
+              "name": "Basic Scrambled Eggs",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 267,
+              "name": "Halva (Wheat-based)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 113,
+              "name": "Knoephla (Small Flour Dumplings)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 291,
+              "name": "Piadina (Thin Italian Flatbread)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 151,
+              "name": "Thin Waffles",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 143,
+              "name": "Black Pepper Syrup",
+              "covered": 3,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 363,
+              "name": "Simple Flatbread",
+              "covered": 3,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 147,
+              "name": "Microwaved Scrambled Egg",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 196,
+              "name": "Scribbled Eggs",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            }
+          ]
+        },
+        "common_zero": {
+          "total": 11,
+          "top_ten": [
+            {
+              "id": 128,
+              "name": "Crêpes II",
+              "covered": 6,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 203,
+              "name": "Basic Scrambled Eggs",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 267,
+              "name": "Halva (Wheat-based)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 113,
+              "name": "Knoephla (Small Flour Dumplings)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 291,
+              "name": "Piadina (Thin Italian Flatbread)",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 151,
+              "name": "Thin Waffles",
+              "covered": 4,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 143,
+              "name": "Black Pepper Syrup",
+              "covered": 3,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 363,
+              "name": "Simple Flatbread",
+              "covered": 3,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 147,
+              "name": "Microwaved Scrambled Egg",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            },
+            {
+              "id": 196,
+              "name": "Scribbled Eggs",
+              "covered": 2,
+              "missing": 0,
+              "cost": "0"
+            }
+          ]
+        }
+      },
+      "operational_ingredients": 276
+    }
+  },
+  "recipe_capabilities_after": [
+    {
+      "id": 237,
+      "name": "'Out of Salad Dressing' Salad Dressing",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 158,
+      "name": "Akarange (Rwandan Tomato Sauce)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 319,
+      "name": "Algerian Coca",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 338,
+      "name": "Algerian Mint Tea",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Almond Meringue",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": true,
+      "within_1000": true,
+      "blockers": []
+    },
+    {
+      "id": 167,
+      "name": "Almond Pancakes",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 250,
+      "name": "Anzac Biscuits II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 251,
+      "name": "Apple Brown Betty",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 337,
+      "name": "Apple Cobbler",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 340,
+      "name": "Apple Crisp II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 183,
+      "name": "Apple Streusel Muffins",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 252,
+      "name": "Apple-Pear Crumble",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 224,
+      "name": "Apricot Wine",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 253,
+      "name": "Avocado Relish",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 339,
+      "name": "Ayran (Turkish Yogurt Drink)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 313,
+      "name": "Baked Brunch Omelet",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 132,
+      "name": "Baked Oatmeal",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 218,
+      "name": "Balsamic Glaze",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 203,
+      "name": "Basic Scrambled Eggs",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 254,
+      "name": "Basic Vinaigrette",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 329,
+      "name": "Biscuit Cake",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 143,
+      "name": "Black Pepper Syrup",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 172,
+      "name": "Boiled Yellow Split Peas",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 240,
+      "name": "Boxty (Irish Potato Cakes)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 140,
+      "name": "Bran Muffins",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 315,
+      "name": "Brandy Butter",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 223,
+      "name": "Bulk Sausage",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 345,
+      "name": "Bumbleberry Souffle",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 219,
+      "name": "Buttermilk Ranch Dressing",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 225,
+      "name": "Buñuelos (Sweet Fried Pastry)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 159,
+      "name": "Cabbage Salad",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 210,
+      "name": "Candied Sweet Potatoes",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 255,
+      "name": "Caramelized Pineapple",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 118,
+      "name": "Carrot Cake II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 166,
+      "name": "Carrot and Coriander Soup",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 256,
+      "name": "Cayenne Hot Sauce",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 215,
+      "name": "Cazuela Gallega (Egg, Ham, and Cheese Casserole)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 168,
+      "name": "Champ (Irish Mashed Potato with Scallion)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 257,
+      "name": "Champagne Vinaigrette",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 333,
+      "name": "Chapati Za Maji (Tanzanian Pancakes)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 160,
+      "name": "Charoset (Ashkenazi)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 144,
+      "name": "Charoset (Iraqi)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 205,
+      "name": "Cheese Ravioli Filling",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 220,
+      "name": "Cheese Stuffed Tomatoes",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 314,
+      "name": "Cheesecake Cups",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 173,
+      "name": "Chilli Oil",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 258,
+      "name": "Chipotle BBQ Rub",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 316,
+      "name": "Chipsi mayai",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 141,
+      "name": "Chocolate Chip Cookies II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 174,
+      "name": "Chocolate Chip Pancakes II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Chocolate Mousse",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": true,
+      "within_1000": true,
+      "blockers": []
+    },
+    {
+      "id": 145,
+      "name": "Chocolate Sour-Cream Icing",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 133,
+      "name": "Chunky Cran Apple Bran Muffins",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 155,
+      "name": "Churri (Indian Yogurt Herb Sauce)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 241,
+      "name": "Cocoa Mix",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 235,
+      "name": "Coffee Cake",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 135,
+      "name": "Coquitos (Coconut Macaroons)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Corn Bread (Lombardy)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unpriced"
+      ]
+    },
+    {
+      "id": 259,
+      "name": "Cornstarch Slurry",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 242,
+      "name": "Country Roast Chicken Seasoning",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Cream Cheese Mints",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unpriced"
+      ]
+    },
+    {
+      "id": 260,
+      "name": "Crown Roast of Lamb",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 330,
+      "name": "Crème Pâtissière",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 128,
+      "name": "Crêpes II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 175,
+      "name": "Cucumber Bits in Yogurt",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 134,
+      "name": "Cucumber and Tomato Salad",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 328,
+      "name": "Daigakuimo (Japanese Candied Sweet Potato)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 136,
+      "name": "Date Squares",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 322,
+      "name": "Deep Fried Chickpea Dough with Lemon (Panissa)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 221,
+      "name": "Dill Cucumber Salad",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 157,
+      "name": "Double Pea Soup",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 243,
+      "name": "Dry Rub",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 261,
+      "name": "Eastern North Carolina Barbecue Sauce",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 131,
+      "name": "Easy Christmas Fruit Cake",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 262,
+      "name": "Easy Peach Cobbler",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 189,
+      "name": "Egg Butter",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 107,
+      "name": "Eggnog",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unpriced"
+      ]
+    },
+    {
+      "id": 211,
+      "name": "Eggplant and Tahini (Moutabbal)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 200,
+      "name": "Egyptian Tomato Salad",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 176,
+      "name": "Ensalada Rusa (Uruguayan Potato Salad)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 206,
+      "name": "Eve's Apple (Cinnamon Raisin-stuffed Apple)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 244,
+      "name": "Firecracker Rub",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 119,
+      "name": "Flan Patissier",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 146,
+      "name": "Flapjacks (Traditional Scottish Recipe)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 346,
+      "name": "French Dressing",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 334,
+      "name": "Fresh Mozzarella Bruschetta",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 190,
+      "name": "Fried Eggs (Olive Oil-basted)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 342,
+      "name": "Fried Plantain and Egg",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 343,
+      "name": "Fried Potatoes",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 263,
+      "name": "Fry Sauce",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 245,
+      "name": "Funkaso (Hausa Fritters)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 323,
+      "name": "Gajjar Halwa (Carrot Pudding)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 331,
+      "name": "Garlic Butter Sauce",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 246,
+      "name": "Garlic Croutons III",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 335,
+      "name": "Garlic Shrimp with Lemon Butter Sauce",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 177,
+      "name": "Garlic, Tomato and Cheddar Sandwich",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 264,
+      "name": "Ginger Snaps",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 108,
+      "name": "Gingerbread",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unpriced"
+      ]
+    },
+    {
+      "id": 265,
+      "name": "Gonja (Ugandan Fried Plantains)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 109,
+      "name": "Grandma's Pie Crust",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": true,
+      "within_1000": true,
+      "blockers": []
+    },
+    {
+      "id": 230,
+      "name": "Grandmother Grout's Cake",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 347,
+      "name": "Grilled Cheese Sandwich II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 212,
+      "name": "Grilled Eggplant with Garlic Butter",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 266,
+      "name": "Grilled Lamb Chops",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 344,
+      "name": "Habet Hlawa (Algerian Anise Beverage)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 267,
+      "name": "Halva (Wheat-based)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 268,
+      "name": "Haupia (Hawaiian Coconut Pudding)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Hazelnut Meringue",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": true,
+      "within_1000": true,
+      "blockers": []
+    },
+    {
+      "id": 178,
+      "name": "Hazelnut Torte",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 327,
+      "name": "Hobo Burgers",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 184,
+      "name": "Hollandaise Sauce",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 191,
+      "name": "Homemade Ketchup",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 348,
+      "name": "Homemade Tahini",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 269,
+      "name": "Homestyle Fried Potatoes",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 270,
+      "name": "Honey Apple Marinade",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 271,
+      "name": "Honey BBQ Hot Wings",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 272,
+      "name": "Honey Bourbon Marinade",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 349,
+      "name": "Honey Garlic Chicken",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 179,
+      "name": "Hot Chocolate",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 125,
+      "name": "Hot Cross Bun",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 273,
+      "name": "Hummus III",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 232,
+      "name": "Hush Puppies",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 320,
+      "name": "Ibijumba n'Ubwoko (Rwandan Sweet Potato and Mushroom Dish)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 247,
+      "name": "Idiyappam (South Indian Rice Noodles)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 163,
+      "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 201,
+      "name": "Ifisashi n'Ubwoko (Rwandan Peanut Spinach Stew with Mushroom)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 226,
+      "name": "Indian Beans",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 207,
+      "name": "Indian Hard Tack (Baati)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 274,
+      "name": "Indian Rice",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 111,
+      "name": "Italian Meringue",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": true,
+      "within_1000": true,
+      "blockers": []
+    },
+    {
+      "id": 275,
+      "name": "Italian Tomato Sauce",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 165,
+      "name": "Jamaican Banana Fritters",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 276,
+      "name": "Jamaican Jerk Spice II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 326,
+      "name": "Kabab Barg (Persian Grilled Meat)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 216,
+      "name": "Kabalagala (Ugandan Pancakes)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 127,
+      "name": "Kal Kals (Sweet Curled Fritters)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 277,
+      "name": "Kala (Liberian Fritters)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 278,
+      "name": "Kansas City Barbecue Sauce",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Kele Ka Halwa (Fried Bananas in Milk)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unpriced"
+      ]
+    },
+    {
+      "id": 122,
+      "name": "Kesra (Algerian Semolina Flatbread)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 113,
+      "name": "Knoephla (Small Flour Dumplings)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unpriced"
+      ]
+    },
+    {
+      "id": 279,
+      "name": "Kondowole (Malawian Toasted Sesame Seeds)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 187,
+      "name": "Kuddi (Spiced Yogurt Sauce)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 248,
+      "name": "Kulfi (South Asian Frozen Custard)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 318,
+      "name": "Latino Scramble",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 321,
+      "name": "Lekhchef (Algerian Raisin Drink)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 185,
+      "name": "Lemon Custard Pastry Cups (Pastel de Nada)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 192,
+      "name": "Lemon Icing",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 231,
+      "name": "Liberian Fried Sweet Potato Puffs",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 341,
+      "name": "Loukoumas (Greek Donuts with Honey) II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 280,
+      "name": "M'semen (Layered Algerian Flatbread)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 281,
+      "name": "Makki di Roti (Indian Cornmeal Flatbread)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 350,
+      "name": "Maklubi (Rice with Meat and Vegetables)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 282,
+      "name": "Mandazi (East African Doughnuts)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 193,
+      "name": "Maple Cumin Glazed Grilled Bananas",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 114,
+      "name": "Marinated Cucumbers and Onions",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unpriced"
+      ]
+    },
+    {
+      "id": 283,
+      "name": "Mascarpone Glazed Strawberries",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 284,
+      "name": "Mashed Pumpkin",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 147,
+      "name": "Microwaved Scrambled Egg",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 202,
+      "name": "Middle Eastern Lamb Kabobs",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 285,
+      "name": "Mishti Doi (Bengali Sweetened Yogurt)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 161,
+      "name": "Mock Hollandaise Sauce II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 325,
+      "name": "Muceere (Ugandan Pumpkin Stew)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 162,
+      "name": "Mukhbaza",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 351,
+      "name": "Mustard and Curry Leaf Lassi",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 286,
+      "name": "Ngoundja (Fried Plantains)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 352,
+      "name": "Nigerian Coleslaw",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 353,
+      "name": "Nigerian Fried Cheese Curds (Wara)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 169,
+      "name": "Nshima",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 287,
+      "name": "Oat Bran Cereal",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 142,
+      "name": "Oat Milk (Homemade)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 288,
+      "name": "Omo tuo",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 208,
+      "name": "Oven-Roasted Potatoes",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 289,
+      "name": "Pan-Seared Chicken Breast",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 336,
+      "name": "Pancakes with Honey",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 354,
+      "name": "Papaya Lassi",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 227,
+      "name": "Parmesan Cheese Soufflé",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 180,
+      "name": "Passover Hazelnut Loaf Cake",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 290,
+      "name": "Peach Cobbler",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 129,
+      "name": "Peanut Butter Cookies",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 291,
+      "name": "Piadina (Thin Italian Flatbread)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 137,
+      "name": "Pineapple Fried Rice",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 355,
+      "name": "Pineapple Juice",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 356,
+      "name": "Plain Lassi",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 188,
+      "name": "Polish Cauliflower with Breadcrumbs",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 213,
+      "name": "Polvorones (Spanish Shortbread)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 332,
+      "name": "Portobello Eggs",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 357,
+      "name": "Potato Chips",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Potatoes Anna",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unpriced"
+      ]
+    },
+    {
+      "id": 358,
+      "name": "Potatoes Colcannon",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 249,
+      "name": "Pralin",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 359,
+      "name": "Pumpkin Chips",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 214,
+      "name": "Quiche Batter",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 360,
+      "name": "Quick Guacamole II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 120,
+      "name": "Raisin Oatmeal Muffins",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 194,
+      "name": "Rice Bubble Cake",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 292,
+      "name": "Rice Milk",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 317,
+      "name": "Rice with Coconut (Arroz con Coco)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 195,
+      "name": "Rice with Tofu and Nuts",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 293,
+      "name": "Roasted Redskin Potatoes",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 238,
+      "name": "Roasted Spiced Chicken Drumsticks",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 361,
+      "name": "Rosemary Balsamic Chicken Wings",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 294,
+      "name": "Rosemary Grilled Salmon Steaks",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 295,
+      "name": "Russian Salad",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 130,
+      "name": "Russian-style Waffle Cake",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 362,
+      "name": "Salad Shirazi",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 139,
+      "name": "Sangría",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 148,
+      "name": "Sauerkraut I",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 296,
+      "name": "Sauerkraut II",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 170,
+      "name": "Scrambled Eggs with Vegetables",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 196,
+      "name": "Scribbled Eggs",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 297,
+      "name": "Seasoned Pepper",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 298,
+      "name": "Sesame Ginger Marinade",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 299,
+      "name": "Sesame Noodle Salad",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 300,
+      "name": "Simple Boiled Chickpeas",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 115,
+      "name": "Simple Buttercream",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": true,
+      "within_1000": true,
+      "blockers": []
+    },
+    {
+      "id": 363,
+      "name": "Simple Flatbread",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 301,
+      "name": "Simple Syrup",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 217,
+      "name": "Sinasir (Nigerian Rice Pancake)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 149,
+      "name": "Sindhi Chickpea Confection",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 364,
+      "name": "Sindhi Fried Potatoes",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 164,
+      "name": "Smoked Salmon Dip",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 197,
+      "name": "Smoked Salmon Ravioli Filling",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 233,
+      "name": "Snappy Ginger Muffins",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 302,
+      "name": "Soso (Coconut Rice)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 303,
+      "name": "Spice Rub",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 304,
+      "name": "Spice Rubbed Grilled Chicken Breast",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 209,
+      "name": "Spicy Chickpeas",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 305,
+      "name": "Spicy Grilled Duck Breasts",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 306,
+      "name": "Steakhouse Marinade",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 171,
+      "name": "Steamed Basmati Rice",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 181,
+      "name": "Steamed Rice",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 324,
+      "name": "Steamed Salmon",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 150,
+      "name": "Steamed Sweet Rice",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 365,
+      "name": "Sweet Carrot Juice",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 121,
+      "name": "Sweet Cornbread",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 234,
+      "name": "Sweet Onion Ranch Dressing",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 117,
+      "name": "Sweet Potatoes Sautéed with Honey",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 307,
+      "name": "Sweet and Sour Grilled Tuna",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 116,
+      "name": "Swiss Meringue",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": true,
+      "within_1000": true,
+      "blockers": []
+    },
+    {
+      "id": 126,
+      "name": "Tabbouleh VI",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 204,
+      "name": "Tahdiq (Crisped Persian Rice)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 308,
+      "name": "Tahini Cookies",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 123,
+      "name": "Tangerine Jelly",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 151,
+      "name": "Thin Waffles",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 101,
+      "name": "Tofu Chocolate Mousse",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": true,
+      "within_1000": true,
+      "blockers": []
+    },
+    {
+      "id": 309,
+      "name": "Tofu and Couscous",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 310,
+      "name": "Tomato Ketchup",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 182,
+      "name": "Tomato Salad",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 138,
+      "name": "Tortilla Española de Patatas",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 239,
+      "name": "Tostones (Fried Plantains)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 236,
+      "name": "Tostón (Fried Plantains)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 366,
+      "name": "Tuwo Alkama (Wheat Swallow)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 152,
+      "name": "Tuwo Shinkafa (Nigerian Mashed Rice)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 198,
+      "name": "Tzatziki",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 311,
+      "name": "Ugali (Rwandan Cornmeal Porridge)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 153,
+      "name": "Ukrainian Cornmeal Stuffing (Nachynka)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 124,
+      "name": "Vanilla Ice Cream (Egg-Free)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 156,
+      "name": "Vegetarian Rassolnik",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 312,
+      "name": "Whiskey Barbecue Sauce",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 199,
+      "name": "White Sauce",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 228,
+      "name": "Whole Wheat Waffles",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 222,
+      "name": "Yeasted Rolls I",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 186,
+      "name": "Zippuli (Italian Potato Cheese Fritters)",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity",
+        "unpriced"
+      ]
+    },
+    {
+      "id": 229,
+      "name": "Zucchini Bread",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    },
+    {
+      "id": 154,
+      "name": "Zuppa alla Modenese",
+      "pantry_usable": true,
+      "empty_pantry_cost_complete": false,
+      "within_1000": false,
+      "blockers": [
+        "unknown_quantity"
+      ]
+    }
+  ],
+  "ranking": "coverage fraction, covered count, numeric-mode cost, missing count, name, id",
+  "activation": {
+    "environment": "development_only",
+    "implementation_committed_and_pushed_before_write": true,
+    "dry_run": {
+      "policy": "reviewed-discovery-catalog-v1",
+      "dry_run": true,
+      "recipes_added": 54,
+      "ingredients_added": 13,
+      "prices_added": 0,
+      "existing_recipes_changed": 0
+    },
+    "write": {
+      "policy": "reviewed-discovery-catalog-v1",
+      "dry_run": false,
+      "recipes_added": 54,
+      "ingredients_added": 13,
+      "prices_added": 0,
+      "existing_recipes_changed": 0
+    },
+    "replay": {
+      "policy": "reviewed-discovery-catalog-v1",
+      "dry_run": false,
+      "recipes_added": 0,
+      "ingredients_added": 0,
+      "prices_added": 0,
+      "existing_recipes_changed": 0
+    },
+    "existing_recipe_rows_preserved": 312,
+    "production_modified": false,
+    "new_migrations": 0,
+    "carried_forward_migration": "0007_nullable_budget from superseded PR 26; previously applied to development, not reapplied.",
+    "prices_preserved_before_and_after": {
+      "ingredient_prices": {
+        "rows": 1455,
+        "sha256": "2843b3f0ab9318472a389ca93eadd074e7f2edb18ded8633e8a267fef252d977"
+      },
+      "daily_price_references": {
+        "rows": 1192,
+        "sha256": "5772b745e7470293b5f951626b985954f3a89a235382953ef490b810a3453035"
+      },
+      "price_observations": {
+        "rows": 71120,
+        "sha256": "93909f3f87fdee3113fe776a4f32689ba4ae1b8719d286dfc2bcbf4df9cac6a1"
+      }
+    }
+  },
+  "hosted_verification": {
+    "health": {
+      "status": "ok"
+    },
+    "modes": {
+      "empty_no_limit": {
+        "total": 266,
+        "returned": 100,
+        "deterministic": true,
+        "unknown_missing_lines_returned": 261,
+        "top_three": [
+          "Pineapple Juice",
+          "Algerian Mint Tea",
+          "Cornstarch Slurry"
+        ]
+      },
+      "empty_1000": {
+        "total": 8,
+        "returned": 8,
+        "deterministic": true,
+        "unknown_missing_lines_returned": 0,
+        "top_three": [
+          "Almond Meringue",
+          "Swiss Meringue",
+          "Italian Meringue"
+        ]
+      },
+      "empty_zero": {
+        "total": 0,
+        "returned": 0,
+        "deterministic": true,
+        "unknown_missing_lines_returned": 0,
+        "top_three": []
+      },
+      "pantry_no_limit": {
+        "total": 266,
+        "returned": 100,
+        "deterministic": true,
+        "unknown_missing_lines_returned": 158,
+        "top_three": [
+          "Crêpes II",
+          "Basic Scrambled Eggs",
+          "Halva (Wheat-based)"
+        ]
+      },
+      "pantry_100": {
+        "total": 19,
+        "returned": 19,
+        "deterministic": true,
+        "unknown_missing_lines_returned": 0,
+        "top_three": [
+          "Crêpes II",
+          "Basic Scrambled Eggs",
+          "Halva (Wheat-based)"
+        ]
+      },
+      "pantry_zero": {
+        "total": 11,
+        "returned": 11,
+        "deterministic": true,
+        "unknown_missing_lines_returned": 0,
+        "top_three": [
+          "Crêpes II",
+          "Basic Scrambled Eggs",
+          "Halva (Wheat-based)"
+        ]
+      }
+    },
+    "egg_exclusion_total": 136,
+    "whole_twd_verified": true,
+    "pagination": {
+      "returned": [
+        100,
+        100,
+        66
+      ],
+      "unique_recipes": 266,
+      "deterministic": true
+    },
+    "ingredients": 276
+  },
+  "performance": {
+    "environment": "Flutter host widget-test engine, Windows; not Android frame timing",
+    "workload": "600 instruction paragraphs, 20 missing ingredients with pinned conversion evidence",
+    "results": {
+      "before": [
+        {
+          "opening_ms": 472,
+          "mounted_long_text": 1,
+          "mounted_text_widgets": 163,
+          "exit_code": 1
+        },
+        {
+          "opening_ms": 475,
+          "mounted_long_text": 1,
+          "mounted_text_widgets": 163,
+          "exit_code": 1
+        },
+        {
+          "opening_ms": 486,
+          "mounted_long_text": 1,
+          "mounted_text_widgets": 163,
+          "exit_code": 1
+        }
+      ],
+      "after": [
+        {
+          "opening_ms": 366,
+          "mounted_long_text": 0,
+          "mounted_text_widgets": 68,
+          "exit_code": 0
+        },
+        {
+          "opening_ms": 361,
+          "mounted_long_text": 0,
+          "mounted_text_widgets": 68,
+          "exit_code": 0
+        },
+        {
+          "opening_ms": 381,
+          "mounted_long_text": 0,
+          "mounted_text_widgets": 68,
+          "exit_code": 0
+        }
+      ]
+    },
+    "median_opening_ms_before": 475,
+    "median_opening_ms_after": 366,
+    "relative_median_reduction_percent": 23,
+    "before_exit_code_explanation": "Intentional regression guard rejects eager mounting; timing captured before guard assertion.",
+    "list_workload": "500 recipes; fewer than 12 nearby cards mounted before and after scrolling.",
+    "android_validation": "Unavailable: existing AVD stayed ADB-offline on saved-state and cold boot; owned emulator processes stopped. No Android FPS/navigation claim."
+  },
+  "price_sync": {
+    "database_access": false,
+    "writes": 0,
+    "observations": [
+      {
+        "mode": "four-day-first-row",
+        "seconds": 22.2,
+        "requests": 2,
+        "status": "failed",
+        "error": "Official source request failed (URLError/TimeoutError)"
+      },
+      {
+        "mode": "one-day-first-row",
+        "seconds": 22.16,
+        "requests": 2,
+        "status": "failed",
+        "error": "Official source request failed (URLError/TimeoutError)"
+      }
+    ],
+    "railway_existing_failure": "2026-10-07 22:34 Asia/Taipei; MOA trade page 7 timeout; 6000 partial rows; zero partial trade references activated.",
+    "normal_command_schedule_and_retry_rules_changed": false,
+    "resolution": "No small verified repair; upstream outage remains separate from catalog/UI deployment."
+  },
+  "verification": {
+    "backend_tests": 515,
+    "ruff_check": "passed",
+    "ruff_formatted_files": 102,
+    "flutter_analyze": "passed",
+    "flutter_tests": 149,
+    "android_release_safety_checks": 91,
+    "customer_external_source_http": "Forbidden in evaluator regression and absent from runtime acquisition path.",
+    "implementation_ci": {
+      "ci_run": 37716394610,
+      "android_safety_run": 37716394576,
+      "conclusions": "success"
+    },
+    "implementation_railway_api": {
+      "deployment_id": "24caa057-764d-40b1-b259-5ce67ce49633",
+      "status": "active_successful",
+      "health": "ok"
+    },
+    "final_merge_gate": "Final audit commit must pass CI, Android safety and Railway development API deployment before user-authorized merge; automatic main release pipeline then verified."
+  },
+  "research_readiness": {
+    "decision": "Proceed with formal Phase 1 stratified evaluation, then Phase 2 semantic retrieval.",
+    "material_limitations": [
+      "266 reviewed preparations, below aspirational 500.",
+      "Only 8 recipes cost-complete from empty pantry; quantity censoring affects numeric-budget research.",
+      "No limit ranking may surface ingredient preparations or drinks; semantic preference retrieval remains future work.",
+      "Android device navigation and frame timing remain unverified.",
+      "MOA upstream timeouts persist."
+    ]
+  }
+}

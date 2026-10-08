@@ -149,9 +149,38 @@ repair emerged; retries, schedule, command and promotion rules remain unchanged.
 This upstream outage is tracked separately from the verified catalog/UI work.
 
 Local verification: 515 backend tests, Ruff and formatting; complete Flutter
-analysis/tests and 91 Android release-safety checks. CI/CD and guarded hosted
-development results are recorded in `catalog-discovery-audit.json` after final
-verification. The required Word history receives one appended development entry.
+analysis, 149 Flutter tests and 91 Android release-safety checks. Implementation
+CI and Android safety passed; Railway deployment `24caa057-764d-40b1-b259-5ce67ce49633`
+is active and healthy. Guarded activation added 54 recipes and 13 ingredients;
+write replay added zero. All 312 pre-existing recipe rows and complete ordered
+price-table hashes were preserved. Production data was not modified.
+
+The development evaluator and hosted API agree on the following results:
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Active reviewed recipes / No limit, empty pantry | 212 | 266 |
+| Operational pantry ingredients | 263 | 276 |
+| Empty-pantry complete costs / feasible at NT$1,000 | 8 | 8 |
+| Common pantry, No limit | 212 | 266 |
+| Common pantry, NT$100 | 18 | 19 |
+| Common pantry, zero additional spend | 10 | 11 |
+| Required source-only quantity lines | 922 | 1,191 |
+| Unpriced required ingredient/unit pairs | 42 | 56 |
+
+The common pantry is salt, sugar, butter, egg, water, plain flour, black pepper,
+cooking oil, milk, olive oil, baking powder and brown sugar. New Simple Flatbread
+is fully covered by that pantry; other new recipes retain source-only quantities.
+Hosted requests returned all 266 unique recipes in 100/100/66 pages, repeated
+responses matched exactly, egg exclusions held, and each known cost equaled the
+mathematical whole-TWD ceiling and the displayed sum. Unknown totals stayed null.
+Numeric budgets did not acquire guessed quantities or free missing ingredients.
+
+The reproducible before/after capability audit, complete price hashes, activation,
+replay, hosted checks and measurement limits are in `catalog-discovery-audit.json`.
+Its implementation CI/deployment IDs describe the tested code; final documentation
+CI/deployment and merge/release status remain recorded by PR #27 and GitHub Actions.
+The required Word history receives one appended development entry.
 No dependencies, new services, price models or manual source-version bumps are added.
 
 Next: formal Phase 1 evaluation stratified by No limit, numeric budget and pantry
