@@ -54,6 +54,15 @@ class MissingIngredient(IngredientRequirement):
     )
 
 
+class CravingEvidence(BaseModel):
+    model: str = "all-MiniLM-L6-v2-int8"
+    policy: str = "cosine-phase1-ties-v1"
+    score: float
+    cosine: float
+    lexical: float
+    representation_sha256: str
+
+
 class Recommendation(RecipeSummary):
     instructions: str
     tags: list[str]
@@ -62,9 +71,19 @@ class Recommendation(RecipeSummary):
     # Null means an incomplete total, never zero or the sum of priced lines.
     estimated_additional_cost: Decimal | None
     cost_is_approximate: bool = False
+    craving: CravingEvidence | None = None
 
 
 class RecommendationResponse(BaseModel):
+    craving_status: Literal[
+        "empty",
+        "vague",
+        "restriction_guidance",
+        "no_candidates",
+        "weak_match",
+        "semantic",
+        "unavailable",
+    ] = "empty"
     currency: Literal["TWD"] = "TWD"
     catalog_revision: str | None = None
     total_feasible: int

@@ -26,6 +26,7 @@ from app.schemas.recommendations import (
     Recommendation,
     RecommendationResponse,
 )
+from app.services.semantic import rank_feasible, recipe_text
 
 
 def price_basis(price: IngredientPrice) -> str:
@@ -264,12 +265,15 @@ def recommend_from_candidates(
     candidates: Iterable[Recipe], constraints: MealSearchConstraints
 ) -> RecommendationResponse:
     feasible = []
+    documents = {}
     for recipe in candidates:
         if not in_recipe_scope(recipe, constraints.recipe_scope):
             continue
         result = evaluate_recipe(recipe, constraints)
         if result is not None:
             feasible.append(result)
+            if constraints.craving:
+                documents[result.id] = recipe_text(recipe)
     feasible.sort(
         key=lambda result: (
             -Fraction(
@@ -285,7 +289,9 @@ def recommend_from_candidates(
             result.id,
         )
     )
+    feasible, craving_status = rank_feasible(feasible, documents, constraints.craving)
     return RecommendationResponse(
+        craving_status=craving_status,
         catalog_revision=sha256(
             json.dumps(
                 [r.model_dump(mode="json") for r in feasible],

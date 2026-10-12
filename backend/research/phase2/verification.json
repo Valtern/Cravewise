@@ -1,0 +1,58 @@
+{
+  "snapshot_sha256": "ab4c5eebe639b727fbdf5346decfa2544f9735158a6de29bf6d2891fa3050a34",
+  "scenarios": 104,
+  "cravings_per_scenario": 3,
+  "comparisons": 312,
+  "returned_instances": 3936,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "stable_pagination": true,
+  "performance": {
+    "host": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "logical_cpus": 24,
+    "onnx_intra_threads": 1,
+    "onnx_inter_threads": 1,
+    "memory_before_model": {
+      "rss_bytes": 84660224,
+      "peak_rss_bytes": 91549696
+    },
+    "memory_after_model": {
+      "rss_bytes": 155725824,
+      "peak_rss_bytes": 162316288
+    },
+    "cold_first_query_ms": 220.578,
+    "unique_query": {
+      "p50_ms": 1.237,
+      "p95_ms": 1.706,
+      "mean_cpu_ms": 1.302
+    },
+    "max_length_query": {
+      "p50_ms": 3.983,
+      "p95_ms": 4.229,
+      "mean_cpu_ms": 4.688
+    },
+    "cached_query": {
+      "p50_ms": 0.001,
+      "p95_ms": 0.002,
+      "mean_cpu_ms": 0.0
+    },
+    "phase1_engine": {
+      "p50_ms": 75.039,
+      "p95_ms": 101.044,
+      "mean_cpu_ms": 78.776
+    },
+    "phase2_engine": {
+      "p50_ms": 173.282,
+      "p95_ms": 207.202,
+      "mean_cpu_ms": 174.479
+    },
+    "two_concurrent_24_queries_ms": 80.51,
+    "memory_after_workload": {
+      "rss_bytes": 172544000,
+      "peak_rss_bytes": 176070656
+    },
+    "model_bytes": 23513036,
+    "recipe_vector_bytes": 529213
+  }
+}
