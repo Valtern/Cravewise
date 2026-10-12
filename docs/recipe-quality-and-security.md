@@ -124,7 +124,10 @@ added to source or responses. Registration still exposes duplicate email through
 409, an acknowledged privacy tradeoff, and email verification/recovery are absent.
 
 The real development service tracks `experimental`, uses Wait for CI, one replica
-and a current 2 vCPU/1 GB allocation limit. A bounded development probe varied
+and a current 2 vCPU/1 GB allocation limit. Inspection found that the old workflow
+ran only on main pushes and PR events: an experimental push before PR creation
+could deploy without a matching CI run. CI now also runs on experimental pushes;
+Android publication remains restricted to approved main integration. A bounded development probe varied
 forged X-Real-IP/X-Forwarded-For on 22 invalid-budget requests: 20 received validation
 422 and the next two 429. Invalid payloads never reached recommendation SQL.
 Ingress preserved a shared client quota in this test. This does not prove behavior
@@ -146,7 +149,7 @@ also cover rate quotas across clients, slow chunked bodies, slots released after
 failure, account quota hashing and API-only transaction-local database timeouts.
 Rejection logs are limited to one message per class/status/minute to avoid log spam.
 
-Local verification: 556 backend tests, Ruff checks/format, Flutter analyze,
+Local milestone verification: 560 backend tests, Ruff checks/format, Flutter analyze,
 163 Flutter tests and 91 Android release safety checks pass. Inverting incomplete
 visibility caused the catalog test to fail, then restoring it passed. CI uses pinned
 fixtures, no external source acquisition. Exact method fidelity, deterministic
@@ -170,8 +173,16 @@ quality namespace. Apply reviewed household estimates only to the seven new impo
 in the same guarded transaction. Do not run a catalog-wide quantity rewrite:
 existing quantity evidence is outside this stage's scope. Verify historical row
 checksums excluding only the new quality namespace, then replay for zero additions.
-There is no migration, automatic startup import, price-worker change or production
-write. The development activation audit records measured counts and replay results.
+There is no migration, automatic startup import or production write. The development
+activation audit records measured counts and replay results from October 8, 2026.
+Activation appended seven recipes, attached 300 existing reviews and added 61
+quantity estimates only to the new imports. Replay changed zero records. Historical
+row checksums remain unchanged outside the quality namespace. Empty-pantry default
+Meals feasibility is 95 with No limit, zero at budget 0, six at 100 TWD, fourteen
+at 300 TWD and twenty-one at 1,000 TWD. All seven new recipes still require some
+pantry coverage for numeric budgets because of unknown household amounts; Pasta
+Caprese also has one unpriced dimension. These blockers are retained rather than
+inventing quantities or silently weakening budget constraints.
 
 ## Readiness and remaining work
 
@@ -185,7 +196,29 @@ verification, and validate longer real-device/deployment load and monitoring.
 Scaling requires shared or edge quotas; adding replicas silently multiplies these
 limits. Global quotas can let one attacker deny service to legitimate users, a
 deliberate cost-protection tradeoff. No new paid provider, CAPTCHA, Redis or billing
-change was introduced. The separate MOA timeout remains outside this milestone.
+change was introduced.
+
+## Interrupted CI and price-sync recovery on October 12
+
+PR #29's first backend CI failed during collection because the fixture import used
+`tests.test_real_catalog`. The local `python -m pytest` launcher supplied a namespace
+path that the CI `pytest` launcher did not. Import the collected `test_real_catalog`
+module directly and verify with CI's exact launcher. CI now runs for experimental
+pushes as well as PR/main events, closing the gap before a PR has been opened.
+
+The October 8 Railway price execution built successfully but returned a nonzero
+status after MOA trade timed out; Taichung and rice completed and incomplete trade
+references were not activated. October 10 and 11 executions subsequently completed
+with all three sources and empty failure maps. The limited recovery change gives
+price-source retries 30 seconds after the first 15-second attempt. Other fetches
+retain their original timeout. Two attempts, host throttling, request/body bounds,
+HTTPS guards and incomplete-source refusal remain. Persistently unavailable upstream
+data still produces a visible failure; success is not manufactured by hiding it.
+Four offline regression cases cover recovery, persistent timeouts and invalid bounds.
+
+The user authorized main integration on October 12 after passing checks. Merge only
+after PR CI and development verification, then inspect main CI, automatic Android
+release and Railway API/price-worker deployment. No manual version bump is needed.
 
 Future AI endpoints need authenticated quotas, bounded input/token/output and
 inference/concurrency/spend budgets, server-only provider credentials, safe failure

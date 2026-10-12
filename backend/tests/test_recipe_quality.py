@@ -7,6 +7,7 @@ from unittest.mock import patch
 import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from test_real_catalog import real_engine  # noqa: F401
 
 from app.core.recipe_quality import in_recipe_scope, recipe_quality
 from app.data.ingestion.mappings import PRACTICAL_CATALOG
@@ -18,7 +19,6 @@ from app.models import ImportedRecipe, IngredientPrice, Recipe
 from app.repositories.recipes import list_recipe_candidates
 from app.schemas.constraints import MealSearchConstraints
 from app.services.recommendations import recommend_from_candidates, recommend_meals
-from tests.test_real_catalog import real_engine  # noqa: F401
 
 PROFESSIONAL = json.loads(
     (Path(__file__).parents[1] / "app/data/professional_catalog.json").read_text("utf-8")

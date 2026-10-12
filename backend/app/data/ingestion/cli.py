@@ -105,13 +105,22 @@ def retry_delay(error) -> float:
     return delay
 
 
-def fetch_json(url: str, *, timeout: int = 15, throttle: FetchThrottle | None = None) -> object:
+def fetch_json(
+    url: str,
+    *,
+    timeout: int = 15,
+    retry_timeout: int | None = None,
+    throttle: FetchThrottle | None = None,
+) -> object:
     """Two attempts, bounded host throttle, timeout and body; never log keyed URLs."""
     parts = urlsplit(url)
     if parts.scheme != "https" or parts.hostname not in HOSTS or parts.username or parts.password:
         raise ValueError("Use official HTTPS API hosts only")
     if not 1 <= timeout <= 30:
         raise ValueError("Timeout must be between 1 and 30 seconds")
+    retry_timeout = timeout if retry_timeout is None else retry_timeout
+    if not timeout <= retry_timeout <= 30:
+        raise ValueError("Retry timeout must be between the initial timeout and 30 seconds")
     throttle = throttle or FetchThrottle()
     for attempt in range(2):
         try:
@@ -125,7 +134,7 @@ def fetch_json(url: str, *, timeout: int = 15, throttle: FetchThrottle | None = 
                 },
             )
             with build_opener(OfficialRedirect(throttle)).open(
-                request, timeout=timeout
+                request, timeout=retry_timeout if attempt else timeout
             ) as response:
                 raw = response.read(MAX_BYTES + 1)
                 throttle.payload_bytes += len(raw)
@@ -175,7 +184,11 @@ def fetch_price_source(
         for index in range(pages if source.startswith("moa-") else 1):
             page_url = price_page_url(url, index * 1000) if source.startswith("moa-") else url
             result["request_urls"].append(page_url)
-            page = fetch(page_url, throttle=throttle) if fetch is fetch_json else fetch(page_url)
+            page = (
+                fetch(page_url, retry_timeout=30, throttle=throttle)
+                if fetch is fetch_json
+                else fetch(page_url)
+            )
             if not isinstance(page, list) or len(page) > 20000:
                 raise ValueError("Expected bounded government row array")
             if index and page == previous:
@@ -198,6 +211,7 @@ def fetch_price_source(
             "max_http_requests": throttle.max_requests,
             "max_attempts_per_page": 2,
             "timeout_seconds": 15,
+            "retry_timeout_seconds": 30,
             "max_response_bytes": MAX_BYTES,
             "max_redirects": OfficialRedirect.max_redirections,
             "max_retry_wait_seconds": 30,

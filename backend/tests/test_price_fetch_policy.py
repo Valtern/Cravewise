@@ -184,3 +184,31 @@ def test_unreadable_http_error_body_does_not_escape_source_isolation(monkeypatch
     result = cli.fetch_price_source("moa-rice", PRICE_URLS["moa-rice"])
     assert result["error"] == "Official source request failed (403)"
     assert len(ndc_audit.audit_ndc()["documents"]) == 3
+
+
+@pytest.mark.parametrize("recovers", [True, False])
+def test_price_timeout_retry_has_more_time_but_same_attempt_bound(monkeypatch, clock, recovers):
+    timeouts = []
+
+    class Opener:
+        def open(self, request, timeout):
+            timeouts.append(timeout)
+            if len(timeouts) == 1 or not recovers:
+                raise TimeoutError("Upstream response stalled")
+            return Response(b"[]")
+
+    monkeypatch.setattr(cli, "build_opener", lambda *args: Opener())
+    result = cli.fetch_price_source("moa-trade", PRICE_URLS["moa-trade"])
+    assert timeouts == [15, 30]
+    assert result["http_requests"] == 2
+    assert result["fetch_policy"]["retry_timeout_seconds"] == 30
+    assert result["complete"] is recovers
+    assert result["error"] == (
+        None if recovers else "Official source request failed (TimeoutError/TimeoutError)"
+    )
+
+
+@pytest.mark.parametrize("retry_timeout", [14, 31])
+def test_retry_timeout_cannot_reduce_or_exceed_bound(retry_timeout):
+    with pytest.raises(ValueError, match="Retry timeout"):
+        cli.fetch_json(PRICE_URLS["moa-trade"], retry_timeout=retry_timeout)
