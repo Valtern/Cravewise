@@ -6,11 +6,13 @@ import '../../../core/routing/app_routes.dart';
 import '../../../shared/layouts/app_scaffold.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
+import '../../../shared/widgets/index_navigation.dart';
 import '../../constraints/providers/constraints_provider.dart';
 import '../../pantry/providers/pantry_provider.dart';
 import '../providers/recommendations_provider.dart';
 import '../widgets/meal_results_list.dart';
 import '../widgets/craving_input.dart';
+import '../widgets/recipe_discovery_summary.dart';
 
 class RecommendationsPage extends ConsumerStatefulWidget {
   const RecommendationsPage({super.key});
@@ -153,6 +155,15 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
             ],
           ),
         ),
+
+        if (!state.isStale && state.response?.discovery != null) ...[
+          const SizedBox(height: 12),
+          RecipeDiscoverySummary(
+            discovery: state.response!.discovery!,
+            matches: state.response!.totalFeasible,
+            unlimited: constraints.budget == null,
+          ),
+        ],
 
         // Stale warning banner if user changed inputs
         if (state.isStale) ...[
@@ -375,7 +386,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                   if (!cookNow)
                     const _TipItem('Increase your maximum spending budget.'),
                   const _TipItem('Add more common items to your pantry.'),
-                  const _TipItem('Relax some dietary restrictions.'),
+                  const _TipItem('Explore another recipe category.'),
                 ],
               ),
             ),
@@ -404,7 +415,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
       );
     }
 
-    final meals = response.recommendations;
+    final meals = state.visibleMeals;
 
     return Column(
       key: const ValueKey('rec_results'),
@@ -414,30 +425,22 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
           key: ValueKey('meals_generation_${state.generation}'),
           height: (MediaQuery.sizeOf(context).height * 0.52).clamp(260, 1000),
           meals: meals,
-          loadingMore: state.isLoadingMore,
-          onLoadMore:
-              state.hasMore &&
-                  !state.isStale &&
-                  !state.isLoading &&
-                  !state.isError &&
-                  !state.isRateLimited
-              ? () => ref.read(recommendationsProvider.notifier).loadMore()
-              : null,
-          footer: state.hasMore && state.isError && !state.isStale
-              ? TextButton.icon(
-                  onPressed: state.isRateLimited
-                      ? null
-                      : () => ref
-                            .read(recommendationsProvider.notifier)
-                            .loadMore(),
-                  icon: const Icon(Icons.refresh),
-                  label: Text(
-                    state.isRateLimited
-                        ? 'Wait to load more recipes'
-                        : 'Retry loading more recipes',
-                  ),
-                )
-              : null,
+          startNumber: (state.visiblePage - 1) * 5 + 1,
+        ),
+        if (state.isLoadingMore) const LinearProgressIndicator(minHeight: 2),
+        AbsorbPointer(
+          absorbing: state.isStale || state.isLoading || state.isLoadingMore,
+          child: IndexNavigation(
+            page: state.visiblePage,
+            pageCount: state.pageCount,
+            onPageSelected: (page) =>
+                ref.read(recommendationsProvider.notifier).goToPage(page),
+          ),
+        ),
+        Center(
+          child: Text(
+            'Page ${state.visiblePage} of ${state.pageCount} · Up to 5 recipes per page',
+          ),
         ),
         const SizedBox(height: 12),
         Center(

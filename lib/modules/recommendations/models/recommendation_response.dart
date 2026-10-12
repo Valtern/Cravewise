@@ -10,6 +10,7 @@ class RecommendationResponse {
     required this.recommendations,
     this.catalogRevision,
     this.cravingStatus = 'empty',
+    this.discovery,
   });
 
   final String currency;
@@ -17,6 +18,7 @@ class RecommendationResponse {
   final List<MealRecommendation> recommendations;
   final String? catalogRevision;
   final String cravingStatus;
+  final RecipeDiscovery? discovery;
 
   String? get cravingMessage => switch (cravingStatus) {
     'semantic' => 'Ordered for your craving, within your selected needs.',
@@ -48,6 +50,38 @@ class RecommendationResponse {
       recommendations: List.unmodifiable(list),
       catalogRevision: json['catalog_revision'] as String?,
       cravingStatus: json['craving_status'] as String? ?? 'empty',
+      discovery: json['discovery'] is Map<String, dynamic>
+          ? RecipeDiscovery.fromJson(json['discovery'])
+          : null,
+    );
+  }
+}
+
+class RecipeDiscovery {
+  const RecipeDiscovery({
+    required this.catalogTotal,
+    required this.categoryTotal,
+    required this.categories,
+    required this.excluded,
+  });
+  final int catalogTotal;
+  final int categoryTotal;
+  final Map<String, int> categories;
+  final Map<String, int> excluded;
+
+  factory RecipeDiscovery.fromJson(Map<String, dynamic> json) {
+    Map<String, int> counts(dynamic value) => Map.unmodifiable(
+      value is Map
+          ? value.map(
+              (key, count) => MapEntry(key.toString(), (count as num).toInt()),
+            )
+          : <String, int>{},
+    );
+    return RecipeDiscovery(
+      catalogTotal: (json['catalog_total'] as num).toInt(),
+      categoryTotal: (json['category_total'] as num).toInt(),
+      categories: counts(json['categories']),
+      excluded: counts(json['excluded']),
     );
   }
 }

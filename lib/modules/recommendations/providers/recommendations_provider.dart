@@ -23,6 +23,7 @@ class RecommendationsState {
     this.remainingCooldownSeconds = 0,
     this.isStale = false,
     this.pageOffset = 0,
+    this.visiblePage = 1,
     this.generation = 0,
     this.isLoadingMore = false,
   });
@@ -35,10 +36,18 @@ class RecommendationsState {
   final int remainingCooldownSeconds;
   final bool isStale;
   final int pageOffset;
+  final int visiblePage;
   final int generation;
   final bool isLoadingMore;
-  bool get hasMore =>
-      response != null && pageOffset + 100 < response!.totalFeasible;
+  int get pageCount => ((response?.totalFeasible ?? 0) + 4) ~/ 5;
+  List<MealRecommendation> get visibleMeals {
+    final start = (visiblePage - 1) * 5 - pageOffset;
+    if (response == null || start < 0) return const [];
+    return response!.recommendations
+        .skip(start)
+        .take(5)
+        .toList(growable: false);
+  }
 
   bool get isLoading => status == RecommendationStatus.loading;
   bool get isSuccess => status == RecommendationStatus.success;
@@ -56,6 +65,7 @@ class RecommendationsState {
     int? remainingCooldownSeconds,
     bool? isStale,
     int? pageOffset,
+    int? visiblePage,
     int? generation,
     bool? isLoadingMore,
     bool clearError = false,
@@ -76,6 +86,7 @@ class RecommendationsState {
           : (remainingCooldownSeconds ?? this.remainingCooldownSeconds),
       isStale: isStale ?? this.isStale,
       pageOffset: pageOffset ?? this.pageOffset,
+      visiblePage: visiblePage ?? this.visiblePage,
       generation: generation ?? this.generation,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     );
@@ -134,10 +145,11 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     RecommendationResponse response,
     String key,
     int offset, {
-    bool append = false,
+    bool pageNavigation = false,
+    int page = 1,
   }) {
-    if (append) {
-      // Never combine pages from different constraints or changed catalogs.
+    if (pageNavigation) {
+      // Never navigate between batches from different constraints or catalogs.
       if (state.isStale || _responseKey != key || key != _requestKey()) {
         state = state.copyWith(isLoadingMore: false);
         return;
@@ -154,23 +166,13 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         );
         return;
       }
-      final ids = previous.recommendations.map((m) => m.id).toSet();
-      response = RecommendationResponse(
-        currency: response.currency,
-        totalFeasible: response.totalFeasible,
-        catalogRevision: response.catalogRevision,
-        cravingStatus: response.cravingStatus,
-        recommendations: [
-          ...previous.recommendations,
-          ...response.recommendations.where((m) => ids.add(m.id)),
-        ],
-      );
     }
     _responseKey = key;
     final stale = key != _requestKey();
     // A repeated hit on the already displayed response needs no UI rebuild.
     if (state.isSuccess &&
         identical(state.response, response) &&
+        state.visiblePage == page &&
         state.isStale == stale &&
         state.errorMessage == null) {
       return;
@@ -180,7 +182,8 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
       response: response,
       isStale: stale,
       pageOffset: offset,
-      generation: append ? state.generation : state.generation + 1,
+      visiblePage: page,
+      generation: pageNavigation ? state.generation : state.generation + 1,
       isLoadingMore: false,
       clearError: true,
     );
@@ -196,11 +199,12 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
   Future<void> fetchRecommendations({
     bool force = false,
     int offset = 0,
-    bool append = false,
+    bool pageNavigation = false,
+    int page = 1,
   }) async {
     // Prevent duplicate calls if already loading
     if (state.isLoading || state.isLoadingMore) return;
-    if (append && (!state.hasMore || state.isStale)) return;
+    if (pageNavigation && state.isStale) return;
 
     final pantrySnapshot = _ref.read(pantryProvider);
     final constraints = _ref.read(constraintsProvider);
@@ -210,7 +214,13 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     if (cached != null && _now().isBefore(cached.expires)) {
       _cache[cacheKey] = cached;
       if (!force) {
-        _show(cached.response, key, offset, append: append);
+        _show(
+          cached.response,
+          key,
+          offset,
+          pageNavigation: pageNavigation,
+          page: page,
+        );
         return;
       }
     }
@@ -230,10 +240,10 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     _cooldownTimer?.cancel();
     _cooldownTimer = null;
     state = state.copyWith(
-      status: append
+      status: pageNavigation
           ? RecommendationStatus.success
           : RecommendationStatus.loading,
-      isLoadingMore: append,
+      isLoadingMore: pageNavigation,
       clearError: true,
       clearRateLimit: true,
     );
@@ -265,7 +275,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         _cache.remove(_cache.keys.first);
       }
       // A late result remains labelled stale against the current inputs.
-      _show(response, key, offset, append: append);
+      _show(response, key, offset, pageNavigation: pageNavigation, page: page);
     } on ApiRateLimitException catch (e) {
       if (!mounted) return;
       final waitSec = e.retryAfterSeconds ?? 60;
@@ -312,6 +322,23 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     }
   }
 
-  Future<void> loadMore() =>
-      fetchRecommendations(offset: state.pageOffset + _limit, append: true);
+  Future<void> goToPage(int page) async {
+    if (page < 1 ||
+        page > state.pageCount ||
+        state.isStale ||
+        state.isLoading ||
+        state.isLoadingMore) {
+      return;
+    }
+    final offset = ((page - 1) * 5 ~/ _limit) * _limit;
+    if (offset == state.pageOffset) {
+      state = state.copyWith(visiblePage: page);
+      return;
+    }
+    await fetchRecommendations(
+      offset: offset,
+      pageNavigation: true,
+      page: page,
+    );
+  }
 }

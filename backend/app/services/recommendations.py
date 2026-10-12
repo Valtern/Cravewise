@@ -1,6 +1,7 @@
 """Deterministic restrictions, pantry coverage, additional cost and ranking."""
 
 import json
+from collections import Counter
 from collections.abc import Iterable
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -14,15 +15,16 @@ from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize
 from app.core.modeled_prices import EVIDENCE_PRIORITY, model_payload, usable_model
 from app.core.pricing import STALE_DAYS, purchase_cost
 from app.core.quantity_estimates import usable_quantity_estimate
-from app.core.recipe_quality import in_recipe_scope
+from app.core.recipe_quality import in_recipe_scope, recipe_quality
 from app.models import IngredientPrice, Recipe, RecipeIngredient
-from app.repositories.recipes import list_recipe_candidates
+from app.repositories.recipes import catalog_distribution, list_recipe_candidates
 from app.schemas.constraints import MealSearchConstraints
 from app.schemas.recipes import recipe_summary
 from app.schemas.recommendations import (
     IngredientRequirement,
     MissingIngredient,
     PricingProvenance,
+    RecipeDiscovery,
     Recommendation,
     RecommendationResponse,
 )
@@ -133,9 +135,16 @@ def safety_blockers(recipe: Recipe, constraints: MealSearchConstraints) -> set[s
     return reasons
 
 
-def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recommendation | None:
-    if safety_blockers(recipe, constraints):
+def evaluate_recipe(
+    recipe: Recipe, constraints: MealSearchConstraints, *, excluded: Counter | None = None
+) -> Recommendation | None:
+    def reject(reason: str):
+        if excluded is not None:
+            excluded[reason] += 1
         return None
+
+    if safety_blockers(recipe, constraints):
+        return reject("restrictions_or_exclusions")
     tags = {tag.name for tag in recipe.tags}
     unlimited = constraints.budget is None
     pantry = set(constraints.available_ingredients)
@@ -143,7 +152,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         not item.is_optional and item.ingredient.normalized_name not in pantry
         for item in recipe.ingredients
     ):
-        return None
+        return reject("cook_now")
     covered = []
     missing = []
     total = Decimal(0)
@@ -153,11 +162,11 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         if item.is_optional:
             continue
         if item.unit not in UNITS and not unlimited:
-            return None
+            return reject("unsupported_unit")
         if item.quantity is not None and (not item.quantity.is_finite() or item.quantity <= 0):
-            return None
+            return reject("invalid_quantity")
         if item.quantity is None and not item.source_measure and not unlimited:
-            return None
+            return reject("unknown_quantity")
         fields = {
             "name": item.ingredient.normalized_name,
             "quantity": item.quantity,
@@ -195,7 +204,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
                 zero_water, reason = True, None
         if reason is not None:
             if not unlimited:
-                return None
+                return reject(reason)
             missing.append(
                 MissingIngredient(
                     **fields,
@@ -249,7 +258,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
         )
         total += cost
     if not unlimited and total > constraints.budget:
-        return None
+        return reject("over_budget")
     return Recommendation(
         **recipe_summary(recipe).model_dump(),
         instructions=recipe.instructions,
@@ -262,14 +271,28 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
 
 
 def recommend_from_candidates(
-    candidates: Iterable[Recipe], constraints: MealSearchConstraints
+    candidates: Iterable[Recipe],
+    constraints: MealSearchConstraints,
+    *,
+    categories: dict[str, int] | None = None,
 ) -> RecommendationResponse:
     feasible = []
     documents = {}
+    distribution, excluded = Counter(), Counter()
+    category_total = 0
     for recipe in candidates:
+        if recipe.is_active is False:
+            continue
+        review = recipe_quality(recipe)
+        kind = (
+            review["category"] if review else "main" if not recipe.import_record else "unreviewed"
+        )
+        if kind != "incomplete":
+            distribution[kind] += 1
         if not in_recipe_scope(recipe, constraints.recipe_scope):
             continue
-        result = evaluate_recipe(recipe, constraints)
+        category_total += 1
+        result = evaluate_recipe(recipe, constraints, excluded=excluded)
         if result is not None:
             feasible.append(result)
             if constraints.craving:
@@ -290,7 +313,15 @@ def recommend_from_candidates(
         )
     )
     feasible, craving_status = rank_feasible(feasible, documents, constraints.craving)
+    categories = distribution if categories is None else categories
+    categories = {kind: count for kind, count in categories.items() if kind != "incomplete"}
     return RecommendationResponse(
+        discovery=RecipeDiscovery(
+            catalog_total=sum(categories.values()),
+            categories=categories,
+            category_total=category_total,
+            excluded=dict(excluded),
+        ),
         craving_status=craving_status,
         catalog_revision=sha256(
             json.dumps(
@@ -306,5 +337,7 @@ def recommend_from_candidates(
 
 def recommend_meals(session: Session, constraints: MealSearchConstraints) -> RecommendationResponse:
     return recommend_from_candidates(
-        list_recipe_candidates(session, scope=constraints.recipe_scope), constraints
+        list_recipe_candidates(session, scope=constraints.recipe_scope),
+        constraints,
+        categories=catalog_distribution(session),
     )

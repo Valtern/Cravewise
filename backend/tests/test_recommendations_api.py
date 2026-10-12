@@ -145,6 +145,12 @@ def test_zero_budget_empty_and_full_pantry(catalog_client):
         "total_feasible": 0,
         "recommendations": [],
         "catalog_revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "discovery": {
+            "catalog_total": 100,
+            "categories": {"main": 100},
+            "category_total": 100,
+            "excluded": {"over_budget": 100},
+        },
     }
     pantry = [item.name for item in load_catalog().ingredients]
     full = catalog_client.post(

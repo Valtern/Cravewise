@@ -234,49 +234,56 @@ void main() {
     },
   );
 
-  testWidgets('meals scroll naturally and retain expanded details', (
-    tester,
-  ) async {
-    var calls = 0;
-    final dio = Dio()
-      ..httpClientAdapter = MockHttpClientAdapter((_) async {
-        calls++;
-        return MockHttpClientAdapter.jsonResponse(mealResults(21));
-      });
-    final container = ProviderContainer(
-      overrides: [dioProvider.overrideWithValue(dio)],
-    );
-    addTearDown(container.dispose);
-    await mount(tester, container, const RecommendationsPage());
-    expect(find.byType(IndexNavigation), findsNothing);
-    expect(find.text('Previous recipes'), findsNothing);
-    expect(find.text('Next recipes'), findsNothing);
-    final card = find.byKey(const ValueKey(1));
-    final details = find.descendant(
-      of: card,
-      matching: find.text('Uses 2 from your pantry'),
-    );
-    await tester.ensureVisible(details);
-    await tester.tap(details);
-    await tester.pumpAndSettle();
-    final scroll = find.byKey(const ValueKey('meal_scroll'));
-    final controller = tester.widget<ListView>(scroll).controller!;
-    controller.jumpTo(controller.position.maxScrollExtent);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey(21)), findsOneWidget);
-    expect(find.byType(MealCard).evaluate().length, lessThan(12));
-    controller.jumpTo(0);
-    await tester.pumpAndSettle();
-    expect(
-      find.descendant(of: card, matching: find.text('Hide pantry ingredients')),
-      findsOneWidget,
-    );
-    expect(calls, 1);
-    expect(tester.takeException(), isNull);
-  });
+  testWidgets(
+    'numbered recipe pages retain expanded details and reset scroll',
+    (tester) async {
+      var calls = 0;
+      final dio = Dio()
+        ..httpClientAdapter = MockHttpClientAdapter((_) async {
+          calls++;
+          return MockHttpClientAdapter.jsonResponse(mealResults(21));
+        });
+      final container = ProviderContainer(
+        overrides: [dioProvider.overrideWithValue(dio)],
+      );
+      addTearDown(container.dispose);
+      await mount(tester, container, const RecommendationsPage());
+      expect(find.byType(IndexNavigation), findsOneWidget);
+      expect(find.text('Previous recipes'), findsNothing);
+      expect(find.text('Next recipes'), findsNothing);
+      final card = find.byKey(const ValueKey(1));
+      final details = find.descendant(
+        of: card,
+        matching: find.text('Uses 2 from your pantry'),
+      );
+      await tester.ensureVisible(details);
+      await tester.tap(details);
+      await tester.pumpAndSettle();
+      final scroll = find.byKey(const ValueKey('meal_scroll'));
+      final controller = tester.widget<ListView>(scroll).controller!;
+      await tester.ensureVisible(find.byKey(const ValueKey('index_page_5')));
+      await tester.tap(find.byKey(const ValueKey('index_page_5')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey(21)), findsOneWidget);
+      expect(find.byType(MealCard).evaluate().length, lessThanOrEqualTo(5));
+      expect(controller.offset, 0);
+      await tester.ensureVisible(find.byKey(const ValueKey('index_page_1')));
+      await tester.tap(find.byKey(const ValueKey('index_page_1')));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: card,
+          matching: find.text('Hide pantry ingredients'),
+        ),
+        findsOneWidget,
+      );
+      expect(calls, 1);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
-    'changed constraints stay stale until refresh resets continuous results',
+    'changed constraints stay stale until refresh returns to the first recipe page',
     (tester) async {
       var calls = 0;
       final dio = Dio()
