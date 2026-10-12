@@ -72,6 +72,18 @@ def test_package_total_net_mass_is_not_multiplied_by_can_count():
     assert usable_quantity_estimate(modeled_item("canned corn", "Cans of corn")) is None
 
 
+def test_shared_source_amount_is_not_assigned_to_each_component():
+    item = modeled_item(measure="1 cup plain flour and cornstarch")
+    item.recipe.import_record.data["ingredients"][0] |= {
+        "shared_source_row": True,
+        "quantity_requires_manual_review": True,
+    }
+    assert build_quantity_estimate(item) is None
+    assert evaluate_recipe(item.recipe, MealSearchConstraints(budget=1000)) is None
+    result = evaluate_recipe(item.recipe, MealSearchConstraints(budget=None))
+    assert result.missing_ingredients[0].cost_unavailable_reason == "unknown_quantity"
+
+
 def test_known_modeled_quantity_without_price_is_reported_as_unpriced():
     item = modeled_item()
     payload = freeze(item)

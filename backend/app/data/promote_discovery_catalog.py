@@ -1,6 +1,7 @@
 """Append the pinned reviewed discovery bundle to development; no prices or existing edits."""
 
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -61,11 +62,24 @@ def main() -> None:
     parser.add_argument("--expected-host")
     parser.add_argument("--report", type=Path)
     parser.add_argument(
-        "--bundle", choices=["discovery", "practical", "professional"], default="discovery"
+        "--bundle",
+        choices=["discovery", "practical", "professional", "expansion"],
+        default="discovery",
     )
     args = parser.parse_args()
     engine = None
     try:
+        bundles = {"discovery": DISCOVERY_CATALOG, "practical": PRACTICAL_CATALOG}
+        if args.bundle == "expansion":
+            bundle = json.loads(
+                gzip.decompress(Path(__file__).with_name("expansion_catalog.json.gz").read_bytes())
+            )
+        elif args.bundle == "professional":
+            bundle = json.loads(
+                Path(__file__).with_name("professional_catalog.json").read_text("utf-8")
+            )
+        else:
+            bundle = bundles[args.bundle]
         url = get_settings().sqlalchemy_database_url
         if not url:
             raise ValueError("Configure the existing development database")
@@ -75,15 +89,7 @@ def main() -> None:
             result = promote_discovery_catalog(
                 session,
                 dry_run=not args.write,
-                bundle=(
-                    json.loads(
-                        Path(__file__).with_name("professional_catalog.json").read_text("utf-8")
-                    )
-                    if args.bundle == "professional"
-                    else PRACTICAL_CATALOG
-                    if args.bundle == "practical"
-                    else DISCOVERY_CATALOG
-                ),
+                bundle=bundle,
             )
         output = json.dumps(result, indent=2)
         if args.report:

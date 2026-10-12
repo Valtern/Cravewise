@@ -13,7 +13,7 @@ import numpy as np
 
 from app.schemas.constraints import MealSearchConstraints
 from app.services.recommendations import recommend_from_candidates
-from app.services.semantic import Encoder, fingerprint, lexical_score, load_vectors, recipe_text
+from app.services.semantic import Encoder, fingerprint, lexical_score, recipe_text
 from research.phase1.snapshot import candidates, load
 
 ROOT = Path(__file__).parent
@@ -84,7 +84,8 @@ def run(encode=False):
             gzip.compress(json.dumps(vectors, sort_keys=True).encode(), mtime=0)
         )
     vectors = json.loads(gzip.decompress((ROOT / "encodings.json.gz").read_bytes()))
-    index = load_vectors()
+    # Catalog growth must not change the frozen diagnostic experiment's inputs.
+    index = json.loads(gzip.decompress((ROOT / "recipe_vectors.json.gz").read_bytes()))["vectors"]
     systems = {
         "phase1": None,
         "lexical": None,

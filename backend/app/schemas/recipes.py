@@ -40,7 +40,7 @@ def recipe_summary(recipe) -> RecipeSummary:
     quality = recipe_quality(recipe)
     if quality:
         summary = summary.model_copy(update={"recipe_kind": quality["category"]})
-    if row and row.source in {"wikibooks", "usda", "nhlbi"}:
+    if row and row.source in {"wikibooks", "usda", "nhlbi", "basedcooking"}:
         data = row.data
         license_ = data.get("license", {})
         attribution = RecipeAttribution(

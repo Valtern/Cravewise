@@ -1,5 +1,5 @@
-# 0.2.4
+# 0.7.1
 
-- A gentler approach into the farm after signing in, creating an account, or restoring your session.
-- Bottom navigation now blends into the farm scenery, with calmer page highlights and simpler pagination.
-- Repeated meal searches show cached results immediately, and large result lists render more efficiently.
+- Browse five recipes at a time with numbered pages and previous/next navigation.
+- See how the complete catalog, selected category and budget affect your results.
+- Discover a broader reviewed recipe collection with clearer numbered cooking guides and source credits.

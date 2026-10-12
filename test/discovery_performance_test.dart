@@ -10,7 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'catalog_evidence_test.dart' show reviewedMeal;
 
 void main() {
-  testWidgets('500 meal results allocate only visible cards', (tester) async {
+  testWidgets('oversized input cannot render more than five cards', (
+    tester,
+  ) async {
     final meal = MealRecommendation.fromJson(reviewedMeal());
     await tester.pumpWidget(
       ProviderScope(
@@ -23,14 +25,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(MealCard).evaluate().length, lessThan(12));
+    expect(find.byType(MealCard).evaluate().length, lessThanOrEqualTo(5));
     await tester.fling(
       find.byKey(const ValueKey('meal_scroll')),
       const Offset(0, -1500),
       2000,
     );
     await tester.pumpAndSettle();
-    expect(find.byType(MealCard).evaluate().length, lessThan(12));
+    expect(find.byType(MealCard).evaluate().length, lessThanOrEqualTo(5));
     expect(tester.takeException(), isNull);
   });
 

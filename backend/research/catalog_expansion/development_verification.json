@@ -1,0 +1,1219 @@
+{
+  "implementation": "bbc90abdd3ae35080e5fcb45a2d7d0d13bc590bf",
+  "development_deployment": "b1580e30-71da-4a87-bf54-0fe4ccbef49c",
+  "ci_success_runs": [
+    38243754901,
+    38244289893,
+    38244289973
+  ],
+  "activation": {
+    "policy": "catalog-expansion-ai-curation-v1",
+    "dry_run": false,
+    "recipes_added": 395,
+    "ingredients_added": 401,
+    "prices_added": 0,
+    "existing_recipes_changed": 0
+  },
+  "quantity_promotion": {
+    "dry_run": false,
+    "input_hash": "e72dde9940136c397972ff53226623f4e3b6666262fff00b6b72e2387c31ac2c",
+    "recipes_updated": 367,
+    "quantity_estimates": 3477,
+    "authored_quantities_changed": 0,
+    "source_hashes_changed": 0,
+    "prices_changed": 0
+  },
+  "repeat_activation": {
+    "policy": "catalog-expansion-ai-curation-v1",
+    "dry_run": true,
+    "recipes_added": 0,
+    "ingredients_added": 0,
+    "prices_added": 0,
+    "existing_recipes_changed": 0
+  },
+  "repeat_quantities": {
+    "dry_run": true,
+    "input_hash": "e72dde9940136c397972ff53226623f4e3b6666262fff00b6b72e2387c31ac2c",
+    "recipes_updated": 0,
+    "quantity_estimates": 3477,
+    "authored_quantities_changed": 0,
+    "source_hashes_changed": 0,
+    "prices_changed": 0
+  },
+  "preservation": {
+    "old_recipes_preserved": 307,
+    "old_ingredients_preserved": 307,
+    "old_price_records_preserved": 781,
+    "active": 702,
+    "canonical": 708,
+    "inactive": 100,
+    "archived_prices_checked_directly": true,
+    "note": "Customer snapshots filter archived daily references; compare every captured old price by ID against all stored rows, rather than equating filtered relationship lists."
+  },
+  "live": {
+    "checked_at": "2026-10-12T11:56:39.298528+00:00",
+    "api": "https://cravewise-api-development.up.railway.app",
+    "requests": [
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 0,
+          "craving": ""
+        },
+        "seconds": 7.253,
+        "bytes": 632871,
+        "total": 698,
+        "status": "empty",
+        "revision": "bfe58fb46434b02a26343bd2b90dc5f2f7e6c8743ab49d6275fa5c4d70f4fe69",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 100,
+          "craving": ""
+        },
+        "seconds": 6.191,
+        "bytes": 1073947,
+        "total": 698,
+        "status": "empty",
+        "revision": "bfe58fb46434b02a26343bd2b90dc5f2f7e6c8743ab49d6275fa5c4d70f4fe69",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 200,
+          "craving": ""
+        },
+        "seconds": 7.108,
+        "bytes": 1343198,
+        "total": 698,
+        "status": "empty",
+        "revision": "bfe58fb46434b02a26343bd2b90dc5f2f7e6c8743ab49d6275fa5c4d70f4fe69",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 300,
+          "craving": ""
+        },
+        "seconds": 8.448,
+        "bytes": 1574734,
+        "total": 698,
+        "status": "empty",
+        "revision": "bfe58fb46434b02a26343bd2b90dc5f2f7e6c8743ab49d6275fa5c4d70f4fe69",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 400,
+          "craving": ""
+        },
+        "seconds": 8.982,
+        "bytes": 1806624,
+        "total": 698,
+        "status": "empty",
+        "revision": "bfe58fb46434b02a26343bd2b90dc5f2f7e6c8743ab49d6275fa5c4d70f4fe69",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 500,
+          "craving": ""
+        },
+        "seconds": 9.516,
+        "bytes": 2156867,
+        "total": 698,
+        "status": "empty",
+        "revision": "bfe58fb46434b02a26343bd2b90dc5f2f7e6c8743ab49d6275fa5c4d70f4fe69",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 600,
+          "craving": ""
+        },
+        "seconds": 9.522,
+        "bytes": 2472510,
+        "total": 698,
+        "status": "empty",
+        "revision": "bfe58fb46434b02a26343bd2b90dc5f2f7e6c8743ab49d6275fa5c4d70f4fe69",
+        "returned": 98,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 0,
+          "craving": "crispy chicken"
+        },
+        "seconds": 8.794,
+        "bytes": 2026937,
+        "total": 698,
+        "status": "semantic",
+        "revision": "d890be29b696a40f1b805d60c136af12fbbcce83300e0f8b9267afa9e91cf102",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 100,
+          "craving": "crispy chicken"
+        },
+        "seconds": 7.53,
+        "bytes": 1813904,
+        "total": 698,
+        "status": "semantic",
+        "revision": "d890be29b696a40f1b805d60c136af12fbbcce83300e0f8b9267afa9e91cf102",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 200,
+          "craving": "crispy chicken"
+        },
+        "seconds": 8.126,
+        "bytes": 1774466,
+        "total": 698,
+        "status": "semantic",
+        "revision": "d890be29b696a40f1b805d60c136af12fbbcce83300e0f8b9267afa9e91cf102",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 300,
+          "craving": "crispy chicken"
+        },
+        "seconds": 21.795,
+        "bytes": 1425680,
+        "total": 698,
+        "status": "semantic",
+        "revision": "d890be29b696a40f1b805d60c136af12fbbcce83300e0f8b9267afa9e91cf102",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 400,
+          "craving": "crispy chicken"
+        },
+        "seconds": 7.027,
+        "bytes": 1447388,
+        "total": 698,
+        "status": "semantic",
+        "revision": "d890be29b696a40f1b805d60c136af12fbbcce83300e0f8b9267afa9e91cf102",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 500,
+          "craving": "crispy chicken"
+        },
+        "seconds": 5.777,
+        "bytes": 1360260,
+        "total": 698,
+        "status": "semantic",
+        "revision": "d890be29b696a40f1b805d60c136af12fbbcce83300e0f8b9267afa9e91cf102",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "offset": 600,
+          "craving": "crispy chicken"
+        },
+        "seconds": 6.818,
+        "bytes": 1352961,
+        "total": 698,
+        "status": "semantic",
+        "revision": "d890be29b696a40f1b805d60c136af12fbbcce83300e0f8b9267afa9e91cf102",
+        "returned": 98,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 5,
+          "offset": 695,
+          "craving": "crispy chicken"
+        },
+        "seconds": 5.456,
+        "bytes": 39519,
+        "total": 698,
+        "status": "semantic",
+        "revision": "d890be29b696a40f1b805d60c136af12fbbcce83300e0f8b9267afa9e91cf102",
+        "returned": 3,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "available_ingredients": [],
+          "limit": 100
+        },
+        "seconds": 5.347,
+        "bytes": 632871,
+        "total": 698,
+        "status": "empty",
+        "revision": "bfe58fb46434b02a26343bd2b90dc5f2f7e6c8743ab49d6275fa5c4d70f4fe69",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": 300,
+          "recipe_scope": "all",
+          "available_ingredients": [],
+          "limit": 100
+        },
+        "seconds": 5.305,
+        "bytes": 1188297,
+        "total": 82,
+        "status": "empty",
+        "revision": "521958a89958a9c55fbba5821f738f1519f19d0d7e7d66e4f86e490ee5b51509",
+        "returned": 82,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {
+            "unknown_quantity": 525,
+            "unpriced": 79,
+            "over_budget": 12
+          }
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "available_ingredients": [
+            "water",
+            "salt",
+            "black pepper",
+            "cooking oil",
+            "olive oil",
+            "sugar",
+            "garlic",
+            "onion",
+            "rice",
+            "egg",
+            "milk",
+            "plain flour",
+            "soy sauce",
+            "butter"
+          ],
+          "limit": 100
+        },
+        "seconds": 5.827,
+        "bytes": 449309,
+        "total": 698,
+        "status": "empty",
+        "revision": "0a20ed6f2fddc0230e7cb5992dafce016e183986029769a259c4837fba471ab0",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": 300,
+          "recipe_scope": "all",
+          "available_ingredients": [
+            "water",
+            "salt",
+            "black pepper",
+            "cooking oil",
+            "olive oil",
+            "sugar",
+            "garlic",
+            "onion",
+            "rice",
+            "egg",
+            "milk",
+            "plain flour",
+            "soy sauce",
+            "butter"
+          ],
+          "limit": 100
+        },
+        "seconds": 5.098,
+        "bytes": 784438,
+        "total": 110,
+        "status": "empty",
+        "revision": "3956a5eeed8a0146361279b08d09a04c28372290da07e70c7d933445b8b19029",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {
+            "unknown_quantity": 501,
+            "unpriced": 79,
+            "over_budget": 8
+          }
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "meals",
+          "available_ingredients": [],
+          "limit": 100
+        },
+        "seconds": 4.503,
+        "bytes": 1242661,
+        "total": 335,
+        "status": "empty",
+        "revision": "651dca57bf197f7de00eeac4ab165a7cbe61cce9ca9dec3b51df3e100ff3bdce",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 335,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": 300,
+          "recipe_scope": "meals",
+          "available_ingredients": [],
+          "limit": 100
+        },
+        "seconds": 4.455,
+        "bytes": 312317,
+        "total": 14,
+        "status": "empty",
+        "revision": "c38eb564660c9a91027bd78ccb18743537cd4cfd9c476853de50c406554cf143",
+        "returned": 14,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 335,
+          "excluded": {
+            "unknown_quantity": 280,
+            "unpriced": 34,
+            "over_budget": 7
+          }
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "meals",
+          "available_ingredients": [
+            "water",
+            "salt",
+            "black pepper",
+            "cooking oil",
+            "olive oil",
+            "sugar",
+            "garlic",
+            "onion",
+            "rice",
+            "egg",
+            "milk",
+            "plain flour",
+            "soy sauce",
+            "butter"
+          ],
+          "limit": 100
+        },
+        "seconds": 4.038,
+        "bytes": 809235,
+        "total": 335,
+        "status": "empty",
+        "revision": "53e544541c31026706e3669741d35bfbb7aa4cde0a2fbac5c7772d37c455bee6",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 335,
+          "excluded": {}
+        }
+      },
+      {
+        "request": {
+          "budget": 300,
+          "recipe_scope": "meals",
+          "available_ingredients": [
+            "water",
+            "salt",
+            "black pepper",
+            "cooking oil",
+            "olive oil",
+            "sugar",
+            "garlic",
+            "onion",
+            "rice",
+            "egg",
+            "milk",
+            "plain flour",
+            "soy sauce",
+            "butter"
+          ],
+          "limit": 100
+        },
+        "seconds": 4.114,
+        "bytes": 222950,
+        "total": 21,
+        "status": "empty",
+        "revision": "63576da2f9df651acba248a61815eb1c35991ac36a8c6efbf76d44daa6120d35",
+        "returned": 21,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 335,
+          "excluded": {
+            "unknown_quantity": 270,
+            "unpriced": 38,
+            "over_budget": 6
+          }
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "craving": "crispy chicken",
+          "restrictions": [
+            "vegan"
+          ]
+        },
+        "seconds": 4.614,
+        "bytes": 728784,
+        "total": 67,
+        "status": "semantic",
+        "revision": "05dfbd5cb7f0affc49fdb3167b3b5cf8843e8b10f537883f1b4a3d096bd47185",
+        "returned": 67,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {
+            "restrictions_or_exclusions": 631
+          }
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "craving": "crispy chicken",
+          "restrictions": [
+            "dairy",
+            "peanut"
+          ]
+        },
+        "seconds": 5.989,
+        "bytes": 1534995,
+        "total": 190,
+        "status": "semantic",
+        "revision": "99d05a7b448702d2450b8a7ce43ad73c78427113b99581f9dc154148b2acd53e",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {
+            "restrictions_or_exclusions": 508
+          }
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "craving": "crispy chicken",
+          "excluded_ingredients": [
+            "chicken"
+          ]
+        },
+        "seconds": 6.269,
+        "bytes": 1621094,
+        "total": 411,
+        "status": "semantic",
+        "revision": "221f0589c871b593563bf9ba3f72e656fd1ac8c2ca2118af641391cfddb251db",
+        "returned": 100,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {
+            "restrictions_or_exclusions": 287
+          }
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "craving": "crispy chicken",
+          "cook_now": true,
+          "available_ingredients": [
+            "water",
+            "salt",
+            "black pepper",
+            "cooking oil",
+            "olive oil",
+            "sugar",
+            "garlic",
+            "onion",
+            "rice",
+            "egg",
+            "milk",
+            "plain flour",
+            "soy sauce",
+            "butter"
+          ]
+        },
+        "seconds": 5.107,
+        "bytes": 45090,
+        "total": 15,
+        "status": "semantic",
+        "revision": "fc89c004be7248dd0471f9504d07c9493cc026fb4e123415e31f105100ddfc91",
+        "returned": 15,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {
+            "cook_now": 683
+          }
+        }
+      },
+      {
+        "request": {
+          "budget": null,
+          "recipe_scope": "all",
+          "limit": 100,
+          "craving": "crispy chicken",
+          "cook_now": true
+        },
+        "seconds": 5.26,
+        "bytes": 366,
+        "total": 0,
+        "status": "no_candidates",
+        "revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "returned": 0,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {
+            "cook_now": 698
+          }
+        }
+      },
+      {
+        "request": {
+          "budget": 0,
+          "recipe_scope": "all",
+          "limit": 100,
+          "craving": "crispy chicken"
+        },
+        "seconds": 5.071,
+        "bytes": 405,
+        "total": 0,
+        "status": "no_candidates",
+        "revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "returned": 0,
+        "discovery": {
+          "catalog_total": 698,
+          "categories": {
+            "main": 282,
+            "beverage": 15,
+            "dessert": 73,
+            "breakfast": 53,
+            "component": 102,
+            "snack": 26,
+            "side": 147
+          },
+          "category_total": 698,
+          "excluded": {
+            "unknown_quantity": 525,
+            "unpriced": 79,
+            "over_budget": 94
+          }
+        }
+      }
+    ],
+    "health": {
+      "status": "ok"
+    },
+    "ingredients": 708,
+    "reachability": {
+      "unique": 698,
+      "backend_batches": 7,
+      "visible_pages": 140,
+      "final_page_cards": 3,
+      "same_eligible_set": true,
+      "order_changed": true,
+      "plain_revision": "bfe58fb46434b02a26343bd2b90dc5f2f7e6c8743ab49d6275fa5c4d70f4fe69",
+      "semantic_revision": "d890be29b696a40f1b805d60c136af12fbbcce83300e0f8b9267afa9e91cf102",
+      "semantic_top5": [
+        {
+          "id": 638,
+          "name": "oven-crusted chicken breast",
+          "score": 0.545797
+        },
+        {
+          "id": 428,
+          "name": "Chicken Satay with Peanut Sauce",
+          "score": 0.534363
+        },
+        {
+          "id": 566,
+          "name": "Spatchcock Chicken",
+          "score": 0.521571
+        },
+        {
+          "id": 643,
+          "name": "20-minute chicken creole",
+          "score": 0.516818
+        },
+        {
+          "id": 361,
+          "name": "Rosemary Balsamic Chicken Wings",
+          "score": 0.507825
+        }
+      ]
+    },
+    "budget_coverage": [
+      {
+        "scope": "all",
+        "pantry": "empty",
+        "budget": null,
+        "feasible": 698,
+        "excluded": {}
+      },
+      {
+        "scope": "all",
+        "pantry": "empty",
+        "budget": 300,
+        "feasible": 82,
+        "excluded": {
+          "unknown_quantity": 525,
+          "unpriced": 79,
+          "over_budget": 12
+        }
+      },
+      {
+        "scope": "all",
+        "pantry": "staples",
+        "budget": null,
+        "feasible": 698,
+        "excluded": {}
+      },
+      {
+        "scope": "all",
+        "pantry": "staples",
+        "budget": 300,
+        "feasible": 110,
+        "excluded": {
+          "unknown_quantity": 501,
+          "unpriced": 79,
+          "over_budget": 8
+        }
+      },
+      {
+        "scope": "meals",
+        "pantry": "empty",
+        "budget": null,
+        "feasible": 335,
+        "excluded": {}
+      },
+      {
+        "scope": "meals",
+        "pantry": "empty",
+        "budget": 300,
+        "feasible": 14,
+        "excluded": {
+          "unknown_quantity": 280,
+          "unpriced": 34,
+          "over_budget": 7
+        }
+      },
+      {
+        "scope": "meals",
+        "pantry": "staples",
+        "budget": null,
+        "feasible": 335,
+        "excluded": {}
+      },
+      {
+        "scope": "meals",
+        "pantry": "staples",
+        "budget": 300,
+        "feasible": 21,
+        "excluded": {
+          "unknown_quantity": 270,
+          "unpriced": 38,
+          "over_budget": 6
+        }
+      }
+    ],
+    "hard_constraints": [
+      {
+        "case": "vegan",
+        "total": 67,
+        "returned_verified": 67,
+        "status": "semantic"
+      },
+      {
+        "case": "dairy and peanut",
+        "total": 190,
+        "returned_verified": 100,
+        "status": "semantic"
+      },
+      {
+        "case": "exclude chicken",
+        "total": 411,
+        "returned_verified": 100,
+        "status": "semantic"
+      },
+      {
+        "case": "cook now",
+        "total": 15,
+        "returned_verified": 15,
+        "status": "semantic"
+      },
+      {
+        "case": "empty cook now",
+        "total": 0,
+        "returned_verified": 0,
+        "status": "no_candidates"
+      },
+      {
+        "case": "zero budget",
+        "total": 0,
+        "returned_verified": 0,
+        "status": "no_candidates"
+      }
+    ],
+    "sources": {
+      "wikibooks": 270,
+      "usda": 139,
+      "nhlbi": 108,
+      "basedcooking": 181
+    },
+    "network_timing": {
+      "first_request_seconds": 7.253,
+      "median_seconds": 7.827999999999999,
+      "max_seconds": 21.795,
+      "includes_network_and_response_serialization": true
+    }
+  },
+  "steady_timing": [
+    {
+      "scope": "all",
+      "offset": 0,
+      "headers_seconds": 7.112,
+      "total_seconds": 8.18,
+      "decoded_bytes": 2026937,
+      "compressed_bytes": "271704",
+      "content_encoding": "gzip",
+      "total_feasible": 698
+    },
+    {
+      "scope": "all",
+      "offset": 600,
+      "headers_seconds": 6.298,
+      "total_seconds": 6.479,
+      "decoded_bytes": 1352961,
+      "compressed_bytes": "173126",
+      "content_encoding": "gzip",
+      "total_feasible": 698
+    },
+    {
+      "scope": "meals",
+      "offset": 0,
+      "headers_seconds": 4.315,
+      "total_seconds": 4.661,
+      "decoded_bytes": 2119188,
+      "compressed_bytes": "283091",
+      "content_encoding": "gzip",
+      "total_feasible": 335
+    }
+  ],
+  "word_log_qa": {
+    "original_pages": 54,
+    "final_pages": 56,
+    "historical_pages_pixel_identical": 54,
+    "original_paragraphs_preserved": 702,
+    "added_paragraphs": 13,
+    "other_zip_parts_unchanged": true,
+    "renderer": "Installed Microsoft Word read-only PDF export; packaged LibreOffice unavailable",
+    "final_docx_sha256": "d3a3d7ac4038b96597e8cfaab756e26cd3aa88e0e5f2efe47be560a63355caab"
+  },
+  "limitations": [
+    "AI source-based curation is not independent human or sensory validation.",
+    "Expanded reused source-property nDCG@5 is lower than the historical result.",
+    "Numeric-budget and price completeness remain limited.",
+    "One traversal request took 21.795 seconds during a concurrent read-only export; three subsequent streamed checks used a 15-second read timeout successfully.",
+    "No physical Android device was measured."
+  ],
+  "merge_authorization": "User explicitly authorized merging after final CI/Railway checks and verifying/fixing main CI/CD. Final integration status is verified after this report commit."
+}

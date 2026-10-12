@@ -46,6 +46,18 @@ def test_complete_catalog_review_promotion_scopes_safety_and_replay(real_engine)
         with patch("urllib.request.urlopen", side_effect=AssertionError("Customer HTTP forbidden")):
             meals = recommend_meals(db, MealSearchConstraints(budget=None, limit=100))
             assert meals.total_feasible == 95
+            assert meals.discovery.catalog_total == 303
+            assert meals.discovery.category_total == 95
+            assert meals.discovery.categories == {
+                "main": 67,
+                "breakfast": 28,
+                "component": 69,
+                "side": 60,
+                "dessert": 53,
+                "beverage": 13,
+                "snack": 13,
+            }
+            assert meals.discovery.excluded == {}
             assert all(r.recipe_kind in {"main", "breakfast"} for r in meals.recommendations)
             assert meals == recommend_meals(db, MealSearchConstraints(budget=None, limit=100))
             assert len(list_recipe_candidates(db, scope="meals")) == 95
@@ -58,6 +70,8 @@ def test_complete_catalog_review_promotion_scopes_safety_and_replay(real_engine)
                 db, MealSearchConstraints(budget=None, recipe_scope="component", limit=100)
             )
             assert preparations.total_feasible == 69
+            assert preparations.discovery.catalog_total == 303
+            assert preparations.discovery.category_total == 69
             assert "Cornstarch Slurry" in {r.name for r in preparations.recommendations}
             for scope in ["meals", "all", "component", "dessert", "beverage"]:
                 result = recommend_meals(
@@ -92,7 +106,8 @@ def test_complete_catalog_review_promotion_scopes_safety_and_replay(real_engine)
 
 def test_pinned_review_rejects_changed_source_and_duplicate_free_inventory():
     reviews = reviewed_catalog()
-    assert len(reviews) == 307
+    # Historical manifest is preserved; expansion reviews are additive.
+    assert len(reviews) == 307 + 395
     row = copy.deepcopy(PROFESSIONAL["recipes"][0]["data"])
     row["content_hash"] = "corrupt"
     with pytest.raises(ValueError, match="differs"):

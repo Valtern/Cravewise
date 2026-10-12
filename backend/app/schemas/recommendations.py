@@ -74,6 +74,14 @@ class Recommendation(RecipeSummary):
     craving: CravingEvidence | None = None
 
 
+class RecipeDiscovery(BaseModel):
+    catalog_total: int
+    categories: dict[str, int]
+    category_total: int
+    # One deterministic first exclusion reason per recipe, not additive tags.
+    excluded: dict[str, int]
+
+
 class RecommendationResponse(BaseModel):
     craving_status: Literal[
         "empty",
@@ -88,3 +96,4 @@ class RecommendationResponse(BaseModel):
     catalog_revision: str | None = None
     total_feasible: int
     recommendations: list[Recommendation]
+    discovery: RecipeDiscovery | None = None

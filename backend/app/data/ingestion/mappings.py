@@ -82,6 +82,14 @@ PRACTICAL_CATALOG = json.loads(
     (Path(__file__).parent.parent / "practical_catalog.json").read_text(encoding="utf-8")
 )
 CANONICAL.update({item["name"]: item for item in PRACTICAL_CATALOG["new_ingredients"]})
+# Only identity metadata is loaded by ingestion/API imports. The full source
+# bundle is read solely by the explicit offline promotion command.
+EXPANSION_INGREDIENTS = json.loads(
+    (Path(__file__).parent.parent / "expansion_ingredients.json").read_text(encoding="utf-8")
+)
+if set(CANONICAL) & {item["name"] for item in EXPANSION_INGREDIENTS}:
+    raise ValueError("Expansion cannot replace an existing canonical ingredient")
+CANONICAL.update({item["name"]: item for item in EXPANSION_INGREDIENTS})
 MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "onions": "onion",
     "carrots": "carrot",

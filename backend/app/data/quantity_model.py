@@ -308,7 +308,7 @@ def build_quantity_estimate(item) -> dict | None:
         return None
     name = item.ingredient.normalized_name
     sources = [s for s in row.data["ingredients"] if s["canonical"] == name]
-    if not sources:
+    if not sources or any(s.get("quantity_requires_manual_review") for s in sources):
         return None
     # Try a priced standard dimension; never reinterpret the authored quantity.
     target = "ml" if item.unit == "ml" else "piece" if name == "egg" else "g"

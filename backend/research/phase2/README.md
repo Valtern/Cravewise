@@ -18,6 +18,12 @@ The last file pools the top five candidates from all seven methods, in fixed
 hash order without method names or diagnostic labels. Preserve independent
 reviewer responses separately before rerunning, which regenerates the blank sheet.
 
+Recipe vectors for this historical experiment are frozen in `recipe_vectors.json.gz`
+(file SHA-256 `1fe64a00481f8bda2d0d21687cc3e810dc5be8d0d2cd47144676e8786ae0bc07`).
+Catalog expansion uses a separate serving index and reuses unchanged source hashes.
+Quantized inference can depend on batch composition, so regenerating old vectors
+as part of a larger batch is not an exact reproduction of these research inputs.
+
 For local inference and the performance/constraint benchmark:
 
 ```powershell

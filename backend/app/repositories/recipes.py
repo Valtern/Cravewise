@@ -1,9 +1,9 @@
 """Recipe catalog queries. Future candidate retrieval can grow here."""
 
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.orm import Session, joinedload, selectinload, with_loader_criteria
 
-from app.core.recipe_quality import POLICY
+from app.core.recipe_quality import KINDS, POLICY
 from app.models import (
     DailyPriceReference,
     ImportedRecipe,
@@ -23,6 +23,31 @@ def list_recipes(session: Session, *, limit: int) -> list[Recipe]:
         .limit(limit)
     )
     return list(session.scalars(statement))
+
+
+def catalog_distribution(session: Session) -> dict[str, int]:
+    """Aggregate source-bound categories without loading methods or price history."""
+    review = ImportedRecipe.data["quality_review"]
+    category = case(
+        (ImportedRecipe.id.is_(None), "main"),
+        (
+            and_(
+                review["policy"].as_string() == POLICY,
+                review["content_hash"].as_string() == ImportedRecipe.content_hash,
+                review["category"].as_string().in_(KINDS),
+            ),
+            review["category"].as_string(),
+        ),
+        else_="unreviewed",
+    )
+    return dict(
+        session.execute(
+            select(category, func.count(Recipe.id))
+            .outerjoin(Recipe.import_record)
+            .where(Recipe.is_active.is_(True))
+            .group_by(category)
+        ).all()
+    )
 
 
 def list_recipe_candidates(session: Session, *, scope: str = "all") -> list[Recipe]:
