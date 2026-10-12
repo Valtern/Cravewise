@@ -79,7 +79,7 @@ def run():
 
     frozen = contextlib.ExitStack()
     frozen.enter_context(patch("app.services.recommendations.datetime", Frozen))
-    queries = json.loads((ROOT / "queries.json").read_text())
+    queries = json.loads((ROOT / "queries.json").read_text(encoding="utf-8"))
     before = memory()
     start = time.perf_counter()
     semantic.query_vector(queries[0]["query"])

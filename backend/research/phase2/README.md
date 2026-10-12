@@ -38,7 +38,7 @@ oracle, without changing its implementation or original snapshot.
 The uncompressed catalog SHA-256 is
 `ab4c5eebe639b727fbdf5346decfa2544f9735158a6de29bf6d2891fa3050a34`.
 The normalized UTF-8 query text SHA-256 is
-`056edebade64ee57d0d450a5467631bb05fcab3851897254f806884e6584cc03`.
+`c506c1305f24c3f8b82fdd9d80dc4ea0bea36a24654e38ecb18ead3b63b5052c`.
 The catalog contains recipe/source/ingredient/price facts, with source credits
 and change notices; it contains no accounts, sessions or customer preferences.
 Original source terms still apply. Model license and notice are in `app/data/`.

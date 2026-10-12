@@ -70,7 +70,10 @@ nDCG@5 uses gain `2^grade - 1` with log2 positional discount and the ideal ranki
 of all feasible candidates. Precision@5 counts grade-2 hits only, with denominator
 five even for small categories. MRR is the reciprocal rank of the first grade-2
 hit over the entire ranking. Report macro means and all per-query outputs.
-The normal runner uses frozen float32 vectors; it downloads nothing. Model
+Per-query nDCG is serialized to 12 decimal places to suppress platform math
+differences at machine precision; aggregate results use six decimal places.
+Query files are explicitly read as UTF-8 with normalized line endings. The
+normal runner uses frozen float32 vectors; it downloads nothing. Model
 revision, representation and input hashes are committed with the artifacts.
 
 Separately, apply three cravings to all 104 existing Phase 1 scenarios and compare

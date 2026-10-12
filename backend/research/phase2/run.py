@@ -51,7 +51,8 @@ def metrics(ids, grades, k=5):
     )
     # Precision uses full-property matches; partial matches count only for nDCG.
     return {
-        "ndcg5": dcg / ideal if ideal else 0,
+        # Stable artifact precision across Windows/Python 3.11 and Linux/3.12.
+        "ndcg5": round(dcg / ideal, 12) if ideal else 0,
         "precision5": sum(g == 2 for g in gains) / k,
         "mrr": next((1 / (pos + 1) for pos, i in enumerate(ids) if grades[i] == 2), 0),
     }
@@ -60,7 +61,8 @@ def metrics(ids, grades, k=5):
 def run(encode=False):
     data, snapshot_hash = load(ROOT / "catalog.json.gz")
     recipes = candidates(data)
-    queries = json.loads((ROOT / "queries.json").read_text())
+    query_text = (ROOT / "queries.json").read_text(encoding="utf-8")
+    queries = json.loads(query_text)
     ingredient_names = {
         r["ingredient"]["id"]: r["ingredient"]["normalized_name"] for r in data["ingredients"]
     }
@@ -178,7 +180,7 @@ def run(encode=False):
         }
     report = {
         "snapshot_sha256": snapshot_hash,
-        "queries_sha256": hashlib.sha256((ROOT / "queries.json").read_text().encode()).hexdigest(),
+        "queries_sha256": hashlib.sha256(query_text.encode("utf-8")).hexdigest(),
         "label_kind": "source-property diagnostics; no independent human judgments",
         "summary": summary,
         "per_query": results,
