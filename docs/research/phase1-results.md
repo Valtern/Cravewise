@@ -72,7 +72,7 @@ Evidence sensitivity is an independent-oracle counterfactual, not a market-price
 
 The original engine matched all 72 baseline scenarios (874 returns, 63 nonempty scenarios). The first expanded run matched 102/104, with no ID-set errors. Four ingredient quantities in preparation/dessert recipes were incorrectly rejected by the oracle because exact rational multiplication of serialized repeating factors sat just above a recorded 0.001 boundary. The production builder uses 50-digit Decimal precision. The corrected oracle verifies factor products within 1e-40 serialization error, then ceilings the validated stored unrounded quantity. Money remains exact, with no tolerance. `initial-diagnostics.json` preserves the pre-correction comparison. This was an oracle defect, not altered source data or a production pricing defect.
 
-The UI regression work also corrected a transparent-Material requirement for list controls, early source-header handling, recognition of source numbering without punctuation, and preservation of the credit disclosure's expanded state when scrolling a lazy list. Existing tests were updated for the intentional credit disclosure and zero-spending label. A pre-existing set hash-order inconsistency in MealConstraints was corrected with an unordered hash. No production constraint violation was found in the frozen catalog cases; this does not imply exhaustive correctness.
+The UI regression work also corrected a transparent-Material requirement for list controls, early source-header handling, recognition of source numbering without punctuation, and preservation of the credit disclosure's expanded state when scrolling a lazy list. Final review found that generic digit-plus-word numbering could consume a leading measure such as “100 g flour”; number-without-punctuation recognition now requires an action opening, with verbatim quantity regression cases. Existing tests were updated for the intentional credit disclosure and zero-spending label. A pre-existing set hash-order inconsistency in MealConstraints was corrected with an unordered hash. No production constraint violation was found in the frozen catalog cases; this does not imply exhaustive correctness.
 
 ## Product policy and architectural boundary
 
@@ -88,8 +88,8 @@ Phase 1 is ready for an initial academic report and Phase 2 work can begin on to
 
 ## Engineering and development verification
 
-The [verification record](phase1-verification.json) records code commit b141361,
-577 backend tests, 168 Flutter tests, clean Ruff/analyze and 91 Android release
+The [verification record](phase1-verification.json) records backend deployment b141361,
+577 backend tests, 169 Flutter tests, clean Ruff/analyze and 91 Android release
 safety checks. No attached Android device/emulator was available. A wrong
 production line ceiling is detected by the independent comparison and restored.
 The full research rerun produced byte-identical results and expectations while
@@ -112,7 +112,8 @@ required unavailable LibreOffice; installed Word's read-only PDF export and
 bundled PDFium raster checks provided the successful fallback. QA PDFs/images
 are verification intermediates, not additional deliverables.
 
-PR 30 remains open and unmerged; public release stays 0.5.6+17. The final
-documentation-only closeout commit does not change the verified application.
-Its check results are available on the PR. No migration, shared data write,
+PR 30 remains open and unmerged; public release stays 0.5.6+17. Changes after the
+backend deployment concern Flutter formatting/regressions and verification
+documentation; the deployed backend code is unchanged. Final-head check results
+are available on the PR. No migration, shared data write,
 production modification or manual Android release occurred.

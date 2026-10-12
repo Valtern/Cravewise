@@ -10,7 +10,7 @@ class InstructionBlock {
 }
 
 final _numbered = RegExp(
-  r'^(?:Step\s+)?(\d{1,3})(?:[.):]|(?=\s+[A-Z]))\s+(.+)$',
+  '^(?:Step\\s+)?(\\d{1,3})(?:[.):]|(?=\\s+(?:$_actions|While|In\\s+(?:a|an|the)|Using|Meanwhile)\\b))\\s+(.+)\$',
   caseSensitive: false,
 );
 final _bullet = RegExp(r'^[-*•]\s+(.+)$');

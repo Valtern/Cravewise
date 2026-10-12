@@ -33,6 +33,23 @@ List<InstructionBlock> steps(String text) => formatCookingInstructions(
 ).where((b) => b.kind == InstructionKind.step).toList();
 
 void main() {
+  test('unpunctuated source ordinals never consume leading measures', () {
+    for (final measure in [
+      '100 g flour',
+      '1 cup water',
+      '2 eggs',
+      '15 minutes resting',
+      '1 in ginger',
+    ]) {
+      expect(formatCookingInstructions(measure).single.text, measure);
+    }
+    expect(
+      steps(
+        '1 Place in a bowl.\n2 While it cools, prepare the sauce.',
+      ).map((b) => b.number),
+      [1, 2],
+    );
+  });
   test('all 307 pinned methods retain every word and its source order', () {
     final recipes = catalog();
     expect(recipes.length, 307);
@@ -141,7 +158,9 @@ void main() {
       InstructionKind.paragraph,
     );
     expect(formatCookingInstructions(' \r\n '), isEmpty);
-    final warningAfterCredits = formatCookingInstructions('Heat.\nLicense: Example\nSource warnings: Cool before opening.\nDo not keep longer.');
+    final warningAfterCredits = formatCookingInstructions(
+      'Heat.\nLicense: Example\nSource warnings: Cool before opening.\nDo not keep longer.',
+    );
     expect(warningAfterCredits.last.kind, InstructionKind.note);
     expect(warningAfterCredits.last.text, contains('Do not keep longer.'));
   });

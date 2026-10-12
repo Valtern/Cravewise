@@ -1,5 +1,4 @@
 {
-  "head": "b141361bc5f631f84d5140c8d64bcb968e39aee4",
   "ci_passed": true,
   "ci_runs": {
     "push": 38199151989,
@@ -86,7 +85,7 @@
     "repeat_sha256": "0ff5189c08767d3242fee6251b5f8d50fed965f3aa1f860de79bfaaeea0b0fca"
   },
   "local_checks": {
-    "flutter_tests": 168,
+    "flutter_tests": 169,
     "attached_android_devices": 0,
     "android_safety_checks": 91,
     "backend_tests": 577,
@@ -99,7 +98,7 @@
     "old_pages_preserved_pixel_identically": 51,
     "entry_count": 1,
     "old_body_elements_preserved": 677,
-    "sha256": "28b21a25bfd8ca4016c8afc1c2498436c23433e6f24bae610dfd9a7913763350",
+    "sha256": "21adcc0669e6b49f766139f6a6273c2c95b2b553e39c2ce430d5a94b80dfecc8",
     "total_pages": 53
   },
   "reproducibility": {
@@ -119,5 +118,7 @@
     "number": 30,
     "merged": false,
     "state": "open"
-  }
+  },
+  "backend_deployment_commit": "b141361bc5f631f84d5140c8d64bcb968e39aee4",
+  "closeout_note": "Final Flutter action-gated ordinal regression passed; backend deployment and live smoke inputs are unchanged. Final branch CI is linked on PR 30."
 }
