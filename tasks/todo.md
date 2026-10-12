@@ -10,8 +10,8 @@
 - [x] Generate official mascot launcher assets and inspect masks/densities.
 - [x] Record research metrics, performance, failures, costs and limitations.
 - [x] Pass backend/Ruff/Flutter/Android checks and review changes.
-- [ ] Commit/push experimental; open unmerged PR; verify final CI/deployment.
-- [ ] Append one concise Word log entry; verify history/layout preservation.
+- [x] Commit/push experimental; open unmerged PR; verify implementation CI/deployment.
+- [x] Append one concise Word log entry; verify history/layout preservation.
 
 ## Completed Phase 1
 

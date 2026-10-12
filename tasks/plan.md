@@ -22,6 +22,11 @@ pricing boilerplate. Agent-authored relevance diagnostics are preliminary;
 independent human review remains a separately identified research requirement.
 No migration expected. Acceptance checkpoints are in tasks/todo.md.
 
+Completed 2026-10-12: implementation 4f8498a passed CI and exact Railway
+development deployment verification. PR 31 remains open and unmerged. The Word
+log gained one page; all 53 historical pages were verified pixel-identical.
+See docs/research/phase2-development-verification.md for the verification record.
+
 ## Completed previous milestone
 
 # Cooking and pantry experience and Phase 1 evaluation

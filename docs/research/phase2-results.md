@@ -65,6 +65,16 @@ extra service or customer-time external call is introduced. Railway development
 was inspected at one replica, two vCPUs and 1 GB; billing was unchanged. Local
 process RSS is not a container memory guarantee.
 
+The deployed implementation was also checked through 19 read-only recommendation
+requests on Railway development. Default-scope baseline/semantic requests took
+**3,517.039/3,706.165 ms**; all-scope pagination requests ranged from
+**3,099.861 to 5,088.897 ms**. These include network, TLS, database and existing
+pricing work. They are a smoke-test sample, not a controlled latency comparison;
+the local encoder's millisecond timings must not be presented as end-to-end HTTP
+latency. The 303 all-scope and 95 default-scope feasible recipe sets were preserved.
+See [development verification](phase2-development-verification.md) for CI,
+deployment, live constraints, Android and Word-log evidence.
+
 ## Report readiness and next step
 
 Ready for an initial NFU engineering/academic report if described as preliminary
