@@ -1,67 +1,76 @@
-# Catalog milestone checkpoint — resumed 2026-10-12
+# Catalog milestone checkpoint 12 October 2026
 
-The user resumed work. Continue autonomously on existing experimental; do not
-create/switch branches, merge main, publish Android or change production data.
-Record published source licenses only, as the user requested. AI review is not
-independent human relevance or chef sensory validation.
+This record is saved before the final evidence commit and main integration.
+Check PR 32 and current CI/deployments before repeating any remaining action:
+https://github.com/Valtern/Cravewise/pull/32
 
-## Completed locally
+## Authorization
 
-- Starting HEAD 0bc97ad; first milestone commit f199fb3 restores five-card pages
-  and discovery counts. Further catalog work is saved in the working tree.
-- Starting development: 307 active imports, 303 browseable, 95 meals, 307
-  ingredients, 100 inactive fixtures. Complete read-only snapshot is committed
-  under backend/research/catalog_expansion/catalog_start.json.gz.
-- 694 candidates reviewed: 395 accepted, 230 quarantined, 69 rejected.
-  USDA113, NIH101, community181. Inputs, individual reasons, source hashes,
-  original expressions and methods are in review_inputs.json.gz.
-- Isolated append-only activation: 702 active, 698 browseable, 335 meals,
-  708 ingredients, zero added prices. Existing source/pricing rows identical;
-  repeat import and quantity promotion add/change nothing.
-- Source guides retain main action numbering, nested bullets and full sections.
-  Ambiguous ingredient/shared amounts are explicit; unknown costs stay unknown.
-- 702 semantic vectors cover the full active catalog. All 307 historical vectors
-  reused exactly; 395 new vectors generated. Original Phase2 vectors are frozen
-  separately. A naive full rebuild changed quantized old embeddings; corrected
-  before deployment, and historical diagnostic output now reproduces exactly.
-- Backend 616 tests pass; Ruff lint/format pass after import/format repair.
-  Flutter analyze and all176 tests pass. A six-card mutation failed three tests
-  and exact original source was restored. Android safety92 pass.
-- Local signed APK 0.7.1+20 builds; correct package/permanent cert verified.
-  No adb devices connected; no physical Android performance claims.
-- Read docs/research/catalog-expansion.md, package README and audit.json for
-  category/budget/resource details. Numeric budget coverage remains limited.
+Work only on existing experimental; no new or switched branches. The user has
+explicitly authorized merging to main after successful final CI and Railway
+checks, followed by waiting for main CI/CD and fixing/repeating failures.
+Keep the existing automatic Android release workflow; do not publish manually,
+change production data, or add paid services. Record published source licenses
+without a separate permissions project. AI review is not independent human or
+chef sensory validation.
 
-## Shared state and remaining work
+## Completed and activated
 
-- No shared activation, milestone push/PR or new deployment yet at this checkpoint.
-- Commit the catalog/index/reproduction/docs slice, push experimental and open a
-  NEW unmerged PR. Wait for final CI and exact Railway development deployment.
-- Only then activate expansion and supported quantity estimates in DEVELOPMENT,
-  verify idempotency, unique full-set pagination, semantic ranking, constraints,
-  category/ingredient counts and live latency. Do not touch production.
-- Dev host ep-jolly-forest-b3r3tnoz.c-4.ap-southeast-1.aws.neon.tech;
-  project mute-resonance-49513350, branch br-jolly-violet-b33yo61k, neondb.
-  Neon default branch is production: always specify dev branch/expected host.
-- API https://cravewise-api-development.up.railway.app.
-- Railway project9a6f549a-5d78-433a-a864-7ba6888b099e,
-  env2ffeec12-12f1-4cee-b542-f48bbf473298, serviceee319ba6-f456-4683-a2a9-c34822a4e558.
-  Last old active deployment4f56fba0-be86-403c-b036-1f1d5bf07896.
-- CUA variable railwayTab is bound to authenticated development service tab1,
-  iab browser2. Read documentation again if compacted. No settings changed.
-- Append ONE concise final entry preserving prior history to
-  D:/Internship project/Documentation/Cravewise dev documentation.docx.
-  Not yet appended. Documents skill/runtime read; marker must run immediately
-  before first actual document edit, then render/inspect and verify old pages.
-- Complete docs/research/catalog-expansion-development-verification.md and tasks,
-  final coherent commit/push, final CI/deployment checks and quantitative report.
+- Starting experimental 0bc97ad; commits f199fb3 and bbc90ab implement the pager,
+  discovery and 395 reviewed additions. Public release at start was 0.7.0+19;
+  source/local signed APK is 0.7.1+20.
+- 694 candidates: 395 accepted, 69 rejected, 230 quarantined. USDA113, NIH101,
+  BasedCooking181. Full reasons, provenance and original evidence are frozen.
+- Guarded DEVELOPMENT activation is COMPLETE: 702 active, 698 browseable,
+  335 meals, 708 ingredients, 100 inactive fixtures. Added zero prices.
+- Existing 307 recipes, 307 ingredient records and 781 captured price/evidence
+  records are exactly preserved. Archived prices must be checked by ID against
+  stored rows, not by equating filtered customer relationship lists.
+- Quantity estimates updated 367 new recipes, 3477 estimates total. Repeat
+  activation and quantity promotion both return zero changes. Do not re-import.
+- Live ordinary and semantic traversal returns the same 698 unique IDs in seven
+  batches, stable revisions and changed order. Page140 has three cards; the UI
+  mounts at most five with one numbered pager. Constraints remain authoritative.
+- Empty/staple pantry 300 TWD coverage: all82/110, meals14/21; only two new meals
+  fit the staple scenario. Unknown amounts/prices stay explicit.
+- Serving index702 vectors; exact reuse of307 historical vectors plus395 new.
+  Historical research remains unchanged. Expanded repeated source-property
+  nDCG@5=.646575 versus historical .800095; P@5=.508333 versus .466667.
+  This is a limitation, not improved human relevance. New ranking audit reproduces.
+- Full backend617 tests, Ruff lint/format, Flutter analysis/tests176, Android
+  safety92 and signed local APK pass. Correct identity/certificate/farmer assets.
+  No physical Android device was connected.
+- Implementation push38243754901, PR CI38244289893 and Android38244289973 passed.
+  Railway dev deployment b1580e30-71da-4a87-bf54-0fe4ccbef49c serves exact bbc90ab.
+- Required Word log appended ONCE, visually verified: 56 pages with all54 old
+  pages pixel-identical, all702 original paragraphs and other ZIP parts unchanged.
+  Final DOCX SHA256 d3a3d7ac4038b96597e8cfaab756e26cd3aa88e0e5f2efe47be560a63355caab.
+  Do not append a duplicate entry.
+- Reports: docs/research/catalog-expansion.md and development-verification.md;
+  backend/research/catalog_expansion contains reproducible audits and live evidence.
 
-## Runtime and artifacts
+## Integration sequence after this checkpoint commit
 
+1. Commit/push final ranking audit and evidence on experimental. Wait for that
+   exact head's push/PR/Android checks and Railway development deployment.
+2. With checks green, merge PR32 using its expected head SHA; authorization exists.
+3. Wait for main CI and existing automated Android release; inspect applicable
+   Railway API/price-worker deployment source/status. Fix failures on experimental
+   and repeat checked integration if required. Do not switch branches or edit prod.
+4. Verify public release manifest, API health/semantic counts and clean Git state;
+   give the final quantitative report with merge/release/deployment links.
+
+## Development target and runtime
+
+Neon project mute-resonance-49513350, branch br-jolly-violet-b33yo61k, neondb;
+expected host ep-jolly-forest-b3r3tnoz.c-4.ap-southeast-1.aws.neon.tech.
+Neon's default branch is production: never use it implicitly.
+API https://cravewise-api-development.up.railway.app.
+Railway project9a6f549a-5d78-433a-a864-7ba6888b099e, env2ffeec12-12f1-4cee-b542-f48bbf473298,
+API ee319ba6-f456-4683-a2a9-c34822a4e558, price worker cd5afaf6-c9f7-4fab-bd6f-778596e82e58.
+CUA railwayTab is bound to tab1/browser2; reread browser documentation after compaction.
 Backend .venv/Scripts/python.exe; Flutter C:/flutter/bin/flutter.bat.
-For network/runtime checks use approved require_escalated when needed; sandboxed
-pytest stalled, escalated suite completed. Source/review originals and earlier
-Word-render helpers live outside Git at
+Word/runtime helpers and source originals are outside Git at
 C:/Users/anton/.codex/visualizations/2026/10/12/01a12e65-98a2-7101-a00c-fbac51083532.
-No running task-owned command remains. Review agents hit their usage limit;
-root completed remaining curation. Do not retry agents to bypass that limit.
+No task-owned command remains running at this checkpoint. Review agents hit their
+usage limit; root completed curation. Do not retry agents to bypass that limit.

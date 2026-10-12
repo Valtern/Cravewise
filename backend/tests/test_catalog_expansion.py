@@ -35,6 +35,17 @@ def test_expanded_index_covers_every_recipe_and_keeps_historical_vectors_exact()
     assert all(index["vectors"][k] == v for k, v in frozen["vectors"].items())
 
 
+def test_expanded_ranking_diagnostics_reproduce_without_changing_historical_results():
+    from research.catalog_expansion.ranking import run
+
+    historical_path = ROOT / "research/phase2/results.json"
+    historical = historical_path.read_bytes()
+    assert run() == json.loads(
+        (ROOT / "research/catalog_expansion/ranking.json").read_text("utf-8")
+    )
+    assert historical_path.read_bytes() == historical
+
+
 def test_frozen_reviews_reproduce_catalog_hashes_identities_and_dispositions():
     bundle, identities, quality = build(INPUTS)
     assert bundle == BUNDLE

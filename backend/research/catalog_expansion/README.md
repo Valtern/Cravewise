@@ -47,6 +47,7 @@ python -m research.catalog_expansion.build_catalog
 python -m research.catalog_expansion.audit
 python -m app.data.prepare_semantic --model-dir .semantic-model --snapshot research/catalog_expansion/catalog_expanded.json.gz --base-index research/phase2/recipe_vectors.json.gz
 python -m research.catalog_expansion.audit --semantic
+python -m research.catalog_expansion.ranking
 python -m pytest tests/test_catalog_expansion.py tests/test_catalog_extraction.py
 ```
 
@@ -59,6 +60,14 @@ prices, idempotent activation, and all 698 unique eligible IDs across seven batc
 It reports cold/warm local latency, query count, response size and process RSS.
 Performance fields vary by host; catalog and coverage counts are deterministic
 at the snapshot's evidence date. Historical Phase 1/2 snapshots/results stay intact.
+
+`ranking.json` reuses the original 24 queries, property predicates and frozen query
+vectors on the expanded catalog, comparing Phase 1, lexical and selected dense
+ranking. This is a repeated diagnostic, not fresh held-out or human validation.
+Dense nDCG@5 is 0.646575 versus the historical 0.800095; precision@5 is 0.508333
+versus 0.466667. Expanded lexical nDCG@5 is 0.511643. Combined attributes and narrow
+requests remain weaknesses; a larger candidate set does not establish improved
+user relevance. The diagnostic does not tune the serving algorithm.
 
 To intentionally repeat source acquisition, install `.[research]` and run:
 

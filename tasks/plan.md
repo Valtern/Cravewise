@@ -9,10 +9,10 @@ five-card-browsing -> discovery-guidance. Instruction preservation is a contract
 of reviewed-catalog and five-card-browsing. All converge at development verification.
 
 1. Inspect remote/release/development DB and existing ingestion/UI contracts.
-2. Research official publishers, authorship and reuse terms. Cache bounded offline
+2. Research official publishers, authorship and published licenses. Cache bounded offline
    acquisitions; retain hashes, source dates, original methods and review outcomes.
 3. Curate toward 700 complete, useful, distinct browseable recipes, increasing
-   standalone meals substantially. Quarantine uncertain rights/mapping/quality;
+   standalone meals substantially. Quarantine unresolved source/mapping/quality;
    never use synthetic fixtures or incomplete records to meet the target.
 4. Reuse append-only staging/promotion and canonical mapping. Review new identities
    and aliases explicitly; preserve measures, unknown costs and restrictions. Dry-run
@@ -24,13 +24,15 @@ of reviewed-catalog and five-card-browsing. All converge at development verifica
 7. Rebuild content-addressed MiniLM vectors offline for the expanded catalog;
    preserve previous Phase 1/2 evaluation inputs and compare coverage/performance.
 8. Run backend/Ruff/Flutter/Android checks, review, commit/push experimental, open
-   an unmerged PR, verify final CI and exact Railway development deployment.
+   a PR, verify final CI and exact Railway development deployment, then merge
+   after the user's explicit 2026-10-12 authorization and verify main CI/CD.
 9. Append one concise Word entry preserving history and publish quantitative audits.
 
 Acceptance: approximately 700 genuinely reviewed browseable recipes, or an explicit
 achieved count and evidence for unresolved candidates; no lowered quality standard.
 No Phase 3, new paid services, runtime acquisition, production writes, billing edits,
-manual Android publication or main merge. Preserve identity/signing/farmer icon.
+manual Android publication. Main merge is now authorized after successful checks;
+preserve the existing automated release workflow and identity/signing/farmer icon.
 Numeric-budget completeness is measured, never manufactured. No migration expected;
 any necessary migration must be committed/pushed before shared development use.
 

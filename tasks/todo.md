@@ -14,9 +14,12 @@
 - [x] Explain complete catalog, selected category and feasibility exclusions.
 - [x] Rebuild/validate semantic index; preserve historical research and benchmark growth.
 - [x] Pass backend/Ruff/Flutter/Android verification and code/data review.
-- [ ] Commit/push; activate shared development idempotently; open unmerged PR.
-- [ ] Verify final CI and exact Railway development deployment/live reachability.
-- [ ] Append/render/verify one concise Word entry; report counts and limitations.
+- [x] Commit/push; activate shared development idempotently; open PR 32.
+- [x] Verify implementation CI and exact Railway development deployment/live reachability.
+- [x] Append/render/verify one concise Word entry; report counts and limitations.
+- Integration follows this evidence commit: recheck final head CI/deployment, then
+  merge under the user's explicit authorization and verify main CI/CD. Check PR32
+  for current integration status before repeating actions from the checkpoint.
 
 ## Phase 2
 

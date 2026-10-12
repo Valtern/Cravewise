@@ -12,7 +12,9 @@ Existing `experimental` at `0bc97adfd2a9054dc14d4a7e21ed8a9debaf321a`; main had
 merged prior PR 31 at `37fab92`. User-reported public release: `0.7.0+19`.
 Development: 307 active imports, four incomplete withheld, 303 browseable,
 307 operational ingredients and 100 inactive synthetic fixtures. The source
-version is now `0.7.1+20`; no Android release is published during this milestone.
+version is now `0.7.1+20`; a local signed build is verified. The user subsequently
+authorized merging after successful CI/development checks, which triggers the
+existing automated Android release. No Android release is published manually.
 No production records, branches, signing, package identity or farmer assets change.
 
 ## Sources and curation
@@ -136,6 +138,16 @@ vectors reused exactly. Frozen Phase 2 vectors now have a separate research file
 The complete original diagnostic experiment still reproduces its recorded output.
 No training, GPU, vector database, paid inference or Phase 3 RAG is added.
 
+Repeating the unchanged 24 source-property queries on the expanded catalog gives
+dense nDCG@5 **0.646575** (historical 0.800095), precision@5 **0.508333**
+(historical 0.466667), and MRR 0.699621 (historical 0.877796). Expanded lexical
+nDCG@5 is 0.511643 and Phase 1 is 0.099607. The larger corpus materially affects
+ordering: chilled noodles, cold crunchy sides and combined attributes remain
+failures. These reused diagnostics are neither fresh held-out data nor human
+relevance evidence. The algorithm was not tuned to improve this small benchmark.
+`backend/research/catalog_expansion/ranking.json` freezes every result and input
+hash; its regression test reproduces the full output without changing old results.
+
 Local Windows/Python 3.11/SQLite CPU audit: all-category baseline median 258 ms;
 expanded semantic median 1,479 ms (maximum 1,581 ms over seven repeats), Meals
 median 899 ms, first cold complete request 1,972 ms. Query counts are eight for
@@ -145,7 +157,7 @@ including frozen sources, SQLite, evaluation records and the CPU model. Serving
 vectors occupy 1,208,875 bytes. These are local measurements, not physical-device
 or Railway guarantees. Existing hosting remains one replica, two vCPUs and 1 GB.
 
-Local verification: **616 backend tests**, Ruff lint/format, Flutter analysis,
+Local verification: **617 backend tests**, Ruff lint/format, Flutter analysis,
 **176 Flutter tests**, **92 Android release-safety checks**, and signed Android
 release build. APK package `com.cravewise.cravewise`, version `0.7.1+20`, and the
 permanent signing certificate are verified. No Android device/emulator was
@@ -154,7 +166,8 @@ AGP and Kotlin versions build with future-support notices; upgrade is outside sc
 
 Shared-development activation, exact CI/deployment checks, live request timings,
 Word-log verification and final PR/commit status are recorded in
-`catalog-expansion-development-verification.md` after deployment. The PR must
-remain unmerged until user approval. The catalog target is approximately met;
+`catalog-expansion-development-verification.md` after deployment. The user has
+authorized merging after successful CI and Railway checks, followed by main
+CI/CD verification and repair of any failures. The catalog target is approximately met;
 numeric-budget completeness and independent relevance/sensory validation remain
 explicit limitations. No significant functionality was removed in this development stage.
