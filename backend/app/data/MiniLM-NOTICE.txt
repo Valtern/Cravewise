@@ -1,0 +1,10 @@
+CraveWise uses the published sentence-transformers/all-MiniLM-L6-v2 model,
+including its tokenizer and quantized ONNX artifact, under Apache License 2.0.
+See MiniLM-LICENSE.txt for the license text.
+
+Upstream: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+Revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Original artifact: onnx/model_quint8_avx2.onnx
+CraveWise does not train or modify the model weights. Recipe embeddings are
+generated with masked mean pooling and L2 normalization. Recipe source credits
+and original license terms remain in the catalog and research snapshot.

@@ -123,6 +123,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     final constraints = _ref.read(constraintsProvider);
     return jsonEncode([
       constraints.budget, 'TWD', constraints.recipeScope, constraints.cookNow,
+      constraints.craving,
       _ref.read(pantryProvider).toList()..sort(),
       const <String>[], // excluded_ingredients in this flow
       constraints.restrictions.toList()..sort(), _limit,
@@ -158,6 +159,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         currency: response.currency,
         totalFeasible: response.totalFeasible,
         catalogRevision: response.catalogRevision,
+        cravingStatus: response.cravingStatus,
         recommendations: [
           ...previous.recommendations,
           ...response.recommendations.where((m) => ids.add(m.id)),
@@ -243,6 +245,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         budget: constraints.budget,
         recipeScope: constraints.recipeScope,
         cookNow: constraints.cookNow,
+        craving: constraints.craving,
         availableIngredients: pantrySnapshot.toList(growable: false),
         restrictions: constraints.restrictions.toList(),
         limit: _limit,

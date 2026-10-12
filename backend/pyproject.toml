@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cravewise-backend"
 version = "0.1.0"
-description = "CraveWise Phase 1 API foundation"
+description = "CraveWise constraint evaluation and semantic craving API"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -17,6 +17,9 @@ dependencies = [
   "alembic>=1.13,<2",
   "pwdlib[argon2]>=0.3,<1",
   "email-validator>=2.2,<3",
+  "onnxruntime==1.23.2",
+  "tokenizers==0.22.2",
+  "numpy>=2,<3",
 ]
 
 [project.optional-dependencies]
@@ -30,7 +33,7 @@ dev = [
 include = ["app*"]
 
 [tool.setuptools.package-data]
-"app.data" = ["fixtures/*.json", "*.json"]
+"app.data" = ["fixtures/*.json", "*.json", "*.json.gz", "*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

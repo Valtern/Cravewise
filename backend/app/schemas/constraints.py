@@ -34,6 +34,7 @@ class MealSearchConstraints(BaseModel):
     currency: Literal["TWD"] = "TWD"
     # Presence only: every required canonical identity, including water/seasonings.
     cook_now: bool = Field(default=False, strict=True)
+    craving: str = Field(default="", max_length=300, strict=True)
     recipe_scope: Literal[
         "meals", "all", "main", "breakfast", "side", "snack", "dessert", "beverage", "component"
     ] = "meals"
@@ -53,6 +54,13 @@ class MealSearchConstraints(BaseModel):
     @classmethod
     def normalize_currency(cls, value: str) -> str:
         return value.strip().upper() if isinstance(value, str) else value
+
+    @field_validator("craving")
+    @classmethod
+    def normalize_craving(cls, value: str) -> str:
+        if any(ord(char) < 32 and char not in "\t\n\r" for char in value):
+            raise ValueError("Craving contains unsupported control characters")
+        return " ".join(value.split())
 
     @field_validator("available_ingredients", "excluded_ingredients", "restrictions", mode="before")
     @classmethod

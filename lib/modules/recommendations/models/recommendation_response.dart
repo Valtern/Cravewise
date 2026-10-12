@@ -9,12 +9,27 @@ class RecommendationResponse {
     required this.totalFeasible,
     required this.recommendations,
     this.catalogRevision,
+    this.cravingStatus = 'empty',
   });
 
   final String currency;
   final int totalFeasible;
   final List<MealRecommendation> recommendations;
   final String? catalogRevision;
+  final String cravingStatus;
+
+  String? get cravingMessage => switch (cravingStatus) {
+    'semantic' => 'Ordered for your craving, within your selected needs.',
+    'vague' =>
+      'Try a taste, texture or dish you feel like eating. Showing your usual matches.',
+    'restriction_guidance' =>
+      'Set food restrictions in Your Needs. Craving text does not enforce exclusions. Showing your usual matches.',
+    'weak_match' =>
+      'No close craving match in these recipes. Showing your usual matches.',
+    'unavailable' =>
+      'Craving matching is temporarily unavailable. Showing your usual matches.',
+    _ => null,
+  };
 
   factory RecommendationResponse.fromJson(Map<String, dynamic> json) {
     final recList = json['recommendations'];
@@ -32,6 +47,7 @@ class RecommendationResponse {
       totalFeasible: (json['total_feasible'] as num?)?.toInt() ?? list.length,
       recommendations: List.unmodifiable(list),
       catalogRevision: json['catalog_revision'] as String?,
+      cravingStatus: json['craving_status'] as String? ?? 'empty',
     );
   }
 }

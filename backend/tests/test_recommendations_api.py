@@ -140,6 +140,7 @@ def test_zero_budget_empty_and_full_pantry(catalog_client):
     empty = catalog_client.post("/api/v1/recommendations", json={"budget": 0})
     assert empty.status_code == 200
     assert empty.json() == {
+        "craving_status": "empty",
         "currency": "TWD",
         "total_feasible": 0,
         "recommendations": [],

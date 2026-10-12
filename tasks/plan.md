@@ -1,3 +1,34 @@
+# Phase 2 craving ranking and official mascot
+
+Start: experimental 2605dea80b666d6536fd948d96e967a25fd8c994. PR 30 merged
+as 86314d86; public release 0.5.7+18. Development health verified 2026-10-12.
+No new branch, main merge, manual public release, billing change or production write.
+
+1. Verify live catalog/deployment; preserve the Phase 1 snapshot and oracle.
+2. Compare deterministic, lexical and compact pretrained CPU semantic ranking
+   on fixed source-grounded diagnostics. Distinguish these from human judgments.
+3. Add bounded optional craving input and ranking after Phase 1 feasibility,
+   before pagination. Reuse content-addressed recipe vectors, bounded query cache,
+   deterministic fallback and evidence provenance. No runtime model downloads.
+4. Add transient Meals craving input, restriction guidance and cache identity.
+5. Generate Android launcher assets from AppIco.png; inspect masks and densities.
+6. Verify backend/Flutter/Android; publish research and costs/limitations; append
+   one Word log entry preserving history; commit/push, open PR and verify CI and
+   development deployment. Leave PR unmerged.
+
+No training, vector DB or remote inference unless evidence justifies it. Recipe
+representations use source title, ingredients and authored method, avoiding
+pricing boilerplate. Agent-authored relevance diagnostics are preliminary;
+independent human review remains a separately identified research requirement.
+No migration expected. Acceptance checkpoints are in tasks/todo.md.
+
+Completed 2026-10-12: implementation 4f8498a passed CI and exact Railway
+development deployment verification. PR 31 remains open and unmerged. The Word
+log gained one page; all 53 historical pages were verified pixel-identical.
+See docs/research/phase2-development-verification.md for the verification record.
+
+## Completed previous milestone
+
 # Cooking and pantry experience and Phase 1 evaluation
 
 Start: experimental at 25d761c, public 0.5.6+17. User authorizes development verification and an open PR; main integration requires a new approval.

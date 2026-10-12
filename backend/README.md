@@ -1,9 +1,12 @@
 # CraveWise backend
 
-The current experimental milestone adds source-bound recipe quality reviews,
-seven professionally developed recipes and API resource bounds. See
-[recipe quality and security](../docs/recipe-quality-and-security.md) for the
-307-record audit, 95 default meals, source policy and reproducible verification.
+The current experimental milestone adds optional semantic craving ranking after
+Phase 1 eligibility, using a local pretrained CPU encoder and offline recipe
+vectors. See [the runtime contract](../docs/semantic-cravings.md),
+[research results](../docs/research/phase2-results.md) and
+[offline reproduction](research/phase2/README.md). The existing
+[recipe quality and security audit](../docs/recipe-quality-and-security.md)
+documents the 307-record catalog, 95 default meals and source policy.
 
 The backend is a small FastAPI modular monolith with a deterministic Phase 1 recommendation engine, canonical ingredient catalog and lightweight public API safeguards. The Flutter app calls this API through Dio with Riverpod session state.
 
@@ -69,7 +72,7 @@ compliance from evidence completeness and real checkout affordability. Future
 semantic ranking must consume only the feasible set from this module; it may
 reorder that set but must never revive rejected recipes.
 
-`POST /api/v1/recommendations` filters reviewed `recipe_scope` before loading the structured catalog, applies hard identity/exclusion/restriction rules, evaluates costs when a numeric budget requires them, then ranks by pantry relevance. Default scope is `meals`; explicit category and `all` scopes preserve useful non-meals. Explicit null budget selects No limit. Runtime inference and external HTTP are absent.
+`POST /api/v1/recommendations` filters reviewed `recipe_scope` before loading the structured catalog, applies hard identity/exclusion/restriction rules, evaluates costs when a numeric budget requires them, then ranks by pantry relevance. Default scope is `meals`; explicit category and `all` scopes preserve useful non-meals. Explicit null budget selects No limit. Optional `craving` adds bounded local semantic inference after eligibility; customer-time external HTTP remains absent.
 
 - **Pantry:** lowercase, trimmed, collapsed-whitespace names match catalog normalized names exactly. Duplicates are removed; unknown pantry names have no effect. Presence covers the entire recipe quantity. Pantry quantities and synonyms are not modeled.
 - **Restrictions:** `restrictions` accepts `pork`, `beef`, `chicken`, `seafood`, `dairy`, `egg`, `peanut`, `soy`, `gluten`, `vegetarian` and `vegan`. Ingredient categories map to validated `contains-*` recipe tags; diets require their positive diet tag and exclude conflicting animal/dairy/egg tags. `excluded_ingredients` excludes exact normalized names and also recognizes those ingredient-category identifiers (for example `pork` covers ground pork). Exclusions still apply to optional ingredients declared by a recipe. These are user-declared filters, not medical guarantees.

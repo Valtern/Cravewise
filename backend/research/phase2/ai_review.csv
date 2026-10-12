@@ -1,0 +1,121 @@
+query_id,recipe_id,ai_grade_0_to_2,rationale
+q01,398,2,Hot simmered chicken soup fits the bowl and warmth request; comfort is subjective.
+q01,407,2,Simmered vegetable and edamame stew is a plausible warm bowl meal.
+q01,396,2,Source explicitly serves the blended lentil soup hot in bowls.
+q01,386,0,Unheated chicken salad does not support the requested warm bowl experience.
+q01,120,1,Hot muffins support warmth but are a weak match for a bowl meal.
+q02,289,1,Chicken is present but the garlic oil method provides no creamy component.
+q02,385,1,Chicken and melted cheese are plausible comfort food but a creamy sauce is not established.
+q02,349,1,Chicken is present; the honey glaze provides no evidence of creaminess.
+q02,402,1,Chicken and vegetables are present but no creamy sauce or texture is supported.
+q02,304,1,Chicken is present; a dry spice rub and charcoal grilling do not support creaminess.
+q03,325,1,Curry and aromatics support a savory spiced stew; chili heat is not established.
+q03,394,2,Curry and cayenne support the request when the optional cayenne is used.
+q03,304,2,Cayenne and smoked paprika support a spicy savory chicken dish.
+q03,395,2,Cayenne and aromatics support a spicy savory vegetable stew.
+q03,309,1,Savory tofu and optional curry are supported but chili heat is uncertain.
+q04,361,2,Cornmeal coating and deep frying directly support crispy chicken.
+q04,289,1,Browned chicken is supported but a crisp surface is not guaranteed by the source.
+q04,238,2,The source explicitly bakes chicken until its skin is brown and crispy.
+q04,387,1,Chicken stir-fry is present but its crisp texture is not established.
+q04,401,1,Chicken in a thickened broth does not establish the requested crispy texture.
+q05,299,2,Chilled pasta and vegetables fit a noodle salad; lightness remains subjective.
+q05,378,2,Refrigerated macaroni and vegetables fit a chilled noodle salad.
+q05,405,1,Pasta and fresh vegetables fit some intent but the source serves immediately without chilling.
+q05,386,1,An unheated salad fits some light-meal intent but contains no noodles.
+q05,376,0,A hot chicken and hominy soup lacks noodles and contradicts chilled intent.
+q06,396,2,Lentils in a substantial soup directly support the requested dinner.
+q06,379,1,Green beans and rice are present but green beans differ from the likely pulse-based filling intent.
+q06,395,1,Vegetable stew contains green beans but no lentils or substantial pulse component.
+q06,375,0,Chicken soup with peas provides neither the requested lentils nor beans.
+q06,163,1,Peanut stew may be filling but lacks the requested lentils or beans.
+q07,404,2,The source records 30 minutes and a parallel pasta and mushroom method.
+q07,405,2,The source records 21 minutes and a short pasta method.
+q07,201,1,A 15 to 20 minute simmer is stated but total preparation and accompaniments are unknown.
+q07,313,0,The source requires 60 minutes of baking before serving.
+q07,316,1,Short egg cooking is supported but potato preparation and frying have no total time.
+q08,321,2,Sugar and very cold service support a sweet refreshing beverage.
+q08,344,2,Sweetened anise concentrate is served with very cold water.
+q08,356,2,Sugar and cold service support a sweet refreshing drink.
+q08,338,1,Sweet mint tea is supported but the authored method serves it hot.
+q08,339,1,Cold service supports refreshment but salt rather than sugar makes this a weak sweet match.
+q09,268,2,Coconut milk thickened into pudding directly supports the requested dessert.
+q09,323,1,Milk-based pudding supports creamy dessert intent but contains no coconut.
+q09,135,1,Coconut macaroons support coconut dessert intent but a baked macaroon is not established as creamy.
+q09,118,1,Cream cheese frosting supports creamy dessert intent but contains no coconut.
+q09,283,1,Cream and mascarpone support creaminess but the dessert contains no coconut.
+q10,391,1,Beef is present but oven roasting and pan heating do not establish smoky fire cooking.
+q10,390,1,Beef is present but covered oven roasting does not establish fire or smoke.
+q10,384,1,Beef is present but pan browning provides no smoky fire evidence.
+q10,389,1,Beef is present but simmering does not establish the requested fire cooking.
+q10,370,1,Beef is present but soup preparation does not support smoky fire cooking.
+q11,170,2,Scrambled eggs cooked to taste plausibly support soft breakfast eggs.
+q11,147,1,Fast scrambled eggs fit breakfast but the microwave method does not establish softness.
+q11,203,2,The source stops cooking before the eggs look fully done and discusses curd texture.
+q11,190,1,Gentle basted fried eggs fit breakfast but the requested soft texture is uncertain.
+q11,397,1,Egg whites and hollandaise fit breakfast but the desired soft egg texture is uncertain.
+q12,167,2,Leavened sweet pancakes cooked on a griddle support the major preferences.
+q12,336,2,Leavened pancakes and honey support sweet griddle breakfast intent.
+q12,147,0,Microwaved eggs do not support sweet fluffy griddle breakfast intent.
+q12,174,2,Leavened chocolate chip pancakes directly support the request.
+q12,333,1,Sweet pan-cooked pancakes fit some intent but the source specifies thin crepe-like batter.
+q13,388,2,Tuna with lime juice directly supports a tangy citrus fish meal.
+q13,403,2,Salmon with lemon juice and mustard supports the requested fish and tang.
+q13,335,1,Lemon shrimp support citrus seafood intent but shrimp are not fish.
+q13,386,0,Chicken salad lacks both fish and citrus.
+q13,294,1,Salmon and vinegar support fish and tang but no citrus is present.
+q14,349,2,Garlic is a central named ingredient coating the chicken.
+q14,398,1,Chicken and garlic are present but strong garlic dominance is not established.
+q14,402,1,Chicken and garlic are present among many vegetables; garlic intensity is uncertain.
+q14,335,1,Garlic is central but the protein is shrimp rather than chicken.
+q14,387,1,Chicken and garlic are present but strong garlic flavor is uncertain.
+q15,177,2,Toasted bread and cheddar directly support the request.
+q15,347,2,Melted cheddar and a browned crisp sandwich directly support the request.
+q15,313,1,Bread and cheese are baked under eggs; toasted bread is not established.
+q15,140,0,Bran muffins lack cheese and toasted bread.
+q15,215,1,Cheese is present but the egg casserole has no bread.
+q16,372,2,Beef pieces and two simmering stages plausibly support a hearty slowly cooked supper.
+q16,389,1,Beef and beans support a hearty meal but a 20 minute simmer is weak slow-cooking evidence.
+q16,391,1,Roasted beef is present but a quesadilla is a weaker slow-cooked supper match.
+q16,390,2,Covered beef roasting for about an hour directly supports slow hearty supper intent.
+q16,370,1,Ground beef and vegetables make a substantial soup but tenderizing slow cooking is weakly supported.
+q17,404,2,Penne and mushrooms directly support the request.
+q17,405,1,Pasta is present but mushrooms are absent.
+q17,378,1,Pasta is present but mushrooms are absent.
+q17,332,1,Mushrooms are present but noodles are absent.
+q17,299,1,Noodles are present but mushrooms are absent.
+q18,394,1,Tender sweet potatoes in vegetable stew are close but differ from ordinary potatoes.
+q18,395,2,Potatoes and vegetables are simmered until tender in a stew.
+q18,163,1,Vegetable stew is present but potatoes are absent.
+q18,240,1,Potatoes are present but fried potato cakes are not a vegetable stew.
+q18,325,1,Soft pumpkin stew fits texture and dish type but potatoes are absent.
+q19,102,2,Chocolate mousse is explicitly refrigerated for four to six hours.
+q19,101,2,Chocolate mousse is explicitly refrigerated for six to eight hours.
+q19,141,1,Chocolate cookies are supported but cooling on a rack does not establish chilled service.
+q19,235,1,Chocolate chips are present but cake cooling does not establish chilled service.
+q19,178,1,Cocoa cream supports chocolate indulgence but refrigeration is not specified.
+q20,139,2,Fruit with lemon and orange supports citrus drink intent; the recipe contains alcohol.
+q20,224,1,Lemon and orange are listed but the method omits their addition and requires thirty days fermentation.
+q20,339,0,Salted yogurt drink provides neither fruit nor citrus zing.
+q20,321,1,Raisins and floral water support fruit drink intent but citrus acidity is absent.
+q20,107,0,Eggnog lacks fruit and citrus.
+q21,352,2,Raw cabbage and carrot are refrigerated before serving.
+q21,295,1,A cooled vegetable salad fits some intent but boiled vegetables weaken crunchy texture.
+q21,134,1,Raw cucumber supports crunch but cold service is not explicitly specified.
+q21,182,1,Vegetable salad is supported but crisp texture and cold service are uncertain.
+q21,358,0,Boiled mashed potatoes and baked greens contradict cold crunchy intent.
+q22,398,1,Soup is present but the method neither purees it nor establishes orange color.
+q22,375,1,Carrots occur in soup but the method does not puree it smooth.
+q22,166,2,Carrots provide a plausible orange base and the method explicitly purees until smooth.
+q22,374,1,Pumpkin plausibly supports orange color but beef slices and onion topping weaken smoothness.
+q22,373,1,Soup is present but neither smooth texture nor orange color is supported.
+q23,349,2,Honey is cooked until thickened over chicken and supports a glaze.
+q23,386,1,Honey and chicken are combined cold without forming a glaze.
+q23,271,2,Reduced honey sauce coats the fried chicken wings.
+q23,361,1,Chicken wings are present but honey is absent.
+q23,304,1,Chicken is present but honey is absent and the coating is a dry spice rub.
+q24,132,2,Oats form a baked breakfast dish.
+q24,120,2,Oats are included in baked breakfast muffins.
+q24,369,2,Oats top baked breakfast muffins; this is a weaker oat emphasis than baked oatmeal.
+q24,140,1,Baked breakfast muffins fit dish type but wheat bran is not oats.
+q24,133,1,Baked breakfast muffins fit dish type but wheat bran is not oats.

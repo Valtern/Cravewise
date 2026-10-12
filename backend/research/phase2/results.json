@@ -1,0 +1,6000 @@
+{
+  "snapshot_sha256": "ab4c5eebe639b727fbdf5346decfa2544f9735158a6de29bf6d2891fa3050a34",
+  "queries_sha256": "c506c1305f24c3f8b82fdd9d80dc4ea0bea36a24654e38ecb18ead3b63b5052c",
+  "label_kind": "source-property diagnostics; no independent human judgments",
+  "summary": {
+    "development": {
+      "phase1": {
+        "ndcg5": 0.139606,
+        "precision5": 0.083333,
+        "mrr": 0.218473
+      },
+      "lexical": {
+        "ndcg5": 0.465418,
+        "precision5": 0.266667,
+        "mrr": 0.578704
+      },
+      "dense": {
+        "ndcg5": 0.721243,
+        "precision5": 0.433333,
+        "mrr": 0.811147
+      },
+      "hybrid015": {
+        "ndcg5": 0.703786,
+        "precision5": 0.433333,
+        "mrr": 0.795076
+      },
+      "hybrid030": {
+        "ndcg5": 0.697601,
+        "precision5": 0.433333,
+        "mrr": 0.793687
+      },
+      "rrf60": {
+        "ndcg5": 0.648095,
+        "precision5": 0.4,
+        "mrr": 0.804167
+      },
+      "title_dense": {
+        "ndcg5": 0.617383,
+        "precision5": 0.35,
+        "mrr": 0.708844
+      }
+    },
+    "held_out": {
+      "phase1": {
+        "ndcg5": 0.071818,
+        "precision5": 0.033333,
+        "mrr": 0.169859
+      },
+      "lexical": {
+        "ndcg5": 0.707705,
+        "precision5": 0.4,
+        "mrr": 0.772321
+      },
+      "dense": {
+        "ndcg5": 0.878946,
+        "precision5": 0.5,
+        "mrr": 0.944444
+      },
+      "hybrid015": {
+        "ndcg5": 0.903243,
+        "precision5": 0.566667,
+        "mrr": 0.916667
+      },
+      "hybrid030": {
+        "ndcg5": 0.916959,
+        "precision5": 0.55,
+        "mrr": 0.958333
+      },
+      "rrf60": {
+        "ndcg5": 0.863565,
+        "precision5": 0.516667,
+        "mrr": 0.916667
+      },
+      "title_dense": {
+        "ndcg5": 0.668206,
+        "precision5": 0.35,
+        "mrr": 0.815972
+      }
+    },
+    "all": {
+      "phase1": {
+        "ndcg5": 0.105712,
+        "precision5": 0.058333,
+        "mrr": 0.194166
+      },
+      "lexical": {
+        "ndcg5": 0.586562,
+        "precision5": 0.333333,
+        "mrr": 0.675513
+      },
+      "dense": {
+        "ndcg5": 0.800095,
+        "precision5": 0.466667,
+        "mrr": 0.877796
+      },
+      "hybrid015": {
+        "ndcg5": 0.803515,
+        "precision5": 0.5,
+        "mrr": 0.855871
+      },
+      "hybrid030": {
+        "ndcg5": 0.80728,
+        "precision5": 0.491667,
+        "mrr": 0.87601
+      },
+      "rrf60": {
+        "ndcg5": 0.75583,
+        "precision5": 0.458333,
+        "mrr": 0.860417
+      },
+      "title_dense": {
+        "ndcg5": 0.642794,
+        "precision5": 0.35,
+        "mrr": 0.762408
+      }
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "q01",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.047619047619047616,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q01",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.05555555555555555,
+      "top5": [
+        {
+          "id": 216,
+          "name": "Kabalagala (Ugandan Pancakes)",
+          "grade": 0
+        },
+        {
+          "id": 280,
+          "name": "M'semen (Layered Algerian Flatbread)",
+          "grade": 0
+        },
+        {
+          "id": 406,
+          "name": "Broccoli with Asian Tofu",
+          "grade": 0
+        },
+        {
+          "id": 319,
+          "name": "Algerian Coca",
+          "grade": 0
+        },
+        {
+          "id": 151,
+          "name": "Thin Waffles",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q01",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.722726572645,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 2
+        },
+        {
+          "id": 407,
+          "name": "Edamame Stew",
+          "grade": 2
+        },
+        {
+          "id": 396,
+          "name": "Egyptian Lentil Soup",
+          "grade": 2
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q01",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 0.146068349843,
+      "precision5": 0.2,
+      "mrr": 0.25,
+      "top5": [
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 0
+        },
+        {
+          "id": 195,
+          "name": "Rice with Tofu and Nuts",
+          "grade": 0
+        },
+        {
+          "id": 406,
+          "name": "Broccoli with Asian Tofu",
+          "grade": 0
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 2
+        },
+        {
+          "id": 399,
+          "name": "Chickpea Omelette",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q01",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.1,
+      "top5": [
+        {
+          "id": 406,
+          "name": "Broccoli with Asian Tofu",
+          "grade": 0
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 0
+        },
+        {
+          "id": 195,
+          "name": "Rice with Tofu and Nuts",
+          "grade": 0
+        },
+        {
+          "id": 399,
+          "name": "Chickpea Omelette",
+          "grade": 0
+        },
+        {
+          "id": 215,
+          "name": "Cazuela Gallega (Egg, Ham, and Cheese Casserole)",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q01",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.08333333333333333,
+      "top5": [
+        {
+          "id": 215,
+          "name": "Cazuela Gallega (Egg, Ham, and Cheese Casserole)",
+          "grade": 0
+        },
+        {
+          "id": 399,
+          "name": "Chickpea Omelette",
+          "grade": 0
+        },
+        {
+          "id": 406,
+          "name": "Broccoli with Asian Tofu",
+          "grade": 0
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 0
+        },
+        {
+          "id": 316,
+          "name": "Chipsi mayai",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q01",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.639945385423,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 2
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 2
+        },
+        {
+          "id": 299,
+          "name": "Sesame Noodle Salad",
+          "grade": 0
+        },
+        {
+          "id": 166,
+          "name": "Carrot and Coriander Soup",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q02",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.078176417738,
+      "precision5": 0.0,
+      "mrr": 0.010752688172043012,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q02",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.595833783416,
+      "precision5": 0.0,
+      "mrr": 0.05555555555555555,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 1
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 1
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 1
+        },
+        {
+          "id": 238,
+          "name": "Roasted Spiced Chicken Drumsticks",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q02",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.595833783416,
+      "precision5": 0.0,
+      "mrr": 0.09090909090909091,
+      "top5": [
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 1
+        },
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 1
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 1
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q02",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 0.595833783416,
+      "precision5": 0.0,
+      "mrr": 0.09090909090909091,
+      "top5": [
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 1
+        },
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 1
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 1
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q02",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 0.595833783416,
+      "precision5": 0.0,
+      "mrr": 0.09090909090909091,
+      "top5": [
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 1
+        },
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 1
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 1
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q02",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 0.595833783416,
+      "precision5": 0.0,
+      "mrr": 0.06666666666666667,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 1
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 1
+        },
+        {
+          "id": 238,
+          "name": "Roasted Spiced Chicken Drumsticks",
+          "grade": 1
+        },
+        {
+          "id": 387,
+          "name": "Chicken Stir-Fry with Rice",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q02",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.752186618891,
+      "precision5": 0.2,
+      "mrr": 0.2,
+      "top5": [
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 1
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 373,
+          "name": "Potato Soup with Chicken",
+          "grade": 1
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 1
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q03",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.07692307692307693,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q03",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.553146470008,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 2
+        },
+        {
+          "id": 305,
+          "name": "Spicy Grilled Duck Breasts",
+          "grade": 2
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q03",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.529634717214,
+      "precision5": 0.6,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 325,
+          "name": "Muceere (Ugandan Pumpkin Stew)",
+          "grade": 0
+        },
+        {
+          "id": 394,
+          "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+          "grade": 2
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 2
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 309,
+          "name": "Tofu and Couscous",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q03",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 0.830419897363,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 2
+        },
+        {
+          "id": 305,
+          "name": "Spicy Grilled Duck Breasts",
+          "grade": 2
+        },
+        {
+          "id": 325,
+          "name": "Muceere (Ugandan Pumpkin Stew)",
+          "grade": 0
+        },
+        {
+          "id": 394,
+          "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+          "grade": 2
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q03",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 0.830419897363,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 2
+        },
+        {
+          "id": 305,
+          "name": "Spicy Grilled Duck Breasts",
+          "grade": 2
+        },
+        {
+          "id": 325,
+          "name": "Muceere (Ugandan Pumpkin Stew)",
+          "grade": 0
+        },
+        {
+          "id": 394,
+          "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+          "grade": 2
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q03",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 0.553146470008,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 2
+        },
+        {
+          "id": 305,
+          "name": "Spicy Grilled Duck Breasts",
+          "grade": 2
+        },
+        {
+          "id": 309,
+          "name": "Tofu and Couscous",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q03",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.722726572645,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 305,
+          "name": "Spicy Grilled Duck Breasts",
+          "grade": 2
+        },
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 2
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 2
+        },
+        {
+          "id": 166,
+          "name": "Carrot and Coriander Soup",
+          "grade": 0
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q04",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.080511166996,
+      "precision5": 0.0,
+      "mrr": 0.045454545454545456,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 1
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q04",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.796812436989,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 238,
+          "name": "Roasted Spiced Chicken Drumsticks",
+          "grade": 2
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 1
+        },
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 1
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 1
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q04",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.957834770982,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 361,
+          "name": "Rosemary Balsamic Chicken Wings",
+          "grade": 2
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 238,
+          "name": "Roasted Spiced Chicken Drumsticks",
+          "grade": 2
+        },
+        {
+          "id": 387,
+          "name": "Chicken Stir-Fry with Rice",
+          "grade": 1
+        },
+        {
+          "id": 401,
+          "name": "Chicken and Celery Stir-Fry",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q04",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 238,
+          "name": "Roasted Spiced Chicken Drumsticks",
+          "grade": 2
+        },
+        {
+          "id": 361,
+          "name": "Rosemary Balsamic Chicken Wings",
+          "grade": 2
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 387,
+          "name": "Chicken Stir-Fry with Rice",
+          "grade": 1
+        },
+        {
+          "id": 401,
+          "name": "Chicken and Celery Stir-Fry",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q04",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 238,
+          "name": "Roasted Spiced Chicken Drumsticks",
+          "grade": 2
+        },
+        {
+          "id": 361,
+          "name": "Rosemary Balsamic Chicken Wings",
+          "grade": 2
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 387,
+          "name": "Chicken Stir-Fry with Rice",
+          "grade": 1
+        },
+        {
+          "id": 401,
+          "name": "Chicken and Celery Stir-Fry",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q04",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 0.921396320854,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 238,
+          "name": "Roasted Spiced Chicken Drumsticks",
+          "grade": 2
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 1
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 1
+        },
+        {
+          "id": 361,
+          "name": "Rosemary Balsamic Chicken Wings",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q04",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.474767769004,
+      "precision5": 0.0,
+      "mrr": 0.14285714285714285,
+      "top5": [
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        },
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 1
+        },
+        {
+          "id": 401,
+          "name": "Chicken and Celery Stir-Fry",
+          "grade": 1
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 1
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q05",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.080511166996,
+      "precision5": 0.0,
+      "mrr": 0.02702702702702703,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 1
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q05",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.402555834982,
+      "precision5": 0.2,
+      "mrr": 0.3333333333333333,
+      "top5": [
+        {
+          "id": 307,
+          "name": "Sweet and Sour Grilled Tuna",
+          "grade": 1
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 0
+        },
+        {
+          "id": 299,
+          "name": "Sesame Noodle Salad",
+          "grade": 2
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q05",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.787848346494,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 299,
+          "name": "Sesame Noodle Salad",
+          "grade": 2
+        },
+        {
+          "id": 378,
+          "name": "Garden Pasta Salad",
+          "grade": 2
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 0
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        },
+        {
+          "id": 376,
+          "name": "Chicken Posole",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q05",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 0.724600502967,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 299,
+          "name": "Sesame Noodle Salad",
+          "grade": 2
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 0
+        },
+        {
+          "id": 378,
+          "name": "Garden Pasta Salad",
+          "grade": 2
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        },
+        {
+          "id": 376,
+          "name": "Chicken Posole",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q05",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 0.724600502967,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 299,
+          "name": "Sesame Noodle Salad",
+          "grade": 2
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 0
+        },
+        {
+          "id": 378,
+          "name": "Garden Pasta Salad",
+          "grade": 2
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        },
+        {
+          "id": 376,
+          "name": "Chicken Posole",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q05",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 0.669942827775,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 299,
+          "name": "Sesame Noodle Salad",
+          "grade": 2
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 0
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 0
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        },
+        {
+          "id": 378,
+          "name": "Garden Pasta Salad",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q05",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.724600502967,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 299,
+          "name": "Sesame Noodle Salad",
+          "grade": 2
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 0
+        },
+        {
+          "id": 378,
+          "name": "Garden Pasta Salad",
+          "grade": 2
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 0
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q06",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.05263157894736842,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q06",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.383566367371,
+      "precision5": 0.4,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 128,
+          "name": "Crêpes II",
+          "grade": 0
+        },
+        {
+          "id": 396,
+          "name": "Egyptian Lentil Soup",
+          "grade": 2
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q06",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.722726572645,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 396,
+          "name": "Egyptian Lentil Soup",
+          "grade": 2
+        },
+        {
+          "id": 379,
+          "name": "Green Bean and Rice Casserole",
+          "grade": 2
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 0
+        },
+        {
+          "id": 163,
+          "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q06",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 0.853931650157,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 396,
+          "name": "Egyptian Lentil Soup",
+          "grade": 2
+        },
+        {
+          "id": 379,
+          "name": "Green Bean and Rice Casserole",
+          "grade": 2
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 163,
+          "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+          "grade": 0
+        },
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q06",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 0.853931650157,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 396,
+          "name": "Egyptian Lentil Soup",
+          "grade": 2
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 379,
+          "name": "Green Bean and Rice Casserole",
+          "grade": 2
+        },
+        {
+          "id": 163,
+          "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+          "grade": 0
+        },
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q06",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 1.0,
+      "precision5": 1.0,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 396,
+          "name": "Egyptian Lentil Soup",
+          "grade": 2
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 379,
+          "name": "Green Bean and Rice Casserole",
+          "grade": 2
+        },
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 2
+        },
+        {
+          "id": 384,
+          "name": "Beef and Vegetables with Rice",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q06",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.553146470008,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 379,
+          "name": "Green Bean and Rice Casserole",
+          "grade": 2
+        },
+        {
+          "id": 396,
+          "name": "Egyptian Lentil Soup",
+          "grade": 2
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 0
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 0
+        },
+        {
+          "id": 166,
+          "name": "Carrot and Coriander Soup",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q07",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.03225806451612903,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q07",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.168127536271,
+      "precision5": 0.2,
+      "mrr": 0.25,
+      "top5": [
+        {
+          "id": 151,
+          "name": "Thin Waffles",
+          "grade": 0
+        },
+        {
+          "id": 128,
+          "name": "Crêpes II",
+          "grade": 0
+        },
+        {
+          "id": 138,
+          "name": "Tortilla Española de Patatas",
+          "grade": 0
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 2
+        },
+        {
+          "id": 313,
+          "name": "Baked Brunch Omelet",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q07",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.636682438733,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 404,
+          "name": "Mushroom Penne",
+          "grade": 2
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 2
+        },
+        {
+          "id": 201,
+          "name": "Ifisashi n'Ubwoko (Rwandan Peanut Spinach Stew with Mushroom)",
+          "grade": 0
+        },
+        {
+          "id": 313,
+          "name": "Baked Brunch Omelet",
+          "grade": 0
+        },
+        {
+          "id": 316,
+          "name": "Chipsi mayai",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q07",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 0.636682438733,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 2
+        },
+        {
+          "id": 404,
+          "name": "Mushroom Penne",
+          "grade": 2
+        },
+        {
+          "id": 313,
+          "name": "Baked Brunch Omelet",
+          "grade": 0
+        },
+        {
+          "id": 201,
+          "name": "Ifisashi n'Ubwoko (Rwandan Peanut Spinach Stew with Mushroom)",
+          "grade": 0
+        },
+        {
+          "id": 316,
+          "name": "Chipsi mayai",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q07",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 0.585570074988,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 2
+        },
+        {
+          "id": 313,
+          "name": "Baked Brunch Omelet",
+          "grade": 0
+        },
+        {
+          "id": 404,
+          "name": "Mushroom Penne",
+          "grade": 2
+        },
+        {
+          "id": 201,
+          "name": "Ifisashi n'Ubwoko (Rwandan Peanut Spinach Stew with Mushroom)",
+          "grade": 0
+        },
+        {
+          "id": 128,
+          "name": "Crêpes II",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q07",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 0.390380049992,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 2
+        },
+        {
+          "id": 313,
+          "name": "Baked Brunch Omelet",
+          "grade": 0
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 316,
+          "name": "Chipsi mayai",
+          "grade": 0
+        },
+        {
+          "id": 128,
+          "name": "Crêpes II",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q07",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.02040816326530612,
+      "top5": [
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 0
+        },
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 0
+        },
+        {
+          "id": 177,
+          "name": "Garlic, Tomato and Cheddar Sandwich",
+          "grade": 0
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 0
+        },
+        {
+          "id": 373,
+          "name": "Potato Soup with Chicken",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q08",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.656819036744,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 355,
+          "name": "Pineapple Juice",
+          "grade": 2
+        },
+        {
+          "id": 338,
+          "name": "Algerian Mint Tea",
+          "grade": 1
+        },
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 1
+        },
+        {
+          "id": 344,
+          "name": "Habet Hlawa (Algerian Anise Beverage)",
+          "grade": 2
+        },
+        {
+          "id": 179,
+          "name": "Hot Chocolate",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q08",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.789567698347,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 365,
+          "name": "Sweet Carrot Juice",
+          "grade": 2
+        },
+        {
+          "id": 355,
+          "name": "Pineapple Juice",
+          "grade": 2
+        },
+        {
+          "id": 338,
+          "name": "Algerian Mint Tea",
+          "grade": 1
+        },
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 1
+        },
+        {
+          "id": 344,
+          "name": "Habet Hlawa (Algerian Anise Beverage)",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q08",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.81515104843,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        },
+        {
+          "id": 344,
+          "name": "Habet Hlawa (Algerian Anise Beverage)",
+          "grade": 2
+        },
+        {
+          "id": 356,
+          "name": "Plain Lassi",
+          "grade": 2
+        },
+        {
+          "id": 338,
+          "name": "Algerian Mint Tea",
+          "grade": 1
+        },
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q08",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 0.81515104843,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        },
+        {
+          "id": 344,
+          "name": "Habet Hlawa (Algerian Anise Beverage)",
+          "grade": 2
+        },
+        {
+          "id": 356,
+          "name": "Plain Lassi",
+          "grade": 2
+        },
+        {
+          "id": 338,
+          "name": "Algerian Mint Tea",
+          "grade": 1
+        },
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q08",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 0.912529948325,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 365,
+          "name": "Sweet Carrot Juice",
+          "grade": 2
+        },
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        },
+        {
+          "id": 344,
+          "name": "Habet Hlawa (Algerian Anise Beverage)",
+          "grade": 2
+        },
+        {
+          "id": 356,
+          "name": "Plain Lassi",
+          "grade": 2
+        },
+        {
+          "id": 338,
+          "name": "Algerian Mint Tea",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q08",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 0.759963590282,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 344,
+          "name": "Habet Hlawa (Algerian Anise Beverage)",
+          "grade": 2
+        },
+        {
+          "id": 338,
+          "name": "Algerian Mint Tea",
+          "grade": 1
+        },
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        },
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 1
+        },
+        {
+          "id": 365,
+          "name": "Sweet Carrot Juice",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q08",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.646910188524,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 365,
+          "name": "Sweet Carrot Juice",
+          "grade": 2
+        },
+        {
+          "id": 179,
+          "name": "Hot Chocolate",
+          "grade": 1
+        },
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 1
+        },
+        {
+          "id": 338,
+          "name": "Algerian Mint Tea",
+          "grade": 1
+        },
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q09",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.09090909090909091,
+      "top5": [
+        {
+          "id": 101,
+          "name": "Tofu Chocolate Mousse",
+          "grade": 0
+        },
+        {
+          "id": 104,
+          "name": "Almond Meringue",
+          "grade": 0
+        },
+        {
+          "id": 180,
+          "name": "Passover Hazelnut Loaf Cake",
+          "grade": 0
+        },
+        {
+          "id": 144,
+          "name": "Charoset (Iraqi)",
+          "grade": 0
+        },
+        {
+          "id": 314,
+          "name": "Cheesecake Cups",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q09",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.630929753571,
+      "precision5": 0.2,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 135,
+          "name": "Coquitos (Coconut Macaroons)",
+          "grade": 0
+        },
+        {
+          "id": 268,
+          "name": "Haupia (Hawaiian Coconut Pudding)",
+          "grade": 2
+        },
+        {
+          "id": 329,
+          "name": "Biscuit Cake",
+          "grade": 0
+        },
+        {
+          "id": 213,
+          "name": "Polvorones (Spanish Shortbread)",
+          "grade": 0
+        },
+        {
+          "id": 250,
+          "name": "Anzac Biscuits II",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q09",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 268,
+          "name": "Haupia (Hawaiian Coconut Pudding)",
+          "grade": 2
+        },
+        {
+          "id": 323,
+          "name": "Gajjar Halwa (Carrot Pudding)",
+          "grade": 0
+        },
+        {
+          "id": 135,
+          "name": "Coquitos (Coconut Macaroons)",
+          "grade": 0
+        },
+        {
+          "id": 118,
+          "name": "Carrot Cake II",
+          "grade": 0
+        },
+        {
+          "id": 283,
+          "name": "Mascarpone Glazed Strawberries",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q09",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 268,
+          "name": "Haupia (Hawaiian Coconut Pudding)",
+          "grade": 2
+        },
+        {
+          "id": 135,
+          "name": "Coquitos (Coconut Macaroons)",
+          "grade": 0
+        },
+        {
+          "id": 235,
+          "name": "Coffee Cake",
+          "grade": 0
+        },
+        {
+          "id": 323,
+          "name": "Gajjar Halwa (Carrot Pudding)",
+          "grade": 0
+        },
+        {
+          "id": 118,
+          "name": "Carrot Cake II",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q09",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 268,
+          "name": "Haupia (Hawaiian Coconut Pudding)",
+          "grade": 2
+        },
+        {
+          "id": 135,
+          "name": "Coquitos (Coconut Macaroons)",
+          "grade": 0
+        },
+        {
+          "id": 235,
+          "name": "Coffee Cake",
+          "grade": 0
+        },
+        {
+          "id": 323,
+          "name": "Gajjar Halwa (Carrot Pudding)",
+          "grade": 0
+        },
+        {
+          "id": 129,
+          "name": "Peanut Butter Cookies",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q09",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 268,
+          "name": "Haupia (Hawaiian Coconut Pudding)",
+          "grade": 2
+        },
+        {
+          "id": 135,
+          "name": "Coquitos (Coconut Macaroons)",
+          "grade": 0
+        },
+        {
+          "id": 235,
+          "name": "Coffee Cake",
+          "grade": 0
+        },
+        {
+          "id": 129,
+          "name": "Peanut Butter Cookies",
+          "grade": 0
+        },
+        {
+          "id": 250,
+          "name": "Anzac Biscuits II",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q09",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 268,
+          "name": "Haupia (Hawaiian Coconut Pudding)",
+          "grade": 2
+        },
+        {
+          "id": 135,
+          "name": "Coquitos (Coconut Macaroons)",
+          "grade": 0
+        },
+        {
+          "id": 323,
+          "name": "Gajjar Halwa (Carrot Pudding)",
+          "grade": 0
+        },
+        {
+          "id": 235,
+          "name": "Coffee Cake",
+          "grade": 0
+        },
+        {
+          "id": 112,
+          "name": "Kele Ka Halwa (Fried Bananas in Milk)",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q10",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.056526700879,
+      "precision5": 0.0,
+      "mrr": 0.07142857142857142,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 1
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q10",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.395686906153,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 326,
+          "name": "Kabab Barg (Persian Grilled Meat)",
+          "grade": 2
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 1
+        },
+        {
+          "id": 316,
+          "name": "Chipsi mayai",
+          "grade": 0
+        },
+        {
+          "id": 170,
+          "name": "Scrambled Eggs with Vegetables",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q10",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.333333333333,
+      "precision5": 0.0,
+      "mrr": 0.14285714285714285,
+      "top5": [
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 1
+        },
+        {
+          "id": 390,
+          "name": "Pot Roasted Beef",
+          "grade": 1
+        },
+        {
+          "id": 384,
+          "name": "Beef and Vegetables with Rice",
+          "grade": 1
+        },
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 1
+        },
+        {
+          "id": 370,
+          "name": "Beef and Vegetable Soup",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q10",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 0.420803385008,
+      "precision5": 0.2,
+      "mrr": 0.2,
+      "top5": [
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 1
+        },
+        {
+          "id": 390,
+          "name": "Pot Roasted Beef",
+          "grade": 1
+        },
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 1
+        },
+        {
+          "id": 370,
+          "name": "Beef and Vegetable Soup",
+          "grade": 1
+        },
+        {
+          "id": 326,
+          "name": "Kabab Barg (Persian Grilled Meat)",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q10",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 0.446386735091,
+      "precision5": 0.2,
+      "mrr": 0.3333333333333333,
+      "top5": [
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 1
+        },
+        {
+          "id": 390,
+          "name": "Pot Roasted Beef",
+          "grade": 1
+        },
+        {
+          "id": 326,
+          "name": "Kabab Barg (Persian Grilled Meat)",
+          "grade": 2
+        },
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 1
+        },
+        {
+          "id": 370,
+          "name": "Beef and Vegetable Soup",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q10",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 0.672493538607,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 326,
+          "name": "Kabab Barg (Persian Grilled Meat)",
+          "grade": 2
+        },
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 1
+        },
+        {
+          "id": 266,
+          "name": "Grilled Lamb Chops",
+          "grade": 2
+        },
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 1
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q10",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.284643883386,
+      "precision5": 0.0,
+      "mrr": 0.14285714285714285,
+      "top5": [
+        {
+          "id": 390,
+          "name": "Pot Roasted Beef",
+          "grade": 1
+        },
+        {
+          "id": 238,
+          "name": "Roasted Spiced Chicken Drumsticks",
+          "grade": 1
+        },
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 1
+        },
+        {
+          "id": 383,
+          "name": "Baked Fish with Onion",
+          "grade": 0
+        },
+        {
+          "id": 294,
+          "name": "Rosemary Grilled Salmon Steaks",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q11",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.722726572645,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 2
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 2
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 2
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        },
+        {
+          "id": 342,
+          "name": "Fried Plantain and Egg",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q11",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.722726572645,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 2
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 2
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 2
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        },
+        {
+          "id": 342,
+          "name": "Fried Plantain and Egg",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q11",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.722726572645,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 170,
+          "name": "Scrambled Eggs with Vegetables",
+          "grade": 2
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 2
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 2
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        },
+        {
+          "id": 397,
+          "name": "Not Quite Eggs Benedict",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q11",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 0.722726572645,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 170,
+          "name": "Scrambled Eggs with Vegetables",
+          "grade": 2
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 2
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 2
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        },
+        {
+          "id": 397,
+          "name": "Not Quite Eggs Benedict",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q11",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 0.722726572645,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 170,
+          "name": "Scrambled Eggs with Vegetables",
+          "grade": 2
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 2
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 2
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        },
+        {
+          "id": 397,
+          "name": "Not Quite Eggs Benedict",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q11",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 0.853931650157,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 2
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 2
+        },
+        {
+          "id": 170,
+          "name": "Scrambled Eggs with Vegetables",
+          "grade": 2
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q11",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.722726572645,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 2
+        },
+        {
+          "id": 170,
+          "name": "Scrambled Eggs with Vegetables",
+          "grade": 2
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 2
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q12",
+      "split": "development",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.16666666666666666,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        },
+        {
+          "id": 342,
+          "name": "Fried Plantain and Egg",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q12",
+      "split": "development",
+      "system": "lexical",
+      "ndcg5": 0.146068349843,
+      "precision5": 0.2,
+      "mrr": 0.25,
+      "top5": [
+        {
+          "id": 240,
+          "name": "Boxty (Irish Potato Cakes)",
+          "grade": 0
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 151,
+          "name": "Thin Waffles",
+          "grade": 2
+        },
+        {
+          "id": 128,
+          "name": "Crêpes II",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q12",
+      "split": "development",
+      "system": "dense",
+      "ndcg5": 0.830419897363,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 167,
+          "name": "Almond Pancakes",
+          "grade": 2
+        },
+        {
+          "id": 336,
+          "name": "Pancakes with Honey",
+          "grade": 2
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 174,
+          "name": "Chocolate Chip Pancakes II",
+          "grade": 2
+        },
+        {
+          "id": 333,
+          "name": "Chapati Za Maji (Tanzanian Pancakes)",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q12",
+      "split": "development",
+      "system": "hybrid015",
+      "ndcg5": 0.699214819851,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 167,
+          "name": "Almond Pancakes",
+          "grade": 2
+        },
+        {
+          "id": 336,
+          "name": "Pancakes with Honey",
+          "grade": 2
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 174,
+          "name": "Chocolate Chip Pancakes II",
+          "grade": 2
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q12",
+      "split": "development",
+      "system": "hybrid030",
+      "ndcg5": 0.699214819851,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 167,
+          "name": "Almond Pancakes",
+          "grade": 2
+        },
+        {
+          "id": 336,
+          "name": "Pancakes with Honey",
+          "grade": 2
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 174,
+          "name": "Chocolate Chip Pancakes II",
+          "grade": 2
+        },
+        {
+          "id": 240,
+          "name": "Boxty (Irish Potato Cakes)",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q12",
+      "split": "development",
+      "system": "rrf60",
+      "ndcg5": 0.360054614577,
+      "precision5": 0.4,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 336,
+          "name": "Pancakes with Honey",
+          "grade": 2
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 167,
+          "name": "Almond Pancakes",
+          "grade": 2
+        },
+        {
+          "id": 240,
+          "name": "Boxty (Irish Potato Cakes)",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q12",
+      "split": "development",
+      "system": "title_dense",
+      "ndcg5": 0.886946598242,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 336,
+          "name": "Pancakes with Honey",
+          "grade": 2
+        },
+        {
+          "id": 174,
+          "name": "Chocolate Chip Pancakes II",
+          "grade": 2
+        },
+        {
+          "id": 233,
+          "name": "Snappy Ginger Muffins",
+          "grade": 1
+        },
+        {
+          "id": 167,
+          "name": "Almond Pancakes",
+          "grade": 2
+        },
+        {
+          "id": 228,
+          "name": "Whole Wheat Waffles",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q13",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.05973058618,
+      "precision5": 0.0,
+      "mrr": 0.06666666666666667,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 1
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q13",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 0.624105567784,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 383,
+          "name": "Baked Fish with Onion",
+          "grade": 2
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 0
+        },
+        {
+          "id": 388,
+          "name": "Citrus Tuna Melt",
+          "grade": 2
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q13",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 0.801579287646,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 388,
+          "name": "Citrus Tuna Melt",
+          "grade": 2
+        },
+        {
+          "id": 403,
+          "name": "Baked Salmon Dijon",
+          "grade": 2
+        },
+        {
+          "id": 335,
+          "name": "Garlic Shrimp with Lemon Butter Sauce",
+          "grade": 1
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        },
+        {
+          "id": 294,
+          "name": "Rosemary Grilled Salmon Steaks",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q13",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 0.946347335354,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 388,
+          "name": "Citrus Tuna Melt",
+          "grade": 2
+        },
+        {
+          "id": 403,
+          "name": "Baked Salmon Dijon",
+          "grade": 2
+        },
+        {
+          "id": 383,
+          "name": "Baked Fish with Onion",
+          "grade": 2
+        },
+        {
+          "id": 335,
+          "name": "Garlic Shrimp with Lemon Butter Sauce",
+          "grade": 1
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q13",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 0.946347335354,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 388,
+          "name": "Citrus Tuna Melt",
+          "grade": 2
+        },
+        {
+          "id": 383,
+          "name": "Baked Fish with Onion",
+          "grade": 2
+        },
+        {
+          "id": 403,
+          "name": "Baked Salmon Dijon",
+          "grade": 2
+        },
+        {
+          "id": 335,
+          "name": "Garlic Shrimp with Lemon Butter Sauce",
+          "grade": 1
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q13",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 0.807657209179,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 388,
+          "name": "Citrus Tuna Melt",
+          "grade": 2
+        },
+        {
+          "id": 383,
+          "name": "Baked Fish with Onion",
+          "grade": 2
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 1
+        },
+        {
+          "id": 294,
+          "name": "Rosemary Grilled Salmon Steaks",
+          "grade": 1
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q13",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.82499254574,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 388,
+          "name": "Citrus Tuna Melt",
+          "grade": 2
+        },
+        {
+          "id": 335,
+          "name": "Garlic Shrimp with Lemon Butter Sauce",
+          "grade": 1
+        },
+        {
+          "id": 383,
+          "name": "Baked Fish with Onion",
+          "grade": 2
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 1
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q14",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.125,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q14",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 1.0,
+      "precision5": 1.0,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 2
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 2
+        },
+        {
+          "id": 404,
+          "name": "Mushroom Penne",
+          "grade": 2
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q14",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 0.902621100105,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 2
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 2
+        },
+        {
+          "id": 335,
+          "name": "Garlic Shrimp with Lemon Butter Sauce",
+          "grade": 1
+        },
+        {
+          "id": 387,
+          "name": "Chicken Stir-Fry with Rice",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q14",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 1.0,
+      "precision5": 1.0,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 2
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 2
+        },
+        {
+          "id": 387,
+          "name": "Chicken Stir-Fry with Rice",
+          "grade": 2
+        },
+        {
+          "id": 376,
+          "name": "Chicken Posole",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q14",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 1.0,
+      "precision5": 1.0,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 2
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 2
+        },
+        {
+          "id": 387,
+          "name": "Chicken Stir-Fry with Rice",
+          "grade": 2
+        },
+        {
+          "id": 376,
+          "name": "Chicken Posole",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q14",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 1.0,
+      "precision5": 1.0,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 2
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 2
+        },
+        {
+          "id": 387,
+          "name": "Chicken Stir-Fry with Rice",
+          "grade": 2
+        },
+        {
+          "id": 289,
+          "name": "Pan-Seared Chicken Breast",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q14",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.656819036744,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 1
+        },
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 1
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 2
+        },
+        {
+          "id": 335,
+          "name": "Garlic Shrimp with Lemon Butter Sauce",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q15",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.208035189261,
+      "precision5": 0.2,
+      "mrr": 0.3333333333333333,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 2
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q15",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 0.899270140031,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 177,
+          "name": "Garlic, Tomato and Cheddar Sandwich",
+          "grade": 2
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 2
+        },
+        {
+          "id": 336,
+          "name": "Pancakes with Honey",
+          "grade": 0
+        },
+        {
+          "id": 313,
+          "name": "Baked Brunch Omelet",
+          "grade": 1
+        },
+        {
+          "id": 388,
+          "name": "Citrus Tuna Melt",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q15",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 0.801579287646,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 177,
+          "name": "Garlic, Tomato and Cheddar Sandwich",
+          "grade": 2
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 2
+        },
+        {
+          "id": 313,
+          "name": "Baked Brunch Omelet",
+          "grade": 1
+        },
+        {
+          "id": 140,
+          "name": "Bran Muffins",
+          "grade": 0
+        },
+        {
+          "id": 215,
+          "name": "Cazuela Gallega (Egg, Ham, and Cheese Casserole)",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q15",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 0.908884616939,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 177,
+          "name": "Garlic, Tomato and Cheddar Sandwich",
+          "grade": 2
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 2
+        },
+        {
+          "id": 313,
+          "name": "Baked Brunch Omelet",
+          "grade": 1
+        },
+        {
+          "id": 140,
+          "name": "Bran Muffins",
+          "grade": 0
+        },
+        {
+          "id": 388,
+          "name": "Citrus Tuna Melt",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q15",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 0.927118381538,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 177,
+          "name": "Garlic, Tomato and Cheddar Sandwich",
+          "grade": 2
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 2
+        },
+        {
+          "id": 313,
+          "name": "Baked Brunch Omelet",
+          "grade": 1
+        },
+        {
+          "id": 388,
+          "name": "Citrus Tuna Melt",
+          "grade": 2
+        },
+        {
+          "id": 140,
+          "name": "Bran Muffins",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q15",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 0.908884616939,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 177,
+          "name": "Garlic, Tomato and Cheddar Sandwich",
+          "grade": 2
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 2
+        },
+        {
+          "id": 313,
+          "name": "Baked Brunch Omelet",
+          "grade": 1
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 388,
+          "name": "Citrus Tuna Melt",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q15",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.577028372462,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 2
+        },
+        {
+          "id": 174,
+          "name": "Chocolate Chip Pancakes II",
+          "grade": 0
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 0
+        },
+        {
+          "id": 228,
+          "name": "Whole Wheat Waffles",
+          "grade": 0
+        },
+        {
+          "id": 177,
+          "name": "Garlic, Tomato and Cheddar Sandwich",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q16",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.048689449948,
+      "precision5": 0.0,
+      "mrr": 0.07692307692307693,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 1
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q16",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 0.62875851277,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 2
+        },
+        {
+          "id": 397,
+          "name": "Not Quite Eggs Benedict",
+          "grade": 1
+        },
+        {
+          "id": 372,
+          "name": "Hearty Beef Soup",
+          "grade": 2
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 1
+        },
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q16",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 0.912529948325,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 372,
+          "name": "Hearty Beef Soup",
+          "grade": 2
+        },
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 2
+        },
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 2
+        },
+        {
+          "id": 390,
+          "name": "Pot Roasted Beef",
+          "grade": 2
+        },
+        {
+          "id": 370,
+          "name": "Beef and Vegetable Soup",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q16",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 0.912529948325,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 372,
+          "name": "Hearty Beef Soup",
+          "grade": 2
+        },
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 2
+        },
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 2
+        },
+        {
+          "id": 390,
+          "name": "Pot Roasted Beef",
+          "grade": 2
+        },
+        {
+          "id": 370,
+          "name": "Beef and Vegetable Soup",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q16",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 0.912529948325,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 372,
+          "name": "Hearty Beef Soup",
+          "grade": 2
+        },
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 2
+        },
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 2
+        },
+        {
+          "id": 390,
+          "name": "Pot Roasted Beef",
+          "grade": 2
+        },
+        {
+          "id": 370,
+          "name": "Beef and Vegetable Soup",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q16",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 0.902621100105,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 2
+        },
+        {
+          "id": 372,
+          "name": "Hearty Beef Soup",
+          "grade": 2
+        },
+        {
+          "id": 391,
+          "name": "Spicy Beef Quesadillas",
+          "grade": 2
+        },
+        {
+          "id": 374,
+          "name": "Pumpkin Soup with Beef",
+          "grade": 1
+        },
+        {
+          "id": 384,
+          "name": "Beef and Vegetables with Rice",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q16",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.81515104843,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 389,
+          "name": "Easy Beef Supper",
+          "grade": 2
+        },
+        {
+          "id": 372,
+          "name": "Hearty Beef Soup",
+          "grade": 2
+        },
+        {
+          "id": 390,
+          "name": "Pot Roasted Beef",
+          "grade": 2
+        },
+        {
+          "id": 370,
+          "name": "Beef and Vegetable Soup",
+          "grade": 1
+        },
+        {
+          "id": 374,
+          "name": "Pumpkin Soup with Beef",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q17",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.011494252873563218,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q17",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 0.4683335377,
+      "precision5": 0.0,
+      "mrr": 0.14285714285714285,
+      "top5": [
+        {
+          "id": 332,
+          "name": "Portobello Eggs",
+          "grade": 1
+        },
+        {
+          "id": 406,
+          "name": "Broccoli with Asian Tofu",
+          "grade": 0
+        },
+        {
+          "id": 201,
+          "name": "Ifisashi n'Ubwoko (Rwandan Peanut Spinach Stew with Mushroom)",
+          "grade": 1
+        },
+        {
+          "id": 393,
+          "name": "Baked Eggplant",
+          "grade": 1
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q17",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 404,
+          "name": "Mushroom Penne",
+          "grade": 2
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 1
+        },
+        {
+          "id": 378,
+          "name": "Garden Pasta Salad",
+          "grade": 1
+        },
+        {
+          "id": 332,
+          "name": "Portobello Eggs",
+          "grade": 1
+        },
+        {
+          "id": 299,
+          "name": "Sesame Noodle Salad",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q17",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 404,
+          "name": "Mushroom Penne",
+          "grade": 2
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 1
+        },
+        {
+          "id": 332,
+          "name": "Portobello Eggs",
+          "grade": 1
+        },
+        {
+          "id": 378,
+          "name": "Garden Pasta Salad",
+          "grade": 1
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q17",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 1.0,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 404,
+          "name": "Mushroom Penne",
+          "grade": 2
+        },
+        {
+          "id": 332,
+          "name": "Portobello Eggs",
+          "grade": 1
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 1
+        },
+        {
+          "id": 201,
+          "name": "Ifisashi n'Ubwoko (Rwandan Peanut Spinach Stew with Mushroom)",
+          "grade": 1
+        },
+        {
+          "id": 320,
+          "name": "Ibijumba n'Ubwoko (Rwandan Sweet Potato and Mushroom Dish)",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q17",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 0.850834274847,
+      "precision5": 0.2,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 332,
+          "name": "Portobello Eggs",
+          "grade": 1
+        },
+        {
+          "id": 404,
+          "name": "Mushroom Penne",
+          "grade": 2
+        },
+        {
+          "id": 201,
+          "name": "Ifisashi n'Ubwoko (Rwandan Peanut Spinach Stew with Mushroom)",
+          "grade": 1
+        },
+        {
+          "id": 402,
+          "name": "Chicken Ratatouille",
+          "grade": 1
+        },
+        {
+          "id": 320,
+          "name": "Ibijumba n'Ubwoko (Rwandan Sweet Potato and Mushroom Dish)",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q17",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.508801325892,
+      "precision5": 0.0,
+      "mrr": 0.16666666666666666,
+      "top5": [
+        {
+          "id": 385,
+          "name": "Chicken and Pasta Casserole",
+          "grade": 1
+        },
+        {
+          "id": 378,
+          "name": "Garden Pasta Salad",
+          "grade": 1
+        },
+        {
+          "id": 299,
+          "name": "Sesame Noodle Salad",
+          "grade": 1
+        },
+        {
+          "id": 383,
+          "name": "Baked Fish with Onion",
+          "grade": 0
+        },
+        {
+          "id": 405,
+          "name": "Pasta Caprese",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q18",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.012987012987012988,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q18",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 0.935509526143,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 394,
+          "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+          "grade": 2
+        },
+        {
+          "id": 163,
+          "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+          "grade": 1
+        },
+        {
+          "id": 325,
+          "name": "Muceere (Ugandan Pumpkin Stew)",
+          "grade": 1
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q18",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 394,
+          "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+          "grade": 2
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 163,
+          "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+          "grade": 1
+        },
+        {
+          "id": 240,
+          "name": "Boxty (Irish Potato Cakes)",
+          "grade": 1
+        },
+        {
+          "id": 325,
+          "name": "Muceere (Ugandan Pumpkin Stew)",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q18",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 394,
+          "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+          "grade": 2
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 163,
+          "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+          "grade": 1
+        },
+        {
+          "id": 325,
+          "name": "Muceere (Ugandan Pumpkin Stew)",
+          "grade": 1
+        },
+        {
+          "id": 240,
+          "name": "Boxty (Irish Potato Cakes)",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q18",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 394,
+          "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+          "grade": 2
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 163,
+          "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+          "grade": 1
+        },
+        {
+          "id": 325,
+          "name": "Muceere (Ugandan Pumpkin Stew)",
+          "grade": 1
+        },
+        {
+          "id": 240,
+          "name": "Boxty (Irish Potato Cakes)",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q18",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 0.957834770982,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 394,
+          "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+          "grade": 2
+        },
+        {
+          "id": 163,
+          "name": "Ifisashi (Zambian Peanut and Spinach Stew)",
+          "grade": 1
+        },
+        {
+          "id": 395,
+          "name": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+          "grade": 2
+        },
+        {
+          "id": 325,
+          "name": "Muceere (Ugandan Pumpkin Stew)",
+          "grade": 1
+        },
+        {
+          "id": 240,
+          "name": "Boxty (Irish Potato Cakes)",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q18",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.796812436989,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 394,
+          "name": "Ikijumba (Rwandan Sweet Potato Stew)",
+          "grade": 2
+        },
+        {
+          "id": 392,
+          "name": "Winter Stew",
+          "grade": 1
+        },
+        {
+          "id": 373,
+          "name": "Potato Soup with Chicken",
+          "grade": 1
+        },
+        {
+          "id": 325,
+          "name": "Muceere (Ugandan Pumpkin Stew)",
+          "grade": 1
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q19",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.54535894391,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 101,
+          "name": "Tofu Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 104,
+          "name": "Almond Meringue",
+          "grade": 0
+        },
+        {
+          "id": 180,
+          "name": "Passover Hazelnut Loaf Cake",
+          "grade": 0
+        },
+        {
+          "id": 144,
+          "name": "Charoset (Iraqi)",
+          "grade": 0
+        },
+        {
+          "id": 314,
+          "name": "Cheesecake Cups",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q19",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 0.921396320854,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 101,
+          "name": "Tofu Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 314,
+          "name": "Cheesecake Cups",
+          "grade": 1
+        },
+        {
+          "id": 285,
+          "name": "Mishti Doi (Bengali Sweetened Yogurt)",
+          "grade": 1
+        },
+        {
+          "id": 160,
+          "name": "Charoset (Ashkenazi)",
+          "grade": 1
+        },
+        {
+          "id": 102,
+          "name": "Chocolate Mousse",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q19",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 102,
+          "name": "Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 101,
+          "name": "Tofu Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 141,
+          "name": "Chocolate Chip Cookies II",
+          "grade": 1
+        },
+        {
+          "id": 235,
+          "name": "Coffee Cake",
+          "grade": 1
+        },
+        {
+          "id": 178,
+          "name": "Hazelnut Torte",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q19",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 102,
+          "name": "Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 101,
+          "name": "Tofu Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 141,
+          "name": "Chocolate Chip Cookies II",
+          "grade": 1
+        },
+        {
+          "id": 235,
+          "name": "Coffee Cake",
+          "grade": 1
+        },
+        {
+          "id": 314,
+          "name": "Cheesecake Cups",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q19",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 102,
+          "name": "Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 101,
+          "name": "Tofu Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 141,
+          "name": "Chocolate Chip Cookies II",
+          "grade": 1
+        },
+        {
+          "id": 235,
+          "name": "Coffee Cake",
+          "grade": 1
+        },
+        {
+          "id": 314,
+          "name": "Cheesecake Cups",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q19",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 101,
+          "name": "Tofu Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 102,
+          "name": "Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 314,
+          "name": "Cheesecake Cups",
+          "grade": 1
+        },
+        {
+          "id": 141,
+          "name": "Chocolate Chip Cookies II",
+          "grade": 1
+        },
+        {
+          "id": 235,
+          "name": "Coffee Cake",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q19",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 1.0,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 102,
+          "name": "Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 101,
+          "name": "Tofu Chocolate Mousse",
+          "grade": 2
+        },
+        {
+          "id": 141,
+          "name": "Chocolate Chip Cookies II",
+          "grade": 1
+        },
+        {
+          "id": 124,
+          "name": "Vanilla Ice Cream (Egg-Free)",
+          "grade": 1
+        },
+        {
+          "id": 106,
+          "name": "Cream Cheese Mints",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q20",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.125,
+      "top5": [
+        {
+          "id": 355,
+          "name": "Pineapple Juice",
+          "grade": 0
+        },
+        {
+          "id": 338,
+          "name": "Algerian Mint Tea",
+          "grade": 0
+        },
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 0
+        },
+        {
+          "id": 344,
+          "name": "Habet Hlawa (Algerian Anise Beverage)",
+          "grade": 0
+        },
+        {
+          "id": 179,
+          "name": "Hot Chocolate",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q20",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 0.296081910966,
+      "precision5": 0.2,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 0
+        },
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        },
+        {
+          "id": 355,
+          "name": "Pineapple Juice",
+          "grade": 0
+        },
+        {
+          "id": 338,
+          "name": "Algerian Mint Tea",
+          "grade": 0
+        },
+        {
+          "id": 344,
+          "name": "Habet Hlawa (Algerian Anise Beverage)",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q20",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 0.967467983489,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 139,
+          "name": "Sangría",
+          "grade": 2
+        },
+        {
+          "id": 224,
+          "name": "Apricot Wine",
+          "grade": 2
+        },
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 0
+        },
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        },
+        {
+          "id": 107,
+          "name": "Eggnog",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q20",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 0.732828620478,
+      "precision5": 0.6,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 0
+        },
+        {
+          "id": 139,
+          "name": "Sangría",
+          "grade": 2
+        },
+        {
+          "id": 224,
+          "name": "Apricot Wine",
+          "grade": 2
+        },
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        },
+        {
+          "id": 107,
+          "name": "Eggnog",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q20",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 0.732828620478,
+      "precision5": 0.6,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 0
+        },
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        },
+        {
+          "id": 139,
+          "name": "Sangría",
+          "grade": 2
+        },
+        {
+          "id": 224,
+          "name": "Apricot Wine",
+          "grade": 2
+        },
+        {
+          "id": 107,
+          "name": "Eggnog",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q20",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 0.477623703503,
+      "precision5": 0.4,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 0
+        },
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        },
+        {
+          "id": 355,
+          "name": "Pineapple Juice",
+          "grade": 0
+        },
+        {
+          "id": 344,
+          "name": "Habet Hlawa (Algerian Anise Beverage)",
+          "grade": 0
+        },
+        {
+          "id": 139,
+          "name": "Sangría",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q20",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.477623703503,
+      "precision5": 0.4,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 355,
+          "name": "Pineapple Juice",
+          "grade": 0
+        },
+        {
+          "id": 224,
+          "name": "Apricot Wine",
+          "grade": 2
+        },
+        {
+          "id": 365,
+          "name": "Sweet Carrot Juice",
+          "grade": 0
+        },
+        {
+          "id": 339,
+          "name": "Ayran (Turkish Yogurt Drink)",
+          "grade": 0
+        },
+        {
+          "id": 321,
+          "name": "Lekhchef (Algerian Raisin Drink)",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_id": "q21",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.07142857142857142,
+      "top5": [
+        {
+          "id": 286,
+          "name": "Ngoundja (Fried Plantains)",
+          "grade": 0
+        },
+        {
+          "id": 169,
+          "name": "Nshima",
+          "grade": 0
+        },
+        {
+          "id": 103,
+          "name": "Potatoes Anna",
+          "grade": 0
+        },
+        {
+          "id": 181,
+          "name": "Steamed Rice",
+          "grade": 0
+        },
+        {
+          "id": 150,
+          "name": "Steamed Sweet Rice",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q21",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.125,
+      "top5": [
+        {
+          "id": 286,
+          "name": "Ngoundja (Fried Plantains)",
+          "grade": 0
+        },
+        {
+          "id": 265,
+          "name": "Gonja (Ugandan Fried Plantains)",
+          "grade": 0
+        },
+        {
+          "id": 363,
+          "name": "Simple Flatbread",
+          "grade": 0
+        },
+        {
+          "id": 302,
+          "name": "Soso (Coconut Rice)",
+          "grade": 0
+        },
+        {
+          "id": 207,
+          "name": "Indian Hard Tack (Baati)",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q21",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 0.771416022593,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 352,
+          "name": "Nigerian Coleslaw",
+          "grade": 2
+        },
+        {
+          "id": 295,
+          "name": "Russian Salad",
+          "grade": 2
+        },
+        {
+          "id": 134,
+          "name": "Cucumber and Tomato Salad",
+          "grade": 2
+        },
+        {
+          "id": 182,
+          "name": "Tomato Salad",
+          "grade": 1
+        },
+        {
+          "id": 358,
+          "name": "Potatoes Colcannon",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q21",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 0.868794922488,
+      "precision5": 0.8,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 352,
+          "name": "Nigerian Coleslaw",
+          "grade": 2
+        },
+        {
+          "id": 134,
+          "name": "Cucumber and Tomato Salad",
+          "grade": 2
+        },
+        {
+          "id": 176,
+          "name": "Ensalada Rusa (Uruguayan Potato Salad)",
+          "grade": 2
+        },
+        {
+          "id": 295,
+          "name": "Russian Salad",
+          "grade": 2
+        },
+        {
+          "id": 232,
+          "name": "Hush Puppies",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q21",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 0.699214819851,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 352,
+          "name": "Nigerian Coleslaw",
+          "grade": 2
+        },
+        {
+          "id": 134,
+          "name": "Cucumber and Tomato Salad",
+          "grade": 2
+        },
+        {
+          "id": 302,
+          "name": "Soso (Coconut Rice)",
+          "grade": 0
+        },
+        {
+          "id": 176,
+          "name": "Ensalada Rusa (Uruguayan Potato Salad)",
+          "grade": 2
+        },
+        {
+          "id": 232,
+          "name": "Hush Puppies",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q21",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 0.722726572645,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 352,
+          "name": "Nigerian Coleslaw",
+          "grade": 2
+        },
+        {
+          "id": 134,
+          "name": "Cucumber and Tomato Salad",
+          "grade": 2
+        },
+        {
+          "id": 176,
+          "name": "Ensalada Rusa (Uruguayan Potato Salad)",
+          "grade": 2
+        },
+        {
+          "id": 302,
+          "name": "Soso (Coconut Rice)",
+          "grade": 0
+        },
+        {
+          "id": 232,
+          "name": "Hush Puppies",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q21",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.609673170887,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 159,
+          "name": "Cabbage Salad",
+          "grade": 2
+        },
+        {
+          "id": 134,
+          "name": "Cucumber and Tomato Salad",
+          "grade": 2
+        },
+        {
+          "id": 182,
+          "name": "Tomato Salad",
+          "grade": 1
+        },
+        {
+          "id": 400,
+          "name": "Fried Potato Slices",
+          "grade": 0
+        },
+        {
+          "id": 293,
+          "name": "Roasted Redskin Potatoes",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q22",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.023809523809523808,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q22",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 0.77265785711,
+      "precision5": 0.2,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 157,
+          "name": "Double Pea Soup",
+          "grade": 1
+        },
+        {
+          "id": 166,
+          "name": "Carrot and Coriander Soup",
+          "grade": 2
+        },
+        {
+          "id": 396,
+          "name": "Egyptian Lentil Soup",
+          "grade": 1
+        },
+        {
+          "id": 374,
+          "name": "Pumpkin Soup with Beef",
+          "grade": 1
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q22",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 0.390157119962,
+      "precision5": 0.2,
+      "mrr": 0.3333333333333333,
+      "top5": [
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 0
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 0
+        },
+        {
+          "id": 166,
+          "name": "Carrot and Coriander Soup",
+          "grade": 2
+        },
+        {
+          "id": 374,
+          "name": "Pumpkin Soup with Beef",
+          "grade": 1
+        },
+        {
+          "id": 373,
+          "name": "Potato Soup with Chicken",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q22",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 0.469533194671,
+      "precision5": 0.2,
+      "mrr": 0.5,
+      "top5": [
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 0
+        },
+        {
+          "id": 166,
+          "name": "Carrot and Coriander Soup",
+          "grade": 2
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 0
+        },
+        {
+          "id": 374,
+          "name": "Pumpkin Soup with Beef",
+          "grade": 1
+        },
+        {
+          "id": 373,
+          "name": "Potato Soup with Chicken",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q22",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 0.78546729676,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 166,
+          "name": "Carrot and Coriander Soup",
+          "grade": 2
+        },
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 0
+        },
+        {
+          "id": 396,
+          "name": "Egyptian Lentil Soup",
+          "grade": 1
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 0
+        },
+        {
+          "id": 374,
+          "name": "Pumpkin Soup with Beef",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q22",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 0.794323336547,
+      "precision5": 0.2,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 166,
+          "name": "Carrot and Coriander Soup",
+          "grade": 2
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 0
+        },
+        {
+          "id": 374,
+          "name": "Pumpkin Soup with Beef",
+          "grade": 1
+        },
+        {
+          "id": 396,
+          "name": "Egyptian Lentil Soup",
+          "grade": 1
+        },
+        {
+          "id": 371,
+          "name": "Corn Soup",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q22",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.087032457524,
+      "precision5": 0.0,
+      "mrr": 0.125,
+      "top5": [
+        {
+          "id": 398,
+          "name": "Chicken Soup with Cream and Lemon",
+          "grade": 0
+        },
+        {
+          "id": 373,
+          "name": "Potato Soup with Chicken",
+          "grade": 0
+        },
+        {
+          "id": 375,
+          "name": "Vegetable Soup with Chicken",
+          "grade": 0
+        },
+        {
+          "id": 374,
+          "name": "Pumpkin Soup with Beef",
+          "grade": 1
+        },
+        {
+          "id": 371,
+          "name": "Corn Soup",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q23",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.125,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 347,
+          "name": "Grilled Cheese Sandwich II",
+          "grade": 0
+        },
+        {
+          "id": 324,
+          "name": "Steamed Salmon",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q23",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 0.946347335354,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 2
+        },
+        {
+          "id": 271,
+          "name": "Honey BBQ Hot Wings",
+          "grade": 2
+        },
+        {
+          "id": 336,
+          "name": "Pancakes with Honey",
+          "grade": 1
+        },
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q23",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 2
+        },
+        {
+          "id": 271,
+          "name": "Honey BBQ Hot Wings",
+          "grade": 2
+        },
+        {
+          "id": 361,
+          "name": "Rosemary Balsamic Chicken Wings",
+          "grade": 1
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q23",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 2
+        },
+        {
+          "id": 271,
+          "name": "Honey BBQ Hot Wings",
+          "grade": 2
+        },
+        {
+          "id": 361,
+          "name": "Rosemary Balsamic Chicken Wings",
+          "grade": 1
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q23",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 2
+        },
+        {
+          "id": 271,
+          "name": "Honey BBQ Hot Wings",
+          "grade": 2
+        },
+        {
+          "id": 361,
+          "name": "Rosemary Balsamic Chicken Wings",
+          "grade": 1
+        },
+        {
+          "id": 336,
+          "name": "Pancakes with Honey",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q23",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 0.94026941382,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 386,
+          "name": "Chicken Salad with Apple and Raisins",
+          "grade": 2
+        },
+        {
+          "id": 271,
+          "name": "Honey BBQ Hot Wings",
+          "grade": 2
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        },
+        {
+          "id": 336,
+          "name": "Pancakes with Honey",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q23",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.82499254574,
+      "precision5": 0.4,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 349,
+          "name": "Honey Garlic Chicken",
+          "grade": 2
+        },
+        {
+          "id": 336,
+          "name": "Pancakes with Honey",
+          "grade": 1
+        },
+        {
+          "id": 271,
+          "name": "Honey BBQ Hot Wings",
+          "grade": 2
+        },
+        {
+          "id": 361,
+          "name": "Rosemary Balsamic Chicken Wings",
+          "grade": 1
+        },
+        {
+          "id": 304,
+          "name": "Spice Rubbed Grilled Chicken Breast",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q24",
+      "split": "held_out",
+      "system": "phase1",
+      "ndcg5": 0.0,
+      "precision5": 0.0,
+      "mrr": 0.06666666666666667,
+      "top5": [
+        {
+          "id": 147,
+          "name": "Microwaved Scrambled Egg",
+          "grade": 0
+        },
+        {
+          "id": 196,
+          "name": "Scribbled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 203,
+          "name": "Basic Scrambled Eggs",
+          "grade": 0
+        },
+        {
+          "id": 190,
+          "name": "Fried Eggs (Olive Oil-basted)",
+          "grade": 0
+        },
+        {
+          "id": 342,
+          "name": "Fried Plantain and Egg",
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "query_id": "q24",
+      "split": "held_out",
+      "system": "lexical",
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 132,
+          "name": "Baked Oatmeal",
+          "grade": 2
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 2
+        },
+        {
+          "id": 369,
+          "name": "Raisin Muffins",
+          "grade": 2
+        },
+        {
+          "id": 140,
+          "name": "Bran Muffins",
+          "grade": 1
+        },
+        {
+          "id": 183,
+          "name": "Apple Streusel Muffins",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q24",
+      "split": "held_out",
+      "system": "dense",
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 132,
+          "name": "Baked Oatmeal",
+          "grade": 2
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 2
+        },
+        {
+          "id": 369,
+          "name": "Raisin Muffins",
+          "grade": 2
+        },
+        {
+          "id": 140,
+          "name": "Bran Muffins",
+          "grade": 1
+        },
+        {
+          "id": 133,
+          "name": "Chunky Cran Apple Bran Muffins",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q24",
+      "split": "held_out",
+      "system": "hybrid015",
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 132,
+          "name": "Baked Oatmeal",
+          "grade": 2
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 2
+        },
+        {
+          "id": 369,
+          "name": "Raisin Muffins",
+          "grade": 2
+        },
+        {
+          "id": 140,
+          "name": "Bran Muffins",
+          "grade": 1
+        },
+        {
+          "id": 133,
+          "name": "Chunky Cran Apple Bran Muffins",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q24",
+      "split": "held_out",
+      "system": "hybrid030",
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 132,
+          "name": "Baked Oatmeal",
+          "grade": 2
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 2
+        },
+        {
+          "id": 369,
+          "name": "Raisin Muffins",
+          "grade": 2
+        },
+        {
+          "id": 140,
+          "name": "Bran Muffins",
+          "grade": 1
+        },
+        {
+          "id": 133,
+          "name": "Chunky Cran Apple Bran Muffins",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q24",
+      "split": "held_out",
+      "system": "rrf60",
+      "ndcg5": 1.0,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 132,
+          "name": "Baked Oatmeal",
+          "grade": 2
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 2
+        },
+        {
+          "id": 369,
+          "name": "Raisin Muffins",
+          "grade": 2
+        },
+        {
+          "id": 140,
+          "name": "Bran Muffins",
+          "grade": 1
+        },
+        {
+          "id": 133,
+          "name": "Chunky Cran Apple Bran Muffins",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_id": "q24",
+      "split": "held_out",
+      "system": "title_dense",
+      "ndcg5": 0.839539553852,
+      "precision5": 0.6,
+      "mrr": 1.0,
+      "top5": [
+        {
+          "id": 132,
+          "name": "Baked Oatmeal",
+          "grade": 2
+        },
+        {
+          "id": 120,
+          "name": "Raisin Oatmeal Muffins",
+          "grade": 2
+        },
+        {
+          "id": 228,
+          "name": "Whole Wheat Waffles",
+          "grade": 0
+        },
+        {
+          "id": 170,
+          "name": "Scrambled Eggs with Vegetables",
+          "grade": 0
+        },
+        {
+          "id": 369,
+          "name": "Raisin Muffins",
+          "grade": 2
+        }
+      ]
+    }
+  ]
+}

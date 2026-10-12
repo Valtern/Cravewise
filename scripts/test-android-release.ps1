@@ -51,7 +51,7 @@ Test-ReleaseCase 'multi-digit patch' {
     $plan = Get-AndroidAutomaticRelease @{Version='0.2.4';Code=6} @{version='0.2.9';versionCode=11} $head
     if ($plan.Version -cne '0.2.10' -or $plan.Code -ne 12) { throw 'Patch rollover changed minor.' }
 }
-foreach ($milestone in @('0.3.0','1.0.0')) {
+foreach ($milestone in @('0.3.0','0.7.0','1.0.0')) {
     Test-ReleaseCase "explicit milestone $milestone" {
         $plan = Get-AndroidAutomaticRelease @{Version=$milestone;Code=20} @{version='0.2.9';versionCode=11} $head
         if ($plan.Version -cne $milestone -or $plan.Code -ne 20) { throw 'Milestone ignored.' }
