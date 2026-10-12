@@ -15,6 +15,7 @@ List<Map<String, dynamic>> catalog() => [
     'real_catalog.json',
     'discovery_catalog.json',
     'practical_catalog.json',
+    'professional_catalog.json',
   ])
     ...((jsonDecode(File('backend/app/data/$file').readAsStringSync())
                 as Map<String, dynamic>)['recipes']
@@ -22,15 +23,36 @@ List<Map<String, dynamic>> catalog() => [
         .cast<Map<String, dynamic>>()
         .map((row) => row['data'] as Map<String, dynamic>),
 ];
-String words(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+// List markers are layout; retain all method words, figures and punctuation.
+String words(String text) => text
+    .replaceAll(RegExp(r'^\s*(?:\d{1,3}[.):]?|[-*•])\s+', multiLine: true), '')
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .trim();
 List<InstructionBlock> steps(String text) => formatCookingInstructions(
   text,
 ).where((b) => b.kind == InstructionKind.step).toList();
 
 void main() {
-  test('all 300 pinned methods retain every word and its source order', () {
+  test('unpunctuated source ordinals never consume leading measures', () {
+    for (final measure in [
+      '100 g flour',
+      '1 cup water',
+      '2 eggs',
+      '15 minutes resting',
+      '1 in ginger',
+    ]) {
+      expect(formatCookingInstructions(measure).single.text, measure);
+    }
+    expect(
+      steps(
+        '1 Place in a bowl.\n2 While it cools, prepare the sauce.',
+      ).map((b) => b.number),
+      [1, 2],
+    );
+  });
+  test('all 307 pinned methods retain every word and its source order', () {
     final recipes = catalog();
-    expect(recipes.length, 300);
+    expect(recipes.length, 307);
     for (final recipe in recipes) {
       final original = recipe['instructions'] as String;
       final blocks = formatCookingInstructions(original);
@@ -125,12 +147,22 @@ void main() {
     );
     const plain =
         'Add 1.5 tsp salt. Heat to 180°C; cook until done. Chill for 4–6 hours.';
-    expect(formatCookingInstructions(plain).single.text, plain);
     expect(
-      formatCookingInstructions(plain).single.kind,
+      formatCookingInstructions(plain).map((b) => b.text).join(' '),
+      plain,
+    );
+    expect(
+      formatCookingInstructions(
+        'The mixture is ready. It should be smooth.',
+      ).single.kind,
       InstructionKind.paragraph,
     );
     expect(formatCookingInstructions(' \r\n '), isEmpty);
+    final warningAfterCredits = formatCookingInstructions(
+      'Heat.\nLicense: Example\nSource warnings: Cool before opening.\nDo not keep longer.',
+    );
+    expect(warningAfterCredits.last.kind, InstructionKind.note);
+    expect(warningAfterCredits.last.text, contains('Do not keep longer.'));
   });
 
   test('real mousse warnings and multi-section cake retain their ordering', () {
@@ -230,6 +262,14 @@ void main() {
         scrollable: scrollable,
       );
       expect(find.text('Warning: Cool before opening.'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Source and credits'),
+        200,
+        scrollable: scrollable,
+      );
+      expect(find.text('Source publication: USDA'), findsNothing);
+      await tester.tap(find.text('Source and credits'));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.text('Source publication: USDA'),
         200,

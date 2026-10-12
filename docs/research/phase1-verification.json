@@ -1,0 +1,124 @@
+{
+  "ci_passed": true,
+  "ci_runs": {
+    "push": 38199151989,
+    "pull_request": 38199179752,
+    "android_verification": 38199179780
+  },
+  "railway_status": "success",
+  "deployment_id": "b4518bc1-fd34-4941-bf3a-27a01dcca301",
+  "environment": "development",
+  "production_modified": false,
+  "shared_catalog_or_price_writes": false,
+  "verified_at": "2026-10-12T11:24:39.864463+08:00",
+  "live_smoke": {
+    "passed": true,
+    "canonical": 307,
+    "cases": [
+      {
+        "case": "No limit",
+        "total_feasible": 95,
+        "returned": 95
+      },
+      {
+        "case": "No limit repeat",
+        "total_feasible": 95,
+        "returned": 95
+      },
+      {
+        "case": "empty strict",
+        "total_feasible": 0,
+        "returned": 0
+      },
+      {
+        "case": "empty zero",
+        "total_feasible": 0,
+        "returned": 0
+      },
+      {
+        "case": "empty zero strict",
+        "total_feasible": 0,
+        "returned": 0
+      },
+      {
+        "case": "complete casserole",
+        "total_feasible": 1,
+        "returned": 1
+      },
+      {
+        "case": "missing water strict",
+        "total_feasible": 0,
+        "returned": 0
+      },
+      {
+        "case": "zero allows free water",
+        "total_feasible": 1,
+        "returned": 1
+      },
+      {
+        "case": "fresh cannot satisfy canned",
+        "total_feasible": 0,
+        "returned": 0
+      },
+      {
+        "case": "excluded despite complete",
+        "total_feasible": 0,
+        "returned": 0
+      },
+      {
+        "case": "complete dessert",
+        "total_feasible": 1,
+        "returned": 1
+      },
+      {
+        "case": "egg restriction wins",
+        "total_feasible": 0,
+        "returned": 0
+      },
+      {
+        "case": "component scope wins",
+        "total_feasible": 0,
+        "returned": 0
+      }
+    ],
+    "strict_type_422": true,
+    "repeat_sha256": "0ff5189c08767d3242fee6251b5f8d50fed965f3aa1f860de79bfaaeea0b0fca"
+  },
+  "local_checks": {
+    "flutter_tests": 169,
+    "attached_android_devices": 0,
+    "android_safety_checks": 91,
+    "backend_tests": 577,
+    "flutter_analyze": "pass",
+    "ruff_format": "pass",
+    "ruff_lint": "pass"
+  },
+  "documentation": {
+    "path": "D:\\Internship project\\Documentation\\Cravewise dev documentation.docx",
+    "old_pages_preserved_pixel_identically": 51,
+    "entry_count": 1,
+    "old_body_elements_preserved": 677,
+    "sha256": "21adcc0669e6b49f766139f6a6273c2c95b2b553e39c2ce430d5a94b80dfecc8",
+    "total_pages": 53
+  },
+  "reproducibility": {
+    "results_sha256": "55cc4afc516cbc11ead1f38be68ea4a2499885888bba0910a2290c4bb2df3472",
+    "production_mutation_detected_and_restored": true,
+    "byte_identical_repeat": true,
+    "expected_sha256": "a2e890ca408f7074418662bf3fe91dbb1d2613d67c9e49bd3fc3557f6b551e2a",
+    "forbidden_external_socket_connections": true
+  },
+  "price_worker": {
+    "latest_run": "succeeded",
+    "source_branch": "main",
+    "changed_in_this_milestone": false
+  },
+  "public_release": "0.5.6+17",
+  "pr": {
+    "number": 30,
+    "merged": false,
+    "state": "open"
+  },
+  "backend_deployment_commit": "b141361bc5f631f84d5140c8d64bcb968e39aee4",
+  "closeout_note": "Final Flutter action-gated ordinal regression passed; backend deployment and live smoke inputs are unchanged. Final branch CI is linked on PR 30."
+}

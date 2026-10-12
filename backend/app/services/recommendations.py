@@ -9,6 +9,7 @@ from hashlib import sha256
 
 from sqlalchemy.orm import Session
 
+from app.core.ingredient_relationships import related_forms
 from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize_name
 from app.core.modeled_prices import EVIDENCE_PRIORITY, model_payload, usable_model
 from app.core.pricing import STALE_DAYS, purchase_cost
@@ -137,6 +138,11 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
     tags = {tag.name for tag in recipe.tags}
     unlimited = constraints.budget is None
     pantry = set(constraints.available_ingredients)
+    if constraints.cook_now and any(
+        not item.is_optional and item.ingredient.normalized_name not in pantry
+        for item in recipe.ingredients
+    ):
+        return None
     covered = []
     missing = []
     total = Decimal(0)
@@ -156,6 +162,7 @@ def evaluate_recipe(recipe: Recipe, constraints: MealSearchConstraints) -> Recom
             "quantity": item.quantity,
             "unit": item.unit,
             "source_measure": item.source_measure,
+            "related_forms": related_forms(item.ingredient.normalized_name),
         }
         if fields["name"] in pantry:
             covered.append(IngredientRequirement(**fields))

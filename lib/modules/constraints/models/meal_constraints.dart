@@ -3,26 +3,30 @@ class MealConstraints {
     this.budget = 100,
     this.restrictions = const <String>{},
     this.recipeScope = 'meals',
+    this.cookNow = false,
   });
 
-  /// Null is No limit; zero is pantry only; positive values are hard TWD limits.
+  /// Null is No limit; zero permits zero estimated additional spending.
   final int? budget;
 
   /// Set of canonical backend restriction keys:
   /// pork, beef, chicken, seafood, dairy, egg, peanut, soy, gluten, vegetarian, vegan.
   final Set<String> restrictions;
   final String recipeScope;
+  final bool cookNow;
 
   MealConstraints copyWith({
     int? budget,
     bool noLimit = false,
     Set<String>? restrictions,
     String? recipeScope,
+    bool? cookNow,
   }) {
     return MealConstraints(
       budget: noLimit ? null : budget ?? this.budget,
       restrictions: restrictions ?? this.restrictions,
       recipeScope: recipeScope ?? this.recipeScope,
+      cookNow: cookNow ?? this.cookNow,
     );
   }
 
@@ -33,11 +37,16 @@ class MealConstraints {
           runtimeType == other.runtimeType &&
           budget == other.budget &&
           recipeScope == other.recipeScope &&
+          cookNow == other.cookNow &&
           _setEquals(restrictions, other.restrictions);
 
   @override
-  int get hashCode =>
-      Object.hash(budget, recipeScope, Object.hashAll(restrictions));
+  int get hashCode => Object.hash(
+    budget,
+    recipeScope,
+    cookNow,
+    Object.hashAllUnordered(restrictions),
+  );
 
   static bool _setEquals(Set<String> a, Set<String> b) {
     if (a.length != b.length) return false;

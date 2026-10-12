@@ -44,6 +44,31 @@ The request and response below describe Phase 1. Handle empty recommendations as
 
 ## Phase 1 recommendations
 
+`cook_now` is an optional strict boolean, default `false`, independent of budget
+and `recipe_scope`. When true, every required canonical ingredient must be in
+`available_ingredients`, including water and seasonings. Optional lines do not
+require availability but still participate in dietary/exclusion checks. This is
+presence only, not a guarantee of sufficient stock. Numeric zero means zero
+estimated additional spending; it can allow missing water with a valid zero-cost
+reference. No limit does not bypass cook-now, safety or category gates.
+
+Ingredient catalog entries and covered/missing recipe requirements now include
+`related_forms: list[str]` (empty if none). This is display advice backed by pinned
+local evidence, never equivalence, a reviewed substitution, a price conversion
+or permission to bypass exclusions. Distinct canonical IDs and units remain.
+Four initial form families cover nine ingredients; no generic oil or garlic-salt
+substitution is admitted. No schema migration or runtime external lookup is used.
+Cook-now/category are transient search controls; saved account preferences keep
+their compatible pantry/budget/restrictions schema. The Flutter cache identity
+includes both controls and preserves the existing revision/pagination contract.
+
+The [formal protocol](../docs/research/phase1-protocol.md),
+[results and limitations](../docs/research/phase1-results.md), and
+[reproducibility instructions](research/phase1/README.md) distinguish algorithmic
+compliance from evidence completeness and real checkout affordability. Future
+semantic ranking must consume only the feasible set from this module; it may
+reorder that set but must never revive rejected recipes.
+
 `POST /api/v1/recommendations` filters reviewed `recipe_scope` before loading the structured catalog, applies hard identity/exclusion/restriction rules, evaluates costs when a numeric budget requires them, then ranks by pantry relevance. Default scope is `meals`; explicit category and `all` scopes preserve useful non-meals. Explicit null budget selects No limit. Runtime inference and external HTTP are absent.
 
 - **Pantry:** lowercase, trimmed, collapsed-whitespace names match catalog normalized names exactly. Duplicates are removed; unknown pantry names have no effect. Presence covers the entire recipe quantity. Pantry quantities and synonyms are not modeled.

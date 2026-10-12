@@ -245,8 +245,16 @@ void main() {
         findsOneWidget,
       );
       await tester.scrollUntilVisible(
-        find.text('Credit: Wikibooks contributors'),
+        find.text('Source and credits'),
         180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Credit: Wikibooks contributors'), findsNothing);
+      await tester.tap(find.text('Source and credits'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Credit: Wikibooks contributors'),
+        100,
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.text('Credit: Wikibooks contributors'), findsOneWidget);

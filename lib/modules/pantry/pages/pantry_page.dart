@@ -74,6 +74,9 @@ class _PantryPageState extends ConsumerState<PantryPage> {
         ),
         const SizedBox(height: 16),
         const SectionHeading(title: 'Canonical ingredients'),
+        const Text(
+          'Related forms have different preparation and amounts. Select the specific ingredient you have; related forms do not count as matches.',
+        ),
         const SizedBox(height: 12),
         AnimatedSwitcher(
           duration: AppMotion.duration(context, 250),

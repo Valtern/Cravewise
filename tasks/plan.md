@@ -1,0 +1,18 @@
+# Cooking and pantry experience and Phase 1 evaluation
+
+Start: experimental at 25d761c, public 0.5.6+17. User authorizes development verification and an open PR; main integration requires a new approval.
+
+## Contracts and implementation order
+
+1. Freeze a read-only development snapshot and research protocol. Evaluate proposal RQ1 (constraint compliance) and RQ2 (scenario feasibility), preserving the distinction between estimated portion cost and checkout affordability. Use a separately implemented rational-arithmetic oracle, manually specified diagnostic cases, and fixed scenarios. Record failing pre-fix results before correcting defects.
+2. Add request-only `cook_now` (strict boolean, default false), transient Flutter control and cache identity. All required canonical identities must be present, including water/seasonings; optional ingredients are ignored for presence but remain subject to exclusions/restrictions. Presence does not establish sufficient amounts. Existing saved preference payloads remain compatible.
+3. Preserve instruction text and source sequence. Improve conservative action-boundary segmentation, with representative pinned methods and explicit ambiguity behavior. Move provenance to one accessible Source and credits disclosure without moving cooking warnings or losing credits/change notices/links.
+4. Add a small pinned advisory relationship table for supported culinary forms, exposed through existing ingredient/requirement interfaces. Distinct identities, units, price and restriction semantics remain unchanged. Pantry discovery preserves specific selections; add grouping only if it helps more than existing search.
+5. Run the independently specified benchmark, useful ablations and evidence sensitivity; publish protocol, scenarios, fixed snapshot/hash, expected outcomes, executable runner, JSON results and interpretation. Repeat runs must match without external HTTP.
+6. Complete backend/Ruff/Flutter/Android safety verification, review a deliberate mutation, push coherent work to experimental and create PR 30 (or reuse the appropriate open PR). Check CI/Railway development, append one concise Word log entry, and leave the PR open.
+
+## Boundaries and risks
+
+No migration is expected; existing JSON supports evaluation and advisory data. No customer-time HTTP, model inference, embeddings, external training, recipe acquisition, price research or production data writes. Do not change branch history or create/delete branches. A culinary relationship is never availability proof. Frozen reference selection and quantity evidence must be independently audited, rather than accepting production output as truth. Report catalog coverage separately from correctness and record the proposal/operational distinction between zero spend and pantry identity.
+
+The user has authorized routine engineering decisions and requested autonomous completion; checkpoints are local verification gates, not additional approval requests.

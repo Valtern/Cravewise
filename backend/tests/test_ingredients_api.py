@@ -24,7 +24,8 @@ def test_canonical_catalog_contract_and_single_query(catalog_client, seeded_engi
     assert len(statements) == 1
     assert len(data) == len({item["id"] for item in data}) == 74
     assert len({item["name"] for item in data}) == 74
-    assert all(set(item) == {"id", "name"} for item in data)
+    assert all(set(item) == {"id", "name", "related_forms"} for item in data)
+    assert all(isinstance(item["related_forms"], list) for item in data)
     assert data == sorted(data, key=lambda item: (item["name"], item["id"]))
     with Session(seeded_engine) as session:
         expected = [
@@ -33,7 +34,11 @@ def test_canonical_catalog_contract_and_single_query(catalog_client, seeded_engi
                 select(Ingredient).order_by(Ingredient.normalized_name, Ingredient.id)
             )
         ]
-    assert data == expected == catalog_client.get("/api/v1/ingredients").json()
+    assert [{"id": item["id"], "name": item["name"]} for item in data] == expected
+    assert data == catalog_client.get("/api/v1/ingredients").json()
+    assert next(item for item in data if item["name"] == "garlic")["related_forms"] == [
+        "garlic powder"
+    ]
     assert response.headers["cache-control"] == "public, max-age=300"
     assert response.headers["x-content-type-options"] == "nosniff"
 

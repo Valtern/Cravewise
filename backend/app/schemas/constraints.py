@@ -32,6 +32,8 @@ class MealSearchConstraints(BaseModel):
     # existing zero additional spend semantics.
     budget: Decimal | None = Field(ge=0, max_digits=10, decimal_places=2)
     currency: Literal["TWD"] = "TWD"
+    # Presence only: every required canonical identity, including water/seasonings.
+    cook_now: bool = Field(default=False, strict=True)
     recipe_scope: Literal[
         "meals", "all", "main", "breakfast", "side", "snack", "dessert", "beverage", "component"
     ] = "meals"

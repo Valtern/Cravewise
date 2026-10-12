@@ -26,12 +26,22 @@ class IngredientTile extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
-              child: Text(
-                ingredient.displayName,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: selected ? AppPalette.olive : AppPalette.charcoal,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    ingredient.displayName,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: selected ? AppPalette.olive : AppPalette.charcoal,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                    ),
+                  ),
+                  if (ingredient.relatedForms.isNotEmpty)
+                    Text(
+                      'Related forms: ${ingredient.relatedForms.join(', ')}',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                ],
               ),
             ),
             AnimatedContainer(

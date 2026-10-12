@@ -39,7 +39,7 @@ class ConstraintsPage extends ConsumerWidget {
                           constraints.budget == null
                               ? 'Spending does not filter recipes'
                               : constraints.budget == 0
-                              ? 'pantry only (zero additional spend)'
+                              ? 'Zero estimated additional spending'
                               : 'Maximum additional purchase cost (NT\$)',
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
@@ -127,6 +127,21 @@ class ConstraintsPage extends ConsumerWidget {
                 ],
               ),
             ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        AppPanel(
+          child: Material(
+            color: Colors.transparent,
+            child: SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Cook with what I have'),
+              subtitle: const Text(
+                'Requires every required ingredient, including water and seasonings. Optional ingredients can be skipped. Check that you have enough of each.',
+              ),
+              value: constraints.cookNow,
+              onChanged: ref.read(constraintsProvider.notifier).setCookNow,
+            ),
           ),
         ),
         const SizedBox(height: 10),

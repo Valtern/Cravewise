@@ -142,12 +142,14 @@ class RecipeIngredientItem {
     required this.quantity,
     required this.unit,
     this.sourceMeasure,
+    this.relatedForms = const [],
   });
 
   final String name;
   final String quantity;
   final String unit;
   final String? sourceMeasure;
+  final List<String> relatedForms;
   String get amountLabel =>
       sourceMeasure?.isNotEmpty == true ? sourceMeasure! : '$quantity $unit';
 
@@ -162,6 +164,9 @@ class RecipeIngredientItem {
       quantity: json['quantity']?.toString() ?? '',
       unit: (json['unit'] as String?)?.trim() ?? '',
       sourceMeasure: json['source_measure'] as String?,
+      relatedForms: List<String>.unmodifiable(
+        (json['related_forms'] as List? ?? const []).whereType<String>(),
+      ),
     );
   }
 }
@@ -175,6 +180,7 @@ class RecipeMissingIngredientItem {
     this.pricing,
     this.sourceMeasure,
     this.quantityEstimate,
+    this.relatedForms = const [],
   });
 
   final String name;
@@ -184,6 +190,7 @@ class RecipeMissingIngredientItem {
   final PricingProvenance? pricing;
   final String? sourceMeasure;
   final Map<String, dynamic>? quantityEstimate;
+  final List<String> relatedForms;
   String? get quantityEstimateLabel => quantityEstimate == null
       ? null
       : 'Cost uses approx. ${quantityEstimate!['quantity'].toString().replaceFirst(RegExp(r'\.0+$'), '')} ${quantityEstimate!['unit']}';
@@ -216,6 +223,9 @@ class RecipeMissingIngredientItem {
       quantity: json['quantity']?.toString() ?? '',
       unit: (json['unit'] as String?)?.trim() ?? '',
       estimatedCost: costStr,
+      relatedForms: List<String>.unmodifiable(
+        (json['related_forms'] as List? ?? const []).whereType<String>(),
+      ),
       sourceMeasure: json['source_measure'] as String?,
       quantityEstimate: json['quantity_estimate'] is Map<String, dynamic>
           ? json['quantity_estimate'] as Map<String, dynamic>

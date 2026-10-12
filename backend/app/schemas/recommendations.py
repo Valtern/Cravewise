@@ -4,7 +4,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.core.ingredients import Unit
 from app.core.pricing import LINE_ROUNDING_POLICY
@@ -16,6 +16,7 @@ class IngredientRequirement(BaseModel):
     quantity: Decimal | None
     unit: str
     source_measure: str | None = None
+    related_forms: list[str] = Field(default_factory=list)
 
 
 class PricingProvenance(BaseModel):
