@@ -2,6 +2,13 @@
 
 CraveWise is a meal planning companion with a Flutter mobile and web frontend and a FastAPI backend with deterministic Phase 1 meal recommendations.
 
+The [first formal Phase 1 evaluation](docs/research/phase1-results.md) compares 104
+frozen scenarios with an independent reference calculation. See the
+[protocol](docs/research/phase1-protocol.md) and
+[offline rerun instructions](backend/research/phase1/README.md). Strict
+**Cook with what I have** requires every required canonical ingredient; related
+forms are advisory and never bypass constraints.
+
 The Flutter app connects to the publicly deployed Railway development API:
 **`https://cravewise-api-development.up.railway.app`**
 

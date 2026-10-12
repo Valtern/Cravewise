@@ -92,10 +92,60 @@ class _CookingInstructionsSheetState
     );
   }
 
+  List<Widget> _sourceLinks(RecipeAttribution attribution) {
+    final seen = <String>{};
+    return [
+      for (final (url, label) in [
+        (attribution.sourceUrl, 'Source recipe'),
+        if (attribution.additionalSourceUrl != null)
+          (attribution.additionalSourceUrl!, 'Original recipe source'),
+        (attribution.revisionUrl, 'Reviewed revision'),
+        (
+          attribution.historyUrl,
+          attribution.source == 'wikibooks'
+              ? 'Contributor history'
+              : 'Source publication',
+        ),
+        (
+          attribution.licenseUrl,
+          attribution.source == 'wikibooks'
+              ? 'CC BY-SA license'
+              : 'Source rights',
+        ),
+      ])
+        if (seen.add(url)) _evidenceLink(url, label),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final meal = widget.meal;
     final attribution = meal.attribution;
+    final method = _instructions
+        .where((b) => b.kind != InstructionKind.source)
+        .toList();
+    final credits = <String>{
+      ..._instructions
+          .where((b) => b.kind == InstructionKind.source)
+          .map((b) => b.text),
+    }.toList();
+    void credit(String value, [String prefix = '']) {
+      if (value.isNotEmpty && !credits.any((text) => text.contains(value))) {
+        credits.add('$prefix$value');
+      }
+    }
+
+    if (attribution != null) {
+      credit(attribution.pageTitle);
+      credit(attribution.credit, 'Credit: ');
+      credit(attribution.additionalCredit);
+      credit(
+        attribution.licenseName,
+        '${attribution.source == 'wikibooks' ? 'License' : 'Content basis'}: ',
+      );
+      credit(attribution.revisionId, 'Reviewed revision: ');
+      credit(attribution.changes, 'Adapted for CraveWise: ');
+    }
     final textTheme = Theme.of(context).textTheme;
     return SelectionArea(
       child: DraggableScrollableSheet(
@@ -175,6 +225,7 @@ class _CookingInstructionsSheetState
                                 icon: Icons.check_box,
                                 name: item.displayName,
                                 detail: item.amountLabel,
+                                relatedForms: item.relatedForms,
                               ),
                             ),
                         ],
@@ -198,6 +249,7 @@ class _CookingInstructionsSheetState
                               child: _IngredientLine(
                                 icon: Icons.check_box_outline_blank,
                                 name: item.displayName,
+                                relatedForms: item.relatedForms,
                                 detail:
                                     '${item.amountLabel} · ${item.formattedCost}',
                                 evidenceLabel: [
@@ -249,53 +301,37 @@ class _CookingInstructionsSheetState
               const SizedBox(height: 18),
               Text('Instructions', style: textTheme.titleMedium),
               const SizedBox(height: 8),
-              if (_instructions.isEmpty)
+              if (method.isEmpty)
                 const SelectableText(
                   'Instructions are not available for this recipe yet.',
                 ),
-              for (var i = 0; i < _instructions.length; i++)
+              for (var i = 0; i < method.length; i++)
                 CookingInstructionBlock(
                   key: ValueKey('cooking_block_$i'),
-                  block: _instructions[i],
+                  block: method[i],
                 ),
-              if (attribution != null) ...[
+              if (credits.isNotEmpty || attribution != null) ...[
                 const SizedBox(height: 20),
-                Text('Recipe source', style: textTheme.titleMedium),
-                const SizedBox(height: 8),
-                Text(attribution.pageTitle),
-                Text('Credit: ${attribution.credit}'),
-                if (attribution.additionalCredit.isNotEmpty)
-                  Text(attribution.additionalCredit),
-                Text(
-                  '${attribution.source != 'wikibooks' ? 'Content basis' : 'License'}: ${attribution.licenseName}',
-                ),
-                if (attribution.revisionId.isNotEmpty)
-                  Text('Reviewed revision: ${attribution.revisionId}'),
-                if (attribution.changes.isNotEmpty)
-                  Text('Adapted for CraveWise: ${attribution.changes}'),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    _evidenceLink(attribution.sourceUrl, 'Source recipe'),
-                    if (attribution.additionalSourceUrl != null)
-                      _evidenceLink(
-                        attribution.additionalSourceUrl!,
-                        'Original recipe source',
-                      ),
-                    _evidenceLink(attribution.revisionUrl, 'Reviewed revision'),
-                    _evidenceLink(
-                      attribution.historyUrl,
-                      attribution.source != 'wikibooks'
-                          ? 'Source publication'
-                          : 'Contributor history',
+                Material(
+                  color: Colors.transparent,
+                  child: ExpansionTile(
+                    key: PageStorageKey('source_credits_${meal.id}'),
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(
+                      'Source and credits',
+                      style: textTheme.titleMedium,
                     ),
-                    _evidenceLink(
-                      attribution.licenseUrl,
-                      attribution.source == 'wikibooks'
-                          ? 'CC BY-SA license'
-                          : 'Source rights',
-                    ),
-                  ],
+                    expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final notice in credits)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: Text(notice),
+                        ),
+                      if (attribution != null)
+                        Wrap(spacing: 8, children: _sourceLinks(attribution)),
+                    ],
+                  ),
                 ),
               ],
               const SizedBox(height: 24),
@@ -339,11 +375,13 @@ class _IngredientLine extends StatelessWidget {
     required this.name,
     required this.detail,
     this.evidenceLabel,
+    this.relatedForms = const [],
   });
   final IconData icon;
   final String name;
   final String detail;
   final String? evidenceLabel;
+  final List<String> relatedForms;
   @override
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -369,6 +407,11 @@ class _IngredientLine extends StatelessWidget {
             if (evidenceLabel != null)
               Text(
                 evidenceLabel!,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            if (relatedForms.isNotEmpty)
+              Text(
+                'Related forms: ${relatedForms.join(', ')}. Preparation and amounts differ; these do not count as pantry matches.',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
           ],

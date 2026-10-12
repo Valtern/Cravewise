@@ -44,7 +44,9 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
       title: constraints.recipeScope == 'meals'
           ? 'Meals for you'
           : 'Recipes for you',
-      subtitle: constraints.budget == null
+      subtitle: constraints.cookNow
+          ? 'Every required ingredient is selected. Check your available amounts before cooking.'
+          : constraints.budget == null
           ? 'Recipes matching your food restrictions, with pantry matches first.'
           : 'Recipes whose estimated missing-ingredient costs fit your budget.',
       children: [
@@ -100,9 +102,14 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                       label: constraints.budget == null
                           ? 'No spending limit'
                           : constraints.budget == 0
-                          ? 'NT\$0 budget (pantry only)'
+                          ? 'NT\$0 additional spending'
                           : 'NT\$${constraints.budget} max spend',
                     ),
+                    if (constraints.cookNow)
+                      const _ParamBadge(
+                        icon: Icons.checklist,
+                        label: 'Cook with what I have',
+                      ),
                     if (constraints.restrictions.isNotEmpty)
                       _ParamBadge(
                         icon: Icons.tune_outlined,
@@ -206,6 +213,7 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
   }
 
   Widget _buildStateContent(BuildContext context, RecommendationsState state) {
+    final cookNow = ref.watch(constraintsProvider.select((c) => c.cookNow));
     if (state.isLoading && state.response == null) {
       return AppPanel(
         key: const ValueKey('rec_loading'),
@@ -323,6 +331,8 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
             Text(
               state.pageOffset > 0
                   ? 'The catalog may have changed. Return to the first recipes to browse the current results.'
+                  : cookNow
+                  ? 'No recipes have every required ingredient selected. Add specific ingredients to your pantry, including required water and seasonings, or turn off Cook with what I have in preferences.'
                   : 'No recipes match this setup. A spending limit also requires complete missing-ingredient cost estimates. Try No limit to include recipes with unavailable costs.',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
@@ -353,7 +363,8 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
                     ).textTheme.titleMedium?.copyWith(fontSize: 14),
                   ),
                   const SizedBox(height: 6),
-                  const _TipItem('Increase your maximum spending budget.'),
+                  if (!cookNow)
+                    const _TipItem('Increase your maximum spending budget.'),
                   const _TipItem('Add more common items to your pantry.'),
                   const _TipItem('Relax some dietary restrictions.'),
                 ],

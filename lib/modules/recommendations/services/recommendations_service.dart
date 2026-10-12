@@ -17,6 +17,7 @@ class RecommendationsService {
     int limit = 100,
     int offset = 0,
     String recipeScope = 'meals',
+    bool cookNow = false,
   }) async {
     try {
       final response = await _dio.post<dynamic>(
@@ -24,6 +25,7 @@ class RecommendationsService {
         data: {
           'budget': budget,
           'recipe_scope': recipeScope,
+          'cook_now': cookNow,
           'currency': 'TWD',
           'available_ingredients': availableIngredients,
           'excluded_ingredients': excludedIngredients,

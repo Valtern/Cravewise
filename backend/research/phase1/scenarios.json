@@ -1,0 +1,3641 @@
+{
+  "version": "phase1-scenarios-v1",
+  "pantries": {
+    "empty": [],
+    "proposal": [
+      "rice",
+      "egg",
+      "onion",
+      "soy sauce"
+    ],
+    "staples": [
+      "water",
+      "salt",
+      "black pepper",
+      "cooking oil",
+      "plain flour",
+      "sugar",
+      "egg",
+      "milk",
+      "onion",
+      "garlic",
+      "rice",
+      "soy sauce"
+    ],
+    "common32": [
+      "salt",
+      "water",
+      "sugar",
+      "cooking oil",
+      "black pepper",
+      "butter",
+      "egg",
+      "plain flour",
+      "onion",
+      "olive oil",
+      "garlic",
+      "milk",
+      "baking powder",
+      "brown sugar",
+      "cinnamon",
+      "piper pepper",
+      "potato",
+      "tomato",
+      "paprika",
+      "lemon juice",
+      "carrot",
+      "cayenne pepper",
+      "baking soda",
+      "honey",
+      "rice",
+      "vanilla extract",
+      "cumin",
+      "raisin",
+      "apple",
+      "bell pepper",
+      "cream",
+      "garlic powder"
+    ]
+  },
+  "required_frequency": [
+    [
+      "salt",
+      189
+    ],
+    [
+      "water",
+      83
+    ],
+    [
+      "sugar",
+      76
+    ],
+    [
+      "cooking oil",
+      69
+    ],
+    [
+      "black pepper",
+      67
+    ],
+    [
+      "butter",
+      67
+    ],
+    [
+      "egg",
+      63
+    ],
+    [
+      "plain flour",
+      56
+    ],
+    [
+      "onion",
+      53
+    ],
+    [
+      "olive oil",
+      48
+    ],
+    [
+      "garlic",
+      45
+    ],
+    [
+      "milk",
+      44
+    ],
+    [
+      "baking powder",
+      30
+    ],
+    [
+      "brown sugar",
+      30
+    ],
+    [
+      "cinnamon",
+      27
+    ],
+    [
+      "piper pepper",
+      24
+    ],
+    [
+      "potato",
+      24
+    ],
+    [
+      "tomato",
+      23
+    ],
+    [
+      "paprika",
+      21
+    ],
+    [
+      "lemon juice",
+      19
+    ],
+    [
+      "carrot",
+      18
+    ],
+    [
+      "cayenne pepper",
+      17
+    ],
+    [
+      "baking soda",
+      16
+    ],
+    [
+      "honey",
+      15
+    ],
+    [
+      "rice",
+      15
+    ],
+    [
+      "vanilla extract",
+      15
+    ],
+    [
+      "cumin",
+      14
+    ],
+    [
+      "raisin",
+      14
+    ],
+    [
+      "apple",
+      13
+    ],
+    [
+      "bell pepper",
+      13
+    ],
+    [
+      "cream",
+      13
+    ],
+    [
+      "garlic powder",
+      13
+    ],
+    [
+      "oats",
+      12
+    ],
+    [
+      "nutmeg",
+      11
+    ],
+    [
+      "cucumber",
+      10
+    ],
+    [
+      "yogurt",
+      10
+    ],
+    [
+      "cider vinegar",
+      9
+    ],
+    [
+      "green onion",
+      9
+    ],
+    [
+      "parmesan cheese",
+      9
+    ],
+    [
+      "celery",
+      8
+    ],
+    [
+      "cornmeal",
+      8
+    ],
+    [
+      "ginger",
+      8
+    ],
+    [
+      "icing sugar",
+      8
+    ],
+    [
+      "coriander seed",
+      7
+    ],
+    [
+      "cream cheese",
+      7
+    ],
+    [
+      "egg white",
+      7
+    ],
+    [
+      "mayonnaise",
+      7
+    ],
+    [
+      "pasta",
+      7
+    ],
+    [
+      "soy sauce",
+      7
+    ],
+    [
+      "tomato ketchup",
+      7
+    ],
+    [
+      "bread",
+      6
+    ],
+    [
+      "buttermilk",
+      6
+    ],
+    [
+      "canned tomato",
+      6
+    ],
+    [
+      "clove",
+      6
+    ],
+    [
+      "coriander leaf",
+      6
+    ],
+    [
+      "dried rosemary",
+      6
+    ],
+    [
+      "dried thyme",
+      6
+    ],
+    [
+      "egg yolk",
+      6
+    ],
+    [
+      "ground beef",
+      6
+    ],
+    [
+      "mushroom",
+      6
+    ],
+    [
+      "onion powder",
+      6
+    ],
+    [
+      "parsley",
+      6
+    ],
+    [
+      "prepared mustard",
+      6
+    ],
+    [
+      "rosemary",
+      6
+    ],
+    [
+      "smoked paprika",
+      6
+    ],
+    [
+      "sour cream",
+      6
+    ],
+    [
+      "sweet potato",
+      6
+    ],
+    [
+      "turmeric",
+      6
+    ],
+    [
+      "walnut",
+      6
+    ],
+    [
+      "active dry yeast",
+      5
+    ],
+    [
+      "allspice",
+      5
+    ],
+    [
+      "banana",
+      5
+    ],
+    [
+      "basil",
+      5
+    ],
+    [
+      "bay leaf",
+      5
+    ],
+    [
+      "cabbage",
+      5
+    ],
+    [
+      "cashew",
+      5
+    ],
+    [
+      "chicken breast",
+      5
+    ],
+    [
+      "chili flake",
+      5
+    ],
+    [
+      "chili powder",
+      5
+    ],
+    [
+      "cornstarch",
+      5
+    ],
+    [
+      "lemon",
+      5
+    ],
+    [
+      "plantain",
+      5
+    ],
+    [
+      "sesame seed",
+      5
+    ],
+    [
+      "sweetened chocolate chip",
+      5
+    ],
+    [
+      "thyme",
+      5
+    ],
+    [
+      "worcestershire sauce",
+      5
+    ],
+    [
+      "almond",
+      4
+    ],
+    [
+      "beef round roast",
+      4
+    ],
+    [
+      "brandy",
+      4
+    ],
+    [
+      "canned chicken",
+      4
+    ],
+    [
+      "canola oil",
+      4
+    ],
+    [
+      "caster sugar",
+      4
+    ],
+    [
+      "chicken stock",
+      4
+    ],
+    [
+      "chickpea flour",
+      4
+    ],
+    [
+      "chili",
+      4
+    ],
+    [
+      "coconut milk",
+      4
+    ],
+    [
+      "cooked rice",
+      4
+    ],
+    [
+      "eggplant",
+      4
+    ],
+    [
+      "ghee",
+      4
+    ],
+    [
+      "golden syrup",
+      4
+    ],
+    [
+      "ham",
+      4
+    ],
+    [
+      "lamb",
+      4
+    ],
+    [
+      "lemon zest",
+      4
+    ],
+    [
+      "maple syrup",
+      4
+    ],
+    [
+      "molasses",
+      4
+    ],
+    [
+      "nonstick cooking spray",
+      4
+    ],
+    [
+      "pea",
+      4
+    ],
+    [
+      "peanut oil",
+      4
+    ],
+    [
+      "rum",
+      4
+    ],
+    [
+      "spinach",
+      4
+    ],
+    [
+      "tomato paste",
+      4
+    ],
+    [
+      "vegetable stock",
+      4
+    ],
+    [
+      "whole wheat flour",
+      4
+    ],
+    [
+      "balsamic vinegar",
+      3
+    ],
+    [
+      "canned corn",
+      3
+    ],
+    [
+      "canned pea",
+      3
+    ],
+    [
+      "cheddar cheese",
+      3
+    ],
+    [
+      "chipotle powder",
+      3
+    ],
+    [
+      "cocoa powder",
+      3
+    ],
+    [
+      "dark chocolate",
+      3
+    ],
+    [
+      "dill",
+      3
+    ],
+    [
+      "dried lemon peel",
+      3
+    ],
+    [
+      "dried oregano",
+      3
+    ],
+    [
+      "ground ginger",
+      3
+    ],
+    [
+      "hazelnut",
+      3
+    ],
+    [
+      "hot sauce",
+      3
+    ],
+    [
+      "lime juice",
+      3
+    ],
+    [
+      "margarine",
+      3
+    ],
+    [
+      "mint",
+      3
+    ],
+    [
+      "mozzarella cheese",
+      3
+    ],
+    [
+      "mustard powder",
+      3
+    ],
+    [
+      "oregano",
+      3
+    ],
+    [
+      "peach",
+      3
+    ],
+    [
+      "pineapple",
+      3
+    ],
+    [
+      "processed american cheese",
+      3
+    ],
+    [
+      "pumpkin",
+      3
+    ],
+    [
+      "red wine",
+      3
+    ],
+    [
+      "red wine vinegar",
+      3
+    ],
+    [
+      "ricotta cheese",
+      3
+    ],
+    [
+      "salmon",
+      3
+    ],
+    [
+      "sesame paste",
+      3
+    ],
+    [
+      "sunflower oil",
+      3
+    ],
+    [
+      "sweet corn",
+      3
+    ],
+    [
+      "tofu",
+      3
+    ],
+    [
+      "tomato juice",
+      3
+    ],
+    [
+      "vanilla essence",
+      3
+    ],
+    [
+      "white pepper",
+      3
+    ],
+    [
+      "white vinegar",
+      3
+    ],
+    [
+      "zucchini",
+      3
+    ],
+    [
+      "avocado",
+      2
+    ],
+    [
+      "bread crumbs",
+      2
+    ],
+    [
+      "broccoli",
+      2
+    ],
+    [
+      "canned green bean",
+      2
+    ],
+    [
+      "canned potato",
+      2
+    ],
+    [
+      "canned tomato sauce",
+      2
+    ],
+    [
+      "cardamom",
+      2
+    ],
+    [
+      "cauliflower",
+      2
+    ],
+    [
+      "chicken wingette",
+      2
+    ],
+    [
+      "chive",
+      2
+    ],
+    [
+      "cooked chicken",
+      2
+    ],
+    [
+      "cured olive",
+      2
+    ],
+    [
+      "curry powder",
+      2
+    ],
+    [
+      "date",
+      2
+    ],
+    [
+      "desiccated coconut",
+      2
+    ],
+    [
+      "dried basil",
+      2
+    ],
+    [
+      "dried chickpea",
+      2
+    ],
+    [
+      "fresh yeast",
+      2
+    ],
+    [
+      "instant yeast",
+      2
+    ],
+    [
+      "lentil",
+      2
+    ],
+    [
+      "lime",
+      2
+    ],
+    [
+      "malt vinegar",
+      2
+    ],
+    [
+      "mustard seed",
+      2
+    ],
+    [
+      "orange",
+      2
+    ],
+    [
+      "peanut butter",
+      2
+    ],
+    [
+      "pistachio",
+      2
+    ],
+    [
+      "puff pastry",
+      2
+    ],
+    [
+      "raspberry",
+      2
+    ],
+    [
+      "rice vinegar",
+      2
+    ],
+    [
+      "semolina",
+      2
+    ],
+    [
+      "sesame oil",
+      2
+    ],
+    [
+      "shallot",
+      2
+    ],
+    [
+      "smoked salmon",
+      2
+    ],
+    [
+      "turnip",
+      2
+    ],
+    [
+      "wheat bran",
+      2
+    ],
+    [
+      "winter squash",
+      2
+    ],
+    [
+      "almond extract",
+      1
+    ],
+    [
+      "almond meal",
+      1
+    ],
+    [
+      "anise seed",
+      1
+    ],
+    [
+      "apple cider",
+      1
+    ],
+    [
+      "apple juice",
+      1
+    ],
+    [
+      "bacon",
+      1
+    ],
+    [
+      "beef stock",
+      1
+    ],
+    [
+      "blackberry",
+      1
+    ],
+    [
+      "bok choy",
+      1
+    ],
+    [
+      "bourbon",
+      1
+    ],
+    [
+      "bread flour",
+      1
+    ],
+    [
+      "bulgur",
+      1
+    ],
+    [
+      "canned apricot",
+      1
+    ],
+    [
+      "canned beef",
+      1
+    ],
+    [
+      "canned carrot",
+      1
+    ],
+    [
+      "canned chickpea",
+      1
+    ],
+    [
+      "canned hominy",
+      1
+    ],
+    [
+      "canned kidney bean",
+      1
+    ],
+    [
+      "canned pumpkin",
+      1
+    ],
+    [
+      "canned sweet potato",
+      1
+    ],
+    [
+      "canned tuna",
+      1
+    ],
+    [
+      "caper",
+      1
+    ],
+    [
+      "caraway seed",
+      1
+    ],
+    [
+      "champagne vinegar",
+      1
+    ],
+    [
+      "chicken drumstick",
+      1
+    ],
+    [
+      "coffee liqueur",
+      1
+    ],
+    [
+      "cooked pasta",
+      1
+    ],
+    [
+      "couscous",
+      1
+    ],
+    [
+      "cream style canned corn",
+      1
+    ],
+    [
+      "culinary vinegar",
+      1
+    ],
+    [
+      "cumin seed",
+      1
+    ],
+    [
+      "currant",
+      1
+    ],
+    [
+      "curry leaf",
+      1
+    ],
+    [
+      "dehydrated potato",
+      1
+    ],
+    [
+      "dried apricot",
+      1
+    ],
+    [
+      "dried black-eyed pea",
+      1
+    ],
+    [
+      "dried cranberry",
+      1
+    ],
+    [
+      "dried minced onion",
+      1
+    ],
+    [
+      "dried mint",
+      1
+    ],
+    [
+      "dried sage",
+      1
+    ],
+    [
+      "dry split pea",
+      1
+    ],
+    [
+      "duck",
+      1
+    ],
+    [
+      "edamame",
+      1
+    ],
+    [
+      "flour tortilla",
+      1
+    ],
+    [
+      "fresh coconut flesh",
+      1
+    ],
+    [
+      "frozen corn",
+      1
+    ],
+    [
+      "garlic salt",
+      1
+    ],
+    [
+      "glutinous rice",
+      1
+    ],
+    [
+      "green bean",
+      1
+    ],
+    [
+      "ground pork",
+      1
+    ],
+    [
+      "half-and-half",
+      1
+    ],
+    [
+      "instant coffee",
+      1
+    ],
+    [
+      "italian seasoning",
+      1
+    ],
+    [
+      "lard",
+      1
+    ],
+    [
+      "lemon pepper",
+      1
+    ],
+    [
+      "light buttery spread",
+      1
+    ],
+    [
+      "mascarpone",
+      1
+    ],
+    [
+      "milk powder",
+      1
+    ],
+    [
+      "mixed spice",
+      1
+    ],
+    [
+      "onion salt",
+      1
+    ],
+    [
+      "orange blossom water",
+      1
+    ],
+    [
+      "orange juice",
+      1
+    ],
+    [
+      "orange zest",
+      1
+    ],
+    [
+      "papaya",
+      1
+    ],
+    [
+      "peanut",
+      1
+    ],
+    [
+      "pear",
+      1
+    ],
+    [
+      "pecan",
+      1
+    ],
+    [
+      "peppermint extract",
+      1
+    ],
+    [
+      "pickled cucumber",
+      1
+    ],
+    [
+      "red kidney bean",
+      1
+    ],
+    [
+      "rice cereal",
+      1
+    ],
+    [
+      "rice flour",
+      1
+    ],
+    [
+      "rose water",
+      1
+    ],
+    [
+      "saffron",
+      1
+    ],
+    [
+      "shrimp",
+      1
+    ],
+    [
+      "silken tofu",
+      1
+    ],
+    [
+      "skinless chicken",
+      1
+    ],
+    [
+      "sourdough starter",
+      1
+    ],
+    [
+      "soy milk",
+      1
+    ],
+    [
+      "strawberry",
+      1
+    ],
+    [
+      "sweetened condensed milk",
+      1
+    ],
+    [
+      "tangerine",
+      1
+    ],
+    [
+      "tuna",
+      1
+    ],
+    [
+      "vanilla bean",
+      1
+    ],
+    [
+      "vegetable shortening",
+      1
+    ],
+    [
+      "wheat germ",
+      1
+    ],
+    [
+      "whiskey",
+      1
+    ],
+    [
+      "white fish fillet",
+      1
+    ],
+    [
+      "white wine vinegar",
+      1
+    ],
+    [
+      "whole grain bread",
+      1
+    ],
+    [
+      "yeast",
+      1
+    ]
+  ],
+  "cases": [
+    {
+      "id": "core-empty-None-none",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": null,
+      "available_ingredients": [],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-None-vegetarian",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": null,
+      "available_ingredients": [],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-None-combined",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": null,
+      "available_ingredients": [],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-0-none",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 0,
+      "available_ingredients": [],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-0-vegetarian",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 0,
+      "available_ingredients": [],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-0-combined",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 0,
+      "available_ingredients": [],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-50-none",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 50,
+      "available_ingredients": [],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-50-vegetarian",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 50,
+      "available_ingredients": [],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-50-combined",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 50,
+      "available_ingredients": [],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-100-none",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 100,
+      "available_ingredients": [],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-100-vegetarian",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 100,
+      "available_ingredients": [],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-100-combined",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 100,
+      "available_ingredients": [],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-300-none",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 300,
+      "available_ingredients": [],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-300-vegetarian",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 300,
+      "available_ingredients": [],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-300-combined",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 300,
+      "available_ingredients": [],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-1000-none",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 1000,
+      "available_ingredients": [],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-1000-vegetarian",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 1000,
+      "available_ingredients": [],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-empty-1000-combined",
+      "group": "core",
+      "pantry_level": "empty",
+      "budget": 1000,
+      "available_ingredients": [],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-None-none",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": null,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-None-vegetarian",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": null,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-None-combined",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": null,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-0-none",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 0,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-0-vegetarian",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 0,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-0-combined",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 0,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-50-none",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 50,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-50-vegetarian",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 50,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-50-combined",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 50,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-100-none",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 100,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-100-vegetarian",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 100,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-100-combined",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 100,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-300-none",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 300,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-300-vegetarian",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 300,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-300-combined",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 300,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-1000-none",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 1000,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-1000-vegetarian",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 1000,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-proposal-1000-combined",
+      "group": "core",
+      "pantry_level": "proposal",
+      "budget": 1000,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-None-none",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": null,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-None-vegetarian",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": null,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-None-combined",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": null,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-0-none",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 0,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-0-vegetarian",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 0,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-0-combined",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 0,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-50-none",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 50,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-50-vegetarian",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 50,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-50-combined",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 50,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-100-none",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 100,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-100-vegetarian",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 100,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-100-combined",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 100,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-300-none",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 300,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-300-vegetarian",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 300,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-300-combined",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 300,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-1000-none",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 1000,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-1000-vegetarian",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 1000,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-staples-1000-combined",
+      "group": "core",
+      "pantry_level": "staples",
+      "budget": 1000,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-None-none",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": null,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-None-vegetarian",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": null,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-None-combined",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": null,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-0-none",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 0,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-0-vegetarian",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 0,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-0-combined",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 0,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-50-none",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 50,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-50-vegetarian",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 50,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-50-combined",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 50,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-100-none",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 100,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-100-vegetarian",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 100,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-100-combined",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 100,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-300-none",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 300,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-300-vegetarian",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 300,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-300-combined",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 300,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-1000-none",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 1000,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-1000-vegetarian",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 1000,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "vegetarian"
+      ],
+      "excluded_ingredients": [],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "core-common32-1000-combined",
+      "group": "core",
+      "pantry_level": "common32",
+      "budget": 1000,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "restrictions": [
+        "seafood",
+        "dairy"
+      ],
+      "excluded_ingredients": [
+        "garlic"
+      ],
+      "recipe_scope": "meals",
+      "cook_now": false
+    },
+    {
+      "id": "cook-empty-None",
+      "group": "cook",
+      "pantry_level": "empty",
+      "budget": null,
+      "available_ingredients": [],
+      "cook_now": true
+    },
+    {
+      "id": "cook-empty-0",
+      "group": "cook",
+      "pantry_level": "empty",
+      "budget": 0,
+      "available_ingredients": [],
+      "cook_now": true
+    },
+    {
+      "id": "cook-empty-50",
+      "group": "cook",
+      "pantry_level": "empty",
+      "budget": 50,
+      "available_ingredients": [],
+      "cook_now": true
+    },
+    {
+      "id": "cook-empty-100",
+      "group": "cook",
+      "pantry_level": "empty",
+      "budget": 100,
+      "available_ingredients": [],
+      "cook_now": true
+    },
+    {
+      "id": "cook-empty-300",
+      "group": "cook",
+      "pantry_level": "empty",
+      "budget": 300,
+      "available_ingredients": [],
+      "cook_now": true
+    },
+    {
+      "id": "cook-empty-1000",
+      "group": "cook",
+      "pantry_level": "empty",
+      "budget": 1000,
+      "available_ingredients": [],
+      "cook_now": true
+    },
+    {
+      "id": "cook-proposal-None",
+      "group": "cook",
+      "pantry_level": "proposal",
+      "budget": null,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-proposal-0",
+      "group": "cook",
+      "pantry_level": "proposal",
+      "budget": 0,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-proposal-50",
+      "group": "cook",
+      "pantry_level": "proposal",
+      "budget": 50,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-proposal-100",
+      "group": "cook",
+      "pantry_level": "proposal",
+      "budget": 100,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-proposal-300",
+      "group": "cook",
+      "pantry_level": "proposal",
+      "budget": 300,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-proposal-1000",
+      "group": "cook",
+      "pantry_level": "proposal",
+      "budget": 1000,
+      "available_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-staples-None",
+      "group": "cook",
+      "pantry_level": "staples",
+      "budget": null,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-staples-0",
+      "group": "cook",
+      "pantry_level": "staples",
+      "budget": 0,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-staples-50",
+      "group": "cook",
+      "pantry_level": "staples",
+      "budget": 50,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-staples-100",
+      "group": "cook",
+      "pantry_level": "staples",
+      "budget": 100,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-staples-300",
+      "group": "cook",
+      "pantry_level": "staples",
+      "budget": 300,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-staples-1000",
+      "group": "cook",
+      "pantry_level": "staples",
+      "budget": 1000,
+      "available_ingredients": [
+        "water",
+        "salt",
+        "black pepper",
+        "cooking oil",
+        "plain flour",
+        "sugar",
+        "egg",
+        "milk",
+        "onion",
+        "garlic",
+        "rice",
+        "soy sauce"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-common32-None",
+      "group": "cook",
+      "pantry_level": "common32",
+      "budget": null,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-common32-0",
+      "group": "cook",
+      "pantry_level": "common32",
+      "budget": 0,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-common32-50",
+      "group": "cook",
+      "pantry_level": "common32",
+      "budget": 50,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-common32-100",
+      "group": "cook",
+      "pantry_level": "common32",
+      "budget": 100,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-common32-300",
+      "group": "cook",
+      "pantry_level": "common32",
+      "budget": 300,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "cook-common32-1000",
+      "group": "cook",
+      "pantry_level": "common32",
+      "budget": 1000,
+      "available_ingredients": [
+        "salt",
+        "water",
+        "sugar",
+        "cooking oil",
+        "black pepper",
+        "butter",
+        "egg",
+        "plain flour",
+        "onion",
+        "olive oil",
+        "garlic",
+        "milk",
+        "baking powder",
+        "brown sugar",
+        "cinnamon",
+        "piper pepper",
+        "potato",
+        "tomato",
+        "paprika",
+        "lemon juice",
+        "carrot",
+        "cayenne pepper",
+        "baking soda",
+        "honey",
+        "rice",
+        "vanilla extract",
+        "cumin",
+        "raisin",
+        "apple",
+        "bell pepper",
+        "cream",
+        "garlic powder"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "target-complete-casserole",
+      "group": "target",
+      "pantry_level": "target",
+      "budget": null,
+      "available_ingredients": [
+        "canned green bean",
+        "canned tomato",
+        "cooking oil",
+        "onion",
+        "rice",
+        "water"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "target-missing-water",
+      "group": "target",
+      "pantry_level": "target",
+      "budget": null,
+      "available_ingredients": [
+        "canned green bean",
+        "canned tomato",
+        "cooking oil",
+        "onion",
+        "rice"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "target-fresh-is-not-canned",
+      "group": "target",
+      "pantry_level": "target",
+      "budget": null,
+      "available_ingredients": [
+        "canned green bean",
+        "tomato",
+        "cooking oil",
+        "onion",
+        "rice",
+        "water"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "target-unknown-identity",
+      "group": "target",
+      "pantry_level": "target",
+      "budget": null,
+      "available_ingredients": [
+        "unknown test ingredient"
+      ],
+      "cook_now": true
+    },
+    {
+      "id": "target-components-explicit",
+      "group": "target",
+      "pantry_level": "target",
+      "budget": null,
+      "recipe_scope": "component"
+    },
+    {
+      "id": "target-all-explicit",
+      "group": "target",
+      "pantry_level": "target",
+      "budget": null,
+      "recipe_scope": "all"
+    },
+    {
+      "id": "target-dessert-restricted",
+      "group": "target",
+      "pantry_level": "target",
+      "budget": null,
+      "recipe_scope": "dessert",
+      "restrictions": [
+        "egg",
+        "dairy"
+      ]
+    },
+    {
+      "id": "target-complete-but-excluded",
+      "group": "target",
+      "pantry_level": "target",
+      "budget": null,
+      "available_ingredients": [
+        "canned green bean",
+        "canned tomato",
+        "cooking oil",
+        "onion",
+        "rice",
+        "water"
+      ],
+      "excluded_ingredients": [
+        "canned tomato"
+      ],
+      "cook_now": true
+    }
+  ]
+}

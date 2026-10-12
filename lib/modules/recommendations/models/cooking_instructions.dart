@@ -10,7 +10,7 @@ class InstructionBlock {
 }
 
 final _numbered = RegExp(
-  r'^(?:Step\s+)?(\d{1,3})[.):]\s+(.+)$',
+  r'^(?:Step\s+)?(\d{1,3})(?:[.):]|(?=\s+[A-Z]))\s+(.+)$',
   caseSensitive: false,
 );
 final _bullet = RegExp(r'^[-*•]\s+(.+)$');
@@ -31,13 +31,15 @@ bool _isHeading(String text) =>
     _plainHeadings.contains(text.toLowerCase()) ||
     (text.length <= 80 && text.endsWith(':') && !text.contains('://'));
 final _notice = RegExp(
-  r'^(?:(?:Source warnings?|Warnings?|Caution|Notes?|Timing|Category|Main recipe|Ingredients|Source|Credits?|Attribution)\s*:|Ingredient composition varies;|Copyright\s|©)',
+  r'^(?:(?:Source warnings?|Warnings?|Caution|Notes?|Tips?|Timing|Category|Main recipe|Ingredients|Source|Credits?|Attribution)\s*:|Ingredient composition varies;|Copyright\s|©)',
   caseSensitive: false,
 );
 final _source = RegExp(
-  r'^(?:Adapted from Wikibooks contributors:|Source:.*https?://|License:|Source publication:|Changes:)',
+  r'^(?:Adapted from Wikibooks contributors:|Source:|License:|Source publication:|Changes:|Credits?:|Attribution:|Copyright\s|©)',
   caseSensitive: false,
 );
+const _actions =
+    r'(?:Add|Arrange|Bake|Beat|Blend|Boil|Bring|Chill|Chop|Combine|Cook|Cool|Cover|Cut|Drain|Fold|Fry|Heat|Knead|Let|Mix|Peel|Place|Pour|Preheat|Reduce|Refrigerate|Remove|Rinse|Roast|Season|Serve|Simmer|Slice|Spread|Sprinkle|Stir|Transfer|Turn|Whisk)';
 
 List<InstructionBlock> formatCookingInstructions(String instructions) {
   final lines = instructions
@@ -70,6 +72,12 @@ List<InstructionBlock> formatCookingInstructions(String instructions) {
       continue;
     }
     final indented = line.length - line.trimLeft().length > baseIndent;
+    if (_plainHeadings.contains(
+      text.toLowerCase().replaceFirst(RegExp(r':$'), ''),
+    )) {
+      sourceFooter = false;
+      noticeContinuation = false;
+    }
     final numbered = _numbered.firstMatch(text);
     final bullet = _bullet.firstMatch(text);
     if (_source.hasMatch(text)) {
@@ -78,11 +86,14 @@ List<InstructionBlock> formatCookingInstructions(String instructions) {
     } else if (_notice.hasMatch(text)) {
       blocks.add(InstructionBlock(InstructionKind.note, text));
       noticeContinuation = RegExp(
-        r'^(?:Source warnings?|Warnings?|Caution|Notes?|Timing)\s*:',
+        r'^(?:Source warnings?|Warnings?|Caution|Notes?|Tips?|Timing)\s*:',
         caseSensitive: false,
       ).hasMatch(text);
+      if (noticeContinuation) sourceFooter = false;
       // A bare Notes/Ingredients heading applies to its following lines.
       if (text.endsWith(':')) sectionIsNotes = true;
+    } else if (bullet != null && noticeContinuation) {
+      blocks.add(InstructionBlock(InstructionKind.note, bullet.group(1)!));
     } else if (sourceFooter) {
       blocks.add(InstructionBlock(InstructionKind.source, text));
     } else if (_isHeading(text)) {
@@ -149,12 +160,23 @@ List<InstructionBlock> formatCookingInstructions(String instructions) {
     }
     separated = false;
   }
-  // One unmarked source paragraph has no reliable internal step boundaries.
+  // Split only an unmarked paragraph with clear imperative action boundaries.
+  // Keep clauses, qualifications, abbreviations and decimals within their action.
   if (blocks.where((b) => b.kind == InstructionKind.step).length == 1 &&
       !hasNumbers &&
       !lines.any((line) => _bullet.hasMatch(line.trim()))) {
     final i = blocks.indexWhere((b) => b.kind == InstructionKind.step);
-    blocks[i] = InstructionBlock(InstructionKind.paragraph, blocks[i].text);
+    final text = blocks[i].text;
+    final boundaries = RegExp('(?<=[.!?])\\s+(?=$_actions\\b)');
+    final parts = text.split(boundaries);
+    if (parts.length > 1 && RegExp('^$_actions\\b').hasMatch(text)) {
+      blocks.replaceRange(i, i + 1, [
+        for (var n = 0; n < parts.length; n++)
+          InstructionBlock(InstructionKind.step, parts[n], number: n + 1),
+      ]);
+    } else {
+      blocks[i] = InstructionBlock(InstructionKind.paragraph, text);
+    }
   }
   return List.unmodifiable(blocks);
 }

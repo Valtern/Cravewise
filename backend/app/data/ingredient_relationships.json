@@ -1,0 +1,11 @@
+{
+  "policy": "advisory-culinary-forms-v1",
+  "reviewed_on": "2026-10-12",
+  "semantics": "Related forms only. Preparation, composition and amounts differ. Never satisfy exact pantry requirements or change prices, quantities or restriction checks.",
+  "groups": [
+    {"members": ["tomato", "canned tomato", "tomato paste"], "source": "https://extension.psu.edu/lets-preserve-tomatoes", "basis": "Tomatoes can be preserved whole or processed into concentrated products; forms have different uses. No substitution ratio admitted."},
+    {"members": ["garlic", "garlic powder"], "source": "https://extension.usu.edu/nutrition/research/garlic", "basis": "Drying garlic produces powder. Garlic salt is excluded because it adds salt."},
+    {"members": ["basil", "dried basil"], "source": "https://reallifegoodfood.umn.edu/vegetables/herbs", "basis": "Fresh and dried herb forms differ in strength and cooking use. No automatic conversion."},
+    {"members": ["thyme", "dried thyme"], "source": "https://reallifegoodfood.umn.edu/vegetables/herbs", "basis": "Fresh and dried herb forms differ in strength and cooking use. No automatic conversion."}
+  ]
+}

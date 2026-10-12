@@ -15,10 +15,14 @@ class PantryService {
       final data = response.data;
       if (data is List) {
         return data
-            .map((item) => PantryIngredient.fromJson(item as Map<String, dynamic>))
+            .map(
+              (item) => PantryIngredient.fromJson(item as Map<String, dynamic>),
+            )
             .toList(growable: false);
       }
-      throw const ApiException.unknown('Unexpected ingredient catalog format received.');
+      throw const ApiException.unknown(
+        'Unexpected ingredient catalog format received.',
+      );
     } on DioException catch (e) {
       throw ApiException.fromDioException(e);
     }

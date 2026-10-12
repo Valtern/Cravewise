@@ -78,10 +78,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byKey(const ValueKey<int?>(0)), findsOneWidget);
-        expect(
-          find.text('pantry only (zero additional spend)'),
-          findsOneWidget,
-        );
+        expect(find.text('Zero estimated additional spending'), findsOneWidget);
 
         // Tap 'Vegetarian' restriction chip
         await tester.tap(find.byType(DropdownButtonFormField<String>));

@@ -2,10 +2,12 @@ class PantryIngredient {
   const PantryIngredient({
     required this.id,
     required this.name,
+    this.relatedForms = const [],
   });
 
   final int id;
   final String name;
+  final List<String> relatedForms;
 
   /// Returns a clean capitalized label for UI presentation without altering
   /// the canonical lowercase backend identifier.
@@ -19,6 +21,9 @@ class PantryIngredient {
     return PantryIngredient(
       id: json['id'] as int,
       name: (json['name'] as String).trim(),
+      relatedForms: List<String>.unmodifiable(
+        (json['related_forms'] as List? ?? const []).whereType<String>(),
+      ),
     );
   }
 

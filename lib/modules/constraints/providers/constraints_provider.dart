@@ -47,6 +47,7 @@ class ConstraintsController extends StateNotifier<MealConstraints> {
   }
 
   void setNoLimit() => state = state.copyWith(noLimit: true);
+  void setCookNow(bool enabled) => state = state.copyWith(cookNow: enabled);
   void setRecipeScope(String scope) =>
       state = state.copyWith(recipeScope: scope);
 
