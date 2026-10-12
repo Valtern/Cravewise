@@ -6,7 +6,9 @@ vectors. See [the runtime contract](../docs/semantic-cravings.md),
 [research results](../docs/research/phase2-results.md) and
 [offline reproduction](research/phase2/README.md). The existing
 [recipe quality and security audit](../docs/recipe-quality-and-security.md)
-documents the 307-record catalog, 95 default meals and source policy.
+documents the earlier 307-record catalog, 95 default meals and source policy.
+The [catalog expansion](../docs/research/catalog-expansion.md) adds 395 reviewed
+recipes, reaching 698 browseable recipes and 335 default meals.
 
 The backend is a small FastAPI modular monolith with a deterministic Phase 1 recommendation engine, canonical ingredient catalog and lightweight public API safeguards. The Flutter app calls this API through Dio with Riverpod session state.
 
@@ -28,9 +30,9 @@ The API uses synchronous FastAPI handlers and SQLAlchemy sessions. `GET /health`
 
 ## Frontend integration contract
 
-Public development base URL: **`https://cravewise-api-development.up.railway.app`**. Health, OpenAPI, ingredient and recipe catalogs, and stateless recommendations remain public. Interactive docs are disabled by default. Account read/update requires a customer session. The reviewed development catalog has 307 active imports and 100 inactive synthetic fixtures; default Meals selects 95 main/breakfast records. The quality audit preserves the earlier source history.
+Public development base URL: **`https://cravewise-api-development.up.railway.app`**. Health, OpenAPI, ingredient and recipe catalogs, and stateless recommendations remain public. Interactive docs are disabled by default. Account read/update requires a customer session. After expansion activation, the reviewed development catalog has 702 active imports and 100 inactive synthetic fixtures; four incomplete records remain withheld, leaving 698 browseable records and 335 main/breakfast meals. The quality audit preserves the earlier source history.
 
-`GET /api/v1/ingredients` returns the complete database-backed canonical vocabulary: currently **307** objects containing only `id` and `name`, sorted by normalized name then ID. A real excerpt (first two records) is:
+`GET /api/v1/ingredients` returns the complete database-backed canonical vocabulary: **708** objects after expansion activation containing only `id` and `name`, sorted by normalized name then ID. A real excerpt (first two records) is:
 
 ```json
 [
@@ -214,7 +216,7 @@ Configure these in Railway service settings:
 - Variables: `DATABASE_URL` contains the direct TLS connection to Neon's `development` branch; `CORS_ORIGINS` is `http://localhost:3000,http://127.0.0.1:3000`. Keep credentials only in Railway variables or the ignored local `.env`.
 - Uvicorn binds to `0.0.0.0` using Railway's automatic `PORT` variable (default 8000 locally), with `--no-proxy-headers` so arbitrary forwarded headers cannot rewrite its socket peer.
 
-Use service settings to reproduce this configuration. Public health returns `200 {"status":"ok"}`; the canonical catalog contains 307 ingredients. Interactive `/docs` is disabled by default and `/openapi.json` remains available for release contract checks. The Neon production branch is unused.
+Use service settings to reproduce this configuration. Public health returns `200 {"status":"ok"}`; the expanded canonical catalog contains 708 ingredients. Interactive `/docs` is disabled by default and `/openapi.json` remains available for release contract checks. The Neon production branch is unused.
 
 On 30 September 2026, Railway pre-deploy failed because development had already been upgraded to `0002_customer_auth` while the revision was still uncommitted. Publishing the tested migration through `experimental` PR #4 restored deployment after PR/main CI passed. Live register/login/name-update/refresh/logout and recommendation checks passed. Keep every applied revision in the deployed repository; do not fix this mismatch by stamping backward or resetting data.
 

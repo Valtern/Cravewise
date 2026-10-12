@@ -1,0 +1,4425 @@
+[
+  {
+    "name": "agave syrup",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "ancho chili powder",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "anchovy paste",
+    "review_note": "Anchovy-containing prepared paste; seafood definite, other additives/brand composition unspecified.",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "gluten",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "andouille sausage",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "appenzeller cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "egg"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "apple sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "apricot jam",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "arborio rice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "arugula",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "asian hot chili sauce",
+    "review_note": "Source explicitly names a prepared Asian hot chili sauce; composition varies and no brand is given. Preserve as a distinct shop-ready sauce with conservative restriction uncertainty.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "asparagus",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "baguette bread",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "bakers ammonia",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "bechamel sauce",
+    "tags": [
+      "contains-dairy",
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "beef bouillon base",
+    "tags": [
+      "contains-beef"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "beef chuck",
+    "tags": [
+      "contains-beef"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "beef flank steak",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-beef"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "beef gravy granules",
+    "tags": [
+      "contains-beef"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "beef liver",
+    "tags": [
+      "contains-beef"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "beef tenderloin",
+    "tags": [
+      "contains-beef"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "beef top sirloin steak",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-beef"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "beer",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "black cardamom",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "black ceylon tea",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "black peppercorn",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "blue cheese",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "blueberry",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "bolognese sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "boursin garlic and fine herbs cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "brown and wild rice blend",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "brown beer",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "brown lentil",
+    "review_note": "Source brown lentils retained as uncooked dry legume; distinct from cooked or canned lentils and red split lentils.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "brown rice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "buckwheat grain",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "butternut squash",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "cachaca",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "caesar dressing",
+    "review_note": "Explicit source-named light Caesar dressing; unknown composition may contain egg, dairy, fish, soy or gluten and no vegetarian or allergen-free claim is made.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "campbells tomato soup",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "canned artichoke heart",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned baked beans",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "canned black bean",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned black olive",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned black-eyed pea",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned cannellini bean",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned clam",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned fat-free refried bean",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "canned great northern bean",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned green chili",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned mango",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned mushroom",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned navy bean",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned pimiento",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned pineapple",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "canned pinto bean",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned salmon",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned salsa",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "canned vegetarian baked beans",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "canned water chestnut",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "canned wax bean",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "celeriac",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "celery leaf",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "celery salt",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "celery seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "cherry tomato",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "chicken bouillon base",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "chicken bouillon cube",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "chicken liver",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "chicken tenderloin",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "chili garlic sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "chili sauce",
+    "review_note": "Source generic prepared chili sauce, distinct from explicitly Asian hot chili sauce and thin hot sauce. Unknown brand/recipe composition retained as restriction uncertainty.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "chili-lime seasoning blend",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "chinese egg noodle",
+    "tags": [
+      "contains-egg",
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "chinese five spice",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "chipolata sausage",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "chipotle pepper in adobo sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "chocolate powder",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "chorizo sausage",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "ciabatta bread",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cinnamon stick",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "citric acid",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "coconut flour",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "coconut oil",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "cod fillet",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "cognac",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "collard green",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "condensed cream of mushroom soup",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "condensed milk (sweetening unspecified)",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "cooked broccoli",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "cooked brown rice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "cooked chickpea",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "cooked deli chicken",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cooked fajita chicken strips",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cooked pulled pork",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cooked turkey",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cooked turkey bacon",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cooked udon noodles",
+    "review_note": "Use first udon option, preserving explicit soba/angel-hair alternatives. Already-cooked noodles are distinct from dry wheat noodles; no cooked-to-dry yield conversion.",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cooked wheat noodles",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "corn oil",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "corn tortilla chip",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cornflake cereal",
+    "review_note": "Source-named cornflake cereal coating; no ingredient label establishes malt/wheat presence or gluten absence, so gluten remains uncertain rather than asserted. Distinct from plain cornmeal.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cotija cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "egg"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cottage cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "egg",
+      "gluten",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cranberry",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "cream of chicken soup",
+    "tags": [
+      "contains-chicken",
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "creme fraiche",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "crushed tomato (packing unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "cured turkey bacon",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "dark chocolate chip",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "dashi stock",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "deli turkey breast",
+    "review_note": "Source-named ready-to-eat deli turkey; distinct from raw turkey breast. Poultry is not vegetarian and no turkey restriction tag exists; unknown seasonings/additives retain conservative restriction uncertainty.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "diced tomato (packing unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dijon mustard",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "dried brown lentil",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried cherry",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried chive",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried coriander (unspecified part)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried dill",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried marjoram",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried new mexican chili pepper",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried onion",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried parsley",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried pink bean",
+    "review_note": "Dried pink beans retained as source-specific dry form, not canned kidney beans or another legume. Source soaking, draining and cooking instructions preserved.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried porcini mushroom",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dried tarragon",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "dry adobo seasoning",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "dry sherry",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "dry yeast (type unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "edam cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "egg"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "egg noodles",
+    "tags": [
+      "contains-egg",
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "egg substitute",
+    "review_note": "Source liquid egg substitute is distinct from egg white; no ingredient label establishes egg presence or absence, so egg remains uncertain and no egg-free claim is made.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "gluten",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "emmental cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "english sausage",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "evaporated milk",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "extra firm tofu",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "fat-free half-and-half",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "fat-free italian salad dressing",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "fennel bulb",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "fennel seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "fermented black soybean",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "feta cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "egg"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "firm tofu",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "fish stock",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "flaxseed meal",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "franks redhot pepper sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "frozen blueberry",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen broccoli",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen carrot",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen diced potato",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen edamame",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen green bean",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen lima bean",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen mango",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen okra",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen orange juice concentrate",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "frozen pea",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen pea and carrot blend",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen pureed butternut squash",
+    "review_note": "Source primary frozen pureed winter/butternut squash; distinct from fresh squash and frozen diced alternatives. No raw-to-puree conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen riced cauliflower",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen spinach",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen stir-fry vegetables",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen strawberry",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen tilapia",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen unsweetened green apple",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "frozen whole egg",
+    "tags": [
+      "contains-egg"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "fruit jam",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "garam masala",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "garlic paste",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "garlic-infused olive oil",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "gingerbread",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "gochujang paste",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "gouda cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "granulated garlic",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "grape tomato",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "greek yogurt",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "green cardamom",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "green lentil",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "ground lamb",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "ground red chili pepper",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "ground turkey",
+    "review_note": "Raw ground turkey is poultry and is not vegetarian. The application has no turkey restriction tag; do not falsely label it contains-chicken or infer vegetarian status from absent supported animal tags.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "gruyere cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "guanciale",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "hard-boiled egg",
+    "tags": [
+      "contains-egg"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "name": "heinz chili sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "hemp heart",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "herbes de provence",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "hoisin sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "ice cream (flavor unspecified)",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "iceberg lettuce",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "instant brown rice",
+    "review_note": "Uncooked instant brown rice is distinct from dry conventional brown rice and cooked brown rice; no cooking-yield conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "instant polenta",
+    "review_note": "Source explicitly names fine yellow instant whole-grain cornmeal (polenta); distinct from regular cornmeal and prepared polenta.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "instant white rice",
+    "review_note": "Uncooked instant white rice retained distinctly from conventional dry rice and cooked rice; no cooking-yield inference.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "italian style pork sausage",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "jalapeno pepper",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "jarred dried tomato",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "jarred pimiento",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "jarred roasted red pepper",
+    "review_note": "Prepared roasted pepper from jar is explicitly primary; distinct from raw bell pepper and no roasting yield inferred. Unknown packing ingredients retained as conservative uncertainty.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "gluten",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "jerk seasoning",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "juniper berry",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "kaffir lime leaf",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "kale",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "kasha",
+    "review_note": "Source description explicitly identifies kasha as buckwheat. Retain this distinct whole-grain identity rather than map to wheat/couscous; no gluten presence or raw/cooked conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "kefir",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "kiwifruit",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "lamb shoulder",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "lemongrass",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "lime zest",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "liquid egg white",
+    "tags": [
+      "contains-egg"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "liquid smoke",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "lobster",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "long grain brown rice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "low-moisture mozzarella cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "macadamia nut",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "mace",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "marjoram",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "massaman curry paste",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "matcha powder",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "meatless spaghetti sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "mexican cheese blend",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "mild curry paste",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "mini whole wheat roll",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "mirin",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "miso paste",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "mixed cooked vegetables",
+    "review_note": "Complete assorted cooked vegetable collection retained as a cooked form; no raw-to-cooked conversion or selection of only one named example.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "mixed fresh herbs",
+    "review_note": "Complete fresh-herb collection retained; source says 2 tablespoons each of herbs such as parsley and chives. No single-herb default or invented aggregate quantity.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "mixed lettuce greens",
+    "review_note": "Source salad mix is retained as complete leafy collection; favorite lettuce is an explicit alternative, not selected default.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "mixed raw vegetables",
+    "review_note": "The complete assorted raw vegetable collection is retained; examples introduced with such as are not treated as interchangeable single-vegetable substitutions.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "monkfish",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "moroccan spice blend",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "mushroom stock",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "mustard oil",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "mutton",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "no-boil whole wheat lasagna sheet",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "oat flour",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "old bay seasoning",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "orange jam",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "oven-ready lasagna noodle",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "oyster sauce",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "pancetta",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "paneer",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "egg"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "panko bread crumbs",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "parboiled enriched rice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "parboiled long grain brown rice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "parmesan-romano cheese blend",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "parsnip",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "passionfruit",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "pearl onion",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "pecorino cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "pecorino romano cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "egg"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "pepper jack cheese",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "pesto sauce",
+    "review_note": "Source explicitly names shop-ready pesto sauce without a book-specific recipe dependency. Typical cheese/nuts and variable composition prevent dairy-free/vegan and other restriction-free claims; no particular brand composition asserted.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "phyllo dough",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "peanut",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "pine nut",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "pineapple juice",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "pizza dough",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "pizza sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "plain greek yogurt",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "polenta corn flour",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "popcorn kernel",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "poppy seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "pork belly",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "pork chop",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "pork sirloin roast",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "pork tenderloin",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "porridge rice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "portobello mushroom",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "potato starch",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "poultry seasoning",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "prepared cornbread",
+    "review_note": "Source explicitly permits prepared cornbread, with book recipe only a parenthetical suggestion. Ready-prepared cornbread is distinct from dry cornmeal; unknown formula leaves gluten, dairy, egg, soy and peanut uncertain rather than asserting a particular brand composition.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "prepared horseradish",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "prepared pasta sauce",
+    "review_note": "Source explicitly names a shop-ready jar of no-salt-added pasta sauce. No book-only dependency; unknown composition does not establish meat, dairy, egg, soy or gluten absence.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "prepared ranch dressing",
+    "tags": [
+      "contains-dairy",
+      "contains-egg"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "prepared salsa",
+    "review_note": "Source explicitly names generic prepared salsa as first option, with taco sauce alternative. Distinct from book-specific Tangy Salsa and not a silent substitution for it.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "prepared tomato sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "prepared whole wheat cornbread",
+    "tags": [
+      "contains-dairy",
+      "contains-egg",
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "prosciutto",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "prune",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "pumpkin pie spice",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "pumpkin seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "quick pearl barley",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "quick rolled oats",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "quinoa",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "radish",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "raspberry jam",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "raspberry vinaigrette dressing",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "raw chicken",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "raw pork",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "red cabbage",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "red lentil",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "red pepper (variety unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "red snapper fillet",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "reduced-sodium crab seasoning",
+    "review_note": "Source-named seasoning blend for seafood; the name does not itself establish crab as a constituent. Unknown product composition prevents a restriction-free claim; primary source option retained.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "roasted cashew",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "roasted flax seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "rolled oats",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "romaine lettuce",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "rookworst smoked sausage",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "rubbed sage",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "rye flour",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "sage",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "salami",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "salsiccia sausage",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "salt pork",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "salt-free seasoning",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "savory herb",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "sazon seasoning",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "sea scallop",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "seasoned salt",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "shaoxing wine",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "sherry",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "shiitake mushroom stem",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "shortcake butter cookie",
+    "tags": [
+      "contains-dairy",
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "shortcrust pastry",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "sichuan peppercorn",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "skinless chicken leg",
+    "review_note": "Skinless whole leg, split where source says so, retains thigh/drum combination; not silently reduced to drumsticks or thighs.",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "smoked duck breast",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "smoked ham",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "smoked paprika-garlic blend",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "smoked turkey breast",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "smoked turkey leg meat",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "snow pea",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "soft tofu",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "soy yogurt",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "spicy doubanjiang",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "sprinkles",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "sriracha sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "star anise",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "steak (species unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "sugar snap pea",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "sugar-free tomato ketchup",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "sumac",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "summer squash",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "sun-dried tomato",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "sunflower seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "swede",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "sweet and sour sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "sweet chili sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "sweet italian sausage",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "swiss chard",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "tabasco pepper sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "table cream",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "tamari soy sauce",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "tamarind paste",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "tarragon",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "teriyaki sauce",
+    "review_note": "Source-named light teriyaki sauce; unknown brand/recipe composition retains soy/gluten and other restriction uncertainty, with no soy-free or gluten-free claim.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "thai green curry paste",
+    "review_note": "Source-named prepared curry paste; may contain seafood or other compound ingredients. Unknown brand prevents seafood-free/vegetarian or other restriction-free claims.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "thai red curry paste",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "tilsit cheese",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "egg"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "toasted oat cereal",
+    "review_note": "Source-named packaged toasted oat cereal, distinct from plain oats. Do not infer gluten or other allergen absence from oat base.",
+    "tags": [],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "toasted sesame seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "tomatillo",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "tomato passata",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "tortilla chip",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "turkey fillet",
+    "review_note": "Raw skinless turkey fillet is distinct poultry, not chicken, and never vegetarian. Application has no supported turkey restriction tag.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "turkey ham",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "unsweetened apple sauce",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "unsweetened shredded coconut",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "vanilla flavoring",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "ml"
+  },
+  {
+    "name": "vanilla ice cream protein powder",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "vanilla powder",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "vegetable bouillon concentrate",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "vegetable bouillon cube",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "vegetable bouillon powder",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "vegetable instant noodles",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "vermicelli (grain unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "watermelon",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "wheat flour type 405",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "whey",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "whipped cream",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "white balsamic vinegar",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "white couverture chocolate",
+    "tags": [
+      "contains-dairy"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "white wheat flour (strength unspecified)",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "whole grain elbow macaroni",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole grain flour tortilla",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole grain orzo pasta",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole grain roll",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole grain spaghetti",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole grain tortilla",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole grain tostada shell",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole grain-rich egg noodle",
+    "tags": [
+      "contains-egg",
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole grain-rich spaghetti",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole wheat bread crumbs",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole wheat couscous",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "whole wheat hamburger bun",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "peanut",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole wheat naan",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole wheat pasta",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole wheat penne",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole wheat pita",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole wheat pizza dough",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole wheat rotini",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "dairy",
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "whole wheat tortilla",
+    "review_note": "Distinct source-named edible form; original preparation and authored alternatives remain in ingredient text. No density, count, yield or metric conversion inferred.",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "wild rice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "wine vinegar",
+    "review_note": "Source names wine vinegar generically; do not invent red/white subtype or replace with apple cider vinegar.",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "name": "wonton wrapper",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "name": "xanthan gum",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "yellow summer squash",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "name": "zaatar spice blend",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  }
+]

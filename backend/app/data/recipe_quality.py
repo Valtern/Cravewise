@@ -18,17 +18,16 @@ from app.models import ImportedRecipe
 
 @lru_cache
 def reviewed_catalog() -> dict:
-    manifest = json.loads(
-        Path(__file__).with_name("recipe_quality_reviews.json").read_text("utf-8")
-    )
-    if manifest["policy"] != POLICY:
-        raise ValueError("Unsupported recipe review policy")
     result = {}
-    for row in manifest["decisions"]:
-        key = (row["source"], row["external_id"])
-        if key in result or row["category"] not in KINDS or not row["reason"]:
-            raise ValueError("Invalid or duplicate recipe review")
-        result[key] = {"policy": POLICY, **row}
+    for filename in ("recipe_quality_reviews.json", "expansion_quality_reviews.json"):
+        manifest = json.loads(Path(__file__).with_name(filename).read_text("utf-8"))
+        if manifest["policy"] != POLICY:
+            raise ValueError("Unsupported recipe review policy")
+        for row in manifest["decisions"]:
+            key = (row["source"], row["external_id"])
+            if key in result or row["category"] not in KINDS or not row["reason"]:
+                raise ValueError("Invalid or duplicate recipe review")
+            result[key] = {"policy": POLICY, **row}
     return result
 
 

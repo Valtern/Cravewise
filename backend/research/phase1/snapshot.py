@@ -41,7 +41,7 @@ def columns(row):
     return {c.key: getattr(row, c.key) for c in inspect(type(row)).columns} if row else None
 
 
-def export(expected_host: str, destination: Path):
+def export(expected_host: str, destination: Path, *, all_ingredients: bool = False):
     url = get_settings().sqlalchemy_database_url
     check_development_target(url, expected_host)
     engine = engine_for_url(url)
@@ -52,6 +52,8 @@ def export(expected_host: str, destination: Path):
             ingredients = {
                 line.ingredient.id: line.ingredient for r in recipes for line in r.ingredients
             }
+            if all_ingredients:
+                ingredients.update({i.id: i for i in session.scalars(select(Ingredient))})
             data = {
                 "version": "phase1-snapshot-v1",
                 "captured_at": datetime.now(UTC).isoformat(),
@@ -162,5 +164,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expected-host", required=True)
     parser.add_argument("--output", type=Path, default=ROOT / "catalog.json.gz")
+    parser.add_argument("--all-ingredients", action="store_true")
     args = parser.parse_args()
-    export(args.expected_host, args.output)
+    export(args.expected_host, args.output, all_ingredients=args.all_ingredients)

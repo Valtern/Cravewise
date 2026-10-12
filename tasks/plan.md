@@ -1,4 +1,44 @@
-# Phase 2 craving ranking and official mascot
+# Catalog expansion to 700 and five-card browsing
+
+Approved brief: user's 2026-10-12 catalog milestone. Starting local branch
+experimental at 0bc97ad; development has 307 active imports, four incomplete
+withheld, 303 browseable and 95 main/breakfast meals. No new Git branches.
+
+Capabilities/build order: source-acquisition -> reviewed-catalog -> semantic-index;
+five-card-browsing -> discovery-guidance. Instruction preservation is a contract
+of reviewed-catalog and five-card-browsing. All converge at development verification.
+
+1. Inspect remote/release/development DB and existing ingestion/UI contracts.
+2. Research official publishers, authorship and reuse terms. Cache bounded offline
+   acquisitions; retain hashes, source dates, original methods and review outcomes.
+3. Curate toward 700 complete, useful, distinct browseable recipes, increasing
+   standalone meals substantially. Quarantine uncertain rights/mapping/quality;
+   never use synthetic fixtures or incomplete records to meet the target.
+4. Reuse append-only staging/promotion and canonical mapping. Review new identities
+   and aliases explicitly; preserve measures, unknown costs and restrictions. Dry-run
+   in an isolated SQLite database before idempotent shared-development activation.
+5. Preserve source step groups, substeps, warnings and credits. Render at most five
+   cards with one numbered previous/next pager; preserve full reachability, cache,
+   revision checks, constraints, semantic order, refresh/retry and responsive scroll.
+6. Expose understandable catalog/category/feasibility counts without relaxing gates.
+7. Rebuild content-addressed MiniLM vectors offline for the expanded catalog;
+   preserve previous Phase 1/2 evaluation inputs and compare coverage/performance.
+8. Run backend/Ruff/Flutter/Android checks, review, commit/push experimental, open
+   an unmerged PR, verify final CI and exact Railway development deployment.
+9. Append one concise Word entry preserving history and publish quantitative audits.
+
+Acceptance: approximately 700 genuinely reviewed browseable recipes, or an explicit
+achieved count and evidence for unresolved candidates; no lowered quality standard.
+No Phase 3, new paid services, runtime acquisition, production writes, billing edits,
+manual Android publication or main merge. Preserve identity/signing/farmer icon.
+Numeric-budget completeness is measured, never manufactured. No migration expected;
+any necessary migration must be committed/pushed before shared development use.
+
+Commands: backend/.venv/Scripts/python -m pytest (from backend); python -m ruff
+check .; python -m ruff format --check .; C:/flutter/bin/flutter.bat analyze;
+C:/flutter/bin/flutter.bat test; python -m unittest discover -s scripts/tests.
+
+# Completed Phase 2 craving ranking and official mascot
 
 Start: experimental 2605dea80b666d6536fd948d96e967a25fd8c994. PR 30 merged
 as 86314d86; public release 0.5.7+18. Development health verified 2026-10-12.

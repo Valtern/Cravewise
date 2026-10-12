@@ -213,7 +213,7 @@ def test_offline_experiment_recomputes_recorded_results(tmp_path, monkeypatch):
     from research.phase2 import run
 
     expected = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
-    for name in ["catalog.json.gz", "queries.json", "encodings.json.gz"]:
+    for name in ["catalog.json.gz", "queries.json", "encodings.json.gz", "recipe_vectors.json.gz"]:
         shutil.copyfile(ROOT / name, tmp_path / name)
     monkeypatch.setattr(run, "ROOT", tmp_path)
     run.run()

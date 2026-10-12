@@ -33,17 +33,34 @@ def download(directory: Path):
         target.write_bytes(data)
 
 
-def build(snapshot: Path, directory: Path, output: Path):
+def build(snapshot: Path, directory: Path, output: Path, *, base_index: Path | None = None):
     # Research hydration is only needed for offline generation, never serving.
     from research.phase1.snapshot import candidates, load
 
     data, snapshot_hash = load(snapshot)
     recipes = candidates(data)
     texts = sorted({recipe_text(recipe) for recipe in recipes})
-    encoder = Encoder(directory)
     vectors = {}
-    for start in range(0, len(texts), 8):
-        batch = texts[start : start + 8]
+    if base_index:
+        base = json.loads(gzip.decompress(base_index.read_bytes()))
+        if any(
+            base[key] != value
+            for key, value in (
+                ("model_id", MODEL_ID),
+                ("model_revision", MODEL_REVISION),
+                ("representation", REPRESENTATION),
+            )
+        ):
+            raise ValueError("Incompatible base semantic index")
+        vectors = {
+            fingerprint(t): base["vectors"][fingerprint(t)]
+            for t in texts
+            if fingerprint(t) in base["vectors"]
+        }
+    missing = [t for t in texts if fingerprint(t) not in vectors]
+    encoder = Encoder(directory)
+    for start in range(0, len(missing), 8):
+        batch = missing[start : start + 8]
         for text, vector in zip(batch, encoder.encode(batch), strict=True):
             vectors[fingerprint(text)] = [round(float(value), 8) for value in vector]
     artifact = {
@@ -51,6 +68,9 @@ def build(snapshot: Path, directory: Path, output: Path):
         "model_revision": MODEL_REVISION,
         "representation": REPRESENTATION,
         "snapshot_sha256": snapshot_hash,
+        "base_index_sha256": hashlib.sha256(base_index.read_bytes()).hexdigest()
+        if base_index
+        else None,
         "vectors": vectors,
     }
     output.write_bytes(gzip.compress(json.dumps(artifact, sort_keys=True).encode(), mtime=0))
@@ -71,9 +91,10 @@ if __name__ == "__main__":
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--base-index", type=Path)
     parser.add_argument("--output", type=Path, default=INDEX_PATH)
     args = parser.parse_args()
     if args.download:
         download(args.model_dir)
     if args.snapshot:
-        build(args.snapshot, args.model_dir, args.output)
+        build(args.snapshot, args.model_dir, args.output, base_index=args.base_index)

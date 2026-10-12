@@ -1,5 +1,23 @@
 # Milestone checkpoints
 
+## Catalog expansion and five-card browsing
+
+- **Resumed at the user's request on 2026-10-12. Current state is saved in
+  [catalog-expansion-checkpoint.md](catalog-expansion-checkpoint.md).**
+
+- [x] Verify starting remote/release, development catalog and existing contracts.
+- [x] Record source authorship/licenses; acquire bounded offline source snapshots.
+- [x] Curate candidates, duplicates and rejections; review canonical identities/aliases.
+- [x] Dry-run append-only promotion and audit category/meal/budget coverage.
+- [x] Preserve numbered source methods and meaningful substeps/credits.
+- [x] Restore one five-card numbered pager; test first/middle/final page and changes.
+- [x] Explain complete catalog, selected category and feasibility exclusions.
+- [x] Rebuild/validate semantic index; preserve historical research and benchmark growth.
+- [x] Pass backend/Ruff/Flutter/Android verification and code/data review.
+- [ ] Commit/push; activate shared development idempotently; open unmerged PR.
+- [ ] Verify final CI and exact Railway development deployment/live reachability.
+- [ ] Append/render/verify one concise Word entry; report counts and limitations.
+
 ## Phase 2
 
 - [x] Verify remote/release/catalog/deployment state and pin research/model inputs.

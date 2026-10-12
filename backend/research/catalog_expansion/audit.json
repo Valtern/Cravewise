@@ -1,0 +1,318 @@
+{
+  "policy": "catalog-expansion-audit-v1",
+  "starting_snapshot_sha256": "132c5ff7defb47696a922b0dbf8a970bf5fbd723c3ec09aed1ef99f67b884c21",
+  "expanded_snapshot_sha256": "96c8b17b69d89942efeda6a335a0776d8f6ec5c4c6c924d2d5c5cc588e79b51e",
+  "starting_browseable": 303,
+  "starting_meals": 95,
+  "active": 702,
+  "browseable": 698,
+  "target": 700,
+  "categories": {
+    "beverage": 15,
+    "breakfast": 53,
+    "component": 102,
+    "dessert": 73,
+    "incomplete": 4,
+    "main": 282,
+    "side": 147,
+    "snack": 26
+  },
+  "meals": 335,
+  "canonical_start": 307,
+  "canonical_final": 708,
+  "dry_run": {
+    "policy": "catalog-expansion-ai-curation-v1",
+    "dry_run": true,
+    "recipes_added": 395,
+    "ingredients_added": 401,
+    "prices_added": 0,
+    "existing_recipes_changed": 0
+  },
+  "promotion": {
+    "policy": "catalog-expansion-ai-curation-v1",
+    "dry_run": false,
+    "recipes_added": 395,
+    "ingredients_added": 401,
+    "prices_added": 0,
+    "existing_recipes_changed": 0
+  },
+  "quantity_models": {
+    "dry_run": false,
+    "input_hash": "e72dde9940136c397972ff53226623f4e3b6666262fff00b6b72e2387c31ac2c",
+    "recipes_updated": 367,
+    "quantity_estimates": 3477,
+    "authored_quantities_changed": 0,
+    "source_hashes_changed": 0,
+    "prices_changed": 0
+  },
+  "idempotent_repeat": {
+    "policy": "catalog-expansion-ai-curation-v1",
+    "dry_run": false,
+    "recipes_added": 0,
+    "ingredients_added": 0,
+    "prices_added": 0,
+    "existing_recipes_changed": 0
+  },
+  "existing_records_preserved": true,
+  "coverage": [
+    {
+      "pantry": "empty",
+      "scope": "all",
+      "budget": null,
+      "feasible": 698,
+      "new_feasible": 395,
+      "excluded": {}
+    },
+    {
+      "pantry": "empty",
+      "scope": "all",
+      "budget": 0,
+      "feasible": 0,
+      "new_feasible": 0,
+      "excluded": {
+        "unknown_quantity": 525,
+        "unpriced": 79,
+        "over_budget": 94
+      }
+    },
+    {
+      "pantry": "empty",
+      "scope": "all",
+      "budget": 100,
+      "feasible": 48,
+      "new_feasible": 6,
+      "excluded": {
+        "unknown_quantity": 525,
+        "unpriced": 79,
+        "over_budget": 46
+      }
+    },
+    {
+      "pantry": "empty",
+      "scope": "all",
+      "budget": 300,
+      "feasible": 82,
+      "new_feasible": 9,
+      "excluded": {
+        "unknown_quantity": 525,
+        "unpriced": 79,
+        "over_budget": 12
+      }
+    },
+    {
+      "pantry": "empty",
+      "scope": "all",
+      "budget": 600,
+      "feasible": 92,
+      "new_feasible": 9,
+      "excluded": {
+        "unknown_quantity": 525,
+        "unpriced": 79,
+        "over_budget": 2
+      }
+    },
+    {
+      "pantry": "empty",
+      "scope": "meals",
+      "budget": null,
+      "feasible": 335,
+      "new_feasible": 240,
+      "excluded": {}
+    },
+    {
+      "pantry": "empty",
+      "scope": "meals",
+      "budget": 0,
+      "feasible": 0,
+      "new_feasible": 0,
+      "excluded": {
+        "unknown_quantity": 280,
+        "unpriced": 34,
+        "over_budget": 21
+      }
+    },
+    {
+      "pantry": "empty",
+      "scope": "meals",
+      "budget": 100,
+      "feasible": 6,
+      "new_feasible": 0,
+      "excluded": {
+        "unknown_quantity": 280,
+        "unpriced": 34,
+        "over_budget": 15
+      }
+    },
+    {
+      "pantry": "empty",
+      "scope": "meals",
+      "budget": 300,
+      "feasible": 14,
+      "new_feasible": 0,
+      "excluded": {
+        "unknown_quantity": 280,
+        "unpriced": 34,
+        "over_budget": 7
+      }
+    },
+    {
+      "pantry": "empty",
+      "scope": "meals",
+      "budget": 600,
+      "feasible": 19,
+      "new_feasible": 0,
+      "excluded": {
+        "unknown_quantity": 280,
+        "unpriced": 34,
+        "over_budget": 2
+      }
+    },
+    {
+      "pantry": "staples",
+      "scope": "all",
+      "budget": null,
+      "feasible": 698,
+      "new_feasible": 395,
+      "excluded": {}
+    },
+    {
+      "pantry": "staples",
+      "scope": "all",
+      "budget": 0,
+      "feasible": 15,
+      "new_feasible": 2,
+      "excluded": {
+        "unknown_quantity": 501,
+        "unpriced": 79,
+        "over_budget": 103
+      }
+    },
+    {
+      "pantry": "staples",
+      "scope": "all",
+      "budget": 100,
+      "feasible": 87,
+      "new_feasible": 13,
+      "excluded": {
+        "unknown_quantity": 501,
+        "unpriced": 79,
+        "over_budget": 31
+      }
+    },
+    {
+      "pantry": "staples",
+      "scope": "all",
+      "budget": 300,
+      "feasible": 110,
+      "new_feasible": 14,
+      "excluded": {
+        "unknown_quantity": 501,
+        "unpriced": 79,
+        "over_budget": 8
+      }
+    },
+    {
+      "pantry": "staples",
+      "scope": "all",
+      "budget": 600,
+      "feasible": 116,
+      "new_feasible": 14,
+      "excluded": {
+        "unknown_quantity": 501,
+        "unpriced": 79,
+        "over_budget": 2
+      }
+    },
+    {
+      "pantry": "staples",
+      "scope": "meals",
+      "budget": null,
+      "feasible": 335,
+      "new_feasible": 240,
+      "excluded": {}
+    },
+    {
+      "pantry": "staples",
+      "scope": "meals",
+      "budget": 0,
+      "feasible": 6,
+      "new_feasible": 1,
+      "excluded": {
+        "unknown_quantity": 270,
+        "over_budget": 21,
+        "unpriced": 38
+      }
+    },
+    {
+      "pantry": "staples",
+      "scope": "meals",
+      "budget": 100,
+      "feasible": 16,
+      "new_feasible": 1,
+      "excluded": {
+        "unknown_quantity": 270,
+        "unpriced": 38,
+        "over_budget": 11
+      }
+    },
+    {
+      "pantry": "staples",
+      "scope": "meals",
+      "budget": 300,
+      "feasible": 21,
+      "new_feasible": 2,
+      "excluded": {
+        "unknown_quantity": 270,
+        "unpriced": 38,
+        "over_budget": 6
+      }
+    },
+    {
+      "pantry": "staples",
+      "scope": "meals",
+      "budget": 600,
+      "feasible": 25,
+      "new_feasible": 2,
+      "excluded": {
+        "unknown_quantity": 270,
+        "unpriced": 38,
+        "over_budget": 2
+      }
+    }
+  ],
+  "reachable_unique_ids": 698,
+  "visible_pages": 140,
+  "backend_batches": 7,
+  "craving_statuses": [
+    "semantic"
+  ],
+  "performance": {
+    "meals": {
+      "median_ms": 899.27,
+      "max_ms": 921.17,
+      "sql_queries": [
+        6
+      ],
+      "response_bytes_100": 2119186
+    },
+    "all": {
+      "median_ms": 1478.69,
+      "max_ms": 1580.9,
+      "sql_queries": [
+        8
+      ],
+      "response_bytes_100": 2026935
+    }
+  },
+  "memory_before_first_rank": {
+    "rss_bytes": 216125440,
+    "peak_rss_bytes": 291438592
+  },
+  "memory_after_rank": {
+    "rss_bytes": 310988800,
+    "peak_rss_bytes": 343056384
+  },
+  "cold_first_request_ms": 1972.07,
+  "baseline_all_median_ms": 257.81,
+  "performance_environment": "Local Windows Python 3.11, isolated SQLite, CPU; not Railway or physical Android"
+}
