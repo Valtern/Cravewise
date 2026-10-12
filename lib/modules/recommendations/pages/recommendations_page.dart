@@ -10,6 +10,7 @@ import '../../constraints/providers/constraints_provider.dart';
 import '../../pantry/providers/pantry_provider.dart';
 import '../providers/recommendations_provider.dart';
 import '../widgets/meal_results_list.dart';
+import '../widgets/craving_input.dart';
 
 class RecommendationsPage extends ConsumerStatefulWidget {
   const RecommendationsPage({super.key});
@@ -47,9 +48,17 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
       subtitle: constraints.cookNow
           ? 'Every required ingredient is selected. Check your available amounts before cooking.'
           : constraints.budget == null
-          ? 'Recipes matching your food restrictions, with pantry matches first.'
+          ? constraints.craving.isEmpty
+                ? 'Recipes matching your food restrictions, with pantry matches first.'
+                : 'Recipes matching your food restrictions and selected needs.'
           : 'Recipes whose estimated missing-ingredient costs fit your budget.',
       children: [
+        const CravingInput(),
+        if (!state.isStale && state.response?.cravingMessage != null) ...[
+          const SizedBox(height: 8),
+          Text(state.response!.cravingMessage!),
+        ],
+        const SizedBox(height: 12),
         DropdownButtonFormField<String>(
           key: ValueKey('recipe_scope_${constraints.recipeScope}'),
           initialValue: constraints.recipeScope,

@@ -4,6 +4,7 @@ class MealConstraints {
     this.restrictions = const <String>{},
     this.recipeScope = 'meals',
     this.cookNow = false,
+    this.craving = '',
   });
 
   /// Null is No limit; zero permits zero estimated additional spending.
@@ -14,6 +15,7 @@ class MealConstraints {
   final Set<String> restrictions;
   final String recipeScope;
   final bool cookNow;
+  final String craving;
 
   MealConstraints copyWith({
     int? budget,
@@ -21,12 +23,14 @@ class MealConstraints {
     Set<String>? restrictions,
     String? recipeScope,
     bool? cookNow,
+    String? craving,
   }) {
     return MealConstraints(
       budget: noLimit ? null : budget ?? this.budget,
       restrictions: restrictions ?? this.restrictions,
       recipeScope: recipeScope ?? this.recipeScope,
       cookNow: cookNow ?? this.cookNow,
+      craving: craving ?? this.craving,
     );
   }
 
@@ -38,6 +42,7 @@ class MealConstraints {
           budget == other.budget &&
           recipeScope == other.recipeScope &&
           cookNow == other.cookNow &&
+          craving == other.craving &&
           _setEquals(restrictions, other.restrictions);
 
   @override
@@ -45,6 +50,7 @@ class MealConstraints {
     budget,
     recipeScope,
     cookNow,
+    craving,
     Object.hashAllUnordered(restrictions),
   );
 
