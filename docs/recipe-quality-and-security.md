@@ -1,9 +1,10 @@
 # Recipe quality and API resilience
 
-This experimental milestone replaces indiscriminate meal visibility with source-bound
-quality reviews and bounds the existing public API for a small beta. It does not
-implement semantic retrieval, change prices, publish an Android release or modify
-production data. The starting branch was `experimental` at `927178c`; PR #28 was
+This milestone replaces indiscriminate meal visibility with source-bound quality
+reviews and bounds the existing public API for a small beta. Semantic retrieval
+remains future work and production data remains untouched. Android publication
+follows the existing main workflow after user-authorized integration. The starting
+branch was `experimental` at `927178c`; PR #28 was
 merged and the public release was 0.5.5+16.
 
 ## Catalog decision
@@ -215,6 +216,10 @@ retain their original timeout. Two attempts, host throttling, request/body bound
 HTTPS guards and incomplete-source refusal remain. Persistently unavailable upstream
 data still produces a visible failure; success is not manufactured by hiding it.
 Four offline regression cases cover recovery, persistent timeouts and invalid bounds.
+Inverting the retry condition fails both recovery cases. The restored implementation
+passes all 560 backend tests. A bounded read-only laptop audit on October 12 received
+connection resets from all three official endpoints, including with network access;
+it produced no references or database writes. Verify the final live fetch in Railway.
 
 The user authorized main integration on October 12 after passing checks. Merge only
 after PR CI and development verification, then inspect main CI, automatic Android
