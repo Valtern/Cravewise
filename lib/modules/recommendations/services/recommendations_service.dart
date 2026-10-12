@@ -16,12 +16,14 @@ class RecommendationsService {
     List<String> restrictions = const [],
     int limit = 100,
     int offset = 0,
+    String recipeScope = 'meals',
   }) async {
     try {
       final response = await _dio.post<dynamic>(
         ApiConfig.recommendationsEndpoint,
         data: {
           'budget': budget,
+          'recipe_scope': recipeScope,
           'currency': 'TWD',
           'available_ingredients': availableIngredients,
           'excluded_ingredients': excludedIngredients,

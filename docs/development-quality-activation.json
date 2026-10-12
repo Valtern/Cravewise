@@ -1,0 +1,152 @@
+{
+  "environment": "development",
+  "commit": "074f8c38e545757f522340e070943287ab037338",
+  "write": true,
+  "before": {
+    "active": 300,
+    "ingredients": 307,
+    "prices": 1490
+  },
+  "source_plan": {
+    "policy": "professional-catalog-v1",
+    "dry_run": true,
+    "recipes_added": 7,
+    "ingredients_added": 0,
+    "prices_added": 0,
+    "existing_recipes_changed": 0
+  },
+  "quality_plan": {
+    "policy": "recipe-quality-v1",
+    "dry_run": true,
+    "reviews_updated": 300,
+    "categories": {
+      "beverage": 13,
+      "breakfast": 28,
+      "component": 69,
+      "dessert": 53,
+      "incomplete": 4,
+      "main": 60,
+      "side": 60,
+      "snack": 13
+    },
+    "meal_suitable": 88,
+    "recipes_deleted": 0,
+    "source_instructions_changed": 0,
+    "prices_changed": 0
+  },
+  "source_activation": {
+    "policy": "professional-catalog-v1",
+    "dry_run": false,
+    "recipes_added": 7,
+    "ingredients_added": 0,
+    "prices_added": 0,
+    "existing_recipes_changed": 0
+  },
+  "quality_activation": {
+    "policy": "recipe-quality-v1",
+    "dry_run": false,
+    "reviews_updated": 300,
+    "categories": {
+      "beverage": 13,
+      "breakfast": 28,
+      "component": 69,
+      "dessert": 53,
+      "incomplete": 4,
+      "main": 67,
+      "side": 60,
+      "snack": 13
+    },
+    "meal_suitable": 95,
+    "recipes_deleted": 0,
+    "source_instructions_changed": 0,
+    "prices_changed": 0
+  },
+  "new_quantity_metadata": {
+    "recipes_updated": 7,
+    "estimates": 61,
+    "existing_recipes_changed": 0
+  },
+  "replay": {
+    "recipes_added": 0,
+    "reviews_updated": 0,
+    "quantity_metadata_changes": 0
+  },
+  "after": {
+    "active": 307,
+    "ingredients": 307,
+    "prices": 1490,
+    "default_meals": 95,
+    "all_browsable": 303
+  },
+  "empty_pantry_budget_feasible": {
+    "None": 95,
+    "0": 0,
+    "100": 6,
+    "300": 14,
+    "1000": 21
+  },
+  "new_recipe_costs": [
+    {
+      "name": "Baked Salmon Dijon",
+      "cost_twd": null,
+      "blockers": {
+        "unknown_quantity": 4
+      }
+    },
+    {
+      "name": "Broccoli with Asian Tofu",
+      "cost_twd": null,
+      "blockers": {
+        "unknown_quantity": 2
+      }
+    },
+    {
+      "name": "Chicken Ratatouille",
+      "cost_twd": null,
+      "blockers": {
+        "unknown_quantity": 3
+      }
+    },
+    {
+      "name": "Chicken and Celery Stir-Fry",
+      "cost_twd": null,
+      "blockers": {
+        "unknown_quantity": 1
+      }
+    },
+    {
+      "name": "Edamame Stew",
+      "cost_twd": null,
+      "blockers": {
+        "unknown_quantity": 3
+      }
+    },
+    {
+      "name": "Mushroom Penne",
+      "cost_twd": null,
+      "blockers": {
+        "unknown_quantity": 1
+      }
+    },
+    {
+      "name": "Pasta Caprese",
+      "cost_twd": null,
+      "blockers": {
+        "unknown_quantity": 2,
+        "unpriced": 1
+      }
+    }
+  ],
+  "historical_rows_unchanged": true,
+  "protected_historical_rows": {
+    "ingredients": 307,
+    "recipes": 400,
+    "recipe_ingredients": 2531,
+    "recipe_tags": 963,
+    "imported_recipes": 300,
+    "ingredient_prices": 1490,
+    "daily_price_references": 1199,
+    "price_observations": 71120,
+    "price_source_rows": 20939
+  }
+}

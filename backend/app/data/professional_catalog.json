@@ -1,0 +1,1187 @@
+{
+  "policy": "professional-catalog-v1",
+  "recipes": [
+    {
+      "data": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-40",
+        "name": "Chicken and Celery Stir-Fry",
+        "page_title": "Chicken and Celery Stir-Fry",
+        "revision_id": "NIH-10-2921-2009",
+        "revision_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=40",
+        "source_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=40",
+        "fetched_at": "2026-10-08",
+        "instructions": "1 Heat oil in a large wok or sauté pan. Add ginger, \ngarlic, and scallions, and stir fry briefly until cooked, \nbut not brown, about 30 seconds to 1 minute.\n2 Add celery and carrots, and continue to cook gently \nuntil the celery begins to soften. \n3 In a bowl, mix cornstarch with chicken broth, and \nadd to the pan. Add rice vinegar, and bring to a boil \nover high heat. Lower temperature to a gentle \nsimmer.\n4 Add chicken, and stir continually for 5–8 minutes. \n5 Add soy sauce, sesame oil (optional), and sesame \nseeds (optional), and mix gently. \n6 Serve 1 cup chicken stir-fry.",
+        "ingredients": [
+          {
+            "canonical": "cooking oil",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "1 Tbsp vegetable oil",
+            "original": "1 Tbsp vegetable oil",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "ginger",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 Tbsp ginger, minced",
+            "original": "1 Tbsp ginger, minced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "garlic",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 Tbsp garlic, minced",
+            "original": "1 Tbsp garlic, minced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "green onion",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 Tbsp scallions, minced",
+            "original": "1 Tbsp scallions, minced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "celery",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "2 cup celery, sliced",
+            "original": "2 C celery, sliced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "carrot",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 cup carrots, peeled into thin strips",
+            "original": "1 C carrots, peeled into thin strips",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "cornstarch",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 Tbsp cornstarch",
+            "original": "1 Tbsp cornstarch",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "chicken stock",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "1 cup low-sodium chicken broth",
+            "original": "1 C low-sodium chicken broth",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "rice vinegar",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "2 Tbsp rice vinegar",
+            "original": "2 Tbsp rice vinegar",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "chicken breast",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "12 oz boneless skinless chicken breast",
+            "original": "12 oz boneless skinless chicken breast",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "soy sauce",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "1 Tbsp lite soy sauce",
+            "original": "1 Tbsp lite soy sauce",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "sesame oil",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "1/2 Tbsp sesame oil (optional)",
+            "original": "1/2 Tbsp sesame oil (optional)",
+            "is_optional": true,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "sesame seed",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 Tbsp sesame seeds (optional)",
+            "original": "1 Tbsp sesame seeds (optional)",
+            "is_optional": true,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          }
+        ],
+        "issues": [],
+        "normalization_policy": "reviewed-source-measures-v3",
+        "publication_sha256": "dd231614d9ffcd982338104329d0410fb6c2493ffe320ab98d952ad2c9d0acc7",
+        "pdf_pages": [
+          40
+        ],
+        "original_page_text": "26 deliciously healthy dinners\nchicken and celery stir-fry\nPrep time: 20 minutes\nCook time: 20 minutes\nserve on top of steamed brown rice, and you have a quick, easy, and delicious weeknight meal  \n1 Tbsp  peanut oil or vegetable oil\n1 Tbsp  ginger, minced\n1 Tbsp  garlic, minced (about 2–3 cloves)\n1 Tbsp  fresh scallions (green onions),  \nrinsed and minced\n2 C  celery, rinsed and sliced\n1 C  carrots, rinsed and peeled into  \nvery thin strips\n1 Tbsp  cornstarch \n1 C  low-sodium chicken broth\n2 Tbsp  rice vinegar\n12 oz  boneless, skinless chicken  \nbreast, cut into thin strips \n1 Tbsp  lite soy sauce\n½ Tbsp  sesame oil (optional)\n1 Tbsp  sesame seeds, toasted  \n(optional)\n1 Heat oil in a large wok or sauté pan.  Add ginger, \ngarlic, and scallions, and stir fry briefly until cooked, \nbut not brown, about 30 seconds to 1 minute.\n2 Add celery and carrots, and continue to cook gently \nuntil the celery begins to soften. \n3 In a bowl, mix cornstarch with chicken broth, and \nadd to the pan.  Add rice vinegar, and bring to a boil \nover high heat.  Lower temperature to a gentle \nsimmer.\n4 Add chicken, and stir continually for 5–8 minutes.  \n5 Add soy sauce, sesame oil (optional), and sesame \nseeds (optional), and mix gently. \n6 Serve 1 cup chicken stir-fry.  \nyield: \n4 servings\nserving size:  \n1 C chicken and vegetables\neach serving provides:\ncalories 188\ntotal fat 7 g\nsaturated fat 2 g\ncholesterol 51 mg\nsodium 237 mg\ntotal fiber 2 g\nprotein 22 g\ncarbohydrates 8 g\npotassium 370 mg",
+        "preparation_note": "Source-reported prep plus cooking: 40 minutes. Costs cover the authored batch of 4 servings; side suggestions are separate. Source-only amounts stay unknown unless a reviewed household estimate is available.",
+        "license": {
+          "name": "NHLBI public-domain website content, subject to stated exceptions and neutral attribution",
+          "url": "https://www.nhlbi.nih.gov/about/contact/trademark-branding-and-logo",
+          "history_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf",
+          "attribution": "National Heart, Lung, and Blood Institute; National Institutes of Health; U.S. Department of Health and Human Services.",
+          "images_copied": false,
+          "changes": "Ingredient identities and compatible exact measures normalized separately. Authored cooking method retained with PDF line whitespace normalized. No photographs, logos, nutrition claims or source endorsements copied.",
+          "additional_attribution": [
+            {
+              "credit": "Recipe development: David Kamen and Colleen Pierre; testing: Northern Illinois University Nutrition and Dietetics Program (publication acknowledgments).",
+              "url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=10"
+            }
+          ]
+        },
+        "content_hash": "0f9d7b1850e57784a81b1cf70609e49c4b66624418a86315e0ea11d99cbc3fda"
+      },
+      "review": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-40",
+        "content_hash": "0f9d7b1850e57784a81b1cf70609e49c4b66624418a86315e0ea11d99cbc3fda",
+        "servings": 4,
+        "prep_minutes": 40,
+        "tags": [
+          "contains-chicken",
+          "contains-gluten",
+          "contains-soy"
+        ],
+        "restrictions_reviewed": true,
+        "rights_reviewed": true,
+        "rights_review_note": "Official NIH publication and current NHLBI reuse policy reviewed; no credited third-party text restriction on selected recipes. No images or logos copied. Neutral source attribution, full source link, authored methods retained. Chosen source alternatives recorded explicitly. Product-specific broth, mustard, spray and soy-sauce composition remains uncertain where relevant.",
+        "uncertain_restrictions": [
+          "dairy",
+          "gluten",
+          "soy"
+        ]
+      }
+    },
+    {
+      "data": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-43",
+        "name": "Chicken Ratatouille",
+        "page_title": "Chicken Ratatouille",
+        "revision_id": "NIH-10-2921-2009",
+        "revision_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=43",
+        "source_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=43",
+        "fetched_at": "2026-10-08",
+        "instructions": "1 Heat oil in a large nonstick pan. Add chicken, and \nsauté for about 3 minutes or until lightly browned.\n2 Add zucchini, eggplant, onion, green pepper, and \nmushrooms. Cook for about 15 minutes, stirring \noccasionally.\n3 Add tomatoes, garlic, basil, parsley, and black \npepper. Stir and continue to cook for about \n5 minutes. Serve warm. \nTip: Serve with a side of whole-wheat pasta.",
+        "ingredients": [
+          {
+            "canonical": "cooking oil",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "1 Tbsp vegetable oil",
+            "original": "1 Tbsp vegetable oil",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "chicken breast",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "12 oz boneless skinless chicken breast",
+            "original": "12 oz boneless skinless chicken breast",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "zucchini",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "2 zucchini, about 7 inches long",
+            "original": "2 zucchini, about 7 inches long",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "eggplant",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 small eggplant",
+            "original": "1 small eggplant",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "onion",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 medium onion",
+            "original": "1 medium onion",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "bell pepper",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 medium green bell pepper",
+            "original": "1 medium green bell pepper",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "mushroom",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/2 lb fresh mushrooms",
+            "original": "1/2 lb fresh mushrooms",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "canned tomato",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "14 1/2 oz whole peeled canned tomatoes",
+            "original": "14 1/2 oz whole peeled canned tomatoes",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "garlic",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/2 Tbsp garlic, minced",
+            "original": "1/2 Tbsp garlic, minced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "dried basil",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 1/2 tsp dried basil",
+            "original": "1 1/2 tsp dried basil",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "parsley",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 Tbsp fresh parsley",
+            "original": "1 Tbsp fresh parsley",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "black pepper",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/8 tsp ground black pepper",
+            "original": "1/8 tsp ground black pepper",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          }
+        ],
+        "issues": [],
+        "normalization_policy": "reviewed-source-measures-v3",
+        "publication_sha256": "dd231614d9ffcd982338104329d0410fb6c2493ffe320ab98d952ad2c9d0acc7",
+        "pdf_pages": [
+          43
+        ],
+        "original_page_text": "29deliciously healthy dinners\nchicken ratatouille\nPrep time:  15 minutes\nCook time:  20 minutes\nit may be hard to say “ratatouille” (pronounced rat-uh-TOO-ee), but this one-dish recipe will \nshow you that it’s very easy to eat\n1 Tbsp  vegetable oil\n12 oz  boneless, skinless chicken  \nbreast, cut into thin strips\n2  zucchini, about 7 inches long,  \nunpeeled, thinly sliced\n1  small eggplant, peeled, cut into  \n1-inch cubes\n1  medium onion, thinly sliced\n1  medium green bell pepper,  \nrinsed and cut into 1-inch  \npieces\n½ lb  fresh mushrooms, rinsed and  \nsliced\n1 can  (14½ oz) whole peeled  \ntomatoes, chopped\n½ Tbsp  garlic, minced (about 1 clove)\n1½ tsp  dried basil, crushed\n1 Tbsp  fresh parsley, rinsed, dried, and  \nminced\n1/8 tsp  ground black pepper\n1 Heat oil in a large nonstick pan.  Add chicken, and \nsauté for about 3 minutes or until lightly browned.\n2\t Add \tzucchini,\teggplant,\tonion,\tgreen\tpepper,\tand\t\nmushrooms.  Cook for about 15 minutes, stirring \noccasionally.\n3 Add tomatoes, garlic, basil, parsley, and black \npepper.  Stir and continue to cook for about  \n5 minutes.  Serve warm.  \nTip:  Serve with a side of whole-wheat pasta.\nyield: \n4 servings\nserving size:  \n1½ C chicken and vegetables\neach serving provides:\ncalories 266\ntotal fat 8 g\nsaturated fat 2 g\ncholesterol 66 mg\nsodium 253 mg\ntotal fiber 6 g\nprotein 30 g\ncarbohydrates 21 g\npotassium 1,148 mg\nmain dishes         poultry",
+        "preparation_note": "Source-reported prep plus cooking: 35 minutes. Costs cover the authored batch of 4 servings; side suggestions are separate. Source-only amounts stay unknown unless a reviewed household estimate is available.",
+        "license": {
+          "name": "NHLBI public-domain website content, subject to stated exceptions and neutral attribution",
+          "url": "https://www.nhlbi.nih.gov/about/contact/trademark-branding-and-logo",
+          "history_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf",
+          "attribution": "National Heart, Lung, and Blood Institute; National Institutes of Health; U.S. Department of Health and Human Services.",
+          "images_copied": false,
+          "changes": "Ingredient identities and compatible exact measures normalized separately. Authored cooking method retained with PDF line whitespace normalized. No photographs, logos, nutrition claims or source endorsements copied.",
+          "additional_attribution": [
+            {
+              "credit": "Recipe development: David Kamen and Colleen Pierre; testing: Northern Illinois University Nutrition and Dietetics Program (publication acknowledgments).",
+              "url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=10"
+            }
+          ]
+        },
+        "content_hash": "40a3b056a40589bb5d1766743e1b6a323680ee6fd791a3877e23825440df8aa0"
+      },
+      "review": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-43",
+        "content_hash": "40a3b056a40589bb5d1766743e1b6a323680ee6fd791a3877e23825440df8aa0",
+        "servings": 4,
+        "prep_minutes": 35,
+        "tags": [
+          "contains-chicken"
+        ],
+        "restrictions_reviewed": true,
+        "rights_reviewed": true,
+        "rights_review_note": "Official NIH publication and current NHLBI reuse policy reviewed; no credited third-party text restriction on selected recipes. No images or logos copied. Neutral source attribution, full source link, authored methods retained. Chosen source alternatives recorded explicitly. Product-specific broth, mustard, spray and soy-sauce composition remains uncertain where relevant.",
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-66",
+        "name": "Baked Salmon Dijon",
+        "page_title": "Baked Salmon Dijon",
+        "revision_id": "NIH-10-2921-2009",
+        "revision_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=66",
+        "source_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=66",
+        "fetched_at": "2026-10-08",
+        "instructions": "1 Preheat oven to 400 °F.\n2 Whisk sour cream, dill, scallions, mustard, and lemon \njuice in a small bowl to blend.\n3 Lightly coat baking sheet with cooking spray.\n4 Place salmon, skin side down, on the prepared \nbaking sheet. Sprinkle with garlic powder and \npepper, then spread with sauce.\n5 Bake salmon fillets until each is opaque in the center \nand flakes easily with a fork in the thickest part, \nabout 20 minutes (to a minimum internal \ntemperature of 145 °F). \n6 Serve immediately. \nTip: Pairs nicely with steamed broccoli and Parmesan Rice and Pasta Pilaf (on page 123).",
+        "ingredients": [
+          {
+            "canonical": "sour cream",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 cup fat-free sour cream",
+            "original": "1 C fat-free sour cream",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "dill",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "2 tsp dried dill",
+            "original": "2 tsp dried dill",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "green onion",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "3 Tbsp scallions, chopped",
+            "original": "3 Tbsp scallions, chopped",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "prepared mustard",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "2 Tbsp Dijon mustard",
+            "original": "2 Tbsp Dijon mustard",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "lemon juice",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "2 Tbsp lemon juice",
+            "original": "2 Tbsp lemon juice",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "salmon",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 1/2 lb salmon fillet",
+            "original": "1 1/2 lb salmon fillet",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "garlic powder",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/2 tsp garlic powder",
+            "original": "1/2 tsp garlic powder",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "black pepper",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/2 tsp ground black pepper",
+            "original": "1/2 tsp ground black pepper",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "nonstick cooking spray",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "Cooking spray",
+            "original": "Cooking spray",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          }
+        ],
+        "issues": [],
+        "normalization_policy": "reviewed-source-measures-v3",
+        "publication_sha256": "dd231614d9ffcd982338104329d0410fb6c2493ffe320ab98d952ad2c9d0acc7",
+        "pdf_pages": [
+          66
+        ],
+        "original_page_text": "52 deliciously healthy dinners\nbaked salmon dijon\nPrep time:  10 minutes\nCook time: 20 minutes\nthis salmon entree is easy to make and will be enjoyed by the whole family  \n1 C  fat-free sour cream\n2 tsp  dried dill\n3 Tbsp  scallions (green onions), rinsed  \nand finely chopped\n2 Tbsp  Dijon mustard\n2 Tbsp  lemon juice\n1½ lb salmon fillet, cut into  \n6 portions (4 oz each)\n½ tsp  garlic powder\n½ tsp  ground black pepper\nCooking spray\n1 Preheat oven to 400 °F.\n2 Whisk sour cream, dill, scallions, mustard, and lemon \njuice in a small bowl to blend.\n3 Lightly coat baking sheet with cooking spray.\n4 Place salmon, skin side down, on the prepared \nbaking sheet.  Sprinkle with garlic powder and \npepper, then spread with sauce.\n5 Bake salmon fillets until each is opaque in the center \nand flakes easily with a fork in the thickest part, \nabout 20 minutes (to a minimum internal \ntemperature of 145 °F). \n6 Serve immediately.  \nTip:  Pairs nicely with steamed broccoli and Parmesan Rice and Pasta Pilaf (on page 123).\nyield: \n6 servings\nserving size:  \n4 oz salmon\neach serving provides:\ncalories 196\ntotal fat 7 g\nsaturated fat 2 g\ncholesterol 76 mg\nsodium 229 mg\ntotal fiber less than 1 g\nprotein 27 g\ncarbohydrates 5 g\npotassium 703 mg",
+        "preparation_note": "Source-reported prep plus cooking: 30 minutes. Costs cover the authored batch of 6 servings; side suggestions are separate. Source-only amounts stay unknown unless a reviewed household estimate is available.",
+        "license": {
+          "name": "NHLBI public-domain website content, subject to stated exceptions and neutral attribution",
+          "url": "https://www.nhlbi.nih.gov/about/contact/trademark-branding-and-logo",
+          "history_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf",
+          "attribution": "National Heart, Lung, and Blood Institute; National Institutes of Health; U.S. Department of Health and Human Services.",
+          "images_copied": false,
+          "changes": "Ingredient identities and compatible exact measures normalized separately. Authored cooking method retained with PDF line whitespace normalized. No photographs, logos, nutrition claims or source endorsements copied.",
+          "additional_attribution": [
+            {
+              "credit": "Recipe development: David Kamen and Colleen Pierre; testing: Northern Illinois University Nutrition and Dietetics Program (publication acknowledgments).",
+              "url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=10"
+            }
+          ]
+        },
+        "content_hash": "2a1330c3d31a56377028b1208ec1ddd12339e29be0a93162b6570c643f27d966"
+      },
+      "review": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-66",
+        "content_hash": "2a1330c3d31a56377028b1208ec1ddd12339e29be0a93162b6570c643f27d966",
+        "servings": 6,
+        "prep_minutes": 30,
+        "tags": [
+          "contains-dairy",
+          "contains-seafood"
+        ],
+        "restrictions_reviewed": true,
+        "rights_reviewed": true,
+        "rights_review_note": "Official NIH publication and current NHLBI reuse policy reviewed; no credited third-party text restriction on selected recipes. No images or logos copied. Neutral source attribution, full source link, authored methods retained. Chosen source alternatives recorded explicitly. Product-specific broth, mustard, spray and soy-sauce composition remains uncertain where relevant.",
+        "uncertain_restrictions": [
+          "beef",
+          "chicken",
+          "dairy",
+          "egg",
+          "gluten",
+          "peanut",
+          "pork",
+          "seafood",
+          "soy"
+        ]
+      }
+    },
+    {
+      "data": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-80",
+        "name": "Mushroom Penne",
+        "page_title": "Mushroom Penne",
+        "revision_id": "NIH-10-2921-2009",
+        "revision_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=80",
+        "source_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=80",
+        "fetched_at": "2026-10-08",
+        "instructions": "1 In a 4-quart saucepan, bring 3 quarts of water to a \nboil over high heat.\n2 Add pasta, and cook according to package directions \nfor the shortest recommended time, about 8 minutes.\n3 While water heats and pasta cooks, warm olive oil in \na large nonstick pan over medium heat. \n4 Chop the mushrooms into bite-sized pieces. Cook \nthe mushrooms in the oil for 5 minutes. \n5 Meanwhile, slice onion and mince garlic. Add to \nmushrooms. Cook for 3 minutes, stirring \noccasionally. \n6 Add wine. Cook and stir to loosen any flavorful \nbrowned bits to mix into the sauce. Stir in chicken \nbroth, salt, pepper, and thyme. \n7 Drain pasta. Stir into mushroom mixture. Continue \nsimmering mixture until all moisture is absorbed, \nabout 3 minutes. \n8 Divide into four equal portions (each about 1¼ cups). \nTop each with 1 tablespoon shredded parmesan \ncheese. \nTip: Pairs beautifully with a fresh green salad.",
+        "ingredients": [
+          {
+            "canonical": "pasta",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "8 oz whole-wheat penne pasta",
+            "original": "8 oz whole-wheat penne pasta",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "olive oil",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "2 Tbsp olive oil",
+            "original": "2 Tbsp olive oil",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "mushroom",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "8 oz white mushrooms",
+            "original": "8 oz white mushrooms",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "onion",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/2 cup onion, thinly sliced",
+            "original": "1/2 C onion, thinly sliced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "garlic",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 Tbsp garlic, minced",
+            "original": "1 Tbsp garlic, minced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "red wine",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "6 Tbsp dry red wine",
+            "original": "6 Tbsp dry red wine",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "chicken stock",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "1 cup low-sodium chicken broth",
+            "original": "1 C low-sodium chicken broth",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "salt",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/4 tsp salt",
+            "original": "1/4 tsp salt",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "black pepper",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/4 tsp ground black pepper",
+            "original": "1/4 tsp ground black pepper",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "dried thyme",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 tsp dried thyme",
+            "original": "1 tsp dried thyme",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "parmesan cheese",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "4 Tbsp shredded parmesan cheese",
+            "original": "4 Tbsp shredded parmesan cheese",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "water",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "2839.058838 ml water (3 US quarts, method step 1)",
+            "original": "2839.058838 ml water (3 US quarts, method step 1)",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          }
+        ],
+        "issues": [],
+        "normalization_policy": "reviewed-source-measures-v3",
+        "publication_sha256": "dd231614d9ffcd982338104329d0410fb6c2493ffe320ab98d952ad2c9d0acc7",
+        "pdf_pages": [
+          80
+        ],
+        "original_page_text": "66 deliciously healthy dinners\nmushroom penne\nPrep time:  15 minutes\nCook time:  15 minutes\na mushroom lover’s dish that makes a quick and cozy meal at home or an elegant dish for company  \n8 oz  whole-wheat penne pasta \n2 Tbsp  olive oil\n8 oz  white mushrooms, rinsed and  \nsliced\n½ C  onion, thinly sliced\n1 Tbsp  garlic, minced or pressed  \n(about 2–3 cloves)\n6 Tbsp  dry red wine\n1 C  low-sodium chicken broth\n¼ tsp  salt \n¼ tsp  ground black pepper \n1 tsp  dried thyme\n4 Tbsp  shredded parmesan cheese\n1 In a 4-quart saucepan, bring 3 quarts of water to a \nboil over high heat.\n2 Add pasta, and cook according to package directions \nfor the shortest recommended time, about 8 minutes.\n3 While water heats and pasta cooks, warm olive oil in \na large nonstick pan over medium heat. \n4\t Chop \tthe\tmushrooms\tinto\tbite-sized\tpieces.\t\tCook\t\nthe mushrooms in the oil for 5 minutes. \n5 Meanwhile, slice onion and mince garlic.  Add to \nmushrooms.  Cook for 3 minutes, stirring \noccasionally. \n6 Add wine.  Cook and stir to loosen any flavorful \nbrowned bits to mix into the sauce.  Stir in chicken \nbroth, salt, pepper, and thyme. \n7 Drain pasta.  Stir into mushroom mixture.  Continue \nsimmering mixture until all moisture is absorbed, \nabout 3 minutes. \n8 Divide into four equal portions (each about 1¼ cups).  \nTop each with 1 tablespoon shredded parmesan \ncheese.  \nTip:  Pairs beautifully with a fresh green salad.\nyield: \n4 servings\nserving size: \nabout 1¼ C pasta\neach serving provides:\ncalories 418\ntotal fat 10 g\nsaturated fat 2 g\ncholesterol 6 mg\nsodium 436 mg\ntotal fiber 4 g\nprotein 9 g\ncarbohydrates 26 g\npotassium 70 mg",
+        "preparation_note": "Source-reported prep plus cooking: 30 minutes. Costs cover the authored batch of 4 servings; side suggestions are separate. Source-only amounts stay unknown unless a reviewed household estimate is available.",
+        "license": {
+          "name": "NHLBI public-domain website content, subject to stated exceptions and neutral attribution",
+          "url": "https://www.nhlbi.nih.gov/about/contact/trademark-branding-and-logo",
+          "history_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf",
+          "attribution": "National Heart, Lung, and Blood Institute; National Institutes of Health; U.S. Department of Health and Human Services.",
+          "images_copied": false,
+          "changes": "Ingredient identities and compatible exact measures normalized separately. Authored cooking method retained with PDF line whitespace normalized. No photographs, logos, nutrition claims or source endorsements copied.",
+          "additional_attribution": [
+            {
+              "credit": "Recipe development: David Kamen and Colleen Pierre; testing: Northern Illinois University Nutrition and Dietetics Program (publication acknowledgments).",
+              "url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=10"
+            }
+          ]
+        },
+        "content_hash": "19ac8fee71acdaf9f03ac8b0e6b363bcc7e63cef9cf8d9c98bc4e70622fb9dee"
+      },
+      "review": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-80",
+        "content_hash": "19ac8fee71acdaf9f03ac8b0e6b363bcc7e63cef9cf8d9c98bc4e70622fb9dee",
+        "servings": 4,
+        "prep_minutes": 30,
+        "tags": [
+          "contains-chicken",
+          "contains-dairy",
+          "contains-gluten"
+        ],
+        "restrictions_reviewed": true,
+        "rights_reviewed": true,
+        "rights_review_note": "Official NIH publication and current NHLBI reuse policy reviewed; no credited third-party text restriction on selected recipes. No images or logos copied. Neutral source attribution, full source link, authored methods retained. Chosen source alternatives recorded explicitly. Product-specific broth, mustard, spray and soy-sauce composition remains uncertain where relevant.",
+        "uncertain_restrictions": [
+          "dairy",
+          "gluten",
+          "soy"
+        ]
+      }
+    },
+    {
+      "data": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-83",
+        "name": "Pasta Caprese",
+        "page_title": "Pasta Caprese",
+        "revision_id": "NIH-10-2921-2009",
+        "revision_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=83",
+        "source_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=83",
+        "fetched_at": "2026-10-08",
+        "instructions": "1 In a 4-quart saucepan, bring 3 quarts of water to a \nboil over high heat.\n2 Add spaghetti, and cook according to package \ndirections for the shortest recommended time, about \n6 minutes. (Whole-wheat pasta tends to fall apart if \novercooked.)\n3 Reserve 1 cup of the cooking water, and set aside. \nDrain spaghetti. \n4 Add the spaghetti back into the pasta pot. Toss with \nolive oil and just enough reserved water to coat well. \n5 Add the tomatoes, basil, mozzarella, and olives. T oss \ngently until well mixed. \n6 Divide pasta evenly among four dinner plates (about \n2¼ cups each). Serve immediately. \nTip: Try serving with a fresh green salad drizzled with light vinaigrette dressing.",
+        "ingredients": [
+          {
+            "canonical": "pasta",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "8 oz whole-wheat thin spaghetti",
+            "original": "8 oz whole-wheat thin spaghetti",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "olive oil",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "1 Tbsp olive oil",
+            "original": "1 Tbsp olive oil",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "tomato",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "4 large tomatoes",
+            "original": "4 large tomatoes",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "basil",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/4 cup fresh basil leaves",
+            "original": "1/4 C fresh basil leaves",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "mozzarella cheese",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "3 oz part-skim mozzarella cheese",
+            "original": "3 oz part-skim mozzarella cheese",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "cured olive",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "8 pitted black olives",
+            "original": "8 pitted black olives",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "water",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "2839.058838 ml water (3 US quarts, method step 1)",
+            "original": "2839.058838 ml water (3 US quarts, method step 1)",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          }
+        ],
+        "issues": [],
+        "normalization_policy": "reviewed-source-measures-v3",
+        "publication_sha256": "dd231614d9ffcd982338104329d0410fb6c2493ffe320ab98d952ad2c9d0acc7",
+        "pdf_pages": [
+          83
+        ],
+        "original_page_text": "69deliciously healthy dinners\npasta caprese\nPrep time:  15 minutes\nCook time:    6 minutes\nuse the ripest tomatoes to create a fresh pasta sauce for this dish\n8 oz  whole-wheat thin spaghetti\n1 Tbsp  olive oil\n4  large tomatoes, rinsed, cored,  \nand cubed\n¼ C  fresh basil leaves, rinsed, dried,  \nand cut into 1/8-inch wide \nslivers\n3 oz  part-skim mozzarella cheese  \n(chunk package), cubed\n8  pitted black olives, cut into  \nlong slivers\n1 In a 4-quart saucepan, bring 3 quarts of water to a \nboil over high heat.\n2 Add spaghetti, and cook according to package \ndirections for the shortest recommended time, about \n6 minutes.  (Whole-wheat pasta tends to fall apart if \novercooked.)\n3 Reserve 1 cup of the cooking water, and set aside.  \nDrain spaghetti. \n4 Add the spaghetti back into the pasta pot.  Toss with \nolive oil and just enough reserved water to coat well. \n5\t Add \tthe\ttomatoes,\tbasil,\tmozzarella,\tand\tolives.\t\tT oss\t\ngently until well mixed. \n6 Divide pasta evenly among four dinner plates (about \n2¼ cups each).  Serve immediately. \nTip:\t\tTry\tserving\twith\ta\tfresh\tgreen\tsalad\tdrizzled\twith\tlight\tvinaigrette\tdressing.\t\nmain dishes         pastas\nyield: \n4 servings\nserving size: \n2¼ C pasta\neach serving provides:\ncalories 342\ntotal fat 10 g\nsaturated fat 3 g\ncholesterol 11 mg\nsodium 233 mg\ntotal fiber 9 g\nprotein 13 g\ncarbohydrates 52 g\npotassium 416 mg",
+        "preparation_note": "Source-reported prep plus cooking: 21 minutes. Costs cover the authored batch of 4 servings; side suggestions are separate. Source-only amounts stay unknown unless a reviewed household estimate is available.",
+        "license": {
+          "name": "NHLBI public-domain website content, subject to stated exceptions and neutral attribution",
+          "url": "https://www.nhlbi.nih.gov/about/contact/trademark-branding-and-logo",
+          "history_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf",
+          "attribution": "National Heart, Lung, and Blood Institute; National Institutes of Health; U.S. Department of Health and Human Services.",
+          "images_copied": false,
+          "changes": "Ingredient identities and compatible exact measures normalized separately. Authored cooking method retained with PDF line whitespace normalized. No photographs, logos, nutrition claims or source endorsements copied.",
+          "additional_attribution": [
+            {
+              "credit": "Recipe development: David Kamen and Colleen Pierre; testing: Northern Illinois University Nutrition and Dietetics Program (publication acknowledgments).",
+              "url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=10"
+            }
+          ]
+        },
+        "content_hash": "ea868aae0704381416309aa0b5461c1b538a2ea669da84facaf19a10f2ee7131"
+      },
+      "review": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-83",
+        "content_hash": "ea868aae0704381416309aa0b5461c1b538a2ea669da84facaf19a10f2ee7131",
+        "servings": 4,
+        "prep_minutes": 21,
+        "tags": [
+          "contains-dairy",
+          "contains-gluten",
+          "vegetarian"
+        ],
+        "restrictions_reviewed": true,
+        "rights_reviewed": true,
+        "rights_review_note": "Official NIH publication and current NHLBI reuse policy reviewed; no credited third-party text restriction on selected recipes. No images or logos copied. Neutral source attribution, full source link, authored methods retained. Chosen source alternatives recorded explicitly. Product-specific broth, mustard, spray and soy-sauce composition remains uncertain where relevant.",
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-104",
+        "name": "Broccoli with Asian Tofu",
+        "page_title": "Broccoli with Asian Tofu",
+        "revision_id": "NIH-10-2921-2009",
+        "revision_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=104",
+        "source_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=104",
+        "fetched_at": "2026-10-08",
+        "instructions": "1 Slice tofu into eight pieces. Place on a plate or flat \nsurface covered with three paper towels. Top with \nfour more paper towels. Top with another flat plate \nor cutting board. Press down evenly and gently to \nsqueeze out moisture. Throw away paper towels. \nReplace with fresh paper towels and press again. \n(The more liquid you remove, the more sauce the \ntofu will absorb.)\n2 Place tofu in a bowl just big enough to hold all eight \npieces lying on their widest side without overlapping.\n3 In a small bowl, combine the soy sauce, sesame oil, \nbrown sugar, and ginger into a marinade, and stir \nthoroughly. Pour over tofu. Carefully turn the tofu \nseveral times to coat well. Set aside.\n\n4 Meanwhile, heat a large nonstick sauté pan coated \nwith cooking spray. Add broccoli and sauté for \nabout 5 minutes, until it turns bright green and \nbecomes tender and crispy. Remove broccoli from \npan and set aside.\n5 Heat a grill pan or flat sauté pan over high heat. \nDrain tofu, reserving marinade. Place on grill pan to \nheat for about 3 minutes. Gently turn. Heat the \nsecond side for 3 minutes. \n6 At the same time, in the sauté pan over medium-low \nheat, warm the peanut oil, crushed red pepper, and \ngarlic until the garlic softens and begins to turn \nbrown, about 30 seconds to 1 minute. Add broccoli \nand reserved marinade, and gently mix until well-\ncoated. \n7 Place two slices of tofu on each plate with \none-quarter of the broccoli and marinade mixture. \nSprinkle with sesame seeds (optional). \nTip: Delicious served on top of brown rice or Asian-style noodles (soba or udon).",
+        "ingredients": [
+          {
+            "canonical": "tofu",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "16 oz firm tofu, drained",
+            "original": "16 oz firm tofu, drained",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "soy sauce",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "2 Tbsp lite soy sauce",
+            "original": "2 Tbsp lite soy sauce",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "sesame oil",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "1 tsp sesame oil (optional)",
+            "original": "1 tsp sesame oil (optional)",
+            "is_optional": true,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "brown sugar",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/2 Tbsp brown sugar",
+            "original": "1/2 Tbsp brown sugar",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "ginger",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 Tbsp fresh ginger root",
+            "original": "1 Tbsp fresh ginger root",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "broccoli",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 lb fresh broccoli",
+            "original": "1 lb fresh broccoli",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "peanut oil",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "1 Tbsp peanut oil",
+            "original": "1 Tbsp peanut oil",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "chili flake",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/4 tsp crushed red pepper",
+            "original": "1/4 tsp crushed red pepper",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "garlic",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "4 Tbsp garlic, peeled and thinly sliced",
+            "original": "4 Tbsp garlic, peeled and thinly sliced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "sesame seed",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 Tbsp sesame seeds (optional)",
+            "original": "1 Tbsp sesame seeds (optional)",
+            "is_optional": true,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "nonstick cooking spray",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "Cooking spray",
+            "original": "Cooking spray",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          }
+        ],
+        "issues": [],
+        "normalization_policy": "reviewed-source-measures-v3",
+        "publication_sha256": "dd231614d9ffcd982338104329d0410fb6c2493ffe320ab98d952ad2c9d0acc7",
+        "pdf_pages": [
+          104,
+          105
+        ],
+        "original_page_text": "90 deliciously healthy dinners\nbroccoli with asian tofu\nPrep time:  20 minutes\nCook time:  20 minutes\nthe wonder of tofu is that it takes on the flavor of your favorite marinade \n1 pkg  (16 oz) firm tofu, drained\n2 Tbsp  lite soy sauce\n1 tsp  sesame oil (optional)\n½ Tbsp  brown sugar\n1 Tbsp  fresh ginger root, finely  \nchopped or shredded  \n(or 1 tsp ground)\n1 lb  fresh broccoli, rinsed and cut  \ninto individual spears\n1 Tbsp  peanut oil or vegetable oil\n¼ tsp  crushed red pepper \n4 Tbsp  garlic, peeled and thinly sliced  \n(about 8 cloves)\n1 Tbsp  sesame seeds (optional)\nCooking spray\n1 Slice tofu into eight pieces.  Place on a plate or flat \nsurface covered with three paper towels.  Top with \nfour more paper towels.  Top with another flat plate \nor cutting board.  Press down evenly and gently to \nsqueeze\tout\tmoisture.\t\tThrow\taway\tpaper\ttowels.\t\t\nReplace with fresh paper towels and press again.  \n(The more liquid you remove, the more sauce the \ntofu will absorb.)\n2 Place tofu in a bowl just big enough to hold all eight \npieces lying on their widest side without overlapping.\n3 In a small bowl, combine the soy sauce, sesame oil, \nbrown sugar, and ginger into a marinade, and stir \nthoroughly.  Pour over tofu.  Carefully turn the tofu \nseveral times to coat well.  Set aside.\ncontinued on page 91 \n91deliciously healthy dinners\nbroccoli with asian tofu (continued)\n4 Meanwhile, heat a large nonstick sauté pan coated \nwith cooking spray.  Add broccoli and sauté for \nabout 5 minutes, until it turns bright green and \nbecomes tender and crispy.  Remove broccoli from \npan and set aside.\n5 Heat a grill pan or flat sauté pan over high heat.  \nDrain tofu, reserving marinade.  Place on grill pan to \nheat for about 3 minutes.  Gently turn.  Heat the \nsecond side for 3 minutes. \n6 At the same time, in the sauté pan over medium-low \nheat, warm the peanut oil, crushed red pepper, and \ngarlic until the garlic softens and begins to turn \nbrown, about 30 seconds to 1 minute.  Add broccoli \nand reserved marinade, and gently mix until well-\ncoated. \n7 Place two slices of tofu on each plate with \none-quarter of the broccoli and marinade mixture.  \nSprinkle with sesame seeds (optional).  \nTip:  Delicious served on top of brown rice or Asian-style noodles (soba or udon).  \nyield: \n4 servings\nserving size: \n2 slices tofu, with broccoli and  \nmarinade mixture\neach serving provides:\ncalories  183\ntotal fat  11 g\nsaturated fat  2 g\ncholesterol  0 mg\nsodium  341 mg\ntotal fiber  4 g\nprotein  14 g\ncarbohydrates  13 g\npotassium  556 mg\nmain dishes         vegetarian",
+        "preparation_note": "Source-reported prep plus cooking: 40 minutes. Costs cover the authored batch of 4 servings; side suggestions are separate. Source-only amounts stay unknown unless a reviewed household estimate is available.",
+        "license": {
+          "name": "NHLBI public-domain website content, subject to stated exceptions and neutral attribution",
+          "url": "https://www.nhlbi.nih.gov/about/contact/trademark-branding-and-logo",
+          "history_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf",
+          "attribution": "National Heart, Lung, and Blood Institute; National Institutes of Health; U.S. Department of Health and Human Services.",
+          "images_copied": false,
+          "changes": "Ingredient identities and compatible exact measures normalized separately. Authored cooking method retained with PDF line whitespace normalized. No photographs, logos, nutrition claims or source endorsements copied.",
+          "additional_attribution": [
+            {
+              "credit": "Recipe development: David Kamen and Colleen Pierre; testing: Northern Illinois University Nutrition and Dietetics Program (publication acknowledgments).",
+              "url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=10"
+            }
+          ]
+        },
+        "content_hash": "d28b8d9fb6a98bc360789b0bc47efcd88392107e23838b3cc49a221ce18ae8c6"
+      },
+      "review": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-104",
+        "content_hash": "d28b8d9fb6a98bc360789b0bc47efcd88392107e23838b3cc49a221ce18ae8c6",
+        "servings": 4,
+        "prep_minutes": 40,
+        "tags": [
+          "contains-gluten",
+          "contains-peanut",
+          "contains-soy"
+        ],
+        "restrictions_reviewed": true,
+        "rights_reviewed": true,
+        "rights_review_note": "Official NIH publication and current NHLBI reuse policy reviewed; no credited third-party text restriction on selected recipes. No images or logos copied. Neutral source attribution, full source link, authored methods retained. Chosen source alternatives recorded explicitly. Product-specific broth, mustard, spray and soy-sauce composition remains uncertain where relevant.",
+        "uncertain_restrictions": [
+          "beef",
+          "chicken",
+          "dairy",
+          "egg",
+          "gluten",
+          "peanut",
+          "pork",
+          "seafood",
+          "soy"
+        ]
+      }
+    },
+    {
+      "data": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-109",
+        "name": "Edamame Stew",
+        "page_title": "Edamame Stew",
+        "revision_id": "NIH-10-2921-2009",
+        "revision_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=109",
+        "source_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=109",
+        "fetched_at": "2026-10-08",
+        "instructions": "1 Place frozen edamame in a deep saucepan with \njust enough water to cover. Bring to a boil over high \nheat. Reduce heat to medium and cover. Cook for \n5 minutes. Drain. Set aside. \n2 While soybeans cook, chop tomatoes, zucchini, \nand onion. \n3 In a large nonstick sauté pan, cook onion in olive oil \nover medium heat until soft, about 5 minutes. \n4 Stir in cumin, cayenne pepper, and allspice (or \ncinnamon/pumpkin pie spice). Cook and stir for \nabout 2 minutes.\n5 Add garlic. Cook and stir for 1 minute. \n6 Stir in the drained edamame, tomatoes, zucchini, \ncorn, and salt. \n7 Cover. Simmer until zucchini is tender, about \n15 minutes. \n8 Stir in lemon juice and oregano. \n9 Serve immediately.\nTip: Serve over brown rice for a complete meal.\n* Frozen edamame is available in most grocery stores.",
+        "ingredients": [
+          {
+            "canonical": "edamame",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "16 oz frozen shelled edamame",
+            "original": "16 oz frozen shelled edamame",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "canned tomato",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "35 oz whole peeled canned tomatoes with basil",
+            "original": "35 oz whole peeled canned tomatoes with basil",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "zucchini",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "2 cup zucchini, sliced",
+            "original": "2 C zucchini, sliced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "onion",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 cup yellow onion, diced",
+            "original": "1 C yellow onion, diced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "olive oil",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "1 Tbsp olive oil",
+            "original": "1 Tbsp olive oil",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "cumin",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 Tbsp ground cumin",
+            "original": "1 Tbsp ground cumin",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "cayenne pepper",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/2 tsp ground cayenne pepper",
+            "original": "1/2 tsp ground cayenne pepper",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "allspice",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/4 tsp ground allspice",
+            "original": "1/4 tsp ground allspice",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "garlic",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "2 Tbsp garlic, minced",
+            "original": "2 Tbsp garlic, minced",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "sweet corn",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1 cup frozen yellow corn",
+            "original": "1 C frozen yellow corn",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "salt",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/4 tsp salt",
+            "original": "1/4 tsp salt",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "lemon juice",
+            "quantity": null,
+            "unit": "ml",
+            "source_measure": "2 Tbsp lemon juice",
+            "original": "2 Tbsp lemon juice",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          },
+          {
+            "canonical": "dried oregano",
+            "quantity": null,
+            "unit": "g",
+            "source_measure": "1/2 tsp dried oregano",
+            "original": "1/2 tsp dried oregano",
+            "is_optional": false,
+            "identity_rule": "reviewed-canonical-form",
+            "quantity_policy": "source-measure-pantry-required"
+          }
+        ],
+        "issues": [],
+        "normalization_policy": "reviewed-source-measures-v3",
+        "publication_sha256": "dd231614d9ffcd982338104329d0410fb6c2493ffe320ab98d952ad2c9d0acc7",
+        "pdf_pages": [
+          109
+        ],
+        "original_page_text": "95deliciously healthy dinners\nedamame stew\nPrep time:  20 minutes\nCook time:  20 minutes\nthis spicy stew can be frozen for later use  \n1 bag  (16 oz) frozen shelled edamame  \n(green soybeans)*\n1 can  (35 oz) no-salt-added  \nItalian whole peeled tomatoes  \nwith basil, diced into small  \nchunks\n2 C  zucchini, rinsed, quartered, and  \nsliced\n1 C  yellow onion, diced\n1 Tbsp  olive oil\n1 Tbsp  ground cumin\n¼ tsp  ground cayenne pepper\n½ tsp  ground allspice (or substitute \ncinnamon or pumpkin pie spice)\n2 Tbsp  garlic, minced or pressed  \n(about 5 cloves)\n1 C  frozen yellow corn\n¼ tsp  salt \n2 Tbsp  lemon juice (or 1 large lemon,  \nfreshly juiced)\n½ tsp  dried oregano\n1\t Place \tfrozen\tedamame\tin\ta\tdeep\tsaucepan\twith\t\njust enough water to cover.  Bring to a boil over high \nheat.  Reduce heat to medium and cover.  Cook for  \n5 minutes.  Drain.  Set aside. \n2\t While \tsoybeans\tcook,\tchop\ttomatoes,\tzucchini,\t\nand onion. \n3 In a large nonstick sauté pan, cook onion in olive oil \nover medium heat until soft, about 5 minutes. \n4 Stir in cumin, cayenne pepper, and allspice (or \ncinnamon/pumpkin pie spice).  Cook and stir for \nabout 2 minutes.\n5 Add garlic.  Cook and stir for 1 minute. \n6\t Stir \tin\tthe\tdrained\tedamame,\ttomatoes,\tzucchini,\t\ncorn, and salt. \n7\t Cover. \t\tSimmer\tuntil\tzucchini\tis\ttender,\tabout\t\n15 minutes. \n8 Stir in lemon juice and oregano. \n9 Serve immediately.\nTip:  Serve over brown rice for a complete meal.\n*\tFrozen\tedamame\tis\tavailable\tin\tmost\tgrocery\tstores.\nyield: \n4 servings\nserving size: \n2 C stew \neach serving provides:\ncalories  285\ntotal fat  10 g\nsaturated fat  1 g\ncholesterol  0 mg\nsodium  303 mg\ntotal fiber  14 g\nprotein  16 g\ncarbohydrates  40 g\npotassium  1,227 mg\nmain dishes         vegetarian",
+        "preparation_note": "Source-reported prep plus cooking: 40 minutes. Costs cover the authored batch of 4 servings; side suggestions are separate. Source-only amounts stay unknown unless a reviewed household estimate is available.",
+        "license": {
+          "name": "NHLBI public-domain website content, subject to stated exceptions and neutral attribution",
+          "url": "https://www.nhlbi.nih.gov/about/contact/trademark-branding-and-logo",
+          "history_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf",
+          "attribution": "National Heart, Lung, and Blood Institute; National Institutes of Health; U.S. Department of Health and Human Services.",
+          "images_copied": false,
+          "changes": "Ingredient identities and compatible exact measures normalized separately. Authored cooking method retained with PDF line whitespace normalized. No photographs, logos, nutrition claims or source endorsements copied.",
+          "additional_attribution": [
+            {
+              "credit": "Recipe development: David Kamen and Colleen Pierre; testing: Northern Illinois University Nutrition and Dietetics Program (publication acknowledgments).",
+              "url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=10"
+            }
+          ]
+        },
+        "content_hash": "0a70e9a365e288b4a3b37108794448f87fa529e85141abe21769471f4765e014"
+      },
+      "review": {
+        "source": "nhlbi",
+        "external_id": "10-2921-page-109",
+        "content_hash": "0a70e9a365e288b4a3b37108794448f87fa529e85141abe21769471f4765e014",
+        "servings": 4,
+        "prep_minutes": 40,
+        "tags": [
+          "contains-soy",
+          "vegan",
+          "vegetarian"
+        ],
+        "restrictions_reviewed": true,
+        "rights_reviewed": true,
+        "rights_review_note": "Official NIH publication and current NHLBI reuse policy reviewed; no credited third-party text restriction on selected recipes. No images or logos copied. Neutral source attribution, full source link, authored methods retained. Chosen source alternatives recorded explicitly. Product-specific broth, mustard, spray and soy-sauce composition remains uncertain where relevant.",
+        "uncertain_restrictions": []
+      }
+    }
+  ],
+  "new_ingredients": [],
+  "source_review": {
+    "selected": "NHLBI NIH publication 10-2921",
+    "preferred_new_source": "Professionally developed tested publications; Wikibooks no longer preferred for new acquisition.",
+    "rights_url": "https://www.nhlbi.nih.gov/about/contact/trademark-branding-and-logo",
+    "publication_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf",
+    "publication_sha256": "dd231614d9ffcd982338104329d0410fb6c2493ffe320ab98d952ad2c9d0acc7"
+  }
+}

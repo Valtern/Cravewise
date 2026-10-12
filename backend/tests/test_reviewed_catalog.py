@@ -99,6 +99,7 @@ def test_real_recipes_pantry_attribution_restrictions_and_zero_http(db):
         real_ingredients = {"dark chocolate", "silken tofu", "egg", "cream", "sugar", "water"}
         request = {
             "budget": "1000",
+            "recipe_scope": "dessert",
             "available_ingredients": [],
             "limit": 100,
             "excluded_ingredients": sorted({i["name"] for i in pantry} - real_ingredients),

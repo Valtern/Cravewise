@@ -5,6 +5,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
+from starlette.middleware.gzip import GZipMiddleware
 
 from app.api.routes.auth import router as auth_router
 from app.api.routes.health import router as health_router
@@ -17,7 +18,14 @@ from app.core.security import APISafeguards, FixedWindowLimiter
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
-    app = FastAPI(title="CraveWise API", version="0.1.0")
+    app = FastAPI(
+        title="CraveWise API",
+        version="0.1.0",
+        docs_url="/docs" if settings.api_docs_enabled else None,
+        redoc_url=None,
+        # The Android release safety gate verifies the public API contract here.
+        openapi_url="/openapi.json",
+    )
     app.state.settings = settings
     app.state.limiter = FixedWindowLimiter(settings.rate_limit_window_seconds)
 
@@ -31,11 +39,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         errors = [{key: item[key] for key in ("loc", "msg", "type")} for item in error.errors()]
         return JSONResponse({"detail": errors}, status_code=422)
 
+    app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
     app.add_middleware(APISafeguards, settings=settings, limiter=app.state.limiter)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.allowed_origins,
-        allow_methods=["*"],
+        allow_methods=["GET", "POST", "PUT", "PATCH"],
         allow_headers=["*"],
         expose_headers=["Retry-After"],
     )

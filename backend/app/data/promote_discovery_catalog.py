@@ -60,7 +60,9 @@ def main() -> None:
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--expected-host")
     parser.add_argument("--report", type=Path)
-    parser.add_argument("--bundle", choices=["discovery", "practical"], default="discovery")
+    parser.add_argument(
+        "--bundle", choices=["discovery", "practical", "professional"], default="discovery"
+    )
     args = parser.parse_args()
     engine = None
     try:
@@ -73,7 +75,15 @@ def main() -> None:
             result = promote_discovery_catalog(
                 session,
                 dry_run=not args.write,
-                bundle=PRACTICAL_CATALOG if args.bundle == "practical" else DISCOVERY_CATALOG,
+                bundle=(
+                    json.loads(
+                        Path(__file__).with_name("professional_catalog.json").read_text("utf-8")
+                    )
+                    if args.bundle == "professional"
+                    else PRACTICAL_CATALOG
+                    if args.bundle == "practical"
+                    else DISCOVERY_CATALOG
+                ),
             )
         output = json.dumps(result, indent=2)
         if args.report:

@@ -4,7 +4,8 @@ from collections.abc import Iterator
 from functools import lru_cache
 
 from fastapi import HTTPException, Request
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event, text
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import DeclarativeBase, Session
 
 
@@ -18,9 +19,39 @@ def engine_for_url(url: str):
     return create_engine(url, pool_pre_ping=True)
 
 
+@lru_cache
+def api_engine_for_url(url: str):
+    """Bound API connections separately from offline import/sync tooling."""
+    if make_url(url).get_backend_name() != "postgresql":
+        return engine_for_url(url)
+    return create_engine(
+        url,
+        pool_pre_ping=True,
+        pool_size=4,
+        max_overflow=0,
+        pool_timeout=2,
+        connect_args={"connect_timeout": 5},
+    )
+
+
+@event.listens_for(Session, "after_begin")
+def api_transaction_limits(session, transaction, connection):
+    # SET LOCAL works with transaction poolers and is reapplied after auth commits.
+    # This marker is set only by the HTTP dependency; ingestion is unaffected.
+    if session.info.get("api_request") and connection.dialect.name == "postgresql":
+        for name, value in (
+            ("statement_timeout", "8000ms"),
+            ("lock_timeout", "2000ms"),
+            ("idle_in_transaction_session_timeout", "15000ms"),
+        ):
+            connection.execute(
+                text("SELECT set_config(:name, :value, true)"), {"name": name, "value": value}
+            )
+
+
 def get_session(request: Request) -> Iterator[Session]:
     url = request.app.state.settings.sqlalchemy_database_url
     if not url:
         raise HTTPException(status_code=503, detail="Database is not configured")
-    with Session(engine_for_url(url)) as session:
+    with Session(api_engine_for_url(url), info={"api_request": True}) as session:
         yield session

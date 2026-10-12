@@ -41,11 +41,45 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
     return AppScaffold(
       currentRoute: AppRoutes.recommendations,
       eyebrow: 'Step 03 / Meals',
-      title: 'Meals for you',
+      title: constraints.recipeScope == 'meals'
+          ? 'Meals for you'
+          : 'Recipes for you',
       subtitle: constraints.budget == null
           ? 'Recipes matching your food restrictions, with pantry matches first.'
           : 'Recipes whose estimated missing-ingredient costs fit your budget.',
       children: [
+        DropdownButtonFormField<String>(
+          key: ValueKey('recipe_scope_${constraints.recipeScope}'),
+          initialValue: constraints.recipeScope,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'Recipe category'),
+          items: const [
+            DropdownMenuItem(
+              value: 'meals',
+              child: Text('Meals and breakfast'),
+            ),
+            DropdownMenuItem(value: 'main', child: Text('Main dishes')),
+            DropdownMenuItem(value: 'breakfast', child: Text('Breakfast')),
+            DropdownMenuItem(value: 'side', child: Text('Side dishes')),
+            DropdownMenuItem(value: 'snack', child: Text('Snacks')),
+            DropdownMenuItem(value: 'dessert', child: Text('Desserts')),
+            DropdownMenuItem(value: 'beverage', child: Text('Drinks')),
+            DropdownMenuItem(
+              value: 'component',
+              child: Text('Cooking preparations'),
+            ),
+            DropdownMenuItem(
+              value: 'all',
+              child: Text('All recipes, including preparations'),
+            ),
+          ],
+          onChanged: (scope) {
+            if (scope == null) return;
+            ref.read(constraintsProvider.notifier).setRecipeScope(scope);
+            ref.read(recommendationsProvider.notifier).fetchRecommendations();
+          },
+        ),
+        const SizedBox(height: 12),
         // Active parameters summary
         AppPanel(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

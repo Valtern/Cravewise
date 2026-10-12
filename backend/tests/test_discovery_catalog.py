@@ -37,15 +37,17 @@ def test_append_replay_and_all_pages_preserve_safety_and_existing_data(real_engi
             assert len(candidates) == 266
             pages = [
                 recommend_from_candidates(
-                    candidates, MealSearchConstraints(budget=None, limit=100, offset=n)
+                    candidates,
+                    MealSearchConstraints(budget=None, recipe_scope="all", limit=100, offset=n),
                 )
                 for n in (0, 100, 200, 300)
             ]
-            assert [len(p.recommendations) for p in pages] == [100, 100, 66, 0]
+            assert [len(p.recommendations) for p in pages] == [100, 100, 62, 0]
             ids = [r.id for p in pages for r in p.recommendations]
-            assert len(ids) == len(set(ids)) == 266
+            assert len(ids) == len(set(ids)) == 262
             assert pages[1] == recommend_from_candidates(
-                reversed(candidates), MealSearchConstraints(budget=None, limit=100, offset=100)
+                reversed(candidates),
+                MealSearchConstraints(budget=None, recipe_scope="all", limit=100, offset=100),
             )
             for recipe in candidates:
                 all_foods = [i.ingredient.normalized_name for i in recipe.ingredients]

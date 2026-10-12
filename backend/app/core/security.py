@@ -1,7 +1,11 @@
-"""Small, per-process safeguards for the development API."""
+"""Bounded safeguards for a single-worker, single-replica beta API."""
 
+import asyncio
+import json
+import logging
 from collections import OrderedDict
 from collections.abc import Callable
+from hashlib import sha256
 from ipaddress import ip_address
 from math import ceil
 from time import monotonic
@@ -10,6 +14,8 @@ from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.core.config import Settings
+
+logger = logging.getLogger(__name__)
 
 
 class FixedWindowLimiter:
@@ -59,6 +65,10 @@ class APISafeguards:
         self.app = app
         self.settings = settings
         self.limiter = limiter
+        self.account_limiter = FixedWindowLimiter(settings.login_account_window_seconds)
+        self.active = 0
+        self.active_buckets: dict[str, int] = {}
+        self.last_log: dict[tuple[str, int], float] = {}
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -71,7 +81,10 @@ class APISafeguards:
                     *message["headers"],
                     (b"x-content-type-options", b"nosniff"),
                 ]
-                if scope["path"].startswith("/api/v1/auth/"):
+                if (
+                    scope["path"].startswith("/api/v1/auth/")
+                    or scope["path"].rstrip("/") == "/api/v1/recommendations"
+                ):
                     message["headers"].append((b"cache-control", b"no-store"))
             await send(message)
 
@@ -91,33 +104,106 @@ class APISafeguards:
         }:
             if method in {"GET", "POST", "PATCH", "PUT"}:
                 bucket = ("auth_sessions", self.settings.auth_session_rate_limit)
+        protected = path != "/health" and method != "OPTIONS"
+
+        async def reject(status: int, detail: str, retry: int = 0) -> None:
+            # Aggregate once per route class/status/minute; no PII, tokens or payloads.
+            key = (bucket[0] if bucket else "other", status)
+            now = monotonic()
+            if now - self.last_log.get(key, -60) >= 60:
+                logger.warning("api_guard_rejection bucket=%s status=%s", *key)
+                self.last_log[key] = now
+            await JSONResponse(
+                {"detail": detail},
+                status_code=status,
+                headers={"Retry-After": str(retry)} if retry else None,
+            )(scope, receive, send_headers)
+
+        if self.settings.rate_limit_enabled and protected:
+            retry = self.limiter.hit(("global", "api"), self.settings.global_api_rate_limit)
+            if not retry and bucket and bucket[0] in {"recommendations", "auth"}:
+                ceiling = (
+                    self.settings.global_recommendation_rate_limit
+                    if bucket[0] == "recommendations"
+                    else self.settings.global_auth_rate_limit
+                )
+                retry = self.limiter.hit(("global", bucket[0]), ceiling)
+            if retry:
+                await reject(429, "Too many requests", retry)
+                return
         if self.settings.rate_limit_enabled and bucket:
             client = client_address(scope, railway=bool(self.settings.railway_environment_id))
+            try:
+                address = ip_address(client)
+                if address.version == 6:
+                    # Privacy/rotating IPv6 interface addresses share one /64 quota.
+                    client = str(int(address) >> 64) + "/64"
+            except ValueError:
+                pass
             retry = self.limiter.hit((client, bucket[0]), bucket[1])
             if retry:
-                await JSONResponse(
-                    {"detail": "Too many requests"},
-                    status_code=429,
-                    headers={"Retry-After": str(retry)},
-                )(scope, receive, send_headers)
+                await reject(429, "Too many requests", retry)
                 return
 
-        if method in {"POST", "PUT", "PATCH"}:
+        kind = bucket[0] if bucket else "other"
+        ceiling = {
+            "recommendations": self.settings.max_concurrent_recommendations,
+            "auth": self.settings.max_concurrent_auth,
+        }.get(kind, self.settings.max_concurrent_requests)
+        if protected and (
+            self.active >= self.settings.max_concurrent_requests
+            or self.active_buckets.get(kind, 0) >= ceiling
+        ):
+            await reject(503, "API busy; retry shortly", 1)
+            return
+        if protected:
+            self.active += 1
+            self.active_buckets[kind] = self.active_buckets.get(kind, 0) + 1
+        try:
+            await self.dispatch(scope, receive, send_headers, reject)
+        finally:
+            if protected:
+                self.active -= 1
+                self.active_buckets[kind] -= 1
+
+    async def dispatch(self, scope, receive, send, reject) -> None:
+        if scope["method"] in {"POST", "PUT", "PATCH"}:
             # Bound actual bytes, including chunked bodies, before JSON parsing.
             buffer = bytearray()
+            deadline = monotonic() + self.settings.request_body_timeout_seconds
             while True:
-                message = await receive()
+                try:
+                    message = await asyncio.wait_for(receive(), max(0, deadline - monotonic()))
+                except TimeoutError:
+                    await reject(408, "Request body timed out")
+                    return
                 if message["type"] == "http.disconnect":
                     return
                 body = message.get("body", b"")
                 if len(buffer) + len(body) > self.settings.max_request_body_bytes:
-                    await JSONResponse({"detail": "Request body too large"}, status_code=413)(
-                        scope, receive, send_headers
-                    )
+                    await reject(413, "Request body too large")
                     return
                 buffer.extend(body)
                 if not message.get("more_body", False):
                     break
+
+            if (
+                self.settings.rate_limit_enabled
+                and scope["path"].rstrip("/") == "/api/v1/auth/login"
+            ):
+                try:
+                    data = json.loads(buffer)
+                    email = data.get("email") if isinstance(data, dict) else None
+                except (ValueError, UnicodeDecodeError):
+                    email = None
+                if isinstance(email, str) and len(email) <= 254:
+                    key = sha256(email.strip().lower().encode()).hexdigest()
+                    retry = self.account_limiter.hit(
+                        (key, "login"), self.settings.login_account_rate_limit
+                    )
+                    if retry:
+                        await reject(429, "Too many requests", retry)
+                        return
 
             async def buffered_receive() -> Message:
                 nonlocal buffer
@@ -127,6 +213,6 @@ class APISafeguards:
                     return {"type": "http.request", "body": body, "more_body": False}
                 return await receive()
 
-            await self.app(scope, buffered_receive, send_headers)
+            await self.app(scope, buffered_receive, send)
         else:
-            await self.app(scope, receive, send_headers)
+            await self.app(scope, receive, send)

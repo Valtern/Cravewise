@@ -1,8 +1,9 @@
 # CraveWise backend
 
-The current experimental milestone adds continuous browsing, 300 reviewed recipes
-and offline quantity estimates. See [practical recommendations](../docs/practical-recommendations.md)
-for frozen sources, limitations, exact costing and guarded development promotion.
+The current experimental milestone adds source-bound recipe quality reviews,
+seven professionally developed recipes and API resource bounds. See
+[recipe quality and security](../docs/recipe-quality-and-security.md) for the
+307-record audit, 95 default meals, source policy and reproducible verification.
 
 The backend is a small FastAPI modular monolith with a deterministic Phase 1 recommendation engine, canonical ingredient catalog and lightweight public API safeguards. The Flutter app calls this API through Dio with Riverpod session state.
 
@@ -24,9 +25,9 @@ The API uses synchronous FastAPI handlers and SQLAlchemy sessions. `GET /health`
 
 ## Frontend integration contract
 
-Public development base URL: **`https://cravewise-api-development.up.railway.app`**. Health, OpenAPI/docs, ingredient and recipe catalogs, and stateless recommendations remain public. Account read/update requires a customer session. The development catalog contains 212 reviewed Wikibooks recipes and 100 inactive synthetic fixtures. See [recommendation modes](../docs/recommendation-modes.md) for the current contract and source audit.
+Public development base URL: **`https://cravewise-api-development.up.railway.app`**. Health, OpenAPI, ingredient and recipe catalogs, and stateless recommendations remain public. Interactive docs are disabled by default. Account read/update requires a customer session. The reviewed development catalog has 307 active imports and 100 inactive synthetic fixtures; default Meals selects 95 main/breakfast records. The quality audit preserves the earlier source history.
 
-`GET /api/v1/ingredients` returns the complete database-backed canonical vocabulary: currently **263** objects containing only `id` and `name`, sorted by normalized name then ID. A real excerpt (first two records) is:
+`GET /api/v1/ingredients` returns the complete database-backed canonical vocabulary: currently **307** objects containing only `id` and `name`, sorted by normalized name then ID. A real excerpt (first two records) is:
 
 ```json
 [
@@ -43,7 +44,7 @@ The request and response below describe Phase 1. Handle empty recommendations as
 
 ## Phase 1 recommendations
 
-`POST /api/v1/recommendations` loads the structured catalog, applies hard identity/exclusion/restriction rules, evaluates costs when a numeric budget requires them, then ranks by pantry relevance. Explicit null budget selects No limit. Runtime inference and external HTTP are absent.
+`POST /api/v1/recommendations` filters reviewed `recipe_scope` before loading the structured catalog, applies hard identity/exclusion/restriction rules, evaluates costs when a numeric budget requires them, then ranks by pantry relevance. Default scope is `meals`; explicit category and `all` scopes preserve useful non-meals. Explicit null budget selects No limit. Runtime inference and external HTTP are absent.
 
 - **Pantry:** lowercase, trimmed, collapsed-whitespace names match catalog normalized names exactly. Duplicates are removed; unknown pantry names have no effect. Presence covers the entire recipe quantity. Pantry quantities and synonyms are not modeled.
 - **Restrictions:** `restrictions` accepts `pork`, `beef`, `chicken`, `seafood`, `dairy`, `egg`, `peanut`, `soy`, `gluten`, `vegetarian` and `vegan`. Ingredient categories map to validated `contains-*` recipe tags; diets require their positive diet tag and exclude conflicting animal/dairy/egg tags. `excluded_ingredients` excludes exact normalized names and also recognizes those ingredient-category identifiers (for example `pork` covers ground pork). Exclusions still apply to optional ingredients declared by a recipe. These are user-declared filters, not medical guarantees.
@@ -111,7 +112,7 @@ Register/login/refresh return `access_token`, `refresh_token`, `token_type: bear
 
 All auth responses use `Cache-Control: no-store`. Credential/token inputs use secret types, bounded bodies and sanitized 422 responses that never echo input values. Database errors return safe 503 responses. Auth remains inside the existing modular monolith and uses the existing explicit CORS and per-process limiter.
 
-Configuration (all optional with bounded defaults): `ACCESS_TOKEN_MINUTES=15`, `REFRESH_TOKEN_DAYS=30`, `AUTH_RATE_LIMIT=10` (login/register combined per IP/window), `AUTH_SESSION_RATE_LIMIT=60` (me/update/refresh/logout combined). The existing `RATE_LIMIT_WINDOW_SECONDS=60` applies; failures count, and excess requests return 429/Retry-After. These counters reset per process and do not provide distributed brute-force protection.
+Configuration (all optional with bounded defaults): `ACCESS_TOKEN_MINUTES=15`, `REFRESH_TOKEN_DAYS=30`, `AUTH_RATE_LIMIT=10` (login/register combined per IP/window), `AUTH_SESSION_RATE_LIMIT=60` (me/update/refresh/logout combined). The existing `RATE_LIMIT_WINDOW_SECONDS=60` applies; failures count, and excess requests return 429/Retry-After. Account login and global quotas now supplement these limits; concurrency and API database waits are bounded. Sessions are capped at five per account. See the quality/security guide for exact defaults and the required single-worker/single-replica boundary. Counters reset per process and remain unsuitable for distributed enforcement.
 
 Password changes, recovery/email delivery and email verification are deferred. Customers must retain their password; no fake recovery endpoint is offered. Require HTTPS for deployed credentials. Flutter mobile stores only refresh material in platform secure storage; web uses the secure-storage package's experimental WebCrypto store and needs frontend HTTPS/HSTS/script protections. Tokens remain accessible to same-origin JavaScript on web. Offline client logout cannot guarantee server revocation until expiration.
 
@@ -127,7 +128,7 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 uvicorn app.main:app --reload --no-proxy-headers
 ```
 
-Open `http://127.0.0.1:8000/health` or the API docs at `/docs`. Leaving `DATABASE_URL` empty is sufficient for API and test work that does not need PostgreSQL. `CORS_ORIGINS` is a comma-separated list of exact browser origins; the example supports local Flutter web on port 3000 (`flutter run -d chrome --web-port 3000`). Configure actual deployed web origins rather than a wildcard. Native Flutter clients are not subject to browser CORS.
+Open `http://127.0.0.1:8000/health`. Set `API_DOCS_ENABLED=true` locally to enable `/docs`; OpenAPI remains available for contract checks. Leaving `DATABASE_URL` empty is sufficient for API and test work that does not need PostgreSQL. `CORS_ORIGINS` is a comma-separated list of exact browser origins; the example supports local Flutter web on port 3000 (`flutter run -d chrome --web-port 3000`). Configure actual deployed web origins rather than a wildcard. Native Flutter clients are not subject to browser CORS.
 
 The CraveWise Neon project has a `development` branch connected for local backend work. Put that branch's direct PostgreSQL connection string in `backend/.env` as `DATABASE_URL`; keep its TLS parameter such as `sslmode=require`. The file is Git-ignored. Plain `postgresql://` or `postgres://` URIs are converted to SQLAlchemy's `postgresql+psycopg://` scheme. Use a direct connection for Alembic migrations; no production database is configured for this backend.
 
@@ -177,7 +178,7 @@ Publish the migration before any Neon application. Deploy through approved main 
 
 ## Railway development deployment
 
-The development API is deployed at [https://cravewise-api-development.up.railway.app](https://cravewise-api-development.up.railway.app/docs). Railway project `CraveWise`, environment `development`, service `cravewise-api` builds `Valtern/Cravewise` branch `main` with root directory `/backend` and the existing Dockerfile.
+The development API is deployed at [CraveWise development health](https://cravewise-api-development.up.railway.app/health). Railway project `CraveWise`, environment `development`, service `cravewise-api` builds `Valtern/Cravewise` branch `experimental` with root directory `/backend`, Wait for CI, one replica and the existing Dockerfile.
 
 Configure these in Railway service settings:
 
@@ -185,7 +186,7 @@ Configure these in Railway service settings:
 - Variables: `DATABASE_URL` contains the direct TLS connection to Neon's `development` branch; `CORS_ORIGINS` is `http://localhost:3000,http://127.0.0.1:3000`. Keep credentials only in Railway variables or the ignored local `.env`.
 - Uvicorn binds to `0.0.0.0` using Railway's automatic `PORT` variable (default 8000 locally), with `--no-proxy-headers` so arbitrary forwarded headers cannot rewrite its socket peer.
 
-Use service settings to reproduce this configuration: Railway currently prevents new services from opting into deprecated config-as-code files. Public checks return `200 {"status":"ok"}` from `/health`, 74 canonical ingredients and 100 synthetic development summaries from `/api/v1/recipes?limit=100`, confirming the database path. OpenAPI documentation is at `/docs`. The Neon production branch is unused.
+Use service settings to reproduce this configuration. Public health returns `200 {"status":"ok"}`; the canonical catalog contains 307 ingredients. Interactive `/docs` is disabled by default and `/openapi.json` remains available for release contract checks. The Neon production branch is unused.
 
 On 30 September 2026, Railway pre-deploy failed because development had already been upgraded to `0002_customer_auth` while the revision was still uncommitted. Publishing the tested migration through `experimental` PR #4 restored deployment after PR/main CI passed. Live register/login/name-update/refresh/logout and recommendation checks passed. Keep every applied revision in the deployed repository; do not fix this mismatch by stamping backward or resetting data.
 
@@ -201,15 +202,15 @@ Defaults in `Settings` and `.env.example`:
 | `RATE_LIMIT_WINDOW_SECONDS` | `60` | Window starts on a client's first request |
 | `MAX_REQUEST_BODY_BYTES` | `65536` | 64 KiB for POST/PUT/PATCH bodies |
 
-Invalid requests count toward their route allowance. Excess returns `429 {"detail":"Too many requests"}` with integer-second `Retry-After`; blocked requests do not extend the window. Health checks, docs and OPTIONS are exempt. The body safeguard counts actual bytes, including chunked transfers, before JSON parsing; oversized bodies return `413 {"detail":"Request body too large"}`. Responses include `X-Content-Type-Options: nosniff`; no CSP is added, so Swagger remains usable.
+Invalid requests count toward their route allowance. Excess returns `429 {"detail":"Too many requests"}` with integer-second `Retry-After`; blocked requests do not extend the window. Health and OPTIONS are exempt from application quotas. Actual bytes, including chunked transfers, are counted before JSON parsing; oversized bodies return 413 and incomplete bodies time out after ten seconds with 408. Global quotas, concurrency bounds and API-only database timeouts supplement the table above; see [the security review](../docs/recipe-quality-and-security.md) for exact defaults. Responses include `X-Content-Type-Options: nosniff`.
 
 **Client identity:** when Railway's automatic `RAILWAY_ENVIRONMENT_ID` is present, the application uses its documented [public-ingress `X-Real-IP`](https://docs.railway.com/networking/public-networking/specs-and-limits) if it is one valid IPv4/IPv6 address; missing, invalid or duplicate values fall back to the socket peer. This trusts Railway public ingress to supply the client address. Local execution uses the socket peer and ignores supplied `X-Real-IP`; `X-Forwarded-For` is never read. Keep Uvicorn proxy rewriting disabled, do not set the Railway marker locally, and reassess this trust boundary before exposing a direct origin or adding another ingress path. Clients sharing a public IP share the allowance.
 
-**Storage limitation:** counters live in each running process/replica and reset on restart. The current service has one worker/replica. The limiter holds at most 10,000 active client/scope buckets; when full it rejects new buckets until space expires, preserving existing counters. Fixed windows permit short bursts around boundaries. Multiple workers/replicas would need shared storage such as Redis; none is added now. These controls cover casual abuse, not distributed attacks or connection-level timeouts.
+**Storage limitation:** counters live in each running process/replica and reset on restart. The Docker command pins one worker; the current service has one replica. The limiter holds at most 10,000 active client/scope buckets; when full it rejects new buckets until space expires, preserving existing counters. Fixed windows permit short bursts around boundaries. Multiple workers/replicas require shared or edge quotas; no new infrastructure is added. These controls protect a monitored small beta, not unrestricted distributed traffic or all connection-level attacks.
 
 SQLAlchemy ORM queries remain structured/parameterized; ingredient names are evaluated as literal strings in the recommendation service, never interpolated into SQL. Pydantic retains enum, budget, currency, result-limit and unknown-field validation. Database errors remain safe 503 responses. CORS continues to list exact permitted origins. Auth adds its own account schema and dependencies; recommendation semantics are unchanged.
 
-Railway currently runs under a trial allowance (30 days or $5 credit); continued hosting requires reviewing the account plan before that allowance expires.
+Recheck Railway allocation and replica settings before increasing traffic; this milestone changes no billing plan.
 
 Semantic retrieval, embeddings, pgvector, RAG and LLMs remain deferred. Next, evaluate Phase 1 against curated constraint scenarios and plan traceable real catalog/price data. Quantity-aware pantry inventory and unit conversion remain future work; pantry membership, budget and restrictions now have account-bound storage.
 
@@ -219,7 +220,7 @@ Semantic retrieval, embeddings, pgvector, RAG and LLMs remain deferred. Next, ev
 
 Sources: [TheMealDB V1 guide](https://www.themealdb.com/docs_api_guide.php), [Taichung retail 84539](https://data.gov.tw/dataset/84539), [MOA wholesale 8066](https://data.gov.tw/dataset/8066), [MOA rice 17092](https://data.gov.tw/dataset/17092). Source-specific parsers retain original product names, agency/dataset/market, source and normalized quantities/units, Decimal TWD price, original observation date and separate fetch date. Taichung NT$/台斤 uses 600 g ([BSMI definition](https://www.bsmi.gov.tw/wSite/public/Data/f1389840395062.pdf)); trade NT$/kg uses 1000 g; rice retail NT$/kg and wholesale NT$/100 kg use 1000 g and 100000 g. Zero/missing prices are unavailable, never free. Only explicitly mapped japonica finished white rice is covered; paddy is not rice.
 
-Fetches are bounded: 26 letter requests, one Wikibooks query (at most 20 explicit titles), up to three 1000-row pages per MOA source, at most 8 MB per response, and two attempts with 15-second socket timeouts. Only transient HTTP/network errors are retried; HTTPS host/redirect guards and TLS verification remain. Reports expose partial failures, page bounds, fetched/mapped/unmapped/rejected counts, ingredient coverage, actual oldest/newest dates, retail/wholesale counts and observations over 30 days old. Dates are never replaced by fetch time. These are bounded samples, not entire-history/catalog exports.
+Fetches are bounded: 26 letter requests, one Wikibooks query (at most 20 explicit titles), up to three 1000-row pages per MOA source in discovery, at most 8 MB per response, and two attempts. Price requests use a 15-second initial socket timeout and a 30-second retry; other acquisition retains its 15-second timeout. Only transient HTTP/network errors are retried; HTTPS host/redirect guards and TLS verification remain. Reports expose partial failures, page bounds, fetched/mapped/unmapped/rejected counts, ingredient coverage, actual oldest/newest dates, retail/wholesale counts and observations over 30 days old. Dates are never replaced by fetch time. These are bounded samples, not entire-history/catalog exports.
 
 `app/data/ingestion/mappings.py` contains version-controlled exact aliases, Chinese product mappings and an ingestion-only vocabulary (the synthetic seed files remain unchanged). Known whole-item counts and garlic cloves stay `piece`; preparation suffixes and terminating fractions are explicit. Mass/volume conversions are Decimal and exact. Explicit metric/US volume standards are accepted; unqualified cups/spoons, package sizes, pinch/handful/to-taste and ambiguous generic flour/pepper/coriander remain unresolved. Wikibooks can use an authored SI alternative or a simple explicit `convert` input; it never derives grams from cups. Original lines/wikitext remain available. Source tags never determine restriction safety, and every promotion requires human review of servings/prep/restrictions/rights.
 
