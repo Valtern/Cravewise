@@ -8,5 +8,5 @@
 - [x] Add evidence-backed advisory relationships and useful pantry discovery; verify no automatic equivalence.
 - [x] Publish reproducible benchmark results, ablations, evidence sensitivity and limitations; repeat deterministically.
 - [x] Pass complete backend/Ruff/Flutter/Android verification and mutation review.
-- [ ] Commit/push experimental, create/update open PR, and verify CI/Railway development.
-- [ ] Append/render/verify one Word log entry preserving prior history; deliver concise quantitative report and leave PR unmerged.
+- [x] Commit/push experimental, create/update open PR, and verify CI/Railway development.
+- [x] Append/render/verify one Word log entry preserving prior history; deliver concise quantitative report and leave PR unmerged.

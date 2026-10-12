@@ -85,3 +85,34 @@ Hard filtering still produces the feasible set before deterministic pantry/cost 
 ## Readiness and threats to validity
 
 Phase 1 is ready for an initial academic report and Phase 2 work can begin on top of the hard-constraint boundary. The report must retain the coverage and evidence limitations. The benchmark covers this frozen catalog and purposively chosen inputs; it is not a probability sample, independent user study, nutritional assessment or allergen guarantee. Shared authorship of implementation/oracle, source curation/tag errors, stale future prices, small regional coverage, inferred quantities/prices, presence-only pantry, and portion-value versus full-package acquisition remain material limits. No measured real checkout accuracy or physical-device performance is claimed. Next: Phase 2 semantic relevance evaluation with feasible-set membership enforced, alongside a separately planned user study. Do not extend price research merely to improve these benchmark scores.
+
+## Engineering and development verification
+
+The [verification record](phase1-verification.json) records code commit b141361,
+577 backend tests, 168 Flutter tests, clean Ruff/analyze and 91 Android release
+safety checks. No attached Android device/emulator was available. A wrong
+production line ceiling is detected by the independent comparison and restored.
+The full research rerun produced byte-identical results and expectations while
+external socket connections were forbidden.
+
+Push CI 38199151989, PR CI 38199179752 and Android PR verification 38199179780
+passed for the code commit. Railway development deployment
+b4518bc1-fd34-4941-bf3a-27a01dcca301 is successful on that exact source commit.
+Thirteen live search comparisons plus strict-boolean rejection, health and
+ingredient-catalog checks passed. The complete casserole pantry returns one
+strict result; missing water returns zero in strict mode but one at zero spend;
+fresh tomato returns zero when canned tomato is required. Explicit exclusion,
+egg restriction and component scope still reject the targeted recipes. Repeated
+No limit responses match exactly. The main-sourced price worker's latest run is
+successful and its command/schedule were not changed.
+
+The Word development log gained one entry on pages 52–53; all 51 earlier pages
+are pixel-identical, with old body/style parts preserved. The canonical renderer
+required unavailable LibreOffice; installed Word's read-only PDF export and
+bundled PDFium raster checks provided the successful fallback. QA PDFs/images
+are verification intermediates, not additional deliverables.
+
+PR 30 remains open and unmerged; public release stays 0.5.6+17. The final
+documentation-only closeout commit does not change the verified application.
+Its check results are available on the PR. No migration, shared data write,
+production modification or manual Android release occurred.
