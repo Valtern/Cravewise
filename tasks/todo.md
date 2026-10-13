@@ -1,5 +1,22 @@
 # Milestone checkpoints
 
+## CraveWise 1,000 and semantic intelligence
+
+- [x] Read user brief/Agent Skills; inspect clean branch and fast-forward experimental to main history.
+- [x] Discover installed Antigravity CLI and exact available Flash/Opus model IDs.
+- [ ] Recheck live catalog, release and infrastructure; preserve a public-data baseline.
+- [ ] Delegate source research and retrieval/performance review with recorded contributions.
+- [ ] Pilot Japanese/Korean/Chinese acquisition; verify provenance/license and review contracts.
+- [ ] Freeze fresh grouped query splits, judgment protocol and comparable baselines.
+- [ ] Curate sufficient distinct complete recipes; review ingredient vocabulary and source methods.
+- [ ] Dry-run idempotent ingestion and budget/category/cuisine/preservation audits.
+- [ ] Compare embedding/representation/hybrid/reranking approaches on development split.
+- [ ] Freeze selected method; evaluate held-out relevance, failure cases and resource costs.
+- [ ] Integrate ranking/index/performance changes with Phase 1 and pagination regression tests.
+- [ ] Pass backend, Ruff, Flutter, Android and artifact checks; review important changes.
+- [ ] Commit/push, open an unmerged PR, activate only development and verify CI/Railway.
+- [ ] Append/render/verify one concise Word log entry and quantitative final report.
+
 ## Catalog expansion and five-card browsing
 
 - **Resumed at the user's request on 2026-10-12. Current state is saved in

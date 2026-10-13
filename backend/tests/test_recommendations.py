@@ -49,6 +49,46 @@ def meal(items, *, name="Rice meal", id=1, tags=()):
     )
 
 
+def test_shared_price_selection_is_bounded_and_changes_are_visible_next_request(monkeypatch):
+    from app.services import recommendations as service
+
+    first = requirement()
+    shared = first.ingredient
+    second = requirement()
+    second.ingredient = shared
+    recipes = [meal([first]), meal([second], name="Another rice meal", id=2)]
+    request = MealSearchConstraints(budget=100, recipe_scope="all")
+    original = service.reference_price
+    calls = []
+
+    def counted(*args, **kwargs):
+        calls.append(args[0].ingredient)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(service, "reference_price", counted)
+    before = recommend_from_candidates(recipes, request)
+    assert before.total_feasible == 2
+    assert len(calls) == 1
+    assert {r.estimated_additional_cost for r in before.recommendations} == {Decimal("24")}
+
+    shared.prices[0].estimated_price = Decimal("60")
+    after = recommend_from_candidates(recipes, request)
+    assert after.total_feasible == 0
+    assert len(calls) == 2
+
+
+def test_shared_price_selection_keeps_unit_and_currency_boundaries():
+    grams = requirement()
+    pieces = requirement(quantity="2", unit="piece", price=None)
+    pieces.ingredient = grams.ingredient
+    request = MealSearchConstraints(budget=100, recipe_scope="all")
+    response = recommend_from_candidates(
+        [meal([grams]), meal([pieces], name="Rice by pieces", id=2)], request
+    )
+    assert [recipe.id for recipe in response.recommendations] == [1]
+    assert response.discovery.excluded == {"unpriced": 1}
+
+
 @pytest.mark.parametrize("problem", ["quantity", "price", "unit"])
 def test_no_limit_preserves_unknown_cost_and_source_measure(problem):
     item = requirement(price=None if problem == "price" else "12")

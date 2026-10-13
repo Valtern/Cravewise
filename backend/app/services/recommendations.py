@@ -2,7 +2,7 @@
 
 import json
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
@@ -136,8 +136,14 @@ def safety_blockers(recipe: Recipe, constraints: MealSearchConstraints) -> set[s
 
 
 def evaluate_recipe(
-    recipe: Recipe, constraints: MealSearchConstraints, *, excluded: Counter | None = None
+    recipe: Recipe,
+    constraints: MealSearchConstraints,
+    *,
+    excluded: Counter | None = None,
+    price_lookup: Callable[..., IngredientPrice | None] | None = None,
 ) -> Recommendation | None:
+    lookup = price_lookup or reference_price
+
     def reject(reason: str):
         if excluded is not None:
             excluded[reason] += 1
@@ -184,7 +190,7 @@ def evaluate_recipe(
             if item.unit not in UNITS
             else None
         )
-        price = reference_price(item, constraints.currency) if reason is None else None
+        price = lookup(item, constraints.currency) if reason is None else None
         if reason is None and price is None:
             reason = "unpriced"
         quantity = item.quantity
@@ -193,13 +199,13 @@ def evaluate_recipe(
             estimate = usable_quantity_estimate(item)
             if estimate:
                 quantity = Decimal(estimate["quantity"])
-                price = reference_price(item, constraints.currency, unit=estimate["unit"])
+                price = lookup(item, constraints.currency, unit=estimate["unit"])
                 reason = None if price else "unpriced"
         # The existing zero-valued water reference proves zero portion cost
         # independently of amount. Keep the amount unknown, never invent water.
         zero_water = False
         if reason == "unknown_quantity" and fields["name"] == "water":
-            price = reference_price(item, constraints.currency)
+            price = lookup(item, constraints.currency)
             if price and price.estimated_price == 0:
                 zero_water, reason = True, None
         if reason is not None:
@@ -280,6 +286,17 @@ def recommend_from_candidates(
     documents = {}
     distribution, excluded = Counter(), Counter()
     category_total = 0
+    # One evidence date and selection per shared ingredient/unit in this request.
+    # This dictionary never survives a request, so changed prices remain visible.
+    price_cache = {}
+    now = datetime.now(UTC)
+
+    def price_lookup(item: RecipeIngredient, currency: str, *, unit: str | None = None):
+        key = (id(item.ingredient), currency, unit or item.unit)
+        if key not in price_cache:
+            price_cache[key] = reference_price(item, currency, now=now, unit=unit)
+        return price_cache[key]
+
     for recipe in candidates:
         if recipe.is_active is False:
             continue
@@ -292,7 +309,7 @@ def recommend_from_candidates(
         if not in_recipe_scope(recipe, constraints.recipe_scope):
             continue
         category_total += 1
-        result = evaluate_recipe(recipe, constraints, excluded=excluded)
+        result = evaluate_recipe(recipe, constraints, excluded=excluded, price_lookup=price_lookup)
         if result is not None:
             feasible.append(result)
             if constraints.craving:
