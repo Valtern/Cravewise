@@ -39,7 +39,7 @@ def usable_quantity_estimate(item, *, candidate: dict | None = None) -> dict | N
     if row is None:
         return None
     if candidate is None:
-        estimates = row.data.get("quantity_estimates", {})
+        estimates = row.operational_data.get("quantity_estimates", {})
         if not isinstance(estimates, dict):
             return None
         payload = estimates.get(item.ingredient.normalized_name)

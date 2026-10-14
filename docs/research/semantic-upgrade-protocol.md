@@ -80,6 +80,56 @@ GREEN verifies changed prices are visible next request and unsupported units
 remain rejected. Full backend suite: 619 passed; focused Ruff checks passed.
 Final integration/Flutter/Android/CI/Railway checks are still outstanding.
 
+### Read projection and intermediate comparison (2026-10-14)
+
+Customer catalog queries now select eight operational import fields instead of
+the complete archival JSON: quality review, curation, quantity estimates, license,
+title/revision fields and semantic metadata. A nonpersistent ORM query expression
+holds this projection; the archived column is deferred with raiseload. Offline
+commands retain the full-data query by default. Explicitly loaded or edited full
+data takes precedence within the same Session. No migration or persisted source
+change is involved. Asian source credits use the same response contract as the
+previous four source types; this does not activate any new recipes.
+
+On the frozen snapshot, serialized import JSON decreases from 10,916,393 to
+6,012,293 bytes (44.92%). Live read-only PostgreSQL full and projected evaluation
+both return 698 feasible recipes, 19,935 response bytes, response SHA-256
+2201a37e50cd8fe42243f28e7b518e3cef4b89ebe611c376688b01e0e5f3719c,
+and catalog revision
+a5e467505fda5abb24edc6b6ba2d08e2a25694a9378055417fb101409a9bd7b1.
+Three initial full loads varied from 12.7 to 40.7 seconds, but a subsequent full
+load was 2.61 seconds; projected loads were 2.15 to 2.56 seconds. Network/time
+variation prevents attributing the initial timing difference to this change.
+Paired measurements and final development HTTP verification remain necessary.
+
+The first DEVELOPMENT-only offline comparison covers 54 queries in 24 groups,
+698 all-category and 335 meal candidates, with 1,151 blinded pooled pairs across
+nine systems. MiniLM overview/method encoding plus queries took 94.85 seconds;
+E5 encoding plus queries took 155.69 seconds. E5 research-process peak RSS was
+688,742,400 bytes. Cross-encoding 20 full recipe pairs took median 2,121 ms after
+MiniLM hybrid retrieval and 2,116 ms after E5 hybrid retrieval. These are local
+research measurements, not target-service resource or relevance claims. Blinded
+AI judgments are in progress; held-out text/results remain uninspected and no
+model is selected. All rankings preserve the complete Phase 1 eligible set.
+
+Antigravity CLI ingredient mapping is now explicitly user-directed. The current
+model inventory lists gemini-3.8-flash-high and claude-opus-5-5-high, but no Argon4.
+Mapping payloads contain public ingredient expressions and canonical food names,
+units and known constituent tags only, without private code, customer data or
+prices. Existing native mappings remain provisional until CLI assessment and
+local validation. Japanese/Korean source review currently supplies 117/111
+culinary candidates; Chinese translation/review remains incomplete. Published
+license policies and their exceptions are recorded without a separate permissions
+investigation or a blanket clearance claim. Nothing is promoted to development.
+
+Intermediate verification: 633 backend tests passed, followed by three focused
+projection tests including frozen numeric quantity evidence and same-Session
+metadata edits. Ruff passed. A separate native agent reviewed the bounded
+production diff across correctness/security/architecture/performance and found no
+actionable defects; its identified test gaps were then covered by the additional
+quantity/edit regression. Final full-suite/Flutter/Android/CI/deployment checks
+remain outstanding for the completed milestone.
+
 ## Invariants
 
 Phase 1 determines eligibility and every feasible ID remains reachable exactly

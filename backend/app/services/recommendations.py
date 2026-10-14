@@ -108,7 +108,11 @@ def safety_blockers(recipe: Recipe, constraints: MealSearchConstraints) -> set[s
         reasons.add("inactive")
     tags = {tag.name for tag in recipe.tags}
     uncertain = (
-        set(recipe.import_record.data.get("curation", {}).get("uncertain_restrictions", []))
+        set(
+            (recipe.import_record.operational_data.get("curation") or {}).get(
+                "uncertain_restrictions", []
+            )
+        )
         if recipe.import_record
         else set()
     )
@@ -354,7 +358,7 @@ def recommend_from_candidates(
 
 def recommend_meals(session: Session, constraints: MealSearchConstraints) -> RecommendationResponse:
     return recommend_from_candidates(
-        list_recipe_candidates(session, scope=constraints.recipe_scope),
+        list_recipe_candidates(session, scope=constraints.recipe_scope, serving=True),
         constraints,
         categories=catalog_distribution(session),
     )

@@ -3,7 +3,7 @@
 from pydantic import BaseModel, ConfigDict
 
 from app.core.recipe_quality import recipe_quality
-from app.core.recipe_rights import recipe_credit
+from app.core.recipe_rights import ATTRIBUTED_SOURCES, recipe_credit
 
 
 class RecipeAttribution(BaseModel):
@@ -40,15 +40,15 @@ def recipe_summary(recipe) -> RecipeSummary:
     quality = recipe_quality(recipe)
     if quality:
         summary = summary.model_copy(update={"recipe_kind": quality["category"]})
-    if row and row.source in {"wikibooks", "usda", "nhlbi", "basedcooking"}:
-        data = row.data
-        license_ = data.get("license", {})
+    if row and row.source in ATTRIBUTED_SOURCES:
+        data = row.operational_data
+        license_ = data.get("license") or {}
         attribution = RecipeAttribution(
             source=row.source,
-            page_title=data.get("page_title", recipe.name),
+            page_title=data.get("page_title") or recipe.name,
             source_url=row.source_url,
-            revision_url=data.get("revision_url", row.source_url),
-            revision_id=data.get("revision_id", ""),
+            revision_url=data.get("revision_url") or row.source_url,
+            revision_id=data.get("revision_id") or "",
             history_url=license_.get("history_url", row.source_url + "?action=history"),
             **recipe_credit(data),
         )

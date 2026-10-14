@@ -1,6 +1,6 @@
 """Recipe catalog queries. Future candidate retrieval can grow here."""
 
-from sqlalchemy import and_, case, func, or_, select
+from sqlalchemy import JSON, and_, case, func, or_, select, type_coerce
 from sqlalchemy.orm import Session, joinedload, selectinload, with_loader_criteria
 
 from app.core.recipe_quality import KINDS, POLICY
@@ -13,12 +13,36 @@ from app.models import (
     RecipeIngredient,
 )
 
+SERVING_DATA_KEYS = (
+    "quality_review",
+    "curation",
+    "quantity_estimates",
+    "license",
+    "page_title",
+    "revision_url",
+    "revision_id",
+    "semantic_metadata",
+)
+
+
+def serving_import(session: Session):
+    """Project operational JSON without replacing or loading the archival column."""
+    fields = [part for key in SERVING_DATA_KEYS for part in (key, ImportedRecipe.data[key])]
+    constructor = (
+        func.json_object if session.get_bind().dialect.name == "sqlite" else func.json_build_object
+    )
+    return (
+        joinedload(Recipe.import_record)
+        .defer(ImportedRecipe.data, raiseload=True)
+        .with_expression(ImportedRecipe.serving_data, type_coerce(constructor(*fields), JSON))
+    )
+
 
 def list_recipes(session: Session, *, limit: int) -> list[Recipe]:
     statement = (
         select(Recipe)
         .where(Recipe.is_active.is_(True))
-        .options(joinedload(Recipe.import_record))
+        .options(serving_import(session))
         .order_by(Recipe.name, Recipe.id)
         .limit(limit)
     )
@@ -50,13 +74,15 @@ def catalog_distribution(session: Session) -> dict[str, int]:
     )
 
 
-def list_recipe_candidates(session: Session, *, scope: str = "all") -> list[Recipe]:
+def list_recipe_candidates(
+    session: Session, *, scope: str = "all", serving: bool = False
+) -> list[Recipe]:
     """Load the small catalog and its evaluation inputs without per-recipe queries."""
     statement = (
         select(Recipe)
         .where(Recipe.is_active.is_(True))
         .options(
-            joinedload(Recipe.import_record),
+            serving_import(session) if serving else joinedload(Recipe.import_record),
             selectinload(Recipe.tags),
             selectinload(Recipe.ingredients)
             .joinedload(RecipeIngredient.ingredient)
