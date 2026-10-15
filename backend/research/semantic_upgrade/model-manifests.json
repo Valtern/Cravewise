@@ -1,0 +1,136 @@
+{
+  "minilm_v1": {
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "artifact": "onnx/model_quint8_avx2.onnx",
+    "pooling": "mean",
+    "query_prefix": "",
+    "document_prefix": "",
+    "max_length": 256,
+    "published_license": "apache-2.0",
+    "model_card_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+    "files": {
+      "model_quint8_avx2.onnx": {
+        "source": "onnx/model_quint8_avx2.onnx",
+        "bytes": 23046789,
+        "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+      },
+      "tokenizer.json": {
+        "source": "tokenizer.json",
+        "bytes": 466247,
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "config.json": {
+        "source": "config.json",
+        "bytes": 612,
+        "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+      }
+    }
+  },
+  "multilingual_e5": {
+    "repo": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "artifact": "onnx/model_qint8_avx512_vnni.onnx",
+    "pooling": "mean",
+    "query_prefix": "query: ",
+    "document_prefix": "passage: ",
+    "max_length": 256,
+    "published_license": "mit",
+    "model_card_url": "https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md",
+    "files": {
+      "model_qint8_avx512_vnni.onnx": {
+        "source": "onnx/model_qint8_avx512_vnni.onnx",
+        "bytes": 118346824,
+        "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88"
+      },
+      "tokenizer.json": {
+        "source": "tokenizer.json",
+        "bytes": 17082730,
+        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      },
+      "config.json": {
+        "source": "config.json",
+        "bytes": 655,
+        "sha256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959"
+      }
+    }
+  },
+  "cross_encoder": {
+    "repo": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "artifact": "onnx/model_quint8_avx2.onnx",
+    "pooling": "logit",
+    "query_prefix": "",
+    "document_prefix": "",
+    "max_length": 256,
+    "published_license": "apache-2.0",
+    "model_card_url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/blob/233902d25c440f23af6f7d6e94d2946bac0bee0a/README.md",
+    "files": {
+      "model_quint8_avx2.onnx": {
+        "source": "onnx/model_quint8_avx2.onnx",
+        "bytes": 23200716,
+        "sha256": "c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9"
+      },
+      "tokenizer.json": {
+        "source": "tokenizer.json",
+        "bytes": 711396,
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+      },
+      "config.json": {
+        "source": "config.json",
+        "bytes": 794,
+        "sha256": "380e02c93f431831be65d99a4e7e5f67c133985bf2e77d9d4eba46847190bacc"
+      }
+    }
+  },
+  "bge_small_en": {
+    "repo": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "artifact": "onnx/model.onnx",
+    "artifact_sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+    "license": "mit",
+    "pooling": "cls",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "document_prefix": "",
+    "max_length": 256,
+    "support_files": [
+      "README.md",
+      "1_Pooling/config.json",
+      "tokenizer_config.json"
+    ],
+    "published_license": "mit",
+    "model_card_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/blob/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md",
+    "files": {
+      "model.onnx": {
+        "source": "onnx/model.onnx",
+        "bytes": 133093490,
+        "sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+      },
+      "tokenizer.json": {
+        "source": "tokenizer.json",
+        "bytes": 711396,
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+      },
+      "config.json": {
+        "source": "config.json",
+        "bytes": 743,
+        "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+      },
+      "README.md": {
+        "source": "README.md",
+        "bytes": 94783,
+        "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837"
+      },
+      "1_Pooling-config.json": {
+        "source": "1_Pooling/config.json",
+        "bytes": 190,
+        "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c"
+      },
+      "tokenizer_config.json": {
+        "source": "tokenizer_config.json",
+        "bytes": 366,
+        "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+      }
+    }
+  }
+}

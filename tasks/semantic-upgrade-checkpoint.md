@@ -1,6 +1,138 @@
 # Active checkpoint: 1,000 recipes and semantic intelligence
 
-## Current continuation status: 2026-10-14, approximately 18:05 Taipei
+## Current continuation status: 2026-10-15, approximately 09:22 Taipei
+
+This update supersedes every older progress/session reference below. The latest
+user asked whether work was already at PR opening: YES, PR33 already exists as
+OPEN/DRAFT/UNMERGED; milestone/data activation are still unfinished. Root explained
+that distinction and updated the PR body. Do not create another PR or merge it.
+
+- HEAD7d762d85159a974aa520cfcbfe115d32a38318de, experimental. The additive Asian
+  loader/cuisine/animal dietary guard is committed and pushed. 660 backend tests
+  and Ruff passed; CI38663965165/38663961897 and release-safety38663964998 GREEN.
+  Exact Railway development deployment7f84a0b8-d524-4bc4-87e3-5b07dd2c0060 SUCCESS.
+- No activation/migration/price/production changes. Still698browseable/335meals/
+  708ingredients. The new mandatory concise Word entry remains NOT written.
+- Flutter analysis passed and all176tests passed. Pagination regression then
+  strengthened to1003IDs/201pages/partial-final3cards; all4focused tests passed.
+  92local Android release-safety checks passed; no release was published.
+- JP/KR mapping workers59417/8117 have FINISHED; do not restart them. 55raw batches,
+  53validated/1743variants including original61;75variants from batches12/22 remain
+  quarantined for unexpected CLI plan-file writes. Raw outputs/statuses retained.
+  Final-field draft parsing recoveries are logged, not provider redispatches.
+- Chinese mechanical input frozen SHA
+  74c4d3955a72d71445fbefb297911af49ae08b62bf92cb6b486620484304a53f:
+  P/china-mapping-input.json,105recipes/2034foodoccurrences/1512exactliteralvariants,
+  33tools excluded; inventory/quantity/method-stage roles remain explicit. ROOT
+  P/map-chinese-ingredients.py adapts v2runner to38bounded batches. Pilot0complete;
+  ACTIVE exec76311 batches1..19 and exec54541 batches20..37. Last26raw/24validated;
+  batch04 unknown existing-name failure retained. Check actual progress first.
+- /root/asian_catalog_integration owns scratch Opus adjudication PREPARATION ONLY
+  for77provisional mapping cases. Queue P/asian-mapping-cli/native-audit-for-cli.json
+  SHA bf16905941f09920685d1733dc4e643fb9977c86fa682b22328d853462329122.
+  32metadata conflicts/27unresolved groups/12form-composition issues/6duplicate
+  checks. Root must inspect bounded public-only payload/schema before CLI dispatch;
+  no canonical acceptance yet. Cases include unripe papaya/honey/quail egg/soba/
+  gelatin/mandu and recoverable explicit source alternatives.
+- /root/china_translation_oct15 owns source-occurrence ingredient-selection review
+  for105frozenviable candidates (no canonical assignments): distinguish active foods,
+  inventory references and stage allocations; avoid double-cost/summing totals.
+- /root/serving_projection_review owns JP native title/serving-heading enrichment
+  and primary-source exact Japanese volume-unit proposals only. No frozen edits,
+  density/count-mass guesses, core/Git/DB changes.
+- All1421development blinded AI labels COMPLETE; old1151 unchanged except index
+  remapping. New14-system metrics:currentMiniLM.5150/rawMiniLM.5506/BGE-RRF.5573;
+  BGE-RRF8.2%relativegain but usefulP@5.2125 vs rawMiniLM.2431. No finalselection or
+  held-out reads. Expanded catalog comparison remains necessary.
+- Independent research review found/fixed manifest-unbound embedding cache, unknown
+  query-override IDs and live lexical STOP dependency. 13focused research tests pass;
+  guards now hash runtime/app/static metadata and freeze snapshot evidence clock.
+  Verified NEW P/semantic-development-verified reproduces ALL756rankings and exact
+  blinded-pool bytes after explicit known-model cache migration. Network forbidden.
+  Repository research/semantic_upgrade now holds22files/~4.24MB including starting
+  public snapshot/pins/verified14-system artifacts/AIlabels/metrics; still UNCOMMITTED.
+  Historical evaluations untouched. Research/docs/checkpoint and one paginationtest
+  change need coherent commits/push; research13pass adds4cases after660full run.
+
+Latest root verification after that update: the combined backend suite is now
+664PASSED (P/backend-research-tests.xml), Ruff clean. Pagination-only commit
+2f10761 is local pending the next push. Chinese worker54541 finished20..37;
+worker76311 was at17, with18..19pending. Source selection draft is saved at
+P/china-source/translation/ingredient-selection-review.public.json(~2.6MB), but
+its native agent hit an account usage limit during finalQA. Root must complete QA
+from saved draft/script; do not claim that draft fully validated or redispatch
+already completed source translations. Other agents are preparing adjudication
+and Japanese enrichment; inspect saved outputs before any resume.
+
+Next: finish source/CLI adjudication and Chinese selection; complete reviewed
+canonical union and isolated bundle/idempotency/duplicate/budget audit; expanded
+development comparison and blinded labels, selection freeze and held-out ONCE;
+serving integration/index; final development activation and CI/deployment/HTTP;
+Word/technical reports; PR33 ready only after finished, OPEN/UNMERGED.
+
+## Historical continuation status: 2026-10-15, approximately 09:00 Taipei
+
+This section supersedes all older session and progress references below. The
+milestone is unfinished. PR33 is already OPEN/DRAFT/UNMERGED:
+https://github.com/Valtern/Cravewise/pull/33 . Do not create another PR or confuse
+this with completed PR32/0.7.1.
+
+- Branch experimental, HEAD d7b38bd128c12eaa8aa6e372792d1dd4c06d47e5.
+  Both request-local price selection and operational import JSON projection are
+  committed/pushed. PR CI38548504803 and release-safety38548504751 are GREEN;
+  signed Android publication correctly skipped. Railway exact development
+  deployment83cf80e6-954b-4af8-af4c-e91236c523b1 reports SUCCESS for this SHA;
+  development /health returned ok. These checks cover committed increments,
+  not the unfinished catalog/model integration.
+- No new DB activation, schema migration, price changes, or production writes.
+  Still702active/698browseable/335meals/708canonical ingredients. Mandatory new
+  Word development entry has NOT been appended yet; append once after final work.
+- Latest candidate sets:117MAFF Japanese,111Hansik Korean,105HowToCook Chinese.
+  Candidates are NOT accepted/activated recipes. Chinese166raw translations,
+  160strict English-complete,134fully reviewed/105viable/29quarantined/32pending.
+  /root/china_translation_oct15 freezes reviewed method-only quantity handoff.
+- ROOT mapping input P/asian-ingredient-mapping-input.json is frozen SHA
+  b3487fae52bd048248a21ad9a94a66ea045a54697f82c4a14cded14c1b8fdcb9;
+  JP/KR2741occurrences,896groups,1818literal variants,708existing food names.
+  Original FlashHigh first61variants retained with exact output-limit ERROR and
+  syntax-only recovery. Current P/map-asian-ingredients-v2.py uses55bounded
+  remaining batches; raw outputs/statuses and schema validation remain separate
+  from final culinary acceptance. Two CLI workers: exec59417 batches3..28,
+  exec8117 batches29..54. Inspect actual outputs/processes before restarting.
+  Final result.structured_output is authoritative: earlier finish actions can be
+  provisional drafts. Parser corrected locally; existing worker processes loaded
+  old parser. Recover their validation quarantines from final structured fields,
+  never resend completed calls or alter raw evidence. Genuine metadata conflicts
+  require adjudication. Only built-in finish tool is allowed; external tools reject.
+- /root/asian_catalog_integration owns minimal asian ingredient/quality/bundle
+  loader and storage integration plus focused fixtures; no Git/DB/deploy/datafiles.
+  ROOT owns all bundle generation, final mappings, integration and activation.
+- Fresh development labels COMPLETE1151/1151 blinded AI pairs at
+  P/semantic-development-start/judgments-native.json;19query-specific overrides.
+  Initial current MiniLM nDCG@5 .5150, rawMiniLM .5506, E5v2 .4910, MiniLM-RRF
+  .5441. These are fresh source-grounded AI judgments, not human relevance or the
+  old property proxy. No selected architecture; held-out text/results UNINSPECTED.
+- /root/bge_model_comparison owns research models.py/experiment.py, running NEW
+  P/semantic-development-bge (14systems) with immutable old cache copied. Official
+  BAAI/bge-small-en-v1.5 floatONNX133093490bytes SHA
+  828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35,
+  MIT/pinned5c38ec7c405ec4b44b94cc5a9bb96e735b38267a, CLS/L2/query-only prefix.
+  No official int8; onnx quantizer dependency absent; no dependency installed.
+  Scratch3contract tests pass, focused tests need incorporation in repository.
+  Existing six research tests pass; final full backend/Flutter/Android outstanding.
+- Read-only paired SQL profile P/database-paired-profile.json: three alternating
+  pairs full2338.37ms/projected2398.22ms load medians, total3233.50/3191.12ms,
+  identical responses. Projection reduces JSON44.92%, not a proven latency gain.
+  Extra request-local text-binding cache rejected: confirmation only3.1%CPU/3.6%
+  wall and budget0%gain. No production change for that experiment.
+
+Immediate next work: finish/review mappings (including Chinese public expressions),
+build isolated idempotent bundle/quantity/budget/duplicate audit; expanded semantic
+comparison and new blinded pool labels; freeze selection then held-out ONCE;
+serving index/integration; final checks, development activation/deployment evidence,
+Word/repository quantitative documentation; update existing PR33 and leave UNMERGED.
+
+## Historical continuation status: 2026-10-14, approximately 18:05 Taipei
 
 This section supersedes historical running-agent/session references below.
 

@@ -130,7 +130,47 @@ actionable defects; its identified test gaps were then covered by the additional
 quantity/edit regression. Final full-suite/Flutter/Android/CI/deployment checks
 remain outstanding for the completed milestone.
 
-## Invariants
+## Development continuation evidence (2026-10-15)
+
+PR33 is open as a draft, unmerged. Committed increments through d7b38bd pass CI
+and release-safety checks. Railway commit status confirms successful development
+deployment83cf80e6-954b-4af8-af4c-e91236c523b1 for the same SHA; /health is ok.
+These are intermediate checks, not evidence that catalog activation is complete.
+
+Three alternating read-only SQL pairs returned identical response fingerprints.
+Full/projected median load times were 2338.37/2398.22 ms and complete local
+load/evaluation/serialization medians were 3233.50/3191.12 ms. The measured transfer
+reduction remains44.92%; this experiment does not establish a latency improvement.
+A further request-local text-binding cache was rejected: an independent repeat
+showed only3.1% CPU/3.6% wall reduction and no numeric-budget improvement.
+
+The first nine-system development pool now has1151/1151 blinded AI judgments,
+including19query-specific grade overrides. Group-weighted nDCG@5 was.5150 for
+released MiniLM,.5506 for raw MiniLM,.4910 for E5v2,.5441 for MiniLM-RRF and.5454
+for MiniLM-RRF plus cross20. Thirteen of54queries had no grade>=2 pooled match.
+These are fresh source-grounded AI metrics and cannot be compared directly with
+the historical.646575 property proxy. No alternative is selected from this run.
+
+An expanded14-system comparison adds same-text controls and pinned English BGE.
+All original nine rankings reproduce exactly and all756query/system eligible ID
+sets remain intact. The blinded pool grows to1421pairs, all assessed by the same
+independent AI assessor, who has not inspected systems/rankings/metrics. BGE-RRF
+scores.5573nDCG@5, an8.2%relative increase over released MiniLM, with usefulP@5.2125
+versus rawMiniLM.2431. Selection awaits the expanded-catalog comparison.
+BGE's official float model is133093490bytes; isolated warm query p50/p95 was
+13.55/16.88ms and process RSS/peak261.3/289.5MB. Cold698-document indexes took
+51.93s(v1)/67.53s(v2), each1072128vector bytes. These are local research figures.
+The model follows [BAAI's pinned publisher contract](https://huggingface.co/BAAI/bge-small-en-v1.5/blob/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md)
+for CLS/L2 pooling and query-only instruction. No quantizer dependency was added.
+
+Source handoffs contain117Japanese/111Korean/105Chinese culinary candidates;
+ingredient mapping, duplicate checks and isolated import remain pending. Chinese
+translations preserve all166raw results;134fully reviewed yield105viable and
+29quarantined, with32surplus records pending full review. Candidate totals are not
+active catalog totals. Held-out text/results remain uninspected, serving retrieval
+is unchanged, and the live development catalog is still698browseable recipes.
+
+## Preserved constraints
 
 Phase 1 determines eligibility and every feasible ID remains reachable exactly
 once. Phase 2 changes priority only, before stable pagination; no quality score

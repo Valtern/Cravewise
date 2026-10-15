@@ -1,0 +1,26 @@
+{
+  "policy": "explicit-known-manifest-cache-migration-v1",
+  "source_cache_sha256": "1be73f281ca21d9a5966e921ad961a289fc75f1e027cef6dbaf5b31d7ac2ebf1",
+  "migrated_cache_sha256": "7bbb73b827dd40ef264b795f242feb2922ecaa4dc99f9d309f6e98cc88460f4a",
+  "manifest_signatures": {
+    "minilm_v1": "a8c1977b4371d948ea2ca8bc1a6ca445190612861aee6c7bb2e9bbf50456bb96",
+    "multilingual_e5": "e3f89722b4ad652846db77d20534e646c4362e8b5dcb132bc93f954858f9f076",
+    "bge_small_en": "86c5c8a9d9117363eb30c3393e4fb81742416a159bf443cc5fe422f01e482018",
+    "cross_encoder": "fa41bb1e6df9341cb34d77a5238bd47c6351531e2ea6a01a3a74c044743e2f50"
+  },
+  "model_prefixes": {
+    "bge-evidence-v1": "bge_small_en",
+    "bge-evidence-v2": "bge_small_en",
+    "bge-query": "bge_small_en",
+    "e5-evidence-v1": "multilingual_e5",
+    "e5-evidence-v2": "multilingual_e5",
+    "e5-query": "multilingual_e5",
+    "minilm-evidence-v2": "minilm_v1",
+    "minilm-method-v2": "minilm_v1",
+    "minilm-overview-v2": "minilm_v1",
+    "minilm-query": "minilm_v1"
+  },
+  "vectors": 5048,
+  "no_vector_values_changed": true,
+  "old_run_unchanged": true
+}

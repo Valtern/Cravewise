@@ -1,0 +1,9 @@
+{
+  "all_fourteen_rankings_exact": true,
+  "blinded_pool_bytes_exact": true,
+  "queries": 54,
+  "system_query_checks": 756,
+  "source_model_manifest_bindings_verified": true,
+  "snapshot_clock_frozen": true,
+  "network_forbidden": true
+}
