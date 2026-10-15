@@ -30,7 +30,7 @@ Map<String, dynamic> page(
 
 void main() {
   test(
-    'all 700 ranked IDs are reachable once across 140 five-card pages',
+    'all 1003 ranked IDs are reachable once across 201 five-card pages',
     () async {
       final offsets = <int>[];
       final dio = Dio()
@@ -38,7 +38,7 @@ void main() {
         ..httpClientAdapter = MockHttpClientAdapter((options) async {
           final offset = (options.data as Map)['offset'] as int;
           offsets.add(offset);
-          return MockHttpClientAdapter.jsonResponse(page(offset, count: 700));
+          return MockHttpClientAdapter.jsonResponse(page(offset, count: 1003));
         });
       final container = ProviderContainer(
         overrides: [dioProvider.overrideWithValue(dio)],
@@ -47,15 +47,15 @@ void main() {
       final controller = container.read(recommendationsProvider.notifier);
       await controller.fetchRecommendations();
       final reached = <int>[];
-      for (var n = 1; n <= 140; n++) {
+      for (var n = 1; n <= 201; n++) {
         await controller.goToPage(n);
         final state = container.read(recommendationsProvider);
         expect(state.visiblePage, n);
-        expect(state.visibleMeals, hasLength(5));
+        expect(state.visibleMeals, hasLength(n == 201 ? 3 : 5));
         reached.addAll(state.visibleMeals.map((meal) => meal.id));
       }
-      expect(reached, List.generate(700, (i) => i + 1));
-      expect(offsets, [0, 100, 200, 300, 400, 500, 600]);
+      expect(reached, List.generate(1003, (i) => i + 1));
+      expect(offsets, List.generate(11, (i) => i * 100));
     },
   );
 
