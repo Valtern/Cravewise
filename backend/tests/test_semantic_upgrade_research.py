@@ -196,15 +196,24 @@ def test_metrics_reject_unknown_or_invalid_query_specific_grades(overrides):
     rankings = {
         "split": "development",
         "systems": ["minilm_current"],
-        "results": [{"id": "g1-en1", "group": "g1", "language": "en", "kind": "fixture",
-                     "eligible": 1, "rankings": {"minilm_current": [1]}}],
+        "results": [
+            {
+                "id": "g1-en1",
+                "group": "g1",
+                "language": "en",
+                "kind": "fixture",
+                "eligible": 1,
+                "rankings": {"minilm_current": [1]},
+            }
+        ],
     }
     labels = {
         "evidence_class": "fixture-only",
         "systems_and_rankings_inspected": False,
         "held_out_inspected": False,
-        "judgments": [{"group": "g1", "recipe_id": 1, "grade_0_to_3": 3,
-                       "query_grades": overrides}],
+        "judgments": [
+            {"group": "g1", "recipe_id": 1, "grade_0_to_3": 3, "query_grades": overrides}
+        ],
     }
     with pytest.raises(ValueError, match="query-specific"):
         evaluate(rankings, labels)

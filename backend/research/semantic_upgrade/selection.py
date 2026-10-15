@@ -46,8 +46,7 @@ def configuration_hashes(model_root: Path) -> dict:
         },
         "query_manifest": text_sha(ROOT / "query-manifest.json"),
         "application_code": {
-            path.relative_to(APP).as_posix(): text_sha(path)
-            for path in sorted(APP.rglob("*.py"))
+            path.relative_to(APP).as_posix(): text_sha(path) for path in sorted(APP.rglob("*.py"))
         },
         "catalog_metadata": {
             path.relative_to(APP / "data").as_posix(): text_sha(path)

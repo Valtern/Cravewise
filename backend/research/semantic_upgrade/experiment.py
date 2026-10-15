@@ -93,7 +93,8 @@ def encodings(encoder, cache: dict, model: str, texts: list[str], *, query=False
     for text in texts:
         key = (
             model
-            + ":" + signature
+            + ":"
+            + signature
             + (":query:" if query else ":document:")
             + hashlib.sha256(text.encode()).hexdigest()
         )
