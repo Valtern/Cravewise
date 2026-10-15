@@ -19,8 +19,15 @@ from app.models import ImportedRecipe
 @lru_cache
 def reviewed_catalog() -> dict:
     result = {}
-    for filename in ("recipe_quality_reviews.json", "expansion_quality_reviews.json"):
-        manifest = json.loads(Path(__file__).with_name(filename).read_text("utf-8"))
+    for filename in (
+        "recipe_quality_reviews.json",
+        "expansion_quality_reviews.json",
+        "asian_quality_reviews.json",
+    ):
+        path = Path(__file__).with_name(filename)
+        if filename == "asian_quality_reviews.json" and not path.exists():
+            continue
+        manifest = json.loads(path.read_text("utf-8"))
         if manifest["policy"] != POLICY:
             raise ValueError("Unsupported recipe review policy")
         for row in manifest["decisions"]:

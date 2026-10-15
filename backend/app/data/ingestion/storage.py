@@ -170,10 +170,26 @@ def promote(
             ):
                 raise ValueError("Review must retain known ingredient restriction uncertainty")
             if "vegetarian" in review.tags or "vegan" in review.tags:
+                # Source-reviewed origins cover foods absent from the finite
+                # contains-* enum, such as lamb or gelatin. Missing declarations
+                # never establish a diet; the explicit review is still required.
+                animal_constituents = set()
+                for item in row.data["ingredients"]:
+                    for metadata in (CANONICAL[item["canonical"]], item):
+                        declared = metadata.get("animal_constituents", [])
+                        if not isinstance(declared, list) or any(
+                            not isinstance(value, str) or not value.strip() for value in declared
+                        ):
+                            raise ValueError("Invalid reviewed animal constituent declarations")
+                        animal_constituents.update(declared)
                 forbidden = ANIMAL_TAGS | (
                     {"contains-dairy", "contains-egg"} if "vegan" in review.tags else set()
                 )
-                if forbidden & set(review.tags):
+                if forbidden & set(review.tags) or (
+                    animal_constituents
+                    if "vegan" in review.tags
+                    else animal_constituents - {"egg", "milk", "dairy", "honey"}
+                ):
                     raise ValueError("Diet review contradicts ingredients")
                 if {f"contains-{r}" for r in review.uncertain_restrictions} & forbidden:
                     raise ValueError("Diet review has unresolved ingredient composition")
@@ -214,6 +230,11 @@ def promote(
                 raise ValueError("Exact quantity exceeds catalog precision; do not round silently")
             if len(row.data["name"]) > 200:
                 raise ValueError("Recipe name exceeds catalog limit")
+            cuisine = row.data.get("cuisine")
+            if cuisine is not None and (
+                not isinstance(cuisine, str) or not cuisine.strip() or len(cuisine) > 80
+            ):
+                raise ValueError("Recipe cuisine must be a nonblank source-reviewed string <=80")
             if len(f"{row.source} / {row.external_id} / {row.source_url}") > 300:
                 raise ValueError("Recipe source identity exceeds catalog limit")
             if row.recipe_id:
@@ -271,6 +292,7 @@ def promote(
                 )
         recipe = Recipe(
             name=row.data["name"],
+            cuisine=row.data.get("cuisine"),
             description=(
                 row.data.get("preparation_note") or row.data.get("timing_review", {}).get("note")
             ),
