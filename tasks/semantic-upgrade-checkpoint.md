@@ -1,6 +1,146 @@
-# Active checkpoint: 1,000 recipes and semantic intelligence
+# Active checkpoint: bounded Asian catalog and semantic intelligence
 
-## Current continuation status: 2026-10-15, approximately 09:22 Taipei
+## RESUMED: 2026-10-19 (supersedes all historical status below)
+
+- Use existing experimental only; PR #33 already exists and stays unmerged.
+- The user made 1,000 optional. Ship a bounded useful Asian addition; do not
+  restart exhaustive mapping, held-out labeling or routine Codex subagents.
+- Local accepted bundle: 186 recipes (72 Japanese / 63 Korean / 51 Chinese),
+  218 new canonical ingredients. Frozen candidate decisions retain 147 holds.
+- Isolated replay: 702 -> 888 active, 698 -> 884 browseable, 335 -> 442 mains
+  and breakfasts, 708 -> 926 ingredients. Existing recipes/prices unchanged;
+  second activation adds zero. `backend/research/asian_catalog/catalog-audit.json`
+  records full unique traversal and numeric-budget coverage limitations.
+- Index regenerated offline for all 888 recipes, reusing baseline vectors.
+  MiniLM retained. Weak-match cosine ordering now keeps the explicit low-confidence
+  status; Phase 1 hard constraints and inference fallback remain intact.
+- No shared activation yet. Finish local/CI checks, commit/push the bundle first,
+  then use the explicit development-host activation guard and verify Railway.
+- Local final validation: 686 backend tests, Ruff check/format (163 files),
+  Flutter analysis, 176 Flutter tests and 92 Android release-safety checks pass.
+  Historical catalog diagnostics now read their frozen original vector artifact.
+- Mandatory ONE concise Word milestone entry is still outstanding. Final PR
+  status must identify AI-only development relevance evidence and weak numeric
+  budget coverage for the additions; no physical Android performance claim.
+- No model/CLI worker is running. Old provider-denied batch05 remains quarantined;
+  prepared supplemental review is undispatched and is not a release gate.
+
+## Historical checkpoint (paused state below is obsolete)
+
+### PAUSED BY USER: 2026-10-15
+
+The user explicitly paused this session because of token consumption. Stop all
+milestone work until the user resumes. Do not start further CLI/model/agent jobs,
+tests, commits, deployments or review workflows while paused.
+
+LATEST SCOPE CHANGE for the next continuation: the user said it is fine not to
+reach1,000 and that this work has been too conservative. Prioritize shipping
+usable Japanese/Korean/Chinese dishes in the customer-facing catalog, report the
+actual achieved count, and defer unresolved candidates instead of making their
+complete adjudication a release gate. Phase1 honesty and source provenance still
+apply. Do not resume an exhaustive1000-target review pipeline automatically.
+
+Latest saved state:
+
+- experimental HEAD f6b979339a9baf15ba9b4c91abafa0e46ace8007, pushed; PR33 is
+  OPEN/DRAFT/UNMERGED. Latest committed CI/Railway development status is green.
+  Catalog still698browseable/335meals/708ingredients; no Asian activation yet.
+- New LOCAL work: offline Asian acquisition scripts, source-boundary method
+  formatter/audit, README and18fixture tests under backend/research/asian_catalog
+  and backend/tests/test_asian_methods.py/test_asian_sources.py. All682backend
+  tests pass (P/backend-asian-methods-tests.xml). Ruff lint passes; recheck format
+  once after final edits before the next commit. This local work is NOT committed.
+- method-layout-audit.json verifies preservation of action/note words and order
+  across111Korean+105Chinese methods. No sentence splitting. Native source action
+  boundaries, nested bullets, temperatures, times and notes are retained.
+- Offline source-byte audit P/asian-source-byte-audit.json passed:587Japanese
+  cached documents,234Korean documents,376Chinese pinned files; zero network
+  calls and all hashes checked. China also matches its pinned Git blob identities.
+- All3330initial mappings remain provisional. Original78-case JP/KR follow-up:
+  pilot10cases had a complete strictly validated final recovered from an output
+  limit, with explicit root review; six smaller FlashHigh batches (0,1,2,3,4,6)
+  completed18more cases. Thus28cases have follow-up outputs, not final activation.
+- IMPORTANT CORRECTION to earlier commentary: small batch05 did NOT merely write
+  a plan note. It tried run_command echo "Testing shell access". Normal provider
+  permission checks DENIED that off-task probe. It produced no usable structured
+  mapping and remains quarantined. Do not retry/rephrase that denied shell action,
+  bypass permissions, or label this failed attempt a completed review.
+- Both bounded CLI workers have FINISHED/STOPPED: exec25063 and19515. No new
+  continuation was dispatched. Original STOP_DISPATCH.json and raw failures remain
+  intact. The old exec36984 pilot and exec6914source audit also finished.
+- P/asian-mapping-cli/supplemental-flash-v1 contains PREPARED/UNDISPATCHED58cases
+  in20batches, with10offline contract tests passing. It scopes33source alternatives
+  to exact Chinese recipe occurrences, includes remaining required identities and
+  new metadata conflicts. This full queue is NOT mandatory under the reduced scope.
+  P/prepare-supplemental-asian-review.py reproduces its preparation; no provider
+  call has occurred for it. All current bulk work uses gemini-3.8-flash-high.
+- Root caught an unsafe proposed removal of chicken-stock-seasoning composition
+  uncertainty. Official S&B product17978 declares wheat/milk/soy/chicken/pork;
+  Youki Gara soup500g lists lactose/beef extract. Generic unspecified-brand stock
+  cannot inherit absence claims. Those are formulation-variance evidence, not
+  definite constituents of every recipe. Follow-up evidence is prepared; root
+  must retain justified uncertainty if such a candidate is included.
+- Twelve Chinese source-scope holds and required process water/oil decisions remain
+  in ingredient-selection-root-overlay.public.json. Clear candidates can ship
+  without resolving every hold. Unknown quantities/prices must remain explicit.
+- Semantic14-system development comparison is saved; final selected architecture,
+  expanded-catalog evaluation/index and held-out evaluation remain unfinished.
+  Held-out text/results have NOT been inspected. Do not expand research scope.
+- Mandatory ONE concise Word entry for this milestone remains unwritten. Final
+  bundle/dry-run/activation, latest CI/deployment verification and final PR report
+  remain unfinished. On resume, choose a bounded set of usable Asian recipes and
+  move directly toward integration rather than further broad research.
+
+## Current continuation status: 2026-10-15, approximately 10:10 Taipei
+
+NEWEST STATUS (takes precedence over older session references below):
+
+- HEAD f6b979339a9baf15ba9b4c91abafa0e46ace8007 is pushed on experimental.
+  Research artifacts and reproducibility guards are committed (14cd6b2), followed
+  by a formatter-only correction. CI38666941397/38666937503 and Android safety
+  38666941401 passed. Exact Railway development deployment
+  4b8bc516-5641-4152-a975-e08cd6e91dac succeeded for f6b9793.
+- Verification:664backend tests, Ruff lint/format154files, Flutter analysis and
+  176Flutter tests pass;92Android safety checks pass. Pagination fixture covers
+  1,003IDs on201pages, max5cards/page, final3cards. No physical-device claim.
+- ALL first-pass ingredient expressions now have structurally checked outputs:
+  1,818JP/KR +1,512ZH =3,330distinct variants (2,131existing,999new-proposal,
+  200unresolved mappings). These are NOT accepted canonical definitions.
+  All55JP/KR v2 and38ZH v1 validated files exist. Original failures/raw data stay
+  preserved. Three conversation-owned plan notes received explicit root review;
+  ten invalid existing-name variants were corrected by a fresh FlashHigh call.
+- P/china-source/translation/ingredient-selection-root-qa.public.json verifies
+  exact joins/hashes/source choice spans for105recipes/2,067occurrences. Root
+  found discarded pan-coating oil was excluded from purchase requirements.
+  ingredient-selection-root-overlay.public.json now retains all52required
+  process-medium occurrences and records one source-explicit20+10ml oil purchase
+  sum. Its SHA256 is9e16197bf2309732433fee45ac601d18188499eae2fdcfcdbd0670d5825ca3d9.
+  Twelve recipes with unresolved atomic/batch/amount scope are held;93Chinese
+  candidates remain source-scope clear, still pending identity/branch review.
+- FlashHigh adjudication pilot had an output-limit ERROR, but its authoritative
+  final structured object is complete: all10cases/10variant decisions passed the
+  unchanged strict validator and independent root culinary inspection. Recovery
+  and ERROR status are explicit in adjudication-gemini-v2/batch-00.*review.json;
+  no provider-status rewrite and no duplicate call. Original preparation's null
+  enum schema400 error is also preserved. No quota/authentication failure.
+- Remaining68adjudication cases were reduced to23batches, max3cases/call, under
+  P/asian-mapping-cli/adjudication-gemini-v3-small/. Full per-case identity scope
+  remains; root must check overlapping canonical definitions across ALL batches
+  before acceptance. Model stays gemini-3.8-flash-high. Two bounded workers are
+  active: exec25063(worker0), exec19515(worker1). Stop on failures; inspect outputs
+  before restarting. Old exec36984 has finished; DO NOT restart its pilot.
+- Still698browseable/335meals/708ingredients; no new activation, migration,
+  production change, serving model change, model selection or held-out inspection.
+  PR33 remains OPEN/DRAFT/UNMERGED. Word milestone entry is still outstanding.
+
+LATEST USER DELEGATION PREFERENCE (supersedes older agent plans): heavy routine
+work must prefer Antigravity gemini-3.8-flash-high. Avoid routine Codex subagents
+because they drain the user's Codex allowance. All native subagent work has ended;
+root owns continuation/integration/review. The preference is saved in the user's
+existing global AGENTS.md. Future routine CLI dispatch uses FlashHigh, not Low.
+Prepared adjudication workflow has been switched from Opus to FlashHigh BEFORE
+any adjudication calls; nine prepared batches/78cases, eight deterministic tests
+pass. Original acquisition/mapping model IDs remain recorded honestly.
 
 This update supersedes every older progress/session reference below. The latest
 user asked whether work was already at PR opening: YES, PR33 already exists as

@@ -109,6 +109,27 @@ def test_semantics_ranks_before_pagination_with_phase1_ties(monkeypatch):
     assert request().model_dump() == all_.model_dump()
 
 
+def test_weak_matches_keep_semantic_order_and_stable_pagination(monkeypatch):
+    recipes = [meal([requirement()], name=f"Meal {i}", id=i) for i in range(1, 6)]
+    scores = {1: 0.10, 2: 0.15, 3: 0.15, 4: 0.05, 5: 0.20}
+    monkeypatch.setattr(
+        semantic,
+        "score_documents",
+        lambda q, docs: [
+            (next(score for i, score in scores.items() if f"Meal {i}." in d), 0.0) for d in docs
+        ],
+    )
+    constraints = MealSearchConstraints(budget=None, craving="smoky", limit=2)
+    pages = [
+        recommend_from_candidates(recipes, constraints.model_copy(update={"offset": offset}))
+        for offset in range(0, 6, 2)
+    ]
+    assert [r.id for page in pages for r in page.recommendations] == [5, 2, 3, 1, 4]
+    assert all(page.craving_status == "weak_match" for page in pages)
+    assert all(r.craving.cosine < 0.22 for page in pages for r in page.recommendations)
+    assert len({page.catalog_revision for page in pages}) == 1
+
+
 @pytest.mark.parametrize("failure", [OSError, ValueError, RuntimeError])
 def test_inference_failure_preserves_phase1_result(monkeypatch, failure):
     recipes = [meal([requirement()], name="B", id=2), meal([requirement()], name="A", id=1)]

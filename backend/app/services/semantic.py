@@ -170,8 +170,7 @@ def rank_feasible(feasible: list, documents: dict[int, str], query: str) -> tupl
     try:
         texts = [documents[item.id] for item in feasible]
         scores = score_documents(query, texts)
-        if max(dense for dense, _ in scores) < 0.22:
-            return feasible, "weak_match"
+        status = "weak_match" if max(dense for dense, _ in scores) < 0.22 else "semantic"
         # Retain actual recipe evidence for future grounded explanations.
         from app.schemas.recommendations import CravingEvidence
 
@@ -191,7 +190,7 @@ def rank_feasible(feasible: list, documents: dict[int, str], query: str) -> tupl
                 )
             )
         ranked.sort(key=lambda item: -item.craving.score)
-        return ranked, "semantic"
+        return ranked, status
     except Exception:
         logger.warning("Semantic ranking unavailable; using Phase 1 ranking")
         return feasible, "unavailable"

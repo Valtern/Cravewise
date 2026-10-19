@@ -1,7 +1,7 @@
 # Fresh semantic retrieval comparison
 
-This is offline research for the unfinished 1,000-recipe milestone. It does not
-change serving models, activate candidates, or establish human relevance gains.
+This is offline research supporting the bounded Asian catalog milestone. Its
+artifacts do not activate candidates or establish human relevance gains.
 Historical `phase2` and `catalog_expansion` evaluations remain unchanged.
 
 ## Frozen inputs and separation
@@ -65,6 +65,18 @@ query-manifest, application/source metadata, legacy-vector and model-manifest
 hashes plus runtime dependency versions before reading the split.
 The selection also records completed development-pool and judgment hashes.
 No selection is frozen yet; final expanded-catalog evaluation remains outstanding.
+
+For the bounded delivery, retain the pinned MiniLM model and representation.
+Serving now keeps cosine order for low-confidence results instead of replacing
+it with Phase 1 order; `weak_match` remains explicit and the client describes
+the results as nearest available matches. Vague/restriction query guards and
+inference/stale-index fallback are unchanged. The development raw-MiniLM result
+supports this small change (nDCG@5 +6.9%, useful P@5 +15.1% relative to released).
+These are AI-rated development results on the starting catalog, not held-out,
+expanded-catalog or human-validated improvements. No held-out queries/results
+were inspected and no larger encoder or cross-encoder is selected. The expanded
+888-vector index and deterministic catalog/constraint checks are documented in
+`../asian_catalog/README.md`; the frozen research baseline remains unchanged.
 
 The `development-start-*` artifacts preserve the completed 698-recipe comparison:
 1,421 blinded AI pairs, all 14 rankings and hash-bound metrics. The verified run
