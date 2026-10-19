@@ -1,0 +1,80 @@
+{
+  "base": "https://cravewise-api-development.up.railway.app",
+  "requests": [
+    {
+      "payload": null,
+      "milliseconds": 642.57,
+      "total": null,
+      "status": null
+    },
+    {
+      "payload": {
+        "budget": null,
+        "limit": 5
+      },
+      "milliseconds": 8427.69,
+      "total": 442,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 5
+      },
+      "milliseconds": 8790.71,
+      "total": 884,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 5,
+        "craving": "crispy chicken"
+      },
+      "milliseconds": 7180.33,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 5,
+        "offset": 880,
+        "craving": "crispy chicken"
+      },
+      "milliseconds": 7479.57,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": 0,
+        "recipe_scope": "all",
+        "limit": 5
+      },
+      "milliseconds": 6339.59,
+      "total": 0,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": 0,
+        "recipe_scope": "all",
+        "limit": 5,
+        "craving": "crispy chicken"
+      },
+      "milliseconds": 6374.13,
+      "total": 0,
+      "status": "no_candidates"
+    }
+  ],
+  "kind": "Read-only compatibility smoke of the default CPU development service; not a live GPU test",
+  "all_browseable": 884,
+  "meals": 442,
+  "final_page_cards": 4,
+  "zero_budget_preserved": true,
+  "semantic_order_changed": true
+}

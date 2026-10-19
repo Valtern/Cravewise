@@ -66,7 +66,7 @@ fixtures default to `empty` for compatibility:
 | vague | Original order and a suggestion to describe flavor or texture |
 | restriction_guidance | Original order and direction to explicit Your Needs controls |
 | no_candidates | Empty feasible set; semantic inference is skipped |
-| weak_match | Original order when best cosine is below heuristic 0.22 |
+| weak_match | Cosine ranking with low-confidence status when best cosine is below heuristic 0.22 |
 | unavailable | Original order when model/index/scoring fails |
 | semantic | Cosine ranking within the full feasible set |
 
@@ -124,3 +124,25 @@ precision, and real source audits exposed incorrect argument carryover across
 separate sauce/protein branches. Research candidate facts remain unvalidated and
 outside the serving Docker inputs. The report distinguishes the prior relevance
 labels, primary AI source audit and bounded Flash supporting extraction.
+
+## Optional source-aware retrieval
+
+The [complete-request verification study](research/stage-aware-retrieval-results.md)
+implements a separate, opt-in CUDA path after the full Phase 1 feasible set.
+MiniLM and bounded original-query lexical retrieval supply candidates; a 0.6B
+reranker narrows the head and a 4B classifier checks the original craving against
+recipe ingredients, source measures and method. It generates no recipe or answer.
+All feasible IDs remain available and reranking occurs before pagination.
+
+The normal CPU service retains MiniLM. Explicit model provisioning and
+`SEMANTIC_VERIFIER_ENABLED=true` enable the optional path; the
+[research package](../backend/research/stage_aware/README.md) documents compatible
+dependencies, pinned model hashes, context bounds and reproduction. Request
+handling never downloads weights or calls Colab. Unavailable CUDA/models or
+failed verification retain MiniLM; its own failure retains Phase 1.
+
+The optional policy's `craving.score` is an ordering priority, not a calibrated
+probability: verified head 2–3, remaining coarse head 1–2, original dense tail 0.
+`cosine` remains the MiniLM diagnostic. Existing query guards and cosine-based
+weak-match status are preserved; the latter does not measure verifier confidence.
+Budget, restrictions, pantry and exclusions remain explicit Phase 1 controls.

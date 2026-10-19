@@ -1,5 +1,51 @@
 # Active checkpoint: bounded Asian catalog and semantic intelligence
 
+## Latest: 2026-10-19 complete-request source verification
+
+This supersedes previous delivery notes. Implemented an opt-in CUDA retrieval
+path on existing `experimental`: Phase 1 -> original-query MiniLM/dense-sparse
+head -> 0.6B reranker (80 max) -> 4B complete-source classifier (20) -> stable
+remaining feasible tail -> pagination. The CPU deployment defaults to MiniLM;
+`SEMANTIC_VERIFIER_ENABLED=false`. No recipe generation, RAG, index change or
+recipe/database mutation. Model loading is offline and failures retain MiniLM.
+
+Recipe-MPR and Stage-Aware Query Decomposition were read with actual source
+implementations. Query planning added only 1.67 useful-P@5 points on the matched
+verifier ablation, with no full-match gain; runtime planning is rejected. Primary
+source review fixed names lost when imports store ingredient measures separately.
+Selection commit `61312db` freezes code/models/config before opening held-out data.
+No ranking changes followed the single confirmation. The held-out set is now
+consumed and must not be reused as fresh test material.
+
+AI-assessed development (24 groups, 281 pairs): MiniLM useful/full P@5
+20.00%/4.17%; selected 39.17%/11.67%. Held-out (24 groups, 210 pairs):
+15.83%/6.67% -> 37.50%/16.67%; useful gain 21.67 points, paired bootstrap 95%
+[13.33, 30.00]. Useful-query coverage 13/24 -> 22/24, full-query coverage 6/24
+-> 14/24. Raw grades, calibration, primary unblinded audits and conservative
+sensitivities are separate. This is not independent human validation. Repeated
+noodle/soup form and sauce errors prevent default promotion; recommend only a
+controlled human-reviewed GPU trial. Auxiliary identity tags are not validated
+error rates. Pineapple pizza with less cheese remains a catalog/evidence gap.
+
+918 backend tests, 162 real-GPU order replays, Ruff, Flutter analysis/176 tests,
+92 Android safety checks and seven read-only default-development checks pass.
+All 48 held-out MiniLM full orders and six guards reproduce through real Phase 1
+(884 all / 442 meals). Source hashes match the frozen selection. A100 ranking
+median/p95 is 2.06/2.40 seconds, peak allocation 10.04 GiB; no recorded head is
+truncated. These are batch measurements, not production concurrency results.
+
+Documentation: `docs/research/stage-aware-retrieval-{protocol,results}.md` and
+`backend/research/stage_aware/README.md`; configuration/dependencies are documented
+in `.env.example` and `docs/semantic-cravings.md`. The Word log has one new page
+(60 total); all prior 59 pages are text/pixel identical, original XML retained,
+16 other ZIP parts unchanged. The new page was visually inspected.
+
+All Colab A100 runs are terminated. Final server check: zero active sessions,
+zero assignments, 0.00 units/hour; CLI balance 344.20 -> 340.11 units. No provider
+assessment or model campaign remains active. Delivery is through existing
+PR35; final-head CI status and links are recorded there. Leave it unmerged and publish no
+release. No significant functionality was removed in this development stage.
+
 ## Latest: 2026-10-19 structured culinary retrieval
 
 This supersedes delivery/pending-work notes below. PR34 was already merged before
