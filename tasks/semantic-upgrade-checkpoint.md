@@ -1,5 +1,45 @@
 # Active checkpoint: bounded Asian catalog and semantic intelligence
 
+## Active 2026-10-19 synthetic known item benchmark
+
+New user request supersedes the prior delivered milestone. PR35 is now merged
+by the owner; experimental was fast-forwarded to 3e3f053. No new branch.
+LATEST DELIVERY AUTHORIZATION: user explicitly requested PR36, merging it into
+main after verification, and a new release. This supersedes earlier leave-unmerged
+instructions. Use existing automatic signed Android CD after main CI; do not
+manually bump source versions or publish duplicate releases. PR36 currently404.
+Research-only package `backend/research/known_item` samples 120 of the frozen
+884 Phase 1 eligible recipes uniformly by hash; 24 development / 96 final,
+two source-conditioned Gemini Flash High cravings each. Serving code unchanged.
+Protocol and conversational generator frozen before final generation. Genuine
+three-letter quotes and whitespace-only repairs are regression tested and
+documented; no query wording/ranking tuning from performance. Generic ingredient
+title Crayfish is disclosed and will have an exclusion sensitivity.
+
+Development complete: 48 queries, source Recall@5 79.17% MiniLM / 97.92% GPU;
+not general recommendation accuracy. 48 recorded A100 full orders replay through
+the actual policy, and all 48 MiniLM full orders reproduce inside the actual API
+before pagination. 24 development source queries audited; some technical style
+and ambiguous attachment retained. Brown Rice Pilaf is a source-valid top-one
+alternative to a Spanish Rice origin miss. Development artifacts committed.
+
+Final generation: 14/16 six-recipe batches validated; batches 005 and 015 are
+active in scratch known-item-generation-final (exec21340 /98181). All earlier
+workers ended; complete observations recovered without wording edits after
+instrumentation-only failures. 22/24 fixed random final validity queries are
+audited before final rankings; recipe391 remains. Need collect final generation,
+complete validity, freeze final input/source hashes in Git, then one A100 run.
+DO NOT inspect or tune to final rankings before the freeze. No final GPU run yet.
+Development Colab session auto-released: globally none, zero assignments/rate;
+balance340.11 ->339.93. No idle GPU remains.
+
+Outstanding: final measurement/error audit, all-artifact verification/tests,
+repository report/docs, mandatory ONE Word append (currently60pages; preserve
+all60), final compute closure, commit/push and a NEW PR after merged35. Never
+merge or publish until final benchmark/checks are complete. Then carry out the
+explicit authorized PR36 merge and normal new release. Future continuation must use the complete input
+file from user attachment834fe5db for full requirements.
+
 ## Latest: 2026-10-19 complete-request source verification
 
 This supersedes previous delivery notes. Implemented an opt-in CUDA retrieval
