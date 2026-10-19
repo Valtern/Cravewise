@@ -21,7 +21,7 @@ SEED = "cravewise-known-item-20261019-v1"
 GENERIC = set(
     (
         "bread rice chicken beef salad soup pizza pasta fish pork "
-        "noodles tofu potatoes beans eggs cake"
+        "noodles tofu potatoes beans eggs cake crayfish"
     ).split()
 )
 

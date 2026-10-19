@@ -5,14 +5,52 @@ import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from research.known_item.dataset import choose, prepare, validate_pair
+from research.known_item.dataset import BACKEND, choose, frozen_catalog, prepare, validate_pair
 from research.known_item.evaluate import evaluate
 from research.semantic_upgrade.metrics import read
 from research.stage_aware.verify_artifacts import matches
 
 ROOT = Path(__file__).parent
-BACKEND = ROOT.parents[1]
+
+
+def production_orders(input_path):
+    """Capture complete rankings inside the actual API path, before pagination."""
+    from app.schemas.constraints import MealSearchConstraints
+    from app.services import recommendations, semantic
+
+    payload = read(input_path)
+    _, _, by_id, phase1_order = frozen_catalog()
+    encoder = semantic.Encoder(BACKEND / ".semantic-model")
+    original = recommendations.rank_feasible
+    captured = []
+
+    def record(feasible, documents, query, **kwargs):
+        assert [r.id for r in feasible] == phase1_order, "Different authoritative Phase 1 order"
+        ranked, status = original(feasible, documents, query, **kwargs)
+        assert status in {"semantic", "weak_match"}, "Baseline inference fell back"
+        captured.append([r.id for r in ranked])
+        return ranked, status
+
+    for query in payload["queries"]:
+        with (
+            patch.object(semantic, "query_vector", return_value=encoder.encode([query["text"]])[0]),
+            patch.object(semantic, "verifier_enabled", return_value=False),
+            patch.object(recommendations, "verifier_enabled", return_value=False),
+            patch.object(recommendations, "rank_feasible", side_effect=record),
+        ):
+            response = recommendations.recommend_from_candidates(
+                list(by_id.values()),
+                MealSearchConstraints(
+                    budget=None, recipe_scope="all", craving=query["text"], limit=5
+                ),
+            )
+        if captured[-1] != query["baseline"] or response.total_feasible != len(phase1_order):
+            raise ValueError("Real API baseline differs from frozen benchmark")
+        if [r.id for r in response.recommendations] != query["baseline"][:5]:
+            raise ValueError("API pagination differs from frozen benchmark")
+    return len(captured)
 
 
 def verify(*, baseline=False):
@@ -64,7 +102,7 @@ def verify(*, baseline=False):
                 prepare(ROOT / "sample.json.gz", ROOT / f"{split}-pairs.json.gz", split, temporary)
                 if not matches(read(temporary), payload):
                     raise ValueError("Production baseline/evidence did not reproduce")
-                orders += len(payload["queries"])
+                orders += production_orders(input_path)
     freeze = read(ROOT / "final-freeze.json")
     for name, sha in freeze["source_hashes"].items():
         if hashlib.sha256((BACKEND / name).read_text(encoding="utf-8").encode()).hexdigest() != sha:

@@ -131,3 +131,11 @@ the craving untouched. A regression test rejects word substitutions. No failed
 retrieval result has been used to repair or select a query. Provider generation
 is stochastic; frozen accepted responses are authoritative for exact benchmark
 reproduction, while model IDs and prompts permit new sampled generations.
+
+Before final inference, the title filter also encountered the single generic
+main-ingredient title `Crayfish`. Permit that ordinary food word consistently
+with the existing `chicken`/`fish` allowance; a regression test retains named-dish
+leak rejection. No query wording changes. Disclose this exception and report a
+secondary summary excluding its two descriptions, because literal ingredient
+identity and recipe identity coincide in that case. The source-verifier serving
+code is unchanged throughout.

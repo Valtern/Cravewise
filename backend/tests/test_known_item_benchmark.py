@@ -177,3 +177,13 @@ def test_whitespace_only_quote_repair_preserves_queries_and_logs_original():
     assert repair_quotes(row, recipe) == []
     with pytest.raises(ValueError, match="quote"):
         validate_pair(row, recipe)
+
+
+def test_a_generic_main_ingredient_title_is_allowed_like_chicken_or_fish():
+    row, recipe = pair(), source()
+    recipe["name"] = "Crayfish"
+    recipe["evidence"] = recipe["evidence"].replace("chicken", "crayfish")
+    for kind in ["vague", "complex"]:
+        row[kind]["text"] = row[kind]["text"].replace("chicken", "crayfish")
+        row[kind]["conditions"][0] = {"claim": "crayfish", "quote": "crayfish pieces"}
+    validate_pair(row, recipe)
