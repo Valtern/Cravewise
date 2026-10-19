@@ -128,3 +128,16 @@ original-query dense/sparse union. Class order: complete, useful partial, weak
 topical, incompatible. Rank by expected compatibility grade. This directly
 checks complete requests in context instead of assuming isolated condition
 scores establish joint satisfaction. No extra model sweep or training.
+
+## Source fidelity correction before confirmation
+
+While primary source-auditing the development outputs, the ingredient evidence
+builder was found to omit names when an import stores a measure separately
+(e.g. `somen noodles` and `4束`). Preserve both the existing canonical ingredient
+name and verbatim source measure whenever the measure lacks that name. This
+uses existing catalog fields, not inferred sensory attributes or new recipes.
+Keep original development artifacts; rerun the corrected full-query pipeline
+on development before selecting it. Compare against the original pipeline and
+MiniLM, extend the blinded top-five pool for any new IDs, and review labels whose
+previous uncertainty could be resolved by restored names. No held-out queries
+have been opened. This is an evidence correction, not a post-test adaptation.

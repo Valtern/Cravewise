@@ -81,3 +81,12 @@ def test_evidence_preserves_source_measure_and_servings_without_inferred_propert
     assert "25 g reduced-fat mozzarella" in text and "Servings: 2" in text
     assert "Bake the pizza." in text and "ignored attribution" not in text
     assert "less cheesy" not in text
+
+
+def test_evidence_keeps_ingredient_identity_when_import_measure_contains_only_quantity():
+    from test_recommendations import meal, requirement
+
+    line = requirement("somen noodles", quantity="4")
+    line.source_measure = "4束"
+    text = recipe_evidence(meal([line], name="Noodles"))
+    assert "somen noodles" in text and "4束" in text

@@ -13,17 +13,22 @@ ROOT = Path(__file__).parents[1] / "research/stage_aware"
 
 
 @pytest.mark.parametrize(
-    "query_id",
+    "input_name,output_name,query_id",
     [
-        row["id"]
-        for row in json.loads(
-            gzip.decompress((ROOT / "development-verified.json.gz").read_bytes())
-        )["results"]
+        (input_name, output_name, row["id"])
+        for input_name, output_name in [
+            ("development-input.json.gz", "development-verified.json.gz"),
+            ("development-corrected-input.json.gz", "development-corrected-output.json.gz"),
+        ]
+        for row in json.loads(gzip.decompress((ROOT / output_name).read_bytes()))["results"]
+        if row.get("applied", True)
     ],
 )
-def test_serving_policy_reproduces_recorded_a100_order_and_reuses_cached_scores(query_id):
-    payload = json.loads(gzip.decompress((ROOT / "development-input.json.gz").read_bytes()))
-    output = json.loads(gzip.decompress((ROOT / "development-verified.json.gz").read_bytes()))
+def test_serving_policy_reproduces_recorded_a100_order_and_reuses_cached_scores(
+    input_name, output_name, query_id
+):
+    payload = json.loads(gzip.decompress((ROOT / input_name).read_bytes()))
+    output = json.loads(gzip.decompress((ROOT / output_name).read_bytes()))
     row = next(row for row in output["results"] if row["id"] == query_id)
     evidence = {int(key): value["text"] for key, value in payload["documents"].items()}
     names = {int(key): value["name"] for key, value in payload["documents"].items()}

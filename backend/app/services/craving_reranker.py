@@ -42,6 +42,8 @@ def recipe_evidence(recipe) -> str:
         source = line.source_measure
         if not source:
             source = f"{line.quantity} {line.unit} {name}" if line.quantity is not None else name
+        elif name.casefold() not in source.casefold():
+            source = f"{name} ({source})"
         lines.append(("Optional: " if line.is_optional else "") + source)
     data = recipe.import_record.data if recipe.import_record else {}
     metadata = data.get("semantic_metadata", {})

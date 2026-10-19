@@ -34,7 +34,7 @@ ACCEPTANCE = [
 ]
 
 
-def prepare(output):
+def prepare(output, *, query_path=PRIOR / "queries-development.json", include_acceptance=True):
     snapshot, sha = load(SNAPSHOT)
     recipes = candidates(snapshot)
     by_id = {recipe.id: recipe for recipe in recipes}
@@ -49,7 +49,7 @@ def prepare(output):
         orders = eligible_orders(recipes, {"all", "meals"})
     queries = [
         {**query, "group": group["id"], "kind": group["kind"], "scope": group["recipe_scope"]}
-        for group in read(PRIOR / "queries-development.json")["groups"]
+        for group in read(query_path)["groups"]
         for query in group["queries"]
     ]
     queries += [
@@ -61,7 +61,7 @@ def prepare(output):
             "language": "en",
             "text": query,
         }
-        for i, query in enumerate(ACCEPTANCE, 1)
+        for i, query in enumerate(ACCEPTANCE if include_acceptance else [], 1)
     ]
     ids = sorted(orders["all"])
     position = {rid: i for i, rid in enumerate(ids)}
@@ -80,6 +80,7 @@ def prepare(output):
     source = BACKEND / "app/services/craving_reranker.py"
     payload = {
         "snapshot_sha256": sha,
+        "query_file_sha256": hashlib.sha256(query_path.read_bytes()).hexdigest(),
         "reranker_source_sha256": hashlib.sha256(source.read_text().encode()).hexdigest(),
         "scope_counts": {scope: len(order) for scope, order in orders.items()},
         "documents": {
@@ -110,5 +111,7 @@ def prepare(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--query-file", type=Path, default=PRIOR / "queries-development.json")
+    parser.add_argument("--no-acceptance", action="store_true")
     args = parser.parse_args()
-    prepare(args.output)
+    prepare(args.output, query_path=args.query_file, include_acceptance=not args.no_acceptance)
