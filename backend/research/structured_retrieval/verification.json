@@ -1,0 +1,63 @@
+{
+  "starting_commit": "1d8e6e05bd10993cf44a5b0a80bee8efa2186ce4",
+  "serving_changes": false,
+  "held_out_evaluation_performed": false,
+  "independent_human_labels": false,
+  "local": {
+    "backend_tests": 711,
+    "backend_seconds": 44.31,
+    "new_semantic_cases": 19,
+    "ruff": "pass",
+    "flutter_analysis": "pass",
+    "flutter_tests": 176,
+    "android_safety_cases": 92
+  },
+  "reproduction": {
+    "computational_artifacts": 8,
+    "byte_identical": true,
+    "baseline_top10_queries": 54,
+    "sha256": {
+      "catalog-audit.json": "531fd161c36ea809b6214e806b11b1da8f920094db919709cf2f56db2a74882d",
+      "catalog-facts.json.gz": "7a29416e8cfce1850c260d3d7b2d7b998ba8ffb5785e3fb6768f302c2c957255",
+      "development-conditional-rankings.json.gz": "713c05232a4e243e2a5e89e8de90013f3a806810d1f35cafb7777b083ac80b40",
+      "development-facets.json": "38fc7d352702866b05c3d90238c87362186e1cc2a9aa95903fb5bda08fd1b9b8",
+      "development-metrics.json": "69d2ea9723e556a64bb7cdbe4af564d7613638b959d52c0d5039782f4dac0e75",
+      "development-rankings.json.gz": "da9807cdd0a401222632af933ce2f0b5413acf8594c223566bedeef5324bdcbd",
+      "expanded-examples.json.gz": "a25dea43746c766ca506330f3f665bc2c6797687db97f9c185a4c41dad5f10ea",
+      "selection.json": "c6874770617e1c34b76bc59e27bd84f13adece075be9874254b2cea70f24046b"
+    }
+  },
+  "supporting_cli": {
+    "model": "gemini-3.8-flash-high",
+    "calls": 1,
+    "public_recipes": 8,
+    "output_facts": 42,
+    "exact_source_spans": 42,
+    "conversation_id": "051855e9-09f1-41cb-8655-c48db499a5ad",
+    "private_code_or_queries_sent": false,
+    "limits": "Provenance check and supporting extraction, not a retrieval or independent human validation result."
+  },
+  "word_history": {
+    "previous_paragraphs": 730,
+    "appended_paragraphs": 6,
+    "previous_xml_bytes_preserved": true,
+    "other_zip_members_unchanged": 16,
+    "previous_pages_text_and_pixels_identical": 58,
+    "final_pages": 59,
+    "new_page_visually_reviewed": true,
+    "final_sha256": "169ee770f411247d0aa5351f480b5c707e2499d254b5543c383daa049d9b0240"
+  },
+  "development": {
+    "url": "https://cravewise-api-development.up.railway.app",
+    "read_only_checks": 7,
+    "health": "ok",
+    "browseable": 884,
+    "meals": 442,
+    "semantic_order_changed": true,
+    "final_page_cards": 4,
+    "zero_budget_preserved": true,
+    "runtime_docker_input_changes": 0,
+    "limits": "Bounded smoke, not load testing or complete live eligible-set traversal."
+  },
+  "remote_checks": "Final-head CI links are recorded on the research PR."
+}

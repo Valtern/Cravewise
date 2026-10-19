@@ -1,0 +1,7880 @@
+[
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "chilled",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "cold"
+      },
+      {
+        "dimension": "cuisine",
+        "evidence": "Japanese",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "japanese"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "noodles",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "noodle"
+      },
+      {
+        "dimension": "temperature",
+        "evidence": "cold",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "cold"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "sauce",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g03",
+    "id": "g03-en1",
+    "kind": "temperature",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving refreshing chilled Japanese noodles with a cold savory dipping sauce",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 756,
+          "states": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 640,
+          "states": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 717,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 782,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 632,
+          "states": [
+            -1,
+            1,
+            1,
+            -1,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 756,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 632,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 782,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 717,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 453,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "cold",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "cold"
+      },
+      {
+        "dimension": "cuisine",
+        "evidence": "Japanese",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "japanese"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "noodles",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "noodle"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "broth",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      },
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      }
+    ],
+    "group": "g03",
+    "id": "g03-en2",
+    "kind": "temperature",
+    "language": "en",
+    "scope": "meals",
+    "text": "looking for cold Japanese noodles served with a savory dipping broth on a warm day",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 756,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 632,
+          "states": [
+            -1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 717,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 782,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 640,
+          "states": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 756,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 632,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 782,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 717,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 578,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g03",
+    "id": "g03-ja",
+    "kind": "temperature",
+    "language": "ja",
+    "scope": "meals",
+    "text": "冷たいつゆでさっぱり食べるひんやりした和風の麺が食べたい",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 584,
+          "states": []
+        },
+        {
+          "recipe_id": 488,
+          "states": []
+        },
+        {
+          "recipe_id": 583,
+          "states": []
+        },
+        {
+          "recipe_id": 163,
+          "states": []
+        },
+        {
+          "recipe_id": 578,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 584,
+          "states": []
+        },
+        {
+          "recipe_id": 488,
+          "states": []
+        },
+        {
+          "recipe_id": 583,
+          "states": []
+        },
+        {
+          "recipe_id": 163,
+          "states": []
+        },
+        {
+          "recipe_id": 578,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g05",
+    "id": "g05-en1",
+    "kind": "negation",
+    "language": "en",
+    "scope": "meals",
+    "text": "want a warm Japanese noodle soup that feels soothing and isn't too salty or heavy",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 782,
+          "states": []
+        },
+        {
+          "recipe_id": 488,
+          "states": []
+        },
+        {
+          "recipe_id": 632,
+          "states": []
+        },
+        {
+          "recipe_id": 398,
+          "states": []
+        },
+        {
+          "recipe_id": 758,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 782,
+          "states": []
+        },
+        {
+          "recipe_id": 488,
+          "states": []
+        },
+        {
+          "recipe_id": 632,
+          "states": []
+        },
+        {
+          "recipe_id": 398,
+          "states": []
+        },
+        {
+          "recipe_id": 758,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g05",
+    "id": "g05-en2",
+    "kind": "negation",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a soothing Japanese noodle broth that is warm, but mild rather than heavy or salty",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 782,
+          "states": []
+        },
+        {
+          "recipe_id": 632,
+          "states": []
+        },
+        {
+          "recipe_id": 758,
+          "states": []
+        },
+        {
+          "recipe_id": 488,
+          "states": []
+        },
+        {
+          "recipe_id": 756,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 782,
+          "states": []
+        },
+        {
+          "recipe_id": 632,
+          "states": []
+        },
+        {
+          "recipe_id": 758,
+          "states": []
+        },
+        {
+          "recipe_id": 488,
+          "states": []
+        },
+        {
+          "recipe_id": 756,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "hot",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "hot"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "stew",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "stew"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "spicy",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "spicy"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sour",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sour"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "broth",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g07",
+    "id": "g07-en1",
+    "kind": "dish",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a piping hot kimchi stew with that signature spicy and sour broth",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 201,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 596,
+          "states": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 395,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 789,
+          "states": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 567,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 201,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 395,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 163,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 730,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 567,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "hot",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "hot"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "stew",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "stew"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "spicy",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "spicy"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sour",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "sour"
+      }
+    ],
+    "group": "g07",
+    "id": "g07-en2",
+    "kind": "dish",
+    "language": "en",
+    "scope": "meals",
+    "text": "in the mood for bubbling hot kimchi stew that tastes spicy, sour, and comforting",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 201,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 596,
+          "states": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 163,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 789,
+          "states": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 730,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 201,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 163,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 730,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 395,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 799,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g07",
+    "id": "g07-ko",
+    "kind": "dish",
+    "language": "ko",
+    "scope": "meals",
+    "text": "칼칼하고 새콤한 국물의 뜨끈뜨끈한 김치찌개가 생각나",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 584,
+          "states": []
+        },
+        {
+          "recipe_id": 543,
+          "states": []
+        },
+        {
+          "recipe_id": 373,
+          "states": []
+        },
+        {
+          "recipe_id": 371,
+          "states": []
+        },
+        {
+          "recipe_id": 457,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 584,
+          "states": []
+        },
+        {
+          "recipe_id": 543,
+          "states": []
+        },
+        {
+          "recipe_id": 373,
+          "states": []
+        },
+        {
+          "recipe_id": 371,
+          "states": []
+        },
+        {
+          "recipe_id": 457,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "cuisine",
+        "evidence": "Korean",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "korean"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crunchy",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "crunchy"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sweet",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sweet"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "spicy",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "spicy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "glaze",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g10",
+    "id": "g10-en1",
+    "kind": "combined",
+    "language": "en",
+    "scope": "all",
+    "text": "in the mood for Korean food that is super crunchy and tossed in a sweet spicy glaze",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 567,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 596,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 520,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 734,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 320,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 567,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 596,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 643,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 734,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 537,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "cuisine",
+        "evidence": "Korean",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "korean"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crispy",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "crispy"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "sticky",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "sticky"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sweet",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "sweet"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "spicy",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "spicy"
+      }
+    ],
+    "group": "g10",
+    "id": "g10-en2",
+    "kind": "combined",
+    "language": "en",
+    "scope": "all",
+    "text": "craving something Korean with an extra crispy bite and a sticky sweet and spicy coating",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 567,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 231,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 520,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 596,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 394,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 394,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 567,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 596,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 231,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 279,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g10",
+    "id": "g10-ko",
+    "kind": "combined",
+    "language": "ko",
+    "scope": "all",
+    "text": "바삭바삭하고 매콤달콤한 양념이 묻은 한국 음식이 먹고 싶네",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 531,
+          "states": []
+        },
+        {
+          "recipe_id": 288,
+          "states": []
+        },
+        {
+          "recipe_id": 328,
+          "states": []
+        },
+        {
+          "recipe_id": 186,
+          "states": []
+        },
+        {
+          "recipe_id": 327,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 531,
+          "states": []
+        },
+        {
+          "recipe_id": 288,
+          "states": []
+        },
+        {
+          "recipe_id": 328,
+          "states": []
+        },
+        {
+          "recipe_id": 186,
+          "states": []
+        },
+        {
+          "recipe_id": 327,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "beef",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "cuisine",
+        "evidence": "Korean",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "korean"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "beef",
+        "negated": false,
+        "patient": "beef",
+        "role": "requested",
+        "value": "beef"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sweet",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "sweet"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "marinade",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "rice",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "rice"
+      }
+    ],
+    "group": "g12",
+    "id": "g12-en1",
+    "kind": "cuisine",
+    "language": "en",
+    "scope": "meals",
+    "text": "looking for tender Korean-style sliced beef with a sweet and savory marinade over rice",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 523,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 384,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 479,
+          "states": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 350,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 626,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 384,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 350,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 523,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 626,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 632,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "flavor",
+        "evidence": "sweet",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "sweet"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "beef",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "beef",
+        "negated": false,
+        "patient": "beef",
+        "role": "requested",
+        "value": "beef"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "rice",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "rice"
+      }
+    ],
+    "group": "g12",
+    "id": "g12-en2",
+    "kind": "cuisine",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving sweet and savory thinly sliced beef cooked until tender over warm rice",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 384,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 523,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 625,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 627,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 630,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 384,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 626,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 780,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 625,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 633,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "method",
+        "evidence": "steamed",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "steamed"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "fish",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "fish"
+      },
+      {
+        "dimension": "richness",
+        "evidence": "light",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "light"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "sauce",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g13",
+    "id": "g13-en1",
+    "kind": "method",
+    "language": "en",
+    "scope": "meals",
+    "text": "in the mood for delicate steamed fish with fresh ginger and scallions in a light savory sauce",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 650,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 652,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 651,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 648,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 649,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 651,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 648,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 650,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 652,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 649,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "method",
+        "evidence": "steamed",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "steamed"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "fish",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "fish"
+      },
+      {
+        "dimension": "richness",
+        "evidence": "light",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "light"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "savory"
+      }
+    ],
+    "group": "g13",
+    "id": "g13-en2",
+    "kind": "method",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving tender steamed fish prepared with ginger, scallions, and a light savory seasoning",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 650,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 651,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 652,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 647,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 324,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 651,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 650,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 324,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 652,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 647,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g13",
+    "id": "g13-zh",
+    "kind": "method",
+    "language": "zh",
+    "scope": "meals",
+    "text": "想吃葱姜味鲜嫩、清淡调味的清蒸鱼",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 395,
+          "states": []
+        },
+        {
+          "recipe_id": 326,
+          "states": []
+        },
+        {
+          "recipe_id": 500,
+          "states": []
+        },
+        {
+          "recipe_id": 304,
+          "states": []
+        },
+        {
+          "recipe_id": 567,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 395,
+          "states": []
+        },
+        {
+          "recipe_id": 326,
+          "states": []
+        },
+        {
+          "recipe_id": 500,
+          "states": []
+        },
+        {
+          "recipe_id": 304,
+          "states": []
+        },
+        {
+          "recipe_id": 567,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "flavor",
+        "evidence": "spicy",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "spicy"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "numbing",
+        "negated": false,
+        "patient": "tofu",
+        "role": "requested",
+        "value": "numbing"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "tofu",
+        "negated": false,
+        "patient": "tofu",
+        "role": "requested",
+        "value": "tofu"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "soft",
+        "negated": false,
+        "patient": "tofu",
+        "role": "requested",
+        "value": "soft"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "silky",
+        "negated": false,
+        "patient": "tofu",
+        "role": "requested",
+        "value": "silky"
+      }
+    ],
+    "group": "g14",
+    "id": "g14-en1",
+    "kind": "dish",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving spicy and numbing mapo tofu with soft silky tofu cubes",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 309,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 672,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 711,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 505,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 406,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 309,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 505,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 406,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 672,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 711,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "hot",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "hot"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "tofu",
+        "negated": false,
+        "patient": "tofu",
+        "role": "requested",
+        "value": "tofu"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "numbing",
+        "negated": false,
+        "patient": "seasoning",
+        "role": "requested",
+        "value": "numbing"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "spice",
+        "negated": false,
+        "patient": "seasoning",
+        "role": "requested",
+        "value": "seasoning"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "soft",
+        "negated": false,
+        "patient": "tofu",
+        "role": "requested",
+        "value": "soft"
+      }
+    ],
+    "group": "g14",
+    "id": "g14-en2",
+    "kind": "dish",
+    "language": "en",
+    "scope": "meals",
+    "text": "want a hot plate of mapo tofu that has numbing spice and soft tofu texture",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 711,
+          "states": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 672,
+          "states": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 309,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 505,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 406,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 309,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 672,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 505,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 406,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 711,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g14",
+    "id": "g14-zh",
+    "kind": "dish",
+    "language": "zh",
+    "scope": "meals",
+    "text": "好想吃麻辣浓郁、豆腐软嫩的麻婆豆腐",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 447,
+          "states": []
+        },
+        {
+          "recipe_id": 567,
+          "states": []
+        },
+        {
+          "recipe_id": 350,
+          "states": []
+        },
+        {
+          "recipe_id": 527,
+          "states": []
+        },
+        {
+          "recipe_id": 758,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 447,
+          "states": []
+        },
+        {
+          "recipe_id": 567,
+          "states": []
+        },
+        {
+          "recipe_id": 350,
+          "states": []
+        },
+        {
+          "recipe_id": 527,
+          "states": []
+        },
+        {
+          "recipe_id": 758,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "crispy",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "crispy"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "meat",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "meat"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sweet",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "sweet"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "tangy",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "tangy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "sauce",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g16",
+    "id": "g16-en1",
+    "kind": "combined",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving crispy pieces of tender meat coated in a glossy sweet and tangy sauce",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 477,
+          "states": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 626,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 625,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 656,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 479,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 477,
+          "states": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 626,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 625,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 802,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 656,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "flavor",
+        "evidence": "sweet",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "sweet"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sour",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "sour"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crunchy",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "crunchy"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "juicy",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "juicy"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "meat",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "meat"
+      }
+    ],
+    "group": "g16",
+    "id": "g16-en2",
+    "kind": "combined",
+    "language": "en",
+    "scope": "meals",
+    "text": "want something sweet and sour with a crunchy exterior and juicy tender meat",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 477,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 625,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 511,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 656,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 394,
+          "states": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 625,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 477,
+          "states": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 656,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 394,
+          "states": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 665,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g16",
+    "id": "g16-zh",
+    "kind": "combined",
+    "language": "zh",
+    "scope": "meals",
+    "text": "想吃外酥里嫩、酸甜开胃的炒肉",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 447,
+          "states": []
+        },
+        {
+          "recipe_id": 643,
+          "states": []
+        },
+        {
+          "recipe_id": 432,
+          "states": []
+        },
+        {
+          "recipe_id": 567,
+          "states": []
+        },
+        {
+          "recipe_id": 716,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 447,
+          "states": []
+        },
+        {
+          "recipe_id": 643,
+          "states": []
+        },
+        {
+          "recipe_id": 432,
+          "states": []
+        },
+        {
+          "recipe_id": 567,
+          "states": []
+        },
+        {
+          "recipe_id": 716,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "method",
+        "evidence": "grilled",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "grilled"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "meat",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "meat"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crisp",
+        "negated": false,
+        "patient": "lettuce",
+        "role": "requested",
+        "value": "crispy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "lettuce",
+        "negated": false,
+        "patient": "lettuce",
+        "role": "requested",
+        "value": "lettuce"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "tangy",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "tangy"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "spicy",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "spicy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "sauce",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g19",
+    "id": "g19-en1",
+    "kind": "combined",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving savory grilled meat wrapped in fresh crisp lettuce with a tangy spicy dipping sauce",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 802,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 625,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 640,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 630,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 453,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 802,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 640,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 788,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 304,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 643,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "crunchy",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "crunchy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "lettuce",
+        "negated": false,
+        "patient": "lettuce",
+        "role": "requested",
+        "value": "lettuce"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "wraps",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "wrap"
+      },
+      {
+        "dimension": "method",
+        "evidence": "grilled",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "grilled"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "meat",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "meat"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "spicy",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "spicy"
+      }
+    ],
+    "group": "g19",
+    "id": "g19-en2",
+    "kind": "combined",
+    "language": "en",
+    "scope": "meals",
+    "text": "want crunchy lettuce wraps filled with flavorful grilled meat and a zesty spicy dip",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 735,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 640,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 802,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 788,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 625,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 735,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 640,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 802,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 788,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 734,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "beef",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "beef",
+        "negated": false,
+        "patient": "beef",
+        "role": "requested",
+        "value": "beef"
+      },
+      {
+        "dimension": "method",
+        "evidence": "roast",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "roasted"
+      },
+      {
+        "dimension": "method",
+        "evidence": "simmered",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "simmered"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "gravy",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "soft",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "requested",
+        "value": "soft"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "vegetables",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "requested",
+        "value": "vegetable"
+      }
+    ],
+    "group": "g23",
+    "id": "g23-en1",
+    "kind": "texture",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving fork-tender beef pot roast simmered in a thick, savory gravy with soft vegetables",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 390,
+          "states": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 714,
+          "states": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 633,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 389,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 625,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 390,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 633,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 389,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 625,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 554,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "beef",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "beef",
+        "negated": false,
+        "patient": "beef",
+        "role": "requested",
+        "value": "beef"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "soft",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "requested",
+        "value": "soft"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "vegetables",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "requested",
+        "value": "vegetable"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "gravy",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g23",
+    "id": "g23-en2",
+    "kind": "texture",
+    "language": "en",
+    "scope": "meals",
+    "text": "want a warm hearty dinner of fork-tender beef and soft vegetables in a thick savory gravy",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 554,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 394,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 783,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 630,
+          "states": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 720,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 554,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 633,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 372,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 370,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 389,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g25",
+    "id": "g25-en1",
+    "kind": "negation",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a comforting pasta dinner with vegetables that feels hearty without being too heavy or creamy",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 661,
+          "states": []
+        },
+        {
+          "recipe_id": 600,
+          "states": []
+        },
+        {
+          "recipe_id": 597,
+          "states": []
+        },
+        {
+          "recipe_id": 599,
+          "states": []
+        },
+        {
+          "recipe_id": 737,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 661,
+          "states": []
+        },
+        {
+          "recipe_id": 600,
+          "states": []
+        },
+        {
+          "recipe_id": 597,
+          "states": []
+        },
+        {
+          "recipe_id": 599,
+          "states": []
+        },
+        {
+          "recipe_id": 737,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g25",
+    "id": "g25-en2",
+    "kind": "negation",
+    "language": "en",
+    "scope": "meals",
+    "text": "want a warm pasta dish tossed with savory vegetables that is filling rather than heavy or cream-laden",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 597,
+          "states": []
+        },
+        {
+          "recipe_id": 758,
+          "states": []
+        },
+        {
+          "recipe_id": 600,
+          "states": []
+        },
+        {
+          "recipe_id": 661,
+          "states": []
+        },
+        {
+          "recipe_id": 722,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 597,
+          "states": []
+        },
+        {
+          "recipe_id": 758,
+          "states": []
+        },
+        {
+          "recipe_id": 600,
+          "states": []
+        },
+        {
+          "recipe_id": 661,
+          "states": []
+        },
+        {
+          "recipe_id": 722,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "creamy",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "creamy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "mushroom",
+        "negated": false,
+        "patient": "mushroom",
+        "role": "requested",
+        "value": "mushroom"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "risotto",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "risotto"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "savory"
+      }
+    ],
+    "group": "g26",
+    "id": "g26-en1",
+    "kind": "dish",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a warm, creamy mushroom risotto with savory cheese",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 512,
+          "states": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 404,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 514,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 332,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 722,
+          "states": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 512,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 404,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 514,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 332,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 320,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "creamy",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "creamy"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "risotto",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "risotto"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "mushroom",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "mushrooms",
+        "negated": false,
+        "patient": "mushroom",
+        "role": "requested",
+        "value": "mushroom"
+      }
+    ],
+    "group": "g26",
+    "id": "g26-en2",
+    "kind": "dish",
+    "language": "en",
+    "scope": "meals",
+    "text": "in the mood for creamy risotto loaded with tender earthy mushrooms and cheese",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 512,
+          "states": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 320,
+          "states": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 404,
+          "states": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 488,
+          "states": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 665,
+          "states": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 512,
+          "states": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 404,
+          "states": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 665,
+          "states": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 320,
+          "states": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 514,
+          "states": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "ingredient",
+        "evidence": "fish",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "fish"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "tacos",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "taco"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "flaky",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "flaky"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crunchy",
+        "negated": false,
+        "patient": "cabbage",
+        "role": "requested",
+        "value": "crunchy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "cabbage",
+        "negated": false,
+        "patient": "cabbage",
+        "role": "requested",
+        "value": "cabbage"
+      },
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      }
+    ],
+    "group": "g28",
+    "id": "g28-en1",
+    "kind": "method",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving fish tacos with flaky spiced fish and crunchy cabbage slaw in warm tortillas",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 645,
+          "states": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 709,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 747,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 383,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 650,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 645,
+          "states": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 747,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 383,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 647,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 650,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "soft",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "soft"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "fish",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "fish"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crisp",
+        "negated": false,
+        "patient": "cabbage",
+        "role": "requested",
+        "value": "crispy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "cabbage",
+        "negated": false,
+        "patient": "cabbage",
+        "role": "requested",
+        "value": "cabbage"
+      }
+    ],
+    "group": "g28",
+    "id": "g28-en2",
+    "kind": "method",
+    "language": "en",
+    "scope": "meals",
+    "text": "in the mood for warm soft tortillas filled with tender spiced fish and crisp cabbage slaw",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 645,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 668,
+          "states": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 515,
+          "states": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 709,
+          "states": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 647,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 645,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 668,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 747,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 735,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 647,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "velvety",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "smooth"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "smooth",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "smooth"
+      },
+      {
+        "dimension": "method",
+        "evidence": "roasted",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "roasted"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "squash",
+        "negated": false,
+        "patient": "squash",
+        "role": "requested",
+        "value": "squash"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "soup",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "soup"
+      },
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      }
+    ],
+    "group": "g29",
+    "id": "g29-en1",
+    "kind": "texture",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a velvety smooth roasted squash soup that is warm and comforting",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 720,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 374,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 372,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 451,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 737,
+          "states": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 720,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 374,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 372,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 398,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 375,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "silky",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "silky"
+      },
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      },
+      {
+        "dimension": "method",
+        "evidence": "pureed",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "blended"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "soup",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "soup"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sweet",
+        "negated": false,
+        "patient": "squash",
+        "role": "requested",
+        "value": "sweet"
+      },
+      {
+        "dimension": "method",
+        "evidence": "roasted",
+        "negated": false,
+        "patient": "squash",
+        "role": "requested",
+        "value": "roasted"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "squash",
+        "negated": false,
+        "patient": "squash",
+        "role": "requested",
+        "value": "squash"
+      }
+    ],
+    "group": "g29",
+    "id": "g29-en2",
+    "kind": "texture",
+    "language": "en",
+    "scope": "meals",
+    "text": "in the mood for a silky warm pureed soup made with sweet roasted squash",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 720,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 374,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 372,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 478,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 451,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 720,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 374,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 372,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 375,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 398,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "method",
+        "evidence": "roasted",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "requested",
+        "value": "roasted"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "vegetables",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "requested",
+        "value": "vegetable"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crispy",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "crispy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "garlic",
+        "negated": false,
+        "patient": "garlic",
+        "role": "requested",
+        "value": "garlic"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "oil",
+        "negated": false,
+        "patient": "oil",
+        "role": "requested",
+        "value": "oil"
+      }
+    ],
+    "group": "g33",
+    "id": "g33-en1",
+    "kind": "method",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving oven-roasted vegetables with caramelized crispy edges, garlic, and olive oil",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 737,
+          "states": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 394,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 703,
+          "states": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 691,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 799,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 394,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 691,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 737,
+          "states": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 395,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 703,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "method",
+        "evidence": "roasted",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "requested",
+        "value": "roasted"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "vegetables",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "requested",
+        "value": "vegetable"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "garlic",
+        "negated": false,
+        "patient": "garlic",
+        "role": "requested",
+        "value": "garlic"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "oil",
+        "negated": false,
+        "patient": "oil",
+        "role": "requested",
+        "value": "oil"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crisp",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "crispy"
+      }
+    ],
+    "group": "g33",
+    "id": "g33-en2",
+    "kind": "method",
+    "language": "en",
+    "scope": "meals",
+    "text": "want tender roasted vegetables tossed with garlic and olive oil until the edges are caramelized and crisp",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 799,
+          "states": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 537,
+          "states": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 737,
+          "states": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 394,
+          "states": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 691,
+          "states": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 737,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 395,
+          "states": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 799,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 394,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 691,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "cold",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "cold"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "tomato",
+        "negated": false,
+        "patient": "tomato",
+        "role": "requested",
+        "value": "tomato"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "soup",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "soup"
+      },
+      {
+        "dimension": "method",
+        "evidence": "blended",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "blended"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "smooth",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "smooth"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "tangy",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "tangy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "oil",
+        "negated": false,
+        "patient": "oil",
+        "role": "requested",
+        "value": "oil"
+      }
+    ],
+    "group": "g34",
+    "id": "g34-en1",
+    "kind": "temperature",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a cold, refreshing tomato soup blended smooth with a tangy splash of vinegar and olive oil",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 753,
+          "states": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 478,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 713,
+          "states": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 166,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 398,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 753,
+          "states": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 478,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 398,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 166,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 582,
+          "states": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "cold",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "cold"
+      },
+      {
+        "dimension": "method",
+        "evidence": "blended",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "blended"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "soup",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "soup"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "tomatoes",
+        "negated": false,
+        "patient": "tomato",
+        "role": "requested",
+        "value": "tomato"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "tangy",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "tangy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "oil",
+        "negated": false,
+        "patient": "oil",
+        "role": "requested",
+        "value": "oil"
+      }
+    ],
+    "group": "g34",
+    "id": "g34-en2",
+    "kind": "temperature",
+    "language": "en",
+    "scope": "meals",
+    "text": "in the mood for an ice-cold blended soup of ripe tomatoes, tangy vinegar, and olive oil",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 753,
+          "states": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 478,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 166,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 713,
+          "states": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 666,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 753,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 478,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 166,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 666,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 407,
+          "states": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "juicy",
+        "negated": false,
+        "patient": "pork",
+        "role": "requested",
+        "value": "juicy"
+      },
+      {
+        "dimension": "method",
+        "evidence": "seared",
+        "negated": false,
+        "patient": "pork",
+        "role": "requested",
+        "value": "seared"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "pork",
+        "negated": false,
+        "patient": "pork",
+        "role": "requested",
+        "value": "pork"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sweet",
+        "negated": false,
+        "patient": "fruit",
+        "role": "requested",
+        "value": "sweet"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "fruit",
+        "negated": false,
+        "patient": "fruit",
+        "role": "requested",
+        "value": "fruit"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "sauce",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g35",
+    "id": "g35-en1",
+    "kind": "combined",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving juicy seared pork paired with sweet cooked fruit in a savory pan sauce",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 477,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 654,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 656,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 484,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 569,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 656,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 477,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 654,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 484,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 569,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "pork",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "method",
+        "evidence": "seared",
+        "negated": false,
+        "patient": "pork",
+        "role": "requested",
+        "value": "seared"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "pork",
+        "negated": false,
+        "patient": "pork",
+        "role": "requested",
+        "value": "pork"
+      },
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sweet",
+        "negated": false,
+        "patient": "fruit",
+        "role": "requested",
+        "value": "sweet"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "fruit",
+        "negated": false,
+        "patient": "fruit",
+        "role": "requested",
+        "value": "fruit"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "savory"
+      }
+    ],
+    "group": "g35",
+    "id": "g35-en2",
+    "kind": "combined",
+    "language": "en",
+    "scope": "meals",
+    "text": "want tender seared pork chops served with warm sweet fruit and savory pan juices",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 654,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 590,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 477,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 656,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 653,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 654,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 590,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 477,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 656,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 653,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "richness",
+        "evidence": "light",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "light"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "flaky",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "flaky"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "fish",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "fish"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "tangy",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "tangy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "sauce",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g38",
+    "id": "g38-en1",
+    "kind": "lightness",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a light meal of delicate flaky white fish with a bright tangy citrus sauce",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 647,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 747,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 652,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 650,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 403,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 648,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 649,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 647,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 651,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 747,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "fish",
+        "negated": false,
+        "patient": "fish",
+        "role": "requested",
+        "value": "fish"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "sauce",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      },
+      {
+        "dimension": "richness",
+        "evidence": "light",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "light"
+      },
+      {
+        "dimension": "richness",
+        "evidence": "heavy",
+        "negated": true,
+        "patient": "dish",
+        "role": "requested",
+        "value": "heavy"
+      }
+    ],
+    "group": "g38",
+    "id": "g38-en2",
+    "kind": "lightness",
+    "language": "en",
+    "scope": "meals",
+    "text": "want tender pan-cooked white fish in a zesty citrus sauce that feels light and not heavy",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 647,
+          "states": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 648,
+          "states": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 747,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 652,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 627,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 648,
+          "states": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 747,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 652,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 647,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 651,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "pasta",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "pasta"
+      },
+      {
+        "dimension": "richness",
+        "evidence": "rich",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "heavy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "meat",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "meat"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "tomato",
+        "negated": false,
+        "patient": "tomato",
+        "role": "requested",
+        "value": "tomato"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "sauce",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g39",
+    "id": "g39-en1",
+    "kind": "method",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving warm pasta topped with a rich, slow-cooked meat and tomato sauce",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 526,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 527,
+          "states": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 661,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 405,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 758,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 526,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 527,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 600,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 661,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 405,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "pasta",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "pasta"
+      },
+      {
+        "dimension": "method",
+        "evidence": "simmered",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "simmered"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "meat",
+        "negated": false,
+        "patient": "meat",
+        "role": "requested",
+        "value": "meat"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "sauce",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g39",
+    "id": "g39-en2",
+    "kind": "method",
+    "language": "en",
+    "scope": "meals",
+    "text": "in the mood for tender pasta coated in a deep, slow-simmered savory minced meat sauce",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 527,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 758,
+          "states": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 526,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 565,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 599,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 527,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 661,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 660,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 756,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 600,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "method",
+        "evidence": "grilled",
+        "negated": false,
+        "patient": "chicken",
+        "role": "requested",
+        "value": "grilled"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "chicken",
+        "negated": false,
+        "patient": "chicken",
+        "role": "requested",
+        "value": "chicken"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "sweet",
+        "negated": true,
+        "patient": "dish",
+        "role": "requested",
+        "value": "sweet"
+      }
+    ],
+    "group": "g40",
+    "id": "g40-en1",
+    "kind": "negation",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving grilled chicken breast with a zesty citrus-herb flavor that is savory, not sweet",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 304,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 428,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 439,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 642,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 643,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 304,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 428,
+          "states": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 439,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 643,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 537,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g40",
+    "id": "g40-en2",
+    "kind": "negation",
+    "language": "en",
+    "scope": "meals",
+    "text": "want charred grilled chicken that tastes tangy and savory rather than sugary or glazed",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 304,
+          "states": []
+        },
+        {
+          "recipe_id": 428,
+          "states": []
+        },
+        {
+          "recipe_id": 596,
+          "states": []
+        },
+        {
+          "recipe_id": 643,
+          "states": []
+        },
+        {
+          "recipe_id": 453,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 304,
+          "states": []
+        },
+        {
+          "recipe_id": 428,
+          "states": []
+        },
+        {
+          "recipe_id": 596,
+          "states": []
+        },
+        {
+          "recipe_id": 643,
+          "states": []
+        },
+        {
+          "recipe_id": 453,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "soft",
+        "negated": false,
+        "patient": "bean",
+        "role": "requested",
+        "value": "soft"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "beans",
+        "negated": false,
+        "patient": "bean",
+        "role": "requested",
+        "value": "bean"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "savory",
+        "negated": false,
+        "patient": "garlic",
+        "role": "requested",
+        "value": "savory"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "garlic",
+        "negated": false,
+        "patient": "garlic",
+        "role": "requested",
+        "value": "garlic"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "fluffy",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "fluffy"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "rice",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "rice"
+      }
+    ],
+    "group": "g44",
+    "id": "g44-en1",
+    "kind": "cuisine",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a warm bowl of soft seasoned beans with savory garlic, cumin, and fluffy rice",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 776,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 667,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 719,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 670,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 671,
+          "states": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 667,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 776,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 719,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 671,
+          "states": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 713,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "ingredient",
+        "evidence": "beans",
+        "negated": false,
+        "patient": "bean",
+        "role": "requested",
+        "value": "bean"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "fluffy",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "fluffy"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "rice",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "rice"
+      },
+      {
+        "dimension": "temperature",
+        "evidence": "warm",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "warm"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "garlic",
+        "negated": false,
+        "patient": "garlic",
+        "role": "requested",
+        "value": "garlic"
+      }
+    ],
+    "group": "g44",
+    "id": "g44-en2",
+    "kind": "cuisine",
+    "language": "en",
+    "scope": "meals",
+    "text": "in the mood for comforting seasoned beans over fluffy rice with warm garlic and cumin",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 776,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 667,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 719,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 395,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 671,
+          "states": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 776,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 667,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 719,
+          "states": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 671,
+          "states": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 713,
+          "states": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "cold",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "cold"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "salad",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "salad"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "flaky",
+        "negated": false,
+        "patient": "seafood",
+        "role": "requested",
+        "value": "flaky"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "seafood",
+        "negated": false,
+        "patient": "seafood",
+        "role": "requested",
+        "value": "seafood"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "potato",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "potatoes",
+        "negated": false,
+        "patient": "potato",
+        "role": "requested",
+        "value": "potato"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crisp",
+        "negated": false,
+        "patient": "bean",
+        "role": "requested",
+        "value": "crispy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "beans",
+        "negated": false,
+        "patient": "bean",
+        "role": "requested",
+        "value": "bean"
+      },
+      {
+        "dimension": "flavor",
+        "evidence": "tangy",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "tangy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "vinaigrette",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g45",
+    "id": "g45-en1",
+    "kind": "temperature",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a cold salad plate with flaky seafood, tender potatoes, crisp green beans, and tangy vinaigrette",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 772,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 666,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 774,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 650,
+          "states": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 802,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 772,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 774,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 802,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 666,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 783,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "temperature",
+        "evidence": "chilled",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "cold"
+      },
+      {
+        "dimension": "dish",
+        "evidence": "salad",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "salad"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "flaky",
+        "negated": false,
+        "patient": "seafood",
+        "role": "requested",
+        "value": "flaky"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "seafood",
+        "negated": false,
+        "patient": "seafood",
+        "role": "requested",
+        "value": "seafood"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "potatoes",
+        "negated": false,
+        "patient": "potato",
+        "role": "requested",
+        "value": "potato"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crisp",
+        "negated": false,
+        "patient": "bean",
+        "role": "requested",
+        "value": "crispy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "beans",
+        "negated": false,
+        "patient": "bean",
+        "role": "requested",
+        "value": "bean"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "vinaigrette",
+        "negated": false,
+        "patient": "sauce",
+        "role": "requested",
+        "value": "sauce"
+      }
+    ],
+    "group": "g45",
+    "id": "g45-en2",
+    "kind": "temperature",
+    "language": "en",
+    "scope": "meals",
+    "text": "want a refreshing chilled salad featuring flaky seafood, potatoes, crisp beans, and a zesty vinaigrette",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 772,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 666,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_id": 774,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 646,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 657,
+          "states": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 772,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 774,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 666,
+          "states": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 802,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 386,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [],
+    "group": "g46",
+    "id": "g46-en1",
+    "kind": "negation",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a quick skillet seafood dinner with vegetables that is satisfying without being heavy or greasy",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 647,
+          "states": []
+        },
+        {
+          "recipe_id": 747,
+          "states": []
+        },
+        {
+          "recipe_id": 650,
+          "states": []
+        },
+        {
+          "recipe_id": 441,
+          "states": []
+        },
+        {
+          "recipe_id": 633,
+          "states": []
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 647,
+          "states": []
+        },
+        {
+          "recipe_id": 747,
+          "states": []
+        },
+        {
+          "recipe_id": 650,
+          "states": []
+        },
+        {
+          "recipe_id": 441,
+          "states": []
+        },
+        {
+          "recipe_id": 633,
+          "states": []
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "ingredient",
+        "evidence": "seafood",
+        "negated": false,
+        "patient": "seafood",
+        "role": "requested",
+        "value": "seafood"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "vegetable",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "requested",
+        "value": "vegetable"
+      },
+      {
+        "dimension": "richness",
+        "evidence": "light",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "light"
+      },
+      {
+        "dimension": "richness",
+        "evidence": "oily",
+        "negated": false,
+        "patient": "dish",
+        "role": "requested",
+        "value": "greasy"
+      }
+    ],
+    "group": "g46",
+    "id": "g46-en2",
+    "kind": "negation",
+    "language": "en",
+    "scope": "meals",
+    "text": "in the mood for a fast pan-cooked seafood and vegetable meal that is flavorful but light rather than oily",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 503,
+          "states": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 558,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 650,
+          "states": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 647,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 166,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 166,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 646,
+          "states": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 649,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 558,
+          "states": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 627,
+          "states": [
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "richness",
+        "evidence": "light",
+        "negated": false,
+        "patient": "chicken",
+        "role": "requested",
+        "value": "light"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "chicken",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "chicken",
+        "negated": false,
+        "patient": "chicken",
+        "role": "requested",
+        "value": "chicken"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crisp",
+        "negated": false,
+        "patient": "lettuce",
+        "role": "requested",
+        "value": "crispy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "greens",
+        "negated": false,
+        "patient": "lettuce",
+        "role": "requested",
+        "value": "lettuce"
+      }
+    ],
+    "group": "g47",
+    "id": "g47-en1",
+    "kind": "lightness",
+    "language": "en",
+    "scope": "meals",
+    "text": "craving a light meal of tender chicken breast over crisp refreshing greens",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 426,
+          "states": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 638,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 637,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 537,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 437,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 638,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "recipe_id": 637,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 537,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 426,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 639,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "facets": [
+      {
+        "dimension": "richness",
+        "evidence": "light",
+        "negated": false,
+        "patient": "unknown",
+        "role": "requested",
+        "value": "light"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "tender",
+        "negated": false,
+        "patient": "chicken",
+        "role": "requested",
+        "value": "tender"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "chicken",
+        "negated": false,
+        "patient": "chicken",
+        "role": "requested",
+        "value": "chicken"
+      },
+      {
+        "dimension": "texture",
+        "evidence": "crisp",
+        "negated": false,
+        "patient": "lettuce",
+        "role": "requested",
+        "value": "crispy"
+      },
+      {
+        "dimension": "ingredient",
+        "evidence": "greens",
+        "negated": false,
+        "patient": "lettuce",
+        "role": "requested",
+        "value": "lettuce"
+      }
+    ],
+    "group": "g47",
+    "id": "g47-en2",
+    "kind": "lightness",
+    "language": "en",
+    "scope": "meals",
+    "text": "want a clean, light meal with tender cooked chicken and plenty of crisp fresh greens",
+    "top5_states": {
+      "flat_attributes": [
+        {
+          "recipe_id": 426,
+          "states": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "recipe_id": 751,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 637,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 799,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 783,
+          "states": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "relational_attributes": [
+        {
+          "recipe_id": 637,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 426,
+          "states": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 751,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 639,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "recipe_id": 799,
+          "states": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -12,6 +12,9 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     semantic_enabled: bool = True
     semantic_model_dir: str = str(BACKEND_DIR / ".semantic-model")
+    semantic_verifier_enabled: bool = False
+    semantic_reranker_dir: str = str(BACKEND_DIR / ".semantic-reranker")
+    semantic_verifier_dir: str = str(BACKEND_DIR / ".semantic-query-planner")
     database_url: str | None = None
     themealdb_api_key: str = "1"
     price_sync_expected_host: str | None = None

@@ -1,0 +1,30 @@
+{
+  "development": {
+    "baseline": {
+      "queries": 24,
+      "queries_with_useful_top5": 16,
+      "queries_with_full_top5": 5,
+      "queries_with_useful_top1": 8
+    },
+    "corrected": {
+      "queries": 24,
+      "queries_with_useful_top5": 18,
+      "queries_with_full_top5": 11,
+      "queries_with_useful_top1": 15
+    }
+  },
+  "confirmation": {
+    "baseline": {
+      "queries": 24,
+      "queries_with_useful_top5": 13,
+      "queries_with_full_top5": 6,
+      "queries_with_useful_top1": 8
+    },
+    "verified_full": {
+      "queries": 24,
+      "queries_with_useful_top5": 22,
+      "queries_with_full_top5": 14,
+      "queries_with_useful_top1": 14
+    }
+  }
+}

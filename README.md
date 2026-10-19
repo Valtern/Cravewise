@@ -9,6 +9,11 @@ frozen scenarios with an independent reference calculation. See the
 **Cook with what I have** requires every required canonical ingredient; related
 forms are advisory and never bypass constraints.
 
+The [complete-request retrieval prototype](docs/research/stage-aware-retrieval-results.md)
+adds optional, source-aware GPU reranking after Phase 1. The normal CPU service
+retains MiniLM; [provisioning and reproducible comparisons](backend/research/stage_aware/README.md)
+document the explicit feature flag, model artifacts and evaluation limits.
+
 The Flutter app connects to the publicly deployed Railway development API:
 **`https://cravewise-api-development.up.railway.app`**
 

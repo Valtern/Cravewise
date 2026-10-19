@@ -1,0 +1,138 @@
+{
+  "files": {
+    "RECIPE-MPR-LICENSE": {
+      "normalize_lf": true,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "assessment-observations.json.gz": {
+      "normalize_lf": false,
+      "sha256": "70a558e459c6562ee2c9dc3185d4e975a70247fff44d2627091f614111e82554"
+    },
+    "compute-closure.json": {
+      "normalize_lf": true,
+      "sha256": "c99a6e62145d89b6b2d9cb91696503f3c1bb5f0fa2a5e603194c2d1c692b69e5"
+    },
+    "confirmation-assessment-observations.json.gz": {
+      "normalize_lf": false,
+      "sha256": "a2d071de02e817fb20f01810933e81347069a243ac91a43bb91dc7d9dbee0f31"
+    },
+    "confirmation-baseline-verification.json": {
+      "normalize_lf": true,
+      "sha256": "dd10709139c13cd1171a14cbee1e592a01c136dd175759f141dcf23e38b325a4"
+    },
+    "confirmation-input.json.gz": {
+      "normalize_lf": false,
+      "sha256": "0eeca2cee2f44eb64ee80a46d61cb072b0e9f851131836460acaefc6d7fc39dc"
+    },
+    "confirmation-judgments.json.gz": {
+      "normalize_lf": false,
+      "sha256": "dd93c7292c1059a855465d24a00eabd9036f5f5d2eab01b38a7e2cb3bcdc9207"
+    },
+    "confirmation-metrics.json.gz": {
+      "normalize_lf": false,
+      "sha256": "037d5c2592cd0b517108b2179f204e07e0fca74137459641ac0ef73876134dfc"
+    },
+    "confirmation-output.json.gz": {
+      "normalize_lf": false,
+      "sha256": "8c0460285eddfb46868c4591d6cce9e847ae7149ea0736291e7849651ee82c08"
+    },
+    "confirmation-proof.json": {
+      "normalize_lf": true,
+      "sha256": "445afc07693252131f1cedf8fba93a3feb29a137b18ae2c73e87933390349e85"
+    },
+    "confirmation-source-audit.json": {
+      "normalize_lf": true,
+      "sha256": "37fa13c5546d4b94c42e2b22b901a6ab5d1300f880378a3a890ef122296bca8e"
+    },
+    "confirmation-source-sensitivity.json.gz": {
+      "normalize_lf": false,
+      "sha256": "6b3455ed5a786f9bf4ec34988f644035db37818170b2ddcea4ff801de503f045"
+    },
+    "confirmation-strict-variant-sensitivity.json.gz": {
+      "normalize_lf": false,
+      "sha256": "2ed26010c57a55baa67c68df8da230a9238ac98d629a3862fedba864b6694a83"
+    },
+    "coverage-diagnostics.json": {
+      "normalize_lf": true,
+      "sha256": "ef3d20fcb83971367194682fb2805ca271844f34c67e1a8ee8ae85caac7948c4"
+    },
+    "development-comparison.json.gz": {
+      "normalize_lf": false,
+      "sha256": "82174ab17d93513f62ee2ade804681eced22dd49e667effe23ba57f6fd740d50"
+    },
+    "development-conservative-metrics.json.gz": {
+      "normalize_lf": false,
+      "sha256": "7df70f96b7c0bf4524c2fdd4ddf1c64b701f88e74f35be6c3fb6781c78728fbe"
+    },
+    "development-corrected-input.json.gz": {
+      "normalize_lf": false,
+      "sha256": "ce1bc4854d59bc2affc0707d3b276ff952b920c6cc16fe5e8319431347ffcd6b"
+    },
+    "development-corrected-output.json.gz": {
+      "normalize_lf": false,
+      "sha256": "4ad0d994664833b0e4b0baa1ac813ed7ad3501183b9ccff5d2747fd9115c494c"
+    },
+    "development-input.json.gz": {
+      "normalize_lf": false,
+      "sha256": "c94531769372487cbd0de532587a012924250920ae0e1720b518a06fdae396d5"
+    },
+    "development-judgments.json.gz": {
+      "normalize_lf": false,
+      "sha256": "863904e707dcecc62e5ecd3e6a513cd28f7981e265c5ce4b57a9075caf272a2d"
+    },
+    "development-metrics.json.gz": {
+      "normalize_lf": false,
+      "sha256": "5b05766c51c176cc6cab6e140c801f150543afeb4c626e98aac7041fd8310d88"
+    },
+    "development-planned.json.gz": {
+      "normalize_lf": false,
+      "sha256": "8d9021e34adcd77d7e4b7b3006e6c8d08058a00bd8b65475866207b715c342d9"
+    },
+    "development-primary-sensitivity.json.gz": {
+      "normalize_lf": false,
+      "sha256": "c376ebf38f051a8b5156601ddb2d04369991080fae629775efef467c6633c430"
+    },
+    "development-small.json.gz": {
+      "normalize_lf": false,
+      "sha256": "8f42f813241f9538b2b543b8663025aa733ce1362a6f1b11e07e0a62bf3a050d"
+    },
+    "development-smoke.json": {
+      "normalize_lf": true,
+      "sha256": "ee9683f3552bcf3c3b49a927f44bd8d710e1cf0927ef27e9d3e80b2483774ae5"
+    },
+    "development-verified.json.gz": {
+      "normalize_lf": false,
+      "sha256": "efad3e31ddad4f166bd6057217e2d1c480b20c9dbbb6539e19a89ffcfdc2bbf4"
+    },
+    "mpr-input.json.gz": {
+      "normalize_lf": false,
+      "sha256": "83db5adb83b7d4800d189a3af4cd47d2dd408bb9b6852ff6f5ded09a6f268a64"
+    },
+    "mpr-output.json.gz": {
+      "normalize_lf": false,
+      "sha256": "4978667750afca1e415d428d2755d9f44add27d0e8af54359208c31d7465f844"
+    },
+    "reranker-manifest.json": {
+      "normalize_lf": true,
+      "sha256": "16608669cb69cd18e6e7669be3b28f13c47d17b1cdf6026157d18c66d6faa8bd"
+    },
+    "selection.json": {
+      "normalize_lf": true,
+      "sha256": "434be346c44501a86daf1ca2acc2e44d98e68f81f1078e9ba57ea3ec5cf8046d"
+    },
+    "source-audit.json": {
+      "normalize_lf": true,
+      "sha256": "88ab6f177dcb29dc055a659e53b03155cff2622fac710a588158cc90d265d7b6"
+    },
+    "verifier-manifest.json": {
+      "normalize_lf": true,
+      "sha256": "701992bee08c38987d16e6f1d9310e0a38e40b14ac1b1b4e148d987e981b7557"
+    },
+    "word-history-verification.json": {
+      "normalize_lf": true,
+      "sha256": "8fdd83f7cf8011748eb81500424f9fcbd93af682cc27d54fad7511b417d2b4e2"
+    }
+  },
+  "scope": "Frozen research data, grades, outputs, sensitivities and verification metadata; model weights excluded",
+  "text_hashes": "UTF-8 with normalized LF line endings"
+}

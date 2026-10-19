@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import json
 import logging
+import math
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -27,6 +28,7 @@ MODEL_FILES = {
 INDEX_PATH = BACKEND_DIR / "app/data/semantic_vectors.json.gz"
 logger = logging.getLogger(__name__)
 _encoder_lock = Lock()
+_pipeline_lock = Lock()
 STOP = set(
     "i want would like something a an the to eat meal food please for with and that is it".split()
 )
@@ -160,7 +162,71 @@ def score_documents(query: str, documents: list[str]) -> list[tuple[float, float
     ]
 
 
-def rank_feasible(feasible: list, documents: dict[int, str], query: str) -> tuple[list, str]:
+def verifier_enabled() -> bool:
+    return get_settings().semantic_verifier_enabled
+
+
+def get_craving_pipeline():
+    with _pipeline_lock:
+        return _load_craving_pipeline()
+
+
+@lru_cache(maxsize=1)
+def _load_craving_pipeline():
+    try:
+        from app.services.craving_pipeline import load_pipeline
+
+        settings = get_settings()
+        return load_pipeline(
+            Path(settings.semantic_reranker_dir), Path(settings.semantic_verifier_dir)
+        )
+    except Exception:
+        logger.warning("Source verifier unavailable; retaining MiniLM ranking")
+        return None
+
+
+def _refine(ranked, query, evidence):
+    try:
+        order = [item.id for item in ranked]
+        names = {item.id: item.name for item in ranked}
+        pipeline = get_craving_pipeline()
+        if pipeline is None:
+            return ranked
+        refined, priorities = pipeline.rank(query, order, evidence, names)
+        if (
+            len(refined) != len(order)
+            or set(refined) != set(order)
+            or set(priorities) != set(order)
+        ):
+            raise ValueError("Verifier changed feasible membership")
+        if any(not math.isfinite(value) for value in priorities.values()):
+            raise ValueError("Invalid verifier priority")
+        by_id = {item.id: item for item in ranked}
+        result = []
+        for rid in refined:
+            item = by_id[rid]
+            craving = item.craving.model_copy(
+                update={
+                    "model": "MiniLM+Qwen3-0.6B+Qwen3-4B",
+                    "policy": "source-verified-top20-v1",
+                    "score": priorities[rid],
+                    "representation_sha256": hashlib.sha256(evidence[rid].encode()).hexdigest(),
+                }
+            )
+            result.append(item.model_copy(update={"craving": craving}))
+        return result
+    except Exception:
+        logger.warning("Source verifier unavailable; retaining MiniLM ranking")
+        return ranked
+
+
+def rank_feasible(
+    feasible: list,
+    documents: dict[int, str],
+    query: str,
+    *,
+    rerank_documents=None,
+) -> tuple[list, str]:
     """Stable semantic priority; the incoming Phase 1 order resolves score ties."""
     status = query_status(query)
     if status:
@@ -190,6 +256,8 @@ def rank_feasible(feasible: list, documents: dict[int, str], query: str) -> tupl
                 )
             )
         ranked.sort(key=lambda item: -item.craving.score)
+        if verifier_enabled():
+            ranked = _refine(ranked, query, rerank_documents or documents)
         return ranked, status
     except Exception:
         logger.warning("Semantic ranking unavailable; using Phase 1 ranking")

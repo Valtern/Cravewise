@@ -1,0 +1,9 @@
+{
+  "selection_local_sha256": "174f15af1a5cbef5d177ef7a8b9dc4901bc4e2ea3e36be9385bd9e30bccd5709",
+  "selection_lf_sha256": "434be346c44501a86daf1ca2acc2e44d98e68f81f1078e9ba57ea3ec5cf8046d",
+  "gpu_selection_sha256": "434be346c44501a86daf1ca2acc2e44d98e68f81f1078e9ba57ea3ec5cf8046d",
+  "source_hashes_match_frozen": true,
+  "input_matches": true,
+  "test_time_alternatives": false,
+  "transport": "Source/selection text has normalized LF line endings"
+}

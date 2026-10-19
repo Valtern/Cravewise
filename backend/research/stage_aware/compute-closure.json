@@ -1,0 +1,21 @@
+{
+  "provider": "Google Colab Pro",
+  "cli_via": "WSL Ubuntu",
+  "requested_gpu": "A100",
+  "observed_gpu": "NVIDIA A100-SXM4-80GB",
+  "jobs": [
+    "development and Recipe-MPR diagnostic",
+    "source-evidence correction development",
+    "single frozen held-out confirmation"
+  ],
+  "cleanup": "First session explicitly stopped; later colab run jobs used automatic release without --keep. Global server sessions checked after completion.",
+  "final_checked_at_utc": "2026-10-19T11:23:43.531742+00:00",
+  "active_sessions": 0,
+  "active_assignments": 0,
+  "usage_rate_compute_units_per_hour": 0.0,
+  "reported_balance_start": 344.2,
+  "reported_balance_final": 340.11,
+  "reported_balance_difference": 4.09,
+  "customer_data_uploaded": false,
+  "uploaded_material": "Public recipe evidence, synthetic research requests and necessary project source only"
+}

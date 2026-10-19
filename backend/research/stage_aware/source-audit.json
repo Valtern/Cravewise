@@ -1,0 +1,168 @@
+{
+  "evidence_class": "Primary Codex unblinded source audit; not independent human validation",
+  "role": "Critical successes/failures; these notes do not silently replace quantitative labels",
+  "audits": [
+    {
+      "group": "g13",
+      "query_id": "g13-en1",
+      "query": "in the mood for delicate steamed fish with fresh ginger and scallions in a light savory sauce",
+      "recipe_id": 651,
+      "title": "asian-style steamed salmon",
+      "source_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-2921.pdf#page=65",
+      "conditions": {
+        "fish": "supported",
+        "ginger/scallions": "supported",
+        "gentle cooking/flaking": "supported",
+        "light sauce": "low-sodium broth, limited soy; lightness is an ordinary inference"
+      },
+      "source_quotes": [
+        "ginger, scallions, soy sauce",
+        "salmon flakes easily with a fork"
+      ]
+    },
+    {
+      "group": "g14",
+      "query_id": "g14-en1",
+      "query": "craving spicy and numbing mapo tofu with soft silky tofu cubes",
+      "recipe_id": 505,
+      "title": "Mapo Tofu (麻婆豆腐)",
+      "source_url": "https://based.cooking/mapo-tofu/",
+      "conditions": {
+        "named mapo identity": "supported",
+        "soft tofu cubes": "supported",
+        "spicy/numbing": "spicy doubanjiang and Sichuan peppercorns; culinary inference"
+      },
+      "source_quotes": [
+        "soft tofu cut into 1.5cm",
+        "Mix in the crushed Sichuan peppercorns"
+      ]
+    },
+    {
+      "group": "g16",
+      "query_id": "g16-en1",
+      "query": "craving crispy pieces of tender meat coated in a glossy sweet and tangy sauce",
+      "recipe_id": 477,
+      "title": "Guobaorou (sweet-and-sour pork)",
+      "source_url": "https://based.cooking/guobaorou/",
+      "conditions": {
+        "meat": "supported",
+        "crispy": "explicit",
+        "sweet/tangy coating": "sugar, vinegar and clinging sauce",
+        "tender/glossy": "tenderloin and caramelized coating support ordinary inferences"
+      },
+      "source_quotes": [
+        "Fry pork in batches until golden and crispy.",
+        "Fry until sauce clings to the pork and caramelizes slightly."
+      ]
+    },
+    {
+      "group": "g35",
+      "query_id": "g35-en1",
+      "query": "craving juicy seared pork paired with sweet cooked fruit in a savory pan sauce",
+      "recipe_id": 484,
+      "title": "Hoisin Pork Belly",
+      "source_url": "https://based.cooking/hoisin-pork-belly/",
+      "conditions": {
+        "pork": "supported",
+        "cooked fruit": "missing",
+        "juicy/seared": "slow confit and browning, partial technique match",
+        "decision": "regression from the previous verifier top result; do not count as complete"
+      },
+      "source_quotes": [
+        "hoisin sauce and honey",
+        "This will take around 1hr."
+      ]
+    },
+    {
+      "group": "g33",
+      "query_id": "g33-en1",
+      "query": "craving oven-roasted vegetables with caramelized crispy edges, garlic, and olive oil",
+      "recipe_id": 395,
+      "title": "Yetakelt Alicha (Ethiopian Vegetable Stew)",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Yetakelt_Alicha_%28Ethiopian_Vegetable_Stew%29",
+      "conditions": {
+        "vegetables/garlic/olive oil": "supported",
+        "oven roasting": "contradicted by stovetop stew",
+        "crispy caramelized edges": "unsupported",
+        "decision": "clear remaining failure"
+      },
+      "source_quotes": [
+        "Pour in the vegetable broth",
+        "let the stew cook for about"
+      ]
+    },
+    {
+      "group": "g05",
+      "query_id": "g05-en1",
+      "query": "want a warm Japanese noodle soup that feels soothing and isn't too salty or heavy",
+      "recipe_id": 853,
+      "title": "Satsuma Jiru",
+      "source_url": "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/156/index.html",
+      "conditions": {
+        "Japanese soup": "supported",
+        "noodle identity": "not established; source describes vegetables, chicken and konnyaku",
+        "moderate salt/lightness": "unknown",
+        "decision": "top-one identity regression from a noodle soup"
+      },
+      "source_quotes": [
+        "then konnyaku, burdock root, carrot, radish",
+        "add miso and other seasonings"
+      ]
+    },
+    {
+      "group": "acceptance-1",
+      "query_id": "acceptance-1",
+      "query": "I want pineapple pizza but make it less cheesy",
+      "recipe_id": 585,
+      "title": "Wholemeal Pizza",
+      "source_url": "https://based.cooking/wholemeal-pizza/",
+      "conditions": {
+        "pizza identity": "supported",
+        "pineapple topping": "missing",
+        "less cheesy": "unsupported comparison; 160g listed cheese per serving",
+        "decision": "identity improves but the complete craving remains unsatisfied"
+      },
+      "source_quotes": [
+        "~80g mozzarella cheese",
+        "~40g Edam cheese",
+        "~40g Tilsitter cheese"
+      ]
+    },
+    {
+      "group": "acceptance-2",
+      "query_id": "acceptance-2",
+      "query": "crispy chicken with creamy sauce",
+      "recipe_id": 424,
+      "title": "Cheddar-Crusted Chicken",
+      "source_url": "https://based.cooking/cheddar-crusted-chicken/",
+      "conditions": {
+        "chicken": "supported",
+        "crisp coating": "plausible from baked panko/cheese",
+        "served creamy sauce": "missing; mayonnaise coats the chicken before baking",
+        "decision": "do not repeat the previous sauce-to-protein binding mistake"
+      },
+      "source_quotes": [
+        "Coat one side of each chicken breast with mayo.",
+        "Firmly press mayo-coated side into panko mixture"
+      ]
+    },
+    {
+      "group": "acceptance-3",
+      "query_id": "acceptance-3",
+      "query": "spicy tomato soup but not too sour",
+      "recipe_id": 753,
+      "title": "Tomato Soup",
+      "source_url": "https://theicn.org/cnrb/recipes-for-homes/recipes-for-homes-soups/tomato-soup-usda-recipes-for-home/",
+      "conditions": {
+        "tomato soup": "supported",
+        "spicy": "not established by 1/4 tsp black pepper across six servings",
+        "not too sour": "unverified taste comparison despite a small amount of sugar",
+        "decision": "does not demonstrate the requested compound taste preference"
+      },
+      "source_quotes": [
+        "¼ tsp Ground black pepper",
+        "1 tsp Sugar"
+      ]
+    }
+  ]
+}
