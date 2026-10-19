@@ -143,8 +143,10 @@ From `backend`, with the normal development dependencies:
 .venv/Scripts/python -m pytest tests/test_craving_gpu_replay.py tests/test_craving_pipeline.py
 ```
 
-The verifier checks the artifact manifest and exactly recomputes six metric
-objects, including source/variant sensitivities. Numeric objects reproduce;
+The verifier checks the artifact manifest and recomputes six metric objects,
+including source/variant sensitivities, to 1e-12 absolute floating-point tolerance.
+Hashes, grades, ranked IDs and object structure remain exact. Python's summation
+changes can affect the last floating-point bits across runtime versions;
 provider calls and GPU timings are not claimed deterministic. Text hashes
 normalize LF line endings; compressed artifacts are checked as stored bytes.
 The production source remains pinned in `selection.json`. Early prototype GPU

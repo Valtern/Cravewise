@@ -1,13 +1,31 @@
-"""Check stored artifacts and exactly recompute metrics without model/provider calls."""
+"""Check artifacts and reproduce metrics without model/provider calls."""
 
 import hashlib
 import json
+import math
 from pathlib import Path
 
 from research.semantic_upgrade.metrics import read
 from research.stage_aware.evaluate import evaluate
 
 ROOT = Path(__file__).parent
+
+
+def matches(actual, expected):
+    """Keep structure/IDs exact; allow only cross-runtime floating-point roundoff."""
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(actual, dict):
+        return actual.keys() == expected.keys() and all(
+            matches(value, expected[key]) for key, value in actual.items()
+        )
+    if isinstance(actual, list):
+        return len(actual) == len(expected) and all(
+            matches(a, b) for a, b in zip(actual, expected, strict=True)
+        )
+    if isinstance(actual, float):
+        return math.isclose(actual, expected, rel_tol=0, abs_tol=1e-12)
+    return actual == expected
 
 
 def verify():
@@ -56,14 +74,14 @@ def verify():
     }
     reproduced = []
     for name, judgments in variants.items():
-        if evaluate(development, judgments, systems) != read(ROOT / name):
+        if not matches(evaluate(development, judgments, systems), read(ROOT / name)):
             raise ValueError(f"Metrics did not reproduce: {name}")
         reproduced.append(name)
     confirmation = read(ROOT / "confirmation-output.json.gz")
     judgments = read(ROOT / "confirmation-judgments.json.gz")
     actual = evaluate(confirmation, judgments, ["baseline", "verified_full"])
     expected = read(ROOT / "confirmation-metrics.json.gz")
-    if any(expected[key] != value for key, value in actual.items()):
+    if not matches(actual, {key: expected[key] for key in actual}):
         raise ValueError("Confirmation metrics did not reproduce")
     reproduced.append("confirmation-metrics.json.gz")
     caps = {
@@ -77,8 +95,9 @@ def verify():
             for row in judgments["judgments"]
         ],
     }
-    if evaluate(confirmation, conservative, ["baseline", "verified_full"]) != read(
-        ROOT / "confirmation-source-sensitivity.json.gz"
+    if not matches(
+        evaluate(confirmation, conservative, ["baseline", "verified_full"]),
+        read(ROOT / "confirmation-source-sensitivity.json.gz"),
     ):
         raise ValueError("Source-audit sensitivity did not reproduce")
     reproduced.append("confirmation-source-sensitivity.json.gz")
@@ -89,14 +108,19 @@ def verify():
             for row in judgments["judgments"]
         ],
     }
-    if evaluate(confirmation, strict, ["baseline", "verified_full"]) != read(
-        ROOT / "confirmation-strict-variant-sensitivity.json.gz"
+    if not matches(
+        evaluate(confirmation, strict, ["baseline", "verified_full"]),
+        read(ROOT / "confirmation-strict-variant-sensitivity.json.gz"),
     ):
         raise ValueError("Strict-variant sensitivity did not reproduce")
     reproduced.append("confirmation-strict-variant-sensitivity.json.gz")
     print(
         json.dumps(
-            {"artifact_hashes_verified": len(manifest["files"]), "metrics_reproduced": reproduced}
+            {
+                "artifact_hashes_verified": len(manifest["files"]),
+                "metric_absolute_tolerance": 1e-12,
+                "metrics_reproduced": reproduced,
+            }
         )
     )
 
