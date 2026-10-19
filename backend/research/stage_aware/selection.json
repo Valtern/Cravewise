@@ -1,0 +1,102 @@
+{
+  "configuration": {
+    "attention": "sdpa",
+    "coarse_batch": 8,
+    "coarse_max": 80,
+    "coarse_tokens": 1536,
+    "dense": 50,
+    "dtype": "float16",
+    "priority_round_decimals": 6,
+    "sparse_text": 20,
+    "sparse_title": 10,
+    "verify": 20,
+    "verify_batch": 4,
+    "verify_tokens": 2048
+  },
+  "confirmation": {
+    "assessment_format": "Short grade and missing-condition reason; no per-pair verbatim-quote requirement. Primary source audits retain critical quotes separately.",
+    "assessor": "gemini-3.8-flash-high via agy, normal permissions, blinded systems/ranks",
+    "calibration": "Mix eight fixed development calibration pairs into the blinded assessment inputs; do not expose known grades",
+    "no_test_time_alternatives": true,
+    "post_test_tuning": false,
+    "promotion_gates": {
+      "full_p5_gain": 0.05,
+      "identity": "no systematic regression; inspect source failures",
+      "paired_ndcg_gain": "positive",
+      "useful_p5_gain": 0.1
+    },
+    "query_file": "research/semantic_upgrade/queries-held-out.json",
+    "rubric": "0 incompatible central food/important contradiction; 1 related but misses major conditions; 2 useful partial preserving central food with material unknown/missing preference; 3 complete important conditions supported by source or justified ordinary inference",
+    "scope": "All prior held-out requests; first guard-free English request per intent for primary top-five metrics",
+    "systems": [
+      "baseline",
+      "verified_full"
+    ]
+  },
+  "decision": "Advance corrected full-query source verifier to one held-out confirmation; keep normal deployment disabled",
+  "development_code_commit": "d07edfadac3d0f85c3fca4d09bf05146a9055534",
+  "development_metrics_sha256": "5b05766c51c176cc6cab6e140c801f150543afeb4c626e98aac7041fd8310d88",
+  "development_selected_deltas": {
+    "full_p5": {
+      "bootstrap_95": [
+        0.025000000000000005,
+        0.13333333333333333
+      ],
+      "groups_better": 7,
+      "groups_equal": 17,
+      "groups_worse": 0,
+      "mean": 0.075
+    },
+    "ndcg5": {
+      "bootstrap_95": [
+        0.20178737718110096,
+        0.4337440055177924
+      ],
+      "groups_better": 22,
+      "groups_equal": 0,
+      "groups_worse": 2,
+      "mean": 0.31774305284841325
+    },
+    "useful_p5": {
+      "bootstrap_95": [
+        0.07500000000000001,
+        0.3083333333333334
+      ],
+      "groups_better": 13,
+      "groups_equal": 9,
+      "groups_worse": 2,
+      "mean": 0.19166666666666668
+    }
+  },
+  "evidence_limit": "All catalog labels are AI assessments; calibration and bootstrap do not establish human validity. Full-match classification has grader disagreement.",
+  "frozen_at_utc": "2026-10-19T10:41:13.731296+00:00",
+  "known_failures": [
+    "pineapple-pizza missing catalog coverage",
+    "creamy sauce incorrectly associated with chicken coating",
+    "roasting versus stewing",
+    "Japanese soup loses noodle identity",
+    "cooked-fruit pork top-one regression"
+  ],
+  "models": {
+    "reranker": "Qwen/Qwen3-Reranker-0.6B@e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "verifier": "Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554"
+  },
+  "policy": "source-verified-top20-v1",
+  "query_plan_generation": false,
+  "selected": "corrected",
+  "selection_reason": "Restored existing ingredient identities; robust useful precision gain; plan adds only 1.67 points useful P5 and no full-match gain on matched original evidence, with generation cost",
+  "source_hashes": {
+    "app/core/config.py": "cc1915dacb6d4c2993c740bc8d716406e853d09decb8437950301744c4f639c2",
+    "app/data/prepare_reranker.py": "d121f102c88e3cc4857eeade3cd4f15f1e580122d3939a7efa7e1625d071d09d",
+    "app/services/craving_pipeline.py": "e154e15a13581c856a1a73098f5fe2ede507d138e0399714b5b47ae8943b5487",
+    "app/services/craving_plan.py": "d14185a835749b981ebc246fe83c7cf494de42f896e1512fd0eb1f2f9a723263",
+    "app/services/craving_reranker.py": "cbf2d62c7cb9330bf5d74c96cfb3fa8989a1c993a6fa302134c8f17fef62f743",
+    "app/services/craving_verifier.py": "34d257a009b31ba2418d1c9331d4995aea2d64f5888da94fb5358e0387975f96",
+    "app/services/recommendations.py": "308c682283ecb8e664ec569ede4ac7450e253ec3d7d3aa3e3c47cfc18804d60b",
+    "app/services/semantic.py": "8e6ffadc6f494968f84990fc1a4260ff989cd7ad270ce5fc303e4e9556bb8715",
+    "research/semantic_upgrade/metrics.py": "f9852b7f2152172cdf2cdb1e6c752d2b959ea9aac4ea37f3333b88c4c50fd66e",
+    "research/stage_aware/prepare.py": "9b6f9341ba30f6ffbe92d4ef4ecc644db306a5b4d1f412080b0bf09f8c413e7b",
+    "research/stage_aware/run_confirmation.py": "f8774946db5409dd94bb3ae4cfea42bf568e178c088019f132704fd56f578428",
+    "research/stage_aware/run_gpu.py": "31995b2063ffdb0920700a9d2f0149e392bbea39b6d95ba04e733a99752caf43"
+  }
+}
