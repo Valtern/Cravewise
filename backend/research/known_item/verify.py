@@ -104,6 +104,15 @@ def verify(*, baseline=False):
                     raise ValueError("Production baseline/evidence did not reproduce")
                 orders += production_orders(input_path)
     freeze = read(ROOT / "final-freeze.json")
+    final_output = read(ROOT / "final-output.json.gz")
+    without_generic = {
+        **final_output,
+        "results": [q for q in final_output["results"] if q["recipe_id"] != 938],
+    }
+    if not matches(
+        evaluate(without_generic), read(ROOT / "final-without-generic-title-metrics.json.gz")
+    ):
+        raise ValueError("Generic-title sensitivity did not reproduce")
     for name, sha in freeze["source_hashes"].items():
         if hashlib.sha256((BACKEND / name).read_text(encoding="utf-8").encode()).hexdigest() != sha:
             raise ValueError(f"Changed final frozen source: {name}")
@@ -116,7 +125,7 @@ def verify(*, baseline=False):
         json.dumps(
             {
                 "artifact_hashes_verified": len(manifest["files"]),
-                "metrics_reproduced": 2,
+                "metrics_reproduced": 3,
                 "queries": len(seen),
                 "production_baseline_orders_reproduced": orders,
                 "metric_absolute_tolerance": 1e-12,
