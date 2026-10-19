@@ -4,7 +4,6 @@ import hashlib
 import json
 import subprocess
 from datetime import UTC, datetime
-from pathlib import Path
 
 from research.known_item.dataset import BACKEND, ROOT, SEED
 from research.known_item.generate import PROMPT
@@ -54,9 +53,15 @@ def freeze():
         "source_hashes": sources,
         "ranking_changes": False,
         "post_final_tuning": False,
-        "primary_endpoint": "paired final single-origin Recall@5; recipe bootstrap/sign-flip, 5000, seed20261019",
+        "primary_endpoint": (
+            "paired final single-origin Recall@5; recipe bootstrap/sign-flip, 5000, seed20261019"
+        ),
         "secondary_generic_title_exclusion_recipe_id": 938,
-        "evidence_limit": "Synthetic positive source-conditioned English queries; some inferred/redundant/technical conditions; no human gold, arbitrary cravings, negation/comparisons, or constrained-budget quality claim",
+        "evidence_limit": (
+            "Synthetic positive source-conditioned English queries; some "
+            "inferred/redundant/technical conditions; no human gold, arbitrary cravings, "
+            "negation/comparisons, or constrained-budget quality claim"
+        ),
     }
     write(ROOT / "final-freeze.json", result)
     print(json.dumps({"input_sha256": result["input_sha256"], "frozen_sources": len(sources)}))

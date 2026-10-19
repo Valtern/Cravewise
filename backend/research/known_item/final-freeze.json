@@ -33,6 +33,14 @@
   "secondary_generic_title_exclusion_recipe_id": 938,
   "seed": "cravewise-known-item-20261019-v1",
   "selection_sha256": "174f15af1a5cbef5d177ef7a8b9dc4901bc4e2ea3e36be9385bd9e30bccd5709",
+  "source_hash_amendments": [
+    {
+      "original_sha256": "873820c3215981ec9c36eafedb7690b2fd20c08e34716d78e9b02eceb9071f5a",
+      "path": "research/known_item/freeze.py",
+      "reason": "Remove unused import and wrap literals only, during model download and before opening final output. Query bytes, serving/evaluation code and all model parameters unchanged.",
+      "sha256": "e376de17c5b82ed0d3fce058c0be3bcf8c87cdf71e5745169d78b2d1fb2c33a0"
+    }
+  ],
   "source_hashes": {
     "app/core/config.py": "cc1915dacb6d4c2993c740bc8d716406e853d09decb8437950301744c4f639c2",
     "app/data/prepare_reranker.py": "d121f102c88e3cc4857eeade3cd4f15f1e580122d3939a7efa7e1625d071d09d",
@@ -45,7 +53,7 @@
     "research/known_item/dataset.py": "0cf8e213f5f75534c110d34d3e1d77b0c21424564d60687fb04ce1a62d17626c",
     "research/known_item/diagnose.py": "3905ff4c9d6a7f16cb9b73197aa0cba3fb1757c18fab897dcca87c91dac623d6",
     "research/known_item/evaluate.py": "e340bf397eef7abe75bed5cf6a530e0cc9443fcad1fb1519cd9c5fc791d74181",
-    "research/known_item/freeze.py": "873820c3215981ec9c36eafedb7690b2fd20c08e34716d78e9b02eceb9071f5a",
+    "research/known_item/freeze.py": "e376de17c5b82ed0d3fce058c0be3bcf8c87cdf71e5745169d78b2d1fb2c33a0",
     "research/known_item/generate.py": "f9ec62870d7db4e1450b4b358f2e25500c92dfbef318f5580cbf749e317e7211",
     "research/known_item/verify.py": "e4996564523f35f6b501e34dc98d307bc303566f82b350e83aad48fd3ff9dee9",
     "research/semantic_upgrade/metrics.py": "f9852b7f2152172cdf2cdb1e6c752d2b959ea9aac4ea37f3333b88c4c50fd66e",
