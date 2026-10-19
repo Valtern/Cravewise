@@ -1,0 +1,156 @@
+{
+  "evidence_class": "Primary Codex unblinded source audit; not human validation",
+  "selection": "Mixed successes and failures after inspecting representative top results; not a random accuracy sample",
+  "no_ranking_tuning": true,
+  "quantitative_role": "Retain blinded grades; report separate sensitivity using only downward caps, never upgrades",
+  "audits": [
+    {
+      "group": "g01",
+      "query_id": "g01-en1",
+      "query": "craving a hot bowl of ramen with a rich savory broth",
+      "recipe_id": 855,
+      "title": "Soomintashiya",
+      "source_url": "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/184/index.html",
+      "conditions": {
+        "noodles": "supported",
+        "ramen soup": "contradicted by drained stir-fried somen",
+        "decision": "remaining dish-form failure; no recipe modification is allowed"
+      },
+      "source_quotes": [
+        "immediately drain in a colander",
+        "Add a little broth and stir-fry."
+      ],
+      "conservative_grade_cap": 0
+    },
+    {
+      "group": "g09",
+      "query_id": "g09-en1",
+      "query": "craving ice-cold Korean noodles in a refreshing, tangy chilled broth",
+      "recipe_id": 930,
+      "title": "Mulnaengmyeon",
+      "source_url": "https://www.hansik.or.kr/board/re/view/323?menuSn=193&bbsSeq=56833&language=en_US",
+      "conditions": {
+        "Korean cold noodle identity": "supported",
+        "chilled serving broth": "explicit",
+        "tanginess": "dongchimi and vinegar; ordinary culinary inference",
+        "decision": "clear source-grounded improvement"
+      },
+      "source_quotes": [
+        "Pour the chilled naengmyeon broth slowly",
+        "Serve with prepared hot mustard, sugar and vinegar on the side."
+      ],
+      "conservative_grade_cap": 3
+    },
+    {
+      "group": "g15",
+      "query_id": "g15-en1",
+      "query": "craving chewy, springy Chinese noodles with tender beef in a warm aromatic broth",
+      "recipe_id": 975,
+      "title": "Shaanxi Oil-Splashed Noodles",
+      "source_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/staple/%E9%99%95%E8%A5%BF%E6%B2%B9%E6%B3%BC%E9%9D%A2/%E9%99%95%E8%A5%BF%E6%B2%B9%E6%B3%BC%E9%9D%A2.md",
+      "conditions": {
+        "Chinese noodles": "supported",
+        "tender beef": "missing in the prepared recipe",
+        "warm broth": "contradicted by drained oil-splashed noodles",
+        "decision": "cuisine/food similarity still overrides required components and form"
+      },
+      "source_quotes": [
+        "drain the water, and place into a bowl",
+        "Those who like meat can add minced meat"
+      ],
+      "conservative_grade_cap": 0
+    },
+    {
+      "group": "g18",
+      "query_id": "g18-en1",
+      "query": "craving melt-in-your-mouth braised pork with a rich, caramelized savory-sweet sauce over rice",
+      "recipe_id": 484,
+      "title": "Hoisin Pork Belly",
+      "source_url": "https://based.cooking/hoisin-pork-belly/",
+      "conditions": {
+        "pork/melt-in-mouth texture": "supported",
+        "sweet savory coating": "supported",
+        "braising": "confit in rendered fat rather than conventional liquid braise",
+        "decision": "useful partial; do not claim every condition is satisfied"
+      },
+      "source_quotes": [
+        "Lard will render out of the pork allowing it to confit cook in its own juice.",
+        "fat is rendered to melt in mouth levels."
+      ],
+      "conservative_grade_cap": 2
+    },
+    {
+      "group": "g31",
+      "query_id": "g31-en1",
+      "query": "craving tender chicken simmered in a savory sauce with warm aromatic spices",
+      "recipe_id": 426,
+      "title": "Chicken Paprikash",
+      "source_url": "https://based.cooking/chicken-paprikash/",
+      "conditions": {
+        "chicken": "supported",
+        "aromatic savory sauce": "paprika, garlic and broth",
+        "tender simmered meat": "explicit",
+        "decision": "clear source-grounded improvement"
+      },
+      "source_quotes": [
+        "simmer the dish for 45 to 60 minutes.",
+        "With a fork, test to see that the chicken is tender."
+      ],
+      "conservative_grade_cap": 3
+    },
+    {
+      "group": "g32",
+      "query_id": "g32-en1",
+      "query": "craving a warm vegetable soup with tender veggies that is light and brothy rather than thick or creamy",
+      "recipe_id": 166,
+      "title": "Carrot and Coriander Soup",
+      "source_url": "https://en.wikibooks.org/wiki/Cookbook:Carrot_and_Coriander_Soup",
+      "conditions": {
+        "vegetable soup": "supported",
+        "light brothy form with tender veggies": "not established; recipe is puréed",
+        "decision": "remaining form/texture failure; absence of cream does not prove a brothy soup"
+      },
+      "source_quotes": [
+        "Purée until smooth."
+      ],
+      "conservative_grade_cap": 1
+    },
+    {
+      "group": "g41",
+      "query_id": "g41-en1",
+      "query": "craving tender pasta tossed with plump juicy shrimp in a garlic and white wine sauce",
+      "recipe_id": 559,
+      "title": "Shrimp Fettuccine Alfredo",
+      "source_url": "https://based.cooking/shrimp-fettuccine-alfredo/",
+      "conditions": {
+        "shrimp/pasta/garlic": "supported",
+        "white wine sauce": "missing; dairy Alfredo instead",
+        "decision": "partial food match, missing a requested sauce component"
+      },
+      "source_quotes": [
+        "Then add the cream cheese broken into chunks.",
+        "top with alfredo sauce."
+      ],
+      "conservative_grade_cap": 2
+    },
+    {
+      "group": "g42",
+      "query_id": "g42-en1",
+      "query": "craving crunchy toasted bread topped with juicy fresh tomatoes, herbs, and olive oil",
+      "recipe_id": 618,
+      "title": "bruschetta",
+      "source_url": "https://www.nhlbi.nih.gov/sites/default/files/publications/10-7531.pdf#page=81",
+      "conditions": {
+        "toasted bread": "explicit",
+        "fresh tomato/herbs/olive oil": "supported",
+        "crunchy/juicy": "ordinary culinary inferences from toast and fresh diced tomatoes",
+        "decision": "clear source-grounded improvement"
+      },
+      "source_quotes": [
+        "Lightly toast baguette slices.",
+        "1 cup fresh tomatoes, rinsed and diced"
+      ],
+      "conservative_grade_cap": 3
+    }
+  ]
+}

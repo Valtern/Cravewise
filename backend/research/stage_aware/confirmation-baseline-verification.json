@@ -1,0 +1,10 @@
+{
+  "real_phase1_candidate_counts": {
+    "all": 884,
+    "meals": 442
+  },
+  "real_production_minilm_top5_reproduced": 48,
+  "query_guards_reproduced": 6,
+  "full_orders_identical": 48,
+  "note": "Float32 reduction can change distant rounded ties; top-five equality is required"
+}
