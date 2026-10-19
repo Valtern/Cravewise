@@ -1,0 +1,54 @@
+{
+  "protocol": "fresh-intent-groups-v1",
+  "query_author": "Antigravity gemini-3.8-flash-high",
+  "conversation_id": "2eb5d175-4560-4829-8a6d-3cd09f090436",
+  "raw_response_sha256": "f8aae36e59a71194d162611fdc0b2257369dff2fba1bf683a3b068e1ba071ebc",
+  "split_rule": "sha256(cravewise-intent-split-v1:group_id), alternate within kind, balance24/24",
+  "judgment_kind": "unjudged AI-authored queries; not human relevance",
+  "hash_encoding": "UTF-8 text with normalized LF newlines",
+  "design_revision": "First draft rejected before experiments for excessive exact-dish lookup and aspects adding unrequested ingredients. Revised from generic design criteria only, without catalog/results/feature lexicon.",
+  "splits": {
+    "development": {
+      "groups": 24,
+      "queries": 54,
+      "kinds": {
+        "combined": 4,
+        "cuisine": 2,
+        "dish": 3,
+        "lightness": 2,
+        "method": 4,
+        "negation": 4,
+        "temperature": 3,
+        "texture": 2
+      },
+      "languages": {
+        "en": 48,
+        "ko": 2,
+        "zh": 3,
+        "ja": 1
+      },
+      "sha256": "024480d37773a2351a7ec0007b83d8bf3022c2d5158abf8920d9ba1364fd75ff"
+    },
+    "held_out": {
+      "groups": 24,
+      "queries": 54,
+      "kinds": {
+        "combined": 3,
+        "cuisine": 2,
+        "dish": 2,
+        "lightness": 1,
+        "method": 4,
+        "negation": 3,
+        "temperature": 2,
+        "texture": 7
+      },
+      "languages": {
+        "en": 48,
+        "ja": 3,
+        "ko": 2,
+        "zh": 1
+      },
+      "sha256": "b75cb693d5af409497fdc3db28903247fb24792b86f9e819b04ff92fba805c26"
+    }
+  }
+}

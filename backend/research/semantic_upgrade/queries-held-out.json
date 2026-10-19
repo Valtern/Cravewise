@@ -1,0 +1,563 @@
+{
+  "split": "held_out",
+  "groups": [
+    {
+      "id": "g01",
+      "kind": "dish",
+      "recipe_scope": "meals",
+      "aspects": [
+        "ramen",
+        "rich savory broth",
+        "warm temperature"
+      ],
+      "queries": [
+        {
+          "id": "g01-en1",
+          "language": "en",
+          "text": "craving a hot bowl of ramen with a rich savory broth"
+        },
+        {
+          "id": "g01-en2",
+          "language": "en",
+          "text": "in the mood for warm ramen in a deep, savory broth"
+        },
+        {
+          "id": "g01-ja",
+          "language": "ja",
+          "text": "濃厚で旨みのある温かいラーメンが食べたい"
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "kind": "texture",
+      "recipe_scope": "meals",
+      "aspects": [
+        "crispy fried texture",
+        "savory Japanese meal",
+        "tender meat"
+      ],
+      "queries": [
+        {
+          "id": "g02-en1",
+          "language": "en",
+          "text": "want a savory Japanese dinner with crispy fried meat that stays tender inside"
+        },
+        {
+          "id": "g02-en2",
+          "language": "en",
+          "text": "craving something Japanese that is crispy on the outside but tender and juicy"
+        },
+        {
+          "id": "g02-ja",
+          "language": "ja",
+          "text": "外はサクサクで中は柔らかいジューシーな和食が食べたい"
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "kind": "combined",
+      "recipe_scope": "meals",
+      "aspects": [
+        "warm rice bowl",
+        "sweet and savory flavor",
+        "tender meat"
+      ],
+      "queries": [
+        {
+          "id": "g04-en1",
+          "language": "en",
+          "text": "in the mood for a warm Japanese rice bowl topped with tender sweet and savory meat"
+        },
+        {
+          "id": "g04-en2",
+          "language": "en",
+          "text": "craving a comforting warm rice bowl with tender meat in a sweet and savory sauce"
+        },
+        {
+          "id": "g04-ja",
+          "language": "ja",
+          "text": "甘辛い柔らかいお肉がのった温かい丼ものが食べたい"
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "kind": "method",
+      "recipe_scope": "meals",
+      "aspects": [
+        "grilled chicken skewers",
+        "smoky charred flavor",
+        "savory glaze"
+      ],
+      "queries": [
+        {
+          "id": "g06-en1",
+          "language": "en",
+          "text": "craving smoky grilled chicken skewers with a savory glaze"
+        },
+        {
+          "id": "g06-en2",
+          "language": "en",
+          "text": "looking for Japanese style charred chicken skewers that are savory and glazed"
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "kind": "texture",
+      "recipe_scope": "meals",
+      "aspects": [
+        "crispy rice",
+        "crunchy vegetables",
+        "spicy savory flavor"
+      ],
+      "queries": [
+        {
+          "id": "g08-en1",
+          "language": "en",
+          "text": "craving a warm Korean rice bowl with crunchy vegetables and crispy rice on the bottom"
+        },
+        {
+          "id": "g08-en2",
+          "language": "en",
+          "text": "want a spicy Korean rice meal featuring crispy bottom rice and crunchy seasoned veggies"
+        },
+        {
+          "id": "g08-ko",
+          "language": "ko",
+          "text": "바삭한 누룽지와 아삭한 야채를 매콤하게 비벼먹는 밥이 먹고 싶어"
+        }
+      ]
+    },
+    {
+      "id": "g09",
+      "kind": "temperature",
+      "recipe_scope": "meals",
+      "aspects": [
+        "ice cold temperature",
+        "chewy noodles",
+        "tangy refreshing broth"
+      ],
+      "queries": [
+        {
+          "id": "g09-en1",
+          "language": "en",
+          "text": "craving ice-cold Korean noodles in a refreshing, tangy chilled broth"
+        },
+        {
+          "id": "g09-en2",
+          "language": "en",
+          "text": "want refreshing cold noodles with a tangy icy broth and chewy texture"
+        },
+        {
+          "id": "g09-ko",
+          "language": "ko",
+          "text": "살얼음 동동 뜬 시원하고 새콤한 육수에 쫄깃한 면이 당겨"
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "kind": "negation",
+      "recipe_scope": "meals",
+      "aspects": [
+        "warm Korean stew",
+        "tender meat",
+        "mild rather than fiery spicy"
+      ],
+      "queries": [
+        {
+          "id": "g11-en1",
+          "language": "en",
+          "text": "craving a warm Korean meat stew that is comforting, but mild rather than fiery spicy"
+        },
+        {
+          "id": "g11-en2",
+          "language": "en",
+          "text": "want a warm Korean stew with tender meat that is gently seasoned instead of fiery hot"
+        }
+      ]
+    },
+    {
+      "id": "g15",
+      "kind": "texture",
+      "recipe_scope": "meals",
+      "aspects": [
+        "chewy springy noodles",
+        "warm aromatic broth",
+        "tender beef"
+      ],
+      "queries": [
+        {
+          "id": "g15-en1",
+          "language": "en",
+          "text": "craving chewy, springy Chinese noodles with tender beef in a warm aromatic broth"
+        },
+        {
+          "id": "g15-en2",
+          "language": "en",
+          "text": "in the mood for thick chewy noodles and tender beef served in a warm aromatic soup"
+        },
+        {
+          "id": "g15-zh",
+          "language": "zh",
+          "text": "想来一碗面条劲道、牛肉软烂的香浓热汤面"
+        }
+      ]
+    },
+    {
+      "id": "g17",
+      "kind": "negation",
+      "recipe_scope": "meals",
+      "aspects": [
+        "crisp vegetables and chicken",
+        "quick stir-fry",
+        "light and clean rather than greasy"
+      ],
+      "queries": [
+        {
+          "id": "g17-en1",
+          "language": "en",
+          "text": "looking for a quick Chinese chicken and vegetable stir-fry that is light and clean rather than greasy"
+        },
+        {
+          "id": "g17-en2",
+          "language": "en",
+          "text": "craving a fast stir-fry of chicken and crisp greens that feels light rather than oily or heavy"
+        }
+      ]
+    },
+    {
+      "id": "g18",
+      "kind": "method",
+      "recipe_scope": "meals",
+      "aspects": [
+        "tender braised pork",
+        "rich caramelized savory-sweet sauce",
+        "warm rice"
+      ],
+      "queries": [
+        {
+          "id": "g18-en1",
+          "language": "en",
+          "text": "craving melt-in-your-mouth braised pork with a rich, caramelized savory-sweet sauce over rice"
+        },
+        {
+          "id": "g18-en2",
+          "language": "en",
+          "text": "in the mood for tender braised pork chunks in a deep caramelized savory-sweet sauce with rice"
+        }
+      ]
+    },
+    {
+      "id": "g20",
+      "kind": "cuisine",
+      "recipe_scope": "meals",
+      "aspects": [
+        "creamy coconut broth",
+        "aromatic curry spices",
+        "tender noodles"
+      ],
+      "queries": [
+        {
+          "id": "g20-en1",
+          "language": "en",
+          "text": "craving a warm creamy coconut curry soup with aromatic spices and tender noodles"
+        },
+        {
+          "id": "g20-en2",
+          "language": "en",
+          "text": "in the mood for a velvety coconut broth packed with fragrant curry spice and soft noodles"
+        }
+      ]
+    },
+    {
+      "id": "g21",
+      "kind": "method",
+      "recipe_scope": "meals",
+      "aspects": [
+        "crispy skin",
+        "tender juicy chicken",
+        "garlic and fresh herbs"
+      ],
+      "queries": [
+        {
+          "id": "g21-en1",
+          "language": "en",
+          "text": "craving roasted chicken with crispy skin, juicy meat, and lots of garlic and herbs"
+        },
+        {
+          "id": "g21-en2",
+          "language": "en",
+          "text": "want oven-roasted chicken that has crackling crispy skin and tender meat with garlic and herbs"
+        }
+      ]
+    },
+    {
+      "id": "g22",
+      "kind": "temperature",
+      "recipe_scope": "meals",
+      "aspects": [
+        "cold crisp greens",
+        "crunchy toppings",
+        "tangy creamy dressing"
+      ],
+      "queries": [
+        {
+          "id": "g22-en1",
+          "language": "en",
+          "text": "craving a refreshing cold salad with crunchy greens, crisp toppings, and a tangy creamy dressing"
+        },
+        {
+          "id": "g22-en2",
+          "language": "en",
+          "text": "in the mood for a chilled salad of crisp greens with crunchy toppings and a rich tangy dressing"
+        }
+      ]
+    },
+    {
+      "id": "g24",
+      "kind": "combined",
+      "recipe_scope": "meals",
+      "aspects": [
+        "pan-seared fish with crispy crust",
+        "tangy lemon butter sauce",
+        "tender flaky fish"
+      ],
+      "queries": [
+        {
+          "id": "g24-en1",
+          "language": "en",
+          "text": "craving pan-seared fish with a crispy crust and a bright, tangy lemon butter sauce"
+        },
+        {
+          "id": "g24-en2",
+          "language": "en",
+          "text": "in the mood for flaky tender fish that has a crisp golden crust and zesty lemon butter sauce"
+        }
+      ]
+    },
+    {
+      "id": "g27",
+      "kind": "lightness",
+      "recipe_scope": "meals",
+      "aspects": [
+        "crunchy fresh vegetables",
+        "salty briny cheese or olives",
+        "light herb dressing"
+      ],
+      "queries": [
+        {
+          "id": "g27-en1",
+          "language": "en",
+          "text": "craving a light, refreshing salad with crunchy fresh vegetables, salty cheese, and herb dressing"
+        },
+        {
+          "id": "g27-en2",
+          "language": "en",
+          "text": "want a crisp raw vegetable salad with briny cheese or olives and a light herb vinaigrette"
+        }
+      ]
+    },
+    {
+      "id": "g30",
+      "kind": "texture",
+      "recipe_scope": "all",
+      "aspects": [
+        "crunchy toasted bread",
+        "gooey melted cheese",
+        "buttery rich finish"
+      ],
+      "queries": [
+        {
+          "id": "g30-en1",
+          "language": "en",
+          "text": "craving a buttery toasted sandwich with a crunchy crust and gooey melted cheese"
+        },
+        {
+          "id": "g30-en2",
+          "language": "en",
+          "text": "want a buttery grilled cheese sandwich that is golden and crunchy outside, gooey and melted inside"
+        }
+      ]
+    },
+    {
+      "id": "g31",
+      "kind": "cuisine",
+      "recipe_scope": "meals",
+      "aspects": [
+        "tender chicken",
+        "warm aromatic spices",
+        "savory sauce"
+      ],
+      "queries": [
+        {
+          "id": "g31-en1",
+          "language": "en",
+          "text": "craving tender chicken simmered in a savory sauce with warm aromatic spices"
+        },
+        {
+          "id": "g31-en2",
+          "language": "en",
+          "text": "in the mood for a comforting chicken dinner cooked in an aromatic, warmly spiced savory sauce"
+        }
+      ]
+    },
+    {
+      "id": "g32",
+      "kind": "negation",
+      "recipe_scope": "meals",
+      "aspects": [
+        "warm vegetable soup",
+        "tender vegetables",
+        "light brothy soup rather than thick or creamy"
+      ],
+      "queries": [
+        {
+          "id": "g32-en1",
+          "language": "en",
+          "text": "craving a warm vegetable soup with tender veggies that is light and brothy rather than thick or creamy"
+        },
+        {
+          "id": "g32-en2",
+          "language": "en",
+          "text": "in the mood for a soothing hot soup full of tender vegetables in a clear broth instead of a thick creamy soup"
+        }
+      ]
+    },
+    {
+      "id": "g36",
+      "kind": "texture",
+      "recipe_scope": "meals",
+      "aspects": [
+        "pillowy soft dumplings",
+        "crisp fried herbs",
+        "nutty browned butter"
+      ],
+      "queries": [
+        {
+          "id": "g36-en1",
+          "language": "en",
+          "text": "craving pillowy soft dumplings tossed in nutty browned butter and crisp herbs"
+        },
+        {
+          "id": "g36-en2",
+          "language": "en",
+          "text": "in the mood for soft pillowy pasta dumplings pan-finished with nutty browned butter and crunchy herbs"
+        }
+      ]
+    },
+    {
+      "id": "g37",
+      "kind": "dish",
+      "recipe_scope": "meals",
+      "aspects": [
+        "chicken noodle soup",
+        "tender chicken and noodles",
+        "comforting warm broth"
+      ],
+      "queries": [
+        {
+          "id": "g37-en1",
+          "language": "en",
+          "text": "craving a warm bowl of chicken noodle soup with tender chicken and soft noodles in a comforting broth"
+        },
+        {
+          "id": "g37-en2",
+          "language": "en",
+          "text": "in the mood for comforting chicken noodle soup with tender meat and noodles in warm savory broth"
+        }
+      ]
+    },
+    {
+      "id": "g41",
+      "kind": "combined",
+      "recipe_scope": "meals",
+      "aspects": [
+        "plump juicy shrimp",
+        "garlic and white wine sauce",
+        "tender pasta"
+      ],
+      "queries": [
+        {
+          "id": "g41-en1",
+          "language": "en",
+          "text": "craving tender pasta tossed with plump juicy shrimp in a garlic and white wine sauce"
+        },
+        {
+          "id": "g41-en2",
+          "language": "en",
+          "text": "in the mood for warm pasta with succulent shrimp and a savory garlic white wine sauce"
+        }
+      ]
+    },
+    {
+      "id": "g42",
+      "kind": "texture",
+      "recipe_scope": "all",
+      "aspects": [
+        "crunchy toasted bread",
+        "juicy fresh tomatoes",
+        "fragrant herbs and olive oil"
+      ],
+      "queries": [
+        {
+          "id": "g42-en1",
+          "language": "en",
+          "text": "craving crunchy toasted bread topped with juicy fresh tomatoes, herbs, and olive oil"
+        },
+        {
+          "id": "g42-en2",
+          "language": "en",
+          "text": "want crisp toasted bread slices loaded with juicy chopped tomatoes, olive oil, and herbs"
+        }
+      ]
+    },
+    {
+      "id": "g43",
+      "kind": "texture",
+      "recipe_scope": "meals",
+      "aspects": [
+        "tender beef chunks",
+        "chewy grains",
+        "warm savory broth"
+      ],
+      "queries": [
+        {
+          "id": "g43-en1",
+          "language": "en",
+          "text": "craving a warm savory soup with tender beef chunks and chewy grains"
+        },
+        {
+          "id": "g43-en2",
+          "language": "en",
+          "text": "in the mood for comforting soup packed with tender beef and chewy grains in a savory broth"
+        }
+      ]
+    },
+    {
+      "id": "g48",
+      "kind": "method",
+      "recipe_scope": "meals",
+      "aspects": [
+        "juicy seared chops",
+        "garlic and fresh rosemary",
+        "savory pan juices"
+      ],
+      "queries": [
+        {
+          "id": "g48-en1",
+          "language": "en",
+          "text": "craving juicy seared chops crusted with garlic and fresh rosemary in savory pan juices"
+        },
+        {
+          "id": "g48-en2",
+          "language": "en",
+          "text": "in the mood for tender pan-roasted chops finished with fresh rosemary, garlic, and savory juices"
+        }
+      ]
+    }
+  ]
+}

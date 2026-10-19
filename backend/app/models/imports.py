@@ -15,7 +15,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
 )
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, query_expression, relationship
 
 from app.core.database import Base
 
@@ -31,6 +31,17 @@ class ImportedRecipe(Base):
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     data: Mapped[dict] = mapped_column(JSON, nullable=False)
+    serving_data: Mapped[dict | None] = query_expression()
+
+    @property
+    def operational_data(self) -> dict:
+        """Read-only customer projection, with full evidence for offline tools."""
+        # A tool may already have loaded/edited the full object in this Session.
+        # Prefer that authoritative value over a previous read projection.
+        if "data" in self.__dict__:
+            return self.data
+        return self.serving_data if self.serving_data is not None else self.data
+
     recipe_id: Mapped[int | None] = mapped_column(
         ForeignKey("recipes.id", ondelete="SET NULL"), unique=True
     )

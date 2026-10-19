@@ -183,7 +183,7 @@ def test_wiki_rights_review_note_required_before_mutation(db):
         "rights_reviewed": True,
         "restrictions_reviewed": True,
     }
-    with pytest.raises(ValueError, match="share-alike review"):
+    with pytest.raises(ValueError, match="recorded license and attribution note"):
         promote(db, Promotion.model_validate({"recipes": [review]}), dry_run=False, now=NOW)
     assert not db.new and not db.dirty
 

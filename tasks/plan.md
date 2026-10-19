@@ -1,3 +1,70 @@
+# CraveWise 1,000 and semantic intelligence (2026-10-13)
+
+Approved brief: the user's attached milestone and explicit Agent Skills request.
+Independent implementation/research and Antigravity delegation are authorized;
+the resulting PR must remain unmerged. Historical plans below are preserved.
+
+Starting point: clean experimental a5561c1, fast-forwarded without file changes to
+main merge 97af74a. Public 0.7.1+20. Last verified development: 702 active /
+698 browseable, 335 meals/breakfasts, 708 ingredients. Recheck live state before
+activation. Production data and automatic release remain unchanged.
+
+## Capability map and contracts
+
+| Module | Responsibility | Depends on |
+| --- | --- | --- |
+| asian-catalog | Offline source discovery, evidence, curation, canonical mapping | Existing reviewed ingestion |
+| retrieval-evaluation | Fresh grouped development/held-out queries, judgments, baselines | Frozen catalog evidence |
+| semantic-ranking | Compare and integrate the measured best practical method | retrieval-evaluation, asian-catalog |
+| recommendation-performance | Profile loading, scoring, pagination and serialization | Existing API; semantic-ranking for final measurements |
+| milestone-verification | Constraint/UI regression, activation, CI, development deployment, documentation | All above |
+
+Work order: establish baseline and acquire sources in parallel; pilot review and
+freeze evaluation protocol; scale reviewed acquisition; compare methods on
+development data; freeze selection; run held-out once; integrate and verify.
+
+## Acceptance and experiment boundaries
+
+- At least 1,000 reviewed browseable recipes; aim for roughly 100 new Japanese,
+  100 Korean and 100 Chinese preparations. Keep individual unresolved/rejected
+  records and report any shortfall, without lowering review requirements.
+- Source-supported identities, cuisine/category, original expressions, ordered
+  methods, author/institution, published license URL and acquisition hashes.
+  No automatic paraphrasing of restricted instructions to imply permission.
+- Phase 1 alone enforces eligibility. Phase 2 ranks the complete feasible set
+  deterministically before pagination, with safe model/index failure behavior.
+- Fresh benchmark larger than 24 queries, grouped by intent so paraphrases do
+  not cross splits; freeze split and judgments before selection. Separate
+  property proxies, blinded AI assessments and any independent human ratings.
+  Initial engineering target: >=10% relative held-out nDCG@5 gain over MiniLM
+  and improved combined-attribute results; report confidence and failures.
+- Profile comparable cold/warm runs, SQL, scoring and serialized payloads before
+  optimization. Aim for >=25% lower warm end-to-end median at the same catalog
+  size without material tail/resource regression; current two-vCPU/1-GB service.
+  Alternative infrastructure/paid services require user approval.
+- Preserve all old records/pricing evidence, unknown quantities/costs, one
+  five-card pager, farm UI/icon/signing/updater, and historical research artifacts.
+- Deterministic CI fixtures; relevant backend/Ruff/Flutter/Android checks and
+  exact Railway development source/health/index verification before completion.
+- One concise appended Word entry, rendered and history-preserving, after final
+  implementation evidence. No production writes, main merge, manual Android
+  publication, runtime acquisition or full Phase 3 in this milestone.
+
+## Delegation and verification
+
+Use actual installed Antigravity CLI model IDs: gemini-3.8-flash-high for bounded
+source/acquisition/normalization work; claude-opus-5-5-high for retrieval research,
+methodology and difficult performance analysis. Codex owns contracts, source
+verification, integration, secrets/DB safety, tests and delivery. Record prompts,
+outputs and actual contributions; never claim unavailable agents contributed.
+Initial research agents are read-only to avoid overlapping edits. Later workers
+receive explicit disjoint file ownership and no Git/DB/deployment permissions.
+
+Commands: backend/.venv/Scripts/python -m pytest (from backend); same Python
+-m ruff check . and -m ruff format --check .; C:/flutter/bin/flutter.bat analyze;
+C:/flutter/bin/flutter.bat test; Python -m unittest discover -s scripts/tests.
+Research commands and source/model pins will be added as experiments settle.
+
 # Catalog expansion to 700 and five-card browsing
 
 Approved brief: user's 2026-10-12 catalog milestone. Starting local branch

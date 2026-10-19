@@ -8,9 +8,9 @@ def recipe_quality(recipe) -> dict | None:
     row = recipe.import_record
     if row is None:
         return None
-    if not isinstance(row.data, dict):
+    if not isinstance(row.operational_data, dict):
         return None
-    data = row.data.get("quality_review")
+    data = row.operational_data.get("quality_review")
     if (
         isinstance(data, dict)
         and data.get("policy") == POLICY

@@ -27,7 +27,7 @@ class RecommendationResponse {
     'restriction_guidance' =>
       'Set food restrictions in Your Needs. Craving text does not enforce exclusions. Showing your usual matches.',
     'weak_match' =>
-      'No close craving match in these recipes. Showing your usual matches.',
+      'No close craving match in these recipes. Showing the nearest available matches.',
     'unavailable' =>
       'Craving matching is temporarily unavailable. Showing your usual matches.',
     _ => null,

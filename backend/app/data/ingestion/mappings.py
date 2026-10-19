@@ -82,14 +82,29 @@ PRACTICAL_CATALOG = json.loads(
     (Path(__file__).parent.parent / "practical_catalog.json").read_text(encoding="utf-8")
 )
 CANONICAL.update({item["name"]: item for item in PRACTICAL_CATALOG["new_ingredients"]})
+
+
 # Only identity metadata is loaded by ingestion/API imports. The full source
 # bundle is read solely by the explicit offline promotion command.
-EXPANSION_INGREDIENTS = json.loads(
-    (Path(__file__).parent.parent / "expansion_ingredients.json").read_text(encoding="utf-8")
+def _append_reviewed_ingredients(path: Path, *, catalog: str, optional: bool = False) -> list:
+    if optional and not path.exists():
+        return []
+    additions = json.loads(path.read_text(encoding="utf-8"))
+    names = {item["name"] for item in additions}
+    if names & set(CANONICAL) or len(names) != len(additions):
+        raise ValueError(f"{catalog} cannot replace or duplicate a canonical ingredient")
+    CANONICAL.update({item["name"]: item for item in additions})
+    return additions
+
+
+EXPANSION_INGREDIENTS = _append_reviewed_ingredients(
+    Path(__file__).parent.parent / "expansion_ingredients.json", catalog="Expansion"
 )
-if set(CANONICAL) & {item["name"] for item in EXPANSION_INGREDIENTS}:
-    raise ValueError("Expansion cannot replace an existing canonical ingredient")
-CANONICAL.update({item["name"]: item for item in EXPANSION_INGREDIENTS})
+# An incomplete offline milestone need not add empty placeholder manifests.
+# Explicit Asian activation requires all three final artifacts to be present.
+ASIAN_INGREDIENTS = _append_reviewed_ingredients(
+    Path(__file__).parent.parent / "asian_ingredients.json", catalog="Asian", optional=True
+)
 MEAL_ALIASES = {name: name for name in CANONICAL} | {
     "onions": "onion",
     "carrots": "carrot",

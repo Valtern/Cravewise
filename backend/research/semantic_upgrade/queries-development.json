@@ -1,0 +1,563 @@
+{
+  "split": "development",
+  "groups": [
+    {
+      "id": "g03",
+      "kind": "temperature",
+      "recipe_scope": "meals",
+      "aspects": [
+        "chilled noodles",
+        "refreshing cold meal",
+        "savory dipping sauce"
+      ],
+      "queries": [
+        {
+          "id": "g03-en1",
+          "language": "en",
+          "text": "craving refreshing chilled Japanese noodles with a cold savory dipping sauce"
+        },
+        {
+          "id": "g03-en2",
+          "language": "en",
+          "text": "looking for cold Japanese noodles served with a savory dipping broth on a warm day"
+        },
+        {
+          "id": "g03-ja",
+          "language": "ja",
+          "text": "冷たいつゆでさっぱり食べるひんやりした和風の麺が食べたい"
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "kind": "negation",
+      "recipe_scope": "meals",
+      "aspects": [
+        "warm Japanese noodle soup",
+        "soothing broth",
+        "not too salty or heavy"
+      ],
+      "queries": [
+        {
+          "id": "g05-en1",
+          "language": "en",
+          "text": "want a warm Japanese noodle soup that feels soothing and isn't too salty or heavy"
+        },
+        {
+          "id": "g05-en2",
+          "language": "en",
+          "text": "craving a soothing Japanese noodle broth that is warm, but mild rather than heavy or salty"
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "kind": "dish",
+      "recipe_scope": "meals",
+      "aspects": [
+        "kimchi stew",
+        "spicy and sour broth",
+        "hot bubbling temperature"
+      ],
+      "queries": [
+        {
+          "id": "g07-en1",
+          "language": "en",
+          "text": "craving a piping hot kimchi stew with that signature spicy and sour broth"
+        },
+        {
+          "id": "g07-en2",
+          "language": "en",
+          "text": "in the mood for bubbling hot kimchi stew that tastes spicy, sour, and comforting"
+        },
+        {
+          "id": "g07-ko",
+          "language": "ko",
+          "text": "칼칼하고 새콤한 국물의 뜨끈뜨끈한 김치찌개가 생각나"
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "kind": "combined",
+      "recipe_scope": "all",
+      "aspects": [
+        "crispy crunchy texture",
+        "sweet and spicy glaze",
+        "Korean food"
+      ],
+      "queries": [
+        {
+          "id": "g10-en1",
+          "language": "en",
+          "text": "in the mood for Korean food that is super crunchy and tossed in a sweet spicy glaze"
+        },
+        {
+          "id": "g10-en2",
+          "language": "en",
+          "text": "craving something Korean with an extra crispy bite and a sticky sweet and spicy coating"
+        },
+        {
+          "id": "g10-ko",
+          "language": "ko",
+          "text": "바삭바삭하고 매콤달콤한 양념이 묻은 한국 음식이 먹고 싶네"
+        }
+      ]
+    },
+    {
+      "id": "g12",
+      "kind": "cuisine",
+      "recipe_scope": "meals",
+      "aspects": [
+        "tender sliced beef",
+        "sweet and savory marinade",
+        "warm rice"
+      ],
+      "queries": [
+        {
+          "id": "g12-en1",
+          "language": "en",
+          "text": "looking for tender Korean-style sliced beef with a sweet and savory marinade over rice"
+        },
+        {
+          "id": "g12-en2",
+          "language": "en",
+          "text": "craving sweet and savory thinly sliced beef cooked until tender over warm rice"
+        }
+      ]
+    },
+    {
+      "id": "g13",
+      "kind": "method",
+      "recipe_scope": "meals",
+      "aspects": [
+        "tender steamed fish",
+        "fresh ginger and scallions",
+        "light savory sauce"
+      ],
+      "queries": [
+        {
+          "id": "g13-en1",
+          "language": "en",
+          "text": "in the mood for delicate steamed fish with fresh ginger and scallions in a light savory sauce"
+        },
+        {
+          "id": "g13-en2",
+          "language": "en",
+          "text": "craving tender steamed fish prepared with ginger, scallions, and a light savory seasoning"
+        },
+        {
+          "id": "g13-zh",
+          "language": "zh",
+          "text": "想吃葱姜味鲜嫩、清淡调味的清蒸鱼"
+        }
+      ]
+    },
+    {
+      "id": "g14",
+      "kind": "dish",
+      "recipe_scope": "meals",
+      "aspects": [
+        "mapo tofu",
+        "spicy and numbing flavor",
+        "soft tofu"
+      ],
+      "queries": [
+        {
+          "id": "g14-en1",
+          "language": "en",
+          "text": "craving spicy and numbing mapo tofu with soft silky tofu cubes"
+        },
+        {
+          "id": "g14-en2",
+          "language": "en",
+          "text": "want a hot plate of mapo tofu that has numbing spice and soft tofu texture"
+        },
+        {
+          "id": "g14-zh",
+          "language": "zh",
+          "text": "好想吃麻辣浓郁、豆腐软嫩的麻婆豆腐"
+        }
+      ]
+    },
+    {
+      "id": "g16",
+      "kind": "combined",
+      "recipe_scope": "meals",
+      "aspects": [
+        "crispy fried exterior",
+        "tender meat inside",
+        "tangy sweet and sour glaze"
+      ],
+      "queries": [
+        {
+          "id": "g16-en1",
+          "language": "en",
+          "text": "craving crispy pieces of tender meat coated in a glossy sweet and tangy sauce"
+        },
+        {
+          "id": "g16-en2",
+          "language": "en",
+          "text": "want something sweet and sour with a crunchy exterior and juicy tender meat"
+        },
+        {
+          "id": "g16-zh",
+          "language": "zh",
+          "text": "想吃外酥里嫩、酸甜开胃的炒肉"
+        }
+      ]
+    },
+    {
+      "id": "g19",
+      "kind": "combined",
+      "recipe_scope": "meals",
+      "aspects": [
+        "crisp fresh lettuce wrap",
+        "savory grilled meat",
+        "tangy spicy dipping sauce"
+      ],
+      "queries": [
+        {
+          "id": "g19-en1",
+          "language": "en",
+          "text": "craving savory grilled meat wrapped in fresh crisp lettuce with a tangy spicy dipping sauce"
+        },
+        {
+          "id": "g19-en2",
+          "language": "en",
+          "text": "want crunchy lettuce wraps filled with flavorful grilled meat and a zesty spicy dip"
+        }
+      ]
+    },
+    {
+      "id": "g23",
+      "kind": "texture",
+      "recipe_scope": "meals",
+      "aspects": [
+        "fork-tender beef",
+        "thick savory gravy",
+        "soft cooked vegetables"
+      ],
+      "queries": [
+        {
+          "id": "g23-en1",
+          "language": "en",
+          "text": "craving fork-tender beef pot roast simmered in a thick, savory gravy with soft vegetables"
+        },
+        {
+          "id": "g23-en2",
+          "language": "en",
+          "text": "want a warm hearty dinner of fork-tender beef and soft vegetables in a thick savory gravy"
+        }
+      ]
+    },
+    {
+      "id": "g25",
+      "kind": "negation",
+      "recipe_scope": "meals",
+      "aspects": [
+        "warm pasta dinner",
+        "vegetables and savory sauce",
+        "hearty without being too heavy or creamy"
+      ],
+      "queries": [
+        {
+          "id": "g25-en1",
+          "language": "en",
+          "text": "craving a comforting pasta dinner with vegetables that feels hearty without being too heavy or creamy"
+        },
+        {
+          "id": "g25-en2",
+          "language": "en",
+          "text": "want a warm pasta dish tossed with savory vegetables that is filling rather than heavy or cream-laden"
+        }
+      ]
+    },
+    {
+      "id": "g26",
+      "kind": "dish",
+      "recipe_scope": "meals",
+      "aspects": [
+        "creamy risotto",
+        "tender earthy mushrooms",
+        "savory cheese"
+      ],
+      "queries": [
+        {
+          "id": "g26-en1",
+          "language": "en",
+          "text": "craving a warm, creamy mushroom risotto with savory cheese"
+        },
+        {
+          "id": "g26-en2",
+          "language": "en",
+          "text": "in the mood for creamy risotto loaded with tender earthy mushrooms and cheese"
+        }
+      ]
+    },
+    {
+      "id": "g28",
+      "kind": "method",
+      "recipe_scope": "meals",
+      "aspects": [
+        "warm soft tortillas",
+        "flaky spiced fish",
+        "crunchy cabbage slaw"
+      ],
+      "queries": [
+        {
+          "id": "g28-en1",
+          "language": "en",
+          "text": "craving fish tacos with flaky spiced fish and crunchy cabbage slaw in warm tortillas"
+        },
+        {
+          "id": "g28-en2",
+          "language": "en",
+          "text": "in the mood for warm soft tortillas filled with tender spiced fish and crisp cabbage slaw"
+        }
+      ]
+    },
+    {
+      "id": "g29",
+      "kind": "texture",
+      "recipe_scope": "meals",
+      "aspects": [
+        "velvety smooth soup",
+        "warm comforting temperature",
+        "sweet roasted squash"
+      ],
+      "queries": [
+        {
+          "id": "g29-en1",
+          "language": "en",
+          "text": "craving a velvety smooth roasted squash soup that is warm and comforting"
+        },
+        {
+          "id": "g29-en2",
+          "language": "en",
+          "text": "in the mood for a silky warm pureed soup made with sweet roasted squash"
+        }
+      ]
+    },
+    {
+      "id": "g33",
+      "kind": "method",
+      "recipe_scope": "meals",
+      "aspects": [
+        "tender roasted vegetables",
+        "caramelized crispy edges",
+        "garlic and olive oil"
+      ],
+      "queries": [
+        {
+          "id": "g33-en1",
+          "language": "en",
+          "text": "craving oven-roasted vegetables with caramelized crispy edges, garlic, and olive oil"
+        },
+        {
+          "id": "g33-en2",
+          "language": "en",
+          "text": "want tender roasted vegetables tossed with garlic and olive oil until the edges are caramelized and crisp"
+        }
+      ]
+    },
+    {
+      "id": "g34",
+      "kind": "temperature",
+      "recipe_scope": "meals",
+      "aspects": [
+        "chilled blended soup",
+        "ripe sweet tomatoes",
+        "tangy vinegar and olive oil"
+      ],
+      "queries": [
+        {
+          "id": "g34-en1",
+          "language": "en",
+          "text": "craving a cold, refreshing tomato soup blended smooth with a tangy splash of vinegar and olive oil"
+        },
+        {
+          "id": "g34-en2",
+          "language": "en",
+          "text": "in the mood for an ice-cold blended soup of ripe tomatoes, tangy vinegar, and olive oil"
+        }
+      ]
+    },
+    {
+      "id": "g35",
+      "kind": "combined",
+      "recipe_scope": "meals",
+      "aspects": [
+        "juicy seared pork",
+        "sweet cooked fruit",
+        "savory pan sauce"
+      ],
+      "queries": [
+        {
+          "id": "g35-en1",
+          "language": "en",
+          "text": "craving juicy seared pork paired with sweet cooked fruit in a savory pan sauce"
+        },
+        {
+          "id": "g35-en2",
+          "language": "en",
+          "text": "want tender seared pork chops served with warm sweet fruit and savory pan juices"
+        }
+      ]
+    },
+    {
+      "id": "g38",
+      "kind": "lightness",
+      "recipe_scope": "meals",
+      "aspects": [
+        "flaky white fish",
+        "bright tangy citrus sauce",
+        "light meal that is not heavy"
+      ],
+      "queries": [
+        {
+          "id": "g38-en1",
+          "language": "en",
+          "text": "craving a light meal of delicate flaky white fish with a bright tangy citrus sauce"
+        },
+        {
+          "id": "g38-en2",
+          "language": "en",
+          "text": "want tender pan-cooked white fish in a zesty citrus sauce that feels light and not heavy"
+        }
+      ]
+    },
+    {
+      "id": "g39",
+      "kind": "method",
+      "recipe_scope": "meals",
+      "aspects": [
+        "slow-cooked minced meat",
+        "rich savory tomato sauce",
+        "warm tender pasta"
+      ],
+      "queries": [
+        {
+          "id": "g39-en1",
+          "language": "en",
+          "text": "craving warm pasta topped with a rich, slow-cooked meat and tomato sauce"
+        },
+        {
+          "id": "g39-en2",
+          "language": "en",
+          "text": "in the mood for tender pasta coated in a deep, slow-simmered savory minced meat sauce"
+        }
+      ]
+    },
+    {
+      "id": "g40",
+      "kind": "negation",
+      "recipe_scope": "meals",
+      "aspects": [
+        "grilled chicken breast",
+        "zesty tangy citrus-herb flavor",
+        "savory rather than overly sweet"
+      ],
+      "queries": [
+        {
+          "id": "g40-en1",
+          "language": "en",
+          "text": "craving grilled chicken breast with a zesty citrus-herb flavor that is savory, not sweet"
+        },
+        {
+          "id": "g40-en2",
+          "language": "en",
+          "text": "want charred grilled chicken that tastes tangy and savory rather than sugary or glazed"
+        }
+      ]
+    },
+    {
+      "id": "g44",
+      "kind": "cuisine",
+      "recipe_scope": "meals",
+      "aspects": [
+        "soft seasoned beans",
+        "fluffy rice",
+        "savory cumin and garlic"
+      ],
+      "queries": [
+        {
+          "id": "g44-en1",
+          "language": "en",
+          "text": "craving a warm bowl of soft seasoned beans with savory garlic, cumin, and fluffy rice"
+        },
+        {
+          "id": "g44-en2",
+          "language": "en",
+          "text": "in the mood for comforting seasoned beans over fluffy rice with warm garlic and cumin"
+        }
+      ]
+    },
+    {
+      "id": "g45",
+      "kind": "temperature",
+      "recipe_scope": "meals",
+      "aspects": [
+        "chilled flaky seafood",
+        "tender potatoes and crisp green beans",
+        "tangy vinaigrette"
+      ],
+      "queries": [
+        {
+          "id": "g45-en1",
+          "language": "en",
+          "text": "craving a cold salad plate with flaky seafood, tender potatoes, crisp green beans, and tangy vinaigrette"
+        },
+        {
+          "id": "g45-en2",
+          "language": "en",
+          "text": "want a refreshing chilled salad featuring flaky seafood, potatoes, crisp beans, and a zesty vinaigrette"
+        }
+      ]
+    },
+    {
+      "id": "g46",
+      "kind": "negation",
+      "recipe_scope": "meals",
+      "aspects": [
+        "quick skillet seafood",
+        "tender vegetables",
+        "satisfying dinner that is not heavy or greasy"
+      ],
+      "queries": [
+        {
+          "id": "g46-en1",
+          "language": "en",
+          "text": "craving a quick skillet seafood dinner with vegetables that is satisfying without being heavy or greasy"
+        },
+        {
+          "id": "g46-en2",
+          "language": "en",
+          "text": "in the mood for a fast pan-cooked seafood and vegetable meal that is flavorful but light rather than oily"
+        }
+      ]
+    },
+    {
+      "id": "g47",
+      "kind": "lightness",
+      "recipe_scope": "meals",
+      "aspects": [
+        "tender cooked chicken breast",
+        "crisp refreshing raw greens",
+        "clean light meal"
+      ],
+      "queries": [
+        {
+          "id": "g47-en1",
+          "language": "en",
+          "text": "craving a light meal of tender chicken breast over crisp refreshing greens"
+        },
+        {
+          "id": "g47-en2",
+          "language": "en",
+          "text": "want a clean, light meal with tender cooked chicken and plenty of crisp fresh greens"
+        }
+      ]
+    }
+  ]
+}

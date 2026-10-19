@@ -16,7 +16,7 @@ from app.data.ingestion.cli import fetch_batch, fetch_json
 from app.data.ingestion.mappings import CANONICAL, MEAL_ALIASES, MOA_PRODUCTS, TAICHUNG_PRODUCTS
 from app.data.ingestion.normalize import ingredient_alias, normalize_measure, observation_date
 from app.data.ingestion.parsers import Batch, parse_meals, parse_prices
-from app.data.ingestion.storage import Promotion, promote, stage_batch
+from app.data.ingestion.storage import Promotion, RecipeReview, promote, stage_batch
 from app.models import (
     ImportedRecipe,
     Ingredient,
@@ -24,6 +24,7 @@ from app.models import (
     PriceObservation,
     RecipeIngredient,
 )
+from app.schemas.recipes import recipe_summary
 from app.services.recommendations import reference_price
 
 NOW = datetime(2026, 10, 5, tzinfo=UTC)
@@ -319,6 +320,52 @@ def test_promotion_explicit_review_append_only_and_idempotent(db):
     changed.recipes, _ = parse_meals([(URL, {"meals": [meal(strMeasure1="200g")]})], NOW)
     with pytest.raises(ValueError, match="re-curation"):
         stage_batch(db, changed, dry_run=False)
+
+
+@pytest.mark.parametrize("source", ["maff", "hansik", "howtocook"])
+@pytest.mark.parametrize("missing", [None, "license_url", "license_note"])
+def test_new_asian_sources_preserve_credits_and_require_published_license_records(
+    db, source, missing
+):
+    batch = sample_batch()
+    record = batch.recipes[0]
+    record["source"] = source
+    record["license"] = {
+        "name": "Published source policy",
+        "url": "https://example.org/published-policy" if missing != "license_url" else "",
+        "attribution": "Named source institution or contributors",
+        "changes": "Source actions numbered; original expressions retained.",
+    }
+    stage_batch(db, Batch([record], [], {}), dry_run=False)
+    db.commit()
+    old = review_for(batch).recipes[0].model_dump()
+    review = RecipeReview.model_validate(
+        {
+            **old,
+            "source": source,
+            "rights_review_note": "Published license URL and source attribution recorded."
+            if missing != "license_note"
+            else "",
+        }
+    )
+    selection = Promotion(recipes=[review])
+    if missing:
+        with pytest.raises(ValueError, match="license"):
+            promote(db, selection, dry_run=False, now=NOW)
+        assert not db.new and not db.dirty
+        return
+    promote(db, selection, dry_run=False, now=NOW)
+    db.commit()
+    imported = db.scalar(select(ImportedRecipe))
+    assert "Named source institution or contributors" in imported.recipe.instructions
+    assert "https://example.org/published-policy" in imported.recipe.instructions
+    assert imported.recipe.instructions.startswith(record["instructions"])
+    credit = recipe_summary(imported.recipe).attribution
+    assert credit is not None
+    assert credit.source == source
+    assert credit.license_url == record["license"]["url"]
+    assert credit.credit == record["license"]["attribution"]
+    assert promote(db, selection, now=NOW)["recipes_added"] == 0
 
 
 @pytest.mark.parametrize(

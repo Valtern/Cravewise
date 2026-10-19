@@ -14,8 +14,30 @@ from app.core.database import engine_for_url
 from app.data.ingestion.mappings import DISCOVERY_CATALOG, PRACTICAL_CATALOG
 from app.data.ingestion.storage import Promotion, promote, stage_batch
 from app.data.promote_reviewed_catalog import reviewed_selection
+from app.data.recipe_quality import review_for
 from app.data.seed_catalog import check_development_target
 from app.models import ImportedRecipe, Ingredient
+
+
+def load_bundle(name: str) -> dict:
+    """Load only an explicitly selected offline bundle, never during API startup."""
+    if name in {"expansion", "asian"}:
+        if name == "asian" and not all(
+            Path(__file__).with_name(filename).is_file()
+            for filename in ("asian_ingredients.json", "asian_quality_reviews.json")
+        ):
+            raise ValueError(
+                "Asian activation requires asian_ingredients.json and asian_quality_reviews.json"
+            )
+        bundle = json.loads(
+            gzip.decompress(Path(__file__).with_name(f"{name}_catalog.json.gz").read_bytes())
+        )
+        if name == "asian" and any(review_for(row["data"]) is None for row in bundle["recipes"]):
+            raise ValueError("Asian activation requires a pinned quality review for every recipe")
+        return bundle
+    if name == "professional":
+        return json.loads(Path(__file__).with_name("professional_catalog.json").read_text("utf-8"))
+    return {"discovery": DISCOVERY_CATALOG, "practical": PRACTICAL_CATALOG}[name]
 
 
 def promote_discovery_catalog(
@@ -63,23 +85,13 @@ def main() -> None:
     parser.add_argument("--report", type=Path)
     parser.add_argument(
         "--bundle",
-        choices=["discovery", "practical", "professional", "expansion"],
+        choices=["discovery", "practical", "professional", "expansion", "asian"],
         default="discovery",
     )
     args = parser.parse_args()
     engine = None
     try:
-        bundles = {"discovery": DISCOVERY_CATALOG, "practical": PRACTICAL_CATALOG}
-        if args.bundle == "expansion":
-            bundle = json.loads(
-                gzip.decompress(Path(__file__).with_name("expansion_catalog.json.gz").read_bytes())
-            )
-        elif args.bundle == "professional":
-            bundle = json.loads(
-                Path(__file__).with_name("professional_catalog.json").read_text("utf-8")
-            )
-        else:
-            bundle = bundles[args.bundle]
+        bundle = load_bundle(args.bundle)
         url = get_settings().sqlalchemy_database_url
         if not url:
             raise ValueError("Configure the existing development database")
