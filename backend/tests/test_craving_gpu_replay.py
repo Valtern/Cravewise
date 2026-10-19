@@ -24,6 +24,7 @@ ROOT = Path(__file__).parents[1] / "research/stage_aware"
                 "../known_item/development-input.json.gz",
                 "../known_item/development-output.json.gz",
             ),
+            ("../known_item/final-input.json.gz", "../known_item/final-output.json.gz"),
         ]
         for row in json.loads(gzip.decompress((ROOT / output_name).read_bytes()))["results"]
         if row.get("applied", True)

@@ -1,0 +1,34 @@
+{
+  "checked_at_utc": "2026-10-19T12:56:02.121168+00:00",
+  "cli": "WSL Ubuntu colab run --gpu A100 without --keep",
+  "generation_model": "gemini-3.8-flash-high",
+  "development_device": "NVIDIA A100-SXM4-80GB",
+  "final_device": "NVIDIA A100-SXM4-40GB",
+  "failed_allocations_before_final_scoring": 1,
+  "failure": "High-memory allocation returned 503 before scoring; no final output produced",
+  "final_retry_policy": "Identical frozen input/models; standard-memory A100",
+  "final_queries": 192,
+  "final_median_total_ms": 1996.1957275000373,
+  "final_p95_total_ms": 2390.0120331999856,
+  "final_gpu_peak_allocated_bytes": 10800703488,
+  "final_truncation": {
+    "coarse_documents": 15360,
+    "coarse_truncated": 0,
+    "verified_documents": 3840,
+    "verified_truncated": 0
+  },
+  "runtime": {
+    "tokenizers": "0.22.2",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6"
+  },
+  "server_session_check": "No active sessions found on server.",
+  "active_assignments": 0,
+  "compute_units_per_hour": 0.0,
+  "balance_before_development": 340.11,
+  "balance_after_development": 339.93,
+  "balance_after_final": 338.96,
+  "account_balance_delta_units": 1.15,
+  "balance_caveat": "Account observation; not a metered per-query cost estimate",
+  "ongoing_gpu_compute": false
+}

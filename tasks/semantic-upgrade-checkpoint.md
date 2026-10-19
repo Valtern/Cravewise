@@ -2,43 +2,58 @@
 
 ## Active 2026-10-19 synthetic known item benchmark
 
-New user request supersedes the prior delivered milestone. PR35 is now merged
-by the owner; experimental was fast-forwarded to 3e3f053. No new branch.
-LATEST DELIVERY AUTHORIZATION: user explicitly requested PR36, merging it into
-main after verification, and a new release. This supersedes earlier leave-unmerged
-instructions. Use existing automatic signed Android CD after main CI; do not
-manually bump source versions or publish duplicate releases. PR36 currently404.
-Research-only package `backend/research/known_item` samples 120 of the frozen
-884 Phase 1 eligible recipes uniformly by hash; 24 development / 96 final,
-two source-conditioned Gemini Flash High cravings each. Serving code unchanged.
-Protocol and conversational generator frozen before final generation. Genuine
-three-letter quotes and whitespace-only repairs are regression tested and
-documented; no query wording/ranking tuning from performance. Generic ingredient
-title Crayfish is disclosed and will have an exclusion sensitivity.
+Research and documentation are complete on existing `experimental`. This entry
+supersedes the historical delivery notes below. User explicitly authorized using
+PR36, merging into main after verification, and publishing a new release through
+the normal signed Android CD. Earlier leave-unmerged instructions are superseded.
+PR35 was merged by its owner; work starts at main `3e3f053`. No new branch.
 
-Development complete: 48 queries, source Recall@5 79.17% MiniLM / 97.92% GPU;
-not general recommendation accuracy. 48 recorded A100 full orders replay through
-the actual policy, and all 48 MiniLM full orders reproduce inside the actual API
-before pagination. 24 development source queries audited; some technical style
-and ambiguous attachment retained. Brown Rice Pilaf is a source-valid top-one
-alternative to a Spanish Rice origin miss. Development artifacts committed.
+Implemented `backend/research/known_item`, protocol and final results. Uniform
+hash sample: 120 distinct recipes, 240 Gemini 3.8 Flash High cravings; disjoint
+24-recipe/48-query development and 96-recipe/192-query final splits. Both systems
+search the complete identical 884-item Phase 1 pool. Actual `agy` model and normal
+sandbox/plan permissions were used; all generation workers ended. Six style-pilot
+queries were excluded before ranking. Caller quote validation repairs and generic
+Crayfish-title handling are disclosed; accepted query wordings are unchanged.
 
-Final generation: 14/16 six-recipe batches validated; batches 005 and 015 are
-active in scratch known-item-generation-final (exec21340 /98181). All earlier
-workers ended; complete observations recovered without wording edits after
-instrumentation-only failures. 22/24 fixed random final validity queries are
-audited before final rankings; recipe391 remains. Need collect final generation,
-complete validity, freeze final input/source hashes in Git, then one A100 run.
-DO NOT inspect or tune to final rankings before the freeze. No final GPU run yet.
-Development Colab session auto-released: globally none, zero assignments/rate;
-balance340.11 ->339.93. No idle GPU remains.
+Final input/audit committed `59b5424` before final scoring. A lint-only freeze
+helper amendment is recorded; all 18 frozen source hashes match. The selected
+PR35 GPU models, policy and runtime prompts were not changed or tuned. Final
+source Recall@1/5/10: MiniLM 50.00/76.04/81.25%, GPU 75.52/92.19/96.35%; MRR
+0.6122/0.8332. Paired R@5 gain16.15pp, recipe-bootstrap95%[8.85,23.96], Monte
+Carlo sign-flip p~0.0002. Vague R@5 69.79/86.46%, complex82.29/97.92%.
+This exceeds the known-item goal, not a general recommendation accuracy claim.
+Final evaluation is consumed; do not treat it as fresh model-selection data.
 
-Outstanding: final measurement/error audit, all-artifact verification/tests,
-repository report/docs, mandatory ONE Word append (currently60pages; preserve
-all60), final compute closure, commit/push and a NEW PR after merged35. Never
-merge or publish until final benchmark/checks are complete. Then carry out the
-explicit authorized PR36 merge and normal new release. Future continuation must use the complete input
-file from user attachment834fe5db for full requirements.
+24 final queries were source-audited before ranks:20direct/4ordinary inference;
+five realism qualifications. Rank/system/origin-hidden alternative audit grades
+29 cards across12 selected failure queries, with preserved reasons/evidence.
+Known-item misses sometimes have valid alternatives, but GPU still fails meatloaf
+oven/coating relations and black-bean presence. Of15GPU origin@5misses,1candidate,
+1coarse and13final ordering. Default MiniLM remains; no serving/data/dependency
+change. Next evidence should be blinded human-written cravings/top-five pools,
+multiple valid answers, and relation/negation/comparison counterfactuals.
+
+Final A100-40GB scoring completed once after a pre-inference503allocation failure.
+Median/p95 1996.20/2390.01ms; peak10.06GiB, no document truncations. Server
+checks confirm globally no active sessions,0assignments,0.00units/hour; balance
+340.11->338.96. Do not allocate another GPU for reproduction or release.
+
+Verified:1173backendtests,240new exact real-A100 policy order replays,240full
+MiniLM orders through actual API/Phase1,3metric objects,all18source hashes,Ruff,
+Flutter analysis/176tests and92Androidsafetychecks. Full-suite and actual-baseline
+verification processes exited0. No model or external inference is needed in CI.
+Word log appended ONE entry:61pages total; all60prior pages have identical text
+and96dpi pixels,old XML bytes and16other ZIP parts unchanged. External DOCX final
+SHA25635540354db076f1a2af190f5ea7a14990ade31dc7caffd55faeb0217d63f0068.
+
+Delivery:PR36 https://github.com/Valtern/Cravewise/pull/36. Push completed artifacts,
+wait final-head Backend/Flutter/Android-safety CI, then perform the authorized
+merge preserving freeze commits and let main CI trigger automatic signed release.
+Previous public release0.7.4+23/sourcePR35; next expected0.7.5+24, CD chooses.
+Do not manually bump source version or duplicate publication. Verify final public
+manifest/APK/sourcePR+merge SHA and API health. Never enable GPU by merging this
+research benchmark. See `docs/research/known-item-retrieval-results.md` for detail.
 
 ## Latest: 2026-10-19 complete-request source verification
 

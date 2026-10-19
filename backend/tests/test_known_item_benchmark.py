@@ -187,3 +187,9 @@ def test_a_generic_main_ingredient_title_is_allowed_like_chicken_or_fish():
         row[kind]["text"] = row[kind]["text"].replace("chicken", "crayfish")
         row[kind]["conditions"][0] = {"claim": "crayfish", "quote": "crayfish pieces"}
     validate_pair(row, recipe)
+
+
+def test_frozen_artifact_identity_and_all_metric_objects_reproduce():
+    from research.known_item.verify import verify
+
+    verify()
