@@ -3,9 +3,9 @@
 ## Active 2026-10-19 synthetic known item benchmark
 
 Research and documentation are complete on existing `experimental`. This entry
-supersedes the historical delivery notes below. User explicitly authorized using
-PR36, merging into main after verification, and publishing a new release through
-the normal signed Android CD. Earlier leave-unmerged instructions are superseded.
+supersedes the historical delivery notes below. LATEST USER STEERING: use PR36,
+leave merging to the user, and finish all other work. Do not merge it. The requested
+new release uses normal signed Android CD after the user's merge and main CI.
 PR35 was merged by its owner; work starts at main `3e3f053`. No new branch.
 
 Implemented `backend/research/known_item`, protocol and final results. Uniform
@@ -45,11 +45,11 @@ Flutter analysis/176tests and92Androidsafetychecks. Full-suite and actual-baseli
 verification processes exited0. No model or external inference is needed in CI.
 Word log appended ONE entry:61pages total; all60prior pages have identical text
 and96dpi pixels,old XML bytes and16other ZIP parts unchanged. External DOCX final
-SHA25635540354db076f1a2af190f5ea7a14990ade31dc7caffd55faeb0217d63f0068.
+SHA25638a5dd1a780c79a9bd3da313c9edbfca1f6dcab2207213ef24730faaaadfdddb.
 
 Delivery:PR36 https://github.com/Valtern/Cravewise/pull/36. Push completed artifacts,
-wait final-head Backend/Flutter/Android-safety CI, then perform the authorized
-merge preserving freeze commits and let main CI trigger automatic signed release.
+wait final-head Backend/Flutter/Android-safety CI, and leave PR36 unmerged for the
+user. Their merge and main CI trigger automatic signed release.
 Previous public release0.7.4+23/sourcePR35; next expected0.7.5+24, CD chooses.
 Do not manually bump source version or duplicate publication. Verify final public
 manifest/APK/sourcePR+merge SHA and API health. Never enable GPU by merging this
