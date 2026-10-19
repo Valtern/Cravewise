@@ -1,0 +1,11 @@
+{
+  "protocol": "Local Windows CPU; one encoder and hydrated expanded catalog; 20 warm score_documents calls, cached query; excludes DB/HTTP; 888 documents",
+  "model_bytes": 23046789,
+  "index_bytes": 1528490,
+  "encoder_cold_load_ms": 259.36,
+  "warm_score_p50_ms": 33.716,
+  "warm_score_p95_ms": 34.739,
+  "process_working_set_mib": 225.46,
+  "scores": 888,
+  "physical_android_measured": false
+}

@@ -14,14 +14,21 @@
 - Index regenerated offline for all 888 recipes, reusing baseline vectors.
   MiniLM retained. Weak-match cosine ordering now keeps the explicit low-confidence
   status; Phase 1 hard constraints and inference fallback remain intact.
-- No shared activation yet. Finish local/CI checks, commit/push the bundle first,
-  then use the explicit development-host activation guard and verify Railway.
+- Implementation is committed/pushed: 13167a2 bundle/index, cc6733f ranking fix.
+  CI push 39189412024, PR 39189415104 and Android 39189415150 passed.
+  Railway development f628ec3a-a9b5-40d1-b41e-2aebb67ed688 serves cc6733f successfully.
+- Guarded development activation completed: +186 recipes / +218 ingredients,
+  no existing recipe or price changes. Repeat dry run adds zero. Production unchanged.
+- Live HTTP audit passed all 54 requests: 884 unique reachable recipes, 442 meals,
+  same eligible IDs under craving and all five tested hard-constraint scenarios,
+  final page four cards. Median/max 5.77/9.32 seconds includes client network.
 - Local final validation: 686 backend tests, Ruff check/format (163 files),
   Flutter analysis, 176 Flutter tests and 92 Android release-safety checks pass.
   Historical catalog diagnostics now read their frozen original vector artifact.
-- Mandatory ONE concise Word milestone entry is still outstanding. Final PR
-  status must identify AI-only development relevance evidence and weak numeric
-  budget coverage for the additions; no physical Android performance claim.
+- Finish by committing these delivery records, waiting for final CI/development
+  status, appending the ONE concise Word entry and marking PR33 ready for review.
+  AI-only development relevance evidence and weak numeric budget coverage remain
+  explicit limitations; no physical Android performance claim.
 - No model/CLI worker is running. Old provider-denied batch05 remains quarantined;
   prepared supplemental review is undispatched and is not a release gate.
 

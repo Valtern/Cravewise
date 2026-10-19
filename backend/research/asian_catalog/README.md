@@ -129,7 +129,7 @@ known animal constituents and uncertain prepared-food composition remain explici
 
 This is source-grounded AI-assisted curation, not human cooking trials or verified
 chef authorship for every recipe. MAFF/Hansik provide institutional attribution;
-HowToCook contributor credentials remain unverified. Source/license links and
-native titles are customer-visible, while archived review metadata stays offline
-from ordinary serving projections. The 1,000 target is short by 116 browseable
+HowToCook contributor credentials remain unverified. Source/license links are
+customer-visible; native titles remain in preserved provenance. Archived review
+metadata stays outside ordinary serving projections. The 1,000 target is short by 116 browseable
 recipes; unresolved candidates remain held instead of weakening the review bar.

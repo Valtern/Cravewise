@@ -1,0 +1,940 @@
+{
+  "verified_at": "2026-10-19T02:27:18.848644+00:00",
+  "base": "https://cravewise-api-development.up.railway.app",
+  "requests": [
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "offset": 0
+      },
+      "milliseconds": 9323.57,
+      "total": 884,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "offset": 100
+      },
+      "milliseconds": 6100.4,
+      "total": 884,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "offset": 200
+      },
+      "milliseconds": 6139.9,
+      "total": 884,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "offset": 300
+      },
+      "milliseconds": 6144.11,
+      "total": 884,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "offset": 400
+      },
+      "milliseconds": 6358.53,
+      "total": 884,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "offset": 500
+      },
+      "milliseconds": 6799.65,
+      "total": 884,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "offset": 600
+      },
+      "milliseconds": 6286.42,
+      "total": 884,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "offset": 700
+      },
+      "milliseconds": 6302.27,
+      "total": 884,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "offset": 800
+      },
+      "milliseconds": 6311.49,
+      "total": 884,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "craving": "crispy chicken",
+        "offset": 0
+      },
+      "milliseconds": 6796.62,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "craving": "crispy chicken",
+        "offset": 100
+      },
+      "milliseconds": 6479.22,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "craving": "crispy chicken",
+        "offset": 200
+      },
+      "milliseconds": 6379.91,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "craving": "crispy chicken",
+        "offset": 300
+      },
+      "milliseconds": 6228.2,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "craving": "crispy chicken",
+        "offset": 400
+      },
+      "milliseconds": 6189.19,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "craving": "crispy chicken",
+        "offset": 500
+      },
+      "milliseconds": 6234.31,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "craving": "crispy chicken",
+        "offset": 600
+      },
+      "milliseconds": 6401.85,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "craving": "crispy chicken",
+        "offset": 700
+      },
+      "milliseconds": 6363.43,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "craving": "crispy chicken",
+        "offset": 800
+      },
+      "milliseconds": 6340.17,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 5,
+        "offset": 880,
+        "craving": "crispy chicken"
+      },
+      "milliseconds": 6157.53,
+      "total": 884,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "limit": 5
+      },
+      "milliseconds": 4939.04,
+      "total": 442,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": 50,
+        "recipe_scope": "all",
+        "limit": 100,
+        "available_ingredients": [],
+        "offset": 0
+      },
+      "milliseconds": 5253.05,
+      "total": 21,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": 100,
+        "recipe_scope": "all",
+        "limit": 100,
+        "available_ingredients": [],
+        "offset": 0
+      },
+      "milliseconds": 5142.51,
+      "total": 48,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": 200,
+        "recipe_scope": "all",
+        "limit": 100,
+        "available_ingredients": [],
+        "offset": 0
+      },
+      "milliseconds": 5429.98,
+      "total": 77,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": 300,
+        "recipe_scope": "all",
+        "limit": 100,
+        "available_ingredients": [],
+        "offset": 0
+      },
+      "milliseconds": 5384.9,
+      "total": 82,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": 50,
+        "recipe_scope": "all",
+        "limit": 100,
+        "available_ingredients": [
+          "water",
+          "salt",
+          "sugar",
+          "cooking oil",
+          "soy sauce",
+          "garlic",
+          "rice",
+          "egg"
+        ],
+        "offset": 0
+      },
+      "milliseconds": 5195.88,
+      "total": 33,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": 100,
+        "recipe_scope": "all",
+        "limit": 100,
+        "available_ingredients": [
+          "water",
+          "salt",
+          "sugar",
+          "cooking oil",
+          "soy sauce",
+          "garlic",
+          "rice",
+          "egg"
+        ],
+        "offset": 0
+      },
+      "milliseconds": 5279.16,
+      "total": 61,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": 200,
+        "recipe_scope": "all",
+        "limit": 100,
+        "available_ingredients": [
+          "water",
+          "salt",
+          "sugar",
+          "cooking oil",
+          "soy sauce",
+          "garlic",
+          "rice",
+          "egg"
+        ],
+        "offset": 0
+      },
+      "milliseconds": 5437.49,
+      "total": 90,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": 300,
+        "recipe_scope": "all",
+        "limit": 100,
+        "available_ingredients": [
+          "water",
+          "salt",
+          "sugar",
+          "cooking oil",
+          "soy sauce",
+          "garlic",
+          "rice",
+          "egg"
+        ],
+        "offset": 0
+      },
+      "milliseconds": 5279.5,
+      "total": 97,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "restrictions": [
+          "vegan"
+        ],
+        "offset": 0
+      },
+      "milliseconds": 5229.72,
+      "total": 67,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "restrictions": [
+          "vegan"
+        ],
+        "craving": "crispy chicken",
+        "offset": 0
+      },
+      "milliseconds": 5158.31,
+      "total": 67,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "restrictions": [
+          "dairy",
+          "peanut"
+        ],
+        "offset": 0
+      },
+      "milliseconds": 5258.3,
+      "total": 304,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "restrictions": [
+          "dairy",
+          "peanut"
+        ],
+        "offset": 100
+      },
+      "milliseconds": 5354.93,
+      "total": 304,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "restrictions": [
+          "dairy",
+          "peanut"
+        ],
+        "offset": 200
+      },
+      "milliseconds": 5637.07,
+      "total": 304,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "restrictions": [
+          "dairy",
+          "peanut"
+        ],
+        "offset": 300
+      },
+      "milliseconds": 5091.17,
+      "total": 304,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "restrictions": [
+          "dairy",
+          "peanut"
+        ],
+        "craving": "crispy chicken",
+        "offset": 0
+      },
+      "milliseconds": 5388.63,
+      "total": 304,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "restrictions": [
+          "dairy",
+          "peanut"
+        ],
+        "craving": "crispy chicken",
+        "offset": 100
+      },
+      "milliseconds": 5362.02,
+      "total": 304,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "restrictions": [
+          "dairy",
+          "peanut"
+        ],
+        "craving": "crispy chicken",
+        "offset": 200
+      },
+      "milliseconds": 5637.02,
+      "total": 304,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "restrictions": [
+          "dairy",
+          "peanut"
+        ],
+        "craving": "crispy chicken",
+        "offset": 300
+      },
+      "milliseconds": 5350.88,
+      "total": 304,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "offset": 0
+      },
+      "milliseconds": 5584.29,
+      "total": 523,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "offset": 100
+      },
+      "milliseconds": 5820.54,
+      "total": 523,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "offset": 200
+      },
+      "milliseconds": 6154.67,
+      "total": 523,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "offset": 300
+      },
+      "milliseconds": 6081.59,
+      "total": 523,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "offset": 400
+      },
+      "milliseconds": 6055.39,
+      "total": 523,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "offset": 500
+      },
+      "milliseconds": 5894.57,
+      "total": 523,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "craving": "crispy chicken",
+        "offset": 0
+      },
+      "milliseconds": 5682.69,
+      "total": 523,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "craving": "crispy chicken",
+        "offset": 100
+      },
+      "milliseconds": 5787.72,
+      "total": 523,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "craving": "crispy chicken",
+        "offset": 200
+      },
+      "milliseconds": 5765.84,
+      "total": 523,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "craving": "crispy chicken",
+        "offset": 300
+      },
+      "milliseconds": 5768.85,
+      "total": 523,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "craving": "crispy chicken",
+        "offset": 400
+      },
+      "milliseconds": 5791.28,
+      "total": 523,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "excluded_ingredients": [
+          "chicken"
+        ],
+        "craving": "crispy chicken",
+        "offset": 500
+      },
+      "milliseconds": 5563.47,
+      "total": 523,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "cook_now": true,
+        "available_ingredients": [
+          "water",
+          "salt",
+          "sugar",
+          "cooking oil",
+          "soy sauce",
+          "garlic",
+          "rice",
+          "egg"
+        ],
+        "offset": 0
+      },
+      "milliseconds": 4981.99,
+      "total": 5,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": null,
+        "recipe_scope": "all",
+        "limit": 100,
+        "cook_now": true,
+        "available_ingredients": [
+          "water",
+          "salt",
+          "sugar",
+          "cooking oil",
+          "soy sauce",
+          "garlic",
+          "rice",
+          "egg"
+        ],
+        "craving": "crispy chicken",
+        "offset": 0
+      },
+      "milliseconds": 4854.96,
+      "total": 5,
+      "status": "semantic"
+    },
+    {
+      "payload": {
+        "budget": 0,
+        "recipe_scope": "all",
+        "limit": 100,
+        "offset": 0
+      },
+      "milliseconds": 4820.08,
+      "total": 0,
+      "status": "empty"
+    },
+    {
+      "payload": {
+        "budget": 0,
+        "recipe_scope": "all",
+        "limit": 100,
+        "craving": "crispy chicken",
+        "offset": 0
+      },
+      "milliseconds": 4748.64,
+      "total": 0,
+      "status": "no_candidates"
+    }
+  ],
+  "health": {
+    "status": "ok"
+  },
+  "discovery": {
+    "catalog_total": 884,
+    "categories": {
+      "main": 385,
+      "beverage": 18,
+      "dessert": 87,
+      "breakfast": 57,
+      "component": 102,
+      "snack": 37,
+      "side": 198
+    },
+    "category_total": 884,
+    "excluded": {}
+  },
+  "reachability": {
+    "unique": 884,
+    "visible_pages": 177,
+    "final_page_cards": 4,
+    "same_eligible_set": true,
+    "semantic_order_changed": true
+  },
+  "sources": {
+    "nhlbi": 108,
+    "basedcooking": 181,
+    "wikibooks": 270,
+    "hansik": 63,
+    "maff": 72,
+    "howtocook": 51,
+    "usda": 139
+  },
+  "semantic_top5": [
+    {
+      "name": "oven-crusted chicken breast",
+      "score": 0.545797
+    },
+    {
+      "name": "Chicken Satay with Peanut Sauce",
+      "score": 0.534363
+    },
+    {
+      "name": "Spatchcock Chicken",
+      "score": 0.521571
+    },
+    {
+      "name": "20-minute chicken creole",
+      "score": 0.516818
+    },
+    {
+      "name": "Rosemary Balsamic Chicken Wings",
+      "score": 0.507825
+    }
+  ],
+  "numeric_coverage": [
+    {
+      "budget": 50,
+      "pantry": false,
+      "total": 21,
+      "new_asian": 0,
+      "excluded": {
+        "unknown_quantity": 624,
+        "unpriced": 166,
+        "over_budget": 73
+      }
+    },
+    {
+      "budget": 100,
+      "pantry": false,
+      "total": 48,
+      "new_asian": 0,
+      "excluded": {
+        "unknown_quantity": 624,
+        "unpriced": 166,
+        "over_budget": 46
+      }
+    },
+    {
+      "budget": 200,
+      "pantry": false,
+      "total": 77,
+      "new_asian": 0,
+      "excluded": {
+        "unknown_quantity": 624,
+        "unpriced": 166,
+        "over_budget": 17
+      }
+    },
+    {
+      "budget": 300,
+      "pantry": false,
+      "total": 82,
+      "new_asian": 0,
+      "excluded": {
+        "unknown_quantity": 624,
+        "unpriced": 166,
+        "over_budget": 12
+      }
+    },
+    {
+      "budget": 50,
+      "pantry": true,
+      "total": 33,
+      "new_asian": 2,
+      "excluded": {
+        "unknown_quantity": 599,
+        "unpriced": 176,
+        "over_budget": 76
+      }
+    },
+    {
+      "budget": 100,
+      "pantry": true,
+      "total": 61,
+      "new_asian": 2,
+      "excluded": {
+        "unknown_quantity": 599,
+        "unpriced": 176,
+        "over_budget": 48
+      }
+    },
+    {
+      "budget": 200,
+      "pantry": true,
+      "total": 90,
+      "new_asian": 2,
+      "excluded": {
+        "unknown_quantity": 599,
+        "unpriced": 176,
+        "over_budget": 19
+      }
+    },
+    {
+      "budget": 300,
+      "pantry": true,
+      "total": 97,
+      "new_asian": 3,
+      "excluded": {
+        "unknown_quantity": 599,
+        "unpriced": 176,
+        "over_budget": 12
+      }
+    }
+  ],
+  "hard_constraints": [
+    {
+      "case": "vegan",
+      "verified": 67,
+      "same_eligible_set": true
+    },
+    {
+      "case": "dairy-peanut",
+      "verified": 304,
+      "same_eligible_set": true
+    },
+    {
+      "case": "exclude-chicken",
+      "verified": 523,
+      "same_eligible_set": true
+    },
+    {
+      "case": "cook-now",
+      "verified": 5,
+      "same_eligible_set": true
+    },
+    {
+      "case": "zero-budget",
+      "verified": 0,
+      "same_eligible_set": true
+    }
+  ],
+  "timing": {
+    "request_count": 54,
+    "median_ms": 5767.35,
+    "max_ms": 9323.57,
+    "includes_client_network_and_serialization": true,
+    "physical_android_measured": false
+  }
+}
