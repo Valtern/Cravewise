@@ -1,0 +1,137 @@
+{
+  "policy": "isolated-asian-replay-v1",
+  "baseline_snapshot_sha256": "292c62fcbd59ad1c419179854ee185a4524114ebd1590b66a08ca38ffd4fd0d2",
+  "recipes_before": 702,
+  "recipes_after": 888,
+  "browseable_after": 884,
+  "categories": {
+    "component": 102,
+    "main": 385,
+    "side": 198,
+    "beverage": 18,
+    "dessert": 87,
+    "breakfast": 57,
+    "snack": 37,
+    "incomplete": 4
+  },
+  "ingredients_after": 926,
+  "new_recipes": 186,
+  "existing_recipes_preserved": true,
+  "existing_prices_preserved": true,
+  "idempotent": true,
+  "scenarios": [
+    {
+      "budget": null,
+      "staple_pantry": false,
+      "feasible": 884,
+      "new_asian_feasible": 186,
+      "excluded": {},
+      "traversal_ms": 9515.99
+    },
+    {
+      "budget": null,
+      "staple_pantry": true,
+      "feasible": 884,
+      "new_asian_feasible": 186,
+      "excluded": {},
+      "traversal_ms": 7747.34
+    },
+    {
+      "budget": 50,
+      "staple_pantry": false,
+      "feasible": 21,
+      "new_asian_feasible": 0,
+      "excluded": {
+        "unknown_quantity": 621,
+        "unpriced": 169,
+        "over_budget": 73
+      },
+      "traversal_ms": 389.2
+    },
+    {
+      "budget": 50,
+      "staple_pantry": true,
+      "feasible": 33,
+      "new_asian_feasible": 2,
+      "excluded": {
+        "unknown_quantity": 597,
+        "unpriced": 178,
+        "over_budget": 76
+      },
+      "traversal_ms": 360.66
+    },
+    {
+      "budget": 100,
+      "staple_pantry": false,
+      "feasible": 48,
+      "new_asian_feasible": 0,
+      "excluded": {
+        "unknown_quantity": 621,
+        "unpriced": 169,
+        "over_budget": 46
+      },
+      "traversal_ms": 383.69
+    },
+    {
+      "budget": 100,
+      "staple_pantry": true,
+      "feasible": 61,
+      "new_asian_feasible": 2,
+      "excluded": {
+        "unknown_quantity": 597,
+        "unpriced": 178,
+        "over_budget": 48
+      },
+      "traversal_ms": 349.08
+    },
+    {
+      "budget": 200,
+      "staple_pantry": false,
+      "feasible": 77,
+      "new_asian_feasible": 0,
+      "excluded": {
+        "unknown_quantity": 621,
+        "unpriced": 169,
+        "over_budget": 17
+      },
+      "traversal_ms": 412.78
+    },
+    {
+      "budget": 200,
+      "staple_pantry": true,
+      "feasible": 90,
+      "new_asian_feasible": 2,
+      "excluded": {
+        "unknown_quantity": 597,
+        "unpriced": 178,
+        "over_budget": 19
+      },
+      "traversal_ms": 373.53
+    },
+    {
+      "budget": 300,
+      "staple_pantry": false,
+      "feasible": 82,
+      "new_asian_feasible": 0,
+      "excluded": {
+        "unknown_quantity": 621,
+        "unpriced": 169,
+        "over_budget": 12
+      },
+      "traversal_ms": 549.37
+    },
+    {
+      "budget": 300,
+      "staple_pantry": true,
+      "feasible": 97,
+      "new_asian_feasible": 3,
+      "excluded": {
+        "unknown_quantity": 597,
+        "unpriced": 178,
+        "over_budget": 12
+      },
+      "traversal_ms": 374.61
+    }
+  ],
+  "limitations": "Local isolated CPU traversal, not Railway HTTP or physical Android. No new price evidence or inferred diet absence labels."
+}

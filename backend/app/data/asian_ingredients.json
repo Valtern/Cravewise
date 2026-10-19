@@ -1,0 +1,1812 @@
+[
+  {
+    "animal_constituents": [
+      "pork"
+    ],
+    "name": "Guizhou-style sausage",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "aburaage thin fried tofu",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "acorn jelly",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "agar bar",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "agar powder",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "amanatto candied bean (species unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "anchovy"
+    ],
+    "name": "anchovy sauce",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "aonori dried green seaweed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "clam"
+    ],
+    "name": "asian clam",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "asparagus lettuce",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "atsuage thick fried tofu",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "baked beans (preparation unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "bamboo shoot (preparation unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "bancha tea",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "barley grain (processing unspecified)",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "barley miso",
+    "tags": [
+      "contains-gluten",
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "bean sprouts",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "beef"
+    ],
+    "name": "beef brisket",
+    "tags": [
+      "contains-beef"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "black cod"
+    ],
+    "name": "black cod",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "black rice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "crab"
+    ],
+    "name": "blue crab",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "boiled sweet corn",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "boiled whitebait",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "beef"
+    ],
+    "name": "bone-in beef short rib",
+    "tags": [
+      "contains-beef"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "pork"
+    ],
+    "name": "bone-in pork sparerib",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "chicken"
+    ],
+    "name": "boneless chicken thigh",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "bonito"
+    ],
+    "name": "bonito flakes",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "bonito"
+    ],
+    "name": "bonito stock",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "buckwheat noodles (other grains unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [
+      "gluten"
+    ],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "burdock root",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "mackerel"
+    ],
+    "name": "canned mackerel in water",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "cassia bark",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "century egg",
+    "tags": [
+      "contains-egg"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "chestnut",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "chicken"
+    ],
+    "name": "chicken carcass",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "chicken"
+    ],
+    "name": "chicken leg",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "chicken wing",
+    "tags": [
+      "contains-chicken"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "chikuwa fish cake",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "chili oil",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [
+      "pork"
+    ],
+    "name": "chinese sausage",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "chinese yam",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "chu hou paste",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "ciba",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "clam"
+    ],
+    "name": "clam meat",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "coarse sugar zarame",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "coix seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "cola",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "cooked black and white rice blend",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "cooked kishimen noodles",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "cooked radish greens",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "cooked soybean",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "cooking wine",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "cordyceps flower",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "corn on the cob",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "corn syrup",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [
+      "crayfish"
+    ],
+    "name": "crayfish",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "croaker",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "crown daisy",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "cylindrical rice cake stick",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "daikon sprout",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dango rice-flour blend",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dark soy sauce",
+    "tags": [
+      "contains-gluten",
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dashi stock concentrate (form unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "deodeok root",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "doenjang paste",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dongchimi liquid",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "doubanjiang",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [
+      "gluten"
+    ],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "dried anchovy",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried azuki bean",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried black bean (species unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried chili",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried gondeure greens",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried kombu kelp",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried longan",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried napa cabbage outer leaf",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "dried niboshi fish",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried omija",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried persimmon",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "dried pollack",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried red bean (species unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried red chili",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried red chili pepper",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried seaweed (species unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried shiitake mushroom",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "shrimp"
+    ],
+    "name": "dried shrimp",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "shrimp"
+    ],
+    "name": "dried small shrimp",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried thin wheat noodles",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "dried wheat gluten fu",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [
+      "egg",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "duck"
+    ],
+    "name": "duck fillet",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "eel"
+    ],
+    "name": "eel",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "fermented glutinous rice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "flattened dried soybean",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "freeze-dried tofu",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "fresh ginseng root",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "snail"
+    ],
+    "name": "freshwater snail",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "garlic scape",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "ginger juice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "ginger liquid (preparation unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "ginkgo nut",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "glutinous millet",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "glutinous rice flour",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "gochugaru",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "goji berry",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "green garlic",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "mackerel"
+    ],
+    "name": "grilled mackerel",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "guilinggao powder",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "huangjiu",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [
+      "squid"
+    ],
+    "name": "japanese flying squid",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "japanese long onion",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "jellyfish"
+    ],
+    "name": "jellyfish (preservation unspecified)",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "johakuto white sugar",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "joshinko rice flour",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "jujube (drying unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "kamaboko fish cake",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "kampyo dried gourd strip",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "kelp (drying unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "kiritanpo rice stick",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "kokuto unrefined brown sugar",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "komatsuna",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "kombu stock",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "konjac block",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "korean chive",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "korean pear",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "korean soup soy sauce",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "korean watercress",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "korean young squash",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "kudzu starch",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "laver sheet (toasting unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "liangfen",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "light soy sauce",
+    "tags": [
+      "contains-gluten",
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "lotus seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "maitake mushroom",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "medium-strength wheat flour",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "millet",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "mineral water",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "mini tangyuan",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "mitsuba",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "mixed raw sprouts (species unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "monosodium glutamate",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "mung bean",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "mung bean sprout",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "mussel"
+    ],
+    "name": "mussel",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "myoga",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "nagaimo japanese yam",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "namaribushi cooked bonito",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "negi onion (type unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "sardine"
+    ],
+    "name": "niboshi-kombu stock",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [
+      "octopus"
+    ],
+    "name": "octopus",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "onion liquid (preparation unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "oyster mushroom",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "pear juice",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "pear puree",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "pepper (color unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "perilla leaf",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "perilla oil",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "perilla powder (part unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "perilla seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "ponzu sauce (composition unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [
+      "pork"
+    ],
+    "name": "pork backbone",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "pork"
+    ],
+    "name": "pork loin",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "pork"
+    ],
+    "name": "pork ribs",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "pork"
+    ],
+    "name": "pork trotter",
+    "tags": [
+      "contains-pork"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "radish sprout",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "beef"
+    ],
+    "name": "raw beef (cut unspecified)",
+    "tags": [
+      "contains-beef"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "red bean",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "red chili pepper thread",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "red date",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "red fermented bean curd",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "red food coloring",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "red miso",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "rice cake",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "rice wine (type unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "roasted soybean",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "rock sugar",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "sake",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "sake lees",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "salt-baked chicken powder",
+    "tags": [],
+    "uncertain_restrictions": [
+      "chicken"
+    ],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "shrimp"
+    ],
+    "name": "salted shrimp",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "sardine",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "sausage (species unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [
+      "beef",
+      "chicken",
+      "dairy",
+      "egg",
+      "gluten",
+      "peanut",
+      "pork",
+      "seafood",
+      "soy"
+    ],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "seasonal fruit (unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "seguro iwashi",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "seri greens",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "sesame salt",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "shelled chestnut",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "shiitake soaking liquid",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "ml"
+  },
+  {
+    "animal_constituents": [],
+    "name": "shirataki konjac noodles",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "shiratamako glutinous rice flour",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "shiso leaf",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "clam"
+    ],
+    "name": "short-necked clam",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [
+      "shrimp"
+    ],
+    "name": "shrimp meat",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "clam"
+    ],
+    "name": "shucked clam (hamaguri)",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "silver ear fungus",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "sliced rice cake",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "smooth sweet red bean paste",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "soba noodles (cooking state unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [
+      "gluten"
+    ],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "somen noodles",
+    "tags": [
+      "contains-gluten"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "sorghum flour",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "sorghum grain",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "soybean",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "soybean paste",
+    "tags": [
+      "contains-soy"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "sweet potato vermicelli",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "sweet red bean paste (texture unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "tama-zato brown sugar",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "thirteen-spice powder",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "toasted perilla seed",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "turnip leaf",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "umeboshi pickled plum",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "wakame (hydration unspecified)",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "wet-milled short-grain rice flour",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "whole hairtail",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "whole mackerel",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [
+      "squid"
+    ],
+    "name": "whole squid",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "piece"
+  },
+  {
+    "animal_constituents": [],
+    "name": "wild mountain pepper",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "winter bamboo shoot",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "yellow garlic chive",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [],
+    "name": "youmaicai",
+    "tags": [],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  },
+  {
+    "animal_constituents": [
+      "fish"
+    ],
+    "name": "young sand lance",
+    "tags": [
+      "contains-seafood"
+    ],
+    "uncertain_restrictions": [],
+    "unit": "g"
+  }
+]

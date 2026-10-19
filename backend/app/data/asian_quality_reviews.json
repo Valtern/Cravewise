@@ -1,0 +1,1493 @@
+{
+  "decisions": [
+    {
+      "category": "main",
+      "content_hash": "4bb2eb0ff3cfe67e9a94334aa330f483d3823d54b7270c78a2f18986fc879932",
+      "external_id": "maff-en-583",
+      "name": "Butadon (pork bowl)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "snack",
+      "content_hash": "ffcc203756935c0b9dacea90d28a423179643dfe573ee3af2d1c76ca96bb0028",
+      "external_id": "maff-en-571",
+      "name": "Imomochi(potato rice cake)／Imodango(potato dumplings)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "d87b5ee5844b94ab6c17127e1541b7b7adf45b2510cace8cf57a43cf03c1fdad",
+      "external_id": "maff-en-2507",
+      "name": "Kinka mochi",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "8f84d6643481604ea3699589078bf1a5bb4ce3b5f70b19079e87963a27e73550",
+      "external_id": "maff-en-6008",
+      "name": "Azuki Battou (Noodle with Red Beans)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "49a08fd3c486bc70fd52e08a59d4ca7041fc21f35c97ac73a487f9170d948931",
+      "external_id": "maff-en-869",
+      "name": "Hittsumi jiru(Hittsumi soup)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "c567080db8c3b51f9d91e27d30a42b37cd8f041f3cca82afe54dd319b66aab76",
+      "external_id": "maff-en-2602",
+      "name": "Kiritanpo Nabe",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "0124ffcbbfd4843d0db629bb8a18420d7e01f7d76edf9ed82df4973255318141",
+      "external_id": "maff-en-3793",
+      "name": "Asazuke",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "7f3b99afb3d74c70c29182855cc2748281486019689401bf24306b3a32c4f566",
+      "external_id": "maff-en-6140",
+      "name": "Toyama Kabu no Kasu-jiru (Toyama Turnip Soup with Sake Lees)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "57b2736ea837c266faffce46545c3fa9128357571be49cb6ceb51f6d8440e342",
+      "external_id": "maff-en-2789",
+      "name": "Miso Kanpura (Miso Potatoes)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "cab8408292170c095f8e8f14a2149b52ea11663df61685e37ac91506cc7f503f",
+      "external_id": "maff-en-6078",
+      "name": "Shimi-dofu no Tamago-toji (simmered Freeze-dried Tofu with Eggs)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "7456f1a95e64f403de19ac8e1c2bf0bb0f6c1fc3e779e8c78c70b625dff67e1d",
+      "external_id": "maff-en-2880",
+      "name": "Clam Rice",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "54dc43ff59bd2750d003f7761d7f15c9350cd7f0f945f54d240ce89daa21581e",
+      "external_id": "maff-en-5017",
+      "name": "Mitsume no Botamochi (Sweet bean-filled rice cakes)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "403691a61e497a35044b1d26f3ab07088fd64991dbb413074c755f0bf27010b2",
+      "external_id": "maff-en-5144",
+      "name": "Inari-zushi",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "snack",
+      "content_hash": "541b7d0f09970bf5a0a6561529f8c51918df0cc5042ae9d5dd605532ab1d9596",
+      "external_id": "maff-en-7083",
+      "name": "Yakimochi (Grilled rice cake)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "00c9cdc8d45fa07484662b6fe403500ce5203aaa179f9ea2650d76d326c6c247",
+      "external_id": "maff-en-5837",
+      "name": "Gojiru (Soybean Miso Soup with Vegetables in Season)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "01310d243ea000cfbe2ebb023ef16cb710ea716b7a3014be39769251333f9a7c",
+      "external_id": "maff-en-1255",
+      "name": "Okirikomi/Okkirikomi",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "snack",
+      "content_hash": "15575238669eca1c71fbc8943c5d08eef9c7f0ce5d38d4289293c3ec11efeb21",
+      "external_id": "maff-en-5847",
+      "name": "Meshi mochi (Left Over Rice Pan Cake)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "75afae0de3be76544bce57d36a7a120156215d2021448b946cae5367c59e29c3",
+      "external_id": "maff-en-5851",
+      "name": "Gonjuu (Pork Belly Rice Ball)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "ecd502e72a5470a9e49333bfc1fa3c0b06e24f2c4ac8f7a346d1440b223934f2",
+      "external_id": "maff-en-6147",
+      "name": "Sumitsukare (Simmered Daikon Radish with Soy Beans)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "2e7eacd99b4efe6d9948e2e687a8e5468fcc64ac0ca3accf0b7ce195f89f5afb",
+      "external_id": "maff-en-4780",
+      "name": "Noshikomi Udon",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "66bbfc51058f7ad6b4b0278a32c939209bdc29ef6bd3954be2f672a285273980",
+      "external_id": "maff-en-4246",
+      "name": "Tare Katsu Don (Sauced BBQ Pork Bowl)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "snack",
+      "content_hash": "dff6228f6fd2efba40a30c35ca6cd2fb07854715ff3b9316e5c0547c7ecf0dca",
+      "external_id": "maff-en-4809",
+      "name": "Kensan Yaki",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "d50559dd6eaa90d047ee4aea3b4a5f3dae75dae1adaa0a45ca3635bb348a443b",
+      "external_id": "maff-en-6224",
+      "name": "Hiyashi-shiru-Miso-jitate (chilled soup with miso)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "65aba60b649f59ddeff3e7ead645fca4ebaa7c50053e417f3bc24e5f7059d88b",
+      "external_id": "maff-en-6189",
+      "name": "Ika-Satoimo-Nimono (Squid and Satoimo(=Japanese taro) stew)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "7a6f5dfba2f13b9632846e47e8e00aee359234af5103ba694d6a188776c41861",
+      "external_id": "maff-en-2741",
+      "name": "Mettajiru (Pork Miso Soup)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "9dae59b192fe93c62d64180004e692a55b2261050b8a53fbcbb612bd1c7c650e",
+      "external_id": "maff-en-1816",
+      "name": "Amanatto no osekihan",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "91ef8256fd7be4b2fc881b49508e0f64393590baf9d91a7dd45f9af5e3f67c91",
+      "external_id": "maff-en-3868",
+      "name": "Gudakusan Misosiru (Gudakusan Miso Soup)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "36f0873f8d8d016c57c669ce9573e1b13b468426ebd87845856c2dacb7132b35",
+      "external_id": "maff-en-6539",
+      "name": "Tsugi-jiru (Tofu Soup)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "0a5e1bf2b464b43c62f130817a2a9cbaba27270f3eca223fff503a8df5338b83",
+      "external_id": "maff-en-3087",
+      "name": "Mikuriya Soba",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "dd9b9481d4b12bcac441ae71d1f59c58e436ff3bdd7ced34ce1d8273ab255126",
+      "external_id": "maff-en-454",
+      "name": "Kishimen",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "003eaeae614a745e2603869479dedaf9db7d6f896de3e57e5259bfb030166824",
+      "external_id": "maff-en-5749",
+      "name": "Tofu Dengaku",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "snack",
+      "content_hash": "9c277098c807b11fb7d903780dec0dc77b26bd1f328a397117b53068c9fb43e1",
+      "external_id": "maff-en-5762",
+      "name": "Oae Dango",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "7aee2ac11e70aea59466be14b72ee475108b822478aaf60af0e12070236a30ad",
+      "external_id": "maff-en-6734",
+      "name": "Kuri Gohan(=Chestnut rice)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "935d95bc19a21268b840699c36a91262be396152f2db80ce7fbec5ef78c74ac0",
+      "external_id": "maff-en-3664",
+      "name": "Tofumeshi (Tofu and Rice)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "20aaaf6658443b6587ff7e62b6b388e9e09cecfbec5102ad6ccffe554c214147",
+      "external_id": "maff-en-3665",
+      "name": "Kasu-jiru (Soup with a sake lees base)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "c9746003a0e25bd8307c4d0b9556f16c52fecbe9543256708b3da9507c660fb3",
+      "external_id": "maff-en-757",
+      "name": "Naranoppei",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "7f8ce1c77e0260067900cd6a06c2a6f3906971cb06919d05b986c52f61488033",
+      "external_id": "maff-en-2701",
+      "name": "Gomadoufu(Sesame tofu)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "eea061321d600229260b93229c94643420eb164d3fdd7f62c547f94e23a4b3cb",
+      "external_id": "maff-en-5304",
+      "name": "Shirasu Don (Whitebait on top of rice)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "efd3fe2aa3cd9dfd34eb4e5da661ca0135c2999a6147f91af7e440f7e8b9f13e",
+      "external_id": "maff-en-5473",
+      "name": "Mame Gohan (Green Peas Rice)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "815ceeb8e23aa39d8ae3f3a28142ce8b873fda4b1863bac95781aeec3f3f8d67",
+      "external_id": "maff-en-5583",
+      "name": "Jabu (Simmered Meat, Vegetables and Tofu)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "49f2208d76e7c1e70cbe9f429d239ef829a38cac4a8db4d3d835a007b4c4962f",
+      "external_id": "maff-en-6272",
+      "name": "Nija (Stir-fried Vegetables)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "8ea0c745f55d2435bb69d92c404abe33b0dc1dc32b15dd1cb4867d58be0612bf",
+      "external_id": "maff-en-5938",
+      "name": "Ogousan Dango-jiru（Glutinous rice flour dumplings in soup)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "e088c9573f4a5721e643fb1281e4ada42d915ec869da53f0e80e3dafdb2825ad",
+      "external_id": "maff-en-614",
+      "name": "Kenchou",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "breakfast",
+      "content_hash": "7d758e61accaedd3e55c767beb4887b1851cf9fb739b78dbb362cc84743ae254",
+      "external_id": "maff-en-3113",
+      "name": "Chagayu(Tea Porridge)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "041be30dcc66d8b9bbe83852b911ad58de3b9d438b7486de01750383b15ea763",
+      "external_id": "maff-en-1528",
+      "name": "Imotaki",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "d54a914fff8514d357e3e7244f96dde37fed035616a95fb2599dcde39f670bf8",
+      "external_id": "maff-en-3340",
+      "name": "Nigui",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "8efab202d1a17e84ba9eff371aee2965b76e7c5b6248c2c15a85452c401c3cb1",
+      "external_id": "maff-en-3347",
+      "name": "Gameni (chicken stew)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "fcb3d32903ef2e1906dc19294a559ab23d05e0712f8409d416c39a9ca9055c6a",
+      "external_id": "maff-en-5508",
+      "name": "Tori-Meshi (Mixed Rice with Chicken)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "14e7e54363f7a4da13b13b38907fc26f5241aab25b5b3f0409b1fa673adcf6bf",
+      "external_id": "maff-en-3364",
+      "name": "Yudemochi(boiled rice cake)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "0d2826bcca0557cf88b7fbbaadf4611abce4520c2a248430b41558f40923b6f5",
+      "external_id": "maff-en-330",
+      "name": "Dango Jiru (dumpling soup)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "55136b5ae3afc2875a9d442b54ffd2f624a00796b7b69b44f5d9cceb8d299861",
+      "external_id": "maff-en-156",
+      "name": "Satsuma Jiru",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "8cfa3f10f8e3693309416fe0dcde62a3d01718cac01264edef5d7a28ec33f46e",
+      "external_id": "maff-en-6227",
+      "name": "Kuurijishi (Egg Soup with meat and vegetables)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "7e33bcad7eb50bd902205ca98f10e203f38f69e2baaa473086ad3009e8eafaef",
+      "external_id": "maff-en-184",
+      "name": "Soomintashiya",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "1d2a45f553fd12a018f0accdd90ff2d1a6b22892a2d955c6cde5b6ccc5aecbc7",
+      "external_id": "maff-en-4645",
+      "name": "Karaimo Gohan(Sweet Potato Rice)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "2a1a21cc2dd67fbb247c597d0bd2701f2528ff7ed160c36df5653ec4668dd80d",
+      "external_id": "maff-en-5618",
+      "name": "Kure-no-Nikujaga (Kure style Meat and Potato Stew)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "snack",
+      "content_hash": "c2edbc01027e58604eef19da9cc2c5ee25b55324e6da2d251572088328f03fef",
+      "external_id": "maff-en-6861",
+      "name": "Hirayachi (Vegetable Pancake)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "fdd4fb32348dd7694a5b57d4320ab53bfce03fec783b457c45631cdb55715fea",
+      "external_id": "maff-en-7036",
+      "name": "Konjac no Shira-ae",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "2bb65858d787fc66af7431f18ed72ff3afa43db76402e1f507922dbb950a6e75",
+      "external_id": "maff-en-7067",
+      "name": "Nasu to Ingen no Abura Miso (stir-fried eggplants and green beans with miso)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "aa4e73cef0b494da681c3fa0c7c29f8963a904ddc383660341d322c41881f7aa",
+      "external_id": "maff-en-4032",
+      "name": "Iwashi no Dangojiru",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "94a316377765661cf18d1e41a2380bef385245e158c1eb89cfde029f7f91b58c",
+      "external_id": "maff-en-7285",
+      "name": "Kushi-dango",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "b294f421f91db5e8dbaccfce9739f5bc95cbfa5c38451da60194c04a0d0be9e3",
+      "external_id": "maff-en-6611",
+      "name": "Imo-yokan (Sweet Potato Cake)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "snack",
+      "content_hash": "4bbd9cd9930c6d2fa36d9590666296637285aded7a99ed2af12f296f0dd80bea",
+      "external_id": "maff-en-4476",
+      "name": "Ishigaki Dango (Sweet Potato Mochi Ball)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "db10b854dab262fa9f22b3704c250db52fe1000283d41837a1541b1b3a75d496",
+      "external_id": "maff-en-6642",
+      "name": "Fukashi Nasu (steamed eggplant)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "a40266aa484e205028f82f464385a32f02aad5df5fc3b27d42eca624ddd80ade",
+      "external_id": "maff-en-6357",
+      "name": "Surimi-age (Surimi (Fish Paste) Tempura)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "95c788bc697c1c08667c54d12de2a4fc09dcd702a4a8457b042fea775df4c70f",
+      "external_id": "maff-en-7458",
+      "name": "Decchi Yokan",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "7110ba44bbb0368f5fb183f96b87a9610519043da50750a11d96afae522e58a7",
+      "external_id": "maff-en-6591",
+      "name": "Namari-bushi to Shiro-tamanegi no Salad (Bonito and Onion Salad)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "5f0202f954e8fa40f2e92fd3407a3dc574e12efe4fd2ae22f7ad968f4ff4640a",
+      "external_id": "maff-en-5934",
+      "name": "Orido-nasu no Dengaku (Grilled Eggplant with Miso Sauce)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "a04ac78b0ab817e5fc874a192b99fd86be0a6dd14223233474e18330a6be2698",
+      "external_id": "maff-en-3529",
+      "name": "Saba somen (Mackerel somen)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "5d8e15a77a42e0f2fc84fc661745cb2a22d57d62d22e55a763fc294ed2dce82c",
+      "external_id": "maff-en-7414",
+      "name": "Goae / Nasu no Zunda-ae",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "c7ef7b6811620473979d6ce4f933180fdfc91499b8aab6cff4a025a3759f7fd7",
+      "external_id": "maff-en-6249",
+      "name": "Yaki-saba-no-nitsuke (Grilled Mackerel Simmered in Soy-Based Sauce)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "f1244b8b96a0878e163254b8d42981120fc9d45258c328efe7e7d9c570aca054",
+      "external_id": "maff-en-5611",
+      "name": "Kinira-no-Ohitashi (Boiled Yellow Chives in Ponzu Soy Sauce)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "main",
+      "content_hash": "eb777b968d20bfbe9de74823c7fb0113fce4f793323c354c6868fb6ec6e6f046",
+      "external_id": "maff-en-4955",
+      "name": "Takakibi Dango",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "maff"
+    },
+    {
+      "category": "side",
+      "content_hash": "2609f8e807b0007a9eaa370740ba8f0871711ac9fdaa7ccb7ec12f5f64fbb83a",
+      "external_id": "hansik-56767",
+      "name": "Ogokbap",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "5ba2fc4f10117b5aef9d1e5140422731c3846e59ef93a015756a3101b9451b28",
+      "external_id": "hansik-56905",
+      "name": "Ojingeobokkeum",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "beverage",
+      "content_hash": "f8d74c55f8ef98df327037a3ce92889162b47b016d1af25af0ebd20d6f9bc1cd",
+      "external_id": "hansik-56993",
+      "name": "Omijahwachae",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "beverage",
+      "content_hash": "e80b5b5273b86db6d46ce88750ae41a6ef9c65a67579662fc40f7873d1e8550a",
+      "external_id": "hansik-56992",
+      "name": "Sujeonggwa",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "beverage",
+      "content_hash": "dd386f17a4fe270e99fbc365eb870c29607705a1a29005b7f1e9cc3ac8f30212",
+      "external_id": "hansik-56990",
+      "name": "Insamcha",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "36359b54c24772ccbf26ed62bbc4783df7acb8b1c20166bc76ca3a16f5fc5092",
+      "external_id": "hansik-56979",
+      "name": "Baekseolgi",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "a089574323381bda55ef76bc8217e4f78855724fac122b465b049ba21bfa8ed2",
+      "external_id": "hansik-56966",
+      "name": "Haeparinaengchae",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "769a9c511b970a6f4d44562958d531454518206398598f7211864e5ac3c3fb49",
+      "external_id": "hansik-56964",
+      "name": "Dotorimuk",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "2aa78e594f10dfece6e73c3f1426f438b735948249f9e0d4135023f485c930d3",
+      "external_id": "hansik-56950",
+      "name": "Oisobagi",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "f813dcc777f2382add8238e1e21c018cf55e33a0a363317a99ad25d11d8f4706",
+      "external_id": "hansik-56949",
+      "name": "Musaengchae",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "fbb65614e4c0e42532ea3197399ace560b9de3e1633966867e379c99416bdf0b",
+      "external_id": "hansik-56946",
+      "name": "Baekkimchi",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "dab69354ba820dfc806f0ed44b1ae8fba35c7f76aa1a6810ffe1570b1fb1a63d",
+      "external_id": "hansik-56944",
+      "name": "Nabakkimchi",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "766b6d6e51cd0a13b7577a389c99ef53e72616c6b7873090c9e3649d6aecf362",
+      "external_id": "hansik-56942",
+      "name": "Geotjeori",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "590732e471871fa5db053a4b7fc722fc5b232c2cbcb7f1df40f5603697143da0",
+      "external_id": "hansik-56940",
+      "name": "Gyeranmari",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "snack",
+      "content_hash": "abf746f106c9468db153d38700ee312cba32899793073e0c7035c66590e34ad3",
+      "external_id": "hansik-56936",
+      "name": "Pajeon",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "snack",
+      "content_hash": "d9c738a1174e99a07de00b43812f218213c85538a50dceea0649cdef8e958c2e",
+      "external_id": "hansik-56931",
+      "name": "Gamjajeon",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "snack",
+      "content_hash": "a94e1d7e2e3c3761c34ef325f4779bba35bb56bd270b5c04b7429f55f9acd5ce",
+      "external_id": "hansik-56930",
+      "name": "Modumjeon",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "5b153d07f4b9f355ddb1f339a96158a310925a345695fd5d749aa8aab09a1899",
+      "external_id": "hansik-56927",
+      "name": "Hwangtaegui",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "630096eb23838ec216ed1c09488dfa9fd3a8ee6369037ae8fc21939767db4d9c",
+      "external_id": "hansik-56926",
+      "name": "Deodeokgui",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "c9bfc359bbe3d0dd77682186d070d2c31bef801b60c875848dc13c79bb94c563",
+      "external_id": "hansik-56925",
+      "name": "Saeugui",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "cb3898af01be4d2f69050741f4597293330c19a01c2fe23b0d0ad8f7106c51c7",
+      "external_id": "hansik-56923",
+      "name": "Jangeogui",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "14b11e6004180e0bf334705d0ad3786684cb64c529ba930a9c830774be7d10f2",
+      "external_id": "hansik-56922",
+      "name": "Origui",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "af87b2dfb119b67833a096e5ceb009800d0616b2f760efb884ac3e5cdab9845f",
+      "external_id": "hansik-56921",
+      "name": "Sogogipyeonchae",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "04f729241ab6f615ca8d2a92439a96696e14efa94439a434b8f9efdadeb95a88",
+      "external_id": "hansik-56920",
+      "name": "Sogalbigui",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "4107990681b48ed2a3587bf97a8d362f98485826c50ed0c4c6b4938774aac42d",
+      "external_id": "hansik-56918",
+      "name": "Dwaejigalbigui",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "d6ef0ce54ec23682efd6f7605474ab2711ccdcc629bfa1aaf0d48709789a71b6",
+      "external_id": "hansik-56916",
+      "name": "Dakgalbi",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "137d128a96da0ed0f8a5d13a984ad0d65b211e00f6a1b6b806226e64c39a1f3f",
+      "external_id": "hansik-56911",
+      "name": "Tteokgalbi",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "2d21fc2b0ec0a387102d4a9c4307fdb592dbc83fcc0a342151962fe69da3bc4f",
+      "external_id": "hansik-56908",
+      "name": "Godeungeogui",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "a1d17663bd916bba087838abc1a99bc99fa73b379c4822f897311969b66652de",
+      "external_id": "hansik-56906",
+      "name": "Jeyukbokkeum",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "056662b607c49bdf803732bccb61a482fa89bf4515953c1f15b026aadacdc497",
+      "external_id": "hansik-56904",
+      "name": "Nakjibokkeum",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "snack",
+      "content_hash": "ee02c11a0bd6cf5a6d1cb6bb0efdd54f6fd20d6d0271ceeccb850eed18e601d5",
+      "external_id": "hansik-56902",
+      "name": "Gungjungtteokbokki",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "a1dc328888e9e1c5a54fe2f685adaafc69e923379be4c6f5f98ba0574f260fd4",
+      "external_id": "hansik-56901",
+      "name": "Dubujorim",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "542a1f33cac860c35b8aef2322229c832d19a3bad98eeb1a951d8b3b01ad195c",
+      "external_id": "hansik-56900",
+      "name": "Gamjajorim",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "da256ced20c1120ea30a077fa373a21ee3d7771ecbe3f36b174d0c1ff97804c0",
+      "external_id": "hansik-56898",
+      "name": "Eundaegujorim",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "e5acc8284263cc91df82a6f9e61a18cfc4ba13fc8161e6b3f51936d71d9c23f5",
+      "external_id": "hansik-56896",
+      "name": "Galchijorim",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "d36888c54a8400df62677431481566e9f8fe1186a79a13fe64f590e1ee98a5f9",
+      "external_id": "hansik-56891",
+      "name": "Yangjimeoli",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "f9841b93b6ea0e5a71db19d1238979840d153ecb32150cb19f3ff7c4ad0e0191",
+      "external_id": "hansik-56888",
+      "name": "Gyeranjjim",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "34326ea9a5d7206927612edfa9fc56a140b407d358235705a454096a5c4b1a8a",
+      "external_id": "hansik-56885",
+      "name": "Galbijjim",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "f17182cbb97d1a1a7c9f8a207254d976217bc5d5cd4c067a71e54030613f6085",
+      "external_id": "hansik-56878",
+      "name": "Guksujeongol",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "0546eb3038229feba1afe5cd73cc6fd67710c20f96067bfa31dd985f9e610f70",
+      "external_id": "hansik-56874",
+      "name": "Sundubujjigae",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "acbfca1138a2e73db36aceadbc47013a90eb770372a9abef43897fc7fac433e6",
+      "external_id": "hansik-56872",
+      "name": "Budaejjigae",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "7730e56717b689fc3b53b89bd6e0a761aa25469085e86ec8a03768ddab73f4ef",
+      "external_id": "hansik-56868",
+      "name": "Honghaptang",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "49b2718537150b605498a6a51e2db6d4fc4ade0027731b77ef04cec83b1f1750",
+      "external_id": "hansik-56866",
+      "name": "Kkotgetang",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "827fcf3fd6ad2dd799f445890a6dfe1abd563c53b58dbc65e60681244a0baded",
+      "external_id": "hansik-56860",
+      "name": "Spicy Croaker Soup.",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "c0cf07997b1364e336cdfca38ce3434282d097e9ecd15d054f227bdc37c77e28",
+      "external_id": "hansik-56858",
+      "name": "Yukgaejang",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "6912c99d47100064e88b5d0d46b979658a3b5c9a73b02d82fd31842993eb3f85",
+      "external_id": "hansik-56857",
+      "name": "Gamjatang",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "ceb290f5dcebcbf7bc4ddb7b4aee66dcda0843f9f0085439d1835c90fd28090f",
+      "external_id": "hansik-56853",
+      "name": "Ugeojigalbitang",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "1691aeee5386e04e64c937a92c1cc44a43b966e17673615ea5baf49682c00d65",
+      "external_id": "hansik-56852",
+      "name": "Galbitang",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "b028810f6a906d356090a7328e9534e6e079af0c3a91962012ac1f8661a37820",
+      "external_id": "hansik-56849",
+      "name": "Tteokguk",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "side",
+      "content_hash": "c5011b2001277302b1d39947113c3039cf32b39585ac80f42800aeccfdf372e6",
+      "external_id": "hansik-56848",
+      "name": "Oinaengguk",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "435c8a92b085851c38537d058effa033078ceadacb51457110733ebf4ae6dfea",
+      "external_id": "hansik-56847",
+      "name": "Bugeotguk",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "ac2537ed9f3bc1fd0d50edf4dfe2bb17f7d67cdf6ff848a772cd2f94f0c79028",
+      "external_id": "hansik-56846",
+      "name": "Jaecheopguk",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "0ed357a35f8837cef5e22b239e54ed660aae4ecf44f9b776069f02f083e3ba43",
+      "external_id": "hansik-56844",
+      "name": "Miyeokguk",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "d5a84d53a6b626623a64cd6ddea8ea095d3f22b3b74df95cc394dac5735b9244",
+      "external_id": "hansik-56843",
+      "name": "Geundaedoenjangguk",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "260a5af30fb4270e23cba8388ae856384ab16acbe935344a258d9f5ebd83d074",
+      "external_id": "hansik-56834",
+      "name": "Bibim-naengmyeon",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "96adb4b111a704f86272dd756a9c588868c4bc4ce5ee64bf91140cc925a4409e",
+      "external_id": "hansik-56833",
+      "name": "Mulnaengmyeon",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "299dba83e94e8feb65c58d7ae80d56f14d0b6afed7850da226f93a2371290f82",
+      "external_id": "hansik-56831",
+      "name": "Janchiguksu",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "breakfast",
+      "content_hash": "11242991cd92e606658e28c3d026ea5e16b8d31ee46d9e38e7e94e23dd36e7bc",
+      "external_id": "hansik-56827",
+      "name": "Patjuk",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "9c59fe9fb17db94f124605e61f650221530698181ea2fa97af19373506631cf9",
+      "external_id": "hansik-56820",
+      "name": "Ureongdoenjangbibimbap",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "f217d6776bba193b5d3d60fa65126975af4fd99e7f68c5e28bb68d10796bde02",
+      "external_id": "hansik-56818",
+      "name": "Jeyukdeopbap",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "a7032a28b5f8f87428fe9820c0563da8436718a7d07e2bbc5453924e35ef210d",
+      "external_id": "hansik-56805",
+      "name": "Yeongyangdolsotbap",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "1467005b9fced7d244a99da6c33364bdd97d7540e394b2e4fa82a8f3d66eecfc",
+      "external_id": "hansik-56803",
+      "name": "Saessakbibimbap",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "64690205efeb4a4df0ab0459cb233260f2c7ee83861d427f8edd111d707545d2",
+      "external_id": "hansik-56794",
+      "name": "Gondeurenamulbap",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "hansik"
+    },
+    {
+      "category": "main",
+      "content_hash": "46d2778f963525c5629633ebba25f88f6a0f46f5b850c797bc4c91687481405e",
+      "external_id": "howtocook-e2a148eb6cf115e2",
+      "name": "Crayfish",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "9026c71e6c143854bf25463bea887a78a088d31a6d4af67af35614a8a4ccc054",
+      "external_id": "howtocook-4dbabae176214aaa",
+      "name": "Braised Prawns",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "a920195124f559e39685da86d33f6a207fb44a0c68bfdf75ab652e375f96f91c",
+      "external_id": "howtocook-61ffbcb05ceb03ee",
+      "name": "Poached Prawns",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "73f5fd236875b040a6a790dee62bded9052019429054ccd594ef06b9f4409a38",
+      "external_id": "howtocook-a5ad40355b767e44",
+      "name": "Braised Fish",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "c7653d197913a2c89f8134f7080c792ad54c273124573a9f20da54966e63ca0f",
+      "external_id": "howtocook-f8c41af7879a19d5",
+      "name": "Stewed Carp with Chinese Cabbage",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "159ec0dc03f531ce90810ef6735da582d714433bac0da51928f7053f78aece6a",
+      "external_id": "howtocook-4211c36ff61d4f89",
+      "name": "Stewed Bream with Tofu",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "breakfast",
+      "content_hash": "719fec4f898c18a501146f8a93c8b069a30006069f5aae39b5b4d64ea9800550",
+      "external_id": "howtocook-5ab770d281369817",
+      "name": "Longan and Red Date Porridge",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "breakfast",
+      "content_hash": "0e745389e91c2ce181f6baf95efb6be27c905118f4756c84af58e5edbc62eb46",
+      "external_id": "howtocook-61c1012b42f158b1",
+      "name": "Egg-Fried Ciba",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "b02166231067e9d53105c14abcd06eaf654d9b758837dfb892c44c097505d435",
+      "external_id": "howtocook-e53cc385a1a0a9b7",
+      "name": "Sugar-Frosted Taro (Fan Sha Taro)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "bd7c9af4675ec39c77d263015ea20e0c80a4e56584a3594cc767ecc4518b5337",
+      "external_id": "howtocook-43027c68c0009576",
+      "name": "Guilinggao (Tortoise Jelly)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "59b80541c144b260909a7e0db77a4b4a860fc5de3e1400553e3c4c444e34f8c0",
+      "external_id": "howtocook-75dec508093166f9",
+      "name": "Winter Melon Sauna Chicken",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "598d607abf2856ea84f59cf3cf0b2f271bc39d66932fd927d24e5a834cb10e67",
+      "external_id": "howtocook-dc93ff485c88a7a2",
+      "name": "Mouthwatering Chicken",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "df1f477c4ed1d09a9eaa42130ee5c9cf4a68fa9154fc78002ab7d1f05fa9a17b",
+      "external_id": "howtocook-3a892c884d6f39e0",
+      "name": "Cola Chicken Wings",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "b80fcb910d4e95a08dc3e546cc450836eea99c273d246ef7e45914f8064b40be",
+      "external_id": "howtocook-95eb9c00a57faaa5",
+      "name": "Ginger Scallion Tossed Chicken",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "134ce93bba2dd8deb3f8d83d404d7f6e4fc6fcae7479a47b2d67a5ed7be09a63",
+      "external_id": "howtocook-824114aa00bd36da",
+      "name": "Stir-Fried Yellow Beef",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "c07a9da7ef063e7ec0122323a885134aca5476ca92de8dac3ec8ee6ce7d1bf37",
+      "external_id": "howtocook-e4f312a87ba6fab8",
+      "name": "Cantonese Braised Beef Brisket with Daikon Radish",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "f2cf74a32b62fc576315b913294785b330e15d65804c46b71aefb63fb2cbdf2e",
+      "external_id": "howtocook-c57bcc7e9419062d",
+      "name": "Hunan Home-Style Braised Pork",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "a0fcb247fca5ff57438e0efb020ae6ea8f1ec176bbb06cf593f21747136d5dfb",
+      "external_id": "howtocook-18f5ac325209fad4",
+      "name": "Red-Braised Pork Trotters",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "9442558d6bf7364fb6532543cd6b1e2e86b4a1ee200852666755a759ef81a5a1",
+      "external_id": "howtocook-1e8e59b9e7658bad",
+      "name": "Steamed Egg with Minced Pork Patty",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "81ab85241ace87ed67e72da960e82fcd61f575bed0b01e41a9c6750a181abc4a",
+      "external_id": "howtocook-48dd3251882e1522",
+      "name": "Stir-Fried Snow Peas with Chinese Sausage",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "4bebdf344a15ac3e099e45b4692a90bbea145c06c1641a1c13bd588ee150403b",
+      "external_id": "howtocook-aed4362137768ec1",
+      "name": "Scallion Braised Chicken legs",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "d2fed964a005fd069807d0cffc9701052aca403074de805368a79a06a9c1442a",
+      "external_id": "howtocook-c76a2b7f954a8466",
+      "name": "Stir-Fried Minced Pork with Garlic Scapes",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "35d30011c7146902e6d0b264e081e4c8359056d46e7684cdc2f5c189be8d93a2",
+      "external_id": "howtocook-fba50d40b0800bbf",
+      "name": "Ants Climbing a Tree",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "0a77324c768ed3072db6a69d25ee84154ff83b68fce86b75260a3fdf66de04b8",
+      "external_id": "howtocook-292d0a9d95d851f8",
+      "name": "Stir-Fried Pork with Cucumber",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "386aab1fc815f4868a01cb0e868e199edf27ccfa3eaf2992cc3407dadef0a33e",
+      "external_id": "howtocook-f20a63e1bd7e9c71",
+      "name": "Guizhou-Style Sausage with Baby Chinese Cabbage",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "8464ceee5d5e93053afbf61055b2ab3ff820396f5888ff76db134b596f2aac59",
+      "external_id": "howtocook-4c944fb35c21a8aa",
+      "name": "Stewed Chicken Soup with Chinese Yam and Pumpkin",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "54d20e25307b711ecbe6e2fc6144361c10ab05971c3fee997d64856453e0f101",
+      "external_id": "howtocook-1afcd350dd6d285b",
+      "name": "Pork Rib, Chinese Yam, and Corn Soup",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "213a7c9e28728eb9a0c5339717447a6a6a132abaa8c4a6b327e72be1f1358582",
+      "external_id": "howtocook-558559ec84a0c5ab",
+      "name": "Pork Rib and Bitter Melon Soup",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "c4cfb830c18c8a862da981dc2eb599fe2ce6cae41a788a4f47eba196b1d53449",
+      "external_id": "howtocook-38f5fbfaae4052a8",
+      "name": "Corn and Pork Rib Soup",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "de5a62636cd12f041a6bdd23fc52db48144522b46ae07df208f5496335ab1b43",
+      "external_id": "howtocook-46c174a49499dd04",
+      "name": "Laba Congee",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "035c8f031af1bbfb140bcaf4dabbcafbf46afd6649583161ce703c1261ea423e",
+      "external_id": "howtocook-38acd3af9efb50f4",
+      "name": "Silver Ear and Lotus Seed Congee",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "76b7250269c71e5cc31c3f2e4e26c88468a2ba44c48fcbad06eb813f1506c590",
+      "external_id": "howtocook-502a2a1b61c01bed",
+      "name": "Cucumber and Preserved Egg Soup",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "5cf5526840f01ab31b6744fcdd8ecb64d545ec1f8e1718a40aaee55e7f8420dc",
+      "external_id": "howtocook-22a66ee1b18916b6",
+      "name": "Salted Pork Vegetable Rice",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "6f50281a3a562b714fd6d3e717d471919f7e3595a42fdadb34ef62b9be3ae591",
+      "external_id": "howtocook-414dff648871bbab",
+      "name": "Stir-Fried Liangfen",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "e776acd4bc56234e6985a9b02b597cc7abbd60482ba58bd8a0bba97a29044ebe",
+      "external_id": "howtocook-9a222b1883cad0aa",
+      "name": "Stir-Fried Rice Cakes",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "e330af02eee5899b79a518d94a4e60a72bbbe20c94360c987502e627c9f5459a",
+      "external_id": "howtocook-06a218a8627c1797",
+      "name": "Steamed Braised Noodles",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "dessert",
+      "content_hash": "4b0e0a795fb1f3d6a6ae5397d511567fd0763115fde034a729cd0e679e740f5d",
+      "external_id": "howtocook-4de3928e6efae0e0",
+      "name": "Fermented Glutinous Rice with Mini Tangyuan",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "main",
+      "content_hash": "36b3254c525e0a66eb80388d7919e356090561ced9bf6ae8b56a2286283c60b2",
+      "external_id": "howtocook-9835d25396e15856",
+      "name": "Shaanxi Oil-Splashed Noodles",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "d28fa4fd5313a2706d45aba57eedb2a65c7527223a1a87e90237cc67ebf55f19",
+      "external_id": "howtocook-e9b1f03369e37ab3",
+      "name": "Qianlong Cabbage",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "bb9fa5ab29cc04f516b6d9b7e6c9b1555a49ad3bca167c434a072eb282f46029",
+      "external_id": "howtocook-9fa6e69063175a41",
+      "name": "Cold Tossed Youmaicai",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "449b21be12bbba96011d412f48cea9b9c892ebf7960ac4cac8b92a5df143a88d",
+      "external_id": "howtocook-fc120554b9fc57fb",
+      "name": "Cold Asparagus Lettuce Salad",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "bd9957afbbdfc1c2ce5044889ae677eb12aa55897744d6b66db5307751408906",
+      "external_id": "howtocook-8d02690da7199d2d",
+      "name": "Cold Dressed Tofu",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "52bb92c91c7aecf25d3fd8bfb8ef5a42166f861a190a47bdd18b3d41357112f3",
+      "external_id": "howtocook-a4fb0751e1704362",
+      "name": "Cold Dressed Enoki Mushrooms",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "6fce3cf33ab445f22671ced2578a3ad1933b73b6ac3e8949910fffac2e43605b",
+      "external_id": "howtocook-f5e44764c0542396",
+      "name": "Cold Dressed Cucumber",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "fdcd1afff7ee06b2fcdc332ed3bdc016a3a7289f34c2df2b295325c96e288c70",
+      "external_id": "howtocook-a5e465c958471c82",
+      "name": "Stir-Fried Diced Lotus Root (Xiao Chao Ou Ding)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "cad0af66044fb8247452942bb737f4029c10668680bee29fd36b017bc864f858",
+      "external_id": "howtocook-cf8cf91d51ff6fae",
+      "name": "Hand-Torn Cabbage (Shou Si Bao Cai)",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "02fd282b61a71184b65cf64c99ed39f60a261c68cd0d5cbe8c9dafb7c906cf7b",
+      "external_id": "howtocook-11b4b5d7abe0bafa",
+      "name": "Stir-Fried Eggs with Onion",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "96749816482acc711d76d5d965d973b187947e61359e039ccc5725d5b0c3fe70",
+      "external_id": "howtocook-5a5cd50a4aaddb61",
+      "name": "Stir-Fried Cauliflower",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "222e68463a0a2de122f1111b85bab4e837c882ef569243aa3b2541b1020558fa",
+      "external_id": "howtocook-8b9856cd20471044",
+      "name": "Stir-Fried Greens",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "e0e2a903e259d4dae490de010c7001130e25f789a9849c0681ab96db61804d4d",
+      "external_id": "howtocook-26f2457ef559816f",
+      "name": "Century Egg Tofu",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    },
+    {
+      "category": "side",
+      "content_hash": "451ff5ffe06a2d9348b4f71f10f2a368ae31a3e8fa49e1eea6b3ff1672e68658",
+      "external_id": "howtocook-d3e98d659448e21e",
+      "name": "Stir-Fried Green Beans",
+      "reason": "Source-complete Asian preparation; source and ingredient identities reviewed offline; unresolved candidates held separately.",
+      "source": "howtocook"
+    }
+  ],
+  "policy": "recipe-quality-v1"
+}

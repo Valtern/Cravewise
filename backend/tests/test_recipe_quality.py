@@ -107,7 +107,11 @@ def test_complete_catalog_review_promotion_scopes_safety_and_replay(real_engine)
 def test_pinned_review_rejects_changed_source_and_duplicate_free_inventory():
     reviews = reviewed_catalog()
     # Historical manifest is preserved; expansion reviews are additive.
-    assert len(reviews) == 307 + 395
+    asian = json.loads(
+        (Path(__file__).parents[1] / "app/data/asian_quality_reviews.json").read_text("utf-8")
+    )["decisions"]
+    assert len(reviews) == 307 + 395 + len(asian)
+    assert len({(r["source"], r["external_id"]) for r in asian}) == len(asian)
     row = copy.deepcopy(PROFESSIONAL["recipes"][0]["data"])
     row["content_hash"] = "corrupt"
     with pytest.raises(ValueError, match="differs"):

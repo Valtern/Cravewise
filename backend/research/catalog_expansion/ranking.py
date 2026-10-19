@@ -25,7 +25,8 @@ def run() -> dict:
     query_vectors = json.loads(gzip.decompress((PHASE2 / "encodings.json.gz").read_bytes()))[
         "queries"
     ]
-    index_path = ROOT.parent.parent / "app/data/semantic_vectors.json.gz"
+    # Historical diagnostics bind the original index, not later serving additions.
+    index_path = ROOT.parent / "semantic_upgrade/legacy_vectors.json.gz"
     index = json.loads(gzip.decompress(index_path.read_bytes()))["vectors"]
     names = {r["ingredient"]["id"]: r["ingredient"]["normalized_name"] for r in data["ingredients"]}
     rows = {
