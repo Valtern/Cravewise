@@ -17,7 +17,8 @@ development queries have expanded-catalog source examples; scopes remain
 884 all / 442 meals. Six research-boundary tests plus the full 692 backend,
 Ruff, Flutter analysis/176 tests and 92 Android checks passed. One concise
 Word entry was appended; all 57 previous pages are text/pixel identical.
-Commit/push this research and verify the new PR CI/development status.
+Research commit 96c2f05 is pushed; delivery is on PR #34. Seven read-only
+development checks passed. Final-head CI status is recorded on that PR.
 Do not resume the old catalog expansion/model campaign or merge/publish Android.
 
 ## RESUMED: 2026-10-19 (supersedes all historical status below)

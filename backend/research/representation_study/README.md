@@ -61,6 +61,11 @@ Poppler because the normal DOCX renderer had no LibreOffice on this Windows
 runtime. The final document has 58 pages.
 
 No serving, Flutter, index, dependency, schema or deployment configuration changed.
-The Dockerfile copies `app`, not research modules. Final remote CI and development
-status are linked on the research PR; no main merge or Android publication is
-part of this change.
+The Dockerfile copies `app`, not research modules. Final remote CI status is linked
+on [PR #34](https://github.com/Valtern/Cravewise/pull/34). Seven read-only development
+HTTP checks passed: health, 884 browseable / 442 meal counts, semantic ordering,
+final-page four cards, and zero-budget exclusion with and without craving. No
+runtime Docker input changed, so this research requires no serving activation.
+`verification.json` records the local, reproduction, Word-preservation and
+development-smoke evidence. No main merge or Android publication is part of this
+change.

@@ -1,0 +1,53 @@
+{
+  "implementation_commit": "96c2f053e3e8b9ca9e2f79950571d2510d4b6f08",
+  "pull_request": "https://github.com/Valtern/Cravewise/pull/34",
+  "local": {
+    "backend_tests": 692,
+    "backend_seconds": 81.93,
+    "research_boundary_tests": 6,
+    "ruff_lint": "pass",
+    "ruff_format": "pass",
+    "flutter_analysis": "pass",
+    "flutter_tests": 176,
+    "android_release_safety_checks": 92
+  },
+  "reproducibility": {
+    "artifact_count": 6,
+    "all_artifacts_byte_identical": true,
+    "baseline_top10_reproduced_queries": 54,
+    "artifact_sha256": {
+      "data-audit.json": "58d53b84d867084a886427b502b65117eac608ce314c42e593a2286aecdddd87",
+      "development-conditional-rankings.json.gz": "068a8a9917a223ca2e331b5527673cdccff443eda0a8b93614086f17c089aa53",
+      "development-full-rankings.json.gz": "71dd7bcde0063bd67741a80b01f013715a8d4ebbbc49430b0cba94ed37ce50b7",
+      "development-metrics.json": "3e50524311462a03af3f87164d7bd06f49d48516af9a49dae3ce5a9bad70c306",
+      "expanded-examples.json.gz": "f854563b847ff08a29b2d5251c77f00ae348dbef584695f2258b2a0e75a8403b",
+      "selection.json": "aa19b655f3e3fc4ded7d55512be2ddcc490377235d7f628ff8d37810cee71d64"
+    }
+  },
+  "word_history": {
+    "previous_paragraphs": 724,
+    "appended_paragraphs": 6,
+    "all_previous_xml_bytes_preserved": true,
+    "other_zip_members_unchanged": 16,
+    "previous_pages_text_and_pixels_identical": 57,
+    "final_pages": 58,
+    "new_page_visually_reviewed": true,
+    "final_docx_sha256": "13a24b612ca051af27573a9dfb3a09d6f79c01633a7ab37c89d92f7a5a3d8037"
+  },
+  "development": {
+    "url": "https://cravewise-api-development.up.railway.app",
+    "read_only_http_checks": 7,
+    "health": "ok",
+    "browseable_recipes": 884,
+    "meals": 442,
+    "semantic_order_changed": true,
+    "last_page_cards": 4,
+    "zero_budget_without_and_with_craving": 0,
+    "runtime_docker_input_changes": 0,
+    "limitations": "Bounded reachability smoke, not a load test or complete live constraint traversal. Full eligible-set comparisons use frozen offline evidence."
+  },
+  "remote_verification": "Final head CI and development status are recorded on PR34; this file records reproducible local and live-smoke evidence.",
+  "serving_changes": false,
+  "held_out_evaluation_performed": false,
+  "human_relevance_judgments_collected": false
+}
