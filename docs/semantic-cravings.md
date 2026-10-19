@@ -117,3 +117,10 @@ clauses, concatenated ingredient forms and principal-component removal did not
 improve the frozen development comparison. The report documents truncation,
 metadata gaps, multi-attribute failure examples and the unchanged CJK query guard;
 its AI-rated development results are not independent human validation.
+
+The subsequent [structured culinary study](research/structured-retrieval-results.md)
+also retains serving: a patient/role-aware heuristic did not improve useful
+precision, and real source audits exposed incorrect argument carryover across
+separate sauce/protein branches. Research candidate facts remain unvalidated and
+outside the serving Docker inputs. The report distinguishes the prior relevance
+labels, primary AI source audit and bounded Flash supporting extraction.

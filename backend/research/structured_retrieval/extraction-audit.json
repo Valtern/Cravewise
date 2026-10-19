@@ -1,0 +1,480 @@
+{
+  "assessor": "Primary Codex unblinded source audit; AI-generated, not independent human gold",
+  "clear_wrong_patient_links": 11,
+  "flash_support": {
+    "facts": 42,
+    "limits": "Different prompt/vocabulary and self-selected output facts prevent a head-to-head precision/recall claim.",
+    "omissions": [
+      "Pan-seared scallops in the supplied title are reduced to generic cook facts.",
+      "Cold pasta in the supplied title is omitted while serving temperature is called unspecified in method steps."
+    ],
+    "patient_examples": [
+      "Tender bell peppers remain peppers, not fish.",
+      "Sauce simmers separately from turkey.",
+      "Tender apples remain apples, not pork."
+    ],
+    "public_recipes": 8,
+    "verbatim_spans_valid": 42
+  },
+  "limitations": "Single publisher and implementer AI inspection; not a random corpus-wide accuracy estimate. Matching source spans alone do not establish correct relations.",
+  "other_semantic_ambiguities": [
+    "Mix until completely blended does not establish blender/puree processing.",
+    "Oil not smoking is a heat-state description, not a food-smoking technique.",
+    "Baking sheet and grill pan produce spurious technique mentions with unknown patients."
+  ],
+  "reviewed": [
+    {
+      "case": 0,
+      "fact": {
+        "dimension": "method",
+        "evidence": "baked red snapper with zesty tomato sauce",
+        "negated": false,
+        "patient": "fish",
+        "role": "dish",
+        "value": "baked"
+      },
+      "fact_index": 7,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 0,
+      "fact": {
+        "dimension": "method",
+        "evidence": "bake for 25–30 minutes or until fish is white and flakes easily with a fork in the thickest part (to a minimum internal temperature of 145 °F).",
+        "negated": false,
+        "patient": "fish",
+        "role": "ingredient",
+        "value": "baked"
+      },
+      "fact_index": 10,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 0,
+      "fact": {
+        "dimension": "texture",
+        "evidence": "bake for 25–30 minutes or until fish is white and flakes easily with a fork in the thickest part (to a minimum internal temperature of 145 °F).",
+        "negated": false,
+        "patient": "fish",
+        "role": "ingredient",
+        "value": "flaky"
+      },
+      "fact_index": 11,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 0,
+      "fact": {
+        "dimension": "texture",
+        "evidence": "Add bell peppers, and cook gently until they are still firm, but tender, about 3–5 minutes.",
+        "negated": false,
+        "patient": "fish",
+        "role": "ingredient",
+        "value": "tender"
+      },
+      "fact_index": 12,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "Tender refers to bell peppers, not fish.",
+      "source_patient": "bell peppers"
+    },
+    {
+      "case": 0,
+      "fact": {
+        "dimension": "method",
+        "evidence": "Add tomatoes and tomato sauce, and bring to a boil over high heat.",
+        "negated": false,
+        "patient": "sauce",
+        "role": "sauce",
+        "value": "boiled"
+      },
+      "fact_index": 13,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 0,
+      "fact": {
+        "dimension": "method",
+        "evidence": "simmer for 10–15 minutes or until the tomatoes are soft.",
+        "negated": false,
+        "patient": "tomato",
+        "role": "ingredient",
+        "value": "simmered"
+      },
+      "fact_index": 14,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 0,
+      "fact": {
+        "dimension": "texture",
+        "evidence": "simmer for 10–15 minutes or until the tomatoes are soft.",
+        "negated": false,
+        "patient": "tomato",
+        "role": "ingredient",
+        "value": "soft"
+      },
+      "fact_index": 15,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 0,
+      "fact": {
+        "dimension": "method",
+        "evidence": "simmer for an additional 2–3 minutes.",
+        "negated": false,
+        "patient": "tomato",
+        "role": "ingredient",
+        "value": "simmered"
+      },
+      "fact_index": 16,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 1,
+      "fact": {
+        "dimension": "method",
+        "evidence": "bake for 10–15 minutes (to a minimum internal temperature of 165 °F).",
+        "negated": false,
+        "patient": "turkey",
+        "role": "ingredient",
+        "value": "baked"
+      },
+      "fact_index": 7,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 1,
+      "fact": {
+        "dimension": "method",
+        "evidence": "Bring to a boil over high heat, stirring occasionally.",
+        "negated": false,
+        "patient": "turkey",
+        "role": "ingredient",
+        "value": "boiled"
+      },
+      "fact_index": 8,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "Previous step combines broth, cornstarch, carrots, sage and butter in another saucepan.",
+      "source_patient": "sauce mixture"
+    },
+    {
+      "case": 1,
+      "fact": {
+        "dimension": "method",
+        "evidence": "Lower temperature to a simmer.",
+        "negated": false,
+        "patient": "turkey",
+        "role": "ingredient",
+        "value": "simmered"
+      },
+      "fact_index": 9,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "Lowering to simmer continues that saucepan, not turkey baking in the oven.",
+      "source_patient": "sauce mixture"
+    },
+    {
+      "case": 1,
+      "fact": {
+        "dimension": "method",
+        "evidence": "Simmer gently for about 5 minutes, or until the butter is melted, the sauce is thick, and the carrots are warm.",
+        "negated": false,
+        "patient": "turkey",
+        "role": "sauce",
+        "value": "simmered"
+      },
+      "fact_index": 10,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "Simmering thickens sauce and warms carrots, not the turkey.",
+      "source_patient": "sauce mixture"
+    },
+    {
+      "case": 2,
+      "fact": {
+        "dimension": "method",
+        "evidence": "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+        "negated": false,
+        "patient": "water",
+        "role": "ingredient",
+        "value": "boiled"
+      },
+      "fact_index": 8,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 3,
+      "fact": {
+        "dimension": "temperature",
+        "evidence": "cold fusilli pasta with summer vegetables",
+        "negated": false,
+        "patient": "dish",
+        "role": "dish",
+        "value": "cold"
+      },
+      "fact_index": 7,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 3,
+      "fact": {
+        "dimension": "method",
+        "evidence": "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+        "negated": false,
+        "patient": "water",
+        "role": "ingredient",
+        "value": "boiled"
+      },
+      "fact_index": 9,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 3,
+      "fact": {
+        "dimension": "method",
+        "evidence": "Mix until completely blended.",
+        "negated": false,
+        "patient": "oil",
+        "role": "ingredient",
+        "value": "blended"
+      },
+      "fact_index": 11,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 4,
+      "fact": {
+        "dimension": "method",
+        "evidence": "baked pork chops with apple cranberry sauce",
+        "negated": false,
+        "patient": "pork",
+        "role": "dish",
+        "value": "baked"
+      },
+      "fact_index": 5,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 4,
+      "fact": {
+        "dimension": "method",
+        "evidence": "Bring to a boil, and then lower to a gentle simmer.",
+        "negated": false,
+        "patient": "pork",
+        "role": "ingredient",
+        "value": "boiled"
+      },
+      "fact_index": 7,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "Pork was removed to the oven; a separate saucepan contains apples and cranberries.",
+      "source_patient": "apple-cranberry sauce"
+    },
+    {
+      "case": 4,
+      "fact": {
+        "dimension": "method",
+        "evidence": "Bring to a boil, and then lower to a gentle simmer.",
+        "negated": false,
+        "patient": "pork",
+        "role": "ingredient",
+        "value": "simmered"
+      },
+      "fact_index": 8,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "The sauce is lowered to simmer; pork is not in this saucepan.",
+      "source_patient": "apple-cranberry sauce"
+    },
+    {
+      "case": 4,
+      "fact": {
+        "dimension": "method",
+        "evidence": "Simmer for up to 10 minutes, or until the cranberries are plump and the apples are tender.",
+        "negated": false,
+        "patient": "pork",
+        "role": "ingredient",
+        "value": "simmered"
+      },
+      "fact_index": 9,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "Simmering acts on the sauce after pork was removed.",
+      "source_patient": "apple-cranberry sauce"
+    },
+    {
+      "case": 4,
+      "fact": {
+        "dimension": "texture",
+        "evidence": "Simmer for up to 10 minutes, or until the cranberries are plump and the apples are tender.",
+        "negated": false,
+        "patient": "pork",
+        "role": "ingredient",
+        "value": "tender"
+      },
+      "fact_index": 10,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "The clause explicitly says the apples are tender.",
+      "source_patient": "apples"
+    },
+    {
+      "case": 5,
+      "fact": {
+        "dimension": "method",
+        "evidence": "Bring to a boil over high heat.",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "ingredient",
+        "value": "boiled"
+      },
+      "fact_index": 5,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "Vegetables were removed; broth is brought to a boil.",
+      "source_patient": "chicken broth"
+    },
+    {
+      "case": 5,
+      "fact": {
+        "dimension": "method",
+        "evidence": "Simmer for about 10 minutes, until kasha is cooked and liquid is absorbed.",
+        "negated": false,
+        "patient": "vegetable",
+        "role": "ingredient",
+        "value": "simmered"
+      },
+      "fact_index": 6,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "Kasha is simmered after it is added; vegetables are still set aside.",
+      "source_patient": "kasha"
+    },
+    {
+      "case": 6,
+      "fact": {
+        "dimension": "method",
+        "evidence": "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+        "negated": false,
+        "patient": "water",
+        "role": "ingredient",
+        "value": "boiled"
+      },
+      "fact_index": 9,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 6,
+      "fact": {
+        "dimension": "method",
+        "evidence": "When the water boils, reduce heat to simmer until you’re ready to cook the pasta (step 5).",
+        "negated": false,
+        "patient": "water",
+        "role": "ingredient",
+        "value": "boiled"
+      },
+      "fact_index": 10,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 6,
+      "fact": {
+        "dimension": "method",
+        "evidence": "When the water boils, reduce heat to simmer until you’re ready to cook the pasta (step 5).",
+        "negated": false,
+        "patient": "pasta",
+        "role": "ingredient",
+        "value": "simmered"
+      },
+      "fact_index": 11,
+      "patient_audit": "clear_wrong_patient",
+      "rationale": "Water is held at simmer until pasta is added later, not pasta simmering now.",
+      "source_patient": "water"
+    },
+    {
+      "case": 6,
+      "fact": {
+        "dimension": "method",
+        "evidence": "After turning the scallops to the second side, drop the pasta into the boiling water.",
+        "negated": false,
+        "patient": "water",
+        "role": "ingredient",
+        "value": "boiled"
+      },
+      "fact_index": 16,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 7,
+      "fact": {
+        "dimension": "method",
+        "evidence": "tofu stir-fry with spicy sauce",
+        "negated": false,
+        "patient": "tofu",
+        "role": "dish",
+        "value": "stir-fried"
+      },
+      "fact_index": 11,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 7,
+      "fact": {
+        "dimension": "flavor",
+        "evidence": "tofu stir-fry with spicy sauce",
+        "negated": false,
+        "patient": "sauce",
+        "role": "dish",
+        "value": "spicy"
+      },
+      "fact_index": 12,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    },
+    {
+      "case": 7,
+      "fact": {
+        "dimension": "method",
+        "evidence": "In a large wok or large nonstick pan, heat 1 teaspoon of canola oil until very hot, but not smoking.",
+        "negated": true,
+        "patient": "oil",
+        "role": "ingredient",
+        "value": "smoked"
+      },
+      "fact_index": 14,
+      "patient_audit": "no_clear_patient_error_found",
+      "rationale": "No clear wrong-patient error identified; this does not certify all predicate/role semantics.",
+      "source_patient": null
+    }
+  ],
+  "reviewed_links": 30,
+  "scope": "All 30 score-eligible method/sensory facts with a named patient; inventory, cuisine, dish labels, time and abstained/non-final roles excluded",
+  "selection": "Eight NHLBI recipes ordered by sha256(public title); no relevance scores or queries used for sampling"
+}
