@@ -117,7 +117,7 @@ def validate_pair(pair, source):
             if not isinstance(condition["claim"], str) or not condition["claim"].strip():
                 raise ValueError("Missing claim")
             quote = condition["quote"]
-            if not isinstance(quote, str) or len(quote) < 4 or quote not in source["evidence"]:
+            if not isinstance(quote, str) or len(quote) < 3 or quote not in source["evidence"]:
                 raise ValueError("Unsupported source quote")
         if len({(c["claim"], c["quote"]) for c in conditions}) != len(conditions):
             raise ValueError("Duplicate condition")

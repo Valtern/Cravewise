@@ -153,3 +153,11 @@ def test_cutoffs_are_inclusive_and_mrr_is_not_truncated_at_ten():
     assert [result[f"recall@{k}"] for k in [1, 5, 10]] == [0.25, 0.5, 0.75]
     assert result["mrr"] == pytest.approx((1 + 1 / 5 + 1 / 10 + 1 / 11) / 4)
     assert result["rank_counts"]["11-20"] == 1
+
+
+def test_three_letter_ingredients_are_valid_exact_source_quotes():
+    row, recipe = pair(), source()
+    recipe["evidence"] += " Use an egg."
+    row["complex"]["text"] += ", with egg in the mix"
+    row["complex"]["conditions"].append({"claim": "egg in the mix", "quote": "egg"})
+    validate_pair(row, recipe)

@@ -114,3 +114,12 @@ six-recipe source audit finds all twelve descriptions grounded, with some
 remaining recipe-specification style. Use this version for both complete
 development and final generation, in bounded six-recipe batches. No retrieval
 results inform that revision, and no sampled recipe is removed or replaced.
+
+Development validation initially rejected exact three-letter ingredient quotes
+such as `egg` and `oil` because the caller imposed an arbitrary four-character
+minimum. A failing regression test demonstrated the defect; the minimum is now
+three. Revalidate the original complete responses unchanged rather than generate
+new queries. This is an instrumentation correction, not a source-fidelity failure
+or outcome-based data selection. Some technical wording and redundant conditions
+remain; retain and audit those limitations rather than imply all generated
+descriptions represent real user demand.
