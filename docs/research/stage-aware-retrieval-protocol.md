@@ -87,3 +87,44 @@ and relevant client/API validation. Record source-grounded successes/failures,
 reproduction commands, costs and the deployment decision in repository docs.
 Append the milestone to the existing external Word log, preserving its history.
 Commit/push to `experimental`, update the open PR and leave merging to the user.
+
+## Development adaptation after the first A100 run
+
+The initial 0.6B reranker completed 61 development/acceptance requests. Manual
+top-result inspection found improvements for steamed fish and pork/fruit, but
+the disclosed pineapple-pizza request still ranked pineapple chicken above pizza.
+Most natural cravings also have no four-clause surface list, so punctuation
+grouping scarcely changes their scores. These inspected cases are development
+exposure, not independent test evidence; no held-out queries were opened.
+
+Next test a learned, source-span-validated query plan: explicit dish/main-food
+identity, required properties attached to that food/component, and comparative
+soft preferences preserved verbatim. Use a local Qwen3-4B-Instruct-2507 on the
+requested A100 for parsing, not recipe generation. It sees only the query.
+Invalid or ungrounded plans fall back to the full request. Preserve full-query
+MiniLM candidate retrieval, add a bounded original-query lexical title channel
+if a named dish is absent from the dense head, and test condition-aware learned
+reranking with dish identity retained. Compare against both MiniLM and the first
+monolithic learned reranker. No custom vocabulary/lookup for benchmark IDs.
+Record plans, candidate recall, failures and operating costs. Freeze the adapted
+configuration before any held-out confirmation; do not attribute gains to
+decomposition without its same-model ablation.
+
+The three-request planning pilot retained sensory/topping adjectives in the
+identity phrase, leaving the pineapple-pizza mistake unresolved. Add a separate
+literal main-food/dish-head span, retaining the full identity alongside it.
+Validate comparative/negation operators are not stripped from quoted clauses.
+This is a generic parse-schema correction after disclosed acceptance exposure,
+not a cuisine/recipe keyword override. A larger instruction model may also be
+tested as a direct source verifier if the small reranker ignores explicit dish
+checks; use the same model for the monolithic/decomposed ablation.
+
+The adapted small-scorer development run fixes pizza identity in the disclosed
+case but introduces a meatloaf-first regression for crispy glazed meat. Test a
+source-aware four-class verifier using the already provisioned 4B instruction
+model, comparing full craving alone versus the same craving plus quoted plan.
+Both see the same top 20 from the small full-query reranker over the bounded
+original-query dense/sparse union. Class order: complete, useful partial, weak
+topical, incompatible. Rank by expected compatibility grade. This directly
+checks complete requests in context instead of assuming isolated condition
+scores establish joint satisfaction. No extra model sweep or training.
