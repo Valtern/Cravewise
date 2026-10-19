@@ -123,3 +123,11 @@ new queries. This is an instrumentation correction, not a source-fidelity failur
 or outcome-based data selection. Some technical wording and redundant conditions
 remain; retain and audit those limitations rather than imply all generated
 descriptions represent real user demand.
+
+One complete development observation copied a wrapped source sentence with its
+newlines collapsed. The mechanical repair restores **only whitespace** from the
+unique exact source-word match, records original and restored quotes, and leaves
+the craving untouched. A regression test rejects word substitutions. No failed
+retrieval result has been used to repair or select a query. Provider generation
+is stochastic; frozen accepted responses are authoritative for exact benchmark
+reproduction, while model IDs and prompts permit new sampled generations.

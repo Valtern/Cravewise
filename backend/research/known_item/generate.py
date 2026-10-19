@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -102,6 +103,33 @@ def parse_response(observation):
     return parsed["pairs"]
 
 
+def repair_quotes(pair, source):
+    """Restore only exact source whitespace; never change words or craving text."""
+    changes = []
+    for kind in ["vague", "complex"]:
+        for condition in pair[kind]["conditions"]:
+            quote = condition["quote"]
+            if quote in source["evidence"]:
+                continue
+            pattern = r"\s+".join(re.escape(word) for word in quote.split())
+            matches = (
+                {m.group() for m in re.finditer(pattern, source["evidence"])} if pattern else set()
+            )
+            if len(matches) == 1:
+                exact = matches.pop()
+                condition["quote"] = exact
+                changes.append(
+                    {
+                        "recipe_id": pair["recipe_id"],
+                        "kind": kind,
+                        "original": quote,
+                        "exact_source": exact,
+                        "reason": "whitespace-only quote restoration; query unchanged",
+                    }
+                )
+    return changes
+
+
 def run(directory, start, count):
     for source in sorted(directory.glob("cases-*.json"))[start : start + count]:
         output = source.with_name(source.name.replace("cases-", "response-"))
@@ -136,7 +164,9 @@ def run(directory, start, count):
         cases = {r["recipe_id"]: r for r in read(source)}
         if len(pairs) != len(cases) or {p["recipe_id"] for p in pairs} != set(cases):
             raise ValueError("Incomplete generation")
+        repairs = []
         for pair in pairs:
+            repairs.extend(repair_quotes(pair, cases[pair["recipe_id"]]))
             validate_pair(pair, cases[pair["recipe_id"]])
         record = {
             "pairs": pairs,
@@ -145,6 +175,7 @@ def run(directory, start, count):
             "status": observation["status"],
             "conversation_id": observation.get("conversation_id"),
             "usage": observation.get("usage"),
+            "quote_repairs": repairs,
             "seconds": time.perf_counter() - started,
         }
         write(output.with_name(output.stem + "-validated.json"), record)

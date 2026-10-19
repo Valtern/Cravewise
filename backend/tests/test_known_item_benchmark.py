@@ -4,6 +4,7 @@ import pytest
 
 from research.known_item.dataset import choose, validate_pair
 from research.known_item.evaluate import evaluate, summarize
+from research.known_item.generate import repair_quotes
 
 
 def pair():
@@ -161,3 +162,18 @@ def test_three_letter_ingredients_are_valid_exact_source_quotes():
     row["complex"]["text"] += ", with egg in the mix"
     row["complex"]["conditions"].append({"claim": "egg in the mix", "quote": "egg"})
     validate_pair(row, recipe)
+
+
+def test_whitespace_only_quote_repair_preserves_queries_and_logs_original():
+    row, recipe = pair(), source()
+    recipe["evidence"] = recipe["evidence"].replace("Simmer until tender", "Simmer\n  until tender")
+    original = row["complex"]["text"]
+    changes = repair_quotes(row, recipe)
+    assert row["complex"]["text"] == original
+    assert changes[0]["original"] == "Simmer until tender"
+    assert row["complex"]["conditions"][-1]["quote"] == "Simmer\n  until tender"
+    validate_pair(row, recipe)
+    row["complex"]["conditions"][-1]["quote"] = "fry until crispy"
+    assert repair_quotes(row, recipe) == []
+    with pytest.raises(ValueError, match="quote"):
+        validate_pair(row, recipe)
