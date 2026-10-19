@@ -1,5 +1,26 @@
 # Active checkpoint: bounded Asian catalog and semantic intelligence
 
+## Latest: 2026-10-19 recipe representation study
+
+This supersedes the PR-state and pending-work notes below. PR #33 was already
+merged before the new request. Development stays on existing `experimental`.
+The new, bounded three-candidate MiniLM study rejects promotion: baseline
+nDCG@5/useful P@5 0.5506/0.2431; compact 0.5418/0.2167; source forms
+0.5337/0.2056; all-but-top 0.4998/0.1986. Evidence reuses 1,421 previously
+blinded AI labels, not human ratings; all comparisons are development-only.
+Held-out evaluation remains unused. Serving/indexes/Phase 1/pagination unchanged.
+
+Full protocol, quantitative findings and next direction:
+`docs/research/representation-study-{protocol,results}.md` and
+`backend/research/representation_study/README.md`. All 24 first-English
+development queries have expanded-catalog source examples; scopes remain
+884 all / 442 meals. Six research-boundary tests plus the full 692 backend,
+Ruff, Flutter analysis/176 tests and 92 Android checks passed. One concise
+Word entry was appended; all 57 previous pages are text/pixel identical.
+Research commit 96c2f05 is pushed; delivery is on PR #34. Seven read-only
+development checks passed. Final-head CI status is recorded on that PR.
+Do not resume the old catalog expansion/model campaign or merge/publish Android.
+
 ## RESUMED: 2026-10-19 (supersedes all historical status below)
 
 - Use existing experimental only; PR #33 already exists and stays unmerged.

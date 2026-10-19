@@ -1,0 +1,57 @@
+{
+  "compact_truncated": 38,
+  "culinary_mentions": 5299,
+  "culinary_mentions_after_window": 1075,
+  "explicit_cuisine": 186,
+  "feature_pearson": {
+    "cuisine__native_title": 1.0,
+    "ingredient_count__culinary_mentions": 0.466456,
+    "tokens__culinary_mentions_after_window": 0.781969,
+    "tokens__ingredient_count": 0.573409,
+    "tokens__numeric_tokens": 0.811138
+  },
+  "input_sha256": {
+    "development_judgments": "59d049acc213cb6bc82cec19434e66261baf1687c24883d8ae8ed10990a6eda8",
+    "development_queries": "024480d37773a2351a7ec0007b83d8bf3022c2d5158abf8920d9ba1364fd75ff",
+    "examples": "9b573a221c53d5865f729b482649526bb9e9d03df6660c62340d8ddc998a513e",
+    "expanded_snapshot": "a452ac792ce55a991eebe1eacaa26a3bdc6a9623b6f46bb5aca5c9f4a7936b8c",
+    "expanded_vectors": "6e31dac211e5fb6885207fb9ee083ecd81ace9bdebd85f6674f1eb70a558efad",
+    "legacy": "5d9dd42972306c4a2ab7a4b1f786f8bed1942879c5c5795724495cc9e89115be",
+    "metrics": "f9852b7f2152172cdf2cdb1e6c752d2b959ea9aac4ea37f3333b88c4c50fd66e",
+    "model": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+    "protocol": "76ee80c6e2b96878498171ea0d2900b06c0d688fe81921045bd46092346623d0",
+    "query_manifest": "3d8c027b0e2cd06bce34c47f7206a84e8035a3a1109d2765bec8f1e7d322b736",
+    "representations": "25a04c127c1864d55e0cb9bc56c34dfdb4715ea71791bf462f5a65adebc4524a",
+    "runtime": {
+      "numpy": "2.4.6",
+      "onnxruntime": "1.23.2",
+      "python": "3.11.2 (tags/v3.11.2:878ead1, Feb  7 2023, 16:38:35) [MSC v.1934 64 bit (AMD64)]",
+      "tokenizers": "0.22.2"
+    },
+    "start_snapshot": "7874257e7e410552f4cfd1a67c73259d795d9f400952ba08b9b6fde0830658ab",
+    "start_vectors": "700843dd31af60ad78092d5815bc598fe08d7ed8fc15094174c8055a0ef2adde",
+    "study": "67c723b0f51ca4e27d487f9faf523e31c1a096d45f47fc0c30f1da01b00a69f2",
+    "tokenizer": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+  },
+  "known_prep_minutes": 232,
+  "limitations": "Mention loss measures verbatim vocabulary positions, not human relevance. Counts include four unbrowseable records; rankings always use eligible IDs only.",
+  "native_title": 186,
+  "recipes": 888,
+  "recipes_with_culinary_mentions_lost": 248,
+  "source_forms_truncated": 162,
+  "sources": {
+    "basedcooking": 181,
+    "hansik": 63,
+    "howtocook": 51,
+    "maff": 72,
+    "nhlbi": 108,
+    "usda": 139,
+    "wikibooks": 274
+  },
+  "token_quantiles": [
+    198.5,
+    379.0,
+    449.65
+  ],
+  "truncated_at_256": 299
+}

@@ -108,3 +108,12 @@ No public release is published before an authorized main merge.
 - [Android adaptive icon design](https://developer.android.com/develop/ui/compose/system/icon_design_adaptive)
 - [Reproducible protocol](research/phase2-protocol.md), [results](research/phase2-results.md)
   and [offline package](../backend/research/phase2/README.md)
+
+## Current representation research
+
+The [19 October representation study](research/representation-study-results.md)
+retains the current MiniLM evidence representation and index. Compact culinary
+clauses, concatenated ingredient forms and principal-component removal did not
+improve the frozen development comparison. The report documents truncation,
+metadata gaps, multi-attribute failure examples and the unchanged CJK query guard;
+its AI-rated development results are not independent human validation.
