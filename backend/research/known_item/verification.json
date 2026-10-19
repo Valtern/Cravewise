@@ -1,0 +1,29 @@
+{
+  "backend_tests": 1173,
+  "backend_seconds": 150.73,
+  "backend_warnings": [
+    "Existing Starlette TestClient/httpx deprecation"
+  ],
+  "flutter_tests": 176,
+  "flutter_analysis": "No issues",
+  "ruff_check": "pass",
+  "ruff_format_check_files": 204,
+  "android_release_safety_checks": 92,
+  "new_recorded_a100_policy_order_replays": 240,
+  "actual_api_phase1_baseline_orders_reproduced": 240,
+  "phase1_pool_size": 884,
+  "metric_objects_reproduced": 3,
+  "metric_absolute_tolerance": 1e-12,
+  "order_id_structure_comparison": "exact",
+  "frozen_source_hashes_verified": 18,
+  "full_suite_exit_code": 0,
+  "production_baseline_verifier_exit_code": 0,
+  "command": "python -m research.known_item.verify --baseline",
+  "artifact_hashes": "See artifact-manifest.json; final package checked again after documentation evidence is added",
+  "scope": "Research benchmark only; no runtime, data, dependency, UI or default configuration change",
+  "review": {
+    "correctness_readability_architecture_security_performance": "Reviewed; research-only sources and public artifacts, no serving/dependency changes",
+    "behavioral_test_mutation": "Inclusive rank cutoff <= changed to <; targeted test failed, exact frozen source bytes restored",
+    "word_append": "One new page; 60 old pages identical in extracted text and 96dpi pixels"
+  }
+}

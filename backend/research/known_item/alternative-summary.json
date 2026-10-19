@@ -1,0 +1,306 @@
+{
+  "by_query": [
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "Overnight Oats",
+          "reason": "Only oats match; golden syrup, butter-baking, browning and rectangular bars are absent.",
+          "recipe_id": 522
+        },
+        "gpu_top1": {
+          "grade": 3,
+          "name": "Flapjacks (Traditional Scottish Recipe)",
+          "reason": "Golden syrup/oat/butter mixture is baked golden brown and cut into rectangles.",
+          "recipe_id": 146
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Flapjacks (Traditional Scottish Recipe)",
+          "reason": "Golden syrup/oat/butter mixture is baked golden brown and cut into rectangles.",
+          "recipe_id": 146
+        }
+      },
+      "query": "Could I get a snack with porridge oats and golden syrup right now, especially one baked with butter until evenly golden brown and cut into rectangles?",
+      "query_id": "r146-complex"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "Overnight Oats",
+          "reason": "Oats are present but golden syrup is absent from this refrigerated breakfast mixture.",
+          "recipe_id": 522
+        },
+        "gpu_top1": {
+          "grade": 3,
+          "name": "Flapjacks (Traditional Scottish Recipe)",
+          "reason": "A baked snack contains actual porridge oats and golden syrup.",
+          "recipe_id": 146
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Flapjacks (Traditional Scottish Recipe)",
+          "reason": "A baked snack contains actual porridge oats and golden syrup.",
+          "recipe_id": 146
+        }
+      },
+      "query": "Could I get a snack with porridge oats and golden syrup right now?",
+      "query_id": "r146-vague"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "sweet-and-sour chicken",
+          "reason": "Chicken is simmered in a sauce; the source does not deep-fry it.",
+          "recipe_id": 596
+        },
+        "gpu_top1": {
+          "grade": 3,
+          "name": "Rosemary Balsamic Chicken Wings",
+          "reason": "Chicken is deep-fried in hot oil; marinade and cornmeal do not conflict with the broad request.",
+          "recipe_id": 361
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Honey BBQ Hot Wings",
+          "reason": "Deep-fried chicken wingettes satisfy this broad request despite additional sauce.",
+          "recipe_id": 271
+        }
+      },
+      "query": "I am really craving some deep fried chicken right now.",
+      "query_id": "r271-vague"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "Cucumber and Tomato Salad",
+          "reason": "Cucumber/tomato salad fits broadly; black olives and feta are missing, and vegetables are cubed.",
+          "recipe_id": 134
+        },
+        "gpu_top1": {
+          "grade": 3,
+          "name": "Greek Salad",
+          "reason": "Sliced cucumber/tomato, black olives and crumbled feta are all actual ingredients.",
+          "recipe_id": 474
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Greek Salad",
+          "reason": "Sliced cucumber/tomato, black olives and crumbled feta are all actual ingredients.",
+          "recipe_id": 474
+        }
+      },
+      "query": "I really want to eat a salad with sliced cucumber today, with sliced tomatoes, black olives, and crumbled feta cheese.",
+      "query_id": "r474-complex"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "Chocolate Chip Pancakes II",
+          "reason": "Pancakes fit broadly, but source lacks raisins, chopped bite-sized pieces and sprinkled sugar, and griddle is brushed with oil.",
+          "recipe_id": 174
+        },
+        "gpu_top1": {
+          "grade": 3,
+          "name": "Kaiserschmarrn",
+          "reason": "Butter cooking, lightly browned pieces, sprinkled sugar and optional raisins satisfy this selected variant.",
+          "recipe_id": 491
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Kaiserschmarrn",
+          "reason": "Butter cooking, lightly browned pieces, sprinkled sugar and optional raisins satisfy this selected variant.",
+          "recipe_id": 491
+        }
+      },
+      "query": "I'm in the mood for bite-sized pancake pieces sprinkled with sugar tonight, cooked in melted butter until lightly browned and topped with raisins.",
+      "query_id": "r491-complex"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "Chocolate Chip Pancakes II",
+          "reason": "Whole chocolate-chip pancakes do not establish bite-sized pieces with sugar sprinkled on top.",
+          "recipe_id": 174
+        },
+        "gpu_top1": {
+          "grade": 1,
+          "name": "Kabalagala (Ugandan Pancakes)",
+          "reason": "Pancake snacks contain sugar in the batter; the source does not cut bite-sized pieces or sprinkle sugar on top.",
+          "recipe_id": 216
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Kaiserschmarrn",
+          "reason": "Batter cooked on both sides then cut into bite-sized pieces and sugared fits; pancake is an ordinary food-form inference.",
+          "recipe_id": 491
+        }
+      },
+      "query": "I'm in the mood for bite-sized pancake pieces sprinkled with sugar tonight.",
+      "query_id": "r491-vague"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "Easy Beef Supper",
+          "reason": "Ground beef fits, but the method simmers on the stovetop and lacks the requested seasonings and top coating.",
+          "recipe_id": 389
+        },
+        "gpu_top1": {
+          "grade": 0,
+          "name": "Red Sauce (Ragu all'Italiana)",
+          "reason": "Chunked chuck roast simmered in a pot contradicts ground beef baked in an oven with the specified seasonings and top coating.",
+          "recipe_id": 548
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Meatloaf",
+          "reason": "Ground beef is baked, seasoned with garlic salt/onion powder and coated with a thick light-red sauce.",
+          "recipe_id": 508
+        }
+      },
+      "query": "Tonight I am in the mood for some ground beef cooked in the oven, seasoned with garlic salt and onion powder and coated on top with a thick, light red sauce.",
+      "query_id": "r508-complex"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "Bean Soup",
+          "reason": "Hot thick bean soup fits broadly, but the actual beans are great northern and corn/sweet potatoes are absent.",
+          "recipe_id": 713
+        },
+        "gpu_top1": {
+          "grade": 2,
+          "name": "Sweet Potato and Black Bean Stew",
+          "reason": "Hot stew has black beans and tender sweet potatoes; corn is absent and thick-soup form is uncertain.",
+          "recipe_id": 730
+        },
+        "origin": {
+          "grade": 2,
+          "name": "Smokin' Powerhouse Chili",
+          "reason": "Hot thick chili contains beans, corn and tender sweet potato; calling this chili a soup is a food-form inference rather than an explicit source fact.",
+          "recipe_id": 744
+        }
+      },
+      "query": "I am craving a hot and thick soup tonight filled with black beans, corn, and tender sweet potatoes.",
+      "query_id": "r744-complex"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 3,
+          "name": "Ogokbap",
+          "reason": "Glutinous rice and black beans actually cook together; extra grains are not excluded.",
+          "recipe_id": 875
+        },
+        "gpu_top1": {
+          "grade": 1,
+          "name": "Steamed Sweet Rice",
+          "reason": "Glutinous rice is supported, but black beans are not included.",
+          "recipe_id": 150
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Ogokbap",
+          "reason": "Glutinous rice and black beans actually cook together; extra grains are not excluded.",
+          "recipe_id": 875
+        }
+      },
+      "query": "I really want to eat glutinous rice with black beans for dinner.",
+      "query_id": "r875-vague"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "Chicken Stir-Fry with Rice",
+          "reason": "Chicken/vegetable stir-fry fits broadly, but rice cakes and red chili paste are missing; thigh cut is unspecified.",
+          "recipe_id": 387
+        },
+        "gpu_top1": {
+          "grade": 3,
+          "name": "Dakgalbi",
+          "reason": "Thighs, vegetables, cylinder rice cakes and red chili paste match the source stir-fry.",
+          "recipe_id": 900
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Dakgalbi",
+          "reason": "Thighs, vegetables, cylinder rice cakes and red chili paste match the source stir-fry.",
+          "recipe_id": 900
+        }
+      },
+      "query": "I am really craving a stir-fry with chicken thighs and vegetables for dinner, cooked with cylinder rice cake sticks and seasoned in red chili pepper paste.",
+      "query_id": "r900-complex"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "sweet-and-sour chicken",
+          "reason": "The chicken simmers in sauce and is not served cold with red chili oil.",
+          "recipe_id": 596
+        },
+        "gpu_top1": {
+          "grade": 3,
+          "name": "Mouthwatering Chicken",
+          "reason": "Chicken is cooled in ice water and plated with cooled red chili oil.",
+          "recipe_id": 949
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Mouthwatering Chicken",
+          "reason": "Chicken is cooled in ice water and plated with cooled red chili oil.",
+          "recipe_id": 949
+        }
+      },
+      "query": "I am really craving cold chicken topped with red chili oil.",
+      "query_id": "r949-vague"
+    },
+    {
+      "assessments": {
+        "baseline_top1": {
+          "grade": 1,
+          "name": "Ginger Scallion Tossed Chicken",
+          "reason": "Chicken and scallions fit, but steaming does not satisfy seared chicken with a browned crust.",
+          "recipe_id": 951
+        },
+        "gpu_top1": {
+          "grade": 2,
+          "name": "Pan-Seared Chicken Breast",
+          "reason": "Seared browned chicken is supported, but the source lacks scallions.",
+          "recipe_id": 289
+        },
+        "origin": {
+          "grade": 3,
+          "name": "Scallion Braised Chicken legs",
+          "reason": "Actual chicken cubes sear a browned crust and scallions supply fragrance.",
+          "recipe_id": 958
+        }
+      },
+      "query": "Tonight I'd love seared chicken with a browned crust and fragrant scallions.",
+      "query_id": "r958-vague"
+    }
+  ],
+  "diagnostic_only": true,
+  "queries": 12,
+  "summary": {
+    "baseline_top1": {
+      "complete_top1": 1,
+      "non_origin_complete": 0,
+      "useful_top1": 1
+    },
+    "gpu_top1": {
+      "complete_top1": 7,
+      "non_origin_complete": 1,
+      "useful_top1": 9
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "audits": [
+    {
+      "evidence": [
+        "bite-sized pieces",
+        "Sprinkle some sugar on top"
+      ],
+      "fidelity": "ordinary_inference",
+      "note": "Pancake is a reasonable food-form inference from egg/flour/milk batter pan-cooked on both sides, then oven-finished; the title is hidden. Sugar, bite-sized pieces, butter, browning and optional raisins are explicit.",
+      "query_id": "r491-vague",
+      "realism": "yes",
+      "recipe_id": 491
+    },
+    {
+      "evidence": [
+        "bite-sized pieces",
+        "Sprinkle some sugar on top",
+        "Melt the butter in a flat pan",
+        "until lightly browned",
+        "add raisins here"
+      ],
+      "fidelity": "ordinary_inference",
+      "note": "Pancake is a reasonable food-form inference from egg/flour/milk batter pan-cooked on both sides, then oven-finished; the title is hidden. Sugar, bite-sized pieces, butter, browning and optional raisins are explicit.",
+      "query_id": "r491-complex",
+      "realism": "yes",
+      "recipe_id": 491
+    },
+    {
+      "evidence": [
+        "Serve hot.",
+        "tortilla chips"
+      ],
+      "fidelity": "supported",
+      "note": "Serve hot is explicit; the finished chili is topped with tortilla chips. Black/pinto beans and hot sauce are actual ingredients.",
+      "query_id": "r728-vague",
+      "realism": "yes",
+      "recipe_id": 728
+    },
+    {
+      "evidence": [
+        "Serve hot.",
+        "tortilla chips",
+        "black beans",
+        "pinto beans",
+        "hot sauce"
+      ],
+      "fidelity": "supported",
+      "note": "Serve hot is explicit; the finished chili is topped with tortilla chips. Black/pinto beans and hot sauce are actual ingredients.",
+      "query_id": "r728-complex",
+      "realism": "yes",
+      "recipe_id": 728
+    },
+    {
+      "evidence": [
+        "50 g melted butter",
+        "fold it in quarters or sixths so it can be easily eaten even without cutlery."
+      ],
+      "fidelity": "ordinary_inference",
+      "note": "Butter is in the batter and folding to eat without cutlery is explicit. Buttery flavor intensity is an inference, not established merely by 50g butter. The brown-spot/immediate-eating clauses are rather procedural.",
+      "query_id": "r128-vague",
+      "realism": "yes",
+      "recipe_id": 128
+    },
+    {
+      "evidence": [
+        "50 g melted butter",
+        "fold it in quarters or sixths so it can be easily eaten even without cutlery.",
+        "When the bottom starts to get brown spots, remove from the hot plate.",
+        "You should eat it right away if you don't want the crêpe to cool down."
+      ],
+      "fidelity": "ordinary_inference",
+      "note": "Butter is in the batter and folding to eat without cutlery is explicit. Buttery flavor intensity is an inference, not established merely by 50g butter. The brown-spot/immediate-eating clauses are rather procedural.",
+      "query_id": "r128-complex",
+      "realism": "qualified",
+      "recipe_id": 128
+    },
+    {
+      "evidence": [
+        "Blend the sauce.",
+        "Thumb of ginger, sliced;"
+      ],
+      "fidelity": "supported",
+      "note": "Blending the ginger/garlic/onion/chicken-stock sauce is explicit. A component specification is a plausible cooking need but weaker as a stand-alone eating craving.",
+      "query_id": "r444-vague",
+      "realism": "qualified",
+      "recipe_id": 444
+    },
+    {
+      "evidence": [
+        "Blend the sauce.",
+        "Thumb of ginger, sliced;",
+        "2 garlic cloves, sliced;",
+        "1 onion, sliced;",
+        "250ml chicken stock;"
+      ],
+      "fidelity": "supported",
+      "note": "Blending the ginger/garlic/onion/chicken-stock sauce is explicit. A component specification is a plausible cooking need but weaker as a stand-alone eating craving.",
+      "query_id": "r444-complex",
+      "realism": "qualified",
+      "recipe_id": 444
+    },
+    {
+      "evidence": [
+        "anise seeds",
+        "very cold"
+      ],
+      "fidelity": "supported",
+      "note": "The source makes anise sugar syrup and explicitly serves it with very cold sparkling or still water. The complex request selects sparkling water. Sugar and syrup are not independent culinary conditions.",
+      "query_id": "r344-vague",
+      "realism": "yes",
+      "recipe_id": 344
+    },
+    {
+      "evidence": [
+        "anise seeds",
+        "very cold",
+        "sugar",
+        "syrup",
+        "sparkling"
+      ],
+      "fidelity": "supported",
+      "note": "The source makes anise sugar syrup and explicitly serves it with very cold sparkling or still water. The complex request selects sparkling water. Sugar and syrup are not independent culinary conditions.",
+      "query_id": "r344-complex",
+      "realism": "yes",
+      "recipe_id": 344
+    },
+    {
+      "evidence": [
+        "carrots are tender",
+        "sauce thickens and glazes the carrots"
+      ],
+      "fidelity": "supported",
+      "note": "The carrots become tender, and thickened sauce glazes them. Orange juice, cinnamon and cranberries are explicit.",
+      "query_id": "r752-vague",
+      "realism": "yes",
+      "recipe_id": 752
+    },
+    {
+      "evidence": [
+        "carrots are tender",
+        "sauce thickens and glazes the carrots",
+        "Orange juice",
+        "Cinnamon, ground",
+        "Dried cranberries"
+      ],
+      "fidelity": "supported",
+      "note": "The carrots become tender, and thickened sauce glazes them. Orange juice, cinnamon and cranberries are explicit.",
+      "query_id": "r752-complex",
+      "realism": "yes",
+      "recipe_id": 752
+    },
+    {
+      "evidence": [
+        "apple",
+        "cinnamon"
+      ],
+      "fidelity": "supported",
+      "note": "Apple, cinnamon, raisins and brown sugar are actual ingredients. Sour cream is explicitly an optional serving; the request selects that source-authored option.",
+      "query_id": "r206-vague",
+      "realism": "yes",
+      "recipe_id": 206
+    },
+    {
+      "evidence": [
+        "apple",
+        "cinnamon",
+        "raisins",
+        "brown sugar",
+        "sour cream"
+      ],
+      "fidelity": "supported",
+      "note": "Apple, cinnamon, raisins and brown sugar are actual ingredients. Sour cream is explicitly an optional serving; the request selects that source-authored option.",
+      "query_id": "r206-complex",
+      "realism": "yes",
+      "recipe_id": 206
+    },
+    {
+      "evidence": [
+        "kidney beans",
+        "tomatoes"
+      ],
+      "fidelity": "supported",
+      "note": "Kidney beans, tomatoes, bulgur and cumin enter the main chili and are simmered. The description does not name the dish or add unsupported texture.",
+      "query_id": "r789-vague",
+      "realism": "yes",
+      "recipe_id": 789
+    },
+    {
+      "evidence": [
+        "kidney beans",
+        "tomatoes",
+        "Simmer",
+        "bulgur wheat",
+        "cumin"
+      ],
+      "fidelity": "supported",
+      "note": "Kidney beans, tomatoes, bulgur and cumin enter the main chili and are simmered. The description does not name the dish or add unsupported texture.",
+      "query_id": "r789-complex",
+      "realism": "yes",
+      "recipe_id": 789
+    },
+    {
+      "evidence": [
+        "chicken",
+        "Fry"
+      ],
+      "fidelity": "supported",
+      "note": "Actual chicken is dredged in cornmeal and fried; rosemary and balsamic vinegar enter its marinade. The query does not invent crispness or turn marinade into a separate served sauce.",
+      "query_id": "r361-vague",
+      "realism": "yes",
+      "recipe_id": 361
+    },
+    {
+      "evidence": [
+        "chicken",
+        "Fry",
+        "cornmeal",
+        "rosemary",
+        "balsamic vinegar"
+      ],
+      "fidelity": "supported",
+      "note": "Actual chicken is dredged in cornmeal and fried; rosemary and balsamic vinegar enter its marinade. The query does not invent crispness or turn marinade into a separate served sauce.",
+      "query_id": "r361-complex",
+      "realism": "yes",
+      "recipe_id": 361
+    },
+    {
+      "evidence": [
+        "Add the eggplant and zucchini to the pot.",
+        "Add the tomatoes and Herbes de Provence."
+      ],
+      "fidelity": "supported",
+      "note": "Eggplant, zucchini and tomatoes cook in the same pot. Bell pepper strips, chopped garlic and herbs are supported; cut-size detail is somewhat recipe-like.",
+      "query_id": "r547-vague",
+      "realism": "yes",
+      "recipe_id": 547
+    },
+    {
+      "evidence": [
+        "Add the eggplant and zucchini to the pot.",
+        "Add the tomatoes and Herbes de Provence.",
+        "cut into small strips.",
+        "Chop the onion and garlic.",
+        "Herbes de Provence (Basil, Thyme, Parsley)."
+      ],
+      "fidelity": "supported",
+      "note": "Eggplant, zucchini and tomatoes cook in the same pot. Bell pepper strips, chopped garlic and herbs are supported; cut-size detail is somewhat recipe-like.",
+      "query_id": "r547-complex",
+      "realism": "qualified",
+      "recipe_id": 547
+    },
+    {
+      "evidence": [
+        "Asian clams",
+        "ladle the soup in the individual bowls"
+      ],
+      "fidelity": "supported",
+      "note": "Clam soup with chives, retained rice-wine cooking broth and salt is explicit. Repeating clam meat and adding salt makes the longer request somewhat redundant and recipe-like.",
+      "query_id": "r926-vague",
+      "realism": "yes",
+      "recipe_id": 926
+    },
+    {
+      "evidence": [
+        "Asian clams",
+        "ladle the soup in the individual bowls",
+        "clam meat and chives",
+        "broth and season to taste with salt",
+        "rice wine"
+      ],
+      "fidelity": "supported",
+      "note": "Clam soup with chives, retained rice-wine cooking broth and salt is explicit. Repeating clam meat and adding salt makes the longer request somewhat redundant and recipe-like.",
+      "query_id": "r926-complex",
+      "realism": "qualified",
+      "recipe_id": 926
+    },
+    {
+      "evidence": [
+        "tortillas",
+        "beef"
+      ],
+      "fidelity": "supported",
+      "note": "Actual tortillas enclose beef, onion and cheese, heated until cheese melts. Black pepper seasons the meat; the description preserves those relationships without naming quesadillas.",
+      "query_id": "r391-vague",
+      "realism": "yes",
+      "recipe_id": 391
+    },
+    {
+      "evidence": [
+        "tortillas",
+        "beef",
+        "onion",
+        "black pepper",
+        "cheese melts"
+      ],
+      "fidelity": "supported",
+      "note": "Actual tortillas enclose beef, onion and cheese, heated until cheese melts. Black pepper seasons the meat; the description preserves those relationships without naming quesadillas.",
+      "query_id": "r391-complex",
+      "realism": "yes",
+      "recipe_id": 391
+    }
+  ],
+  "complete": true,
+  "reviewer": "primary Codex AI independent of Gemini generation; not independent human validation",
+  "selected_recipe_ids": [
+    491,
+    728,
+    128,
+    444,
+    344,
+    752,
+    206,
+    789,
+    361,
+    547,
+    926,
+    391
+  ],
+  "selection": "Twelve fixed SHA256-selected final recipes; both descriptions",
+  "timing": "Source/query review before opening final rankings; no retrieval feedback or query wording changes"
+}

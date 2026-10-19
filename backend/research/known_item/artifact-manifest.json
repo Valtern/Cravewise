@@ -1,0 +1,124 @@
+{
+  "files": {
+    "alternative-audit.json": {
+      "sha256": "ac12bb8bf997e0ccc02b8d9067ff60af8dcf4cb52eb4aa7216ca9383d4785aa0",
+      "normalize_lf": true
+    },
+    "alternative-cases.json.gz": {
+      "sha256": "f5519c4fde0e920723ee3700a99e1874e1a26346824236035305aa1ddac3ffea",
+      "normalize_lf": false
+    },
+    "alternative-mapping.json.gz": {
+      "sha256": "0a7ffc7385f18eb10a11e317a1385d13fba5d8ff18e6e33644434faab4176618",
+      "normalize_lf": false
+    },
+    "alternative-summary.json": {
+      "sha256": "36ffd78e475425bfc5813ce71cd68e62dbffae38785f76534adb3cab40125b94",
+      "normalize_lf": true
+    },
+    "compute-closure.json": {
+      "sha256": "2e59ecb3d28c4a89894ab0cba356063db382c6dd61ac5a892258c426409e457d",
+      "normalize_lf": true
+    },
+    "dataset.py": {
+      "sha256": "0cf8e213f5f75534c110d34d3e1d77b0c21424564d60687fb04ce1a62d17626c",
+      "normalize_lf": true
+    },
+    "development-input.json.gz": {
+      "sha256": "4d2f8fe213c7d0e185e0c86c7cd717112250c7b92fe562207d1708497bc6172c",
+      "normalize_lf": false
+    },
+    "development-lexical.json.gz": {
+      "sha256": "5b3a4266822f2518801c7d09b27b035d5d7293cd6ee429a28325c1d827c7523f",
+      "normalize_lf": false
+    },
+    "development-metrics.json.gz": {
+      "sha256": "96178317dc3566e0b5df8133e242ffbbd67d93443cdb854c5e6467bc48222588",
+      "normalize_lf": false
+    },
+    "development-output.json.gz": {
+      "sha256": "bb5c0b002ddcac1ff169120ba8ffeb6c2b8f70c425db89a61645fe26328eeb1f",
+      "normalize_lf": false
+    },
+    "development-pairs.json.gz": {
+      "sha256": "a7f298fb202adf024329fcb693f5af122cbf77c9219c8e0f57a9375d89578d4f",
+      "normalize_lf": false
+    },
+    "development-source-audit.json": {
+      "sha256": "e9f407a2486299900b6a2229b25c31234367082c26a61e4bcc2c64e62920d69f",
+      "normalize_lf": true
+    },
+    "diagnose.py": {
+      "sha256": "3905ff4c9d6a7f16cb9b73197aa0cba3fb1757c18fab897dcca87c91dac623d6",
+      "normalize_lf": true
+    },
+    "evaluate.py": {
+      "sha256": "e340bf397eef7abe75bed5cf6a530e0cc9443fcad1fb1519cd9c5fc791d74181",
+      "normalize_lf": true
+    },
+    "final-freeze.json": {
+      "sha256": "647ccfca6c4418c87a4d2a9462c48ba45c30f436a9f9d4a016efc12ff734da1e",
+      "normalize_lf": true
+    },
+    "final-input.json.gz": {
+      "sha256": "eb2136da922180ee3eec4e37d0be57b939e507b165730e3967883404919a237e",
+      "normalize_lf": false
+    },
+    "final-lexical.json.gz": {
+      "sha256": "c35a65ab2ee54ef7e07b72053b508c6f9346a4af9a2e00188d58ef7978f50e84",
+      "normalize_lf": false
+    },
+    "final-metrics.json.gz": {
+      "sha256": "e5600b5fa2531336440e274bc9354b54b944600c54a8a8df9b98f188af319171",
+      "normalize_lf": false
+    },
+    "final-output.json.gz": {
+      "sha256": "102f35bcf32aad006f8175da56d533858db516b2610e53b431e40d1281d9a53b",
+      "normalize_lf": false
+    },
+    "final-pairs.json.gz": {
+      "sha256": "78f74c6dc8f5f5528a056666fd7a5f20ad1b44e048764ff04c2d9589fa1a6059",
+      "normalize_lf": false
+    },
+    "final-validity-audit.json": {
+      "sha256": "ebca782a380f9cc63b2e2d7e2d7c86393115ca41ca922be33417983e673ac2af",
+      "normalize_lf": true
+    },
+    "final-without-generic-title-metrics.json.gz": {
+      "sha256": "2ef1555ddc6f5d0f3110684dfbb7b8becf0b4260593f683a9ac27daf918dc4f0",
+      "normalize_lf": false
+    },
+    "freeze.py": {
+      "sha256": "e376de17c5b82ed0d3fce058c0be3bcf8c87cdf71e5745169d78b2d1fb2c33a0",
+      "normalize_lf": true
+    },
+    "generate.py": {
+      "sha256": "f9ec62870d7db4e1450b4b358f2e25500c92dfbef318f5580cbf749e317e7211",
+      "normalize_lf": true
+    },
+    "sample.json.gz": {
+      "sha256": "e383edc8ac5f34c21cd4698e299e56f0bafafc92e80e27e82359234e8356ebff",
+      "normalize_lf": false
+    },
+    "style-pilot.json.gz": {
+      "sha256": "92fff78af2265535b595669e13082098044a6ffe8e5126bc42d3918d74276011",
+      "normalize_lf": false
+    },
+    "validity-cases.json.gz": {
+      "sha256": "549b122f9ab8c33a9867c46cadccff1a76a2c0dc50e1b717e6cc67e6bbf79746",
+      "normalize_lf": false
+    },
+    "verification.json": {
+      "sha256": "4f42ab3a2970418888b91957f0248b2f195acb6a9e9ac83fbe1a75838f4f0ed6",
+      "normalize_lf": true
+    },
+    "verify.py": {
+      "sha256": "e4996564523f35f6b501e34dc98d307bc303566f82b350e83aad48fd3ff9dee9",
+      "normalize_lf": true
+    },
+    "word-history-verification.json": {
+      "sha256": "d47df961a5c07fb090fcf824b2aa0059ecd28486de485bef8debd61751efd2d7",
+      "normalize_lf": true
+    }
+  }
+}

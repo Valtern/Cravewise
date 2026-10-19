@@ -14,6 +14,13 @@ adds optional, source-aware GPU reranking after Phase 1. The normal CPU service
 retains MiniLM; [provisioning and reproducible comparisons](backend/research/stage_aware/README.md)
 document the explicit feature flag, model artifacts and evaluation limits.
 
+The [synthetic known-item benchmark](docs/research/known-item-retrieval-results.md)
+tests 192 frozen final cravings against all 884 eligible recipes. Source-recipe
+Recall@5 is 76.04% for MiniLM and 92.19% for the optional GPU pipeline;
+this measures rediscovery, not general recommendation accuracy. The
+[benchmark package](backend/research/known_item/README.md) preserves queries,
+full rankings, audits and reproducible checks.
+
 The Flutter app connects to the publicly deployed Railway development API:
 **`https://cravewise-api-development.up.railway.app`**
 

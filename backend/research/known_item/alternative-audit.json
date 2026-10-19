@@ -1,0 +1,241 @@
+{
+  "judgments": [
+    {
+      "evidence": [
+        "3 cups oats"
+      ],
+      "grade": 1,
+      "id": "26e48abca1d8e350",
+      "reason": "Oats are present but golden syrup is absent from this refrigerated breakfast mixture."
+    },
+    {
+      "evidence": [
+        "steam for 20 minutes"
+      ],
+      "grade": 1,
+      "id": "cea4089bc84f0d3f",
+      "reason": "Chicken and scallions fit, but steaming does not satisfy seared chicken with a browned crust."
+    },
+    {
+      "evidence": [
+        "Chop cucumbers and tomatoes into small cubes"
+      ],
+      "grade": 1,
+      "id": "df59ba42d2e925e5",
+      "reason": "Cucumber/tomato salad fits broadly; black olives and feta are missing, and vegetables are cubed."
+    },
+    {
+      "evidence": [
+        "3/5 cup Feta Cheese, crumbled."
+      ],
+      "grade": 3,
+      "id": "09f1b7cf610ac071",
+      "reason": "Sliced cucumber/tomato, black olives and crumbled feta are all actual ingredients."
+    },
+    {
+      "evidence": [
+        "Deep fry wings in batches"
+      ],
+      "grade": 3,
+      "id": "d31a43fc8e7a29f8",
+      "reason": "Deep-fried chicken wingettes satisfy this broad request despite additional sauce."
+    },
+    {
+      "evidence": [
+        "Simmer with lid on to reheat"
+      ],
+      "grade": 1,
+      "id": "e954d993365bbfec",
+      "reason": "The chicken simmers in sauce and is not served cold with red chili oil."
+    },
+    {
+      "evidence": [
+        "Cut up the dough with a spatula into bite-sized pieces."
+      ],
+      "grade": 3,
+      "id": "72f7fdef579fa72b",
+      "reason": "Batter cooked on both sides then cut into bite-sized pieces and sugared fits; pancake is an ordinary food-form inference."
+    },
+    {
+      "evidence": [
+        "Serve with cooked rice."
+      ],
+      "grade": 1,
+      "id": "577bd3bf16939b60",
+      "reason": "Chicken/vegetable stir-fry fits broadly, but rice cakes and red chili paste are missing; thigh cut is unspecified."
+    },
+    {
+      "evidence": [
+        "Sprinkle some sugar on top (add raisins here)."
+      ],
+      "grade": 3,
+      "id": "5d7a577e114c4ab0",
+      "reason": "Butter cooking, lightly browned pieces, sprinkled sugar and optional raisins satisfy this selected variant."
+    },
+    {
+      "evidence": [
+        "Cover and simmer for about 20 minutes"
+      ],
+      "grade": 1,
+      "id": "ad72b50a5fa42899",
+      "reason": "Ground beef fits, but the method simmers on the stovetop and lacks the requested seasonings and top coating."
+    },
+    {
+      "evidence": [
+        "allowing mixture to thicken"
+      ],
+      "grade": 2,
+      "id": "30e8829cc0f2ff05",
+      "reason": "Hot thick chili contains beans, corn and tender sweet potato; calling this chili a soup is a food-form inference rather than an explicit source fact."
+    },
+    {
+      "evidence": [
+        "glutinous rice, red beans, black beans"
+      ],
+      "grade": 3,
+      "id": "589d0462441499a9",
+      "reason": "Glutinous rice and black beans actually cook together; extra grains are not excluded."
+    },
+    {
+      "evidence": [
+        "stir-fry the seasoned chicken and vegetables."
+      ],
+      "grade": 3,
+      "id": "c4d217232874d0be",
+      "reason": "Thighs, vegetables, cylinder rice cakes and red chili paste match the source stir-fry."
+    },
+    {
+      "evidence": [
+        "great northern beans"
+      ],
+      "grade": 1,
+      "id": "060efe736699ccd5",
+      "reason": "Hot thick bean soup fits broadly, but the actual beans are great northern and corn/sweet potatoes are absent."
+    },
+    {
+      "evidence": [
+        "Chop the salt pork and chuck roast simmer in oil with garlic."
+      ],
+      "grade": 0,
+      "id": "ab59e0a3793a4322",
+      "reason": "Chunked chuck roast simmered in a pot contradicts ground beef baked in an oven with the specified seasonings and top coating."
+    },
+    {
+      "evidence": [
+        "Cook until browned and slightly charred on both sides."
+      ],
+      "grade": 2,
+      "id": "644ed386e3cf1d7d",
+      "reason": "Seared browned chicken is supported, but the source lacks scallions."
+    },
+    {
+      "evidence": [
+        "Simmer for 20 minutes or until the potatoes are tender."
+      ],
+      "grade": 2,
+      "id": "9adf5083b42cd8df",
+      "reason": "Hot stew has black beans and tender sweet potatoes; corn is absent and thick-soup form is uncertain."
+    },
+    {
+      "evidence": [
+        "Vegetable oil for deep frying"
+      ],
+      "grade": 3,
+      "id": "8411a5d193b1e7d7",
+      "reason": "Chicken is deep-fried in hot oil; marinade and cornmeal do not conflict with the broad request."
+    },
+    {
+      "evidence": [
+        "vegetable oil for brushing griddle"
+      ],
+      "grade": 1,
+      "id": "a8a648a67d527080",
+      "reason": "Pancakes fit broadly, but source lacks raisins, chopped bite-sized pieces and sprinkled sugar, and griddle is brushed with oil."
+    },
+    {
+      "evidence": [
+        "Add chicken, and stir continually"
+      ],
+      "grade": 1,
+      "id": "68c246bf31ca6c7d",
+      "reason": "Chicken is simmered in a sauce; the source does not deep-fry it."
+    },
+    {
+      "evidence": [
+        "Let soak in refridgerator for at least 12 hours."
+      ],
+      "grade": 1,
+      "id": "ea638c8ef5f9672b",
+      "reason": "Only oats match; golden syrup, butter-baking, browning and rectangular bars are absent."
+    },
+    {
+      "evidence": [
+        "Sprinkle 1 tablespoon miniature chocolate chips"
+      ],
+      "grade": 1,
+      "id": "4a77a28718b2923c",
+      "reason": "Whole chocolate-chip pancakes do not establish bite-sized pieces with sugar sprinkled on top."
+    },
+    {
+      "evidence": [
+        "Cut into rectangles in the tin whilst warm."
+      ],
+      "grade": 3,
+      "id": "7d944f8a426859dd",
+      "reason": "Golden syrup/oat/butter mixture is baked golden brown and cut into rectangles."
+    },
+    {
+      "evidence": [
+        "sweet glutinous rice"
+      ],
+      "grade": 1,
+      "id": "831e1f5dab9dcd89",
+      "reason": "Glutinous rice is supported, but black beans are not included."
+    },
+    {
+      "evidence": [
+        "1 tablespoon golden syrup."
+      ],
+      "grade": 3,
+      "id": "2a9b2d902d223ed3",
+      "reason": "A baked snack contains actual porridge oats and golden syrup."
+    },
+    {
+      "evidence": [
+        "Each pancake should be about 3–4 inches in diameter."
+      ],
+      "grade": 1,
+      "id": "a9a056919fbeca00",
+      "reason": "Pancake snacks contain sugar in the batter; the source does not cut bite-sized pieces or sprinkle sugar on top."
+    },
+    {
+      "evidence": [
+        "Coat the top of each of your meatloaves with the sauce, evenly."
+      ],
+      "grade": 3,
+      "id": "dd77ff5f99154636",
+      "reason": "Ground beef is baked, seasoned with garlic salt/onion powder and coated with a thick light-red sauce."
+    },
+    {
+      "evidence": [
+        "place into ice water until ice-cold"
+      ],
+      "grade": 3,
+      "id": "1759aa5d680f4cdc",
+      "reason": "Chicken is cooled in ice water and plated with cooled red chili oil."
+    },
+    {
+      "evidence": [
+        "sear a browned crust"
+      ],
+      "grade": 3,
+      "id": "3b14e7bc46e7d81c",
+      "reason": "Actual chicken cubes sear a browned crust and scallions supply fragrance."
+    }
+  ],
+  "reviewer": "primary Codex AI; not human validation",
+  "rubric": "0 central contradiction; 1 related but major conditions missing; 2 useful partial with material unknown/missing property; 3 all important stated conditions fit, with explicit ordinary inferences",
+  "scope_limit": "Diagnostic 12-query sample, not unbiased overall precision or human gold. Does not replace origin-recall metrics.",
+  "selection": "Six hash-selected source misses per query kind, where either system misses origin@5; origin plus each system top1, deduplicated",
+  "timing": "Grades recorded against system/rank/origin-hidden cases before opening mapping; some origins may be recognizable from the earlier source audit"
+}

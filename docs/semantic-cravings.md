@@ -146,3 +146,13 @@ probability: verified head 2–3, remaining coarse head 1–2, original dense ta
 `cosine` remains the MiniLM diagnostic. Existing query guards and cosine-based
 weak-match status are preserved; the latter does not measure verifier confidence.
 Budget, restrictions, pantry and exclusions remain explicit Phase 1 controls.
+
+The subsequent [synthetic known-item benchmark](research/known-item-retrieval-results.md)
+compares that frozen policy with actual MiniLM on 192 final descriptions of
+96 recipes, searching the same 884-item Phase 1 pool. Source Recall@5 improves
+76.04% → 92.19% (vague subset 69.79% → 86.46%). Source-conditioned queries
+can be easier than real cravings, multiple dishes can be valid, and ingredient/
+method relationship failures remain. This is research evidence for a controlled
+human-reviewed trial; it does not change the default feature flag or constitute
+92% recommendation accuracy. See the
+[rerun instructions and audits](../backend/research/known_item/README.md).

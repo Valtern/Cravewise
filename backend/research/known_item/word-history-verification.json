@@ -1,0 +1,13 @@
+{
+  "before_sha256": "2447c5dde66a8126da3162aded117b398f7170331346bfddc29d5027f57b264b",
+  "after_sha256": "38a5dd1a780c79a9bd3da313c9edbfca1f6dcab2207213ef24730faaaadfdddb",
+  "previous_paragraphs": 743,
+  "appended_paragraphs": 8,
+  "previous_xml_bytes_preserved": true,
+  "other_zip_members_unchanged": 16,
+  "previous_pages_text_equal": 60,
+  "previous_pages_pixels_equal_at_96_dpi": 60,
+  "final_pages": 61,
+  "render_method": "Word read-only PDF export; bundled Python PDF text and raster pixel verification",
+  "packaged_renderer_unavailable": "LibreOffice soffice.exe was not found on PATH"
+}
