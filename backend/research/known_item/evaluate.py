@@ -44,6 +44,7 @@ def summarize(rows, system):
 
 def evaluate(payload, *, split="final", samples=5000):
     rows, seen = [], set()
+    paired_kinds = defaultdict(list)
     for q in payload["results"]:
         if q["split"] != split:
             raise ValueError("Unexpected evaluation split")
@@ -51,6 +52,7 @@ def evaluate(payload, *, split="final", samples=5000):
             raise ValueError("Duplicate query")
         seen.add(q["id"])
         origin = q["recipe_id"]
+        paired_kinds[origin].append(q["kind"])
         baseline = q["baseline"]
         if len(set(baseline)) != len(baseline) or origin not in baseline:
             raise ValueError("Invalid baseline or ineligible source")
@@ -60,6 +62,8 @@ def evaluate(payload, *, split="final", samples=5000):
             if len(order) != len(baseline) or set(order) != set(baseline):
                 raise ValueError("Changed feasible membership")
             ranks[system] = order.index(origin) + 1
+        if q["applied"] and not {"head", "verifier_head"} <= set(q):
+            raise ValueError("Missing stage trace")
         head, checked = q.get("head", []), q.get("verifier_head", [])
         if len(head) != len(set(head)) or len(checked) != len(set(checked)):
             raise ValueError("Duplicate candidate head")
@@ -84,6 +88,7 @@ def evaluate(payload, *, split="final", samples=5000):
                 "recipe_id": origin,
                 "kind": q["kind"],
                 "category": q["category"],
+                "source": q.get("source", "unknown"),
                 "ranks": ranks,
                 "gpu_failure_stage": stage,
                 "baseline_top50": origin in baseline[:50],
@@ -93,6 +98,8 @@ def evaluate(payload, *, split="final", samples=5000):
         )
     if not rows:
         raise ValueError("Empty evaluation")
+    if any(sorted(kinds) != ["complex", "vague"] for kinds in paired_kinds.values()):
+        raise ValueError("Incomplete paired descriptions")
     clusters = [r["recipe_id"] for r in rows]
     result = {
         "split": split,
@@ -141,7 +148,7 @@ def evaluate(payload, *, split="final", samples=5000):
             ),
         }
     result["subgroups"] = {}
-    for key in ["kind", "category"]:
+    for key in ["kind", "category", "source"]:
         groups = defaultdict(list)
         for row in rows:
             groups[row[key]].append(row)

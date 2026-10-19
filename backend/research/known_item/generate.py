@@ -26,6 +26,14 @@ actually want to eat. Avoid recipe names, native dish names, transliterations,
 title copying, instruction copying, measurements, cooking-step checklists,
 irrelevant health claims, diets, and exclusion requests (no/without/avoid/free).
 Generic food words like chicken, noodles, soup, bread or a sauce are allowed.
+Write the craving as an eater would speak, not a specification or cooking
+request. Paraphrase naturally: verbatim quotes belong ONLY in condition fields.
+Avoid formal phrasing such as 'prepared with', 'incorporating', 'containing' or
+'allowed to'. Prefer salient foods, flavors and meal styles over flour grades,
+shortening types, exact browning shades and minor technical ingredients.
+Style examples only, never evidence: 'Something fluffy with dark chocolate
+sounds good tonight.' / 'Could I get roasted vegetables with garlic and herbs?'
+The complex version should still be a plausible craving, not an instruction list.
 Describe ingredients, preparation, texture, temperature or taste ONLY when the
 recipe supports that condition. A quote is necessary but its meaning matters:
 frying alone does not establish crispness; storage temperature does not establish
@@ -41,7 +49,7 @@ Do not overthink or validate JSON using tools: the caller handles validation.
 """
 
 
-def batches(sample_path, split, directory, size=3):
+def batches(sample_path, split, directory, size=6):
     records = [r for r in read(sample_path)["records"] if r["split"] == split]
     directory.mkdir(parents=True, exist_ok=True)
     for offset in range(0, len(records), size):
@@ -112,14 +120,14 @@ def run(directory, start, count):
                     "--output-format",
                     "json",
                     "--print-timeout",
-                    "300s",
+                    "600s",
                     "-p",
                     PROMPT.format(path=source),
                 ],
                 stdout=stream,
                 stderr=subprocess.STDOUT,
                 cwd=directory,
-                timeout=340,
+                timeout=640,
             )
         observation = envelope(output.read_text(encoding="utf-8-sig", errors="replace"))
         if observation.get("denied_actions"):
@@ -180,9 +188,10 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=100)
+    parser.add_argument("--batch-size", type=int, default=6)
     args = parser.parse_args()
     if args.action == "batches":
-        batches(args.sample, args.split, args.directory)
+        batches(args.sample, args.split, args.directory, size=args.batch_size)
     elif args.action == "run":
         run(args.directory, args.start, args.count)
     else:

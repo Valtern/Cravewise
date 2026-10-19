@@ -3,7 +3,7 @@ import copy
 import pytest
 
 from research.known_item.dataset import choose, validate_pair
-from research.known_item.evaluate import evaluate
+from research.known_item.evaluate import evaluate, summarize
 
 
 def pair():
@@ -130,3 +130,26 @@ def test_the_selected_split_cannot_silently_mix_development_with_final():
     payload["results"][0]["split"] = "development"
     with pytest.raises(ValueError, match="split"):
         evaluate(payload, samples=100)
+
+
+def test_a_recipe_missing_its_paired_description_cannot_change_the_unit():
+    payload = example()
+    payload["results"].pop()
+    with pytest.raises(ValueError, match="paired"):
+        evaluate(payload, samples=100)
+
+
+def test_missing_stage_trace_cannot_masquerade_as_a_coverage_failure():
+    payload = example()
+    del payload["results"][0]["head"]
+    del payload["results"][0]["verifier_head"]
+    with pytest.raises(ValueError, match="trace"):
+        evaluate(payload, samples=100)
+
+
+def test_cutoffs_are_inclusive_and_mrr_is_not_truncated_at_ten():
+    rows = [{"ranks": {"baseline": rank}} for rank in [1, 5, 10, 11]]
+    result = summarize(rows, "baseline")
+    assert [result[f"recall@{k}"] for k in [1, 5, 10]] == [0.25, 0.5, 0.75]
+    assert result["mrr"] == pytest.approx((1 + 1 / 5 + 1 / 10 + 1 / 11) / 4)
+    assert result["rank_counts"]["11-20"] == 1

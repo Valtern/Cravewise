@@ -102,3 +102,15 @@ form, ambiguity and catalog issues, concrete successes and failures, limitations
 and the strongest next useful recommendation-quality experiment.
 
 No significant functionality was removed in this development stage.
+
+## Development generation revision before any ranking
+
+The first three-recipe pilot produced complete quoted outputs but overly formal
+specifications (for example, a pastry shell requesting solid vegetable
+shortening). Retain that observation as a rejected development style pilot.
+Version two explicitly asks for conversational paraphrases and salient foods,
+avoiding technical ingredient grades and formal preparation phrasing. A first
+six-recipe source audit finds all twelve descriptions grounded, with some
+remaining recipe-specification style. Use this version for both complete
+development and final generation, in bounded six-recipe batches. No retrieval
+results inform that revision, and no sampled recipe is removed or replaced.
