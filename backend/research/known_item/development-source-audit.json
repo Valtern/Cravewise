@@ -1,0 +1,324 @@
+{
+  "audits": [
+    {
+      "evidence": [
+        "very fluffy",
+        "dark chocolate"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r102-vague",
+      "realism": "yes",
+      "recipe_id": 102
+    },
+    {
+      "evidence": [
+        "very fluffy",
+        "dark chocolate",
+        "whipped cream",
+        "chill in the refrigerator"
+      ],
+      "fidelity": "supported",
+      "note": "Whipped cream and chilling before serving are explicit; wording still describes preparation.",
+      "query_id": "r102-complex",
+      "realism": "qualified",
+      "recipe_id": 102
+    },
+    {
+      "evidence": [
+        "dough",
+        "light golden brown"
+      ],
+      "fidelity": "supported",
+      "note": "A component described as baked dough is highly ambiguous; reasonable cooking need, weak eating craving.",
+      "query_id": "r109-vague",
+      "realism": "qualified",
+      "recipe_id": 109
+    },
+    {
+      "evidence": [
+        "dough",
+        "light golden brown",
+        "flour",
+        "egg",
+        "cold water"
+      ],
+      "fidelity": "supported",
+      "note": "Flour, egg and cold water are source facts, but technical dough specification weakens realism.",
+      "query_id": "r109-complex",
+      "realism": "qualified",
+      "recipe_id": 109
+    },
+    {
+      "evidence": [
+        "chocolate chips",
+        "edges are light brown"
+      ],
+      "fidelity": "supported",
+      "note": "Light-brown edges are explicit but resemble a baking specification.",
+      "query_id": "r141-vague",
+      "realism": "qualified",
+      "recipe_id": 141
+    },
+    {
+      "evidence": [
+        "chocolate chips",
+        "edges are light brown",
+        "butter",
+        "vanilla",
+        "brown sugar"
+      ],
+      "fidelity": "supported",
+      "note": "Chocolate, butter, vanilla and brown sugar are grounded; edge color remains technical.",
+      "query_id": "r141-complex",
+      "realism": "qualified",
+      "recipe_id": 141
+    },
+    {
+      "evidence": [
+        "tender",
+        "glutinous rice"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r150-vague",
+      "realism": "yes",
+      "recipe_id": 150
+    },
+    {
+      "evidence": [
+        "tender",
+        "glutinous rice",
+        "Steam",
+        "boiling water",
+        "steamer tray"
+      ],
+      "fidelity": "supported",
+      "note": "Steaming over boiling water on a steamer tray is redundant equipment/procedure detail, not a natural eating craving.",
+      "query_id": "r150-complex",
+      "realism": "no",
+      "recipe_id": 150
+    },
+    {
+      "evidence": [
+        "cabbage",
+        "dressing"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r159-vague",
+      "realism": "yes",
+      "recipe_id": 159
+    },
+    {
+      "evidence": [
+        "cabbage",
+        "dressing",
+        "oil",
+        "white vinegar",
+        "coarsely-ground pepper"
+      ],
+      "fidelity": "supported",
+      "note": "Vinegar and pepper are explicit; coarsely-ground wording is somewhat recipe-like.",
+      "query_id": "r159-complex",
+      "realism": "qualified",
+      "recipe_id": 159
+    },
+    {
+      "evidence": [
+        "lamb",
+        "charcoal grill"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r202-vague",
+      "realism": "yes",
+      "recipe_id": 202
+    },
+    {
+      "evidence": [
+        "lamb",
+        "charcoal grill",
+        "medium rare",
+        "skewer",
+        "garlic"
+      ],
+      "fidelity": "ambiguous",
+      "note": "Garlic is minced into the marinade, not skewered whole. The query may attach garlic to the skewer; source supports garlic-flavored skewered lamb only.",
+      "query_id": "r202-complex",
+      "realism": "yes",
+      "recipe_id": 202
+    },
+    {
+      "evidence": [
+        "canned tomatoes",
+        "garlic"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r539-vague",
+      "realism": "yes",
+      "recipe_id": 539
+    },
+    {
+      "evidence": [
+        "canned tomatoes",
+        "garlic",
+        "onion",
+        "olive oil",
+        "oregano"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r539-complex",
+      "realism": "yes",
+      "recipe_id": 539
+    },
+    {
+      "evidence": [
+        "whole-wheat bread",
+        "mozzarella cheese"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r601-vague",
+      "realism": "yes",
+      "recipe_id": 601
+    },
+    {
+      "evidence": [
+        "whole-wheat bread",
+        "mozzarella cheese",
+        "Bake",
+        "spinach",
+        "tomato"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r601-complex",
+      "realism": "yes",
+      "recipe_id": 601
+    },
+    {
+      "evidence": [
+        "chicken breast",
+        "chili sauce"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r643-vague",
+      "realism": "yes",
+      "recipe_id": 643
+    },
+    {
+      "evidence": [
+        "chicken breast",
+        "chili sauce",
+        "Simmer",
+        "green bell pepper",
+        "celery"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r643-complex",
+      "realism": "yes",
+      "recipe_id": 643
+    },
+    {
+      "evidence": [
+        "salmon fillet",
+        "chicken broth"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r651-vague",
+      "realism": "yes",
+      "recipe_id": 651
+    },
+    {
+      "evidence": [
+        "salmon fillet",
+        "chicken broth",
+        "fresh ginger",
+        "scallions",
+        "shiitake mushroom caps"
+      ],
+      "fidelity": "supported",
+      "note": "Broth, ginger, scallions and shiitake caps are explicit; caps is unnecessary technical specificity.",
+      "query_id": "r651-complex",
+      "realism": "qualified",
+      "recipe_id": 651
+    },
+    {
+      "evidence": [
+        "beans",
+        "plantains"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r671-vague",
+      "realism": "yes",
+      "recipe_id": 671
+    },
+    {
+      "evidence": [
+        "beans",
+        "plantains",
+        "red bell pepper",
+        "tomato",
+        "white onion"
+      ],
+      "fidelity": "ambiguous",
+      "note": "All vegetables cook in the beans. Alongside might suggest separate sides; ingredients are supported but serving relation is less precise.",
+      "query_id": "r671-complex",
+      "realism": "yes",
+      "recipe_id": 671
+    },
+    {
+      "evidence": [
+        "Roast corn",
+        "cotija cheese"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r693-vague",
+      "realism": "yes",
+      "recipe_id": 693
+    },
+    {
+      "evidence": [
+        "Roast corn",
+        "cotija cheese",
+        "chili powder",
+        "lime juice",
+        "cilantro"
+      ],
+      "fidelity": "supported",
+      "note": "Culinary request and supplied ingredients/method agree; no title identity or unsupported sensory condition observed.",
+      "query_id": "r693-complex",
+      "realism": "yes",
+      "recipe_id": 693
+    }
+  ],
+  "post_development_ambiguity_example": {
+    "baseline_origin_rank": 12,
+    "baseline_top1_assessment": "Brown rice is supported, but source cooks it on the stovetop, not baked.",
+    "baseline_top1_name": "savory brown rice",
+    "baseline_top1_recipe_id": 685,
+    "gpu_origin_rank": 6,
+    "gpu_top1_assessment": "complete for the stated broad request",
+    "gpu_top1_name": "Brown Rice Pilaf",
+    "gpu_top1_recipe_id": 715,
+    "interpretation": "The GPU origin miss is not a recommendation failure: another actual baked-brown-rice recipe ranks first. This is a disclosed unblinded diagnostic example, not global relevance labeling.",
+    "origin_name": "Spanish Rice",
+    "origin_recipe_id": 712,
+    "query": "I would really love a dish of baked brown rice tonight.",
+    "query_id": "r712-vague",
+    "source_quotes": [
+      "Place uncooked brown rice in a medium baking dish",
+      "Bake: Conventional oven: 350"
+    ]
+  },
+  "reviewer": "primary Codex AI, independent of Gemini generation; not human validation",
+  "selection": "Development batches 000 and 002, inspected before viewing any ranking. Diagnostic, not random prevalence estimate."
+}
