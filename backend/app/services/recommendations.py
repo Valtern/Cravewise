@@ -28,7 +28,7 @@ from app.schemas.recommendations import (
     Recommendation,
     RecommendationResponse,
 )
-from app.services.semantic import rank_feasible, recipe_text
+from app.services.semantic import rank_feasible, recipe_text, verifier_enabled
 
 
 def price_basis(price: IngredientPrice) -> str:
@@ -288,6 +288,7 @@ def recommend_from_candidates(
 ) -> RecommendationResponse:
     feasible = []
     documents = {}
+    rerank_documents = {}
     distribution, excluded = Counter(), Counter()
     category_total = 0
     # One evidence date and selection per shared ingredient/unit in this request.
@@ -318,6 +319,10 @@ def recommend_from_candidates(
             feasible.append(result)
             if constraints.craving:
                 documents[result.id] = recipe_text(recipe)
+                if verifier_enabled():
+                    from app.services.craving_reranker import recipe_evidence
+
+                    rerank_documents[result.id] = recipe_evidence(recipe)
     feasible.sort(
         key=lambda result: (
             -Fraction(
@@ -333,7 +338,12 @@ def recommend_from_candidates(
             result.id,
         )
     )
-    feasible, craving_status = rank_feasible(feasible, documents, constraints.craving)
+    feasible, craving_status = rank_feasible(
+        feasible,
+        documents,
+        constraints.craving,
+        rerank_documents=rerank_documents,
+    )
     categories = distribution if categories is None else categories
     categories = {kind: count for kind, count in categories.items() if kind != "incomplete"}
     return RecommendationResponse(

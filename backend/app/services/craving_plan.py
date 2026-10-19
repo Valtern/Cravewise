@@ -21,6 +21,11 @@ MODEL_FILES = {
         "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d"
     ),
     "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+    "model.safetensors.index.json": (
+        "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+    ),
 }
 PROMPT = (
     'Parse a food craving. Return ONLY JSON: {"identity":"exact query span",'

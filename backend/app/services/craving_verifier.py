@@ -33,7 +33,8 @@ def expected_grade(probabilities):
         raise ValueError("Invalid verifier class probabilities")
     if abs(sum(probabilities) - 1) > 1e-5:
         raise ValueError("Unnormalized verifier class probabilities")
-    return sum(weight * p for weight, p in zip([1, 2 / 3, 1 / 3, 0], probabilities, strict=True))
+    score = sum(weight * p for weight, p in zip([1, 2 / 3, 1 / 3, 0], probabilities, strict=True))
+    return min(1.0, max(0.0, score))
 
 
 class LocalRecipeVerifier:
@@ -62,7 +63,7 @@ class LocalRecipeVerifier:
                 tokenize=False,
                 add_generation_prompt=True,
             )
-            before, after = template.split("__RECIPE__", 1)
+            before, after = template.rsplit("__RECIPE__", 1)
             prefix = tokenizer.encode(before, add_special_tokens=False)
             suffix = tokenizer.encode(after, add_special_tokens=False)
             budget = self.max_length - len(prefix) - len(suffix)

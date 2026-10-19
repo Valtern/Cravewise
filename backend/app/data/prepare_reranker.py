@@ -31,9 +31,7 @@ def acquire(directory, *, planner=False):
             raise ValueError("Unexpected model revision")
         sources = {row["rfilename"]: row for row in metadata["siblings"]}
         manifest = {"model": model_id, "revision": revision, "files": {}}
-        files = [*hashes, "config.json", "tokenizer_config.json", "README.md"]
-        if planner:
-            files.append("model.safetensors.index.json")
+        files = [*hashes, "README.md"]
         for filename in files:
             record = sources[filename]
             if not 0 < record["size"] < (4_100_000_000 if planner else 1_300_000_000):
@@ -74,7 +72,10 @@ def acquire(directory, *, planner=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model-dir", type=Path, default=Path(".semantic-reranker"))
+    parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--planner", action="store_true")
     args = parser.parse_args()
-    acquire(args.model_dir, planner=args.planner)
+    directory = args.model_dir or Path(
+        ".semantic-query-planner" if args.planner else ".semantic-reranker"
+    )
+    acquire(directory, planner=args.planner)

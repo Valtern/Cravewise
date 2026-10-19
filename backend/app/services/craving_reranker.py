@@ -11,6 +11,8 @@ MODEL_REVISION = "e61197ed45024b0ed8a2d74b80b4d909f1255473"
 MODEL_FILES = {
     "model.safetensors": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
     "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "config.json": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0",
+    "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
 }
 INSTRUCTION = (
     "Given a food craving, judge whether the recipe satisfies the complete request. "
