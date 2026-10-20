@@ -1,3 +1,4 @@
+import json
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -92,17 +93,22 @@ def test_normalized_duplicate_registration_is_rejected(auth_client):
         assert len(db.scalars(select(Customer)).all()) == 1
 
 
-def test_email_aliases_share_login_quota_without_revoking_existing_sessions(auth_client):
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16", "utf-32"])
+def test_email_aliases_share_login_quota_without_revoking_existing_sessions(auth_client, encoding):
     existing = register(auth_client)
     auth_client.app.state.settings.login_account_rate_limit = 2
     for email in ["First <ALEX@EXAMPLE.COM>", "Second <alex@example.com>"]:
         response = auth_client.post(
-            "/api/v1/auth/login", json={"email": email, "password": PASSWORD}
+            "/api/v1/auth/login",
+            content=json.dumps({"email": email, "password": PASSWORD}).encode(encoding),
+            headers={"Content-Type": "application/json"},
         )
         assert response.status_code == 200
         assert response.json()["customer"] == existing["customer"]
     blocked = auth_client.post(
-        "/api/v1/auth/login", json={"email": "alex@example.com", "password": PASSWORD}
+        "/api/v1/auth/login",
+        content=json.dumps({"email": "alex@example.com", "password": PASSWORD}).encode(encoding),
+        headers={"Content-Type": "application/json"},
     )
     assert blocked.status_code == 429
     assert int(blocked.headers["retry-after"]) > 60

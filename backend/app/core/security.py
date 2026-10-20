@@ -1,6 +1,7 @@
 """Bounded safeguards for a single-worker, single-replica beta API."""
 
 import asyncio
+import json
 import logging
 from collections import OrderedDict
 from collections.abc import Callable
@@ -9,7 +10,6 @@ from ipaddress import ip_address
 from math import ceil
 from time import monotonic
 
-from pydantic import ValidationError
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -195,10 +195,10 @@ class APISafeguards:
                 and scope["path"].rstrip("/") == "/api/v1/auth/login"
             ):
                 try:
-                    # Use the route's exact validation/normalization, including
-                    # display names, Unicode normalization and IDNA domains.
-                    email = LoginRequest.model_validate_json(buffer).email
-                except ValidationError:
+                    # Match Request.json() decoding before using the route's
+                    # validation (display names, Unicode and IDNA included).
+                    email = LoginRequest.model_validate(json.loads(buffer)).email
+                except ValueError:
                     # Invalid credentials cannot reach password verification.
                     email = None
                 if email is not None:

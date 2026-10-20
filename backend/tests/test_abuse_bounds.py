@@ -108,12 +108,13 @@ def test_client_rejections_do_not_spend_shared_budgets(method, path, setting):
         ["a@example.com", "x" * 260 + " <a@example.com>", "a@example.com"],
     ],
 )
-def test_login_account_quota_survives_ip_rotation_and_normalizes_email(emails):
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16", "utf-32"])
+def test_login_account_quota_survives_ip_rotation_and_normalizes_email(emails, encoding):
     async def scenario():
         identities = []
 
         async def downstream(scope, receive, send):
-            data = LoginRequest.model_validate_json((await receive())["body"])
+            data = LoginRequest.model_validate(json.loads((await receive())["body"]))
             identities.append(str(data.email))
             await send({"type": "http.response.start", "status": 401, "headers": []})
             await send({"type": "http.response.body", "body": b""})
@@ -137,7 +138,7 @@ def test_login_account_quota_survives_ip_rotation_and_normalizes_email(emails):
             async def receive(email=email):
                 return {
                     "type": "http.request",
-                    "body": json.dumps({"email": email, "password": "synthetic"}).encode(),
+                    "body": json.dumps({"email": email, "password": "synthetic"}).encode(encoding),
                 }
 
             async def send(message, output=sent):
