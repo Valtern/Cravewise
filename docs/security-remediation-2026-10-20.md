@@ -3,10 +3,13 @@
 ## Scope and authorization
 
 Development remains on the existing `experimental` branch. The Railway API and
-Neon branch named `development` serve live application data. This pass changed
-local source and the separate `D:\Internship project\security_audit` artifacts.
-It made no live API requests, database connections, migrations, credential
-changes, ACL changes, Android key changes, deployments, or pushes.
+Neon branch named `development` serve live application data. The initial pass
+changed local source and the separate `D:\Internship project\security_audit`
+artifacts without contacting live services or changing operational settings.
+The user subsequently approved credential rotation and operational changes,
+requested a follow-up audit, and approved temporary Railway CLI access with
+revocation afterward. The execution record below supersedes the initial
+operational observations. No migrations, Android key changes or Git pushes ran.
 
 The original audit's conclusions remain available for provenance. Sanitizing a
 finding does not endorse its severity or its proposed remediation; see the
@@ -35,7 +38,7 @@ cannot reach password verification or spend the validated account counter.
 
 ## Git and filesystem findings
 
-| Path | Source Git status | Observed Windows permissions | Recommendation, not applied |
+| Path | Source Git status | Initial Windows permissions | Initial recommendation; execution below |
 |---|---|---|---|
 | `backend/.env` | Not tracked; ignored by `.gitignore`. | Broad read access for `BUILTIN\Users`; modify access for `Authenticated Users` and additional SIDs. | Allow the actual owning developer account and `SYSTEM`; optionally an approved local recovery administrator. Remove broad group and unnecessary explicit SID access. |
 | `backend/.env.example` | Tracked template. | Ordinary source permissions. | Keep placeholders only; no live secrets. |
@@ -48,18 +51,20 @@ process account automatically. Disable inheritance where it grants broader
 access, then remove unnecessary **explicit** access entries as well. Merely
 disabling inheritance does not remove all of the `.env` permissions observed.
 Use inheritable owner/SYSTEM rules on a dedicated private directory and verify
-each child file's effective access. No ACL commands were executed in this pass.
+each child file's effective access. The initial pass made no ACL changes; the
+subsequent approved changes are recorded below.
 
 Keep secret directories outside archive/build/source-sharing boundaries. A
 password and its encrypted keystore on one access-controlled developer machine
 are not automatically a public leak. A copied password in a report must still
 be treated as sensitive, and changing the report cannot erase previous copies.
 
-## Neon/Railway rotation plan — awaiting explicit approval
+## Neon/Railway rotation procedure — subsequently approved and executed
 
-This is a procedure for a later authorized maintenance operation. None of these
-operational steps has been performed. One replica means a short interruption is
-possible; an existing PostgreSQL pool can temporarily conceal a bad credential.
+This was prepared before approval and retained as the maintenance procedure.
+See the execution record for what was actually performed and verified. One
+replica means a short interruption is possible; an existing PostgreSQL pool
+can temporarily conceal a bad credential.
 
 1. **Confirm the exact targets and consumers without recording secret values.**
    Identify the Neon project, `development` branch, database, role, direct/pooled
@@ -155,8 +160,8 @@ outside this pass's relevant verification scope.
 
 ## Remaining risks and limitations
 
-- Live database credentials and filesystem ACLs are unchanged. Sanitization does
-  not prove no previous reader, archive or external transcript retained a secret.
+- The live database credential and local ACLs were subsequently changed as
+  recorded below. Sanitization cannot erase retained archives/transcripts.
 - Historical audit authorization does not authorize a new live harness run.
 - Credential recognition is field/pattern/context based; it cannot identify every
   arbitrary opaque string without context. Known current values were checked
@@ -166,5 +171,106 @@ outside this pass's relevant verification scope.
 - Global quotas still cap eligible requests and can be exhausted by sufficient
   eligible/distributed traffic. Malformed/busy requests that passed the client gate
   still count. This change is not a general denial-of-service guarantee.
-- Live role grants, deployed source identity, GitHub secret configuration and
-  previously published APKs were not revalidated against external services.
+- Live role membership and deployed source identity were subsequently checked
+  below. GitHub secret configuration and previously published APKs were not
+  revalidated against external services.
+
+## Approved operation and follow-up audit
+
+Maintenance began **2026-10-20 11:20:01 UTC / 19:20:01 Taipei**. The API was
+observed healthy with its replacement deployment during subsequent checks;
+final ordinary HTTP checks passed at approximately 11:25 UTC. Continuous uptime
+was not measured.
+
+### Credential and access changes
+
+- Reset only `neondb_owner` on Neon project `mute-resonance-49513350`, branch
+  `development` (`br-jolly-violet-b33yo61k`), database `neondb`. Independent Neon
+  control-plane administration remained available. The project reported a
+  six-hour PITR retention window; this branch had no scheduled snapshots. No
+  backup restore, branch copy, role/grant change or schema operation was needed.
+- Updated the API service's `DATABASE_URL` in Railway project `CraveWise`
+  (`9a6f549a-5d78-433a-a864-7ba6888b099e`), environment `development`
+  (`2ffeec12-12f1-4cee-b542-f48bbf473298`) and local `backend/.env`. Preserved
+  the direct host, database, role, and `sslmode=require` / `channel_binding=require`
+  options. Replacement values were not printed or saved in audit evidence,
+  shell arguments or source control. The protected `.env` was written in place
+  so replacing it with a temporary file could not reintroduce inherited ACLs.
+- Confirmed `cravewise-price-sync` uses `${{cravewise-api.DATABASE_URL}}` and
+  resolves to the new URI. Its cron remains `30 14 * * *` (22:30 Taipei).
+  Its replacement deployment was built for the schedule, without an immediate
+  price-sync execution. Its next real scheduled execution remains untested.
+- Applied protected Windows ACLs to `.env` and the audit directory and all its
+  children: **16 items**, allowing only `WAPII\Crevsia` and `SYSTEM`. Verified
+  owner read access and unchanged credential-file content before rotation.
+  Stored non-secret original ACL descriptors in the already protected
+  `D:\Internship project\Secrets\CraveWise\security-maintenance-acl-2026-10-20.json`.
+  The signing directory already had owner/SYSTEM protection and was unchanged.
+- Used a temporary, explicitly authorized Railway CLI OAuth grant, scoped to
+  the selected project and workspace. Protected its local credential file.
+  Local CLI logout was verified by an unauthorized `whoami` response. Then
+  revoked the newly created Railway CLI grant in Account > Apps and verified
+  that it disappeared. The pre-existing ChatGPT grant was preserved. This
+  server-side step matters because CLI logout alone only removes local credentials.
+
+### Deployments and safeguards
+
+The preflight found an existing API pre-deploy command, `alembic upgrade head`.
+It was temporarily replaced by an empty command list **before** rotation.
+The replacement API deployment's manifest confirms an empty list and its
+startup logs contain no Alembic execution. After success, the original setting
+was restored without triggering another deployment. Future ordinary releases
+still have the original migration hook and need their usual schema review.
+
+| Service | Replacement deployment | Source and verification |
+|---|---|---|
+| `cravewise-api` | `0d81f408-6a84-4046-ba23-4582f741d2c6` | Success; commit `b532cd631a0e30a811355b93962745860e430b64`; image digest unchanged: `sha256:c57d886767421398941d3bb525832f6c76f29a50a99914f59007f7cafb1763cb`; one replica; no migration hook in this deployment. |
+| `cravewise-price-sync` | `ed51965e-d570-4407-bf22-b72815cddddf` | Success; original `main` commit `a86e7cc288868f2944ca1268b269bf2297c35f2d`; rebuilt digest `sha256:9aedab5a294c18708971998d28932aecd9873383d7c6d1160a4020cc456fbb25`; `buildOnly=true`; cron unchanged; no running job instance or runtime logs at verification. |
+
+No source was uploaded or pushed. The rate-limit corrections in local commits
+`58a6c53`, `99d02c4` and `1960b2a` **are not yet deployed**. Keeping the known
+healthy API image avoided combining credential rotation with an application
+release. Deploying those fixes remains a separate release task.
+
+### Follow-up audit evidence and limits
+
+- A fresh connection with the replacement credential succeeded. A fresh
+  connection using the old password failed specifically at password
+  authentication, rather than a network/TLS error. Only the direct endpoint
+  was in use. No connection predating rotation remained after the old API
+  process was replaced, so no manual connection termination was necessary.
+- Ordinary read-only HTTP checks passed: `/health` **200**, database-backed
+  `/api/v1/recipes?limit=1` **200**, unauthenticated `/api/v1/auth/me` **401**
+  with `Cache-Control: no-store`. No live login attempts, new accounts, account
+  mutations, load testing or full penetration harness execution occurred.
+- Before/after counts matched: customers **23**, preferences **5**, sessions
+  **26**, ingredients **926**, recipes **988**, imported recipes **888**,
+  ingredient prices **2,800**. Schema version remained `0007_nullable_budget`.
+  Counts are a limited consistency check, not a forensic proof of data integrity.
+- The API's eight sampled runtime log entries showed successful startup,
+  no semantic error/traceback, no authentication failures, no migration entries
+  and no replacement password. Four normal `INFO:` messages were labeled error
+  by Railway because Uvicorn wrote to stderr; they were not application errors.
+- Rechecked **12 audit files**: no current database/signing-password matches,
+  no Neon-password patterns in reports/evidence, and all **24 sensitive fields**
+  in **93 preserved evidence records** remain redacted. Sensitive credential and
+  keystore paths remain untracked. Opaque secrets without identifying context,
+  prior external transcripts and archives remain outside that assurance.
+- Reran **66** focused local auth/security/preferences regressions and **five**
+  harness-redaction tests successfully. The runner blocked external DNS/socket
+  connections and non-SQLite databases; no migrations ran. The earlier full
+  **1,199-test** result remains applicable to unchanged application source.
+- Confirmed the live runtime role owns the database and is a member of
+  `neon_superuser`. Least-privilege runtime/job roles still require isolated
+  testing before changing live grants. The separately named Neon `production`
+  branch was not rotated; credential reuse there was not established or ruled
+  out. Database password rotation does not revoke existing app bearer sessions.
+- Railway currently reports Trial access with approximately ten days or $4.24
+  remaining. Availability after that allowance requires an owner billing decision;
+  no billing or plan settings were changed.
+
+Operational references: [service deployment API](https://docs.railway.com/integrations/api/manage-services),
+[pre-deploy commands](https://docs.railway.com/deployments/pre-deploy-command),
+[cron execution](https://docs.railway.com/cron-jobs), and
+[CLI logout implementation](https://github.com/railwayapp/cli/blob/master/src/commands/logout.rs).
+Temporary rotation/testing helpers were removed after verification.
