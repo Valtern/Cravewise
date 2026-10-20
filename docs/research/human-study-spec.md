@@ -121,3 +121,22 @@ Commands and measured deployment limits are in the
 Commit/push on `experimental`, create the next appropriate PR, and leave merging
 and Android releases to the user. Append one concise entry to the existing Word
 development history after verification, preserving every prior page.
+
+## Security maintenance and research validity
+
+The 20 October security deployment changes FastAPI admission control and separates
+the live Neon API and price-job database permissions. It does not change the
+study's MiniLM/GPU policies, frozen candidate data, blinding, consent, participant
+records or separate D1 database. No new human relevance judgments or accuracy
+measurements were collected during this maintenance. Local synthetic PostgreSQL
+permission tests and security-harness evidence are engineering verification and
+must not enter participant analyses or training exports.
+
+Optional GPU `transformers` dependency advisories require a separate compatibility
+and model-loading review; pinned local models and `trust_remote_code=False` alone
+are not proof against every malicious-configuration advisory. Do not substitute
+untrusted model configurations or upgrade the frozen research environment without
+recording versions and repeating the paired-pipeline checks. Retain the API's
+security fixes and restricted runtime roles when the temporary study is retired.
+See the [security record](../security-remediation-2026-10-20.md) and
+[database operating instructions](../../backend/ops/README.md).

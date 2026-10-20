@@ -65,5 +65,22 @@ with a verified credential; never roll back Railway's historical variables blind
 because old administrative credentials have been rotated. No ownership transfers
 or data/schema changes are needed for role cutover.
 
+## Eventual removal
+
+Keep these application protections when retiring only the separate human study.
+To retire an actual API/job consumer, first stop that service and its schedule,
+verify that no other consumer uses its role, and preserve required data/backups
+under the applicable retention policy. Then disable that specific role's login,
+invalidate its credential and inspect its remaining sessions. Terminate only
+identified retired-service sessions after approval. Remove its Railway variable
+and local credential entry only after confirming recovery access.
+
+Before dropping a retired role, inspect dependencies and revoke its grants
+explicitly. Runtime roles should own no objects; stop if ownership is found.
+Never use cascading object deletion, delete the database, transfer ownership or
+delete customer/study records as a shortcut for removing a login. Role deletion,
+record deletion and backup disposal require their own explicit approval. Retain
+the grant specification and verification history for reproducibility.
+
 References: [Neon roles](https://neon.com/docs/manage/roles),
 [PostgreSQL privileges](https://www.postgresql.org/docs/18/ddl-priv.html).

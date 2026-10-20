@@ -147,5 +147,20 @@ access/data invariants; it is not recommendation-quality evidence.
    Git for reproducibility. Do not delete the Railway service, production database,
    Flutter application or the existing retrieval implementation.
 
+The FastAPI throttle fixes and Neon runtime-role separation are independent
+application protections. Keep them when removing this study. The D1 store and
+encrypted study configuration do not use either Neon runtime credential. Do not
+delete the protected Neon administrative/runtime connection files, revoke the
+price job's role or reinstate the API migration hook as part of study cleanup.
+If the application itself is eventually retired, use the separately approved
+consumer-stop, credential-revocation and backup procedure in
+[`backend/ops/README.md`](../backend/ops/README.md).
+
+The security maintenance did not rerun participant collection or GPU inference.
+The optional local `transformers` environment has outstanding advisory findings;
+review them before accepting new model/configuration sources. The deployed
+Railway API excludes that optional dependency. The maintenance record distinguishes
+these findings from the API image's clean package-advisory scan.
+
 Measured deployment, browser and GPU acceptance evidence is in
 [`docs/research/human-study-verification.md`](../docs/research/human-study-verification.md).

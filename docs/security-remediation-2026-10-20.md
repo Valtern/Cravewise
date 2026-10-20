@@ -274,3 +274,123 @@ Operational references: [service deployment API](https://docs.railway.com/integr
 [cron execution](https://docs.railway.com/cron-jobs), and
 [CLI logout implementation](https://github.com/railwayapp/cli/blob/master/src/commands/logout.rs).
 Temporary rotation/testing helpers were removed after verification.
+
+## Approved deployment and restricted-role follow-up
+
+The user subsequently authorized deploying the fixes and reducing runtime
+database privileges, updating PR #37 and leaving its merge for later. This
+section supersedes the earlier statements that fixes were local and runtime
+privileges remained broad. Development remains on `experimental`; no additional
+branch, live schema migration or Android signing-key change was made.
+
+- Published the three verified throttle fixes plus the role specification,
+  PostgreSQL regressions and CI coverage in commit
+  `b52af18fd035d48b05968d8556760e2187281f71`. The first security deployment
+  `00f50274-4c1e-428b-8291-ab9414d10cc8` passed its normal database read before
+  the independent role cutover. [CI](https://github.com/Valtern/Cravewise/actions/runs/39418454669)
+  passed backend tests/lint/format, Flutter and study-web checks; Android safety
+  workflow `39418454697` also passed.
+- Created SQL-managed `cravewise_api` and `cravewise_price_sync` roles with
+  independent generated credentials, no administrative membership/ownership,
+  and no persistent schema/role creation. The API can read catalog/account data
+  and perform the account/profile/session/preference operations it implements.
+  The price role has no account access, can insert price evidence and update only
+  reference activation. Exact grants are in `backend/ops/runtime_roles.sql`;
+  operation, recovery and removal instructions are in `backend/ops/README.md`.
+- API role cutover deployment `fd483e6f-59ea-4e5f-8e34-e4e3b487353b` succeeded
+  on `b52af18` with the same tested image
+  `sha256:505d4dd23a4d63bd91b8b4f14566cbcdb1053b4934f589ab03bf1bec00a47114`.
+  The scheduled job's deployment `d91b3830-05a5-48af-a4c6-ac63363686e6` succeeded
+  on its unchanged `main` source and image; `buildOnly=true`, no running job and
+  the daily 22:30 Taipei schedule were preserved. Its database credential is now
+  independent of the API variable. No off-schedule price write was started.
+- Removed the API's pre-deploy migration command permanently. Runtime roles
+  cannot migrate; future schema changes need a separately approved administrative
+  operation. Applied no table, column, index, ownership or data migration.
+- Local `.env` now uses the API role. The owner credential is retained only in
+  protected `database-admin.env` under the existing private secret directory;
+  `database-runtime.env` holds the two independent runtime URIs. Owner/SYSTEM
+  access was verified. After cutover, rotated the owner password again so old
+  Railway snapshots cannot restore a usable owner credential. Fresh new-owner
+  access succeeded and the old credential was specifically rejected. Preserved
+  one identified idle Neon administrative pool connection instead of terminating
+  unrelated administrative access.
+- Local PostgreSQL 18.6 tests first caught a missing profile-name UPDATE grant
+  before live changes. The final **17** permission regressions passed registration,
+  profile changes, real password rehash, refresh/logout, preferences, catalog and
+  versioned price writes, plus forbidden account/catalog/schema/role actions.
+  The complete guarded local backend run passed **1,216 tests** (these 17 included),
+  excluding the local migration module; lint/format passed for **217 files**.
+  CI adds a disposable PostgreSQL 18 service. Its existing SQLite migration tests
+  are isolated verification, not live schema operations.
+- After cutover `/health` and a DB-backed recipe read returned **200**; account
+  access without a token returned **401**. Sampled customer/preference/session,
+  recipe/price counts and schema version matched the preceding baseline. No live
+  synthetic accounts, user updates, login guessing, load tests or full harness
+  groups were executed. No new participant collection or ranking-quality study
+  was performed. Tests and sanitized historical evidence are engineering checks.
+- Private scanning found no current owner/API/job/signing credentials in **740**
+  tracked files or the separate audit artifacts. No raw credential values were
+  printed. Historical external archives/transcripts remain outside that assurance.
+
+### Dependency advisory review
+
+Audited **50 public package versions extracted from the actual new image's build
+log**: pip-audit reported **no known vulnerabilities**. The optional `transformers`
+package is absent from that API image. The broader local research environment's
+`transformers==4.57.6` scan reported nine advisory records representing six unique
+IDs: CVE-2025-14929, CVE-2026-1839, CVE-2026-4372, CVE-2026-5241,
+CVE-2026-9856 and CVE-2026-80047.
+
+This is deferred research-environment work, not a clean bill for that package.
+The worker uses fixed local model revisions and accepts no participant-supplied
+model repository/configuration. Training checkpoint restore, X-CLIP conversion,
+LightGlue, custom generation loading and tokenizer export paths are not used by
+this application. Configuration-based model loading still deserves review:
+[`trust_remote_code` can be bypassed by a malicious model configuration](https://github.com/advisories/GHSA-29pf-2h5f-8g72).
+Do not claim that flag alone eliminates the risk. Review and compatibility-test an
+upgrade of the optional research stack by **27 October 2026**, preserving model
+provenance and rerunning paired inference before changing the research environment.
+No GPU service was started and no model/dependency upgrade was forced in this pass.
+
+Remaining practical limits include process-local throttling on one worker/replica,
+eligible distributed traffic consuming global quotas, the untested next scheduled
+price run, the existing default PUBLIC temporary-table privilege, and credentials
+on other Neon branches not being rotated in this operation. No RLS-based customer
+isolation is claimed: application authentication still enforces per-customer access.
+
+### Development history and final review
+
+Appended one security milestone to
+`D:\Internship project\Documentation\Cravewise dev documentation.docx`.
+The document grew from **62 to 63 pages**. All 62 historical pages have identical
+extracted text and raster pixels at 85 DPI. All **759** prior body nodes and the
+section properties were preserved; only `word/document.xml` changed in the DOCX
+archive. The original target hash was checked again before saving to avoid
+overwriting a concurrent edit. SHA-256 before:
+`e88f9c2646956723ddf5e9268237356926bc5747aacb4c57e422ad5509616c8c`;
+after: `754e23eca6cea5c1f83de1c0b18ed6863637d3d2863aaa1415b3ca6859dbcfad`.
+The new entry includes the required sentence:
+No significant functionality was removed in this development stage.
+
+Updated backend deployment/ingestion guidance, the runtime-role operating and
+eventual-removal procedure, the human-study research protocol and study operating
+instructions. These distinguish engineering regression evidence from participant
+judgments and retain application protections when the separate study is retired.
+
+The final read-only pass rechecked both restricted-role connections and absence
+of administrative flags, membership, persistent schema creation and public-object
+ownership. Sampled counts and schema revision remained unchanged; health/catalog
+GETs returned 200 and unauthenticated account access returned 401. The five offline
+harness-redaction regressions passed again. Private exact-value scanning covered
+**740 tracked files**, **11 current audit files**, and all Word ZIP members with
+zero current database/signing-credential matches. Credential/keystore files remain
+untracked. New credential files inherit only owner/SYSTEM access from their
+protected parent; the application `.env` and audit directory have protected ACLs.
+
+The documentation follow-up contains no application, grant or dependency changes
+relative to the tested `b52af18` release. Keep PR #37 open on `experimental` for
+the user's later merge decision. Maintenance closeout requires both local Railway
+CLI logout and server-side revocation of the temporary CLI grant, preserving the
+pre-existing ChatGPT grant. The next scheduled price execution is still an
+operational verification item; do not run it early to manufacture a success claim.

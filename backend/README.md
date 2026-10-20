@@ -160,9 +160,17 @@ uvicorn app.main:app --reload --no-proxy-headers
 
 Open `http://127.0.0.1:8000/health`. Set `API_DOCS_ENABLED=true` locally to enable `/docs`; OpenAPI remains available for contract checks. Leaving `DATABASE_URL` empty is sufficient for API and test work that does not need PostgreSQL. `CORS_ORIGINS` is a comma-separated list of exact browser origins; the example supports local Flutter web on port 3000 (`flutter run -d chrome --web-port 3000`). Configure actual deployed web origins rather than a wildcard. Native Flutter clients are not subject to browser CORS.
 
-The CraveWise Neon project has a `development` branch connected for local backend work. Put that branch's direct PostgreSQL connection string in `backend/.env` as `DATABASE_URL`; keep its TLS parameter such as `sslmode=require`. The file is Git-ignored. Plain `postgresql://` or `postgres://` URIs are converted to SQLAlchemy's `postgresql+psycopg://` scheme. Use a direct connection for Alembic migrations; no production database is configured for this backend.
+The CraveWise Neon branch named `development` serves live application data. Local
+`backend/.env` uses its restricted API connection as `DATABASE_URL`, with the
+existing TLS options retained. The file is Git-ignored. Plain `postgresql://` or
+`postgres://` URIs are converted to SQLAlchemy's `postgresql+psycopg://` scheme.
+Approved ingestion and migrations require the separate protected administrative
+connection; do not give the API role migration privileges. See
+[database role operations](ops/README.md).
 
-With a real database URL configured, apply the schema before using recipe routes:
+For a new, disposable local database, apply the schema with its administrative
+connection before using recipe routes. The live Neon branch already has its
+schema; do not run this as a routine application startup or test step:
 
 ```powershell
 alembic upgrade head
@@ -173,7 +181,7 @@ ruff format --check .
 
 The first migration creates `recipes`, `ingredients`, `recipe_ingredients`, `ingredient_prices` and `recipe_tags`. Ingredient names have a unique normalized key. Quantity and price values are decimal estimates, with a currency and observation timestamp for each price. The development catalog now contains synthetic recipes and prices; no live retailer prices are used.
 
-The initial migration was verified on the Neon `development` branch with upgrade, schema inspection, downgrade, re-upgrade and `alembic check`. `0002_customer_auth` adds only customers and sessions; its upgrade/downgrade/re-upgrade passed on an isolated Neon branch, followed by a development account-flow check with unchanged catalog data. Automated pytest checks continue to use temporary SQLite and do not require Neon.
+The initial migration was verified on the Neon `development` branch with upgrade, schema inspection, downgrade, re-upgrade and `alembic check`. `0002_customer_auth` adds only customers and sessions; its upgrade/downgrade/re-upgrade passed on an isolated Neon branch, followed by a development account-flow check with unchanged catalog data. These are historical migration checks. Automated pytest checks use temporary SQLite and do not require Neon; the opt-in runtime-role suite additionally uses a fresh local synthetic PostgreSQL database, supplied by CI.
 
 ## Synthetic development catalog
 
@@ -181,7 +189,10 @@ The initial migration was verified on the Neon `development` branch with upgrade
 
 Units are `g`, `ml` and `piece`, with a single unit per ingredient. Reference quantities are 100 g, 100 ml or one piece. Grain, noodle, pasta and lentil weights are dry; chickpeas and beans are cooked and drained; canned fish is drained; meat/fish weights are uncooked edible portions. Controlled tags describe declared ingredients and diets, plus a few meal categories. They are filtering aids, not medical guarantees. The catalog includes 50 vegetarian, 32 vegan, 13 pork, 13 seafood and 16 dairy-containing recipes; 79 use at most six ingredients.
 
-From `backend/`, after applying the schema and configuring the **development** database in the ignored `.env`:
+The commands below describe the original fixture import. Use a disposable local
+database, or a separately approved administrative connection for a deliberate
+catalog operation. The live `development` branch is not a disposable test target,
+and its routine `.env` API role deliberately cannot seed the catalog:
 
 ```powershell
 python -m app.data.seed_catalog --validate-only
@@ -190,7 +201,7 @@ python -m app.data.seed_catalog --expected-host ep-jolly-forest-b3r3tnoz.c-4.ap-
 
 Verify that host against Neon's development branch before running the write command. PostgreSQL writes require a matching host and TLS. Seeding validates all files, then inserts missing fixture records in one transaction. Source plus recipe name identifies fixture recipes; normalized names identify ingredients; source plus ingredient identifies price references. Reruns add no duplicates. Changed existing fixture content causes a clear failure and rollback; unrelated data is preserved. There is no automatic reset or overwrite. This command is manual and is not part of CI, Alembic or application startup.
 
-Verify with `SELECT count(*) FROM recipes;` or `GET /api/v1/recipes?limit=100`: development currently returns exactly 100 summaries. Local and hosted checks confirmed 100 recipes, 74 ingredients, 74 prices, 576 ingredient links and 395 tag links. Phase 1 recommendations use these structured records without modifying them.
+At the original fixture milestone, local and hosted checks confirmed 100 recipes, 74 ingredients, 74 prices, 576 ingredient links and 395 tag links. These are historical fixture counts, not the current live catalog baseline. Phase 1 recommendations use structured records without modifying them. Current maintenance checks and live counts are recorded in [the security record](../docs/security-remediation-2026-10-20.md).
 
 ## Customer meal preferences
 
@@ -204,7 +215,10 @@ Pantry names normalize/deduplicate/sort and must exist in the canonical ingredie
 
 Migration `0003_customer_preferences`, following `0002_customer_auth`, adds one `customer_preferences` row per customer: customer FK/primary key, pantry JSON, budget integer with range constraint, restriction JSON. Account locking serializes writes, including the first insert. Logout only revokes sessions; saved preferences remain. Recommendation calculations and calculated results are not stored or changed. Concurrent devices use the last successful complete record; no sync framework is added.
 
-Publish the migration before any Neon application. Deploy through approved main integration, passing CI, Railway Wait for CI and `alembic upgrade head`; do not upgrade the deployed database ahead of the code it runs.
+Review future migrations against their matching code and test them on isolated
+data before separately approved administrator execution. Pass CI and Railway's
+Wait for CI gate before application deployment. The API's automatic migration
+hook is empty and its restricted role cannot run Alembic.
 
 ## Railway development deployment
 
@@ -212,8 +226,8 @@ The development API is deployed at [CraveWise development health](https://cravew
 
 Configure these in Railway service settings:
 
-- Pre-deploy command: `alembic upgrade head`; healthcheck path: `/health`.
-- Variables: `DATABASE_URL` contains the direct TLS connection to Neon's `development` branch; `CORS_ORIGINS` is `http://localhost:3000,http://127.0.0.1:3000`. Keep credentials only in Railway variables or the ignored local `.env`.
+- Pre-deploy command: empty; healthcheck path: `/health`. Migrations are a separate explicitly approved administrator operation.
+- Variables: `DATABASE_URL` uses the restricted `cravewise_api` role on Neon's live `development` branch; `CORS_ORIGINS` is `http://localhost:3000,http://127.0.0.1:3000`. The scheduled price service has its own `cravewise_price_sync` credential. Keep secrets only in Railway variables and protected ignored/private files; see [role operating and removal instructions](ops/README.md).
 - Uvicorn binds to `0.0.0.0` using Railway's automatic `PORT` variable (default 8000 locally), with `--no-proxy-headers` so arbitrary forwarded headers cannot rewrite its socket peer.
 
 Use service settings to reproduce this configuration. Public health returns `200 {"status":"ok"}`; the expanded canonical catalog contains 708 ingredients. Interactive `/docs` is disabled by default and `/openapi.json` remains available for release contract checks. The Neon production branch is unused.
