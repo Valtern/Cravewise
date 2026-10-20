@@ -77,8 +77,13 @@ that mutation. Six adapter tests pass again after integration; the complete
 backend suite passed 1,179 tests before the audit pause, and inspection confirmed
 the existing backend service files remained unchanged on resume. Ruff checks and
 formatting cover the study Python files. Production builds pass, and the final
-runtime dependency audit reports zero known vulnerabilities. CI repeats backend,
-web and Flutter checks on the PR; its actual result is recorded on GitHub.
+runtime dependency audit reports zero known vulnerabilities. On implementation
+commit `58bdd974143cb95a5066c0dfd3dc9819b1e52319`,
+[CI run 39384072592](https://github.com/Valtern/Cravewise/actions/runs/39384072592)
+passed all backend tests, lint/format checks, Flutter analysis/tests, and study
+locked install, contract tests, TypeScript, build and runtime audit. The separate
+[Android safety run](https://github.com/Valtern/Cravewise/actions/runs/39384072611)
+passed; its signed release job was skipped. PR #37 remains open and unmerged.
 
 ## CI portability repair
 
@@ -93,7 +98,8 @@ Running Ruff from CI's `backend/` working directory also required six blank impo
 separators in the new files. Those formatting changes pass the full backend/study
 lint and format scope; adapter tests pass again. Ranking behavior is unchanged.
 The retained fit artifact records the actual source bytes at measurement time.
-The PR's latest checks are the authoritative final CI result.
+The repaired implementation passed the CI run linked above. Any later
+documentation-only commit has its own checks on the PR.
 
 ## Observed integration failures and repairs
 
@@ -174,7 +180,10 @@ All three completed engineering comparisons were withdrawn, their reusable key
 revoked, and hosted counts verified as zero searches, zero participants and zero
 active keys. Anonymous withdrawal markers remain. No test judgment enters later
 human analysis. The laptop GPU worker was stopped after verification; start it
-from the local dashboard for participant testing. The loopback dashboard remains
-available, with all 50 key slots free. Modal lists no active applications. The
-Colab CLI confirms no active server sessions, zero assignments and 0.00 compute
-units per hour. No Android release or merge is part of this stage.
+from the local dashboard for participant testing. The loopback dashboard was also
+stopped for the user's laptop shutdown; restart it with `study/admin/start.cmd`.
+All 50 key slots were free at cleanup. At shutdown, Modal listed no active
+applications and the Colab CLI confirmed no active server sessions, zero
+assignments and 0.00 compute units per hour. No GPU or dashboard process was
+restarted for the final CI/documentation handoff. No Android release or merge is
+part of this stage.

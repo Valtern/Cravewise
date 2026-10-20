@@ -1,5 +1,66 @@
 # Human craving comparison platform
 
+## COMPLETE — 20 Oct 2026 — final CI confirmed
+
+User resumed after the laptop-shutdown pause. All implementation checks on
+58bdd974143cb95a5066c0dfd3dc9819b1e52319 passed: CI39384072592 (Backend,
+Flutter, Human study web) and Android safety39384072611. Signed release skipped.
+PR37 https://github.com/Valtern/Cravewise/pull/37 stays open and UNMERGED.
+Final changes only record verified CI/shutdown status and finalize the PR body.
+No ranking code, deployed source, model, or Word history changed during this resume.
+
+Website version5 remains deployed at
+https://cravewise-taste-study.mochimochimaster123.chatgpt.site/.
+Local admin/GPU/preview remain stopped; no compute started on this resume.
+To begin participant testing, run study/admin/start.cmd, open127.0.0.1:8788,
+generate one reusable key per participant, and press Start laptop GPU. Keep the
+laptop awake/online. All50keyslots were free and all QA comparisons withdrawn at
+cleanup. Read study/OPERATIONS.md for export, withdrawal, retention and removal.
+
+Implementation, real browser/model verification, research/operating docs, and
+exactly ONE Word milestone are complete. Do not append the milestone again.
+All61previous Word pages remain identical; finaldocument62pages, proof in
+docs/research/human-study-word-verification.json. No independent human ratings yet.
+No paid GPU service, merge, tag, or Android release was performed.
+
+This completion record supersedes every pending/paused instruction below.
+
+## PAUSED BY USER — 20 Oct 2026 — laptop shutdown
+
+This is the authoritative resume point; all sections below are historical.
+User explicitly paused work to turn off the laptop. Do not resume until asked.
+
+Implementation and documentation are complete and pushed on experimental at
+58bdd974143cb95a5066c0dfd3dc9819b1e52319 (previous commit720dfc7).
+PR37 https://github.com/Valtern/Cravewise/pull/37 remains OPEN and UNMERGED.
+The working tree was clean before this local checkpoint update; this pause record
+is intentionally saved locally without another push or CI run.
+
+Site version5 remains deployed at
+https://cravewise-taste-study.mochimochimaster123.chatgpt.site/.
+Source077c33b451fa46641c18eddddb234f2ed99f95f5; deployment
+appgdep_6ad711853c5c8191a9280236ae98948e succeeded. All QA data withdrawn;
+participants0/searches0/activekeys0. No human quality improvement is claimed.
+
+Shutdown complete: GPU worker and preview already stopped; verified local admin
+PID37904 (study/admin/server.py) stopped for this pause. Ports5173/8788 have no
+listeners. Colab last checked during this pause: sessions0/assignments0/usage0.00hr.
+Modal last checked: no active apps. No scheduled continuation or GPU job created.
+The hosted key gate stays online; live inference requires restarting the laptop
+admin and GPU worker. Credentials remain DPAPI encrypted; models are cached.
+
+Remaining on resume: check the existing GitHub CI runs, fix only actual failures,
+update PR37 description with final CI results, and provide the final handoff.
+Latest observed workflow39384072592: web job118499625303 SUCCESS; backend
+job118499625198 and Flutter job118499625074 still running when paused.
+Android workflow39384072611 succeeded; signed release skipped. Do not merge,
+tag, or publish a release. Do not rerun the GPU fit or full tests without reason.
+
+Word milestone is already appended EXACTLY ONCE and verified:62pages, all61old
+pages unchanged. DO NOT append again. See docs/research/human-study-word-verification.json.
+To restart local testing later, run study/admin/start.cmd, open127.0.0.1:8788,
+generate participant keys, and press Start laptop GPU. No reinstall is needed.
+
 ## HANDOFF — 20 Oct 2026
 
 PR37 https://github.com/Valtern/Cravewise/pull/37 is open on experimental → main,
