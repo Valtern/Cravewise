@@ -9,7 +9,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from config import load_config
+from config import ConfigError, load_config
 
 ROOT = Path(__file__).resolve().parents[1]
 PORT = 8788
@@ -142,7 +142,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    CONFIG = load_config()
+    try:
+        CONFIG = load_config()
+    except ConfigError as error:
+        raise SystemExit(str(error)) from None
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"CraveWise local key dashboard: {ORIGIN}", flush=True)
     try:

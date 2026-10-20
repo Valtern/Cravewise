@@ -7,6 +7,10 @@ from ctypes import wintypes
 from pathlib import Path
 
 
+class ConfigError(RuntimeError):
+    """A setup failure that can be displayed without exposing credentials."""
+
+
 class Blob(ctypes.Structure):
     _fields_ = [("size", wintypes.DWORD), ("data", ctypes.POINTER(ctypes.c_ubyte))]
 
@@ -36,7 +40,28 @@ def protect(raw, decrypt=False):
 
 
 def load_config():
-    return json.loads(protect(config_path().read_bytes(), decrypt=True))
+    target = config_path()
+    try:
+        encrypted = target.read_bytes()
+    except FileNotFoundError:
+        raise ConfigError(
+            f"No saved study credentials found at {target}. "
+            "Run the secure study setup for this Windows account; "
+            "see study/OPERATIONS.md (Reprovision and verify). "
+            "Participant access keys cannot configure the researcher dashboard."
+        ) from None
+    except OSError:
+        raise ConfigError(
+            f"Cannot read saved study credentials at {target}. Check file access."
+        ) from None
+    try:
+        return json.loads(protect(encrypted, decrypt=True))
+    except (OSError, ValueError):
+        raise ConfigError(
+            "Saved study credentials could not be decrypted or decoded. "
+            "Use the Windows account that completed setup, or securely reprovision; "
+            "see study/OPERATIONS.md (Reprovision and verify)."
+        ) from None
 
 
 if __name__ == "__main__":

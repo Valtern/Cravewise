@@ -187,3 +187,18 @@ applications and the Colab CLI confirmed no active server sessions, zero
 assignments and 0.00 compute units per hour. No GPU or dashboard process was
 restarted for the final CI/documentation handoff. No Android release or merge is
 part of this stage.
+
+## Dashboard startup follow-up — 20 October 2026
+
+A user reported `FileNotFoundError` for the encrypted local configuration. On
+inspection, the existing 454-byte file was present in the normal Windows profile,
+decrypted successfully and authenticated against the hosted key endpoint. The
+reported missing-file state could not be reproduced under that account. Running
+the exact `start.cmd` succeeded; the dashboard and its hosted key controls both
+returned HTTP 200, while a request missing the local nonce returned HTTP 403.
+No credentials were rotated, and no GPU process was started.
+
+Startup now explains missing, unreadable or undecryptable configuration without a
+raw traceback or credential contents. Regression coverage includes the missing
+file subprocess path, an actual Windows DPAPI round trip and corrupted credentials.
+The dashboard was left running on loopback for the user to use.

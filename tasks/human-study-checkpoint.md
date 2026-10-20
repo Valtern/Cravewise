@@ -1,5 +1,19 @@
 # Human craving comparison platform
 
+## STARTUP FOLLOW-UP — 20 Oct 2026
+
+User reported missing config.bin when launching start.cmd. Existing encrypted
+configuration was found under the normal Windows profile and authenticated with
+hosted admin HTTP 200. Exact launcher now verified running: dashboard HTTP 200,
+hosted key controls HTTP 200, missing local nonce HTTP 403. Original missing-file
+state could not be reproduced; no credential recovery/rotation was necessary.
+Added secret-safe setup messages for missing/read/decrypt errors and focused
+regression tests. See verification report and operations troubleshooting.
+Dashboard is RUNNING at http://127.0.0.1:8788 via exec session59030; GPU remains OFF.
+Close its terminal/stop the verified admin process when finished. No Colab/Modal
+work started. No website bundle, ranking policy or Word milestone changed.
+This service status supersedes the stopped-dashboard notes below.
+
 ## COMPLETE — 20 Oct 2026 — final CI confirmed
 
 User resumed after the laptop-shutdown pause. All implementation checks on

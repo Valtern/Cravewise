@@ -104,6 +104,14 @@ The local admin configuration is provisioned through hidden stdin by
 runtime secrets. Lost configuration requires securely reprovisioning those secrets
 and redeploying the same website; participant keys and records stay in D1.
 
+If startup reports missing credentials, check the path printed in the message.
+Run the dashboard under the Windows account used during setup. A sandbox or
+different account can have a different `LOCALAPPDATA`; encrypted credentials are
+also bound to the Windows user. Do not put participant access keys into setup or
+paste admin/worker secrets into chat. The launcher now exits with a setup hint
+when the file is missing or unreadable, or decryption fails. Reprovision only if
+the original encrypted configuration cannot be used.
+
 For web development use the pinned npm lockfile and the Sites helpers described
 in [README](README.md). Local D1 `.wrangler/state` and test `.dev.vars` are isolated
 from hosted storage. Run Node contract tests, TypeScript checking, the built
