@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>CraveWise local study admin</title>
+  <style>
+    body {
+      font: 16px system-ui;
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 16px;
+      color: #252820;
+      background: #fcf5e4;
+    }
+    button,
+    input {
+      font: inherit;
+      padding: 10px;
+      margin: 4px;
+      min-height: 44px;
+    }
+    section {
+      border: 1px solid #dccba7;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    td,
+    th {
+      text-align: left;
+      padding: 8px;
+      border-bottom: 1px solid #dccba7;
+    }
+    table {
+      width: 100%;
+    }
+    .error {
+      color: #a22;
+    }
+    textarea {
+      width: 100%;
+      min-height: 100px;
+    }
+    label {
+      display: inline-block;
+    }
+  </style>
+  <h1>CraveWise study admin</h1>
+  <p>
+    This dashboard runs only on your laptop. Generated keys work repeatedly
+    until you revoke them. Each key represents one anonymous participant.
+  </p>
+  <p id="message" role="status"></p>
+  <section>
+    <h2>Live retrieval window</h2>
+    <button id="start">Start laptop GPU</button
+    ><button id="stop">Stop GPU</button
+    ><button id="gpuStatus">Check process</button>
+    <p>
+      Keep this dashboard process and laptop running during testing. Worker
+      stops after 30 idle minutes or 4 hours. Loading models may take a minute.
+    </p>
+    <pre id="gpu"></pre>
+  </section>
+  <section>
+    <h2>Access keys</h2>
+    <p id="capacity"></p>
+    <label
+      >Label (avoid names/email)<input
+        id="label"
+        maxlength="70"
+        value="Participant" /></label
+    ><label
+      >Number<input
+        id="count"
+        type="number"
+        min="1"
+        max="20"
+        value="1" /></label
+    ><button id="create">Generate keys</button
+    ><button id="refresh">Refresh</button>
+    <pre id="newKeys"></pre>
+    <p>
+      Copy new keys now; they cannot be retrieved later. Revocation immediately
+      blocks active sessions and preserves research records.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Label / prefix</th>
+          <th>Uses</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="keys"></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Research records</h2>
+    <button id="inspect">Inspect comparisons & notes</button
+    ><button id="export">Download full JSONL export</button
+    ><button id="pause">Pause new searches</button
+    ><button id="open">Open new searches</button
+    ><button id="purge">Purge records older than 90 days</button>
+    <p>
+      Exports contain original cravings, constraints, full rankings, explicit
+      judgments and unchanged notes. Keep them private and apply withdrawal
+      markers to previous exports. Unselected recipes are unjudged.
+    </p>
+    <pre id="records"></pre>
+  </section>
+  <section>
+    <h2>Participant-requested withdrawal</h2>
+    <p>
+      Use this only for a verified withdrawal request, including after a key was
+      revoked. This permanently deletes that participant’s study records and
+      leaves a deletion marker for earlier exports.
+    </p>
+    <label
+      >Anonymous participant ID<input id="withdrawId" maxlength="36"
+    /></label>
+    <label
+      ><input id="withdrawConfirmed" type="checkbox" />I have confirmed this
+      participant’s request to delete their study data.</label
+    >
+    <button id="withdrawParticipant">Delete requested participant data</button>
+  </section>
+  <script nonce="__NONCE__">
+    const $ = (id) => document.getElementById(id);
+    const nonce = "__NONCE__";
+    async function call(path, value) {
+      const response = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Local-Nonce": nonce },
+        body: JSON.stringify(value),
+      });
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error || "Request failed");
+      return data;
+    }
+    async function action(fn) {
+      $("message").textContent = "Working…";
+      try {
+        await fn();
+        $("message").textContent = "Done.";
+      } catch (e) {
+        $("message").textContent = e.message;
+      }
+    }
+    async function keys() {
+      const d = await call("/api", { action: "keys" });
+      $("capacity").textContent =
+        `${d.active} active / ${d.limit} maximum · ${d.available} slots available · Intake ${d.intakeOpen ? "open" : "paused"}`;
+      $("keys").replaceChildren();
+      for (const k of d.keys) {
+        const tr = document.createElement("tr");
+        for (const value of [
+          k.label + " / " + k.prefix + "…",
+          String(k.uses),
+          k.revoked ? "Revoked" : "Active",
+        ]) {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.append(td);
+        }
+        const td = document.createElement("td");
+        if (!k.revoked) {
+          const b = document.createElement("button");
+          b.textContent = "Revoke";
+          b.onclick = () =>
+            action(async () => {
+              await call("/api", { action: "revoke", id: k.id });
+              await keys();
+            });
+          td.append(b);
+        }
+        tr.append(td);
+        $("keys").append(tr);
+      }
+    }
+    $("create").onclick = () =>
+      action(async () => {
+        const d = await call("/api", {
+          action: "create",
+          count: Number($("count").value),
+          label: $("label").value,
+        });
+        $("newKeys").textContent = d.created
+          .map((k) => k.label + ": " + k.key)
+          .join("\n");
+        await keys();
+      });
+    $("refresh").onclick = () => action(keys);
+    $("inspect").onclick = () =>
+      action(async () => {
+        $("records").textContent = JSON.stringify(
+          await call("/api", { action: "summary" }),
+          null,
+          2,
+        );
+      });
+    $("export").onclick = () =>
+      action(async () => {
+        const manifest = await call("/api", { action: "export" });
+        const lines = [JSON.stringify(manifest) + "\n"];
+        for (const searchId of manifest.searchIds) {
+          lines.push(
+            JSON.stringify(await call("/api", { action: "export", searchId })) +
+              "\n",
+          );
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob(lines, { type: "application/x-ndjson" }),
+        );
+        a.download =
+          "cravewise-study-" + new Date().toISOString().slice(0, 10) + ".jsonl";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+    for (const [id, open] of [
+      ["pause", false],
+      ["open", true],
+    ])
+      $(id).onclick = () =>
+        action(async () => {
+          await call("/api", { action: "intake", open });
+          await keys();
+        });
+    $("purge").onclick = () =>
+      action(async () => {
+        $("records").textContent = JSON.stringify(
+          await call("/api", { action: "purge" }),
+        );
+      });
+    for (const [id, value] of [
+      ["start", "start"],
+      ["stop", "stop"],
+      ["gpuStatus", "status"],
+    ])
+      $(id).onclick = () =>
+        action(async () => {
+          $("gpu").textContent = JSON.stringify(
+            await call("/gpu", { action: value }),
+            null,
+            2,
+          );
+        });
+    $("withdrawParticipant").onclick = () =>
+      action(async () => {
+        if (!$("withdrawConfirmed").checked)
+          throw Error("Confirm the participant’s withdrawal request first.");
+        $("records").textContent = JSON.stringify(
+          await call("/api", {
+            action: "withdraw",
+            participantId: $("withdrawId").value,
+            confirm: "DELETE",
+          }),
+        );
+        $("withdrawConfirmed").checked = false;
+      });
+    action(keys);
+  </script>
+</html>

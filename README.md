@@ -21,6 +21,12 @@ this measures rediscovery, not general recommendation accuracy. The
 [benchmark package](backend/research/known_item/README.md) preserves queries,
 full rankings, audits and reproducible checks.
 
+The separate [human evaluation study](study/OPERATIONS.md) collects blinded live
+MiniLM/GPU comparisons, selected ranks and original recipe/search feedback, using
+reusable access keys and a local researcher dashboard. It does not change normal
+Flutter or Railway retrieval. See the [study protocol](docs/research/human-study-spec.md)
+and [verification results](docs/research/human-study-verification.md).
+
 The Flutter app connects to the publicly deployed Railway development API:
 **`https://cravewise-api-development.up.railway.app`**
 
