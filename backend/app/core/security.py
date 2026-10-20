@@ -1,7 +1,6 @@
 """Bounded safeguards for a single-worker, single-replica beta API."""
 
 import asyncio
-import json
 import logging
 from collections import OrderedDict
 from collections.abc import Callable
@@ -10,10 +9,12 @@ from ipaddress import ip_address
 from math import ceil
 from time import monotonic
 
+from pydantic import ValidationError
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.core.config import Settings
+from app.schemas.auth import LoginRequest
 
 logger = logging.getLogger(__name__)
 
@@ -192,12 +193,14 @@ class APISafeguards:
                 and scope["path"].rstrip("/") == "/api/v1/auth/login"
             ):
                 try:
-                    data = json.loads(buffer)
-                    email = data.get("email") if isinstance(data, dict) else None
-                except (ValueError, UnicodeDecodeError):
+                    # Use the route's exact validation/normalization, including
+                    # display names, Unicode normalization and IDNA domains.
+                    email = LoginRequest.model_validate_json(buffer).email
+                except ValidationError:
+                    # Invalid credentials cannot reach password verification.
                     email = None
-                if isinstance(email, str) and len(email) <= 254:
-                    key = sha256(email.strip().lower().encode()).hexdigest()
+                if email is not None:
+                    key = sha256(str(email).encode()).hexdigest()
                     retry = self.account_limiter.hit(
                         (key, "login"), self.settings.login_account_rate_limit
                     )

@@ -9,6 +9,7 @@ from app.core.config import Settings
 from app.core.database import api_transaction_limits
 from app.core.security import APISafeguards, FixedWindowLimiter
 from app.main import create_app
+from app.schemas.auth import LoginRequest
 
 
 def test_public_docs_are_closed_and_can_be_enabled_locally():
@@ -49,9 +50,22 @@ def test_global_quota_survives_rotating_client_addresses():
     assert client.get("/health").status_code != 429
 
 
-def test_login_account_quota_survives_ip_rotation_and_normalizes_email():
+@pytest.mark.parametrize(
+    "emails",
+    [
+        [" A@Example.COM ", "Alice <a@example.com>", "Bob <a@example.com>"],
+        ["caf\u00e9@example.com", "cafe\u0301@example.com", "Other <caf\u00e9@example.com>"],
+        ["a@xn--bcher-kva.de", "A@b\u00fccher.de", "Other <a@b\u00fccher.de>"],
+        ["a@example.com", "x" * 260 + " <a@example.com>", "a@example.com"],
+    ],
+)
+def test_login_account_quota_survives_ip_rotation_and_normalizes_email(emails):
     async def scenario():
+        identities = []
+
         async def downstream(scope, receive, send):
+            data = LoginRequest.model_validate_json((await receive())["body"])
+            identities.append(str(data.email))
             await send({"type": "http.response.start", "status": 401, "headers": []})
             await send({"type": "http.response.body", "body": b""})
 
@@ -64,13 +78,17 @@ def test_login_account_quota_survives_ip_rotation_and_normalizes_email():
             ),
             limiter=FixedWindowLimiter(60),
         )
-        for n in range(3):
+        now = [0.0]
+        guard.account_limiter.clock = lambda: now[0]
+        for n, email in enumerate([*emails, emails[0]]):
+            if n == 3:
+                now[0] = 900
             sent = []
 
-            async def receive():
+            async def receive(email=email):
                 return {
                     "type": "http.request",
-                    "body": json.dumps({"email": " A@Example.COM ", "password": "secret"}).encode(),
+                    "body": json.dumps({"email": email, "password": "synthetic"}).encode(),
                 }
 
             async def send(message, output=sent):
@@ -86,7 +104,10 @@ def test_login_account_quota_survives_ip_rotation_and_normalizes_email():
                 receive,
                 send,
             )
-            assert sent[0]["status"] == (401 if n < 2 else 429)
+            assert sent[0]["status"] == (429 if n == 2 else 401)
+            if n == 2:
+                assert (b"retry-after", b"900") in sent[0]["headers"]
+        assert len(identities) == 3 and len(set(identities)) == 1
         assert all("example" not in key[0] for key in guard.account_limiter.buckets)
         assert guard.active == 0
 
