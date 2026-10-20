@@ -26,6 +26,7 @@ os.environ.update(
 
 from config import load_config  # noqa: E402 - local paths and offline env must precede imports
 from local_pipeline import load, rank  # noqa: E402
+
 from research.human_study.engine import (  # noqa: E402
     complete_pair,
     ingredient_options,

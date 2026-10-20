@@ -3,6 +3,7 @@
 from unittest.mock import patch
 
 import pytest
+
 from research.human_study.engine import complete_pair, prepare_search
 
 

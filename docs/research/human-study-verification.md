@@ -80,6 +80,21 @@ formatting cover the study Python files. Production builds pass, and the final
 runtime dependency audit reports zero known vulnerabilities. CI repeats backend,
 web and Flutter checks on the PR; its actual result is recorded on GitHub.
 
+## CI portability repair
+
+The first PR run passed all 1,179 backend tests and Flutter checks, then exposed
+two clean-environment issues. npm 11.19 required nested optional
+`@emnapi/core@1.10.0` and `@emnapi/runtime@1.10.0` entries absent from the lock
+generated with npm 11.6.1. Reproducing the failure in an isolated clean directory
+and repairing the lock with npm 11.19 added those two records without changing
+any existing package version. Strict `npm ci --dry-run --ignore-scripts` now passes.
+
+Running Ruff from CI's `backend/` working directory also required six blank import
+separators in the new files. Those formatting changes pass the full backend/study
+lint and format scope; adapter tests pass again. Ranking behavior is unchanged.
+The retained fit artifact records the actual source bytes at measurement time.
+The PR's latest checks are the authoritative final CI result.
+
 ## Observed integration failures and repairs
 
 The first real hosted result was 14,229,990 bytes, exceeding the initial 12 MiB
@@ -114,9 +129,9 @@ credentials or participant data were uploaded as source.
 ## Hosting and practical limits
 
 Site project `appgprj_6ad6bfb38ad081919ff191f2787f2726` uses separate Workers/D1
-storage. Version 4 is deployed from source
-`f62d809576b1f434ae536f383bd1abc23b58f008`; deployment
-`appgdep_6ad70c0ca4ec8191b054fec5563bba82` succeeded with environment revision one.
+storage. Version 5 is deployed from source
+`077c33b451fa46641c18eddddb234f2ed99f95f5`; deployment
+`appgdep_6ad711853c5c8191a9280236ae98948e` succeeded with environment revision one.
 The landing page is reachable by URL; every study operation requires the app's
 key/session authorization. Admin and worker secrets stay server-side or in
 Windows user-encrypted local configuration.

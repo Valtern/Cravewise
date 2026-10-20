@@ -1,5 +1,24 @@
 # Human craving comparison platform
 
+## HANDOFF — 20 Oct 2026
+
+PR37 https://github.com/Valtern/Cravewise/pull/37 is open on experimental → main,
+UNMERGED. Initial implementation commit720dfc7; follow-up fixes only portable npm
+lock metadata and six blank import separators. No existing scoring policy changed.
+Site version5 source077c33b451fa46641c18eddddb234f2ed99f95f5 deployed successfully
+as appgdep_6ad711853c5c8191a9280236ae98948e at the same public key-gated URL.
+The first CI run passed1179backend tests and Flutter; clean-install/format fixes
+reproduce and pass locally. Consult the PR's latest checks for final CI status.
+
+Word milestone DONE ONCE,62pages; preserve it, do not append again. All61old pages
+identical in text/pixels; proof in docs/research/human-study-word-verification.json.
+All QA records withdrawn, activekeys0. GPU/previewstopped, localadmin8788available.
+Colab server sessions0/assignments0/usage0.00hr confirmed again; no study GPU Python
+process remains. Modal had no active apps. User starts GPU via local dashboard
+before friend testing and generates/shares their own reusable keys there.
+Source/models/downloads/runtime secrets remain ignored. No merge or release.
+This handoff supersedes all pending/paused statuses below.
+
 ## IMPLEMENTATION COMPLETE — GitHub handoff pending — 20 Oct 2026
 
 Site version4 LIVE: https://cravewise-taste-study.mochimochimaster123.chatgpt.site

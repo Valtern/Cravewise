@@ -7,6 +7,7 @@ from pathlib import Path
 
 def load(directory: Path):
     import torch
+
     from app.services.craving_pipeline import CravingPipeline
     from app.services.craving_plan import LocalQueryPlanner
     from app.services.craving_reranker import LocalReranker
@@ -23,6 +24,7 @@ def load(directory: Path):
 def rank(pipeline, payload):
     import torch
     import transformers
+
     from app.services.craving_pipeline import POLICY
     from app.services.craving_plan import MODEL_ID, MODEL_REVISION
     from app.services.craving_reranker import MODEL_ID as COARSE

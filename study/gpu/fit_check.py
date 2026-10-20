@@ -19,6 +19,7 @@ os.environ.update(
 )
 
 from local_pipeline import load, rank  # noqa: E402 - offline environment must precede imports
+
 from research.human_study.engine import complete_pair, prepare_search  # noqa: E402
 
 if __name__ == "__main__":

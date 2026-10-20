@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT.parent / "backend"))
 
 def provision(planner):
     import httpx
+
     from app.services import craving_plan, craving_reranker
 
     module = craving_plan if planner else craving_reranker
