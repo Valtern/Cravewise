@@ -3,6 +3,7 @@ import json
 from unittest.mock import Mock
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings
@@ -32,22 +33,70 @@ def test_large_json_is_compressed_without_changing_response(catalog_client):
     assert int(compressed.headers["content-length"]) < len(plain.content)
 
 
-def test_global_quota_survives_rotating_client_addresses():
+@pytest.mark.parametrize(
+    "path,setting",
+    [
+        ("/api/v1/recommendations", "global_recommendation_rate_limit"),
+        ("/api/v1/auth/register", "global_auth_rate_limit"),
+    ],
+)
+def test_global_quota_survives_rotating_client_addresses(path, setting):
     client = TestClient(
         create_app(
             Settings(
                 _env_file=None,
                 railway_environment_id="test",
-                global_recommendation_rate_limit=3,
+                **{setting: 3},
             )
         )
     )
     for n in range(6):
-        response = client.post(
-            "/api/v1/recommendations", json={}, headers={"X-Real-IP": f"192.0.2.{n}"}
-        )
+        response = client.post(path, json={}, headers={"X-Real-IP": f"192.0.2.{n}"})
         assert response.status_code == (503 if n < 3 else 429)
     assert client.get("/health").status_code != 429
+
+
+@pytest.mark.parametrize(
+    "method,path,setting",
+    [
+        ("POST", "/api/v1/recommendations", "recommendation_rate_limit"),
+        ("POST", "/api/v1/auth/register", "auth_rate_limit"),
+        ("GET", "/api/v1/ingredients", "read_rate_limit"),
+        ("POST", "/api/v1/auth/refresh", "auth_session_rate_limit"),
+    ],
+)
+def test_client_rejections_do_not_spend_shared_budgets(method, path, setting):
+    app = FastAPI()
+
+    @app.api_route(path, methods=[method])
+    async def downstream():
+        return {"ok": True}
+
+    now = [0.0]
+    guard = APISafeguards(
+        app,
+        settings=Settings(
+            _env_file=None,
+            railway_environment_id="test",
+            global_api_rate_limit=3,
+            global_auth_rate_limit=3,
+            global_recommendation_rate_limit=3,
+            **{setting: 1},
+        ),
+        limiter=FixedWindowLimiter(60, clock=lambda: now[0]),
+    )
+    with TestClient(guard) as client:
+        for attempt in range(8):
+            response = client.request(method, path, headers={"X-Real-IP": "192.0.2.1"})
+            assert response.status_code == (200 if attempt == 0 else 429)
+            if attempt:
+                assert response.headers["retry-after"] == "60"
+        for address in ("192.0.2.2", "192.0.2.3"):
+            assert client.request(method, path, headers={"X-Real-IP": address}).status_code == 200
+        # Shared limits still stop a third otherwise eligible client.
+        assert client.request(method, path, headers={"X-Real-IP": "192.0.2.4"}).status_code == 429
+        now[0] = 60
+        assert client.request(method, path, headers={"X-Real-IP": "192.0.2.1"}).status_code == 200
 
 
 @pytest.mark.parametrize(
