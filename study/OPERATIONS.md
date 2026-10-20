@@ -21,9 +21,18 @@ page is reachable by URL; study data requires a valid reusable key. The owner-on
 local admin dashboard binds **http://127.0.0.1:8788**. Launch it by running
 `study/admin/start.cmd` from this Windows checkout. Keep its terminal running.
 The admin secret and worker secret are stored in
-`%LOCALAPPDATA%\CraveWiseStudy\config.bin` using Windows user-bound DPAPI encryption.
+`study/.sites-runtime/admin-config.bin` using Windows user-bound DPAPI encryption.
+The path is anchored to this checkout, independent of the working directory or
+`LOCALAPPDATA`. The runtime folder is ignored by Git and excluded from publication.
+An existing `%LOCALAPPDATA%\CraveWiseStudy\config.bin` is imported automatically
+after successful decryption if the checkout configuration is absent.
 They are not delivered to the browser, committed, or included in research exports.
 Do not share that configuration or copy it to another Windows account.
+
+After a laptop restart, run the same `study/admin/start.cmd`, open the local
+dashboard, and press **Start laptop GPU**. Setup is persistent; existing participant
+keys and study records remain hosted. Keep the encrypted runtime file and use the
+same Windows account. No Codex session or setup process needs to remain running.
 
 1. Open the local dashboard and generate a key for each participant. You can see
    active, maximum (50), and available counts. Generate 1–20 keys in a batch.
@@ -105,9 +114,10 @@ runtime secrets. Lost configuration requires securely reprovisioning those secre
 and redeploying the same website; participant keys and records stay in D1.
 
 If startup reports missing credentials, check the path printed in the message.
-Run the dashboard under the Windows account used during setup. A sandbox or
-different account can have a different `LOCALAPPDATA`; encrypted credentials are
-also bound to the Windows user. Do not put participant access keys into setup or
+Run the dashboard under the Windows account used during setup. The persistent
+checkout configuration is independent of `LOCALAPPDATA`; that variable is used
+only for importing the old setup once. Credentials remain bound to the Windows
+user. Do not put participant access keys into setup or
 paste admin/worker secrets into chat. The launcher now exits with a setup hint
 when the file is missing or unreadable, or decryption fails. Reprovision only if
 the original encrypted configuration cannot be used.

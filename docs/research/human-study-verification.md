@@ -202,3 +202,14 @@ Startup now explains missing, unreadable or undecryptable configuration without 
 raw traceback or credential contents. Regression coverage includes the missing
 file subprocess path, an actual Windows DPAPI round trip and corrupted credentials.
 The dashboard was left running on loopback for the user to use.
+
+The subsequent restart fix anchors configuration to ignored
+`study/.sites-runtime/admin-config.bin`, shared by the admin and GPU worker,
+instead of depending on the launching process's `LOCALAPPDATA`. Verified legacy
+DPAPI ciphertext is imported once and persisted atomically; no plaintext secret
+file or credential rotation is involved. Five focused tests pass under the normal
+Windows account, including a fresh process loading after the legacy file is
+removed and `LOCALAPPDATA` changes. The old dashboard was stopped and the exact
+`start.cmd` launched afresh from `C:/Windows`; dashboard and hosted key management
+both returned HTTP 200. This tests process restart, not an actual laptop reboot.
+The new dashboard remains running; the GPU remains off.

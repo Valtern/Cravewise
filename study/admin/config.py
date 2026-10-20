@@ -3,6 +3,7 @@
 import ctypes
 import json
 import os
+import tempfile
 from ctypes import wintypes
 from pathlib import Path
 
@@ -16,7 +17,8 @@ class Blob(ctypes.Structure):
 
 
 def config_path():
-    return Path(os.environ["LOCALAPPDATA"]) / "CraveWiseStudy" / "config.bin"
+    # Anchor to this checkout, not the launching process's profile or directory.
+    return Path(__file__).resolve().parents[1] / ".sites-runtime/admin-config.bin"
 
 
 def protect(raw, decrypt=False):
@@ -39,29 +41,58 @@ def protect(raw, decrypt=False):
         ctypes.windll.kernel32.LocalFree(output.data)
 
 
-def load_config():
+def write_encrypted_config(encrypted):
+    """Persist only DPAPI ciphertext; replace atomically so interrupted setup is safe."""
     target = config_path()
+    temporary = None
     try:
-        encrypted = target.read_bytes()
-    except FileNotFoundError:
-        raise ConfigError(
-            f"No saved study credentials found at {target}. "
-            "Run the secure study setup for this Windows account; "
-            "see study/OPERATIONS.md (Reprovision and verify). "
-            "Participant access keys cannot configure the researcher dashboard."
-        ) from None
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(
+            dir=target.parent, prefix=".admin-", delete=False
+        ) as stream:
+            temporary = Path(stream.name)
+            stream.write(encrypted)
+        temporary.replace(target)
     except OSError:
         raise ConfigError(
-            f"Cannot read saved study credentials at {target}. Check file access."
+            f"Cannot save encrypted study credentials at {target}. Check file access."
         ) from None
-    try:
-        return json.loads(protect(encrypted, decrypt=True))
-    except (OSError, ValueError):
-        raise ConfigError(
-            "Saved study credentials could not be decrypted or decoded. "
-            "Use the Windows account that completed setup, or securely reprovision; "
-            "see study/OPERATIONS.md (Reprovision and verify)."
-        ) from None
+    finally:
+        if temporary:
+            temporary.unlink(missing_ok=True)
+
+
+def load_config():
+    target = config_path()
+    sources = [target]
+    if os.environ.get("LOCALAPPDATA"):
+        sources.append(Path(os.environ["LOCALAPPDATA"]) / "CraveWiseStudy/config.bin")
+    for source in sources:
+        try:
+            encrypted = source.read_bytes()
+        except FileNotFoundError:
+            continue
+        except OSError:
+            raise ConfigError(
+                f"Cannot read saved study credentials at {source}. Check file access."
+            ) from None
+        try:
+            value = json.loads(protect(encrypted, decrypt=True))
+        except (OSError, ValueError):
+            raise ConfigError(
+                "Saved study credentials could not be decrypted or decoded. "
+                "Use the Windows account that completed setup, or securely reprovision; "
+                "see study/OPERATIONS.md (Reprovision and verify)."
+            ) from None
+        if source != target:
+            write_encrypted_config(encrypted)
+        return value
+    raise ConfigError(
+        f"No saved study credentials found at {target}. "
+        "Run the secure study setup for this Windows account; "
+        "see study/OPERATIONS.md (Reprovision and verify). "
+        "Participant access keys cannot configure the researcher dashboard."
+    )
 
 
 if __name__ == "__main__":
@@ -74,7 +105,5 @@ if __name__ == "__main__":
         raise ValueError("Use the published HTTPS study URL")
     if any(len(value[k]) < 40 for k in ("admin", "worker")):
         raise ValueError("Invalid credentials")
-    target = config_path()
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(protect(json.dumps(value).encode()))
+    write_encrypted_config(protect(json.dumps(value).encode()))
     print("Saved study credentials using Windows user-bound encryption.")

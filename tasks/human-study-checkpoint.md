@@ -1,5 +1,20 @@
 # Human craving comparison platform
 
+## PERSISTENT LAUNCHER FIX — 20 Oct 2026
+
+Config now lives at study/.sites-runtime/admin-config.bin (Git ignored, DPAPI
+encrypted, 454 bytes), anchored to config.py rather than LOCALAPPDATA/CWD. Existing
+legacy encrypted config verified and imported atomically; no secrets rotated.
+Admin and GPU worker share this persistent loader. Five normal-Windows tests pass,
+including migration followed by a fresh process with absent legacy file and a
+different LOCALAPPDATA. Prior dashboard PID29312 stopped, GPU confirmed off;
+exact start.cmd launched from C:/Windows in new exec session26576. Dashboard and
+hosted key controls HTTP200 after restart. This was a process restart, not a reboot.
+User can reboot then run start.cmd and start the GPU from the local dashboard;
+no Codex process/setup is required. Do not delete the ignored encrypted config.
+No model/hosted code/Word milestone changed. This supersedes prior config paths
+and the previous admin session number below.
+
 ## STARTUP FOLLOW-UP — 20 Oct 2026
 
 User reported missing config.bin when launching start.cmd. Existing encrypted
