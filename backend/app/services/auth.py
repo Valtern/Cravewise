@@ -281,6 +281,10 @@ def change_password(
     password: str,
     settings: Settings,
 ) -> None:
+    # Legacy mode cannot safely revoke device credentials in the optional schema.
+    # Do not change a password and later reactivate a credential bound to it.
+    if not settings.auth_security_enabled:
+        raise HTTPException(503, "Password changes are temporarily unavailable")
     if settings.auth_security_enabled:
         from app.services.account_security import gate
 

@@ -46,8 +46,6 @@ class _AccountSecurityPanelState extends ConsumerState<AccountSecurityPanel> {
           : <String, dynamic>{};
       if (mounted) {
         setState(() {
-          _supported = supported;
-          _fingerprint = enabled;
           _verified = status['verified'] == true;
           _emailAvailable = capabilities['email_available'] == true;
         });

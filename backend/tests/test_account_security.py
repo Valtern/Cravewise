@@ -212,6 +212,28 @@ def test_device_endpoints_disabled_without_touching_new_schema(security_client):
     assert client.get("/api/v1/auth/capabilities").json()["fingerprint_login_available"] is False
 
 
+def test_security_rollback_cannot_change_password_without_revoking_device_credentials(
+    security_client,
+):
+    client = security_client
+    tokens = register(client)
+    device = enroll_device(client, tokens).json()
+    client.app.state.settings.auth_security_enabled = False
+    response = client.post(
+        "/api/v1/auth/password",
+        json={"current_password": PASSWORD, "password": "nextpass"},
+        headers=bearer(tokens),
+    )
+    assert response.status_code == 503
+    # Neither password nor credential silently changed during the rollback.
+    assert (
+        client.post("/api/v1/auth/login", json={"email": EMAIL, "password": PASSWORD}).status_code
+        == 200
+    )
+    client.app.state.settings.auth_security_enabled = True
+    assert device_login(client, device["device_token"]).status_code == 200
+
+
 def test_account_is_created_only_after_single_use_proof(security_client):
     client = security_client
     request_id = str(uuid4())
