@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import event, select
 from sqlalchemy.orm import Session
 
-from app.core.config import Settings
+from app.core.settings import Settings
 from app.main import create_app
 from app.models import Ingredient
 from app.services.ingredients import list_ingredient_summaries

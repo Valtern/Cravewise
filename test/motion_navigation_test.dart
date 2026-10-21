@@ -12,6 +12,7 @@ import 'package:cravewise/shared/theme/app_theme.dart';
 import 'package:cravewise/shared/widgets/grain_background.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -88,6 +89,24 @@ double _translation(WidgetTester tester, String route) => tester
     .dx;
 
 void main() {
+  setUp(() {
+    // Motion tests model an installed Android client; native build identity is
+    // independent of animation. Missing/hung metadata is covered separately.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('com.cravewise.cravewise/updates'),
+          (call) async => call.method == 'installedApp'
+              ? {'version': '0.7.6', 'versionCode': 25}
+              : null,
+        );
+  });
+  tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('com.cravewise.cravewise/updates'),
+          null,
+        );
+  });
   testWidgets(
     'restriction popup retains Your Needs before, during and after use',
     (tester) async {

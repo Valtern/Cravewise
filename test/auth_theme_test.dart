@@ -346,7 +346,7 @@ void main() {
     await tester.ensureVisible(find.byKey(const ValueKey('auth_submit')));
     await tester.tap(find.byKey(const ValueKey('auth_submit')));
     await tester.pumpAndSettle();
-    expect(find.text('Use at least 12 characters.'), findsOneWidget);
+    expect(find.text('Use at least 8 characters.'), findsOneWidget);
     expect(calls, 0);
     await tester.enterText(
       find.byKey(const ValueKey('auth_password')),
@@ -463,7 +463,7 @@ void main() {
       await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
       expect(find.text('alex@example.com'), findsOneWidget);
-      expect(find.text('Change password'), findsNothing);
+      expect(find.text('Change password'), findsOneWidget);
       await tester.enterText(
         find.byKey(const ValueKey('settings_name')),
         'Mei',

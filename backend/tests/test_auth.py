@@ -6,8 +6,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
-from app.core.config import Settings
 from app.core.database import Base, get_session
+from app.core.settings import Settings
 from app.main import create_app
 from app.models.accounts import Customer, CustomerSession
 from app.services.auth import passwords, token_hash
@@ -229,7 +229,7 @@ def test_customer_cannot_read_or_modify_another_customer(auth_client):
 @pytest.mark.parametrize(
     "invalid",
     [
-        {"password": "tiny-secret"},
+        {"password": "tiny"},
         {"email": "bad"},
         {"name": " "},
         {"password": "x" * 129},

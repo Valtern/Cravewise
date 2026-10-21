@@ -6,8 +6,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
-from app.core.config import Settings
 from app.core.database import Base, get_session
+from app.core.settings import Settings
 from app.main import create_app
 from app.models import Recipe
 

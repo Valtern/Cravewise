@@ -10,8 +10,8 @@ from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
-from app.core.config import Settings
 from app.core.database import Base, get_session
+from app.core.settings import Settings
 from app.data.ingestion.mappings import REVIEWED_RECIPES
 from app.data.ingestion.parsers import Batch
 from app.data.ingestion.storage import Promotion, promote, stage_batch

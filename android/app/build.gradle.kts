@@ -33,6 +33,7 @@ android {
     }
 
     defaultConfig {
+        manifestPlaceholders["appLabel"] = "CraveWise"
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.cravewise.cravewise"
         // You can update the following values to match your application needs.
@@ -55,6 +56,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Isolate test credentials and local backend settings from the installed release.
+            applicationIdSuffix = ".authdebug"
+            manifestPlaceholders["appLabel"] = "CraveWise auth test"
+        }
         release {
             signingConfig = signingConfigs.findByName("cravewiseRelease")
         }

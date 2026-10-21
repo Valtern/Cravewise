@@ -17,6 +17,8 @@ dependencies = [
   "alembic>=1.13,<2",
   "pwdlib[argon2]>=0.3,<1",
   "email-validator>=2.2,<3",
+  # Avoid the revoked emSign trust anchors in transitive HTTP clients.
+  "certifi>=2026.10.19",
   "onnxruntime==1.23.2",
   "tokenizers==0.22.2",
   "numpy>=2,<3",

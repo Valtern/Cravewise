@@ -12,8 +12,8 @@ from app.api.routes.health import router as health_router
 from app.api.routes.ingredients import router as ingredients_router
 from app.api.routes.recipes import router as recipes_router
 from app.api.routes.recommendations import router as recommendations_router
-from app.core.config import Settings, get_settings
 from app.core.security import APISafeguards, FixedWindowLimiter
+from app.core.settings import Settings, get_settings
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -28,6 +28,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.limiter = FixedWindowLimiter(settings.rate_limit_window_seconds)
+
+    @app.get("/api/v1/client-policy")
+    def client_policy():
+        return JSONResponse(
+            {
+                "minimum_android_build": settings.minimum_android_build,
+                "enforced": settings.minimum_android_enforced,
+            },
+            headers={"Cache-Control": "no-store"},
+        )
 
     @app.exception_handler(SQLAlchemyError)
     async def database_error(_request: Request, _error: SQLAlchemyError):

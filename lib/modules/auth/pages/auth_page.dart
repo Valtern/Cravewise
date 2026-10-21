@@ -7,6 +7,7 @@ import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/grain_background.dart';
 import '../providers/auth_provider.dart';
 import '../services/auth_service.dart';
+import 'email_code_page.dart';
 
 class AuthPage extends ConsumerStatefulWidget {
   const AuthPage({super.key, this.register = false});
@@ -25,6 +26,31 @@ class _AuthPageState extends ConsumerState<AuthPage> {
   bool _obscure = true;
   String? _error;
 
+  Future<void> _fingerprint({bool forget = false}) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final controller = ref.read(authProvider.notifier);
+      if (forget) {
+        await controller.forgetFingerprint();
+      } else {
+        await controller.unlockFingerprint();
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = error is AuthFailure
+              ? error.message
+              : 'Could not unlock. Please use your password.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   void dispose() {
     _name.dispose();
@@ -41,6 +67,29 @@ class _AuthPageState extends ConsumerState<AuthPage> {
       _error = null;
     });
     try {
+      if (widget.register) {
+        final capabilities = await ref.read(authServiceProvider).capabilities();
+        if (!mounted) return;
+        if (capabilities['email_available'] == true) {
+          await Navigator.push<void>(
+            context,
+            MaterialPageRoute(
+              builder: (_) => EmailCodePage(
+                purpose: 'registration',
+                email: _email.text.trim(),
+                name: _name.text,
+                password: _password.text,
+              ),
+            ),
+          );
+          return;
+        }
+        if (capabilities['registration_verification_required'] == true) {
+          throw const AuthFailure(
+            'Email delivery is temporarily unavailable. Please try again later.',
+          );
+        }
+      }
       await ref
           .read(authProvider.notifier)
           .signIn(
@@ -102,6 +151,25 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                     ).textTheme.bodyLarge?.copyWith(color: AppPalette.muted),
                   ),
                   const SizedBox(height: 24),
+                  if (!widget.register &&
+                      ref.watch(authProvider).fingerprintAvailable) ...[
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        onPressed: _busy ? null : _fingerprint,
+                        icon: const Icon(Icons.fingerprint),
+                        label: const Text('Sign in with fingerprint'),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _busy
+                          ? null
+                          : () => _fingerprint(forget: true),
+                      child: const Text('Remove saved account from this phone'),
+                    ),
+                    const Text('Or sign in with your password'),
+                    const SizedBox(height: 20),
+                  ],
                   Padding(
                     padding: EdgeInsets.zero,
                     child: Form(
@@ -193,7 +261,7 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                                 ),
                                 counterText: '',
                                 helperText: widget.register
-                                    ? 'At least 12 characters.'
+                                    ? 'At least 8 characters.'
                                     : null,
                                 suffixIcon: IconButton(
                                   tooltip: _obscure
@@ -215,8 +283,11 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                                 if (value == null || value.isEmpty) {
                                   return 'Enter your password.';
                                 }
-                                if (widget.register && value.length < 12) {
-                                  return 'Use at least 12 characters.';
+                                if (widget.register && value.runes.length < 8) {
+                                  return 'Use at least 8 characters.';
+                                }
+                                if (value.runes.length > 128) {
+                                  return 'Use at most 128 characters.';
                                 }
                                 return null;
                               },
@@ -274,6 +345,15 @@ class _AuthPageState extends ConsumerState<AuthPage> {
                   ),
                   const SizedBox(height: 16),
                   if (!widget.register) ...[
+                    TextButton(
+                      onPressed: _busy
+                          ? null
+                          : () => openRecovery(
+                              context,
+                              initialEmail: _email.text,
+                            ),
+                      child: const Text('Forgot password?'),
+                    ),
                     const Row(
                       children: [
                         Expanded(child: Divider()),

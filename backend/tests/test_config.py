@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from app.core.config import Settings
+from app.core.settings import Settings
 from app.schemas.constraints import MealSearchConstraints
 
 

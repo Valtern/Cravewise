@@ -1,5 +1,8 @@
 # CraveWise
 
+Account verification, recovery, fingerprint unlock, session policy and safe rollout
+instructions are documented in [Account security](docs/account-security.md).
+
 CraveWise is a meal planning companion with a Flutter mobile and web frontend and a FastAPI backend with deterministic Phase 1 meal recommendations.
 
 The [first formal Phase 1 evaluation](docs/research/phase1-results.md) compares 104

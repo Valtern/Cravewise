@@ -11,9 +11,14 @@ final authServiceProvider = Provider<AuthService>(
 );
 
 class AuthFailure implements Exception {
-  const AuthFailure(this.message, {this.expired = false});
+  const AuthFailure(
+    this.message, {
+    this.expired = false,
+    this.retryAfterSeconds,
+  });
   final String message;
   final bool expired;
+  final int? retryAfterSeconds;
 }
 
 class AuthService {
@@ -26,6 +31,7 @@ class AuthService {
   bool _signingOut = false;
   int _generation = 0;
   Future<void> _storageOperation = Future<void>.value();
+  String? expiryNotice;
 
   Future<Customer?> bootstrap() async {
     final generation = _generation;
@@ -33,6 +39,8 @@ class AuthService {
       final saved = await _store.read();
       if (generation != _generation) return null;
       _refresh = saved;
+    } on FingerprintLocked {
+      rethrow;
     } catch (_) {
       throw const AuthFailure(
         'Could not read your secure session. Please retry.',
@@ -44,6 +52,7 @@ class AuthService {
     } on AuthFailure catch (error) {
       if (!error.expired) rethrow;
       await clear();
+      expiryNotice = error.message;
       return null;
     }
   }
@@ -62,7 +71,195 @@ class AuthService {
         if (name != null) 'name': name.trim(),
       },
     );
+    // Preserve opt-in for this account, but never transfer it to another account.
+    if (_store case final FingerprintSessionStore store) {
+      if (await store.fingerprintEnabled()) {
+        final customer = data['customer'] as Map<String, dynamic>;
+        if (await store.fingerprintCustomerId() != customer['id']) {
+          await _serializeStorage(store.clear);
+        } else {
+          _access = data['access_token'] as String;
+          final device = await _request(
+            '/fingerprint/enroll',
+            authorized: true,
+            data: {'credential_id': await store.fingerprintCredentialId()},
+          );
+          await _serializeStorage(
+            () => store.replaceFingerprint(
+              device['device_token'] as String,
+              customerId: customer['id'] as int,
+              credentialId: device['credential_id'] as String,
+            ),
+          );
+        }
+      }
+    }
     return _save(data, generation);
+  }
+
+  Future<Map<String, dynamic>> capabilities() async {
+    try {
+      return await _request('/capabilities', method: 'GET');
+    } on AuthFailure {
+      // Email flows themselves fail closed if unsupported; ordinary login remains.
+      return {};
+    }
+  }
+
+  Future<Map<String, dynamic>> startCode({
+    required String purpose,
+    required String email,
+    required String requestId,
+    String? name,
+    String? password,
+  }) {
+    final data = {
+      'email': email.trim().toLowerCase(),
+      'request_id': requestId,
+      if (name != null) 'name': name.trim(),
+      if (password != null) 'password': password,
+    };
+    if (purpose == 'verification') {
+      return _accountRequest('POST', path: '/verification/start', data: data);
+    }
+    return _request('/$purpose/start', data: data);
+  }
+
+  Future<Customer> finishRegistration(String challengeId, String code) async {
+    final generation = _generation;
+    final data = await _request(
+      '/registration/finish',
+      data: {'challenge_id': challengeId, 'code': code},
+    );
+    return _save(data, generation);
+  }
+
+  Future<void> finishCode({
+    required String purpose,
+    required String challengeId,
+    required String code,
+    String? password,
+  }) async {
+    final data = {
+      'challenge_id': challengeId,
+      'code': code,
+      if (password != null) 'password': password,
+    };
+    if (purpose == 'verification') {
+      await _accountRequest('POST', path: '/verification/finish', data: data);
+    } else {
+      await _request('/$purpose/finish', data: data);
+    }
+  }
+
+  Future<Map<String, dynamic>> emailStatus() =>
+      _accountRequest('GET', path: '/email-status');
+
+  Future<void> changePassword(String current, String password) async {
+    await _accountRequest(
+      'POST',
+      path: '/password',
+      data: {'current_password': current, 'password': password},
+    );
+    await clear();
+  }
+
+  Future<bool> fingerprintSupported() async =>
+      _store is FingerprintSessionStore &&
+      await (_store).fingerprintSupported();
+  Future<bool> fingerprintEnabled() async =>
+      _store is FingerprintSessionStore && await (_store).fingerprintEnabled();
+  Future<void> setFingerprint(bool enabled) async {
+    final generation = _generation;
+    if (_store is! FingerprintSessionStore || _refresh == null) {
+      throw const AuthFailure(
+        'Sign in with your password to set up fingerprint unlock.',
+      );
+    }
+    final store = _store;
+    Map<String, dynamic>? device;
+    try {
+      if (enabled) {
+        final customer = await currentCustomer();
+        device = await _accountRequest(
+          'POST',
+          path: '/fingerprint/enroll',
+          data: {'credential_id': await store.fingerprintCredentialId()},
+        );
+        await _serializeStorage(() async {
+          if (generation != _generation) throw const FingerprintLocked();
+          await store.enableFingerprint(
+            device!['device_token'] as String,
+            customerId: customer.id,
+            credentialId: device['credential_id'] as String,
+          );
+          await store.write(_refresh!);
+        });
+      } else {
+        final id = await store.fingerprintCredentialId();
+        if (id != null) {
+          await _accountRequest(
+            'POST',
+            path: '/fingerprint/remove',
+            data: {'credential_id': id},
+          );
+        }
+        await _serializeStorage(() => store.disableFingerprint(_refresh!));
+      }
+    } catch (_) {
+      if (device != null) {
+        try {
+          await _accountRequest(
+            'POST',
+            path: '/fingerprint/remove',
+            data: {'credential_id': device['credential_id']},
+          );
+        } catch (_) {}
+      }
+      throw const AuthFailure(
+        'Fingerprint setup could not complete. Password sign-in is available.',
+      );
+    }
+  }
+
+  Future<Customer> unlockFingerprint() async {
+    final generation = _generation;
+    if (_store is! FingerprintSessionStore) throw const FingerprintLocked();
+    final String credential;
+    try {
+      credential = await (_store).unlockFingerprint();
+    } catch (_) {
+      throw const AuthFailure(
+        'Fingerprint unlock did not complete. Retry or use your password.',
+      );
+    }
+    try {
+      final data = await _request(
+        '/fingerprint/login',
+        data: {'device_token': credential},
+      );
+      if (generation != _generation) {
+        throw const AuthFailure('Fingerprint sign-in was cancelled.');
+      }
+      final owner = await (_store).fingerprintCustomerId();
+      if ((data['customer'] as Map)['id'] != owner) {
+        await clear();
+        throw const AuthFailure(
+          'Saved account could not be verified. Please use your password.',
+          expired: true,
+        );
+      }
+      return await _save(data, generation);
+    } on AuthFailure catch (error) {
+      if (error.expired) {
+        await clear();
+        throw const AuthFailure(
+          'Fingerprint login has expired or was removed. Sign in with your password and enable it again.',
+          expired: true,
+        );
+      }
+      rethrow;
+    }
   }
 
   Future<Customer> _save(Map<String, dynamic> data, int generation) async {
@@ -164,19 +361,23 @@ class AuthService {
       revoked = false;
     }
     try {
-      await clear();
+      await clear(preserveFingerprint: true);
     } finally {
       _signingOut = false;
     }
     return revoked;
   }
 
-  Future<void> clear() async {
+  Future<void> clear({bool preserveFingerprint = false}) async {
     _generation++;
     _access = null;
     _refresh = null;
     try {
-      await _serializeStorage(_store.clear);
+      await _serializeStorage(
+        preserveFingerprint && _store is FingerprintSessionStore
+            ? (_store).lock
+            : _store.clear,
+      );
     } catch (_) {
       throw const AuthFailure(
         'Could not remove the saved session. Please retry logout.',
@@ -250,8 +451,26 @@ class AuthService {
           );
         }
         throw const AuthFailure(
-          'Please check your name, email and password. Passwords need at least 12 characters.',
+          'Please check your details. New passwords must contain 8–128 characters; codes have 8 digits.',
         );
+      }
+      if (status == 429) {
+        final seconds = int.tryParse(
+          error.response?.headers.value('retry-after') ?? '',
+        );
+        throw AuthFailure(
+          seconds == null
+              ? 'Too many attempts. Please wait before retrying.'
+              : 'Too many attempts. Try again in ${(seconds / 60).ceil()} minute(s).',
+          retryAfterSeconds: seconds,
+        );
+      }
+      if (status == 400 || status == 403 || status == 503 || status == 426) {
+        final detail = error.response?.data;
+        final message = detail is Map ? detail['detail'] : null;
+        if (message is String && message.length <= 200) {
+          throw AuthFailure(message);
+        }
       }
       if (status == null && error.type == DioExceptionType.unknown) {
         throw const AuthFailure(

@@ -4,4 +4,6 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- USB reverse connects only the isolated debug app to a loopback test API. -->
+    <application android:networkSecurityConfig="@xml/debug_network_security_config" />
 </manifest>

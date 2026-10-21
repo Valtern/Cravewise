@@ -8,8 +8,8 @@ from sqlalchemy import create_engine, event, func, select
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
-from app.core.config import Settings
 from app.core.database import Base, get_session
+from app.core.settings import Settings
 from app.data.ingestion.mappings import REAL_CATALOG
 from app.data.promote_real_catalog import promote_real_catalog
 from app.data.promote_reviewed_catalog import promote_reviewed_catalog
