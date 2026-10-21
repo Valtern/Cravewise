@@ -395,21 +395,23 @@ void main() {
       );
       addTearDown(container.dispose);
       await mountEvidence(tester, container, const PantryPage());
-      expect(find.byType(IngredientTile), findsNWidgets(93));
-      expect(
-        tester.widget<IndexNavigation>(find.byType(IndexNavigation)).pageCount,
-        7,
-      );
-      final lastPage = find.byKey(const ValueKey('index_page_7'));
-      await tester.ensureVisible(lastPage);
-      await tester.tap(lastPage);
+      expect(find.byType(IngredientTile).evaluate().length, lessThan(30));
+      final all = find.byKey(const ValueKey('pantry_view_all'));
+      await tester.ensureVisible(all);
+      await tester.tap(all);
       await tester.pumpAndSettle();
-      expect(
-        tester.widget<IndexNavigation>(find.byType(IndexNavigation)).page,
-        7,
-      );
+      expect(find.text('93 shown · 93 ingredients available'), findsOneWidget);
+      expect(find.byType(IndexNavigation), findsNothing);
       final silken = find.byKey(const ValueKey('ingredient_silken tofu'));
-      await tester.ensureVisible(silken);
+      final list = find.byKey(const ValueKey('pantry_ingredient_list'));
+      await tester.ensureVisible(list);
+      await tester.scrollUntilVisible(
+        silken,
+        250,
+        scrollable: find
+            .descendant(of: list, matching: find.byType(Scrollable))
+            .first,
+      );
       await tester.tap(silken);
       await tester.pumpAndSettle();
       expect(container.read(pantryProvider), {'silken tofu'});
@@ -418,13 +420,11 @@ void main() {
       expect(find.byType(IngredientTile), findsOneWidget);
       expect(find.text('Dark chocolate'), findsOneWidget);
       expect(find.byKey(const ValueKey('chip_silken tofu')), findsOneWidget);
-      expect(
-        tester.widget<IndexNavigation>(find.byType(IndexNavigation)).page,
-        1,
-      );
+      expect(find.byType(IndexNavigation), findsNothing);
       await tester.enterText(find.byType(TextField), '');
       await tester.pumpAndSettle();
-      expect(find.byType(IngredientTile), findsNWidgets(93));
+      expect(find.byType(IngredientTile).evaluate().length, lessThan(30));
+      expect(find.text('93 shown · 93 ingredients available'), findsOneWidget);
       expect(container.read(pantryProvider), {'silken tofu'});
       expect(catalogRequests, 1);
       expect(tester.takeException(), isNull);

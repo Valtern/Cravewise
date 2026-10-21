@@ -7,9 +7,8 @@ import '../../../shared/layouts/app_scaffold.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
 import '../../../shared/widgets/section_heading.dart';
-import '../../../shared/widgets/scroll_index_list.dart';
 import '../providers/pantry_provider.dart';
-import '../widgets/ingredient_tile.dart';
+import '../widgets/pantry_browser.dart';
 import '../widgets/selected_pantry_chips.dart';
 
 class PantryPage extends ConsumerStatefulWidget {
@@ -44,10 +43,11 @@ class _PantryPageState extends ConsumerState<PantryPage> {
           controller: _searchController,
           decoration: InputDecoration(
             prefixIcon: const Icon(Icons.search),
-            hintText: 'Search ingredients (e.g., rice, egg, spinach)',
+            hintText: 'Search ingredients or native names',
             suffixIcon: _query.isNotEmpty
                 ? IconButton(
                     icon: const Icon(Icons.clear, size: 18),
+                    tooltip: 'Clear ingredient search',
                     onPressed: () {
                       _searchController.clear();
                       setState(() => _query = '');
@@ -67,15 +67,19 @@ class _PantryPageState extends ConsumerState<PantryPage> {
           duration: AppMotion.duration(context, 250),
           curve: Curves.easeInOut,
           child: SelectedPantryChips(
-            selected: selected,
+            selected: selected.take(8).toSet(),
             catalog: catalogAsync.valueOrNull ?? const [],
             onDeleted: ref.read(pantryProvider.notifier).remove,
           ),
         ),
+        if (selected.length > 8)
+          Text(
+            'Use Selected below to view all ${selected.length} ingredients.',
+          ),
         const SizedBox(height: 16),
-        const SectionHeading(title: 'Canonical ingredients'),
+        const SectionHeading(title: 'Find ingredients'),
         const Text(
-          'Related forms have different preparation and amounts. Select the specific ingredient you have; related forms do not count as matches.',
+          'Choose the specific form you have. Categories help you browse; related forms remain separate ingredients.',
         ),
         const SizedBox(height: 12),
         AnimatedSwitcher(
@@ -132,61 +136,12 @@ class _PantryPageState extends ConsumerState<PantryPage> {
                 ],
               ),
             ),
-            data: (catalog) {
-              final queryLower = _query.toLowerCase();
-              final matches = catalog
-                  .where(
-                    (item) =>
-                        item.name.toLowerCase().contains(queryLower) ||
-                        item.displayName.toLowerCase().contains(queryLower),
-                  )
-                  .toList();
-
-              return AppPanel(
-                key: ValueKey('pantry_data_${matches.length}'),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 0,
-                ),
-                child: matches.isEmpty
-                    ? Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 24),
-                        child: Center(
-                          child: Text(
-                            'No ingredients match "$_query".',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                        ),
-                      )
-                    : ScrollIndexList(
-                        key: ValueKey(queryLower),
-                        pageSize: 15,
-                        maxHeight: (MediaQuery.sizeOf(context).height * 0.34)
-                            .clamp(200, 400),
-                        children: [
-                          for (var index = 0; index < matches.length; index++)
-                            Column(
-                              children: [
-                                IngredientTile(
-                                  key: ValueKey(
-                                    'ingredient_${matches[index].name}',
-                                  ),
-                                  ingredient: matches[index],
-                                  selected: selected.contains(
-                                    matches[index].name,
-                                  ),
-                                  onTap: () => ref
-                                      .read(pantryProvider.notifier)
-                                      .toggle(matches[index].name),
-                                ),
-                                if (index < matches.length - 1)
-                                  const Divider(height: 1),
-                              ],
-                            ),
-                        ],
-                      ),
-              );
-            },
+            data: (catalog) => PantryBrowser(
+              catalog: catalog,
+              selected: selected,
+              query: _query,
+              onToggle: ref.read(pantryProvider.notifier).toggle,
+            ),
           ),
         ),
         const SizedBox(height: 28),

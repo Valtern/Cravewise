@@ -15,6 +15,7 @@ abstract final class AppPalette {
 abstract final class AppTheme {
   static final light = ThemeData(
     useMaterial3: true,
+    fontFamilyFallback: const ['CraveWiseCatalog'],
     scaffoldBackgroundColor: AppPalette.parchment,
     colorScheme: const ColorScheme.light(
       primary: AppPalette.olive,

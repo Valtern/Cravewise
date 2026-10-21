@@ -1,3 +1,4 @@
+import json
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -90,6 +91,42 @@ def test_normalized_duplicate_registration_is_rejected(auth_client):
     assert PASSWORD not in response.text
     with Session(auth_client.auth_engine) as db:
         assert len(db.scalars(select(Customer)).all()) == 1
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16", "utf-32"])
+def test_email_aliases_share_login_quota_without_revoking_existing_sessions(auth_client, encoding):
+    existing = register(auth_client)
+    auth_client.app.state.settings.login_account_rate_limit = 2
+    for email in ["First <ALEX@EXAMPLE.COM>", "Second <alex@example.com>"]:
+        response = auth_client.post(
+            "/api/v1/auth/login",
+            content=json.dumps({"email": email, "password": PASSWORD}).encode(encoding),
+            headers={"Content-Type": "application/json"},
+        )
+        assert response.status_code == 200
+        assert response.json()["customer"] == existing["customer"]
+    blocked = auth_client.post(
+        "/api/v1/auth/login",
+        content=json.dumps({"email": "alex@example.com", "password": PASSWORD}).encode(encoding),
+        headers={"Content-Type": "application/json"},
+    )
+    assert blocked.status_code == 429
+    assert int(blocked.headers["retry-after"]) > 60
+    assert auth_client.get("/api/v1/auth/me", headers=bearer(existing)).status_code == 200
+
+
+@pytest.mark.parametrize("invalid", [{}, {"email": 123}, {"password": ""}])
+def test_invalid_login_does_not_consume_the_validated_account_quota(auth_client, invalid):
+    register(auth_client)
+    auth_client.app.state.settings.login_account_rate_limit = 1
+    response = auth_client.post("/api/v1/auth/login", json={"email": "alex@example.com", **invalid})
+    assert response.status_code == 422
+    assert (
+        auth_client.post(
+            "/api/v1/auth/login", json={"email": "alex@example.com", "password": PASSWORD}
+        ).status_code
+        == 200
+    )
 
 
 def test_login_and_private_name_update(auth_client):

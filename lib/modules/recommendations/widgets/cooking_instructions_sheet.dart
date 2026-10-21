@@ -10,6 +10,7 @@ import '../models/recommendation_response.dart';
 import '../models/cooking_instructions.dart';
 import '../services/tutorial_links.dart';
 import 'cooking_instruction_block.dart';
+import 'pantry_adaptations.dart';
 
 class CookingInstructionsSheet extends ConsumerStatefulWidget {
   const CookingInstructionsSheet({super.key, required this.meal});
@@ -298,6 +299,11 @@ class _CookingInstructionsSheetState
                       ),
                     ),
                   ),
+              PantryAdaptations(
+                missingNames: meal.missingIngredients
+                    .map((item) => item.name)
+                    .toSet(),
+              ),
               const SizedBox(height: 18),
               Text('Instructions', style: textTheme.titleMedium),
               const SizedBox(height: 8),

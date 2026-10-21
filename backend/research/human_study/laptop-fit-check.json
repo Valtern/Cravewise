@@ -1,0 +1,200 @@
+{
+  "free_before": 11600396288,
+  "device_total": 12878086144,
+  "load_seconds": 34.20101059996523,
+  "queries": [
+    {
+      "craving": "I want pineapple pizza but make it less cheesy",
+      "feasible": 884,
+      "minilm_top5": [
+        "Caramelized Pineapple",
+        "Pininyahang Manok",
+        "Wholemeal Pizza",
+        "Pineapple Juice",
+        "Pizza Green Beans"
+      ],
+      "gpu_top5": [
+        "Wholemeal Pizza",
+        "Pizza Dough",
+        "Wholemeal Wheat Flour Pizza Dough",
+        "rotini with spicy red pepper and almond sauce",
+        "No-knead pizza dough"
+      ],
+      "metadata": {
+        "catalog_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+        "catalog_captured_at": "2026-10-19T02:03:15.441623+00:00",
+        "catalog_recipes": 888,
+        "price_context": "Frozen reference prices; estimated additional TWD spend, not a store quote",
+        "minilm_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "representation": "recipe-evidence-v1",
+        "gpu_policy": "source-verified-top20-v1",
+        "source_hashes": {
+          "app/services/recommendations.py": "308c682283ecb8e664ec569ede4ac7450e253ec3d7d3aa3e3c47cfc18804d60b",
+          "app/services/semantic.py": "8e6ffadc6f494968f84990fc1a4260ff989cd7ad270ce5fc303e4e9556bb8715",
+          "app/services/craving_pipeline.py": "e154e15a13581c856a1a73098f5fe2ede507d138e0399714b5b47ae8943b5487",
+          "app/services/craving_plan.py": "d14185a835749b981ebc246fe83c7cf494de42f896e1512fd0eb1f2f9a723263",
+          "app/services/craving_reranker.py": "cbf2d62c7cb9330bf5d74c96cfb3fa8989a1c993a6fa302134c8f17fef62f743",
+          "app/services/craving_verifier.py": "34d257a009b31ba2418d1c9331d4995aea2d64f5888da94fb5358e0387975f96",
+          "research/human_study/engine.py": "3216ace9798c51da99873ae4ed22b7136e0279e5869bded759997b8a3f0a3a7a"
+        },
+        "python": "3.11.2",
+        "evaluated_at": "2026-10-20T04:51:41.228879+00:00",
+        "baseline_policy": "cosine-phase1-ties-v1",
+        "baseline_ms": 1995.656,
+        "gpu_applied": true,
+        "baseline_result_revision": "2ed8ce56b9b01680e466a5bb9e2cf0a26bb30035bf3e0a4cf26284462d59301e",
+        "gpu_input_sha256": "6eec8c73f2ff026fdeb5f6c98640442cfa326919b4cf4228b5339063716ec87e"
+      },
+      "gpu_metadata": {
+        "policy": "source-verified-top20-v1",
+        "live_inference": true,
+        "runtime_cache_hit": false,
+        "adapter_sha256": "9d124c50eda757a875d3b3462e0c75415ec9e3ba65a6bd3b60869dc2237e6f2c",
+        "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+        "dtype": "float16",
+        "attention": "sdpa",
+        "coarse_batch_size": 1,
+        "verifier_batch_size": 1,
+        "coarse_model": "Qwen/Qwen3-Reranker-0.6B",
+        "coarse_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+        "verifier_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "verifier_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "elapsed_ms": 7030.594,
+        "peak_allocated_bytes": 9695242240,
+        "peak_reserved_bytes": 9862905856
+      }
+    },
+    {
+      "craving": "crispy chicken with creamy sauce",
+      "feasible": 884,
+      "minilm_top5": [
+        "Chicken Satay with Peanut Sauce",
+        "20-minute chicken creole",
+        "sweet-and-sour chicken",
+        "Barbecue Chicken or Turkey Salad",
+        "Chicken and Celery Stir-Fry"
+      ],
+      "gpu_top5": [
+        "Cheddar-Crusted Chicken",
+        "Honey Sriracha Chicken Thighs",
+        "Pininyahang Manok",
+        "Rosemary Balsamic Chicken Wings",
+        "Chicken Paprikash"
+      ],
+      "metadata": {
+        "catalog_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+        "catalog_captured_at": "2026-10-19T02:03:15.441623+00:00",
+        "catalog_recipes": 888,
+        "price_context": "Frozen reference prices; estimated additional TWD spend, not a store quote",
+        "minilm_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "representation": "recipe-evidence-v1",
+        "gpu_policy": "source-verified-top20-v1",
+        "source_hashes": {
+          "app/services/recommendations.py": "308c682283ecb8e664ec569ede4ac7450e253ec3d7d3aa3e3c47cfc18804d60b",
+          "app/services/semantic.py": "8e6ffadc6f494968f84990fc1a4260ff989cd7ad270ce5fc303e4e9556bb8715",
+          "app/services/craving_pipeline.py": "e154e15a13581c856a1a73098f5fe2ede507d138e0399714b5b47ae8943b5487",
+          "app/services/craving_plan.py": "d14185a835749b981ebc246fe83c7cf494de42f896e1512fd0eb1f2f9a723263",
+          "app/services/craving_reranker.py": "cbf2d62c7cb9330bf5d74c96cfb3fa8989a1c993a6fa302134c8f17fef62f743",
+          "app/services/craving_verifier.py": "34d257a009b31ba2418d1c9331d4995aea2d64f5888da94fb5358e0387975f96",
+          "research/human_study/engine.py": "3216ace9798c51da99873ae4ed22b7136e0279e5869bded759997b8a3f0a3a7a"
+        },
+        "python": "3.11.2",
+        "evaluated_at": "2026-10-20T04:51:49.023817+00:00",
+        "baseline_policy": "cosine-phase1-ties-v1",
+        "baseline_ms": 752.063,
+        "gpu_applied": true,
+        "baseline_result_revision": "e701d7bb459df72283f133632289b86f7ee49dd7eac19a29569813c32722c52b",
+        "gpu_input_sha256": "9d5f2e414c2f97e89263f700147157b006e5c29d10d8fe59f1fa56a8a62f7b1b"
+      },
+      "gpu_metadata": {
+        "policy": "source-verified-top20-v1",
+        "live_inference": true,
+        "runtime_cache_hit": false,
+        "adapter_sha256": "9d124c50eda757a875d3b3462e0c75415ec9e3ba65a6bd3b60869dc2237e6f2c",
+        "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+        "dtype": "float16",
+        "attention": "sdpa",
+        "coarse_batch_size": 1,
+        "verifier_batch_size": 1,
+        "coarse_model": "Qwen/Qwen3-Reranker-0.6B",
+        "coarse_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+        "verifier_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "verifier_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "elapsed_ms": 6743.467,
+        "peak_allocated_bytes": 9757855744,
+        "peak_reserved_bytes": 10072621056
+      }
+    },
+    {
+      "craving": "spicy tomato soup but not too sour",
+      "feasible": 884,
+      "minilm_top5": [
+        "zesty tomato soup",
+        "Tomato Soup",
+        "Tomato Salad",
+        "Red Sauce (Ragu all'Italiana)",
+        "Akarange (Rwandan Tomato Sauce)"
+      ],
+      "gpu_top5": [
+        "Tomato Soup",
+        "zesty tomato soup",
+        "super quick chunky tomato sauce",
+        "Great Garden Soup",
+        "Akarange (Rwandan Tomato Sauce)"
+      ],
+      "metadata": {
+        "catalog_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+        "catalog_captured_at": "2026-10-19T02:03:15.441623+00:00",
+        "catalog_recipes": 888,
+        "price_context": "Frozen reference prices; estimated additional TWD spend, not a store quote",
+        "minilm_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "representation": "recipe-evidence-v1",
+        "gpu_policy": "source-verified-top20-v1",
+        "source_hashes": {
+          "app/services/recommendations.py": "308c682283ecb8e664ec569ede4ac7450e253ec3d7d3aa3e3c47cfc18804d60b",
+          "app/services/semantic.py": "8e6ffadc6f494968f84990fc1a4260ff989cd7ad270ce5fc303e4e9556bb8715",
+          "app/services/craving_pipeline.py": "e154e15a13581c856a1a73098f5fe2ede507d138e0399714b5b47ae8943b5487",
+          "app/services/craving_plan.py": "d14185a835749b981ebc246fe83c7cf494de42f896e1512fd0eb1f2f9a723263",
+          "app/services/craving_reranker.py": "cbf2d62c7cb9330bf5d74c96cfb3fa8989a1c993a6fa302134c8f17fef62f743",
+          "app/services/craving_verifier.py": "34d257a009b31ba2418d1c9331d4995aea2d64f5888da94fb5358e0387975f96",
+          "research/human_study/engine.py": "3216ace9798c51da99873ae4ed22b7136e0279e5869bded759997b8a3f0a3a7a"
+        },
+        "python": "3.11.2",
+        "evaluated_at": "2026-10-20T04:51:56.333869+00:00",
+        "baseline_policy": "cosine-phase1-ties-v1",
+        "baseline_ms": 550.438,
+        "gpu_applied": true,
+        "baseline_result_revision": "2a695d84f42d2af63614e8ba1fb72305724f5deaa55b906391c862433b835787",
+        "gpu_input_sha256": "d3de9cda68f1f3d58a6274a3e34f5c0627f3f9e02d68ec01f0834b5704f847ce"
+      },
+      "gpu_metadata": {
+        "policy": "source-verified-top20-v1",
+        "live_inference": true,
+        "runtime_cache_hit": false,
+        "adapter_sha256": "9d124c50eda757a875d3b3462e0c75415ec9e3ba65a6bd3b60869dc2237e6f2c",
+        "device": "NVIDIA GeForce RTX 4080 Laptop GPU",
+        "dtype": "float16",
+        "attention": "sdpa",
+        "coarse_batch_size": 1,
+        "verifier_batch_size": 1,
+        "coarse_model": "Qwen/Qwen3-Reranker-0.6B",
+        "coarse_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+        "verifier_model": "Qwen/Qwen3-4B-Instruct-2507",
+        "verifier_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "elapsed_ms": 6584.824,
+        "peak_allocated_bytes": 9873628672,
+        "peak_reserved_bytes": 10349445120
+      }
+    }
+  ],
+  "strict_empty_pantry_zero_budget": "zero candidates, GPU correctly skipped"
+}

@@ -24,7 +24,21 @@ def test_canonical_catalog_contract_and_single_query(catalog_client, seeded_engi
     assert len(statements) == 1
     assert len(data) == len({item["id"] for item in data}) == 74
     assert len({item["name"] for item in data}) == 74
-    assert all(set(item) == {"id", "name", "related_forms"} for item in data)
+    assert all(
+        set(item)
+        == {
+            "id",
+            "name",
+            "related_forms",
+            "display_name",
+            "category",
+            "aliases",
+            "recipe_count",
+            "common_rank",
+            "substitution_advice",
+        }
+        for item in data
+    )
     assert all(isinstance(item["related_forms"], list) for item in data)
     assert data == sorted(data, key=lambda item: (item["name"], item["id"]))
     with Session(seeded_engine) as session:

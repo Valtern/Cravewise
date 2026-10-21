@@ -279,6 +279,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Your ingredients'), findsOneWidget);
       expectBlendedNavigation();
+      await tester.enterText(find.byType(TextField), 'rice');
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const ValueKey('ingredient_rice')));
       await tester.tap(find.byKey(const ValueKey('ingredient_rice')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('chip_rice')), findsNothing);
@@ -336,14 +339,21 @@ void main() {
     tester,
   ) async {
     final container = await _mount(tester, route: AppRoutes.pantry);
+    final all = find.byKey(const ValueKey('pantry_view_all'));
+    await tester.ensureVisible(all);
+    await tester.tap(all);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('pantry_ingredient_list')),
+    );
     await tester.drag(
-      find.byKey(const ValueKey('indexed_scroll')),
+      find.byKey(const ValueKey('pantry_ingredient_list')),
       const Offset(-12, -230),
     );
     await tester.pumpAndSettle();
     expect(find.text('Your ingredients'), findsOneWidget);
-    final scroll = tester.widget<SingleChildScrollView>(
-      find.byKey(const ValueKey('indexed_scroll')),
+    final scroll = tester.widget<ListView>(
+      find.byKey(const ValueKey('pantry_ingredient_list')),
     );
     expect(scroll.controller!.offset, greaterThan(0));
     await _tab(tester, 2);

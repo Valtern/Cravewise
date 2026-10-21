@@ -14,6 +14,7 @@ from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.core.config import Settings
+from app.schemas.auth import LoginRequest
 
 logger = logging.getLogger(__name__)
 
@@ -119,18 +120,6 @@ class APISafeguards:
                 headers={"Retry-After": str(retry)} if retry else None,
             )(scope, receive, send_headers)
 
-        if self.settings.rate_limit_enabled and protected:
-            retry = self.limiter.hit(("global", "api"), self.settings.global_api_rate_limit)
-            if not retry and bucket and bucket[0] in {"recommendations", "auth"}:
-                ceiling = (
-                    self.settings.global_recommendation_rate_limit
-                    if bucket[0] == "recommendations"
-                    else self.settings.global_auth_rate_limit
-                )
-                retry = self.limiter.hit(("global", bucket[0]), ceiling)
-            if retry:
-                await reject(429, "Too many requests", retry)
-                return
         if self.settings.rate_limit_enabled and bucket:
             client = client_address(scope, railway=bool(self.settings.railway_environment_id))
             try:
@@ -141,6 +130,20 @@ class APISafeguards:
             except ValueError:
                 pass
             retry = self.limiter.hit((client, bucket[0]), bucket[1])
+            if retry:
+                await reject(429, "Too many requests", retry)
+                return
+        # Reject exhausted clients before charging any shared admission budget.
+        # These checks have no awaits between counter updates on this worker.
+        if self.settings.rate_limit_enabled and protected:
+            retry = self.limiter.hit(("global", "api"), self.settings.global_api_rate_limit)
+            if not retry and bucket and bucket[0] in {"recommendations", "auth"}:
+                ceiling = (
+                    self.settings.global_recommendation_rate_limit
+                    if bucket[0] == "recommendations"
+                    else self.settings.global_auth_rate_limit
+                )
+                retry = self.limiter.hit(("global", bucket[0]), ceiling)
             if retry:
                 await reject(429, "Too many requests", retry)
                 return
@@ -192,12 +195,14 @@ class APISafeguards:
                 and scope["path"].rstrip("/") == "/api/v1/auth/login"
             ):
                 try:
-                    data = json.loads(buffer)
-                    email = data.get("email") if isinstance(data, dict) else None
-                except (ValueError, UnicodeDecodeError):
+                    # Match Request.json() decoding before using the route's
+                    # validation (display names, Unicode and IDNA included).
+                    email = LoginRequest.model_validate(json.loads(buffer)).email
+                except ValueError:
+                    # Invalid credentials cannot reach password verification.
                     email = None
-                if isinstance(email, str) and len(email) <= 254:
-                    key = sha256(email.strip().lower().encode()).hexdigest()
+                if email is not None:
+                    key = sha256(str(email).encode()).hexdigest()
                     retry = self.account_limiter.hit(
                         (key, "login"), self.settings.login_account_rate_limit
                     )

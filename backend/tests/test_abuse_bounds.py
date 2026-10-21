@@ -3,12 +3,14 @@ import json
 from unittest.mock import Mock
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings
 from app.core.database import api_transaction_limits
 from app.core.security import APISafeguards, FixedWindowLimiter
 from app.main import create_app
+from app.schemas.auth import LoginRequest
 
 
 def test_public_docs_are_closed_and_can_be_enabled_locally():
@@ -31,27 +33,89 @@ def test_large_json_is_compressed_without_changing_response(catalog_client):
     assert int(compressed.headers["content-length"]) < len(plain.content)
 
 
-def test_global_quota_survives_rotating_client_addresses():
+@pytest.mark.parametrize(
+    "path,setting",
+    [
+        ("/api/v1/recommendations", "global_recommendation_rate_limit"),
+        ("/api/v1/auth/register", "global_auth_rate_limit"),
+    ],
+)
+def test_global_quota_survives_rotating_client_addresses(path, setting):
     client = TestClient(
         create_app(
             Settings(
                 _env_file=None,
                 railway_environment_id="test",
-                global_recommendation_rate_limit=3,
+                **{setting: 3},
             )
         )
     )
     for n in range(6):
-        response = client.post(
-            "/api/v1/recommendations", json={}, headers={"X-Real-IP": f"192.0.2.{n}"}
-        )
+        response = client.post(path, json={}, headers={"X-Real-IP": f"192.0.2.{n}"})
         assert response.status_code == (503 if n < 3 else 429)
     assert client.get("/health").status_code != 429
 
 
-def test_login_account_quota_survives_ip_rotation_and_normalizes_email():
+@pytest.mark.parametrize(
+    "method,path,setting",
+    [
+        ("POST", "/api/v1/recommendations", "recommendation_rate_limit"),
+        ("POST", "/api/v1/auth/register", "auth_rate_limit"),
+        ("GET", "/api/v1/ingredients", "read_rate_limit"),
+        ("POST", "/api/v1/auth/refresh", "auth_session_rate_limit"),
+    ],
+)
+def test_client_rejections_do_not_spend_shared_budgets(method, path, setting):
+    app = FastAPI()
+
+    @app.api_route(path, methods=[method])
+    async def downstream():
+        return {"ok": True}
+
+    now = [0.0]
+    guard = APISafeguards(
+        app,
+        settings=Settings(
+            _env_file=None,
+            railway_environment_id="test",
+            global_api_rate_limit=3,
+            global_auth_rate_limit=3,
+            global_recommendation_rate_limit=3,
+            **{setting: 1},
+        ),
+        limiter=FixedWindowLimiter(60, clock=lambda: now[0]),
+    )
+    with TestClient(guard) as client:
+        for attempt in range(8):
+            response = client.request(method, path, headers={"X-Real-IP": "192.0.2.1"})
+            assert response.status_code == (200 if attempt == 0 else 429)
+            if attempt:
+                assert response.headers["retry-after"] == "60"
+        for address in ("192.0.2.2", "192.0.2.3"):
+            assert client.request(method, path, headers={"X-Real-IP": address}).status_code == 200
+        # Shared limits still stop a third otherwise eligible client.
+        assert client.request(method, path, headers={"X-Real-IP": "192.0.2.4"}).status_code == 429
+        now[0] = 60
+        assert client.request(method, path, headers={"X-Real-IP": "192.0.2.1"}).status_code == 200
+
+
+@pytest.mark.parametrize(
+    "emails",
+    [
+        [" A@Example.COM ", "Alice <a@example.com>", "Bob <a@example.com>"],
+        ["caf\u00e9@example.com", "cafe\u0301@example.com", "Other <caf\u00e9@example.com>"],
+        ["a@xn--bcher-kva.de", "A@b\u00fccher.de", "Other <a@b\u00fccher.de>"],
+        ["a@example.com", "x" * 260 + " <a@example.com>", "a@example.com"],
+    ],
+)
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-16", "utf-32"])
+def test_login_account_quota_survives_ip_rotation_and_normalizes_email(emails, encoding):
     async def scenario():
+        identities = []
+
         async def downstream(scope, receive, send):
+            data = LoginRequest.model_validate(json.loads((await receive())["body"]))
+            identities.append(str(data.email))
             await send({"type": "http.response.start", "status": 401, "headers": []})
             await send({"type": "http.response.body", "body": b""})
 
@@ -64,13 +128,17 @@ def test_login_account_quota_survives_ip_rotation_and_normalizes_email():
             ),
             limiter=FixedWindowLimiter(60),
         )
-        for n in range(3):
+        now = [0.0]
+        guard.account_limiter.clock = lambda: now[0]
+        for n, email in enumerate([*emails, emails[0]]):
+            if n == 3:
+                now[0] = 900
             sent = []
 
-            async def receive():
+            async def receive(email=email):
                 return {
                     "type": "http.request",
-                    "body": json.dumps({"email": " A@Example.COM ", "password": "secret"}).encode(),
+                    "body": json.dumps({"email": email, "password": "synthetic"}).encode(encoding),
                 }
 
             async def send(message, output=sent):
@@ -86,7 +154,10 @@ def test_login_account_quota_survives_ip_rotation_and_normalizes_email():
                 receive,
                 send,
             )
-            assert sent[0]["status"] == (401 if n < 2 else 429)
+            assert sent[0]["status"] == (429 if n == 2 else 401)
+            if n == 2:
+                assert (b"retry-after", b"900") in sent[0]["headers"]
+        assert len(identities) == 3 and len(set(identities)) == 1
         assert all("example" not in key[0] for key in guard.account_limiter.buckets)
         assert guard.active == 0
 

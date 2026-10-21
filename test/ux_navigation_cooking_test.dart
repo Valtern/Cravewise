@@ -143,56 +143,51 @@ void main() {
     },
   );
 
-  testWidgets('74 ingredients remain continuous; jumps and selection survive', (
-    tester,
-  ) async {
-    var calls = 0;
-    final dio = Dio()
-      ..httpClientAdapter = MockHttpClientAdapter((_) async {
-        calls++;
-        return MockHttpClientAdapter.jsonResponse(catalog74());
-      });
-    final container = ProviderContainer(
-      overrides: [dioProvider.overrideWithValue(dio)],
-    );
-    addTearDown(container.dispose);
-    await mount(tester, container, const PantryPage());
-    expect(find.byType(IngredientTile), findsNWidgets(74));
-    expectPage(tester, 1, 5);
-    final scroll = find.byKey(const ValueKey('indexed_scroll'));
-    expect(
-      tester.getSize(scroll).height,
-      lessThanOrEqualTo(
-        tester.getSize(find.byType(IngredientTile).first).height * 15 + 15,
-      ),
-    );
-    await pageJump(tester, 2);
-    expectPage(tester, 2, 5);
-    expect(
-      tester
-          .getTopLeft(find.byKey(const ValueKey('ingredient_ingredient 15')))
-          .dy,
-      closeTo(tester.getTopLeft(scroll).dy, 2),
-    );
-    await pageJump(tester, 5);
-    expectPage(tester, 5, 5);
-    final selected = find.byKey(const ValueKey('ingredient_ingredient 60'));
-    expect(
-      tester.getTopLeft(selected).dy,
-      closeTo(tester.getTopLeft(scroll).dy, 2),
-    );
-    await tester.ensureVisible(selected);
-    await tester.tap(selected);
-    await tester.pumpAndSettle();
-    await pageJump(tester, 1);
-    expect(container.read(pantryProvider), {'ingredient 60'});
-    expect(find.byKey(const ValueKey('chip_ingredient 60')), findsOneWidget);
-    expect(calls, 1);
-    expect(tester.takeException(), isNull);
-  });
+  testWidgets(
+    '74 ingredients remain reachable in a lazy list; selection survives',
+    (tester) async {
+      var calls = 0;
+      final dio = Dio()
+        ..httpClientAdapter = MockHttpClientAdapter((_) async {
+          calls++;
+          return MockHttpClientAdapter.jsonResponse(catalog74());
+        });
+      final container = ProviderContainer(
+        overrides: [dioProvider.overrideWithValue(dio)],
+      );
+      addTearDown(container.dispose);
+      await mount(tester, container, const PantryPage());
+      expect(find.byType(IngredientTile).evaluate().length, lessThan(30));
+      final all = find.byKey(const ValueKey('pantry_view_all'));
+      await tester.ensureVisible(all);
+      await tester.tap(all);
+      await tester.pumpAndSettle();
+      expect(find.text('74 shown · 74 ingredients available'), findsOneWidget);
+      expect(find.byType(IndexNavigation), findsNothing);
+      final scroll = find.byKey(const ValueKey('pantry_ingredient_list'));
+      await tester.ensureVisible(scroll);
+      final selected = find.byKey(const ValueKey('ingredient_ingredient 60'));
+      await tester.scrollUntilVisible(
+        selected,
+        250,
+        scrollable: find
+            .descendant(of: scroll, matching: find.byType(Scrollable))
+            .first,
+      );
+      await tester.tap(selected);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'ingredient 00');
+      await tester.pumpAndSettle();
+      expect(find.byType(IngredientTile), findsOneWidget);
+      expect(container.read(pantryProvider), {'ingredient 60'});
+      expect(find.byKey(const ValueKey('chip_ingredient 60')), findsOneWidget);
+      expect(calls, 1);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
-    'manual ingredient scrolling updates page; search resets and keeps selection',
+    'manual ingredient scrolling and global search preserve selection',
     (tester) async {
       final dio = Dio()
         ..httpClientAdapter = MockHttpClientAdapter(
@@ -204,7 +199,11 @@ void main() {
       addTearDown(container.dispose);
       container.read(pantryProvider.notifier).toggle('ingredient 60');
       await mount(tester, container, const PantryPage());
-      final scroll = find.byKey(const ValueKey('indexed_scroll'));
+      final all = find.byKey(const ValueKey('pantry_view_all'));
+      await tester.ensureVisible(all);
+      await tester.tap(all);
+      await tester.pumpAndSettle();
+      final scroll = find.byKey(const ValueKey('pantry_ingredient_list'));
       await tester.ensureVisible(scroll);
       await tester.timedDrag(
         scroll,
@@ -212,15 +211,15 @@ void main() {
         const Duration(seconds: 2),
       );
       await tester.pumpAndSettle();
-      expectPage(tester, 2, 5);
-      await tester.enterText(find.byType(TextField), 'ingredient 6');
-      await tester.pumpAndSettle();
-      expectPage(tester, 1, 1);
-      expect(find.byType(IngredientTile), findsNWidgets(10));
       expect(
-        tester.widget<SingleChildScrollView>(scroll).controller!.offset,
-        0,
+        tester.widget<ListView>(scroll).controller!.offset,
+        greaterThan(0),
       );
+      await tester.enterText(find.byType(TextField), 'ingredient 60');
+      await tester.pumpAndSettle();
+      expect(find.byType(IndexNavigation), findsNothing);
+      expect(find.byType(IngredientTile), findsOneWidget);
+      expect(tester.widget<ListView>(scroll).controller!.offset, 0);
       expect(container.read(pantryProvider), {'ingredient 60'});
       await tester.enterText(find.byType(TextField), 'no matching ingredient');
       await tester.pumpAndSettle();
@@ -228,7 +227,7 @@ void main() {
       expect(find.textContaining('Page '), findsNothing);
       await tester.enterText(find.byType(TextField), 'ingredient 60');
       await tester.pumpAndSettle();
-      expectPage(tester, 1, 1);
+      expect(find.byType(IndexNavigation), findsNothing);
       expect(find.byType(IngredientTile), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

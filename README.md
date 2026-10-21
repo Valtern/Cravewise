@@ -21,6 +21,12 @@ this measures rediscovery, not general recommendation accuracy. The
 [benchmark package](backend/research/known_item/README.md) preserves queries,
 full rankings, audits and reproducible checks.
 
+The separate [human evaluation study](study/OPERATIONS.md) collects blinded live
+MiniLM/GPU comparisons, selected ranks and original recipe/search feedback, using
+reusable access keys and a local researcher dashboard. It does not change normal
+Flutter or Railway retrieval. See the [study protocol](docs/research/human-study-spec.md)
+and [verification results](docs/research/human-study-verification.md).
+
 The Flutter app connects to the publicly deployed Railway development API:
 **`https://cravewise-api-development.up.railway.app`**
 
@@ -57,7 +63,7 @@ For the Python API, database setup, migrations, tests and Railway configuration,
 ## Phase 1 Flutter & API Flow
 
 1. **Landing → Sign in / Create account → Home:** Private customer accounts use name, normalized email and password (12–128 characters). Startup restores the secure session and attempts account preference loading. A valid customer can enter even when preferences are unavailable. Home greets the customer and offers pantry, needs, meals and Settings action cards.
-2. **Pantry (`GET /api/v1/ingredients`):** Fetches the complete canonical ingredient catalog from the backend (708 identities after this milestone). A bounded continuous list stays finger-scrollable; page shortcuts smoothly jump in groups of **15** ingredients and follow manual scrolling. Page count derives from local search results; search resets the list position without losing selections. Selection stays in Riverpod throughout the app session, with animated shelf chips.
+2. **Pantry (`GET /api/v1/ingredients`):** Fetches all **926** canonical identities with reviewed display names, categories and search-only native aliases. Common staples, twelve categories, All ingredients and Selected replace the old 62 ingredient shortcut groups. A lazy list keeps all identities reachable; global search ranks exact names first and preserves canonical selections. Related forms remain separate. [Ingredient findings and verification](docs/ingredient-experience.md) explain twelve display clarifications, 583 search terms and four bounded herb adaptation tips. No hard-match, quantity or pricing policy changes.
 3. **Your needs (Constraints):**
    - **Budget:** Maximum **additional purchase cost** in Taiwan Dollars (**NT$**), from NT$0 to **NT$1000**, in NT$10 slider increments with quick presets. Zero-budget (`NT$0`) pantry-only mode is fully supported.
    - **Restrictions:** Controlled canonical restriction filters (`pork`, `beef`, `chicken`, `seafood`, `dairy`, `egg`, `peanut`, `soy`, `gluten`, `vegetarian`, `vegan`) with friendly UI labels.

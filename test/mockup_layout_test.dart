@@ -113,19 +113,15 @@ void main() {
           );
           if (page.$1 == AppRoutes.pantry) {
             await tester.ensureVisible(
-              find.byKey(const ValueKey('index_navigation_row')),
+              find.byKey(const ValueKey('pantry_view_all')),
             );
+            await tester.tap(find.byKey(const ValueKey('pantry_view_all')));
             await tester.pumpAndSettle();
-            expect(
-              tester.getCenter(find.byTooltip('Previous page')).dy,
-              tester.getCenter(find.byTooltip('Next page')).dy,
-            );
-            expect(
-              tester
-                  .getSize(find.byKey(const ValueKey('index_navigation_row')))
-                  .height,
-              lessThanOrEqualTo(48),
-            );
+            expect(find.byTooltip('Next page'), findsNothing);
+            final list = find.byKey(const ValueKey('pantry_ingredient_list'));
+            await tester.ensureVisible(list);
+            expect(tester.getSize(list).width, lessThanOrEqualTo(width));
+            expect(tester.getSize(list).height, lessThanOrEqualTo(420));
           }
           if (page.$1 == AppRoutes.recommendations) {
             await tester.ensureVisible(find.text('Cooking Instructions').first);

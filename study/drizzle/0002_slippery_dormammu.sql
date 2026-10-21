@@ -1,0 +1,1 @@
+ALTER TABLE `study_searches` ADD `deadline` integer;
