@@ -1,0 +1,57 @@
+{
+  "verified_on": "2026-10-21",
+  "starting_commit": "be7754ca702b8e134121251b961648932316fbb0",
+  "backend": {
+    "passed": 1210,
+    "skipped_opt_in_postgres": 17,
+    "focused_metadata_api_passed": 7,
+    "lint_format_files": 224,
+    "warning": "Existing TestClient deprecation"
+  },
+  "flutter": {
+    "passed": 181,
+    "analysis": "passed",
+    "real_catalog_widget_widths_px": [
+      320,
+      390,
+      768
+    ],
+    "maximum_mounted_ingredient_rows_asserted": "<30",
+    "browser_inspection_width_px": 390,
+    "browser_viewport_limitation": "Viewport override requests for 320/768 did not change observed browser innerWidth=390; those widths verified by full-catalog widget tests, not claimed as browser screenshots.",
+    "native_font_rendering": "Verified CJK/Hangul rendering after licensed font subset integration",
+    "release_web_preview_build": "passed"
+  },
+  "android_release_safety_checks": 92,
+  "reproduction": {
+    "audit_json": "byte-identical",
+    "runtime_metadata": "byte-identical",
+    "transformation_ledger": "byte-identical",
+    "font_subset": "byte-identical",
+    "snapshot_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b"
+  },
+  "frozen_scope": "No changes relative to starting commit in study/, Phase 2 research, recipe snapshot or Phase 1 recommendation implementation. No schema migration or customer data mutation.",
+  "word": {
+    "before_sha256": "754e23eca6cea5c1f83de1c0b18ed6863637d3d2863aaa1415b3ca6859dbcfad",
+    "after_sha256": "69a9a18829c49b6cabf16274c2e8afb57423d165edd384d35eff3a6c4fdcb95e",
+    "prior_paragraphs": 767,
+    "appended_paragraphs": 8,
+    "previous_xml_bytes_preserved": true,
+    "other_zip_members_unchanged": 16,
+    "words_added": 442,
+    "pages_before": 63,
+    "pages_after": 64,
+    "previous_pages_text_identical": true,
+    "previous_pages_pixels_identical": true,
+    "render_engine": "Microsoft Word read-only PDF export; packaged renderer unavailable because LibreOffice absent",
+    "raster_dpi": 85
+  },
+  "railway": "See railway-diagnostic.json and docs/railway-diagnostic-2026-10-21.md; no configuration edits or customer writes.",
+  "limits": [
+    "No human usability task-time or satisfaction evaluation",
+    "No universal substitution/quantity/price equivalence",
+    "No semantic quality improvement claimed",
+    "No new GPU/Colab compute",
+    "No merge or Android release"
+  ]
+}

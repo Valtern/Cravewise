@@ -1,0 +1,194 @@
+{
+  "checked_at_utc": "2026-10-21T05:02:04.651980+00:00",
+  "scope": "Read-only HTTP and fresh restricted-role SQL connections. No customer rows or credentials collected.",
+  "http": [
+    {
+      "check": "health",
+      "expected_status": 200,
+      "status": 200,
+      "passed": true,
+      "seconds": 0.594
+    },
+    {
+      "check": "ingredients",
+      "expected_status": 200,
+      "status": 200,
+      "passed": true,
+      "seconds": 4.41,
+      "count": 926,
+      "unique_names": 926
+    },
+    {
+      "check": "recipes",
+      "expected_status": 200,
+      "status": 200,
+      "passed": true,
+      "seconds": 4.688,
+      "response_shape": "list"
+    },
+    {
+      "check": "unauthenticated_account",
+      "expected_status": 401,
+      "status": 401,
+      "passed": true,
+      "seconds": 0.271
+    },
+    {
+      "check": "unauthenticated_preferences",
+      "expected_status": 401,
+      "status": 401,
+      "passed": true,
+      "seconds": 0.566,
+      "path": "/api/v1/auth/preferences",
+      "probe_correction": "Initial /api/v1/preferences probe used the wrong route and returned expected-not-found 404. Correct documented auth route verified separately."
+    },
+    {
+      "check": "ordinary_recommendations",
+      "expected_status": 200,
+      "status": 200,
+      "passed": true,
+      "seconds": 10.246,
+      "total_feasible": 442,
+      "returned": 5,
+      "craving_status": "empty",
+      "names": [
+        "Microwaved Scrambled Egg",
+        "Scribbled Eggs",
+        "Chagayu(Tea Porridge)",
+        "Godeungeogui",
+        "Grilled Cheese Sandwich II"
+      ]
+    },
+    {
+      "check": "strict_budget",
+      "expected_status": 200,
+      "status": 200,
+      "passed": true,
+      "seconds": 5.223,
+      "total_feasible": 0,
+      "returned": 0,
+      "craving_status": "empty",
+      "names": [],
+      "budget_respected": true
+    },
+    {
+      "check": "cook_now_empty_pantry",
+      "expected_status": 200,
+      "status": 200,
+      "passed": true,
+      "seconds": 5.001,
+      "total_feasible": 0,
+      "returned": 0,
+      "craving_status": "empty",
+      "names": [],
+      "exact_empty_pantry_enforced": true
+    },
+    {
+      "check": "vegan",
+      "expected_status": 200,
+      "status": 200,
+      "passed": true,
+      "seconds": 5.557,
+      "total_feasible": 8,
+      "returned": 5,
+      "craving_status": "empty",
+      "names": [
+        "Green Bean and Rice Casserole",
+        "Tofu and Couscous",
+        "Double Pea Soup",
+        "Sesame Noodle Salad",
+        "Baked Eggplant"
+      ]
+    },
+    {
+      "check": "semantic",
+      "expected_status": 200,
+      "status": 200,
+      "passed": true,
+      "seconds": 9.882,
+      "total_feasible": 442,
+      "returned": 5,
+      "craving_status": "semantic",
+      "names": [
+        "Chicken Satay with Peanut Sauce",
+        "20-minute chicken creole",
+        "sweet-and-sour chicken",
+        "Barbecue Chicken or Turkey Salad",
+        "Chicken and Celery Stir-Fry"
+      ]
+    },
+    {
+      "check": "malformed_constraints",
+      "expected_status": 422,
+      "status": 422,
+      "passed": true,
+      "seconds": 0.26
+    }
+  ],
+  "database": [
+    {
+      "role": "cravewise_api",
+      "role_flags": {
+        "role": "cravewise_api",
+        "rolsuper": false,
+        "rolcreatedb": false,
+        "rolcreaterole": false,
+        "rolbypassrls": false,
+        "schema_create": false
+      },
+      "memberships": [],
+      "privileges": {
+        "customer_read": true,
+        "profile_update": true,
+        "session_insert": true,
+        "preferences_insert": true,
+        "recipe_update": false,
+        "price_insert": false,
+        "reference_activate": false
+      },
+      "catalog": {
+        "ingredients": 926,
+        "active_recipes": 888,
+        "current_price_references": 194
+      },
+      "latest_prices": {
+        "observed_at": "2026-10-20 00:00:00+00:00",
+        "fetched_at": "2026-10-20 14:31:30.881354+00:00",
+        "observations": "81622"
+      },
+      "connected": true
+    },
+    {
+      "role": "cravewise_price_sync",
+      "role_flags": {
+        "role": "cravewise_price_sync",
+        "rolsuper": false,
+        "rolcreatedb": false,
+        "rolcreaterole": false,
+        "rolbypassrls": false,
+        "schema_create": false
+      },
+      "memberships": [],
+      "privileges": {
+        "customer_read": false,
+        "profile_update": false,
+        "session_insert": false,
+        "preferences_insert": false,
+        "recipe_update": false,
+        "price_insert": true,
+        "reference_activate": true
+      },
+      "catalog": {
+        "ingredients": 926,
+        "active_recipes": 888,
+        "current_price_references": 194
+      },
+      "latest_prices": {
+        "observed_at": "2026-10-20 00:00:00+00:00",
+        "fetched_at": "2026-10-20 14:31:30.881354+00:00",
+        "observations": "81622"
+      },
+      "connected": true
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "policy": "reviewed-presentation-only-v1",
+  "reviewed_on": "2026-10-21",
+  "semantics": "Search and display only. No canonical identity, recipe quantity, price, restriction, alias-matching or retrieval-policy changes.",
+  "display_names": {
+    "youmaicai": "Youmaicai leafy greens",
+    "ciba": "Pounded glutinous rice cake (ciba)",
+    "liangfen": "Chinese starch jelly (liangfen)",
+    "myoga": "Myoga ginger bud",
+    "gochugaru": "Korean red chili powder (gochugaru)",
+    "huangjiu": "Chinese yellow rice wine (huangjiu)",
+    "joshinko rice flour": "Non-glutinous rice flour (joshinko)",
+    "guilinggao powder": "Guilinggao herbal jelly powder",
+    "campbells tomato soup": "Campbell's tomato soup",
+    "franks redhot pepper sauce": "Frank's RedHot pepper sauce",
+    "bakers ammonia": "Baker's ammonia",
+    "creme fraiche": "Crème fraîche"
+  },
+  "display_evidence": {
+    "regional_foods": "Existing admitted asian_catalog recipe identity reviews and original expressions; build.py retains their source references. Youmaicai stays a leafy green without an unsupported species assertion.",
+    "editorial": "Brand apostrophes, French diacritics and English punctuation only; canonical lookup strings remain unchanged. No composition, species, cut or purchased form added."
+  },
+  "additional_search_terms": [
+    {
+      "canonical": "potato",
+      "label": "감자",
+      "source": "https://krdict.korean.go.kr/eng/dicMarinerSearch/search?mainSearchWord=%EA%B0%90%EC%9E%90&nation=eng",
+      "basis": "National Institute of Korean Language: potato headword, not gamjatang or potato starch."
+    },
+    {
+      "canonical": "gochujang paste",
+      "label": "고추장",
+      "source": "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=18359",
+      "basis": "National Institute of Korean Language: gochujang/red chili paste."
+    },
+    {
+      "canonical": "soy sauce",
+      "label": "간장",
+      "source": "https://datalab.visitkorea.or.kr/common/board/Download.do?bcIdx=306156&cbIdx=1129&streFileNm=4e05d4e7-3afe-4e3d-9125-a1a6de297a52.pdf",
+      "basis": "Korea Tourism Organization 2023 food translation guide, jang section. Search discovery only; specific soup/light/dark soy sauce identities remain separate."
+    },
+    {
+      "canonical": "doenjang paste",
+      "label": "된장",
+      "source": "https://datalab.visitkorea.or.kr/common/board/Download.do?bcIdx=306156&cbIdx=1129&streFileNm=4e05d4e7-3afe-4e3d-9125-a1a6de297a52.pdf",
+      "basis": "Korea Tourism Organization 2023 food translation guide, doenjang/soybean paste. Does not merge miso or other soybean pastes."
+    }
+  ],
+  "blocked_search_aliases": [
+    "spring onion",
+    "spring onions"
+  ],
+  "unresolved_identity_families": [
+    {
+      "names": [
+        "dried chili",
+        "dried red chili",
+        "dried red chili pepper"
+      ],
+      "reason": "Plausible overlapping names; species, source modifiers and original quantities need explicit re-curation. No merge."
+    },
+    {
+      "names": [
+        "chickpea",
+        "dried chickpea",
+        "canned chickpea",
+        "cooked chickpea"
+      ],
+      "reason": "Generic versus purchased/prepared forms, prices and pantry coverage differ. No merge."
+    },
+    {
+      "names": [
+        "seguro iwashi",
+        "sardine",
+        "dried anchovy"
+      ],
+      "reason": "MAFF publisher English says Seguro sardine; earlier mapping review says Japanese anchovy/black-backed sardine. Do not infer an equivalence or species correction from translation alone.",
+      "source": "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/4032/index.html"
+    },
+    {
+      "names": [
+        "vanilla essence",
+        "vanilla extract",
+        "vanilla flavoring"
+      ],
+      "reason": "Composition and processing unspecified; keep separate."
+    }
+  ],
+  "substitution_advice": {
+    "basil": {
+      "alternative": "dried basil",
+      "context": "Consider only when the herb is a cooked flavouring.",
+      "guidance": "A general volume guide is 1 teaspoon dried leaf herb for 1 tablespoon chopped fresh herb; adjust to taste.",
+      "limitations": "Not an equivalent for pesto, fresh salads or garnish. This volume guide cannot convert recipe grams. No pantry coverage, price or restriction changes.",
+      "source_url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/cooking-skills/best-uses-fresh-dried-herbs.html"
+    },
+    "thyme": {
+      "alternative": "dried thyme",
+      "context": "Consider only when the herb is a cooked flavouring.",
+      "guidance": "A general volume guide is 1 teaspoon dried leaf herb for 1 tablespoon chopped fresh herb; adjust to taste.",
+      "limitations": "Texture and strength differ. This volume guide cannot convert recipe grams. No pantry coverage, price or restriction changes.",
+      "source_url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/cooking-skills/best-uses-fresh-dried-herbs.html"
+    },
+    "oregano": {
+      "alternative": "dried oregano",
+      "context": "Consider only when the herb is a cooked flavouring.",
+      "guidance": "A general volume guide is 1 teaspoon dried leaf herb for 1 tablespoon chopped fresh herb; adjust to taste.",
+      "limitations": "Not an equivalent for a fresh garnish. This volume guide cannot convert recipe grams. No pantry coverage, price or restriction changes.",
+      "source_url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/cooking-skills/best-uses-fresh-dried-herbs.html"
+    },
+    "rosemary": {
+      "alternative": "dried rosemary",
+      "context": "Consider only when the herb is a cooked flavouring.",
+      "guidance": "A general volume guide is 1 teaspoon dried leaf herb for 1 tablespoon chopped fresh herb; adjust to taste.",
+      "limitations": "Woody texture and strength differ. This volume guide cannot convert recipe grams. No pantry coverage, price or restriction changes.",
+      "source_url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/cooking-skills/best-uses-fresh-dried-herbs.html"
+    }
+  },
+  "common_staples": [
+    "rice",
+    "egg",
+    "salt",
+    "water",
+    "cooking oil",
+    "garlic",
+    "ginger",
+    "onion",
+    "green onion",
+    "soy sauce",
+    "black pepper",
+    "sugar",
+    "milk",
+    "butter",
+    "plain flour",
+    "carrot",
+    "potato",
+    "tomato",
+    "spinach",
+    "mushroom",
+    "cabbage",
+    "chicken breast",
+    "tofu",
+    "sesame oil"
+  ]
+}

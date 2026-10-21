@@ -32,16 +32,23 @@ The API uses synchronous FastAPI handlers and SQLAlchemy sessions. `GET /health`
 
 Public development base URL: **`https://cravewise-api-development.up.railway.app`**. Health, OpenAPI, ingredient and recipe catalogs, and stateless recommendations remain public. Interactive docs are disabled by default. Account read/update requires a customer session. After expansion activation, the reviewed development catalog has 702 active imports and 100 inactive synthetic fixtures; four incomplete records remain withheld, leaving 698 browseable records and 335 main/breakfast meals. The quality audit preserves the earlier source history.
 
-`GET /api/v1/ingredients` returns the complete database-backed canonical vocabulary: **708** objects after expansion activation containing only `id` and `name`, sorted by normalized name then ID. A real excerpt (first two records) is:
+`GET /api/v1/ingredients` returns the complete database-backed canonical vocabulary:
+**926 identities** in the current development catalog, sorted by canonical name
+then ID. Each object includes `id`, `name`, `related_forms`, `display_name`,
+`category`, `aliases`, `recipe_count`, nullable `common_rank`, and
+`substitution_advice`. The last six are additive presentation metadata. Search
+aliases may be ambiguous; submit the returned **`name`** as the pantry and
+recommendation identifier. IDs remain database IDs. Recipe frequency is from the
+reviewed frozen catalog, not a live customer metric. Unknown future names get a
+safe capitalized label and Other ingredients category. The endpoint still uses
+one database query and `Cache-Control: public, max-age=300`.
 
-```json
-[
-  {"id": 1, "name": "apple"},
-  {"id": 2, "name": "banana"}
-]
-```
-
-Names are lowercase with normalized whitespace. Use the returned **`name`** as the recommendation identifier; IDs identify catalog records and are not recommendation request values. There is no pagination or search; filter this small list locally. Successful responses include `Cache-Control: public, max-age=300`.
+There is no server pagination or search. Flutter filters the complete list locally
+and mounts only visible rows. No canonical IDs, names, source expressions,
+quantities or prices are migrated. Native search terms are separate from legacy
+hard-matching aliases. Advisory substitutions never satisfy cook-now or rewrite
+costs. See [ingredient experience](../docs/ingredient-experience.md) for provenance,
+known ambiguities, twelve categories and deterministic reproduction.
 
 Frontend flow: **GET ingredients → show pantry options → submit selected canonical names in `available_ingredients` to POST recommendations**. Flutter uses this vocabulary through its pantry service and submits the selected names through its recommendation service. Selection stays in Riverpod session state; calculation remains on the backend.
 

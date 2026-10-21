@@ -1,2 +1,7 @@
 # Frozen artifact SHA-256 covers exact bytes on every platform.
 backend/app/data/ingredient_matcher.json -text
+
+# Reproducible UTF-8 presentation artifacts and their source/review ledgers.
+backend/app/data/ingredient_presentation.json text eol=lf
+backend/research/ingredient_experience/*.json text eol=lf
+assets/fonts/CraveWiseCatalog.otf binary
