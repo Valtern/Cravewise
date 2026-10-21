@@ -213,6 +213,10 @@ retain the added tables and grants. Disabling security temporarily restores the
 legacy fixed-deadline/replay policy; re-enable after repair. Avoid destructive
 downgrades; if absolutely required, disable flags, drain requests and obtain owner
 approval before dropping security data. Rotate a compromised Resend key independently.
+Password changes also fail closed while account security is disabled: legacy mode
+cannot safely revoke device credentials in the optional schema. This prevents a
+password changed during rollback from leaving an old device credential valid
+when security is re-enabled. Ordinary password login remains available.
 Rotating `AUTH_CODE_SECRET` invalidates pending codes and address/IP cooldown keys,
 so disable email first, retain global reservations, and start new proofs afterward.
 
