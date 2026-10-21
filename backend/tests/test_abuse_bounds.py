@@ -6,9 +6,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from app.core.config import Settings
 from app.core.database import api_transaction_limits
 from app.core.security import APISafeguards, FixedWindowLimiter
+from app.core.settings import Settings
 from app.main import create_app
 from app.schemas.auth import LoginRequest
 

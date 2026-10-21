@@ -13,7 +13,7 @@ from time import monotonic
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from app.core.config import Settings
+from app.core.settings import Settings
 from app.schemas.auth import LoginRequest
 
 logger = logging.getLogger(__name__)
@@ -95,7 +95,15 @@ class APISafeguards:
             bucket = ("recommendations", self.settings.recommendation_rate_limit)
         elif method == "GET" and path in {"/api/v1/ingredients", "/api/v1/recipes"}:
             bucket = ("reads", self.settings.read_rate_limit)
-        elif method == "POST" and path in {"/api/v1/auth/login", "/api/v1/auth/register"}:
+        elif (
+            method == "POST"
+            and path.startswith("/api/v1/auth/")
+            and path
+            not in {
+                "/api/v1/auth/refresh",
+                "/api/v1/auth/logout",
+            }
+        ):
             bucket = ("auth", self.settings.auth_rate_limit)
         elif path in {
             "/api/v1/auth/refresh",
@@ -119,6 +127,30 @@ class APISafeguards:
                 status_code=status,
                 headers={"Retry-After": str(retry)} if retry else None,
             )(scope, receive, send_headers)
+
+        if (
+            self.settings.minimum_android_enforced
+            and self.settings.minimum_android_build > 0
+            and path.startswith("/api/v1/auth/")
+            and path not in {"/api/v1/auth/capabilities", "/api/v1/auth/logout"}
+            and method != "OPTIONS"
+        ):
+            headers = {key: value for key, value in scope["headers"]}
+            platform = headers.get(b"x-cravewise-platform", b"")
+            raw_build = headers.get(b"x-cravewise-build", b"")
+            valid_build = raw_build.isdigit() and len(raw_build) <= 10
+            # Compatibility policy, not device attestation: these headers are spoofable.
+            if platform not in {b"web", b"windows", b"linux", b"macos", b"ios"} and (
+                not valid_build or int(raw_build) < self.settings.minimum_android_build
+            ):
+                await JSONResponse(
+                    {
+                        "detail": "Update CraveWise to continue using your account",
+                        "minimum_android_build": self.settings.minimum_android_build,
+                    },
+                    status_code=426,
+                )(scope, receive, send_headers)
+                return
 
         if self.settings.rate_limit_enabled and bucket:
             client = client_address(scope, railway=bool(self.settings.railway_environment_id))

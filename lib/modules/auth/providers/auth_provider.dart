@@ -8,6 +8,7 @@ import '../../recommendations/providers/recommendations_provider.dart';
 import '../models/customer.dart';
 import '../models/customer_preferences.dart';
 import '../services/auth_service.dart';
+import '../services/session_store.dart';
 
 class AuthState {
   const AuthState({
@@ -18,6 +19,8 @@ class AuthState {
     this.preferenceError,
     this.preferenceWarning,
     this.savingPreferences = false,
+    this.fingerprintLocked = false,
+    this.fingerprintAvailable = false,
   });
   final Customer? customer;
   final bool bootstrapping;
@@ -26,6 +29,8 @@ class AuthState {
   final String? preferenceError;
   final String? preferenceWarning;
   final bool savingPreferences;
+  final bool fingerprintLocked;
+  final bool fingerprintAvailable;
 }
 
 final authProvider = StateNotifierProvider<AuthController, AuthState>(
@@ -56,7 +61,20 @@ class AuthController extends StateNotifier<AuthState> {
           ? null
           : await _tryRestorePreferences(generation);
       if (mounted && generation == _generation) {
-        state = AuthState(customer: customer, preferenceWarning: warning);
+        state = AuthState(
+          customer: customer,
+          preferenceWarning: warning,
+          notice: customer == null ? _service.expiryNotice : null,
+          fingerprintAvailable:
+              customer == null && await _service.fingerprintEnabled(),
+        );
+      }
+    } on FingerprintLocked {
+      if (mounted && generation == _generation) {
+        state = const AuthState(
+          fingerprintLocked: true,
+          fingerprintAvailable: true,
+        );
       }
     } on AuthFailure catch (error) {
       if (mounted && generation == _generation) {
@@ -88,6 +106,65 @@ class AuthController extends StateNotifier<AuthState> {
       password: password,
       name: name,
     );
+    await _signedIn(customer, generation);
+  }
+
+  Future<void> finishRegistration(String challengeId, String code) async {
+    final generation = ++_generation;
+    final customer = await _service.finishRegistration(challengeId, code);
+    await _signedIn(customer, generation);
+  }
+
+  Future<void> unlockFingerprint() async {
+    final generation = ++_generation;
+    try {
+      final customer = await _service.unlockFingerprint();
+      await _signedIn(customer, generation);
+    } on AuthFailure catch (error) {
+      if (error.expired && mounted && generation == _generation) {
+        _resetPrivateState();
+        state = AuthState(notice: error.message);
+      }
+      rethrow;
+    }
+  }
+
+  Future<void> usePassword() async {
+    ++_generation;
+    await _service.clear(preserveFingerprint: true);
+    _resetPrivateState();
+    if (mounted) {
+      state = AuthState(
+        fingerprintAvailable: await _service.fingerprintEnabled(),
+        notice: 'Sign in with your password or use fingerprint quick login.',
+      );
+    }
+  }
+
+  Future<void> forgetFingerprint() async {
+    ++_generation;
+    await _service.clear();
+    _resetPrivateState();
+    if (mounted) {
+      state = const AuthState(
+        notice: 'Saved fingerprint login removed from this phone.',
+      );
+    }
+  }
+
+  Future<void> changePassword(String current, String password) async {
+    await _service.changePassword(current, password);
+    ++_generation;
+    _resetPrivateState();
+    if (mounted) {
+      state = const AuthState(
+        notice:
+            'Password changed. Please sign in again. Other sessions were signed out.',
+      );
+    }
+  }
+
+  Future<void> _signedIn(Customer customer, int generation) async {
     if (mounted && generation == _generation) {
       _resetPrivateState();
       state = const AuthState(bootstrapping: true);
@@ -245,6 +322,7 @@ class AuthController extends StateNotifier<AuthState> {
     _resetPrivateState();
     if (mounted) {
       state = AuthState(
+        fingerprintAvailable: await _service.fingerprintEnabled(),
         notice: revoked
             ? (unsaved
                   ? 'Signed out. Recent preference changes could not be saved; your last saved setup is retained.'

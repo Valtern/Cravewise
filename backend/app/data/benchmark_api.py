@@ -13,8 +13,8 @@ import httpx
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import Session
 
-from app.core.config import Settings
 from app.core.database import Base, get_session
+from app.core.settings import Settings
 from app.data.ingestion.mappings import PRACTICAL_CATALOG
 from app.data.promote_discovery_catalog import promote_discovery_catalog
 from app.data.promote_practical_prices import promote_practical_prices

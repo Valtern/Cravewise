@@ -36,6 +36,13 @@ class MockHttpClientAdapter implements HttpClientAdapter {
     Future<ResponseBody> Function(RequestOptions) handler, {
     bool mockCatalog = true,
   }) : handler = ((options) async {
+         if (options.path.endsWith('/auth/capabilities')) {
+           return jsonResponse({
+             'email_available': false,
+             'registration_verification_required': false,
+             'password_minimum': 8,
+           });
+         }
          if (options.path.endsWith('/auth/preferences')) {
            return Future.value(
              jsonResponse(

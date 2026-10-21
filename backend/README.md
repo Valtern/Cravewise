@@ -1,5 +1,11 @@
 # CraveWise backend
 
+Email verification/recovery, rolling sessions and Android minimum-build controls
+are opt-in. See [account security and owner rollout](../docs/account-security.md)
+before enabling them. The application extends the benchmark-frozen retrieval
+configuration in `app/core/settings.py`; semantic settings and frozen hashes remain
+unchanged. New passwords require 8–128 characters.
+
 The current experimental milestone adds optional semantic craving ranking after
 Phase 1 eligibility, using a local pretrained CPU encoder and offline recipe
 vectors. See [the runtime contract](../docs/semantic-cravings.md),

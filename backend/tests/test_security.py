@@ -5,9 +5,9 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.config import Settings
 from app.core.database import Base
 from app.core.security import APISafeguards, FixedWindowLimiter, client_address
+from app.core.settings import Settings
 
 
 def test_rate_limits_scopes_cors_health_and_recovery(catalog_client):

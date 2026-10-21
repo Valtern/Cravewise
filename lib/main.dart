@@ -4,8 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/routing/app_routes.dart';
 import 'modules/auth/pages/bootstrap_page.dart';
+import 'modules/auth/pages/fingerprint_unlock_page.dart';
 import 'modules/auth/providers/auth_provider.dart';
 import 'modules/updates/providers/update_provider.dart';
+import 'modules/updates/providers/client_policy_provider.dart';
+import 'modules/updates/widgets/mandatory_update_page.dart';
 import 'shared/theme/app_theme.dart';
 
 void main() {
@@ -39,6 +42,9 @@ class _CraveWiseAppState extends ConsumerState<CraveWiseApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      ref.read(clientPolicyProvider.notifier).check();
+    }
     if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused) {
       ref.read(authProvider.notifier).flushPreferences();
@@ -47,10 +53,35 @@ class _CraveWiseAppState extends ConsumerState<CraveWiseApp>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(clientPolicyProvider, (previous, next) {
+      if (previous?.required == true && !next.required) {
+        final account = ref.read(authProvider);
+        if (account.customer == null && account.bootstrapError != null) {
+          ref.read(authProvider.notifier).bootstrap();
+        }
+      }
+    });
     ref.watch(updateProvider);
+    final policy = ref.watch(clientPolicyProvider);
     final auth = ref.watch(authProvider);
     final Widget app;
-    if (auth.bootstrapping || auth.bootstrapError != null) {
+    if (policy.required) {
+      app = MaterialApp(
+        key: const ValueKey('mandatory_update'),
+        title: 'CraveWise',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        home: const MandatoryUpdatePage(),
+      );
+    } else if (auth.fingerprintLocked) {
+      app = MaterialApp(
+        key: const ValueKey('fingerprint_locked'),
+        title: 'CraveWise',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        home: const FingerprintUnlockPage(),
+      );
+    } else if (auth.bootstrapping || auth.bootstrapError != null) {
       app = MaterialApp(
         key: const ValueKey('bootstrap'),
         title: 'CraveWise',
@@ -65,7 +96,7 @@ class _CraveWiseAppState extends ConsumerState<CraveWiseApp>
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         initialRoute: auth.customer == null
-            ? AppRoutes.welcome
+            ? (auth.fingerprintAvailable ? AppRoutes.login : AppRoutes.welcome)
             : AppRoutes.dashboard,
         onGenerateRoute: (settings) => AppRoutes.onGenerateRoute(
           settings,

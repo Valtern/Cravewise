@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.config import Settings
+from app.core.settings import Settings
 from app.data.seed_catalog import load_catalog
 from app.main import create_app
 

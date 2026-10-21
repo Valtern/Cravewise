@@ -16,9 +16,12 @@ import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
     private val updateExecutor = Executors.newSingleThreadExecutor()
+    private val fingerprintVault by lazy { FingerprintVault(this) }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.cravewise.cravewise/fingerprint")
+            .setMethodCallHandler(fingerprintVault::handle)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.cravewise.cravewise/updates")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -101,7 +104,13 @@ class MainActivity : FlutterActivity() {
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
+    override fun onPause() {
+        fingerprintVault.cancel()
+        super.onPause()
+    }
+
     override fun onDestroy() {
+        fingerprintVault.cancel()
         updateExecutor.shutdown()
         super.onDestroy()
     }
