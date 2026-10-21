@@ -260,6 +260,9 @@ restart. The ordinary saved refresh-token entry was absent with opt-in enabled.
 This is evidence for this phone only. Enrollment changes, other manufacturers,
 and a signed-release upgrade/install remain separate release checks. GitHub CI,
 release and Railway deployment outcomes are recorded after their actual runs.
+The final rollback and delayed-response guards subsequently passed 22 focused
+backend integration tests and 11 focused Flutter tests; full CI is recorded in
+the follow-up PR.
 
 The dependency audit also found a local `certifi` trust-store advisory. Its
 minimum is now `2026.10.19`, and the local environment was patched. This is a CA

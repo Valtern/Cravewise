@@ -100,6 +100,22 @@ class PolicyUpdates extends UpdateService {
       const InstalledApp(version: '0.7.6', versionCode: 25);
 }
 
+class DelayedSecurityService extends AuthService {
+  DelayedSecurityService() : super(Dio(), MemorySessionStore());
+  final pending = Completer<Map<String, dynamic>>();
+  bool enabled = true;
+  @override
+  Future<bool> fingerprintSupported() async => true;
+  @override
+  Future<bool> fingerprintEnabled() async => enabled;
+  @override
+  Future<Map<String, dynamic>> capabilities() => pending.future;
+  @override
+  Future<void> setFingerprint(bool value) async {
+    enabled = value;
+  }
+}
+
 Dio mock(Future<ResponseBody> Function(RequestOptions) handler) =>
     Dio()..httpClientAdapter = MockHttpClientAdapter(handler);
 
@@ -304,6 +320,42 @@ void main() {
       expect(toggle.value, isTrue);
       pending.complete(MockHttpClientAdapter.jsonResponse({}));
       await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
+  testWidgets(
+    'delayed email status cannot restore an outdated fingerprint switch value',
+    (tester) async {
+      final service = DelayedSecurityService();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [authServiceProvider.overrideWithValue(service)],
+          child: const MaterialApp(
+            home: Scaffold(body: AccountSecurityPanel()),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(
+        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+        isTrue,
+      );
+      await tester.tap(find.byType(Switch));
+      await tester.pumpAndSettle();
+      expect(service.enabled, isFalse);
+      expect(
+        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+        isFalse,
+      );
+      service.pending.complete({});
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+        isFalse,
+      );
+      expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
