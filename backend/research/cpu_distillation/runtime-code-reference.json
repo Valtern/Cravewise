@@ -1,0 +1,6 @@
+{
+  "executed_gpu_source_commit": "a1787a8ecbfbb9515081b59d24c22d67360a55da",
+  "followup_changes": "Later cpu.py changes affect local profiling only; trained/exported weights and held-out ranking policy are frozen",
+  "initial_bundle_source_commit": "b84aab6",
+  "initial_public_bundle_sha256": "995496a1f74b04807b23d816e35bb80ff4ae0c7abbd6bcc26211c3561f9aca41"
+}

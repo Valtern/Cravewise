@@ -1,0 +1,13 @@
+{
+  "constant_training_prior_validation_KL": 0.8315183508593136,
+  "purpose": "Posthoc validation-loss sanity diagnostic; does not refit or alter any test outcome",
+  "student_selected_validation_KL": 0.8268845638671478,
+  "teacher_useful_argmax_training_pairs": 182,
+  "training_mean_actual_distribution": [
+    0.023178622313220335,
+    0.027908553232219236,
+    0.33635794353226894,
+    0.6125548840116954
+  ],
+  "training_pairs": 3633
+}

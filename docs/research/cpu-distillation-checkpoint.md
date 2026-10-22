@@ -1,5 +1,11 @@
 # Paused checkpoint: CPU retrieval student
 
+Resumed on 22 October 2026. The real A100 experiment is complete and its runtime
+is terminated, with server-confirmed zero assignments/usage. Both students are
+trained; neither earns promotion. See [the final results](cpu-distillation-results.md)
+and the research package for current artifacts. The original pause record below
+is retained as history; do not restart its old drafting or GPU steps blindly.
+
 Saved on 22 October 2026 at the owner's explicit pause request. Resume this
 milestone only after the owner asks to continue. Do not start background drafting,
 training, GPU allocation or deployment while paused.

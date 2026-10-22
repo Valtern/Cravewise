@@ -50,6 +50,22 @@ baseline inference/RAM for the reranker; it measures scoring/ordering over froze
 candidates, not a complete hosted API request. Large checkpoints and protected
 data must stay ignored and outside Git.
 
+Published results are a negative experiment; see
+`docs/research/cpu-distillation-results.md`. Run
+`python -m research.cpu_distillation.reproduce` to verify artifact hashes, fitting
+boundaries, complete Phase 1 permutations and all stored metrics. Counts match
+exactly; floating metrics use absolute tolerance 1e-12 for Windows/Linux libm
+roundoff (observed maximum 3.33e-16). Restore the frozen public inputs into a new
+ignored directory with `python -m research.cpu_distillation.reproduce --restore
+<empty-directory>`. No network or GPU is used by either operation.
+
+The real campaign downloaded selected files individually through the supported
+CLI and checked every model hash before shutdown. The optional pack stage is a
+convenience for later runs. A failed export may be repaired with stage `export`
+without rerunning fitting. The original per-tensor QUInt8 MatMul/Gather attempt
+failed validation. The accepted policy uses per-channel QInt8 MatMul and retains
+float32 embedding tables; all numerical gates remain unchanged.
+
 The `search` module is a local CPU prototype for real constraints JSON. It calls
 the unchanged Phase 1 engine first and never initializes a student for guarded
 or empty results. Candidate A uses a checksummed precomputed vector index saved

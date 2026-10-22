@@ -1,4 +1,4 @@
-"""Synthetic invariants only: no human records, GPU, checkpoint or network."""
+"""Offline invariants and native CPU checks; no human records, GPU or network."""
 
 import copy
 import os
@@ -21,6 +21,7 @@ from research.cpu_distillation.data import (
 from research.cpu_distillation.evaluate import metric
 from research.cpu_distillation.lifecycle import Lease, expired
 from research.cpu_distillation.models import expected, permutation
+from research.cpu_distillation.reproduce import equivalent, verify
 from research.cpu_distillation.search import refine
 from research.cpu_distillation.train import examples, validate_artifact, validate_audit
 
@@ -295,3 +296,19 @@ def test_audit_selection_is_repeatable_and_never_requires_teacher_predictions(tm
     assert all("probabilities" not in row and "grade" not in row for row in rows)
     prepare_audit(tmp_path)
     assert (tmp_path / "audit-blind.json").read_bytes() == first
+
+
+def test_published_public_artifacts_recompute_metrics_and_fitting_boundaries(capsys):
+    verify()
+    assert "'metrics_reproduced': True" in capsys.readouterr().out
+
+
+def test_metric_reproduction_allows_only_roundoff_and_keeps_counts_exact():
+    equivalent({"value": [0.7], "count": 48}, {"value": [0.7 + 3e-16], "count": 48})
+    for changed in [
+        {"value": [0.70001], "count": 48},
+        {"value": [0.7], "count": 49},
+        {"value": [float("nan")], "count": 48},
+    ]:
+        with pytest.raises(ValueError):
+            equivalent({"value": [0.7], "count": 48}, changed)

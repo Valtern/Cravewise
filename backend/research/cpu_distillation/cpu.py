@@ -190,16 +190,20 @@ def peak_ram():
     )
 
 
-def profile(directory, kind, payload_path, output, baseline_dir=None):
+def profile(directory, kind, payload_path, output, baseline_dir=None, *, fp32=False):
     os.environ["OPENBLAS_NUM_THREADS"] = "1"
     os.environ["OMP_NUM_THREADS"] = "1"
     started = time.perf_counter()
     payload = read(payload_path)
     documents = payload["documents"]
-    selected = [q for q in payload["queries"] if q["split"] == "test"][:12]
+    grouped = {}
+    for query in payload["queries"]:
+        if query["split"] == "test":
+            grouped.setdefault(query["group"], []).append(query)
+    selected = [rows[i % len(rows)] for i, rows in enumerate(grouped.values())]
     baseline, baseline_vectors = None, None
     ids = sorted(map(int, documents))
-    if kind in {"cross", "baseline"}:
+    if kind in {"cross", "baseline"} or (kind == "bi" and baseline_dir is not None):
         if baseline_dir is None:
             raise ValueError("Full baseline cost is required for CPU profiling")
         import numpy as np
@@ -211,13 +215,22 @@ def profile(directory, kind, payload_path, output, baseline_dir=None):
             [load_vectors()[fingerprint(documents[str(k)]["semantic_text"])] for k in ids],
             dtype=np.float32,
         )
-    model = CPUModel(directory, kind) if kind != "baseline" else None
+    model = CPUModel(directory, kind, quantized=not fp32) if kind != "baseline" else None
     loaded_ms = 1000 * (time.perf_counter() - started)
     vectors, index_ms = None, 0
     if kind == "bi":
         ids = sorted(map(int, documents))
         t0 = time.perf_counter()
-        vectors = model.encode([documents[str(k)]["semantic_text"] for k in ids])
+        index_path = directory / ("index-fp32.npz" if fp32 else "index.npz")
+        if index_path.exists():
+            import numpy as np
+
+            with np.load(index_path, allow_pickle=False) as index:
+                if index["ids"].tolist() != ids:
+                    raise ValueError("CPU profile index membership mismatch")
+                vectors = index["vectors"]
+        else:
+            vectors = model.encode([documents[str(k)]["semantic_text"] for k in ids])
         index_ms = 1000 * (time.perf_counter() - t0)
     elapsed = []
     for query in selected:
@@ -237,6 +250,7 @@ def profile(directory, kind, payload_path, output, baseline_dir=None):
         elapsed.append(1000 * (time.perf_counter() - t0))
     report = {
         "kind": kind,
+        "quantized": not fp32 if model else None,
         "device": "CPUExecutionProvider",
         "threads": 1,
         "platform": platform.platform(),
@@ -244,13 +258,22 @@ def profile(directory, kind, payload_path, output, baseline_dir=None):
         "index_build_ms": index_ms,
         "cold_to_ready_ms": loaded_ms + index_ms,
         "warm_ms": elapsed,
-        "median_ms": statistics.median(elapsed),
+        "first_inference_ms": elapsed[0],
+        "median_ms": statistics.median(elapsed[1:]),
         "max_ms": max(elapsed),
         "peak_process_ram_bytes": peak_ram(),
-        "model_bytes": ((directory / "student-int8.onnx").stat().st_size if model else 0)
+        "model_bytes": (
+            (directory / ("student-fp32.onnx" if fp32 else "student-int8.onnx")).stat().st_size
+            if model
+            else 0
+        )
         + ((baseline_dir / "model.onnx").stat().st_size if baseline else 0),
-        "vectors_bytes": vectors.nbytes if vectors is not None else baseline_vectors.nbytes,
+        "vectors_bytes": (vectors.nbytes if vectors is not None else 0)
+        + (baseline_vectors.nbytes if baseline_vectors is not None else 0),
         "includes_frozen_baseline": baseline is not None,
+        "queries": len(selected),
+        "timing_scope": "model scoring and complete ordering; "
+        "excludes feasibility/HTTP serialization",
     }
     write(output, report)
     print(json.dumps(report))
@@ -263,5 +286,6 @@ if __name__ == "__main__":
     parser.add_argument("--payload", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--baseline-dir", type=Path)
+    parser.add_argument("--fp32", action="store_true")
     args = parser.parse_args()
-    profile(args.directory, args.kind, args.payload, args.output, args.baseline_dir)
+    profile(args.directory, args.kind, args.payload, args.output, args.baseline_dir, fp32=args.fp32)

@@ -1,0 +1,317 @@
+{
+  "batches": [
+    {
+      "batch": 0,
+      "complete": false,
+      "graded": 0,
+      "reason": "CLI returned empty response after timeout and one bounded same-conversation recovery"
+    },
+    {
+      "batch": 1,
+      "complete": true,
+      "graded": 13,
+      "input_sha256": "9a4ea6347f2a2b7d85243ad529bada5b3b856f3606f847a63ba2c30838948547",
+      "model": "gemini-3.8-flash-high",
+      "response_sha256": "b727b5ede399c7debb8315f926eb2f8446735c45c90a4c4054b4210f2fb9cf43"
+    },
+    {
+      "batch": 2,
+      "complete": false,
+      "graded": 0,
+      "reason": "CLI returned empty response after timeout and one bounded same-conversation recovery"
+    },
+    {
+      "batch": 3,
+      "complete": false,
+      "graded": 0,
+      "reason": "CLI returned empty response after timeout and one bounded same-conversation recovery"
+    },
+    {
+      "batch": 4,
+      "complete": true,
+      "graded": 5,
+      "input_sha256": "7b6c3e4115532a18fc8ab91f9a56107828daf28db0f98ac66b86253f84b14662",
+      "model": "gemini-3.8-flash-high",
+      "response_sha256": "70567e29e6f26505e7ad6005476633ee356e342d6471968fe256a8c7f9c73937"
+    }
+  ],
+  "complete": false,
+  "exposures": {
+    "test-424-2/baseline": [
+      "34ed75fcba3e5e45",
+      "91bfa463cfa53d64",
+      "94ce887f64c7aeec",
+      "b8fe96ab0170dc37",
+      "022f383d7db989e5"
+    ],
+    "test-424-2/student_a": [
+      "2a68f88f79d596e5",
+      "34ed75fcba3e5e45",
+      "38025144ab2df02b",
+      "588189b394e9995c",
+      "d99d25d49379802c"
+    ],
+    "test-424-2/student_b": [
+      "320f8186e7cc0248",
+      "38025144ab2df02b",
+      "b8fe96ab0170dc37",
+      "d8cbeede918c8f83",
+      "d19eca79e6792939"
+    ],
+    "test-424-2/teacher": [
+      "91bfa463cfa53d64",
+      "d95c8ce8c8111902",
+      "930bbb246a3f9955",
+      "b7f1066c9680fe52",
+      "4ede38e231e89c0f"
+    ],
+    "test-493-0/baseline": [
+      "cd35f41d856c71ec",
+      "afa9bc58f8b27061",
+      "64f11da73d98bc4c",
+      "a23a5a11a7f93271",
+      "ba25ee7417ccc577"
+    ],
+    "test-493-0/student_a": [
+      "afa9bc58f8b27061",
+      "09d877696330b2bf",
+      "cd35f41d856c71ec",
+      "64f11da73d98bc4c",
+      "20a99b8682635a76"
+    ],
+    "test-493-0/student_b": [
+      "bbe5af30e78ee0e4",
+      "ea5a67fe7277723b",
+      "afa9bc58f8b27061",
+      "91651c43f15c6594",
+      "64f11da73d98bc4c"
+    ],
+    "test-493-0/teacher": [
+      "cd35f41d856c71ec",
+      "ba25ee7417ccc577",
+      "bd25276242c7fed4",
+      "a23a5a11a7f93271",
+      "7834d8c063ce6946"
+    ],
+    "test-973-1/baseline": [
+      "3d4cd6fdcb005551",
+      "60235b8f94ba82cc",
+      "4e23fac6164bdf5a",
+      "dff5535aa9f83ff5",
+      "78640b2b67660526"
+    ],
+    "test-973-1/student_a": [
+      "3d4cd6fdcb005551",
+      "7eecb8e2b6388f7f",
+      "60235b8f94ba82cc",
+      "78640b2b67660526",
+      "49c252c9020645d4"
+    ],
+    "test-973-1/student_b": [
+      "908f03018f903332",
+      "3aaf7979a974b1b3",
+      "e49bb766a3eb458e",
+      "ec3e46e73809a70f",
+      "ebde26f80b8d9b93"
+    ],
+    "test-973-1/teacher": [
+      "3d4cd6fdcb005551",
+      "a0a9945611b6cf3c",
+      "bd03f47aa441664b",
+      "78640b2b67660526",
+      "a92440301f044802"
+    ],
+    "test-981-0/baseline": [
+      "ef0801aa071d552f",
+      "61aaef309038aca3",
+      "906b28e5d0ee6ca9",
+      "46bb253843763818",
+      "8db41df427ec628a"
+    ],
+    "test-981-0/student_a": [
+      "61aaef309038aca3",
+      "ef0801aa071d552f",
+      "0d85ab3915a4106e",
+      "6777f88bce81fd61",
+      "2345bb970e0c5446"
+    ],
+    "test-981-0/student_b": [
+      "ec4d865907ec0e37",
+      "f62a5064ad7c7a3d",
+      "4dbdd9c1e62cf7b0",
+      "d6d93c20a722585a",
+      "1c7b146f2655dd07"
+    ],
+    "test-981-0/teacher": [
+      "61aaef309038aca3",
+      "753ab421a27b2866",
+      "2345bb970e0c5446",
+      "ef0801aa071d552f",
+      "9291a3cf79689df0"
+    ]
+  },
+  "grades": [
+    {
+      "grade": "A",
+      "id": "3d4cd6fdcb005551",
+      "quote": "Add 1000ml water to the steamer, bring to a boil until steam rises, spread the noodles flat on the steamer rack and place into the steamer, steam for 15 minutes",
+      "reason": "Wheat noodles are steamed over boiling water and combined with braised spiced pork belly, celery, and green pepper as requested."
+    },
+    {
+      "grade": "D",
+      "id": "46bb253843763818",
+      "quote": "Combine the shredded cabbage and carrot in a separate bowl",
+      "reason": "The recipe is for cabbage and carrot coleslaw, which is an incompatible central food with smashed cucumber."
+    },
+    {
+      "grade": "D",
+      "id": "49c252c9020645d4",
+      "quote": "Wash rice clean, pour into the rice cooker, and add water",
+      "reason": "The recipe is a rice cooker salted pork dish rather than the requested wheat noodles."
+    },
+    {
+      "grade": "D",
+      "id": "4dbdd9c1e62cf7b0",
+      "quote": "Place potatoes in a pot and just cover with water.",
+      "reason": "The recipe is a potato salad, which is an incompatible central food with smashed cucumber."
+    },
+    {
+      "grade": "C",
+      "id": "4e23fac6164bdf5a",
+      "quote": "In a large bowl, toss peanut sauce, chicken, broccoli, and noodles.",
+      "reason": "The dish uses wheat noodles, but boils them with chicken, broccoli, and peanut sauce, missing the steaming method, pork belly, celery, and green pepper."
+    },
+    {
+      "grade": "D",
+      "id": "4ede38e231e89c0f",
+      "quote": "Curry sauce. Servings: 4.",
+      "reason": "The recipe is for a standalone curry sauce, which is an incompatible central dish with cheese-topped chicken breast."
+    },
+    {
+      "grade": "D",
+      "id": "588189b394e9995c",
+      "quote": "Cold Dressed Enoki Mushrooms. Servings: 1. Source cuisine: Chinese.",
+      "reason": "The recipe is for cold dressed enoki mushrooms, which is an incompatible central food with chicken breast."
+    },
+    {
+      "grade": "C",
+      "id": "60235b8f94ba82cc",
+      "quote": "Add Swiss chard and remaining tomatoes. Simmer uncovered over low heat for 1-2 minutes or until Swiss chard is wilted. Pour over pasta. Serve hot.",
+      "reason": "The recipe uses wheat pasta, but boils it with Swiss chard and tomatoes instead of steaming and braising with spiced pork belly, celery, and green pepper."
+    },
+    {
+      "grade": "A",
+      "id": "61aaef309038aca3",
+      "quote": "Use a kitchen knife to smash the cucumber flat, then chop into 3 cm long bite-sized pieces",
+      "reason": "The recipe features cucumber smashed flat and dressed with minced garlic, vinegar, and seasonings as requested."
+    },
+    {
+      "grade": "C",
+      "id": "64f11da73d98bc4c",
+      "quote": "Spread mixture evenly into baking dish. Cover with foil. Bake for 30 minutes or until liquid has absorbed and dish is creamy.",
+      "reason": "The recipe is a rice dish, but it is a creamy turkey and wild rice casserole rather than fragrant basmati rice simmered with tender lamb."
+    },
+    {
+      "grade": "C",
+      "id": "6777f88bce81fd61",
+      "quote": "Mix yogurt with chopped cucumber.",
+      "reason": "The recipe is a cucumber side dish, but the cucumber is chopped and dressed with yogurt rather than smashed and dressed with garlic and vinegar."
+    },
+    {
+      "grade": "C",
+      "id": "753ab421a27b2866",
+      "quote": "Chop the cucumbers, tomatoes, and onions finely.",
+      "reason": "The recipe is a cucumber salad, but it is finely chopped with tomatoes, onions, and lemon juice rather than smashed cucumber dressed with minced garlic and vinegar."
+    },
+    {
+      "grade": "C",
+      "id": "7834d8c063ce6946",
+      "quote": "Add uncooked rice, almonds, salt, allspice, turmeric, curry powder, and black pepper.",
+      "reason": "The recipe is a fragrant spiced rice dish, but it uses parboiled rice and chicken broth with no lamb."
+    },
+    {
+      "grade": "D",
+      "id": "ebde26f80b8d9b93",
+      "quote": "Stir in noodles and cabbage. Cook for 4 minutes or until noodles are soft.",
+      "reason": "The recipe is a chicken and egg noodle soup where noodles are boiled in broth, directly contradicting the request for wheat noodles steamed instead of boiled in broth and braised with pork belly."
+    },
+    {
+      "grade": "D",
+      "id": "ec3e46e73809a70f",
+      "quote": "whole-wheat bow tie pasta with puttanesca sauce.",
+      "reason": "The central dish is boiled whole-wheat pasta dressed in puttanesca sauce rather than wheat noodles steamed then braised with spiced pork belly, celery, and green pepper."
+    },
+    {
+      "grade": "D",
+      "id": "ec4d865907ec0e37",
+      "quote": "Cannellini Bean Salad.",
+      "reason": "The dish is a warm sautéed cannellini bean salad with tomato and prosciutto, completely incompatible with the requested cucumber side dish dressed with garlic and vinegar."
+    },
+    {
+      "grade": "B",
+      "id": "ef0801aa071d552f",
+      "quote": "Combine sour cream, vinegar, sugar, garlic powder, dill, and salt.",
+      "reason": "Matches the central dish of a chilled cucumber side dish with vinegar and garlic flavor, but cucumbers are sliced rather than smashed, garlic powder replaces fresh minced garlic, and sour cream is added."
+    },
+    {
+      "grade": "D",
+      "id": "f62a5064ad7c7a3d",
+      "quote": "Stuffed vegetables.",
+      "reason": "The recipe is for baked breaded vegetables (eggplant, zucchini, tomato, pepper) with parmesan, which is an incompatible central dish lacking cucumbers, garlic, and vinegar dressing."
+    }
+  ],
+  "intended_source_pairs": 58,
+  "method": "Blinded supporting AI source audit; four fixed diagnostic queries; not population quality or human validation",
+  "model": "gemini-3.8-flash-high",
+  "queries": [
+    "test-981-0",
+    "test-973-1",
+    "test-424-2",
+    "test-493-0"
+  ],
+  "ungraded_ids": [
+    "022f383d7db989e5",
+    "09d877696330b2bf",
+    "0d85ab3915a4106e",
+    "1c7b146f2655dd07",
+    "20a99b8682635a76",
+    "2345bb970e0c5446",
+    "2a68f88f79d596e5",
+    "320f8186e7cc0248",
+    "34ed75fcba3e5e45",
+    "38025144ab2df02b",
+    "3aaf7979a974b1b3",
+    "78640b2b67660526",
+    "7eecb8e2b6388f7f",
+    "8db41df427ec628a",
+    "906b28e5d0ee6ca9",
+    "908f03018f903332",
+    "91651c43f15c6594",
+    "91bfa463cfa53d64",
+    "9291a3cf79689df0",
+    "930bbb246a3f9955",
+    "94ce887f64c7aeec",
+    "a0a9945611b6cf3c",
+    "a23a5a11a7f93271",
+    "a92440301f044802",
+    "afa9bc58f8b27061",
+    "b7f1066c9680fe52",
+    "b8fe96ab0170dc37",
+    "ba25ee7417ccc577",
+    "bbe5af30e78ee0e4",
+    "bd03f47aa441664b",
+    "bd25276242c7fed4",
+    "cd35f41d856c71ec",
+    "d19eca79e6792939",
+    "d6d93c20a722585a",
+    "d8cbeede918c8f83",
+    "d95c8ce8c8111902",
+    "d99d25d49379802c",
+    "dff5535aa9f83ff5",
+    "e49bb766a3eb458e",
+    "ea5a67fe7277723b"
+  ],
+  "ungraded_treated_as_negative": false,
+  "used_for_training": false,
+  "validated_source_pairs": 18
+}
