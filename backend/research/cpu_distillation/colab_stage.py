@@ -21,11 +21,16 @@ try:
         "TOKENIZERS_PARALLELISM": "false",
         "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
     }
-    subprocess.run(
+    result = subprocess.run(
         [sys.executable, "-m", "research.cpu_distillation.stages", stage],
         env=environment,
-        check=True,
+        check=False,
         timeout=remaining,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
     )
+    print(result.stdout, flush=True)
+    result.check_returncode()
 finally:
     lease.end()

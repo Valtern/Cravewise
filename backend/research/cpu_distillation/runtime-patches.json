@@ -1,0 +1,19 @@
+{
+  "changes": [
+    {
+      "after_sha256": "afe2925632b5d2272d2f5d1b98d2691273014b7f9cca2f7441f5a36006da577c",
+      "before_sha256": "0dba2e02759b7a533d3caefd6a9a7005783d7598c2d589edf691f45100d52e39",
+      "member": "research/cpu_distillation/stages.py",
+      "reason": "Include validation recipe documents as well as queries in numerical export checks"
+    },
+    {
+      "after_sha256": "da071b1deac8ce5e0037cbc29c9e94de87b1b8ce67f59b853cca98db973283af",
+      "before_sha256": "13683f1cab9c44e351dc7d7d33ccfc039a5a8d36ea9b34e014f73f437fdf467c",
+      "member": "research/cpu_distillation/cpu.py",
+      "reason": "Fix Windows 64-bit process-memory handle typing; GPU export/scoring code unchanged"
+    }
+  ],
+  "teacher_pipeline_changed": false,
+  "training_objective_or_hyperparameters_changed": false,
+  "wrapper_sha256": "aad5efd5913e64b31e9dd79bdae77d57b1cff96bf5792acf7d185ca2bf6ae882"
+}

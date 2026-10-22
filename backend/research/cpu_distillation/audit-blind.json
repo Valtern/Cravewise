@@ -1,0 +1,247 @@
+{
+  "cases": [
+    {
+      "evidence": "Hand-Torn Cabbage (Shou Si Bao Cai). Servings: None. Source cuisine: Chinese.\nIngredients: cabbage (包菜 1 颗); chicken bouillon base (鸡精 2 g); chili (小米辣 2 根); cooking oil (食用油 60 ml); cooking wine (料酒 5 ml); culinary vinegar (香醋 5 ml); garlic (蒜头 2 粒); ginger (姜 2 片); green garlic (蒜苗 0.5 根); light soy sauce (生抽 5 ml); pork belly (五花肉 200 g); salt (盐 5 g); water (清水).\nPreparation: 1. Cut the cabbage in half, remove the white part in the center [see Figure 1]\n\n2. Hand-tear cabbage, place 2 g salt in a bowl, wash cabbage and drain, set aside [see Figure 2]\n\n3. Process ginger slices, garlic cloves, millet chili pepper, and green garlic, set aside [see Figure 3]\n\n4. Slice pork belly, wash with clean water and set aside\n\n5. Add 30 ml cooking oil to the wok, pour in cabbage and stir-fry, stir-fry over high heat for 1 minute, add 3 g salt, continue stir-frying for 2 minutes then take out and set aside\n\n6. Add 30 ml cooking oil to the wok, pour in pork belly, stir-fry over high heat for 1 minute\n\n7. Pour in ginger slices and other ingredients, stir-fry for 1 minute\n\n8. Pour in cabbage and stir-fry, add aromatic vinegar, cooking wine, chicken bouillon, cooking wine, continue stir-frying over high heat, and serve after 2 minutes\n\nNotes:\n\n* In step 5, the stir-frying time needs to be adjusted according to the actual situation; generally stir-fry until the cabbage is 70% cooked. 70% cooked means the cabbage has released water and softened in texture\n* In step 5, the role of adding salt is to lock in the cabbage's moisture while seasoning the cabbage slightly\n* In the last step, stir-frying time is flexibly adjusted according to the actual situation and personal taste\n\nIf you follow the process in this guide and find issues or processes that can be improved, please raise an Issue or Pull request.",
+      "id": "451c61e4c60a",
+      "name": "Hand-Torn Cabbage (Shou Si Bao Cai)",
+      "qid": "train-970-0",
+      "query": "Steamed rice cooked with savory salted pork and fresh bok choy.",
+      "rid": 983,
+      "role": "baseline_hard",
+      "source_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E6%89%8B%E6%92%95%E5%8C%85%E8%8F%9C/%E6%89%8B%E6%92%95%E5%8C%85%E8%8F%9C.md"
+    },
+    {
+      "evidence": "Cooked Chickpeas. Servings: 3.\nIngredients: black pepper (Salt and pepper to taste.); 1 tsp cumin; 1 tsp paprika; Salt and pepper to taste.; canned chickpea (1 can chickpeas / garbanzo beans, drained); 1 tsp cayenne pepper; 1 tsp garlic powder; 1 tbsp olive oil.\nPreparation: ## Directions\n\n1. Heat oil in pan. Add chickpeas and seasonings.\n2. Cook over medium-high heat for 10-15 minutes. Salt and pepper to taste.",
+      "id": "481f11697147",
+      "name": "Cooked Chickpeas",
+      "qid": "train-478-2",
+      "query": "I fancy this spiced chickpea vegetable soup served chilled rather than simmering hot.",
+      "rid": 438,
+      "role": "baseline_hard",
+      "source_url": "https://based.cooking/cooked-chickpeas/"
+    },
+    {
+      "evidence": "Fajitas. Servings: 4.\nIngredients: 1/2 each Green, Red, and Yellow Bell Pepper, thinly sliced; 1/4 tsp Black Pepper; 1 lb Chicken Breasts or Skirt Steak, bones/skin removed; 4 cloves Garlic, crushed; 1 large Spanish Onion, thinly sliced; 1 tsp Salt; 3 tsp Soy Sauce, divided; 2 Tbsp Water; 1/2 tsp Cayenne Pepper; 3 Tbsp Olive Oil, divided; 1/4 cup + 1/2 tsp Lime Juice, divided; 1/2 tsp Liquid Smoke.\nPreparation: ## Directions\n\n1. Combine 1/4 cup lime juice, 2 Tbsp of the oil, garlic, 2 tsp soy sauce, the salt, liquid smoke, cayenne pepper, and black pepper in a resealable container, add chicken/steak, cover, and refrigerate for at least 2 hours or overnight.\n2. Combine water, remaining soy sauce and lime juice, and a dash of salt and pepper - set aside.\n3. Grill meat over a medium-high flame for 4-5 minutes per side, or until cooked through.\n4. Cut meat into thin strips - set aside and keep warm.\n5. In a large skillet over medium-high heat, cook onion and peppers in remaining oil until brown - remove from heat and pour reserved liquid mixture over onions and peppers.\n6. Toss together meat, onions, and peppers.\n7. Can serve with warm tortillas, pico de gallo, cheese, sour cream, and guacamole.",
+      "id": "6a54f92acf2c",
+      "name": "Fajitas",
+      "qid": "train-452-1",
+      "query": "I really enjoy a savory fajita spice mix featuring smoked paprika, brown sugar, and garlic powder.",
+      "rid": 453,
+      "role": "baseline_hard",
+      "source_url": "https://based.cooking/fajitas/"
+    },
+    {
+      "evidence": "Guobaorou (sweet-and-sour pork). Servings: 2.\nIngredients: 1/2 carrot; cooking oil (1L oil (to fry)); 1/2 tsp salt; 2 tbsp sugar; Mix starch with water into thick cream-like batter; 1 cup cold water; rice vinegar (1 tbsp vinegar (rice one ideally. 1 teaspoon if high %)); 2 tbsp tomato paste; 400g pork tenderloin or loin; 250g potato starch or cornstarch.\nPreparation: ## Directions\n\n1. Cut pork into thin slices about 2x2cm wide. They must be grabbable with chopsticks.\n2. Mix starch with water into thick cream-like batter. Coat pork slices, massage the batter into the meat. Marinate for 30 minutes. Massage it from time to time\n3. Heat the oil. Fry pork in batches until golden and crispy. Drain on paper towels.\n4. Julienne that carrot\n5. Mix 2 tbsp starch with 1 cup cold water.\n6. In a deep pan, combine tomato paste, sugar, and a splash (not more) of water. Cook on high heat, stir until bubbly.\n7. When the tomato-sugar mix boils, add vinegar and starch slurry. Stir until thickened a little.\n8. Toss fried pork. Stir. Add carrot in a bit. Fry until sauce clings to the pork and caramelizes slightly.\n\nServe while hot, ideally with rice :)",
+      "id": "2338d17c5205",
+      "name": "Guobaorou (sweet-and-sour pork)",
+      "qid": "train-477-0",
+      "query": "Crispy fried pork slices coated in sweet and sour glaze, served hot.",
+      "rid": 477,
+      "role": "anchor",
+      "source_url": "https://based.cooking/guobaorou/"
+    },
+    {
+      "evidence": "Turkish Red Lentil Soup. Servings: 6.\nIngredients: 1 large Carrot, diced; 2 tsp Cumin; 1 large Onion, finely diced; 1 Tbsp Paprika; a pinch of salt; vegetable stock (4 cup Vegetable Broth); 4 cup Water; chili flake (1/2 Tbsp Red Paper Flakes); 5 Tbsp Olive Oil; 1/2 tsp Thyme or Oregano; 4 tsp Tomato Paste; 1/2 tsp Dried Mint; 1 cup Red Lentils.\nPreparation: ## Directions\n\n1. Reserve half the paprika and red pepper flakes, set aside.\n2. Pick through lentils for any foreign debris, rinse two or three times, drain and set aside.\n3. In a large pot over medium-high heat, saute 2 Tbsp of the olive oil and and onion with a pinch of salt for 3 minutes. Add the carrots and saute for another 3 minutes.\n4. Add the tomato paste and stir it around for 1 minute. Add cumin, mint, thyme, and the paprika/pepper flakes not reserved - and saute for 10 seconds to bloom the spices. Immediately add the lentils, water, broth, and salt. Bring the soup to a boil.\n5. Once boiling, reduce heat to a medium, cover the pot halfway, and cook for 15-20 minutes or until the lentils have fallen apart and the carrots are fully softened.\n6. Meanwhile, heat the remaining olive oil in a small sauce pan over medium heat, and swirl in the reserved paprika and red pepper flakes. The moment you see the paprika start to bubble, remove the pan from the heat.\n7. Blend the soup to reach the desired consistency. Taste for seasoning.\n8. Divide soup into bowls and drizzle the paprika oil on top of each serving.",
+      "id": "19a91fa7d46f",
+      "name": "Turkish Red Lentil Soup",
+      "qid": "train-495-2",
+      "query": "Desiring a bowl of lentil vegetable soup that is not too sour, flavored with crushed coriander rather than cumin.",
+      "rid": 582,
+      "role": "baseline_hard",
+      "source_url": "https://based.cooking/turkish-red-lentil-soup/"
+    },
+    {
+      "evidence": "Hoisin Pork Belly. Servings: 2.\nIngredients: 1 scotch bonnet chili; 4 cloves of garlic; large thumb of ginger; green onion (1 spring onion); 2 tsp sesame oil; 2 tbsp honey; tomato ketchup (2 tbsp ketchup); 400g high fat pork belly (no skin); 2 tbsp hoisin sauce.\nPreparation: ## Directions\n\n1. Cut pork belly into 1 inch cubes.\n2. In a small frying pan place pork cubes fattiest side down in dry pan, put gas on lowest level possible flame, cover with lid. Ideally your pork covers the entire surface of the small pan---crowding is good for this recipe.\n3. Lard will render out of the pork allowing it to confit cook in its own juice. Low flame essential. Turn the pork 3 or 4 times until all sides are golden and fat is rendered to melt in mouth levels. This will take around 1hr.\n4. Remove pork belly and place in a bowl and cover. Remove around half the liquified lard and store for other uses.\n5. Add diced ginger, smashed garlic cloves and chopped chili and sauté in the remaining lard. Once these are softened add the ketchup, hoisin sauce and honey. Reduce over very low heat for a few minutes until thickened.\n6. Add the pork belly to the sauce and cook on low for a further 2 minutes. Leave to stand for 5 minutes then add thinly sliced spring onions to garnish. Enjoy with steamed white rice.",
+      "id": "12762752bdaa",
+      "name": "Hoisin Pork Belly",
+      "qid": "train-954-1",
+      "query": "I would love Hunan style pork belly simmered slowly with star anise, ginger slices, and dried chili.",
+      "rid": 484,
+      "role": "baseline_hard",
+      "source_url": "https://based.cooking/hoisin-pork-belly/"
+    },
+    {
+      "evidence": "Stewed Carp with Chinese Cabbage. Servings: None. Source cuisine: Chinese.\nIngredients: cinnamon stick (桂皮：1 块); cooking oil (食用油：10ml); dark soy sauce (老抽：3ml); Optional: dried chili (干辣椒：4-6 个（根据个人口味选择）); garlic (蒜：3 瓣（切成块）); ginger (姜：3 片); light soy sauce (生抽：6ml); napa cabbage (娃娃菜：13 片（可以多放一些，一顿就缩小了）); salt (盐：5-8 克); spicy doubanjiang (郫县豆瓣酱：20 克); star anise (八角：3 个); water (水); white fish (鲤鱼：1.2 斤（清理过的）).\nPreparation: 1. Rinse carp clean, score the fish (make multiple cuts on the fish body to facilitate flavoring)\n\n2. Wash baby Chinese cabbage clean, place on a plate and set aside\n\n3. Add oil to the wok; when the oil is hot, add \"a little salt\", \"ginger\", \"garlic\", \"Pixian doubanjiang\", \"cassia bark\", and \"star anise\" to stir-fry until fragrant\n\n4. Place the fish in the wok to fry (3 minutes), flip every (30 seconds)\n\n5. Add \"water\" (water amount should ideally be level with the fish, can be slightly less), add \"light soy sauce\", \"dark soy sauce\", \"baby Chinese cabbage\"\n\n6. Stew over high heat for 15-20 minutes; when the broth is almost dry, add \"salt\" and remove from the wok\n\nNotes:\n\n- Can also add some glass noodles; glass noodles need to be soaked in cold/hot water first to soften, and can be added together with the baby Chinese cabbage\n\nIf you find any problems or processes that can be improved while following the production process of this guide, please submit an Issue or Pull request.",
+      "id": "2144abadb623",
+      "name": "Stewed Carp with Chinese Cabbage",
+      "qid": "train-983-1",
+      "query": "I would love Chinese cabbage stir-fried over high heat with ginger and finished with aromatic vinegar.",
+      "rid": 942,
+      "role": "baseline_hard",
+      "source_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/aquatic/%E9%B2%A4%E9%B1%BC%E7%82%96%E7%99%BD%E8%8F%9C/%E9%B2%A4%E9%B1%BC%E7%82%96%E7%99%BD%E8%8F%9C.md"
+    },
+    {
+      "evidence": "Spicy Kung Pao-Style Chicken. Servings: 2.\nIngredients: bell pepper (2 small Sweet Peppers, chopped); black pepper (1/4 tsp each of salt and pepper); 4 Chicken Thighs; cooking oil (Oil); 2 cloves Garlic; 1 Tbsp Ginger, minced; 2 whole Green Onions, thinly sliced; 1/4 cup Peanuts, chopped; 3/4 cup Basmati Rice; 1/4 tsp each of salt and pepper; 2 Tbsp Soy Sauce; 1 1/4 cups water; 1/3 cup water; 3 ribs Celery; plain flour (4 Tbsp All-Purpose Flour); 2 Tbsp Chili Garlic Sauce, divided; 2 Tbsp Sweet Chili Sauce.\nPreparation: ## Directions\n\n1. Heat a medium pot over medium heat. Add 1/2 Tbsp oil, ginger and rice. Cook, stirring often, until fragrant (1 min). Add 1 1/4 cups water and bring to a boil over high heat. Reduce heat and cover until rice is tender and liquid is absorbed (12-14 mins). Remove the pot from heat, leave covered.\n2. While rice cooks, cut celery crosswise into 1/4\" slices. Whisk together soy sauce, sweet chili sauce, 1/3 cup water, and half the chili garlic sauce in a medium bowl. Combine flour and 1/4 tsp each of salt and pepper in another medium bowl.\n3. Heat a large non-stick pan over medium heat. Add peanuts to the dry pan. Toast, stirring often, until golden brown (4-5 mins). Transfer to a plate and heat the same pan over medium-high. Add 1/2 Tbsp oil, peppers, and celery. Cook, stirring often until fragrant (1 min). Transfer veggies to another plate.\n4. Pat chicken dry and cut into 1\" pieces. Add chicken to flour mixture, then toss to coat. Press flour mixture into chicken to coat completely. Heat the same non-stick pan over medium and add oil, then chicken. Cook, turning pieces occasionally, until golden brown and cooked through (6-8 mins).\n5. Add veggies and sauce mixture to the pan with chicken. Cook, stirring occasionally, until sauce thickens slightly (2-3 mins).\n6. Fluff rice with fork. Stir in half the green onions and season with salt. Divide rice between plates. Top with chicken, veggies, and sauce. Sprinkle peanuts and remaining green onions over top.",
+      "id": "603f8765e62b",
+      "name": "Spicy Kung Pao-Style Chicken",
+      "qid": "train-567-2",
+      "query": "Craving kung pao chicken thighs that are grilled over charcoal rather than pan-fried in cooking oil, tasting noticeably less spicy.",
+      "rid": 567,
+      "role": "anchor",
+      "source_url": "https://based.cooking/spicy-kung-pao-style-chicken/"
+    },
+    {
+      "evidence": "Coleslaw. Servings: None.\nIngredients: 1 tsp ground black pepper; One large head of green cabbage; One large carrot; 3 tbsp lemon juice; 1 1/2 tsp kosher salt; 1/4 cup granulated sugar; 1/2 cup buttermilk; 3 tbsp apple cider vinegar; garlic powder (1/4 tsp granulated garlic); 3/4 cup mayonnaise; 1/4 tsp mustard powder; 1/3 cup olive oil; 1/2 tsp onion powder; white vinegar (4 tbsp distilled vinegar); 1 tsp celery seeds.\nPreparation: ## Directions\n\n1. Finely shred, rinse, and drain the carrot\n2. Finely shred the cabbage (use a food processor if possible)\n3. Whisk together the mayonnaise, buttermilk, lemon juice, cider vinegar, distilled vinegar, olive oil, and sugar\n4. Add the salt, pepper, celery seeds, onion powder, and granulated garlic, and combine well\n5. Combine the shredded cabbage and carrot in a separate bowl\n6. Slowly add the dressing until it lightly coats the vegetables, and toss well. Add more dressing until it tastes good\n7. Refrigerate for at least an hour before serving",
+      "id": "332423eba457",
+      "name": "Coleslaw",
+      "qid": "train-939-0",
+      "query": "Chinese braised prawns coated in a glossy scallion oil reduction",
+      "rid": 436,
+      "role": "baseline_hard",
+      "source_url": "https://based.cooking/coleslaw/"
+    },
+    {
+      "evidence": "Wholemeal Wheat Flour Pizza Dough. Servings: 4.\nIngredients: 1.5 teaspoon salt; 280ml lukewarm water; 3.5 spoon olive oil; whole wheat flour (500g flour (Wholemeal Wheat Flour)); dry yeast (type unspecified) (8g dry yeast).\nPreparation: ## Directions\n\n1. Combine all the ingredients in a bowl and knead into a dough.\n2. Let it rest for ~60 minutes somewhere lukewarm.",
+      "id": "e91178a36c92",
+      "name": "Wholemeal Wheat Flour Pizza Dough",
+      "qid": "train-586-1",
+      "query": "I prefer whole wheat pizza dough prepared with dry yeast, olive oil, and lukewarm water.",
+      "rid": 586,
+      "role": "anchor",
+      "source_url": "https://based.cooking/wholemeal-wheat-flour-pizza-dough/"
+    },
+    {
+      "evidence": "Mushroom sauce. Servings: 3.\nIngredients: black pepper (Add salt, pepper and mix.); Butter; A glass of cream or milk; mushroom (Champignons); Onion; add salt; plain flour (Wheat flour).\nPreparation: ## Directions\n\n1. Place the butter in a frying pan and place over medium heat.\n2. Add all the chopped onions, mix well and leave for 10 minutes until the onions turn a little translucent golden.\n3. Add finely chopped champignons, mix well and add salt. Close the lid for 5 minutes.\n4. Add a tablespoon of flour, stir.\n5. After 3 minutes, add a glass of cream (or milk), mix well and close the lid for 10 minutes.\n6. Add salt, pepper and mix.",
+      "id": "15a9c1d01db3",
+      "name": "Mushroom sauce",
+      "qid": "train-513-2",
+      "query": "Desiring a mushroom pan sauce that is significantly less creamy than recipes using a full glass of cream.",
+      "rid": 513,
+      "role": "anchor",
+      "source_url": "https://based.cooking/mushroom-sauce/"
+    },
+    {
+      "evidence": "Spaghetti and Meatballs. Servings: 6.\nIngredients: ¼ cup chopped fresh basil; 2 tbsp. finely chopped basil; black pepper (2 tablespoons of salt and pepper); canned tomato (2 cans (28 oz.) Italian plum tomatoes); 1 cup finely chopped carrots; 2 large eggs; 3 cloves chopped garlic; 1 lb. ground beef; 1 cup chopped cremini brown mushrooms; ½ cup finely chopped cremini brown mushrooms; ½ chopped sweet yellow onion; ¼ cup chopped fresh Italian parsley; 2 tbsp. finely chopped Italian parsley; pasta (1 ½ lb. dry spaghetti); 2 tablespoons of salt and pepper; 1 teaspoon of salt; Optional: 1/3 cup of pasta water; bread crumbs (¾ cup unseasoned breadcrumbs); olive oil; Optional: ¼ cup red wine (optional); Red wine (optional); 3 tbsp. tomato paste; ½ lb. fresh bulk Italian style pork sausage; ¼ cup grated Parmesan-Romano cheese blend; ¼ cup grated Parmesan-Romano cheese blend.\nPreparation: ## Directions\n\n### Prepare the sauce\n\n1. Heat olive oil in a 4 to 5 quart pot on medium-high heat.\n2. Add onions and cook for 2 minutes.\n3. Add garlic and cook for 30 seconds longer or until fragrant.\n4. Add the carrots and mushrooms, and cook for 2 minutes.\n5. Add the tomato paste, stir to blend, and cook for a minute longer.\n6. Add the canned tomatoes, basil, and parsley.\n7. Mash and stir the tomatoes with a potato masher until the sauce starts to thicken, about 5 minutes over medium-high heat.\n8. Reduce heat to low and simmer gently while preparing meatballs, stirring occasionally.\n\n### Form the meatballs\n\n9. In a large bowl, mix by hand the beef, Italian sausage, basil, parsley, mushrooms, eggs, breadcrumbs, cheese, and 2 tablespoons of salt and pepper.\n  - Do not overmix or the meatballs will be tough.\n10. Use small melon baller (or teaspoon) to form 1-inch round meatballs.\n11. Roll and compress into tight balls.\n\n### Cook the meatballs\n\n12. In a separate wide, shallow pan, heat olive oil on medium-high heat.\n13. Brown meatballs on all sides for about 2-3 minutes.\n  - Depending on the pan size, you may need to brown two batches of the meatballs. Cook them in a single layer; do not crowd the pan by stacking them.\n  - Do not overcook the meatballs; they will continue to cook in the sauce.\n14. Towards the end of browning the meatballs, add a little bit of red wine to deglaze the pan.\n\n### Finish and simmer the sauce\n\n15. Add the cheese and red wine to the sauce and stir it in. Add 1 teaspoon of salt to taste.\n16. Add meatballs and gently stir. Simmer the sauce and meatballs for 30-45 minutes while cooking the spaghetti, stirring occasionally.\n\n### Cook the spaghetti\n\n17. Cook the pasta (https://based.cooking/pasta) and optionally add 1/3 cup of pasta water to the sauce.\n### Serve\n\n18. Place a thin layer of sauce on a plate. Add pasta, sauce and meatballs.",
+      "id": "4f16547e0e73",
+      "name": "Spaghetti and Meatballs",
+      "qid": "train-565-0",
+      "query": "hearty spaghetti and meatballs simmered in plum tomato sauce",
+      "rid": 565,
+      "role": "anchor",
+      "source_url": "https://based.cooking/spaghetti-and-meatballs/"
+    },
+    {
+      "evidence": "Pork Rib, Chinese Yam, and Corn Soup. Servings: 2. Source cuisine: Chinese.\nIngredients: carrot (胡萝卜 1 根（大约 150g）); chinese yam (山药 1 根（大约 300g）); cooking oil (食用油 10ml); cooking wine (料酒 15ml); corn on the cob (玉米 1 根（大约 250g）); ginger (生姜（大约 20g，切片备用）); green onion (小葱（大约 15g，打结或切末备用）); pork ribs (排骨 500g); salt (食盐 6g - 8g); water (饮用水 1500ml - 2000ml; 足量冷水; 大约 40℃ 的温水).\nPreparation: 1. **Ingredient preprocessing**:\n    - Wash and peel carrots, cut into rolling cut chunks of about 3cm.\n    - Wash corn, chop into cylindrical small chunks of about 4cm.\n    - Peel Chinese yam (wearing gloves is recommended to prevent mucus from causing skin allergies), cut into long segments of about 4cm, and set aside.\n\n2. **Blanch pork ribs**:\n    - Add sufficient cold water into the pot, put in the washed pork ribs.\n    - Add about 10g ginger slices, scallion knot, and 15ml cooking wine.\n    - Bring to a boil over high heat, **wait 3 minutes** after boiling, and skim off floating foam on the surface with a spoon during this period.\n    - Remove pork ribs, wash off impurities with warm water of about 40℃, drain and set aside.\n\n3. **Stir-fry pork ribs**:\n    - Heat the pot, pour in 10ml cooking oil, and wait 10 seconds for the oil temperature to rise.\n    - Put in the remaining about 10g ginger slices to burst aroma.\n    - Put in all prepared pork ribs, keep medium heat and stir-fry for about 1 minute until the pork ribs' surface is slightly charred.\n\n4. **Stewing process**:\n    - Add 1500ml - 2000ml drinking water into the pot at once.\n    - Put in all prepared carrots, corn, and Chinese yam.\n    - Bring to a boil over high heat, then turn to low heat, cover with pot lid, and **slow simmer for 40 minutes**.\n\n5. **Seasoning and serving**:\n    - Add 6g - 8g table salt, stir evenly with a spoon.\n    - Keep low heat and continue to **simmer for 2 minutes** to let the salt flavor penetrate.\n    - Turn off the fire, sprinkle chopped scallions according to personal preference, and plate.\n\nNotes:\n\n- **Anti-oxidation tip**: If Chinese yam is not cooked immediately after peeling, it should be soaked in clear water to prevent exposure to air and turning black from oxidation.\n- **Texture control**: If you like Chinese yam extremely soft and waxy, you can put it in the pot at the same time as pork ribs; if you like Chinese yam to stay in chunks without falling apart, you can put in the Chinese yam 20 minutes after stewing the pork ribs.\n- **Water replenishment notice**: If the water level is found to be lower than the ingredients during the stewing process, make sure to add hot water to avoid adding cold water causing meat fibers to instantly shrink and become tough.\n\nIf you follow the production process in this guide and find any problems or processes that can be improved, please submit an Issue or Pull request.",
+      "id": "6042e294303f",
+      "name": "Pork Rib, Chinese Yam, and Corn Soup",
+      "qid": "train-964-1",
+      "query": "Craving a Chinese broth made by stir-frying ginger with ribs, then simmering with carrots, corn, and Chinese yam.",
+      "rid": 964,
+      "role": "anchor",
+      "source_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/soup/%E6%8E%92%E9%AA%A8%E5%B1%B1%E8%8D%AF%E7%8E%89%E7%B1%B3%E6%B1%A4/%E6%8E%92%E9%AA%A8%E5%B1%B1%E8%8D%AF%E7%8E%89%E7%B1%B3%E6%B1%A4.md"
+    },
+    {
+      "evidence": "Cold Dressed Enoki Mushrooms. Servings: 1. Source cuisine: Chinese.\nIngredients: Optional: chili oil (辣椒油 5 ml（可选）); culinary vinegar (醋 10 ml); enoki mushroom (金针菇 150 g （约 1 小包）); garlic (大蒜 2 瓣); green onion (小葱 5 g); light soy sauce (生抽 15 ml); Optional: sesame oil (香油 5 ml（可选）); Optional: sugar (白糖 3 g（可选）); water (1000 ml 饮用水).\nPreparation: 1. Cut off the roots of the enoki mushrooms, rinse clean with water, set aside.\n\n2. Wash the scallion clean, cut into chopped scallion, set aside.\n\n3. Peel the garlic, mince into minced garlic, set aside.\n\n4. Add 1000 ml drinking water to the pot and bring to a boil over high heat.\n\n5. Put in the enoki mushrooms and cook for **1-2 minutes**, until the enoki mushrooms soften.\n\n6. Scoop out the cooked enoki mushrooms, drain the water, put into a larger bowl, set aside.\n\n7. In another clean small bowl, add 15 ml light soy sauce, 10 ml vinegar, 3 g white sugar (optional), 5 ml sesame oil (optional).\n\n8. Add the prepared minced garlic.\n\n9. Stir well to fully dissolve the white sugar and mix the sauce evenly.\n\n10. Pour the prepared sauce evenly over the enoki mushrooms.\n\n11. Sprinkle with the prepared chopped scallion.\n\n12. According to personal preference, drizzle with 5 ml chili oil (optional).\n\n13. Gently mix well with chopsticks, then serve.\n\nNotes:\n\n- The blanching time for enoki mushrooms should not be too long to avoid affecting the texture.\n- The proportion of the sauce can be adjusted according to personal taste preferences.\n- If you do not like spicy food, you can omit the chili oil.\n\nIf you find any problems or improvements while following the preparation process in this guide, please submit an Issue or Pull request.",
+      "id": "27a981556296",
+      "name": "Cold Dressed Enoki Mushrooms",
+      "qid": "train-980-0",
+      "query": "Tender enoki mushrooms quickly blanched in water and seasoned with soy sauce.",
+      "rid": 980,
+      "role": "anchor",
+      "source_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E9%87%91%E9%92%88%E8%8F%87.md"
+    },
+    {
+      "evidence": "Butter Cake. Servings: None.\nIngredients: 250g unsalted butter (warm to room temperature first); 60mL milk; 130g caster sugar; 50g caster sugar; Optional: (optional) 30g cocoa powder (for a marbled appearance); Egg whites separated from the yolks above; 4 egg yolks; 1tsp vanilla extract; 200g sifted self-raising flour (use as little as 180g for a **moister** texture).\nPreparation: ## Directions\n\n1. Beat butter, sugar, and vanilla extract until incorporated.\n2. Beat in egg yolks *one at a time*.\n3. Beat in half of the sifted flour, then the milk. Take care not to overwork the gluten after the flour is added. You may well find that manually stirring in the flour yields better results.\n4. Beat or stir in the remainder of the flour until *just* incorporated.\n5. (optional) Separate approximately one-third of the batter and mix in with it cocoa powder.\n6. To make the meringue, beat egg whites at high speed while gradually adding sugar until firm peaks form.\n7. Fold the meringue into the batter. If you have done the fifth optional step, then you'll need to portion out approximately one-third of the meringue for the cocoa batter, and the remainder for the normal one.\n8. Pour the batter(s) into a cake tin, and tap it on the countertop to get rid of any large air pockets.\n9. (optional) For the marbled appearance, run a skewer or chopstick through the batter a few times. Do not overdo this lest you end up with a homogenously light brown cake rather than a yellow cake with dark brown streaks.\n10. Bake at 175°C/350°F (conventional non-fan-forced) for 40-60min depending on the resulting batter thickness in your specific cake tin. Just keep an eye on it and you'll be fine; test its doneness by inserting a skewer and seeing whether it comes out clean.",
+      "id": "df548150fd34",
+      "name": "Butter Cake",
+      "qid": "train-420-0",
+      "query": "Traditional vanilla butter cake prepared by beating egg yolks into creamy butter.",
+      "rid": 420,
+      "role": "anchor",
+      "source_url": "https://based.cooking/butter-cake/"
+    },
+    {
+      "evidence": "Granita. Servings: None.\nIngredients: 125 g sugar; 300 ml of water; Add 700 ml of water and stir.; 3 lemons.\nPreparation: ## Directions\n\n1. Squeeze the lemons.\n   Remove the seeds, but keep both juice and pulp.\n2. Put in a pot the sugar, 175 g of lemon juice and pulp, and 300 ml of water.\n   For the freezing to work as expected, it's important that you don't alter the proportions.\n3. Boil for 10 minutes.\n   You should obtain a syrup with fibers floating in it: if you see pieces bigger than a few millimeters, get rid of them with a blender.\n4. Add 700 ml of water and stir.\n5. Wait for the solution to cool down to room temperature.\n6. Pour it in a container that can be frozen.\n   Plastic ones are usually a good choice, whereas glass ones are often cracked by the increase in water volume.\n7. Put it in the freezer.\n8. Now, for the most boring part: you must prevent the separation of the ingredients due to the freezing process, and the formation of one huge ice block.\n   To do so, every 2 hours you must stir vigorously with a fork (if you need, after the first 6 hours you can usually decrease to once every 4 hours).\n   Take some special cares:\n   - _stir even if you don't see any ice yet_: there may already be small crystals\n   - if you find any ice block, make sure to break them down\n   - don't worry if the ice melts when you stir: the water stays cold and will freeze again fast enough\n9. Depending on the temperature, the whole thing may take much time to freeze: it's not unusual for it to require up to 20 hours.\n   That's expected and depends also on the amount of sugar and fruit.\n   Granita is ready when in the container there are only ice crystals: no liquid water and no ice blocks.\n   You can then use a spoon to serve in small cups.\n10. If you don't consume all granita at once, it may freeze to a block.\n    If that happens, just scratch it with the spoon or break it with a fork.\n\nGranita is traditionally prepared with lemons, but you can replace them with any other fruit (the riper, the better), provided you peel it.\nIf you do so, you will need to cook it longer and blend with a blender: the flavour must be released to the water and the sugar.\nYou may also want to use a little less sugar, but don't reduce it too much, or you will get solid ice instead of granita.",
+      "id": "27a0ce834bd4",
+      "name": "Granita",
+      "qid": "train-471-1",
+      "query": "I really want an icy lemon granita prepared by boiling sugar with citrus pulp, cooled and frozen.",
+      "rid": 471,
+      "role": "anchor",
+      "source_url": "https://based.cooking/granita/"
+    },
+    {
+      "evidence": "Gypsy Soup. Servings: 4.\nIngredients: 1 tsp Basil; bell pepper (3/4 cup Chopped Sweet Peppers); 2 cloves Chopped Garlic; 2 cup Chopped Onion; 2 tsp Paprika; 1 tsp Salt; 2 cup Sweet Potatoes, chopped and peeled; 1 cup Chopped Fresh Tomatoes; 3 cup Stock or Water; 1/2 cup Chopped Celery; 1 Bay Leaf; cayenne pepper (dash Cayenne); dash Cinnamon; 3 Tbsp Olive Oil; 1 tsp Turmeric; 1-1/2 cup Cooked Chickpeas; 1 Tbsp Tamari Soy Sauce.\nPreparation: ## Directions\n\n1. In a soup kettle or large saucepan, saute onions garlic, celery, and sweet potatoes in olive oil for about five minutes.\n2. Add seasonings, except tamari, and the stock/water. Simmer covered, for fifteen minutes.\n3. Add remaining vegetables, chickpeas, and tamari.\n4. Simmer another 10 minutes or so - until all the vegetables are as tender as you like them.",
+      "id": "2dab5c977c3a",
+      "name": "Gypsy Soup",
+      "qid": "train-456-1",
+      "query": "Seeking a rustic soup combining diced fennel, mashed cannellini beans, and chicken broth, finished with lemon juice and parmesan.",
+      "rid": 478,
+      "role": "baseline_hard",
+      "source_url": "https://based.cooking/gypsy-soup/"
+    },
+    {
+      "evidence": "Pumpkin Flatbread. Servings: 4.\nIngredients: Black pepper, ground – a pinch; Red onions – 2 pieces; Hokkaido pumpkin – ½ piece (about 1 lb); Salt – a pinch; Water – ½ cup (about 3.4 fl oz); Olive oil – 5 tablespoons; Pears – 2 pieces; Fresh thyme – ½ oz (about 1 tablespoon chopped); Walnut kernels – 2 tablespoons; Soy yogurt – ¾ cup (about 7 oz); wheat flour type 405 (Wheat flour, type 405 – 2 cups (about 8.8 oz)).\nPreparation: ## Directions\n\n1. Preheat the oven to 465°F (top and bottom heat).\n2. In a bowl, knead together the flour, 3 tablespoons of olive oil, salt, and water into a smooth dough. Wrap the dough ball in plastic wrap and let it rest at room temperature.\n3. Wash the thyme, shake it dry, pluck the leaves from the stems, and chop them.\n4. In a bowl, mix the soy yogurt with the thyme and season with salt and pepper.\n5. Wash the pumpkin, cut it in half, scrape out the seeds with a spoon, and slice it thinly. Halve the onions, peel them, and slice into strips. Wash the pears, quarter them, remove the cores, and cut into thin slices.\n6. Roll out the dough on a floured surface into two thin rectangles. Place each one on parchment paper and transfer to a baking sheet.\n7. Spread the soy yogurt mixture over the dough and top with pumpkin, pear, and onion slices. Bake in the oven for about 10 minutes, until golden brown.\n8. Meanwhile, roughly chop the walnuts. Remove the pumpkin flatbreads from the oven, cut them into portions, sprinkle with walnuts, and serve.\n9. Enjoy :)",
+      "id": "cbbd9ea24df0",
+      "name": "Pumpkin Flatbread",
+      "qid": "train-545-2",
+      "query": "Stovetop skillet flatbread that is pan-toasted instead of baked in the oven.",
+      "rid": 545,
+      "role": "anchor",
+      "source_url": "https://based.cooking/pumpkin-flatbread/"
+    },
+    {
+      "evidence": "Irish Potato Casserole. Servings: 6.\nIngredients: 1/2 cup Butter, melted; 1/2 cup Sharp Cheddar Cheese, shredded; 2 whole Eggs, beaten; 1/2 cup Milk; 1 tsp Onion, minced; 1/4 tsp Paprika; 2 cups Potatoes, peeled and shredded; 1 tsp Salt.\nPreparation: ## Directions\n\n1. Preheat oven to 350F. Butter a 1.5 quart baking dish.\n2. In a medium bowl, combine the potatoes, butter, eggs, onion, salt, and paprika. Mix well.\n3. Place potato mixture into the prepared baking dish and pour milk over top. Bake in the preheated oven for 40 minutes. Sprinkle top with cheese, return to oven until cheese melts and is slightly browned.",
+      "id": "d4335a86e364",
+      "name": "Irish Potato Casserole",
+      "qid": "train-568-0",
+      "query": "Baked spinach and brown rice casserole topped with sunflower seeds.",
+      "rid": 489,
+      "role": "baseline_hard",
+      "source_url": "https://based.cooking/irish-potato-casserole/"
+    },
+    {
+      "evidence": "Mapo Tofu (麻婆豆腐). Servings: 4.\nIngredients: a splash of cooking oil; 2-4 minced garlic cloves; 2 inch minced ginger (similar amount as garlic); green onion (2-3 chopped scallions white and green separated)); 450 g (1 lb) ground pork; 1 tbsp soy sauce; chicken stock (400 ml chicken broth or water); 1 tsp cornstarch; 1 tsp white pepper powder; fermented black soybean (1 tsp dou-chi); shaoxing wine (1 tbsp Shaoxing cooking wine); 1 tbsp Sichuan peppercorns crushed; 340 g (1 package) soft tofu cut into 1.5cm (1/2 inch cubes); 2 tbsp spicy doubanjiang (la doubanjiang).\nPreparation: ## Directions\n\n1. Marinade the pork in shaoxing cooking wine, a splash of cooking oil, the soy sauce,\n2. Add cooking oil to a wok and sear the ground pork until browned, chopping it up as it cooks\n3. Add the doubanjiang and let it simmer for about a minute\n4. Add the minced aromatics (ginger, garlic) scallion whites, and dou-chi and cook until fragrant\n5. Add the stock and a splash of soy sauce, turn up the gas and bring to a boil\n6. Add the tofu, lower the gas, and braise for around 15 mins\n7. You'll know it's done when the tofu shows their trademark \"pockmarks\" and the seasoning sticks to them\n8. Mix in the crushed Sichuan peppercorns and green parts of the scallions right before serving\n9. Serve over steamed rice",
+      "id": "ec2a40c2ba73",
+      "name": "Mapo Tofu (麻婆豆腐)",
+      "qid": "train-505-2",
+      "query": "Hoping for braised mapo tofu that feels noticeably less numbing than dishes with crushed Sichuan peppercorns.",
+      "rid": 505,
+      "role": "anchor",
+      "source_url": "https://based.cooking/mapo-tofu/"
+    },
+    {
+      "evidence": "Spaghetti aglio e olio. Servings: 4.\nIngredients: 5-6 cloves of garlic; A bunch of fresh parsley; 1 pound (500g) spaghetti (or similarly shaped pasta); reserve at least around a cup of the cooking water; chili flake (1/4 tsp red pepper flakes); 1/2 cup (110g) extra virgin olive oil.\nPreparation: ## Directions\n\n1. Heat a large skillet on medium-high heat, start cooking the pasta (https://based.cooking/pasta).\n2. Finely slice or mince the garlic and finely chop the parsley.\n3. Add the oil and garlic to the skillet and gently cook it until it's lightly golden brown.\n4. Add the red pepper flakes to the skillet and turn down the heat to let its flavor infuse the oil.\n5. When the pasta has finished cooking, drain it, and reserve at least around a cup of the cooking water.\n6. Now add the drained pasta with some of the cooking water to the skillet and toss vigorously. The starch in the pasta water will help the sauce emulsify and get it to the right consistency.\n7. At the very last second add the parsley, to preserve its freshness. Adjust the seasoning to taste if necessary.",
+      "id": "0560319f30eb",
+      "name": "Spaghetti aglio e olio",
+      "qid": "train-421-2",
+      "query": "I prefer a cacio e pepe bowl that is significantly less cheesy than the classic recipe and prepared with macaroni instead of spaghetti.",
+      "rid": 409,
+      "role": "baseline_hard",
+      "source_url": "https://based.cooking/aglio-e-olio/"
+    },
+    {
+      "evidence": "Shrimp and Chicken Jambalaya. Servings: None.\nIngredients: 1/2 cup Diced Bell Pepper; 1/2 tsp Black Pepper; 1 Tbsp Unsalted Butter; 2 Tbsp Minced Fresh Garlic; 3 Tbsp Finely Sliced Green Onions; 1/2 cup Diced Onion; 1 Tbsp Finely Chopped Italian Parsley; 3/4 cup Enriched Long Grain Rice; 1 tsp Kosher Salt; 1-1/2 cup Medium Shrimp; 1/2 cup Diced Fresh Tomatoes; 1/2 cup Diced Celery; cayenne pepper (1/4 tsp Cayenne); 1-1/4 cup Chicken Stock; 1/4 tsp Dried Basil; 1/4 tsp Thyme; 3/4 tsp White Pepper; 1 Tbsp Worcestershire Sauce; cooked chicken (1/2 cup Diced Chicken (cooked or raw)); prepared tomato sauce (1/2 cup Tomato Sauce); andouille sausage (1/2 cup Diced Andouille (or Chirozo sausage)); 1/2 tsp Rubbed Sage.\nPreparation: ## Directions\n\n1. Preheat the oven to 350 degrees F. Mix together the seasoning mix (herbs, salt, pepper).\n2. Mix together the Holy Trinity (onion, celery, bell pepper).\n3. In a Cast Iron Durch Oven, melt the butter over medium heat, add the Andouille and cook until it starts to brown.\n4. Add 1/2 of the Holy Trinity, cook until the vegetables are tender.\n5. Add the diced tomatoes and cook for one minute. Add the tomato sauce and cook for another minute.\n6. Add the rice and cook for 2 minutes, stirring constantly.\n7. Add the stock, remaining Holy Trinity, seasoning mix, Worcestershire, and the garlic.\n8. Taste the broth for seasoning, particularly salt.\n9. Add the chicken, stir well and put the pot in the preheated oven. Bake uncovered for 25 minutes.\n10. Stir in the raw shrimp, parsley, and green onions - place back into oven for another 10 minutes (or until the shrimp is cooked through).",
+      "id": "70d80fcbe46e",
+      "name": "Shrimp and Chicken Jambalaya",
+      "qid": "train-552-2",
+      "query": "I want crispy broiled sardine cakes that are not fried and served hot.",
+      "rid": 557,
+      "role": "baseline_hard",
+      "source_url": "https://based.cooking/shrimp-and-chicken-jambalaya/"
+    },
+    {
+      "evidence": "Lenten Chili. Servings: 4.\nIngredients: canned tomato (1 15oz can diced tomatoes (or 1 large diced tomato with skin removed)); 1 tsp cumin; 3 cloves garlic, minced; 1 large onion, chopped; chili flake (1 tbsp crushed red pepper); 1 tbsp chili powder; cooked rice (1 cup cooked white or brown rice); 1 tsp garlic powder; 2-3 tbsp olive oil; 1 tsp onion powder; 1 tsp smoked paprika; canned corn (1/2 can of sweet corn); canned tomato sauce (1 29oz large can tomato sauce (or 4 cups fresh tomato sauce)); canned kidney bean (4 15oz cans of kidney beans (or 6 cups cooked beans)).\nPreparation: ## Directions\n\n1. Chop the large onion and mince the garlic cloves.\n2. On medium-low heat in a large tall pot add 2-3 tbsp olive oil.\n3. Add the chopped onions into the pot with oil and constantly stir for 5-10 minutes until they begin to brown.\n4. Just before onions are done add the minced garlic to the pot and let cook for 1-2 minutes.\n5. Add the tomato sauce, diced tomatoes, sweet corn, beans, and rice.\n6. Turn up the heat to medium.\n7. Add each of the spices, taste the chili, and adjust flavoring accordingly.\n8. Let cook for 20-30 minutes, stirring occasionally.\n\nLet cool for a few minutes and then serve in bowls.",
+      "id": "d385e62cb82f",
+      "name": "Lenten Chili",
+      "qid": "train-499-1",
+      "query": "Yearning for a warm bowl of kidney bean chili cooked with browned onions, sweet corn kernels, chili powder, and tender cooked rice.",
+      "rid": 499,
+      "role": "anchor",
+      "source_url": "https://based.cooking/lenten-chili/"
+    },
+    {
+      "evidence": "Tarte Merengada de Limão. Servings: 20.\nIngredients: 5 eggs; 150g of sugar; 3 / 4 lemons ( 1 dl of juice + the outer scrapings ); 80g of margarine; condensed milk (sweetening unspecified) (1 can of condensed milk (370g)); shortcake butter cookie (200g of buttered cookies (shortcake)).\nPreparation: ## Directions\n\n1. Pre-heat the oven to 220ºC.\n2. Separate the yolk from the egg whites and mix the yolks with the condensed milk into whipped cream.\n3. Meanwhile mash the cookies into a powder and mix it with the margarine while covering the bottom and sides of a pie dish.\n4. Take the outer scrapings of a lemon with a gratter and squeeze the juice of all the lemons.\n5. Mix the scrappings and the juice with the yolk and add to the pie dish.\n6. Take it to the oven.\n7. Meanwhile mix the egg whites until they start to foam, add the sugar then and keep mixing them until the meringe starts to be firm.\n8. After 10 to 15 minutes in the oven, cover the surface of the pie with small dumpings of meringe with a spoon.\n9. Reduce the heat of the oven to 160ºC and put the pie back into the oven until the meringe on top becomes golden brown.",
+      "id": "bd5ff39a49b6",
+      "name": "Tarte Merengada de Limão",
+      "qid": "train-507-0",
+      "query": "Traditional shortcrust pastry baked golden and finished with fruit jam.",
+      "rid": 576,
+      "role": "baseline_hard",
+      "source_url": "https://based.cooking/tarte-merengada/"
+    }
+  ],
+  "method": "Preselected without teacher predictions; eight per style, 24 distinct recipe groups, 12 anchors/12 baseline-hard candidates; primary AI, not human validation",
+  "payload_sha256": "987cd108166c9c9ded99581f96386f7656634c8a83053812d7b6f7967e3cd851",
+  "teacher_predictions_accessed_for_selection": false
+}

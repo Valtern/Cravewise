@@ -60,6 +60,13 @@ the source anchor and deterministic ordinary negatives with the same verifier.
 Preserve source quotes, teacher distributions, hashes, generation and candidate
 provenance for every example. Audit a deterministic training sample for factual
 contradictions before fitting; keep raw labels and separately record exclusions.
+The primary AI source audit preselects 24 distinct training recipe groups without
+reading teacher predictions: eight requests per drafting style, 12 source anchors
+and 12 baseline hard candidates. Grades and exact source quotes are locked before
+joining teacher distributions. Review class disagreements of two or more ordinal
+steps for exclusion; retain adjacent-class ambiguity and every raw observation.
+This deliberately mixed audit is not a population error-rate estimate or human
+validation. No test judgments enter this audit or fitting.
 
 Candidate A initializes the exact production all-MiniLM-L6-v2 checkpoint, mean
 pooling/normalization, 256 tokens, and fits teacher expected-grade score differences
@@ -87,6 +94,13 @@ most 1e-4 on all validation requests with varied padding lengths. Quantized
 bi-encoder validation vectors must have cosine at least 0.98 against float32;
 the reranker's expected-grade error must be at most 0.1. These are export
 integrity gates, not evidence of recommendation quality.
+
+Validation-only export repair on 22 October: the original per-tensor QUInt8
+MatMul/Gather export failed the unchanged 0.98 cosine gate (minimum 0.8694,
+mean 0.9203 over 48 validation inputs). Preserve that attempt and use per-channel
+QInt8 MatMul with reduced range and float32 embedding tables for all models.
+This changes export representation only, with no refitting or held-out outcomes
+accessed. The same strict numerical gates still apply before test access.
 Baseline/A retain the production semantic representation; B and Qwen receive the
 existing source-verifier evidence representation. These use identical frozen
 sources but different declared context caps, not invented culinary attributes.

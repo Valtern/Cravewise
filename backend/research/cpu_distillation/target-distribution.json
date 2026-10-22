@@ -1,0 +1,23 @@
+{
+  "excluded_before_fitting": [
+    [
+      "train-452-1",
+      453
+    ]
+  ],
+  "probabilities_are_not_calibrated_confidence": true,
+  "raw_teacher_argmax_counts": {
+    "train": {
+      "A": 85,
+      "B": 98,
+      "C": 1202,
+      "D": 2249
+    },
+    "validation": {
+      "A": 16,
+      "B": 34,
+      "C": 268,
+      "D": 298
+    }
+  }
+}

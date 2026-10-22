@@ -1,0 +1,175 @@
+{
+  "device": "NVIDIA A100-SXM4-40GB",
+  "human_training_examples": 0,
+  "models": {
+    "bi": {
+      "batch_size": 8,
+      "curves": [
+        {
+          "elapsed_seconds": 28.466703287999962,
+          "epoch": 1,
+          "training_loss": 0.05803346881906991,
+          "validation_loss": 0.16630209016148
+        },
+        {
+          "elapsed_seconds": 56.870149757000036,
+          "epoch": 2,
+          "training_loss": 0.022488921083210187,
+          "validation_loss": 0.16998884788093468
+        },
+        {
+          "elapsed_seconds": 85.19973446499989,
+          "epoch": 3,
+          "training_loss": 0.012281432523930953,
+          "validation_loss": 0.1821909461480876
+        },
+        {
+          "elapsed_seconds": 113.51318403599998,
+          "epoch": 4,
+          "training_loss": 0.008956820660777447,
+          "validation_loss": 0.17489000351633877
+        }
+      ],
+      "elapsed_seconds": 113.51324363399999,
+      "epochs": 4,
+      "files": {
+        "config.json": {
+          "bytes": 611,
+          "sha256": "4599e8a5d74ed192b70919aa02124c2d68580070b22e89db956c0353618bccd9"
+        },
+        "model.safetensors": {
+          "bytes": 90864192,
+          "sha256": "a859aee1fcb08442da4df0de03333dcd874608984df1e18c31efecac9e3a8448"
+        },
+        "special_tokens_map.json": {
+          "bytes": 695,
+          "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+        },
+        "student.json": {
+          "bytes": 200,
+          "sha256": "687085ec6cd0c839ca9eb82bbea194f4d99bed8e8357cb59e1f4e1712f6489f7"
+        },
+        "tokenizer.json": {
+          "bytes": 711649,
+          "sha256": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c"
+        },
+        "tokenizer_config.json": {
+          "bytes": 1464,
+          "sha256": "ccb4eb21a03e1442ee5c3f85431b9c307960a04579942537d74778dc8080a48c"
+        },
+        "vocab.txt": {
+          "bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        }
+      },
+      "gradient_norm": 1.0,
+      "kind": "bi",
+      "loss": "MarginMSE",
+      "lr": 2e-05,
+      "optimizer": "AdamW",
+      "peak_allocated_bytes": 1055252992,
+      "peak_reserved_bytes": 1249902592,
+      "seed": 20261022,
+      "selected_epoch": 1,
+      "selected_validation_loss": 0.16630209016148,
+      "selection_rule": "minimum validation loss; no test labels accessed",
+      "training_examples": 2082,
+      "validation_examples": 384,
+      "weight_decay": 0.01
+    },
+    "cross": {
+      "batch_size": 8,
+      "curves": [
+        {
+          "elapsed_seconds": 20.695441165000148,
+          "epoch": 1,
+          "training_loss": 0.657862212238731,
+          "validation_loss": 0.846834322074791
+        },
+        {
+          "elapsed_seconds": 41.579029438000134,
+          "epoch": 2,
+          "training_loss": 0.5636170228431513,
+          "validation_loss": 0.8268845638671478
+        },
+        {
+          "elapsed_seconds": 62.43493619600008,
+          "epoch": 3,
+          "training_loss": 0.4844664620829153,
+          "validation_loss": 0.8453332673419606
+        },
+        {
+          "elapsed_seconds": 83.02314908500011,
+          "epoch": 4,
+          "training_loss": 0.4259663402215465,
+          "validation_loss": 0.8528161417547758
+        }
+      ],
+      "elapsed_seconds": 83.02319924099993,
+      "epochs": 4,
+      "files": {
+        "config.json": {
+          "bytes": 611,
+          "sha256": "4599e8a5d74ed192b70919aa02124c2d68580070b22e89db956c0353618bccd9"
+        },
+        "head.safetensors": {
+          "bytes": 6296,
+          "sha256": "c9d307fa2f7db9510ba0e4b546b37cda1b73d5981fb84aff9f37d4260c41e3f8"
+        },
+        "model.safetensors": {
+          "bytes": 90864192,
+          "sha256": "6e2af158363e2fc195804776d3810c5e920afaed28cd22f13cfe23b6899a96ca"
+        },
+        "special_tokens_map.json": {
+          "bytes": 695,
+          "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+        },
+        "student.json": {
+          "bytes": 203,
+          "sha256": "b52db295c68eb46d872935d27ff3a0f975ecfe62aca188fa0e9ff22976df5c85"
+        },
+        "tokenizer.json": {
+          "bytes": 711647,
+          "sha256": "763dda398f1672682f6ec76ad63e27de637499435000a7fe855b071801b58428"
+        },
+        "tokenizer_config.json": {
+          "bytes": 1464,
+          "sha256": "ccb4eb21a03e1442ee5c3f85431b9c307960a04579942537d74778dc8080a48c"
+        },
+        "vocab.txt": {
+          "bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        }
+      },
+      "gradient_norm": 1.0,
+      "kind": "cross",
+      "loss": "KL(A/B/C/D)",
+      "lr": 2e-05,
+      "optimizer": "AdamW",
+      "peak_allocated_bytes": 880686080,
+      "peak_reserved_bytes": 1015021568,
+      "seed": 20261022,
+      "selected_epoch": 2,
+      "selected_validation_loss": 0.8268845638671478,
+      "selection_rule": "minimum validation loss; no test labels accessed",
+      "training_examples": 3633,
+      "validation_examples": 616,
+      "weight_decay": 0.01
+    }
+  },
+  "ranking_triples": 2082,
+  "reproduction": {
+    "identical_one_update_sha256": "a54aaa342a606a9e57490a88f1dab20a9354ec834920a324878f775986aaa8e8",
+    "repetitions": 2,
+    "seed": 20261022
+  },
+  "teacher_rows": 3633,
+  "test_accessed": false,
+  "torch": "2.11.0+cu130",
+  "training_artifacts": {
+    "documents.json.gz": "f942e93c53c0eed3050fcc9eced02ac5c288c3043baa71cdbd529247eb6c0af7",
+    "queries-trainval.json": "d2da23b2bff811cbd43117f5e3396962a33fd3f5b87e99fd65362cac16d337c3",
+    "teacher-trainval.json.gz": "91fdfbcba0b5fb2b7eccb1763e58d65849e57b9ce6c92316bc84efa127ea3a01",
+    "training-audit.json": "311c602498b1674e98c31087a1459887dd6b02e12ec87ed1f22ad17bd79269d9"
+  }
+}

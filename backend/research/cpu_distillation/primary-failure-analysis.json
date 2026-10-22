@@ -1,0 +1,134 @@
+{
+  "cases": [
+    {
+      "primary_grade": "A",
+      "qid": "test-981-0",
+      "quotes": [
+        "Use a kitchen knife to smash the cucumber flat",
+        "Smash the garlic and chop into minced garlic",
+        "Pour vinegar, soy sauce, salt, oyster sauce, and garlic"
+      ],
+      "reason": "Smashed cucumber, minced garlic and vinegar dressing are explicit. The encoder moves this complete source match from rank 2 to rank 1.",
+      "rid": 981,
+      "teacher_argmax": "B",
+      "teacher_probabilities": [
+        1.38405766847427e-05,
+        0.9995941519737244,
+        0.00039203636697493494,
+        3.73075215165386e-09
+      ]
+    },
+    {
+      "primary_grade": "A",
+      "qid": "test-973-1",
+      "quotes": [
+        "steam for 15 minutes",
+        "Pour celery and green pepper into the wok",
+        "Put the noodles into the vegetable/meat wok and mix"
+      ],
+      "reason": "The recipe steams wheat noodles over water and then mixes them with pork belly, celery and pepper before re-steaming.",
+      "rid": 973,
+      "teacher_argmax": "A",
+      "teacher_probabilities": [
+        0.9999997615814209,
+        2.3090713341389346e-07,
+        4.895667760074218e-10,
+        3.3506212127748514e-12
+      ]
+    },
+    {
+      "primary_grade": "D",
+      "qid": "test-973-1",
+      "quotes": [
+        "add the noodles over medium heat",
+        "pour the hot broth over the arrangement",
+        "raw beef"
+      ],
+      "reason": "These noodles are boiled and served in beef hot broth. That conflicts with steamed noodles rather than broth cooking, and pork belly/celery/green pepper are not established.",
+      "rid": 913,
+      "teacher_argmax": "B",
+      "teacher_probabilities": [
+        1.2009045349259395e-05,
+        0.9525617361068726,
+        0.04742525517940521,
+        1.0012860229835496e-06
+      ]
+    },
+    {
+      "primary_grade": "B",
+      "qid": "test-956-0",
+      "quotes": [
+        "add minced pork, cooking wine, light soy sauce",
+        "cover with the pot lid, and steam for 15 minutes"
+      ],
+      "reason": "Ground pork is mixed with light soy and steamed. Tenderness is not explicit, so a partial match is defensible; a merely-related grade understates the clear food and technique alignment.",
+      "rid": 956,
+      "teacher_argmax": "C",
+      "teacher_probabilities": [
+        8.512406751703949e-11,
+        0.14414849877357483,
+        0.8558490872383118,
+        2.4839482648530975e-06
+      ]
+    },
+    {
+      "primary_grade": "D",
+      "qid": "test-956-0",
+      "quotes": [
+        "Slice the pork into",
+        "pork belly",
+        "Add the pork and cook, stirring occasionally"
+      ],
+      "reason": "Sliced pork belly cooked in a pan does not meet requested ground pork steamed until tender. A nominal student useful-P@5 gain here is not confirmed by the source.",
+      "rid": 903,
+      "teacher_argmax": "B",
+      "teacher_probabilities": [
+        1.3881035210161485e-09,
+        0.705779492855072,
+        0.29421266913414,
+        7.852313501643948e-06
+      ]
+    },
+    {
+      "primary_grade": "A",
+      "qid": "test-493-0",
+      "quotes": [
+        "400gm Basmati Rice",
+        "600gm Mutton / Lamb",
+        "Add the mutton/ lamb",
+        "let the pot simmer for another 10 mins"
+      ],
+      "reason": "Lamb and basmati rice are cooked together with spices and a final covered simmer. The encoder drops this clear match from first to third.",
+      "rid": 493,
+      "teacher_argmax": "A",
+      "teacher_probabilities": [
+        1.0,
+        3.7694562138312904e-08,
+        6.729904827862399e-11,
+        5.219263064272506e-13
+      ]
+    },
+    {
+      "primary_grade": "C",
+      "qid": "test-493-0",
+      "quotes": [
+        "2 cups basmati rice",
+        "¼ cup cashews",
+        "Add the rice, and sauté for another minute."
+      ],
+      "reason": "Spiced basmati rice is related, but the recipe has no lamb or meat component. Calling it useful for rice simmered with lamb is too forgiving under this complete-craving interpretation.",
+      "rid": 274,
+      "teacher_argmax": "B",
+      "teacher_probabilities": [
+        1.7769681559531847e-10,
+        0.5621748566627502,
+        0.43782222270965576,
+        2.9544669359893305e-06
+      ]
+    }
+  ],
+  "independent_human_validation": false,
+  "method": "Unblinded primary AI source checks after the fixed evaluation; selected to investigate failures, not a random accuracy sample",
+  "teacher_metrics_rewritten": false,
+  "used_for_fitting": false
+}

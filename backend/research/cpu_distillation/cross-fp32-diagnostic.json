@@ -1,0 +1,123 @@
+{
+  "cases": [
+    {
+      "fp32_top5": [
+        {
+          "id": 422,
+          "name": "Cannellini Bean Salad"
+        },
+        {
+          "id": 572,
+          "name": "Stuffed vegetables"
+        },
+        {
+          "id": 534,
+          "name": "Perfect Potato Salad"
+        },
+        {
+          "id": 809,
+          "name": "Asazuke"
+        },
+        {
+          "id": 981,
+          "name": "Cold Dressed Cucumber"
+        }
+      ],
+      "judged_top5": 5,
+      "overlap_with_quantized": 4,
+      "qid": "test-981-0",
+      "useful_lower_bound": 0.2,
+      "useful_upper_bound": 0.2
+    },
+    {
+      "fp32_top5": [
+        {
+          "id": 405,
+          "name": "Pasta Caprese"
+        },
+        {
+          "id": 597,
+          "name": "buttons and bows pasta"
+        },
+        {
+          "id": 758,
+          "name": "Oodles of Noodles"
+        },
+        {
+          "id": 850,
+          "name": "Tori-Meshi (Mixed Rice with Chicken)"
+        },
+        {
+          "id": 782,
+          "name": "Easy Chicken and Egg Noodle Soup"
+        }
+      ],
+      "judged_top5": 5,
+      "overlap_with_quantized": 4,
+      "qid": "test-973-1",
+      "useful_lower_bound": 0.0,
+      "useful_upper_bound": 0.0
+    },
+    {
+      "fp32_top5": [
+        {
+          "id": 406,
+          "name": "Broccoli with Asian Tofu"
+        },
+        {
+          "id": 836,
+          "name": "Tofumeshi (Tofu and Rice)"
+        },
+        {
+          "id": 777,
+          "name": "Savory Rice Pilaf"
+        },
+        {
+          "id": 796,
+          "name": "Chicken Curry Casserole"
+        },
+        {
+          "id": 815,
+          "name": "Inari-zushi"
+        }
+      ],
+      "judged_top5": 5,
+      "overlap_with_quantized": 5,
+      "qid": "test-424-2",
+      "useful_lower_bound": 0.0,
+      "useful_upper_bound": 0.0
+    },
+    {
+      "fp32_top5": [
+        {
+          "id": 568,
+          "name": "Spinach-Rice Casserole"
+        },
+        {
+          "id": 195,
+          "name": "Rice with Tofu and Nuts"
+        },
+        {
+          "id": 780,
+          "name": "Creamy Wild Rice"
+        },
+        {
+          "id": 171,
+          "name": "Steamed Basmati Rice"
+        },
+        {
+          "id": 685,
+          "name": "savory brown rice"
+        }
+      ],
+      "judged_top5": 5,
+      "overlap_with_quantized": 5,
+      "qid": "test-493-0",
+      "useful_lower_bound": 0.0,
+      "useful_upper_bound": 0.0
+    }
+  ],
+  "fresh_test_claim": false,
+  "posthoc_consumed_test_diagnostic": true,
+  "purpose": "Check whether severe reranker failures persist without quantization; never refit or tune"
+}

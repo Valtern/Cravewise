@@ -1,0 +1,1185 @@
+{
+  "all_source_visible": 104,
+  "policy": "Pre-fitting anchor source-quote visibility at 384 tokens; token visibility is not semantic satisfaction",
+  "queries": 168,
+  "quotes": 371,
+  "quotes_wholly_retained": 338,
+  "rows": [
+    {
+      "document_characters": 1138,
+      "id": "train-433-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1138
+    },
+    {
+      "document_characters": 1138,
+      "id": "train-433-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1138
+    },
+    {
+      "document_characters": 1138,
+      "id": "train-433-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1138
+    },
+    {
+      "document_characters": 1471,
+      "id": "train-954-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1241
+    },
+    {
+      "document_characters": 1471,
+      "id": "train-954-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1215
+    },
+    {
+      "document_characters": 1471,
+      "id": "train-954-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1219
+    },
+    {
+      "document_characters": 1805,
+      "id": "train-939-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1326
+    },
+    {
+      "document_characters": 1805,
+      "id": "train-939-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1272
+    },
+    {
+      "document_characters": 1805,
+      "id": "train-939-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1284
+    },
+    {
+      "document_characters": 1012,
+      "id": "train-554-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1012
+    },
+    {
+      "document_characters": 1012,
+      "id": "train-554-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1012
+    },
+    {
+      "document_characters": 1012,
+      "id": "train-554-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1012
+    },
+    {
+      "document_characters": 553,
+      "id": "train-466-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 553
+    },
+    {
+      "document_characters": 553,
+      "id": "train-466-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 553
+    },
+    {
+      "document_characters": 553,
+      "id": "train-466-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 553
+    },
+    {
+      "document_characters": 956,
+      "id": "train-515-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 956
+    },
+    {
+      "document_characters": 956,
+      "id": "train-515-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 956
+    },
+    {
+      "document_characters": 956,
+      "id": "train-515-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 956
+    },
+    {
+      "document_characters": 1015,
+      "id": "train-495-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1015
+    },
+    {
+      "document_characters": 1015,
+      "id": "train-495-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1015
+    },
+    {
+      "document_characters": 1015,
+      "id": "train-495-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1015
+    },
+    {
+      "document_characters": 1786,
+      "id": "train-508-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1393
+    },
+    {
+      "document_characters": 1786,
+      "id": "train-508-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1352
+    },
+    {
+      "document_characters": 1786,
+      "id": "train-508-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1357
+    },
+    {
+      "document_characters": 1624,
+      "id": "train-439-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1325
+    },
+    {
+      "document_characters": 1624,
+      "id": "train-439-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1272
+    },
+    {
+      "document_characters": 1624,
+      "id": "train-439-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1311
+    },
+    {
+      "document_characters": 2005,
+      "id": "train-970-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1287
+    },
+    {
+      "document_characters": 2005,
+      "id": "train-970-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1241
+    },
+    {
+      "document_characters": 2005,
+      "id": "train-970-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1267
+    },
+    {
+      "document_characters": 618,
+      "id": "train-521-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 618
+    },
+    {
+      "document_characters": 618,
+      "id": "train-521-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 618
+    },
+    {
+      "document_characters": 618,
+      "id": "train-521-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 618
+    },
+    {
+      "document_characters": 602,
+      "id": "train-539-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 602
+    },
+    {
+      "document_characters": 602,
+      "id": "train-539-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 602
+    },
+    {
+      "document_characters": 602,
+      "id": "train-539-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 602
+    },
+    {
+      "document_characters": 1376,
+      "id": "train-514-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1376
+    },
+    {
+      "document_characters": 1376,
+      "id": "train-514-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1314
+    },
+    {
+      "document_characters": 1376,
+      "id": "train-514-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1335
+    },
+    {
+      "document_characters": 1149,
+      "id": "train-477-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1149
+    },
+    {
+      "document_characters": 1149,
+      "id": "train-477-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1149
+    },
+    {
+      "document_characters": 1149,
+      "id": "train-477-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1149
+    },
+    {
+      "document_characters": 1216,
+      "id": "train-499-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1216
+    },
+    {
+      "document_characters": 1216,
+      "id": "train-499-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1216
+    },
+    {
+      "document_characters": 1216,
+      "id": "train-499-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1216
+    },
+    {
+      "document_characters": 932,
+      "id": "train-507-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 932
+    },
+    {
+      "document_characters": 932,
+      "id": "train-507-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 932
+    },
+    {
+      "document_characters": 932,
+      "id": "train-507-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 932
+    },
+    {
+      "document_characters": 1813,
+      "id": "train-983-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1268
+    },
+    {
+      "document_characters": 1813,
+      "id": "train-983-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1248
+    },
+    {
+      "document_characters": 1813,
+      "id": "train-983-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1245
+    },
+    {
+      "document_characters": 962,
+      "id": "train-548-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 962
+    },
+    {
+      "document_characters": 962,
+      "id": "train-548-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 962
+    },
+    {
+      "document_characters": 962,
+      "id": "train-548-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 962
+    },
+    {
+      "document_characters": 640,
+      "id": "train-513-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 640
+    },
+    {
+      "document_characters": 640,
+      "id": "train-513-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 640
+    },
+    {
+      "document_characters": 640,
+      "id": "train-513-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 640
+    },
+    {
+      "document_characters": 1309,
+      "id": "train-505-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1238
+    },
+    {
+      "document_characters": 1309,
+      "id": "train-505-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1189
+    },
+    {
+      "document_characters": 1309,
+      "id": "train-505-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1200
+    },
+    {
+      "document_characters": 1080,
+      "id": "train-531-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1080
+    },
+    {
+      "document_characters": 1080,
+      "id": "train-531-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1080
+    },
+    {
+      "document_characters": 1080,
+      "id": "train-531-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1080
+    },
+    {
+      "document_characters": 1591,
+      "id": "train-587-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1229
+    },
+    {
+      "document_characters": 1591,
+      "id": "train-587-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1170
+    },
+    {
+      "document_characters": 1591,
+      "id": "train-587-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 0,
+      "retained_document_characters": 1196
+    },
+    {
+      "document_characters": 1279,
+      "id": "train-948-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1279
+    },
+    {
+      "document_characters": 1279,
+      "id": "train-948-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1279
+    },
+    {
+      "document_characters": 1279,
+      "id": "train-948-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1279
+    },
+    {
+      "document_characters": 1351,
+      "id": "train-553-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1319
+    },
+    {
+      "document_characters": 1351,
+      "id": "train-553-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1298
+    },
+    {
+      "document_characters": 1351,
+      "id": "train-553-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1303
+    },
+    {
+      "document_characters": 669,
+      "id": "train-984-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 669
+    },
+    {
+      "document_characters": 669,
+      "id": "train-984-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 669
+    },
+    {
+      "document_characters": 669,
+      "id": "train-984-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 669
+    },
+    {
+      "document_characters": 2014,
+      "id": "train-567-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1311
+    },
+    {
+      "document_characters": 2014,
+      "id": "train-567-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1271
+    },
+    {
+      "document_characters": 2014,
+      "id": "train-567-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1272
+    },
+    {
+      "document_characters": 1352,
+      "id": "train-978-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1352
+    },
+    {
+      "document_characters": 1352,
+      "id": "train-978-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1293
+    },
+    {
+      "document_characters": 1352,
+      "id": "train-978-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1313
+    },
+    {
+      "document_characters": 1105,
+      "id": "train-421-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1105
+    },
+    {
+      "document_characters": 1105,
+      "id": "train-421-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1105
+    },
+    {
+      "document_characters": 1105,
+      "id": "train-421-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1105
+    },
+    {
+      "document_characters": 2180,
+      "id": "train-955-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1211
+    },
+    {
+      "document_characters": 2180,
+      "id": "train-955-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1160
+    },
+    {
+      "document_characters": 2180,
+      "id": "train-955-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1158
+    },
+    {
+      "document_characters": 1136,
+      "id": "train-576-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1136
+    },
+    {
+      "document_characters": 1136,
+      "id": "train-576-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1136
+    },
+    {
+      "document_characters": 1136,
+      "id": "train-576-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1136
+    },
+    {
+      "document_characters": 2187,
+      "id": "train-941-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 0,
+      "retained_document_characters": 707
+    },
+    {
+      "document_characters": 2187,
+      "id": "train-941-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 0,
+      "retained_document_characters": 634
+    },
+    {
+      "document_characters": 2187,
+      "id": "train-941-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 683
+    },
+    {
+      "document_characters": 2780,
+      "id": "train-565-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1402
+    },
+    {
+      "document_characters": 2780,
+      "id": "train-565-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1334
+    },
+    {
+      "document_characters": 2780,
+      "id": "train-565-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1359
+    },
+    {
+      "document_characters": 1236,
+      "id": "train-552-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1236
+    },
+    {
+      "document_characters": 1236,
+      "id": "train-552-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1236
+    },
+    {
+      "document_characters": 1236,
+      "id": "train-552-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1236
+    },
+    {
+      "document_characters": 367,
+      "id": "train-586-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 367
+    },
+    {
+      "document_characters": 367,
+      "id": "train-586-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 367
+    },
+    {
+      "document_characters": 367,
+      "id": "train-586-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 367
+    },
+    {
+      "document_characters": 396,
+      "id": "train-452-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 396
+    },
+    {
+      "document_characters": 396,
+      "id": "train-452-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 396
+    },
+    {
+      "document_characters": 396,
+      "id": "train-452-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 396
+    },
+    {
+      "document_characters": 1043,
+      "id": "train-556-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1043
+    },
+    {
+      "document_characters": 1043,
+      "id": "train-556-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1043
+    },
+    {
+      "document_characters": 1043,
+      "id": "train-556-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1043
+    },
+    {
+      "document_characters": 821,
+      "id": "train-478-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 821
+    },
+    {
+      "document_characters": 821,
+      "id": "train-478-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 821
+    },
+    {
+      "document_characters": 821,
+      "id": "train-478-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 821
+    },
+    {
+      "document_characters": 855,
+      "id": "train-568-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 855
+    },
+    {
+      "document_characters": 855,
+      "id": "train-568-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 855
+    },
+    {
+      "document_characters": 855,
+      "id": "train-568-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 855
+    },
+    {
+      "document_characters": 2303,
+      "id": "train-471-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1553
+    },
+    {
+      "document_characters": 2303,
+      "id": "train-471-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1521
+    },
+    {
+      "document_characters": 2303,
+      "id": "train-471-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1534
+    },
+    {
+      "document_characters": 558,
+      "id": "train-570-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 558
+    },
+    {
+      "document_characters": 558,
+      "id": "train-570-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 558
+    },
+    {
+      "document_characters": 558,
+      "id": "train-570-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 558
+    },
+    {
+      "document_characters": 1692,
+      "id": "train-980-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1289
+    },
+    {
+      "document_characters": 1692,
+      "id": "train-980-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1251
+    },
+    {
+      "document_characters": 1692,
+      "id": "train-980-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1288
+    },
+    {
+      "document_characters": 1500,
+      "id": "train-545-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1348
+    },
+    {
+      "document_characters": 1500,
+      "id": "train-545-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1294
+    },
+    {
+      "document_characters": 1500,
+      "id": "train-545-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1331
+    },
+    {
+      "document_characters": 2836,
+      "id": "train-964-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 0,
+      "retained_document_characters": 1156
+    },
+    {
+      "document_characters": 2836,
+      "id": "train-964-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 0,
+      "retained_document_characters": 1117
+    },
+    {
+      "document_characters": 2836,
+      "id": "train-964-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1153
+    },
+    {
+      "document_characters": 1765,
+      "id": "train-420-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1449
+    },
+    {
+      "document_characters": 1765,
+      "id": "train-420-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1422
+    },
+    {
+      "document_characters": 1765,
+      "id": "train-420-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1449
+    },
+    {
+      "document_characters": 700,
+      "id": "train-411-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 700
+    },
+    {
+      "document_characters": 700,
+      "id": "train-411-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 700
+    },
+    {
+      "document_characters": 700,
+      "id": "train-411-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 700
+    },
+    {
+      "document_characters": 1189,
+      "id": "train-456-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1189
+    },
+    {
+      "document_characters": 1189,
+      "id": "train-456-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1189
+    },
+    {
+      "document_characters": 1189,
+      "id": "train-456-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1189
+    },
+    {
+      "document_characters": 1068,
+      "id": "train-425-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1068
+    },
+    {
+      "document_characters": 1068,
+      "id": "train-425-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1068
+    },
+    {
+      "document_characters": 1068,
+      "id": "train-425-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1068
+    },
+    {
+      "document_characters": 1210,
+      "id": "train-453-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1210
+    },
+    {
+      "document_characters": 1210,
+      "id": "train-453-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1210
+    },
+    {
+      "document_characters": 1210,
+      "id": "train-453-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1210
+    },
+    {
+      "document_characters": 1279,
+      "id": "validation-542-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1279
+    },
+    {
+      "document_characters": 1279,
+      "id": "validation-542-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1279
+    },
+    {
+      "document_characters": 1279,
+      "id": "validation-542-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1279
+    },
+    {
+      "document_characters": 1598,
+      "id": "validation-525-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1356
+    },
+    {
+      "document_characters": 1598,
+      "id": "validation-525-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1322
+    },
+    {
+      "document_characters": 1598,
+      "id": "validation-525-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1319
+    },
+    {
+      "document_characters": 991,
+      "id": "validation-461-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 991
+    },
+    {
+      "document_characters": 991,
+      "id": "validation-461-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 991
+    },
+    {
+      "document_characters": 991,
+      "id": "validation-461-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 991
+    },
+    {
+      "document_characters": 840,
+      "id": "validation-442-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 840
+    },
+    {
+      "document_characters": 840,
+      "id": "validation-442-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 840
+    },
+    {
+      "document_characters": 840,
+      "id": "validation-442-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 840
+    },
+    {
+      "document_characters": 494,
+      "id": "validation-445-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 494
+    },
+    {
+      "document_characters": 494,
+      "id": "validation-445-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 494
+    },
+    {
+      "document_characters": 494,
+      "id": "validation-445-2",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 494
+    },
+    {
+      "document_characters": 536,
+      "id": "validation-483-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 536
+    },
+    {
+      "document_characters": 536,
+      "id": "validation-483-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 536
+    },
+    {
+      "document_characters": 536,
+      "id": "validation-483-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 536
+    },
+    {
+      "document_characters": 2044,
+      "id": "validation-479-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1319
+    },
+    {
+      "document_characters": 2044,
+      "id": "validation-479-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1284
+    },
+    {
+      "document_characters": 2044,
+      "id": "validation-479-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1319
+    },
+    {
+      "document_characters": 1225,
+      "id": "validation-581-0",
+      "quotes": 2,
+      "quotes_wholly_retained": 2,
+      "retained_document_characters": 1225
+    },
+    {
+      "document_characters": 1225,
+      "id": "validation-581-1",
+      "quotes": 3,
+      "quotes_wholly_retained": 3,
+      "retained_document_characters": 1225
+    },
+    {
+      "document_characters": 1225,
+      "id": "validation-581-2",
+      "quotes": 1,
+      "quotes_wholly_retained": 1,
+      "retained_document_characters": 1225
+    }
+  ]
+}

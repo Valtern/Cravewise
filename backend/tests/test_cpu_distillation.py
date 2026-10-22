@@ -8,7 +8,16 @@ from threading import Event
 
 import pytest
 
-from research.cpu_distillation.data import STYLES, digest, recipe_groups, validate_queries
+from research.cpu_distillation.audit import prepare as prepare_audit
+from research.cpu_distillation.cpu import peak_ram
+from research.cpu_distillation.data import (
+    STYLES,
+    digest,
+    read,
+    recipe_groups,
+    validate_queries,
+    write,
+)
 from research.cpu_distillation.evaluate import metric
 from research.cpu_distillation.lifecycle import Lease, expired
 from research.cpu_distillation.models import expected, permutation
@@ -244,3 +253,45 @@ def test_fitting_requires_a_source_supported_audit_bound_to_actual_teacher_outpu
             invalid["excluded"] = [["train-1", 7]]
         with pytest.raises(ValueError):
             validate_audit(invalid, artifact, documents, "observed-artifact", minimum=1)
+
+
+def test_peak_process_ram_reads_the_actual_native_process_on_this_platform():
+    assert peak_ram() > 1024 * 1024
+
+
+def test_audit_selection_is_repeatable_and_never_requires_teacher_predictions(tmp_path):
+    documents = {
+        str(i): {
+            "source": "basedcooking",
+            "split": "train",
+            "name": f"Public recipe {i}",
+            "evidence": "Public source evidence",
+            "source_url": "https://example.com/recipe",
+        }
+        for i in range(1, 49)
+    }
+    queries = [
+        {
+            "id": f"train-{i}-{j}",
+            "split": "train",
+            "group": str(i),
+            "anchor_id": i,
+            "text": "public synthetic food craving",
+        }
+        for i in range(1, 49)
+        for j in range(3)
+    ]
+    payload = {
+        "documents": documents,
+        "queries": queries,
+        "baseline_orders": {q["id"]: [q["anchor_id"], q["anchor_id"] % 48 + 1] for q in queries},
+    }
+    write(tmp_path / "payload.json.gz", payload)
+    prepare_audit(tmp_path)
+    first = (tmp_path / "audit-blind.json").read_bytes()
+    rows = read(tmp_path / "audit-blind.json")["cases"]
+    assert len(rows) == 24 and len({r["qid"].split("-")[1] for r in rows}) == 24
+    assert sum(r["role"] == "anchor" for r in rows) == 12
+    assert all("probabilities" not in row and "grade" not in row for row in rows)
+    prepare_audit(tmp_path)
+    assert (tmp_path / "audit-blind.json").read_bytes() == first

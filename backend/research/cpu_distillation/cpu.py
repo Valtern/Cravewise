@@ -93,10 +93,10 @@ def export(directory, kind, samples=None):
     quantize_dynamic(
         str(fp32),
         str(quant),
-        weight_type=QuantType.QUInt8,
-        per_channel=False,
+        weight_type=QuantType.QInt8,
+        per_channel=True,
         reduce_range=True,
-        op_types_to_quantize=["MatMul", "Gather"],
+        op_types_to_quantize=["MatMul"],
     )
     samples = samples or (
         ["warm bean soup", "soup"]
@@ -146,7 +146,7 @@ def export(directory, kind, samples=None):
         "export_max_absolute_error": error,
         "validation_samples": len(samples),
         "quantization_validation_drift": drift,
-        "quantization": "dynamic QUInt8, reduce_range, per-tensor MatMul/Gather",
+        "quantization": "dynamic QInt8 per-channel MatMul, reduce_range; float32 embeddings",
     }
 
 
@@ -177,9 +177,10 @@ def peak_ram():
         counters.cb = ctypes.sizeof(counters)
         handle = ctypes.windll.kernel32.GetCurrentProcess
         handle.restype = wintypes.HANDLE
-        if not ctypes.windll.psapi.GetProcessMemoryInfo(
-            handle(), ctypes.byref(counters), counters.cb
-        ):
+        memory_info = ctypes.windll.psapi.GetProcessMemoryInfo
+        memory_info.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+        memory_info.restype = wintypes.BOOL
+        if not memory_info(handle(), ctypes.byref(counters), counters.cb):
             raise ctypes.WinError()
         return counters.PeakWorkingSetSize
     import resource

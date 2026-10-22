@@ -39,22 +39,26 @@ def provision():
     )
 
 
-def fit_export():
+def fit_export(*, fit_models=True):
     from research.cpu_distillation.cpu import export
     from research.cpu_distillation.models import Student
     from research.cpu_distillation.train import run
 
-    run(PUBLIC, ROOT / "base", ROOT / "students")
+    if fit_models:
+        run(PUBLIC, ROOT / "base", ROOT / "students")
     Student(ROOT / "base", "bi").save(ROOT / "students/control")
     exports = {}
     validation = [q for q in read(PUBLIC / "queries-trainval.json") if q["split"] == "validation"]
     documents = read(PUBLIC / "documents.json.gz")
     samples = [(q["text"], documents[str(q["anchor_id"])]["evidence"]) for q in validation]
+    bi_samples = [q["text"] for q in validation] + [
+        documents[str(q["anchor_id"])]["semantic_text"] for q in validation
+    ]
     for name, kind in [("bi", "bi"), ("cross", "cross"), ("control", "bi")]:
         exports[name] = export(
             ROOT / "students" / name,
             kind,
-            samples if kind == "cross" else [q["text"] for q in validation],
+            samples if kind == "cross" else bi_samples,
         )
     write(ROOT / "students/exports.json", exports)
     # Selection/export hashes are frozen before any held-out ranking or labels.
@@ -82,6 +86,8 @@ def main(stage):
         trainval(PUBLIC, ROOT / "teacher-models")
     elif stage == "fit":
         fit_export()
+    elif stage == "export":
+        fit_export(fit_models=False)
     elif stage == "evaluate":
         from research.cpu_distillation.evaluate import run
 
@@ -105,6 +111,7 @@ def main(stage):
             if (PUBLIC / name).exists()
         ]
         files += list(ROOT.glob("*-complete.json")) + [ROOT / "provision.json"]
+        files += [p for p in ROOT.glob("quantization-*.json")]
         with zipfile.ZipFile("/content/cravewise-results.zip", "w", zipfile.ZIP_STORED) as archive:
             for path in files:
                 archive.write(path, path.relative_to(ROOT).as_posix())

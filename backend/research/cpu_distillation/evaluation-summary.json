@@ -1,0 +1,137 @@
+{
+  "groups": 16,
+  "judgment": "Qwen argmax A/B/C/D; not independent human relevance",
+  "means": {
+    "baseline": {
+      "complete_p5": 0.1,
+      "pooled_ndcg5": 0.6891919111981447,
+      "uncertain_top5": 0.004166666666666667,
+      "useful_p5": 0.2
+    },
+    "student_a": {
+      "complete_p5": 0.09583333333333334,
+      "pooled_ndcg5": 0.6743319942999324,
+      "uncertain_top5": 0.004166666666666667,
+      "useful_p5": 0.2
+    },
+    "student_a_fp32": {
+      "complete_p5": 0.09583333333333334,
+      "pooled_ndcg5": 0.6869098774603255,
+      "uncertain_top5": 0.004166666666666667,
+      "useful_p5": 0.19583333333333333
+    },
+    "student_b": {
+      "complete_p5": 0.025,
+      "pooled_ndcg5": 0.4156522736121187,
+      "uncertain_top5": 0.004166666666666667,
+      "useful_p5": 0.07916666666666668
+    },
+    "teacher": {
+      "complete_p5": 0.10416666666666667,
+      "pooled_ndcg5": 0.9636991004111465,
+      "uncertain_top5": 0.004166666666666667,
+      "useful_p5": 0.31666666666666665
+    },
+    "untrained_fp32": {
+      "complete_p5": 0.1,
+      "pooled_ndcg5": 0.690394907807526,
+      "uncertain_top5": 0.004166666666666667,
+      "useful_p5": 0.20416666666666666
+    }
+  },
+  "ndcg_ideal": "pooled judged candidates, exponential gains 7/3/1/0",
+  "paired_differences": {
+    "student_a": {
+      "group_bootstrap_95": [
+        -0.02916666666666667,
+        0.029166666666666667
+      ],
+      "groups": 16,
+      "mean_useful_p5_difference": -1.734723475976807e-18
+    },
+    "student_b": {
+      "group_bootstrap_95": [
+        -0.17083333333333334,
+        -0.07083333333333333
+      ],
+      "groups": 16,
+      "mean_useful_p5_difference": -0.12083333333333333
+    },
+    "teacher": {
+      "group_bootstrap_95": [
+        0.05833333333333334,
+        0.175
+      ],
+      "groups": 16,
+      "mean_useful_p5_difference": 0.11666666666666667
+    }
+  },
+  "queries": 48,
+  "subsets": {
+    "sampled": {
+      "baseline": {
+        "complete_p5": 0.125,
+        "pooled_ndcg5": 0.6497760949938545,
+        "useful_p5": 0.17500000000000002
+      },
+      "student_a": {
+        "complete_p5": 0.125,
+        "pooled_ndcg5": 0.6072912678035137,
+        "useful_p5": 0.15833333333333335
+      },
+      "student_a_fp32": {
+        "complete_p5": 0.11666666666666667,
+        "pooled_ndcg5": 0.6170314904387852,
+        "useful_p5": 0.15000000000000002
+      },
+      "student_b": {
+        "complete_p5": 0.04166666666666667,
+        "pooled_ndcg5": 0.3486903349166341,
+        "useful_p5": 0.06666666666666667
+      },
+      "teacher": {
+        "complete_p5": 0.13333333333333333,
+        "pooled_ndcg5": 0.9759045789054944,
+        "useful_p5": 0.25833333333333336
+      },
+      "untrained_fp32": {
+        "complete_p5": 0.125,
+        "pooled_ndcg5": 0.652249856158944,
+        "useful_p5": 0.17500000000000002
+      }
+    },
+    "stress": {
+      "baseline": {
+        "complete_p5": 0.07500000000000001,
+        "pooled_ndcg5": 0.728607727402435,
+        "useful_p5": 0.225
+      },
+      "student_a": {
+        "complete_p5": 0.06666666666666667,
+        "pooled_ndcg5": 0.7413727207963512,
+        "useful_p5": 0.24166666666666667
+      },
+      "student_a_fp32": {
+        "complete_p5": 0.07500000000000001,
+        "pooled_ndcg5": 0.7567882644818656,
+        "useful_p5": 0.24166666666666667
+      },
+      "student_b": {
+        "complete_p5": 0.008333333333333333,
+        "pooled_ndcg5": 0.4826142123076033,
+        "useful_p5": 0.09166666666666667
+      },
+      "teacher": {
+        "complete_p5": 0.07500000000000001,
+        "pooled_ndcg5": 0.9514936219167986,
+        "useful_p5": 0.375
+      },
+      "untrained_fp32": {
+        "complete_p5": 0.07500000000000001,
+        "pooled_ndcg5": 0.7285399594561078,
+        "useful_p5": 0.23333333333333334
+      }
+    }
+  },
+  "uncertainty": "top-five fraction whose highest class probability is below 0.5"
+}
