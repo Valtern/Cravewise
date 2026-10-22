@@ -60,6 +60,12 @@ class Handler(BaseHTTPRequestHandler):
         if not 0 < length <= 4096:
             return self.send({"error": "Invalid request size"}, 413)
         value = json.loads(self.rfile.read(length))
+        if self.path == "/camber":
+            if value.get("action") != "status":
+                return self.send({"error": "Camber cutover is blocked; status is read-only"}, 422)
+            from camber_status import inspect_account
+
+            return self.send(inspect_account())
         if self.path == "/gpu":
             with LOCK:
                 if value.get("action") == "start" and (not WORKER or WORKER.poll() is not None):

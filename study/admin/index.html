@@ -56,7 +56,19 @@
   </p>
   <p id="message" role="status"></p>
   <section>
-    <h2>Live retrieval window</h2>
+    <h2>CamberCloud GPU — cutover blocked</h2>
+    <p>
+      Student plan and single L4 access were visible on 22 October 2026.
+      Remaining allowance and overage protection are unverified. No Camber study
+      jobs have been launched. This check reads account/job metadata only.
+    </p>
+    <button id="camberStatus">Check Camber connection</button>
+    <pre id="camber" role="status">Cloud submission is disabled. Hosted job control,
+quota protection, real L4 compatibility and updated consent must be verified
+before cutover. Signing in here does not start compute.</pre>
+  </section>
+  <section>
+    <h2>Current provider — laptop retrieval window</h2>
     <button id="start">Start laptop GPU</button
     ><button id="stop">Stop GPU</button
     ><button id="gpuStatus">Check process</button>
@@ -196,6 +208,17 @@
         await keys();
       });
     $("refresh").onclick = () => action(keys);
+    $("camberStatus").onclick = () =>
+      action(async () => {
+        $("camberStatus").disabled = true;
+        try {
+          $("camber").textContent = JSON.stringify(
+            await call("/camber", { action: "status" }), null, 2,
+          );
+        } finally {
+          $("camberStatus").disabled = false;
+        }
+      });
     $("inspect").onclick = () =>
       action(async () => {
         $("records").textContent = JSON.stringify(
