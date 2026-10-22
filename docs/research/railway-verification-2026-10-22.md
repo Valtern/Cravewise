@@ -1,6 +1,6 @@
 # Railway read-only verification, 22 October 2026
 
-Checked after the owner restored dashboard sign-in, approximately 08:40–09:00
+Checked after the owner restored dashboard sign-in, approximately 08:40
 Taiwan time. No deployment, job execution, migration, grant, flag or secret was
 changed. The study and laptop GPU were not touched.
 

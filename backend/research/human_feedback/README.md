@@ -47,8 +47,10 @@ public recipe evidence and **already-consumed AI labels**.
 ```
 
 Evaluation checks frozen source/policy/input hashes, exact quoted evidence and
-complete pooled top-five grade coverage, then deterministically reproduces
-`polish-metrics.json`. Synthetic analysis tests exercise invalid/missing records;
+complete pooled top-five grade coverage, then reproduces `polish-metrics.json`.
+Ranks, labels, counts and structure are exact; calculated floats have a `1e-12`
+absolute comparison tolerance for Python 3.11/3.12 summation differences.
+Synthetic analysis tests exercise invalid/missing records;
 prototype integration tests call real Phase 1 filtering. Source hashes normalize
 text checkout line endings so Windows CRLF does not invalidate unchanged code.
 

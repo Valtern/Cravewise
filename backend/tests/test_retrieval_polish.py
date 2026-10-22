@@ -72,7 +72,25 @@ def test_frozen_public_development_metrics_reproduce_without_models_or_private_d
 
     expected = read(HERE / "polish-metrics.json")
     result = evaluate(output=tmp_path / "reproduced.json")
-    assert result == expected
+
+    def compare(actual, frozen):
+        # Python 3.12 changed float summation. Keep counts, ranks, labels and
+        # structure exact; allow only numerical rounding in calculated metrics.
+        if isinstance(frozen, dict):
+            assert actual.keys() == frozen.keys()
+            for key in frozen:
+                compare(actual[key], frozen[key])
+        elif isinstance(frozen, list):
+            assert len(actual) == len(frozen)
+            for value, reference in zip(actual, frozen, strict=True):
+                compare(value, reference)
+        elif isinstance(frozen, float):
+            assert actual == pytest.approx(frozen, rel=0, abs=1e-12)
+        else:
+            assert type(actual) is type(frozen)
+            assert actual == frozen
+
+    compare(result, expected)
 
 
 def test_preparation_refuses_to_replace_frozen_artifacts():

@@ -210,6 +210,10 @@ The protected originals still match acquisition hashes; their analysis copies
 remain byte-identical and the published aggregate reproduces exactly. Fresh
 preparation reproduces all **120 full ranking permutations**, input, 97 audit
 cards and mapping; runtime measurements are intentionally not byte-reproduced.
+CI identified [Python 3.12's changed float summation](https://docs.python.org/3.12/library/functions.html#sum)
+versus local Python 3.11;
+metric reproduction keeps ranks, grades, counts and structure exact and compares
+calculated floats within `1e-12`. No source labels or ranking policies changed.
 The display preview was inspected in a real browser, including preserved original
 text and unknown-quantity disclosure. GitHub PR checks record the final Linux,
 PostgreSQL, Flutter and study build results for the submitted commit.
