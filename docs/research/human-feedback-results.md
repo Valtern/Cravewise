@@ -241,3 +241,10 @@ Recommendation: retain existing serving, test presentation and constraint
 comprehension separately, and collect a new independently frozen multi-condition
 human set before proposing another ranker. The GPU human signal warrants further
 evaluation, not an accuracy or deployment claim.
+
+Camber follow-up on 22 October: one owner-authorized real L4 submission was
+rejected by the official job interface with code 1005 despite the Student $0 plan
+display. No GPU job, inference, participant transfer or new judgment resulted.
+The [experiment record](camber-l4-probe-20261022.json) adds infrastructure evidence,
+not retrieval-quality evidence. The protected seven pairs, 98 explicit grades,
+analysis and rejected CPU prototypes remain unchanged; PR #40 stays unmerged.

@@ -1,5 +1,36 @@
 # Live human retrieval study verification
 
+## Authorized real submission follow-up 22 October 2026
+
+At 02:13:30 UTC the official CLI submitted one single-node XSMALL GPU request,
+running only `nvidia-smi` under a 20-second kill deadline. Camber rejected creation
+with code 1005, “Job creation is not available on the free tier. Please upgrade
+your plan.” It returned no job ID. A subsequent authenticated inventory reported
+zero jobs; refreshed usage showed no job history and 0.00 hours. Student $0 and
+Single L4 remained visible on the plan page. This concrete entitlement mismatch
+blocks the migration; no alternative engine or paid upgrade was attempted.
+
+Interactive CLI login was renewed through the supported browser flow and remained
+usable while a WSL shell was kept open. Temporary token metadata explained the
+previous local login loss; durable hosted authentication remains unverified.
+No GPU command, frozen model inference, cancel, watchdog, quota or participant
+cloud acceptance test actually ran. Runtime/billing and remaining allowance
+cannot be reported as measured. The
+[sanitized request/result record](camber-l4-probe-20261022.json) and
+[migration assessment](camber-migration.md) distinguish the rejected submission
+from a successful execution. The admin displays the refusal and remains read-only
+for Camber. No live site/D1/consent change or historical-record write occurred.
+The earlier readiness assessment below describes the state before this attempt.
+
+The real admin check initially returned authentication unknown because WSL's
+default command parsing swallowed CLI arguments. The `--exec` fix restored real
+account/job JSON: authenticated, zero jobs, submission disabled. Its Windows/WSL
+regression fails under the old invocation and passes after the fix. Local full
+backend validation passed 1,273 tests with 24 PostgreSQL checks skipped; all 14
+Camber checks passed, as did eight study contracts, TypeScript, Ruff and formatting
+(243 Python files). Protected export hashes, copies and published aggregates
+reproduced unchanged. These are software/diagnostic passes, not GPU acceptance.
+
 ## Camber readiness assessment 22 October 2026
 
 Student-plan access was observed and official CLI account/job reads initially

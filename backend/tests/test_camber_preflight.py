@@ -3,6 +3,7 @@
 import importlib.util
 import io
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -11,6 +12,29 @@ from types import SimpleNamespace
 import pytest
 
 ADMIN = Path(__file__).resolve().parents[2] / "study/admin"
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows-to-WSL argument transport")
+def test_actual_wsl_argument_transport_preserves_metadata_arguments(monkeypatch):
+    wsl = shutil.which("wsl.exe")
+    if not wsl:
+        pytest.skip("WSL is not installed")
+    spec = importlib.util.spec_from_file_location(
+        "camber_wsl_transport", ADMIN / "camber_status.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module.shutil, "which", lambda name: wsl if name == "wsl.exe" else None)
+    prefix = module.cli_command()
+    # Exercise the actual Windows/WSL transport without Camber, credentials or
+    # network access. Default WSL parsing previously swallowed all CLI arguments.
+    prefix[-2] = 'printf "%s\\n" "$@"'
+    values = ["me", "--output", "json", "two words", "$literal"]
+    result = subprocess.run(prefix + values, capture_output=True, text=True, timeout=20)
+    if "WSL_E_DISTRO_NOT_FOUND" in result.stderr + result.stdout:
+        pytest.skip("Ubuntu WSL is not installed")
+    assert result.returncode == 0
+    assert result.stdout.splitlines() == values
 
 
 @pytest.fixture

@@ -24,7 +24,7 @@ def cli_command():
             wsl,
             "-d",
             "Ubuntu",
-            "--",
+            "--exec",
             "bash",
             "-lc",
             'exec "$HOME/.camber/bin/camber" "$@"',

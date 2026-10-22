@@ -1,5 +1,78 @@
 # Camber migration assessment and cutover gates
 
+## Authorized live submission follow-up 22 October 2026
+
+**A real single-L4 job submission was attempted and rejected by Camber.** At
+02:13:30 UTC the official CLI returned code **1005**, “Job creation is not available
+on the free tier. Please upgrade your plan.” The response arrived in 2.375 seconds,
+with CLI exit code 1 and no job ID. Authenticated inventory at 02:13:53 UTC still
+reported zero jobs; the refreshed Personal Usage Jobs page showed no history and
+0.00 total hours. This is a rejected submission, not a completed GPU fit test.
+No CUDA execution, job duration, billed usage, model compatibility or cancellation
+was measurable. Remaining allowance is unknown. The sanitized
+[experiment record](camber-l4-probe-20261022.json) preserves the exact request and
+observations without credentials, account identifiers or participant data.
+
+The owner's latest authorization explicitly permitted this small test despite
+unverified provider cancellation and overage guarantees. That replaces the earlier
+pre-test restriction in the assessment below; those unknowns did not prevent the
+submission. The actual provider entitlement refusal now blocks execution.
+The authenticated plan page was rechecked and showed **Student, $0, Current Plan,
+Single L4 GPU**. `team select --personal --output json` resolved to the account's
+existing default workspace, its only listed team; no paid workspace was selected.
+The mismatch between that Student display and the job API's free-tier refusal
+needs Camber clarification. It does not prove that all Student GPU features are
+unavailable, or that a paid upgrade is the appropriate remedy.
+
+Authentication was restored using documented `camber login` and the normal browser
+Allow Access flow. File metadata showed the CLI's mode-0600, 40-byte token file
+under WSL `/tmp`; it disappeared between short WSL invocations. Keeping one WSL
+shell open retained the login across the stash, submission and subsequent reads.
+This explains the observed local login loss and provides a bounded experiment
+session, not durable hosted authentication. No token contents were inspected or
+copied from the browser/plugin. Camber documents `CAMBER_API_KEY` as a supported
+alternative, but no new key or hosted credential was installed.
+
+The real admin check exposed a separate Windows argument-transport defect:
+WSL's default command parsing swallowed `me --output json` and returned root CLI
+help with exit code zero. Using documented `wsl --exec` preserved the arguments
+and returned account JSON. The diagnostic now uses that mode. A Windows/Ubuntu
+integration regression exercises actual argument transport with harmless printf
+sentinels, including spaces and a literal dollar sign; it needs no provider login
+or network. Synthetic tests continue to enforce read-only access and redaction.
+
+Exactly one `job create` request used CLI 1.0.42/build 435f260, engine `base`,
+`--gpu --size xsmall --num-nodes 1`, and a new empty personal Stash directory.
+The complete command was:
+
+```sh
+timeout --signal=KILL 20s nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+```
+
+No package installation, model download, recipe source or study request was sent.
+The 20-second shell deadline would only bound the command after startup; it was
+never executed and is not a demonstrated provider billing/runtime limit. Current
+CLI help still exposes create/get/list/logs, no cancel subcommand or deadline flag.
+No alternative engine, paid plan, notebook/browser launch or private API was tried
+to bypass the refusal. No failed-job resubmission or inference follow-up occurred.
+Only the empty, named test directory was added to Stash; it is retained for audit.
+
+The admin now displays this dated refusal and directs the operator to clarify
+entitlement. Its connection check stays read-only and cannot submit/retry jobs.
+Automatic search orchestration, cloud consent continuation and laptop-control
+retirement remain unimplemented because a replacement cannot execute. No live
+site/D1 change or participant transfer occurred; seven historical pairs and 98
+explicit grades remain protected. No functionality was removed. PR #40 stays open
+and unmerged; successful software CI cannot override this failed acceptance gate.
+
+Next action: Camber must confirm/enable supported job creation on this existing
+$0 Student account without a paid upgrade. Then recheck actual quota and supported
+server authentication, cancellation and maximum runtime before another explicitly
+bounded test. Do not repeat the rejected request automatically or substitute a
+permanently running laptop/interactive notebook for independent hosting.
+
+## Earlier readiness assessment before the authorized submission
+
 22 October 2026. **Cutover blocked; zero Camber jobs started; PR #40 stays open.**
 This delivers read-only readiness diagnostics in the existing local admin panel.
 The owner's merge authorization requires verified cloud execution, consent and

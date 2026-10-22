@@ -58,9 +58,12 @@
   <section>
     <h2>CamberCloud GPU — cutover blocked</h2>
     <p>
-      Student plan and single L4 access were visible on 22 October 2026.
-      Remaining allowance and overage protection are unverified. No Camber study
-      jobs have been launched. This check reads account/job metadata only.
+      On 22 October 2026, the account showed Student ($0) and single L4 access,
+      but the one controlled job submission was rejected: code 1005,
+      “Job creation is not available on the free tier.” No job was created.
+      Camber must clarify this account’s job entitlement before another test.
+      Remaining allowance and overage protection are unverified.
+      This check reads account/job metadata only and does not retry submission.
     </p>
     <button id="camberStatus">Check Camber connection</button>
     <pre id="camber" role="status">Cloud submission is disabled. Hosted job control,
