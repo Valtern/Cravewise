@@ -1,4 +1,4 @@
-"""Local analysis of immutable researcher exports; output contains aggregates only."""
+"""Local export analysis; publish only the explicitly redacted publication summary."""
 
 import argparse
 import gzip
@@ -22,6 +22,8 @@ def checked_pair(record):
         raise ValueError("arms")
     if {a["position"] for a in arms} != {0, 1}:
         raise ValueError("positions")
+    if len({a["id"] for a in arms}) != 2:
+        raise ValueError("arm_ids")
     feasible = None
     seen = set()
     for arm in arms:
@@ -51,7 +53,9 @@ def checked_pair(record):
             seen.add(key)
         for event in parsed(arm["details"]):
             if (
-                event["recipeId"] not in delivered
+                type(event["rank"]) is not int
+                or not 1 <= event["rank"] <= len(ranking)
+                or event["recipeId"] not in delivered
                 or ranking[event["rank"] - 1] != event["recipeId"]
             ):
                 raise ValueError("detail")
@@ -153,7 +157,7 @@ def analyze(manifest, records, validity, *, at=None):
         raise ValueError("Incomplete/invalid frozen validity labels")
     retained, paired, reasons = [], [], Counter()
     categories, participant_attempts, states, statuses = Counter(), Counter(), Counter(), Counter()
-    annotated = []
+    annotated, seen_arm_ids = [], set()
     for index, sid in enumerate(expected):
         record = by_id[sid]
         search = record["searches"][0]
@@ -182,6 +186,10 @@ def analyze(manifest, records, validity, *, at=None):
         else:
             try:
                 checked_pair(record)
+                arm_ids = {a["id"] for a in record["arms"]}
+                if seen_arm_ids & arm_ids:
+                    raise ValueError("reused_arm_ids")
+                seen_arm_ids.update(arm_ids)
             except (ValueError, KeyError, TypeError, IndexError) as error:
                 reasons["invalid_pairs"] += 1
                 reasons[

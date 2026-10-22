@@ -86,6 +86,15 @@ def test_missing_grades_are_not_negatives_and_selection_beyond_five_is_preserved
     assert "participant" not in result.get("participant_ids", [])
 
 
+@pytest.mark.parametrize("rank", [0, -1, True, 7])
+def test_invalid_detail_rank_cannot_use_python_negative_indexing(rank):
+    manifest, records, validity = fixture()
+    records[0]["arms"][0]["details"] = json.dumps([{"recipeId": 6, "rank": rank}])
+    result = run(manifest, records, validity)
+    assert result["inventory"]["invalid_pairs"] == 1
+    assert result["food_pairs"]["pairs"] == 0
+
+
 def test_incomplete_guarded_and_failed_attempts_do_not_become_model_failures():
     manifest, records, validity = fixture()
     records[0]["arms"][1]["submitted"] = None
@@ -132,6 +141,10 @@ def test_repeated_queries_stay_in_primary_and_first_query_sensitivity_is_separat
     manifest, records, validity = fixture()
     duplicate = json.loads(json.dumps(records[0]))
     duplicate["searches"][0]["id"] = "second"
+    for arm in duplicate["arms"]:
+        arm["id"] += "-second"
+    for row in duplicate["judgments"]:
+        row["arm_id"] += "-second"
     manifest["searchIds"].append("second")
     records.append(duplicate)
     validity["labels"].append({"row": "S002", "category": "food"})

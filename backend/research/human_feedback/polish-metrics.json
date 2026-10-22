@@ -1,0 +1,2680 @@
+{
+  "bootstrap": {
+    "samples": 1000,
+    "seed": 20261019,
+    "unit": "intent group"
+  },
+  "by_group": [
+    {
+      "group": "g03",
+      "query_id": "g03-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.5855700749881525,
+          "top5": [
+            756,
+            855,
+            632,
+            842,
+            832
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "ndcg5": 0.34620964322385606,
+          "top5": [
+            855,
+            832,
+            756,
+            857,
+            632
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.6366824387328317,
+          "top5": [
+            756,
+            632,
+            975,
+            973,
+            589
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.6366824387328317,
+          "top5": [
+            756,
+            632,
+            758,
+            975,
+            717
+          ],
+          "useful_p5": 0.0
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.6366824387328317,
+          "top5": [
+            870,
+            831,
+            855,
+            832,
+            818
+          ],
+          "useful_p5": 0.0
+        }
+      },
+      "text": "craving refreshing chilled Japanese noodles with a cold savory dipping sauce"
+    },
+    {
+      "group": "g05",
+      "query_id": "g05-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "ndcg5": 0.15993448126402418,
+          "top5": [
+            782,
+            854,
+            874,
+            488,
+            926
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "ndcg5": 0.30735748165362387,
+          "top5": [
+            488,
+            632,
+            854,
+            874,
+            782
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            2,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.28105380374638483,
+          "top5": [
+            488,
+            632,
+            782,
+            854,
+            826
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            2,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.28105380374638483,
+          "top5": [
+            782,
+            632,
+            488,
+            826,
+            854
+          ],
+          "useful_p5": 0.2
+        },
+        "verified_full": {
+          "full_p5": 0.2,
+          "grades": [
+            0,
+            2,
+            0,
+            3,
+            2
+          ],
+          "ndcg5": 0.5026713547664283,
+          "top5": [
+            853,
+            870,
+            855,
+            822,
+            808
+          ],
+          "useful_p5": 0.6
+        }
+      },
+      "text": "want a warm Japanese noodle soup that feels soothing and isn't too salty or heavy"
+    },
+    {
+      "group": "g07",
+      "query_id": "g07-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.0,
+          "top5": [
+            872,
+            163,
+            923,
+            201,
+            942
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.6309297535714575,
+          "top5": [
+            942,
+            913,
+            395,
+            826,
+            163
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.0,
+          "top5": [
+            596,
+            395,
+            163,
+            826,
+            201
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.0,
+          "top5": [
+            163,
+            567,
+            201,
+            596,
+            395
+          ],
+          "useful_p5": 0.0
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.6309297535714575,
+          "top5": [
+            921,
+            913,
+            914,
+            931,
+            930
+          ],
+          "useful_p5": 0.0
+        }
+      },
+      "text": "craving a piping hot kimchi stew with that signature spicy and sour broth"
+    },
+    {
+      "group": "g10",
+      "query_id": "g10-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.12750024571574825,
+          "top5": [
+            886,
+            884,
+            890,
+            913,
+            929
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.0,
+          "top5": [
+            890,
+            929,
+            919,
+            218,
+            520
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.20567666345326543,
+          "top5": [
+            218,
+            567,
+            864,
+            918,
+            596
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "ndcg5": 0.2145327032398032,
+          "top5": [
+            218,
+            567,
+            864,
+            596,
+            320
+          ],
+          "useful_p5": 0.0
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ndcg5": 1.0,
+          "top5": [
+            900,
+            884,
+            901,
+            903,
+            887
+          ],
+          "useful_p5": 0.2
+        }
+      },
+      "text": "in the mood for Korean food that is super crunchy and tossed in a sweet spicy glaze"
+    },
+    {
+      "group": "g12",
+      "query_id": "g12-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            2,
+            1,
+            0
+          ],
+          "ndcg5": 0.3173575925123625,
+          "top5": [
+            919,
+            923,
+            901,
+            927,
+            918
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.12389007283034911,
+          "top5": [
+            923,
+            918,
+            523,
+            903,
+            921
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.04792722246291237,
+          "top5": [
+            523,
+            479,
+            384,
+            632,
+            626
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.0,
+          "top5": [
+            384,
+            523,
+            632,
+            477,
+            350
+          ],
+          "useful_p5": 0.0
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "ndcg5": 0.8932868997079263,
+          "top5": [
+            898,
+            910,
+            912,
+            897,
+            627
+          ],
+          "useful_p5": 0.6
+        }
+      },
+      "text": "looking for tender Korean-style sliced beef with a sweet and savory marinade over rice"
+    },
+    {
+      "group": "g13",
+      "query_id": "g13-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "ndcg5": 0.24659196769717912,
+          "top5": [
+            872,
+            941,
+            943,
+            938,
+            650
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body": {
+          "full_p5": 0.2,
+          "grades": [
+            1,
+            1,
+            3,
+            1,
+            2
+          ],
+          "ndcg5": 0.6583697315984024,
+          "top5": [
+            943,
+            941,
+            651,
+            942,
+            649
+          ],
+          "useful_p5": 0.4
+        },
+        "dense_body_title": {
+          "full_p5": 0.2,
+          "grades": [
+            1,
+            3,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.5794636280910197,
+          "top5": [
+            941,
+            651,
+            652,
+            951,
+            973
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_title": {
+          "full_p5": 0.2,
+          "grades": [
+            1,
+            1,
+            0,
+            3,
+            1
+          ],
+          "ndcg5": 0.49288554565708953,
+          "top5": [
+            941,
+            652,
+            951,
+            651,
+            872
+          ],
+          "useful_p5": 0.2
+        },
+        "verified_full": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            1,
+            2,
+            1
+          ],
+          "ndcg5": 0.960774349394407,
+          "top5": [
+            651,
+            324,
+            892,
+            649,
+            652
+          ],
+          "useful_p5": 0.4
+        }
+      },
+      "text": "in the mood for delicate steamed fish with fresh ginger and scallions in a light savory sauce"
+    },
+    {
+      "group": "g14",
+      "query_id": "g14-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.9860843475230173,
+          "top5": [
+            505,
+            406,
+            847,
+            309,
+            672
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.8609101556836468,
+          "top5": [
+            505,
+            847,
+            711,
+            309,
+            579
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body_title": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.9224037382324788,
+          "top5": [
+            505,
+            309,
+            672,
+            711,
+            579
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_title": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            0,
+            1,
+            0
+          ],
+          "ndcg5": 0.9914741064026341,
+          "top5": [
+            505,
+            672,
+            309,
+            406,
+            711
+          ],
+          "useful_p5": 0.2
+        },
+        "verified_full": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 1.0,
+          "top5": [
+            505,
+            406,
+            672,
+            579,
+            578
+          ],
+          "useful_p5": 0.2
+        }
+      },
+      "text": "craving spicy and numbing mapo tofu with soft silky tofu cubes"
+    },
+    {
+      "group": "g16",
+      "query_id": "g16-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            2,
+            0,
+            1,
+            0
+          ],
+          "ndcg5": 0.258728546971824,
+          "top5": [
+            625,
+            897,
+            633,
+            626,
+            952
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            2,
+            1,
+            2
+          ],
+          "ndcg5": 0.8347099844293421,
+          "top5": [
+            477,
+            626,
+            897,
+            508,
+            589
+          ],
+          "useful_p5": 0.6
+        },
+        "dense_body_title": {
+          "full_p5": 0.2,
+          "grades": [
+            1,
+            3,
+            2,
+            1,
+            1
+          ],
+          "ndcg5": 0.6020872276135488,
+          "top5": [
+            626,
+            477,
+            589,
+            307,
+            428
+          ],
+          "useful_p5": 0.4
+        },
+        "dense_title": {
+          "full_p5": 0.2,
+          "grades": [
+            1,
+            3,
+            1,
+            1,
+            2
+          ],
+          "ndcg5": 0.5844704321510182,
+          "top5": [
+            626,
+            477,
+            656,
+            428,
+            596
+          ],
+          "useful_p5": 0.4
+        },
+        "verified_full": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            2,
+            2,
+            1,
+            2
+          ],
+          "ndcg5": 0.9329445066320563,
+          "top5": [
+            477,
+            596,
+            589,
+            428,
+            627
+          ],
+          "useful_p5": 0.8
+        }
+      },
+      "text": "craving crispy pieces of tender meat coated in a glossy sweet and tangy sauce"
+    },
+    {
+      "group": "g19",
+      "query_id": "g19-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            2,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.33229024332966584,
+          "top5": [
+            802,
+            640,
+            625,
+            788,
+            388
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "ndcg5": 0.2269791423943826,
+          "top5": [
+            625,
+            788,
+            428,
+            589,
+            802
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "ndcg5": 0.25088407183653094,
+          "top5": [
+            589,
+            428,
+            305,
+            626,
+            872
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ndcg5": 0.08006893763573217,
+          "top5": [
+            391,
+            762,
+            872,
+            589,
+            304
+          ],
+          "useful_p5": 0.0
+        },
+        "verified_full": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ndcg5": 0.876413307619323,
+          "top5": [
+            896,
+            304,
+            630,
+            428,
+            656
+          ],
+          "useful_p5": 0.2
+        }
+      },
+      "text": "craving savory grilled meat wrapped in fresh crisp lettuce with a tangy spicy dipping sauce"
+    },
+    {
+      "group": "g23",
+      "query_id": "g23-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.4670156610640613,
+          "top5": [
+            390,
+            633,
+            389,
+            556,
+            625
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.4104889601851253,
+          "top5": [
+            390,
+            554,
+            897,
+            625,
+            391
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          "ndcg5": 0.47036528278595785,
+          "top5": [
+            390,
+            384,
+            625,
+            391,
+            748
+          ],
+          "useful_p5": 0.4
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          "ndcg5": 0.4443763561001209,
+          "top5": [
+            390,
+            384,
+            633,
+            389,
+            714
+          ],
+          "useful_p5": 0.2
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "ndcg5": 1.0,
+          "top5": [
+            390,
+            423,
+            504,
+            748,
+            953
+          ],
+          "useful_p5": 1.0
+        }
+      },
+      "text": "craving fork-tender beef pot roast simmered in a thick, savory gravy with soft vegetables"
+    },
+    {
+      "group": "g25",
+      "query_id": "g25-en2",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "ndcg5": 0.4647145464447496,
+          "top5": [
+            597,
+            758,
+            600,
+            661,
+            722
+          ],
+          "useful_p5": 0.8
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            2,
+            2,
+            0
+          ],
+          "ndcg5": 0.19707181966712423,
+          "top5": [
+            553,
+            722,
+            597,
+            600,
+            657
+          ],
+          "useful_p5": 0.4
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            2,
+            2,
+            2,
+            2
+          ],
+          "ndcg5": 0.33653894433007936,
+          "top5": [
+            657,
+            600,
+            597,
+            717,
+            526
+          ],
+          "useful_p5": 0.8
+        },
+        "dense_title": {
+          "full_p5": 0.2,
+          "grades": [
+            0,
+            2,
+            2,
+            2,
+            3
+          ],
+          "ndcg5": 0.4256288541269151,
+          "top5": [
+            657,
+            717,
+            600,
+            597,
+            405
+          ],
+          "useful_p5": 0.8
+        },
+        "verified_full": {
+          "full_p5": 0.4,
+          "grades": [
+            2,
+            3,
+            2,
+            3,
+            2
+          ],
+          "ndcg5": 0.753741145977712,
+          "top5": [
+            661,
+            525,
+            658,
+            599,
+            597
+          ],
+          "useful_p5": 1.0
+        }
+      },
+      "text": "want a warm pasta dish tossed with savory vegetables that is filling rather than heavy or cream-laden"
+    },
+    {
+      "group": "g26",
+      "query_id": "g26-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.9496967575479826,
+          "top5": [
+            512,
+            404,
+            514,
+            665,
+            553
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.9496967575479826,
+          "top5": [
+            512,
+            404,
+            514,
+            722,
+            408
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body_title": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.9496967575479826,
+          "top5": [
+            512,
+            404,
+            514,
+            722,
+            553
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_title": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.9496967575479826,
+          "top5": [
+            512,
+            404,
+            514,
+            722,
+            553
+          ],
+          "useful_p5": 0.2
+        },
+        "verified_full": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            1,
+            1,
+            0
+          ],
+          "ndcg5": 1.0,
+          "top5": [
+            512,
+            514,
+            404,
+            780,
+            530
+          ],
+          "useful_p5": 0.2
+        }
+      },
+      "text": "craving a warm, creamy mushroom risotto with savory cheese"
+    },
+    {
+      "group": "g28",
+      "query_id": "g28-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          "ndcg5": 0.5891125087409779,
+          "top5": [
+            645,
+            668,
+            942,
+            747,
+            558
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            0,
+            0,
+            1,
+            2
+          ],
+          "ndcg5": 0.7884024947763404,
+          "top5": [
+            645,
+            942,
+            668,
+            383,
+            709
+          ],
+          "useful_p5": 0.4
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            0,
+            1,
+            0,
+            2
+          ],
+          "ndcg5": 0.8003066501511268,
+          "top5": [
+            645,
+            942,
+            383,
+            735,
+            709
+          ],
+          "useful_p5": 0.4
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            0,
+            0,
+            2,
+            1
+          ],
+          "ndcg5": 0.8034532402267444,
+          "top5": [
+            645,
+            942,
+            941,
+            709,
+            383
+          ],
+          "useful_p5": 0.4
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.6899297919537469,
+          "top5": [
+            645,
+            747,
+            741,
+            453,
+            383
+          ],
+          "useful_p5": 0.2
+        }
+      },
+      "text": "craving fish tacos with flaky spiced fish and crunchy cabbage slaw in warm tortillas"
+    },
+    {
+      "group": "g29",
+      "query_id": "g29-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.5531464700081437,
+          "top5": [
+            720,
+            374,
+            398,
+            375,
+            918
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.5087403079104241,
+          "top5": [
+            720,
+            918,
+            372,
+            737,
+            931
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.5087403079104241,
+          "top5": [
+            720,
+            918,
+            372,
+            742,
+            753
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.5087403079104241,
+          "top5": [
+            720,
+            371,
+            374,
+            478,
+            375
+          ],
+          "useful_p5": 0.0
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "ndcg5": 0.830419897363192,
+          "top5": [
+            720,
+            374,
+            478,
+            166,
+            543
+          ],
+          "useful_p5": 0.0
+        }
+      },
+      "text": "craving a velvety smooth roasted squash soup that is warm and comforting"
+    },
+    {
+      "group": "g33",
+      "query_id": "g33-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.49974546512912627,
+          "top5": [
+            394,
+            703,
+            729,
+            691,
+            669
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            1,
+            2,
+            0,
+            0
+          ],
+          "ndcg5": 0.6863656220351223,
+          "top5": [
+            669,
+            737,
+            703,
+            637,
+            395
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.0848062679690234,
+          "top5": [
+            390,
+            238,
+            638,
+            335,
+            669
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.0,
+          "top5": [
+            390,
+            335,
+            190,
+            349,
+            638
+          ],
+          "useful_p5": 0.0
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.1383130657200343,
+          "top5": [
+            395,
+            542,
+            600,
+            437,
+            379
+          ],
+          "useful_p5": 0.0
+        }
+      },
+      "text": "craving oven-roasted vegetables with caramelized crispy edges, garlic, and olive oil"
+    },
+    {
+      "group": "g34",
+      "query_id": "g34-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.6508205185601091,
+          "top5": [
+            753,
+            478,
+            398,
+            166,
+            666
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.4776237035032179,
+          "top5": [
+            166,
+            753,
+            460,
+            396,
+            657
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 0.7039180890341347,
+          "top5": [
+            753,
+            166,
+            657,
+            713,
+            460
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.46927872602275644,
+          "top5": [
+            753,
+            478,
+            166,
+            713,
+            460
+          ],
+          "useful_p5": 0.0
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 1.0,
+          "top5": [
+            753,
+            657,
+            666,
+            396,
+            720
+          ],
+          "useful_p5": 0.0
+        }
+      },
+      "text": "craving a cold, refreshing tomato soup blended smooth with a tangy splash of vinegar and olive oil"
+    },
+    {
+      "group": "g35",
+      "query_id": "g35-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.2,
+          "grades": [
+            1,
+            0,
+            3,
+            1,
+            1
+          ],
+          "ndcg5": 0.3871788839213222,
+          "top5": [
+            477,
+            656,
+            654,
+            484,
+            569
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.2,
+          "grades": [
+            1,
+            3,
+            2,
+            1,
+            1
+          ],
+          "ndcg5": 0.5631292008119628,
+          "top5": [
+            477,
+            654,
+            803,
+            541,
+            484
+          ],
+          "useful_p5": 0.4
+        },
+        "dense_body_title": {
+          "full_p5": 0.2,
+          "grades": [
+            1,
+            3,
+            1,
+            0,
+            2
+          ],
+          "ndcg5": 0.5152939639493406,
+          "top5": [
+            477,
+            654,
+            541,
+            656,
+            803
+          ],
+          "useful_p5": 0.4
+        },
+        "dense_title": {
+          "full_p5": 0.4,
+          "grades": [
+            1,
+            0,
+            3,
+            1,
+            3
+          ],
+          "ndcg5": 0.5561835789860121,
+          "top5": [
+            477,
+            656,
+            654,
+            541,
+            590
+          ],
+          "useful_p5": 0.4
+        },
+        "verified_full": {
+          "full_p5": 0.2,
+          "grades": [
+            1,
+            3,
+            1,
+            1,
+            2
+          ],
+          "ndcg5": 0.5466522993021866,
+          "top5": [
+            484,
+            654,
+            903,
+            477,
+            803
+          ],
+          "useful_p5": 0.4
+        }
+      },
+      "text": "craving juicy seared pork paired with sweet cooked fruit in a savory pan sauce"
+    },
+    {
+      "group": "g38",
+      "query_id": "g38-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            2,
+            1,
+            0
+          ],
+          "ndcg5": 0.3552695025709292,
+          "top5": [
+            942,
+            941,
+            652,
+            943,
+            388
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            2,
+            1,
+            1
+          ],
+          "ndcg5": 0.40892216721717317,
+          "top5": [
+            942,
+            943,
+            652,
+            941,
+            383
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            2,
+            1,
+            0,
+            2
+          ],
+          "ndcg5": 0.631504364590047,
+          "top5": [
+            941,
+            652,
+            383,
+            388,
+            648
+          ],
+          "useful_p5": 0.4
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "ndcg5": 0.5674138955540188,
+          "top5": [
+            941,
+            388,
+            652,
+            383,
+            648
+          ],
+          "useful_p5": 0.4
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            1,
+            1,
+            0,
+            2
+          ],
+          "ndcg5": 0.7338771626787624,
+          "top5": [
+            652,
+            403,
+            383,
+            294,
+            650
+          ],
+          "useful_p5": 0.4
+        }
+      },
+      "text": "craving a light meal of delicate flaky white fish with a bright tangy citrus sauce"
+    },
+    {
+      "group": "g39",
+      "query_id": "g39-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.123155533352972,
+          "top5": [
+            526,
+            527,
+            600,
+            661,
+            405
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.22036772530374343,
+          "top5": [
+            527,
+            756,
+            600,
+            526,
+            385
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.19519690212077423,
+          "top5": [
+            527,
+            526,
+            756,
+            600,
+            661
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "ndcg5": 0.08406672995196406,
+          "top5": [
+            661,
+            526,
+            600,
+            527,
+            405
+          ],
+          "useful_p5": 0.2
+        },
+        "verified_full": {
+          "full_p5": 0.4,
+          "grades": [
+            3,
+            3,
+            2,
+            2,
+            2
+          ],
+          "ndcg5": 1.0,
+          "top5": [
+            565,
+            546,
+            527,
+            662,
+            389
+          ],
+          "useful_p5": 1.0
+        }
+      },
+      "text": "craving warm pasta topped with a rich, slow-cooked meat and tomato sauce"
+    },
+    {
+      "group": "g40",
+      "query_id": "g40-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            0,
+            1,
+            0
+          ],
+          "ndcg5": 0.7895548226182494,
+          "top5": [
+            304,
+            439,
+            643,
+            428,
+            948
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ndcg5": 0.765649893176101,
+          "top5": [
+            304,
+            948,
+            596,
+            428,
+            537
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body_title": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            0,
+            0,
+            1,
+            1
+          ],
+          "ndcg5": 0.765649893176101,
+          "top5": [
+            304,
+            596,
+            948,
+            638,
+            289
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_title": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            0,
+            1,
+            0,
+            1
+          ],
+          "ndcg5": 0.7724394405414424,
+          "top5": [
+            304,
+            596,
+            439,
+            305,
+            638
+          ],
+          "useful_p5": 0.2
+        },
+        "verified_full": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            0,
+            1,
+            2
+          ],
+          "ndcg5": 0.9032200728628199,
+          "top5": [
+            304,
+            638,
+            643,
+            402,
+            566
+          ],
+          "useful_p5": 0.4
+        }
+      },
+      "text": "craving grilled chicken breast with a zesty citrus-herb flavor that is savory, not sweet"
+    },
+    {
+      "group": "g44",
+      "query_id": "g44-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "ndcg5": 1.0,
+          "top5": [
+            667,
+            776,
+            670,
+            730,
+            719
+          ],
+          "useful_p5": 1.0
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            2,
+            1,
+            2,
+            2
+          ],
+          "ndcg5": 0.8869465982421278,
+          "top5": [
+            776,
+            667,
+            671,
+            670,
+            719
+          ],
+          "useful_p5": 0.8
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "ndcg5": 0.9026211001048622,
+          "top5": [
+            776,
+            667,
+            719,
+            671,
+            703
+          ],
+          "useful_p5": 0.8
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "ndcg5": 0.9125299483251055,
+          "top5": [
+            667,
+            776,
+            719,
+            703,
+            783
+          ],
+          "useful_p5": 0.8
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            2,
+            2,
+            1,
+            0
+          ],
+          "ndcg5": 0.7714160225925204,
+          "top5": [
+            667,
+            719,
+            776,
+            671,
+            395
+          ],
+          "useful_p5": 0.6
+        }
+      },
+      "text": "craving a warm bowl of soft seasoned beans with savory garlic, cumin, and fluffy rice"
+    },
+    {
+      "group": "g45",
+      "query_id": "g45-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "ndcg5": 0.41618115554873086,
+          "top5": [
+            772,
+            666,
+            774,
+            802,
+            644
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "ndcg5": 0.20210734650054757,
+          "top5": [
+            666,
+            772,
+            657,
+            644,
+            730
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.18154179253735267,
+          "top5": [
+            666,
+            772,
+            657,
+            783,
+            644
+          ],
+          "useful_p5": 0.0
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ndcg5": 0.18154179253735267,
+          "top5": [
+            666,
+            772,
+            704,
+            783,
+            774
+          ],
+          "useful_p5": 0.0
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "ndcg5": 1.0,
+          "top5": [
+            603,
+            774,
+            644,
+            657,
+            652
+          ],
+          "useful_p5": 0.0
+        }
+      },
+      "text": "craving a cold salad plate with flaky seafood, tender potatoes, crisp green beans, and tangy vinaigrette"
+    },
+    {
+      "group": "g46",
+      "query_id": "g46-en2",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.2,
+          "grades": [
+            1,
+            2,
+            1,
+            1,
+            3
+          ],
+          "ndcg5": 0.4249719900114648,
+          "top5": [
+            942,
+            646,
+            558,
+            943,
+            650
+          ],
+          "useful_p5": 0.4
+        },
+        "dense_body": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            0,
+            2,
+            2
+          ],
+          "ndcg5": 0.6560904822336688,
+          "top5": [
+            650,
+            938,
+            973,
+            649,
+            872
+          ],
+          "useful_p5": 0.6
+        },
+        "dense_body_title": {
+          "full_p5": 0.2,
+          "grades": [
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.49651128273279727,
+          "top5": [
+            650,
+            938,
+            541,
+            973,
+            791
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ndcg5": 0.0,
+          "top5": [
+            541,
+            395,
+            728,
+            370,
+            789
+          ],
+          "useful_p5": 0.0
+        },
+        "verified_full": {
+          "full_p5": 0.4,
+          "grades": [
+            1,
+            3,
+            3,
+            2,
+            2
+          ],
+          "ndcg5": 0.7397374638389677,
+          "top5": [
+            335,
+            650,
+            644,
+            649,
+            872
+          ],
+          "useful_p5": 0.8
+        }
+      },
+      "text": "in the mood for a fast pan-cooked seafood and vegetable meal that is flavorful but light rather than oily"
+    },
+    {
+      "group": "g47",
+      "query_id": "g47-en1",
+      "systems": {
+        "baseline": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            0,
+            1,
+            1,
+            1
+          ],
+          "ndcg5": 0.6952186554835916,
+          "top5": [
+            638,
+            637,
+            639,
+            596,
+            537
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            1,
+            2,
+            1,
+            1
+          ],
+          "ndcg5": 0.47476776900380596,
+          "top5": [
+            437,
+            635,
+            638,
+            785,
+            566
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_body_title": {
+          "full_p5": 0.0,
+          "grades": [
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "ndcg5": 0.44758445344522807,
+          "top5": [
+            437,
+            638,
+            785,
+            783,
+            289
+          ],
+          "useful_p5": 0.2
+        },
+        "dense_title": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            1,
+            0,
+            1,
+            1
+          ],
+          "ndcg5": 0.7163012699927473,
+          "top5": [
+            638,
+            639,
+            437,
+            785,
+            304
+          ],
+          "useful_p5": 0.2
+        },
+        "verified_full": {
+          "full_p5": 0.0,
+          "grades": [
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "ndcg5": 1.0,
+          "top5": [
+            587,
+            638,
+            304,
+            289,
+            439
+          ],
+          "useful_p5": 0.4
+        }
+      },
+      "text": "craving a light meal of tender chicken breast over crisp refreshing greens"
+    }
+  ],
+  "calibration": [
+    {
+      "old": 3,
+      "review": 2
+    },
+    {
+      "old": 1,
+      "review": 1
+    },
+    {
+      "old": 0,
+      "review": 0
+    },
+    {
+      "old": 1,
+      "review": 1
+    },
+    {
+      "old": 0,
+      "review": 1
+    },
+    {
+      "old": 0,
+      "review": 0
+    },
+    {
+      "old": 3,
+      "review": 3
+    },
+    {
+      "old": 1,
+      "review": 1
+    }
+  ],
+  "evidence_class": "Consumed development AI labels plus primary source audit; not new human validation",
+  "groups": 24,
+  "judged_top5_coverage": 1.0,
+  "metric_scope": "First guard-free English request per intent; common top-five pool IDCG",
+  "paired_differences": {
+    "dense_body": {
+      "full_p5": {
+        "bootstrap_95": [
+          0.0,
+          0.041666666666666664
+        ],
+        "groups_better": 2,
+        "groups_equal": 22,
+        "groups_worse": 0,
+        "mean": 0.016666666666666666
+      },
+      "ndcg5": {
+        "bootstrap_95": [
+          -0.05257830284428796,
+          0.13702824335016103
+        ],
+        "groups_better": 10,
+        "groups_equal": 1,
+        "groups_worse": 13,
+        "mean": 0.03357861843729767
+      },
+      "useful_p5": {
+        "bootstrap_95": [
+          -0.041666666666666664,
+          0.09166666666666667
+        ],
+        "groups_better": 6,
+        "groups_equal": 14,
+        "groups_worse": 4,
+        "mean": 0.025000000000000005
+      }
+    },
+    "dense_body_title": {
+      "full_p5": {
+        "bootstrap_95": [
+          0.0,
+          0.041666666666666664
+        ],
+        "groups_better": 2,
+        "groups_equal": 22,
+        "groups_worse": 0,
+        "mean": 0.016666666666666666
+      },
+      "ndcg5": {
+        "bootstrap_95": [
+          -0.06327898299691205,
+          0.08121798374284434
+        ],
+        "groups_better": 12,
+        "groups_equal": 2,
+        "groups_worse": 10,
+        "mean": 0.005692286481242499
+      },
+      "useful_p5": {
+        "bootstrap_95": [
+          -0.04166666666666666,
+          0.075
+        ],
+        "groups_better": 7,
+        "groups_equal": 12,
+        "groups_worse": 5,
+        "mean": 0.01666666666666667
+      }
+    },
+    "dense_title": {
+      "full_p5": {
+        "bootstrap_95": [
+          -0.008333333333333333,
+          0.06666666666666667
+        ],
+        "groups_better": 4,
+        "groups_equal": 19,
+        "groups_worse": 1,
+        "mean": 0.025000000000000005
+      },
+      "ndcg5": {
+        "bootstrap_95": [
+          -0.10821262041582173,
+          0.052987464653632
+        ],
+        "groups_better": 10,
+        "groups_equal": 2,
+        "groups_worse": 12,
+        "mean": -0.029459212733971004
+      },
+      "useful_p5": {
+        "bootstrap_95": [
+          -0.05833333333333334,
+          0.06666666666666667
+        ],
+        "groups_better": 6,
+        "groups_equal": 13,
+        "groups_worse": 5,
+        "mean": 4.625929269271485e-18
+      }
+    },
+    "verified_full": {
+      "full_p5": {
+        "bootstrap_95": [
+          0.025000000000000005,
+          0.13333333333333333
+        ],
+        "groups_better": 7,
+        "groups_equal": 17,
+        "groups_worse": 0,
+        "mean": 0.075
+      },
+      "ndcg5": {
+        "bootstrap_95": [
+          0.21012286434457558,
+          0.4675758632818172
+        ],
+        "groups_better": 22,
+        "groups_equal": 0,
+        "groups_worse": 2,
+        "mean": 0.3400487317379161
+      },
+      "useful_p5": {
+        "bootstrap_95": [
+          0.06666666666666667,
+          0.3166666666666667
+        ],
+        "groups_better": 13,
+        "groups_equal": 9,
+        "groups_worse": 2,
+        "mean": 0.19166666666666668
+      }
+    }
+  },
+  "policy": "offline-full-query-rrf60-v1",
+  "stability": {
+    "dense_body": {
+      "mean_top5_overlap": 0.525,
+      "membership_preserved": true,
+      "top5_unchanged_queries": 0
+    },
+    "dense_body_title": {
+      "mean_top5_overlap": 0.39166666666666666,
+      "membership_preserved": true,
+      "top5_unchanged_queries": 0
+    },
+    "dense_title": {
+      "mean_top5_overlap": 0.43333333333333335,
+      "membership_preserved": true,
+      "top5_unchanged_queries": 0
+    },
+    "verified_full": {
+      "mean_top5_overlap": 0.26666666666666666,
+      "membership_preserved": true,
+      "top5_unchanged_queries": 0
+    }
+  },
+  "summary": {
+    "baseline": {
+      "full_p5": 0.041666666666666664,
+      "ndcg5": 0.4741599987918493,
+      "useful_p5": 0.20000000000000007,
+      "useful_query_coverage": 16
+    },
+    "dense_body": {
+      "full_p5": 0.05833333333333333,
+      "ndcg5": 0.507738617229147,
+      "useful_p5": 0.225,
+      "useful_query_coverage": 16
+    },
+    "dense_body_title": {
+      "full_p5": 0.05833333333333333,
+      "ndcg5": 0.4798522852730919,
+      "useful_p5": 0.21666666666666667,
+      "useful_query_coverage": 15
+    },
+    "dense_title": {
+      "full_p5": 0.06666666666666667,
+      "ndcg5": 0.4447007860578783,
+      "useful_p5": 0.20000000000000004,
+      "useful_query_coverage": 14
+    },
+    "verified_full": {
+      "full_p5": 0.11666666666666665,
+      "ndcg5": 0.8142087305297655,
+      "useful_p5": 0.3916666666666668,
+      "useful_query_coverage": 18
+    }
+  }
+}
