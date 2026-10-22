@@ -1,5 +1,14 @@
 # Live human retrieval study verification
 
+## Camber readiness assessment 22 October 2026
+
+Student-plan access was observed and official CLI account/job reads initially
+succeeded. No cloud GPU job, fit test, cancel test or independent hosted execution
+was performed because spending and lifecycle controls remain unverified. The
+[migration record](camber-migration.md) distinguishes tested local diagnostics
+from the outstanding cloud/consent/cutover gates. Original v1 deployment and the
+seven audited comparisons remain unchanged. This is not a Camber acceptance pass.
+
 20 October 2026. A separate mobile study compares live MiniLM with the existing
 GPU pipeline. The participant site is
 [CraveWise Taste Study](https://cravewise-taste-study.mochimochimaster123.chatgpt.site).

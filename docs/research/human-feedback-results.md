@@ -1,5 +1,11 @@
 # Human feedback audit and retrieval polishing
 
+Camber continuation assessment, 22 October 2026: the
+[migration preparation](camber-migration.md) adds only read-only local admin
+diagnostics. No historical participant records were transferred, no rankings or
+grades changed, and the original study remains on its existing provider. Combined
+PR #40 remains open while cloud, quota and new-consent gates are unverified.
+
 22 October 2026. **Retain production MiniLM and the frozen study arms.** The
 small human sample favors GPU on selected top-five matches, but does not establish
 population accuracy or reliable satisfaction of every culinary condition. Three

@@ -6,6 +6,26 @@ pipeline on the same frozen 888-recipe catalog (884 eligible with unrestricted
 Phase 1 preferences) and existing Phase 1 implementation.
 See [the study protocol](../docs/research/human-study-spec.md).
 
+## Camber migration status 22 October 2026
+
+Camber Student sign-in and single-L4 plan access were verified, but unattended
+cloud inference is **blocked**. No Camber jobs have been started. Remaining
+allowance/overage enforcement, hosted create/cancel/deadline/usage interfaces,
+actual L4 compatibility and new provider consent remain unverified. See the
+[assessment and cutover gates](../docs/research/camber-migration.md).
+
+The dashboard offers **Check Camber connection**, a read-only action that does
+not start a node or spend agent messages. It reports sanitized CLI account and
+job inventory metadata, not quota or proof of readiness. Run the same check with
+`python study/admin/camber_status.py`. Complete official `camber login` through
+the browser; never paste tokens into the dashboard, logs or Git. Check the
+selected workspace's entitlement before any future compute submission.
+
+The laptop workflow below remains the actual provider until safe cutover is
+verified. It has not been retired or used as a hidden fallback. The diagnostic
+is not a hosted controller. Participant UI, consent, ranking, catalog and live
+database remain unchanged.
+
 ## Host and local control
 
 The website/API and isolated D1 database use the prepared Sites project

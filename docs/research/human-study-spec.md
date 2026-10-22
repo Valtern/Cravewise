@@ -1,5 +1,16 @@
 # Live craving comparison study
 
+## Proposed Camber continuation 22 October 2026
+
+The owner authorized a Camber migration and conditional merge within PR #40.
+The [migration assessment](camber-migration.md) records Student-plan access but
+unresolved job-control, spending, real GPU compatibility and consent requirements.
+The live v1 protocol below is preserved; no cloud continuation or participant
+transfer has been activated. Laptop controls retire only after a verified
+replacement. Existing consent names laptop processing and requires a versioned
+affirmative acknowledgment before new requests go to Camber. Historical records
+and optional training-consent boundaries remain unchanged.
+
 20 October 2026. Build a temporary standalone mobile web study, separate from
 Flutter and Android. The participant supplies a craving and existing Phase 1
 preferences, reviews two separately blinded lists, and records selections,
