@@ -30,6 +30,11 @@ reusable access keys and a local researcher dashboard. It does not change normal
 Flutter or Railway retrieval. See the [study protocol](docs/research/human-study-spec.md)
 and [verification results](docs/research/human-study-verification.md).
 
+The [human-feedback audit and offline polishing](docs/research/human-feedback-results.md)
+reports seven frozen paired searches, presentation findings and three rejected CPU
+ranking variants. Production and the active study remain unchanged; the
+[research package](backend/research/human_feedback/README.md) reproduces the comparisons.
+
 The Flutter app connects to the publicly deployed Railway development API:
 **`https://cravewise-api-development.up.railway.app`**
 
