@@ -1,0 +1,39 @@
+{
+  "accepted_by_split": {
+    "test": 48,
+    "train": 144,
+    "validation": 24
+  },
+  "exclusions": [],
+  "frozen_teacher_sources": {
+    "craving_pipeline.py": "e154e15a13581c856a1a73098f5fe2ede507d138e0399714b5b47ae8943b5487",
+    "craving_plan.py": "d14185a835749b981ebc246fe83c7cf494de42f896e1512fd0eb1f2f9a723263",
+    "craving_reranker.py": "cbf2d62c7cb9330bf5d74c96cfb3fa8989a1c993a6fa302134c8f17fef62f743",
+    "craving_verifier.py": "34d257a009b31ba2418d1c9331d4995aea2d64f5888da94fb5358e0387975f96"
+  },
+  "groups_by_split": {
+    "test": 16,
+    "train": 48,
+    "validation": 8
+  },
+  "human_training_examples": 0,
+  "payload_sha256": "987cd108166c9c9ded99581f96386f7656634c8a83053812d7b6f7967e3cd851",
+  "policy": "offline-qwen-distillation-v1",
+  "source_hashes": {
+    "research\\cpu_distillation\\audit.py": "8fe1640950df616fc35865a43d84270fede63d79115d22696b3d3746034d5d0c",
+    "research\\cpu_distillation\\bundle.py": "e744c51de566edbe42ea1406cebb8370ea493f235091bff26a9968032e4baa91",
+    "research\\cpu_distillation\\colab_bootstrap.py": "f340147ce3f38f26d97df23f623297638fc4f1a0b66ced914f5e991ffca3b323",
+    "research\\cpu_distillation\\colab_stage.py": "9bded468b3e0affed5f36105b2c8171f40f1be0209d668e9ffcf3795a592e949",
+    "research\\cpu_distillation\\cpu.py": "13683f1cab9c44e351dc7d7d33ccfc039a5a8d36ea9b34e014f73f437fdf467c",
+    "research\\cpu_distillation\\data.py": "5118eddd063323ec8905924f29761e9d581f900cfaee27f9fcef4478f9efeef2",
+    "research\\cpu_distillation\\evaluate.py": "df880f274f6ef9e58b39fc84720c0638f7887f84ccc36dc53e27acd0f327921d",
+    "research\\cpu_distillation\\freeze.py": "86be3932749f467a2c43e2d325d67e9db5b17f1f6375d98c1929f5eccad7a7b6",
+    "research\\cpu_distillation\\generate.py": "8bca5a2e4bf127c6abd3dcd0a8686d6c79b1ac3e20701caaefe7babb1f0238dd",
+    "research\\cpu_distillation\\lifecycle.py": "b467afe9172aadf4e6d39841c776939c85cb4cbba230453bd6bd9dd9823b8645",
+    "research\\cpu_distillation\\models.py": "3aa1dff39fb82588c3790317a857b9ec7380c6d8869651418718eb3c5f7efc5f",
+    "research\\cpu_distillation\\search.py": "ea0ff5609c544dca4a81b859c3edc9918a912eb03c0b0a174633e85ff592504e",
+    "research\\cpu_distillation\\stages.py": "0dba2e02759b7a533d3caefd6a9a7005783d7598c2d589edf691f45100d52e39",
+    "research\\cpu_distillation\\teacher.py": "12f8a37dd64b3771a1fd487b700adb0fdf2e8916bf570b8a42b6a759ec3bf7fe",
+    "research\\cpu_distillation\\train.py": "b74477a0d8f462ff69293ef25e9ff8b1df6ed9c33617fa8cc891eb104f158032"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "bi": {
+    "export_max_absolute_error": 2.7567148208618164e-07,
+    "fp32_bytes": 90365527,
+    "fp32_sha256": "affd98b2921631d01b19f8526440341daaa97ffd58c39d2e5dea18ba4c35a265",
+    "int8_sha256": "2bcbe7efdd33f44b87232c15cfab02ad374e19f23295a19a64d84256c6937ef6",
+    "quantization": "dynamic QInt8 per-channel MatMul, reduce_range; float32 embeddings",
+    "quantization_validation_drift": 0.981631875038147,
+    "quantized_bytes": 58706726,
+    "validation_samples": 48
+  },
+  "control": {
+    "export_max_absolute_error": 1.9744038581848145e-07,
+    "fp32_bytes": 90365527,
+    "fp32_sha256": "bd5219db60f275eedb59906a1f6d6fcc53d83b2afad7f580c865265fff1fab1f",
+    "int8_sha256": "716f7c66e6c294b533a53b6afcc1d1f00a60c90c564ff4cf1f06feb5ae6dde34",
+    "quantization": "dynamic QInt8 per-channel MatMul, reduce_range; float32 embeddings",
+    "quantization_validation_drift": 0.9901033639907837,
+    "quantized_bytes": 58706726,
+    "validation_samples": 48
+  },
+  "cross": {
+    "export_max_absolute_error": 2.86102294921875e-06,
+    "fp32_bytes": 90370802,
+    "fp32_sha256": "0988ff6c4f507c37297e7a4a1aca7f8b5693fffaa66201830c81c4fe2b9616c8",
+    "int8_sha256": "4ec19cd51fbeb0552dacb0d55c4059b9de324d95f3035bf5aa34f89010e5fe48",
+    "quantization": "dynamic QInt8 per-channel MatMul, reduce_range; float32 embeddings",
+    "quantization_validation_drift": 0.03620928277571997,
+    "quantized_bytes": 58707630,
+    "validation_samples": 24
+  }
+}

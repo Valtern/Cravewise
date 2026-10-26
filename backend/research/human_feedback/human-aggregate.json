@@ -1,0 +1,478 @@
+{
+  "evidence_class": "Within-participant descriptive human judgments; no training or population accuracy claim",
+  "inventory": {
+    "manifest_attempts": 7,
+    "retained_attempts": 7,
+    "participants": 2,
+    "attempts_per_participant": [
+      1,
+      6
+    ],
+    "training_consented_participants": 0,
+    "withdrawal_markers": 2,
+    "completed_searches": 7,
+    "submitted_lists": 14,
+    "delivered_exposures": 105,
+    "distinct_delivered_recipe_ids": 69,
+    "detail_events": 64,
+    "explicit_grades": 98,
+    "unjudged_rows": 0,
+    "grades": {
+      "complete": 26,
+      "not_match": 50,
+      "partial": 22
+    },
+    "states": {
+      "ready": 7
+    },
+    "statuses": {
+      "semantic": 7
+    },
+    "query_validity": {
+      "food": 7
+    },
+    "notes": {
+      "recipe": 13,
+      "list": 5,
+      "search": 2
+    },
+    "quarantine_reasons": {},
+    "failed": 0,
+    "preparing": 0,
+    "guarded": 0,
+    "incomplete_pairs": 0,
+    "invalid_pairs": 0,
+    "consent_withdrawal_or_retention": 0
+  },
+  "all_pairs": {
+    "pairs": 7,
+    "paired_top5": {
+      "both_success": 4,
+      "minilm_only": 0,
+      "gpu_only": 2,
+      "both_fail": 1
+    },
+    "systems": {
+      "minilm": {
+        "lists": 7,
+        "selected_top5": 4,
+        "selected_any": 5,
+        "selected_complete_top5": 3,
+        "selected_complete_any": 4,
+        "detail_events": 32,
+        "unique_detail_exposures": 32,
+        "explicit_grades": {
+          "partial": 13,
+          "complete": 11,
+          "not_match": 24
+        },
+        "top5_explicit_grades": 35,
+        "top5_positive_grades": 21,
+        "top5_complete_grades": 9,
+        "top5_unjudged_slots": 0,
+        "lists_with_explicit_positive_top5": 6,
+        "lists_with_explicit_complete_top5": 4,
+        "selected_rank_histogram": {
+          "10": 1,
+          "5": 3,
+          "4": 1
+        },
+        "delivered_depth_histogram": {
+          "15": 1,
+          "5": 4,
+          "10": 2
+        }
+      },
+      "gpu": {
+        "lists": 7,
+        "selected_top5": 6,
+        "selected_any": 6,
+        "selected_complete_top5": 4,
+        "selected_complete_any": 4,
+        "detail_events": 32,
+        "unique_detail_exposures": 32,
+        "explicit_grades": {
+          "complete": 15,
+          "not_match": 26,
+          "partial": 9
+        },
+        "top5_explicit_grades": 35,
+        "top5_positive_grades": 22,
+        "top5_complete_grades": 15,
+        "top5_unjudged_slots": 0,
+        "lists_with_explicit_positive_top5": 6,
+        "lists_with_explicit_complete_top5": 6,
+        "selected_rank_histogram": {
+          "3": 1,
+          "5": 4,
+          "2": 1
+        },
+        "delivered_depth_histogram": {
+          "15": 1,
+          "5": 5,
+          "10": 1
+        }
+      }
+    }
+  },
+  "food_pairs": {
+    "pairs": 7,
+    "paired_top5": {
+      "both_success": 4,
+      "minilm_only": 0,
+      "gpu_only": 2,
+      "both_fail": 1
+    },
+    "systems": {
+      "minilm": {
+        "lists": 7,
+        "selected_top5": 4,
+        "selected_any": 5,
+        "selected_complete_top5": 3,
+        "selected_complete_any": 4,
+        "detail_events": 32,
+        "unique_detail_exposures": 32,
+        "explicit_grades": {
+          "partial": 13,
+          "complete": 11,
+          "not_match": 24
+        },
+        "top5_explicit_grades": 35,
+        "top5_positive_grades": 21,
+        "top5_complete_grades": 9,
+        "top5_unjudged_slots": 0,
+        "lists_with_explicit_positive_top5": 6,
+        "lists_with_explicit_complete_top5": 4,
+        "selected_rank_histogram": {
+          "10": 1,
+          "5": 3,
+          "4": 1
+        },
+        "delivered_depth_histogram": {
+          "15": 1,
+          "5": 4,
+          "10": 2
+        }
+      },
+      "gpu": {
+        "lists": 7,
+        "selected_top5": 6,
+        "selected_any": 6,
+        "selected_complete_top5": 4,
+        "selected_complete_any": 4,
+        "detail_events": 32,
+        "unique_detail_exposures": 32,
+        "explicit_grades": {
+          "complete": 15,
+          "not_match": 26,
+          "partial": 9
+        },
+        "top5_explicit_grades": 35,
+        "top5_positive_grades": 22,
+        "top5_complete_grades": 15,
+        "top5_unjudged_slots": 0,
+        "lists_with_explicit_positive_top5": 6,
+        "lists_with_explicit_complete_top5": 6,
+        "selected_rank_histogram": {
+          "3": 1,
+          "5": 4,
+          "2": 1
+        },
+        "delivered_depth_histogram": {
+          "15": 1,
+          "5": 5,
+          "10": 1
+        }
+      }
+    }
+  },
+  "food_and_mixed_pairs": {
+    "pairs": 7,
+    "paired_top5": {
+      "both_success": 4,
+      "minilm_only": 0,
+      "gpu_only": 2,
+      "both_fail": 1
+    },
+    "systems": {
+      "minilm": {
+        "lists": 7,
+        "selected_top5": 4,
+        "selected_any": 5,
+        "selected_complete_top5": 3,
+        "selected_complete_any": 4,
+        "detail_events": 32,
+        "unique_detail_exposures": 32,
+        "explicit_grades": {
+          "partial": 13,
+          "complete": 11,
+          "not_match": 24
+        },
+        "top5_explicit_grades": 35,
+        "top5_positive_grades": 21,
+        "top5_complete_grades": 9,
+        "top5_unjudged_slots": 0,
+        "lists_with_explicit_positive_top5": 6,
+        "lists_with_explicit_complete_top5": 4,
+        "selected_rank_histogram": {
+          "10": 1,
+          "5": 3,
+          "4": 1
+        },
+        "delivered_depth_histogram": {
+          "15": 1,
+          "5": 4,
+          "10": 2
+        }
+      },
+      "gpu": {
+        "lists": 7,
+        "selected_top5": 6,
+        "selected_any": 6,
+        "selected_complete_top5": 4,
+        "selected_complete_any": 4,
+        "detail_events": 32,
+        "unique_detail_exposures": 32,
+        "explicit_grades": {
+          "complete": 15,
+          "not_match": 26,
+          "partial": 9
+        },
+        "top5_explicit_grades": 35,
+        "top5_positive_grades": 22,
+        "top5_complete_grades": 15,
+        "top5_unjudged_slots": 0,
+        "lists_with_explicit_positive_top5": 6,
+        "lists_with_explicit_complete_top5": 6,
+        "selected_rank_histogram": {
+          "3": 1,
+          "5": 4,
+          "2": 1
+        },
+        "delivered_depth_histogram": {
+          "15": 1,
+          "5": 5,
+          "10": 1
+        }
+      }
+    }
+  },
+  "first_exact_query_and_constraints_pairs": {
+    "pairs": 7,
+    "paired_top5": {
+      "both_success": 4,
+      "minilm_only": 0,
+      "gpu_only": 2,
+      "both_fail": 1
+    },
+    "systems": {
+      "minilm": {
+        "lists": 7,
+        "selected_top5": 4,
+        "selected_any": 5,
+        "selected_complete_top5": 3,
+        "selected_complete_any": 4,
+        "detail_events": 32,
+        "unique_detail_exposures": 32,
+        "explicit_grades": {
+          "partial": 13,
+          "complete": 11,
+          "not_match": 24
+        },
+        "top5_explicit_grades": 35,
+        "top5_positive_grades": 21,
+        "top5_complete_grades": 9,
+        "top5_unjudged_slots": 0,
+        "lists_with_explicit_positive_top5": 6,
+        "lists_with_explicit_complete_top5": 4,
+        "selected_rank_histogram": {
+          "10": 1,
+          "5": 3,
+          "4": 1
+        },
+        "delivered_depth_histogram": {
+          "15": 1,
+          "5": 4,
+          "10": 2
+        }
+      },
+      "gpu": {
+        "lists": 7,
+        "selected_top5": 6,
+        "selected_any": 6,
+        "selected_complete_top5": 4,
+        "selected_complete_any": 4,
+        "detail_events": 32,
+        "unique_detail_exposures": 32,
+        "explicit_grades": {
+          "complete": 15,
+          "not_match": 26,
+          "partial": 9
+        },
+        "top5_explicit_grades": 35,
+        "top5_positive_grades": 22,
+        "top5_complete_grades": 15,
+        "top5_unjudged_slots": 0,
+        "lists_with_explicit_positive_top5": 6,
+        "lists_with_explicit_complete_top5": 6,
+        "selected_rank_histogram": {
+          "3": 1,
+          "5": 4,
+          "2": 1
+        },
+        "delivered_depth_histogram": {
+          "15": 1,
+          "5": 5,
+          "10": 1
+        }
+      }
+    }
+  },
+  "by_first_system": {
+    "minilm": {
+      "pairs": 3,
+      "paired_top5": {
+        "both_success": 1,
+        "minilm_only": 0,
+        "gpu_only": 1,
+        "both_fail": 1
+      },
+      "systems": {
+        "minilm": {
+          "lists": 3,
+          "selected_top5": 1,
+          "selected_any": 1,
+          "selected_complete_top5": 1,
+          "selected_complete_any": 1,
+          "detail_events": 19,
+          "unique_detail_exposures": 19,
+          "explicit_grades": {
+            "not_match": 19,
+            "partial": 2,
+            "complete": 4
+          },
+          "top5_explicit_grades": 15,
+          "top5_positive_grades": 6,
+          "top5_complete_grades": 4,
+          "top5_unjudged_slots": 0,
+          "lists_with_explicit_positive_top5": 2,
+          "lists_with_explicit_complete_top5": 1,
+          "selected_rank_histogram": {
+            "5": 1
+          },
+          "delivered_depth_histogram": {
+            "10": 2,
+            "5": 1
+          }
+        },
+        "gpu": {
+          "lists": 3,
+          "selected_top5": 2,
+          "selected_any": 2,
+          "selected_complete_top5": 2,
+          "selected_complete_any": 2,
+          "detail_events": 10,
+          "unique_detail_exposures": 10,
+          "explicit_grades": {
+            "not_match": 12,
+            "complete": 5,
+            "partial": 3
+          },
+          "top5_explicit_grades": 15,
+          "top5_positive_grades": 7,
+          "top5_complete_grades": 5,
+          "top5_unjudged_slots": 0,
+          "lists_with_explicit_positive_top5": 2,
+          "lists_with_explicit_complete_top5": 2,
+          "selected_rank_histogram": {
+            "2": 1,
+            "5": 1
+          },
+          "delivered_depth_histogram": {
+            "5": 2,
+            "10": 1
+          }
+        }
+      }
+    },
+    "gpu": {
+      "pairs": 4,
+      "paired_top5": {
+        "both_success": 3,
+        "minilm_only": 0,
+        "gpu_only": 1,
+        "both_fail": 0
+      },
+      "systems": {
+        "minilm": {
+          "lists": 4,
+          "selected_top5": 3,
+          "selected_any": 4,
+          "selected_complete_top5": 2,
+          "selected_complete_any": 3,
+          "detail_events": 13,
+          "unique_detail_exposures": 13,
+          "explicit_grades": {
+            "partial": 11,
+            "complete": 7,
+            "not_match": 5
+          },
+          "top5_explicit_grades": 20,
+          "top5_positive_grades": 15,
+          "top5_complete_grades": 5,
+          "top5_unjudged_slots": 0,
+          "lists_with_explicit_positive_top5": 4,
+          "lists_with_explicit_complete_top5": 3,
+          "selected_rank_histogram": {
+            "10": 1,
+            "5": 2,
+            "4": 1
+          },
+          "delivered_depth_histogram": {
+            "15": 1,
+            "5": 3
+          }
+        },
+        "gpu": {
+          "lists": 4,
+          "selected_top5": 4,
+          "selected_any": 4,
+          "selected_complete_top5": 2,
+          "selected_complete_any": 2,
+          "detail_events": 22,
+          "unique_detail_exposures": 22,
+          "explicit_grades": {
+            "complete": 10,
+            "not_match": 14,
+            "partial": 6
+          },
+          "top5_explicit_grades": 20,
+          "top5_positive_grades": 15,
+          "top5_complete_grades": 10,
+          "top5_unjudged_slots": 0,
+          "lists_with_explicit_positive_top5": 4,
+          "lists_with_explicit_complete_top5": 4,
+          "selected_rank_histogram": {
+            "3": 1,
+            "5": 3
+          },
+          "delivered_depth_histogram": {
+            "15": 1,
+            "5": 3
+          }
+        }
+      }
+    }
+  },
+  "snapshot": {
+    "acquisition_start": "2026-10-21T12:24:46.624320+00:00",
+    "acquisition_end": "2026-10-21T12:25:32.871880+00:00",
+    "new_searches_during_acquisition": 0,
+    "copies_hash_identical": true,
+    "query_validity_frozen_before_outcomes": true,
+    "raw_records_published": false,
+    "models_retrained": false,
+    "baseline_replayed_exactly": 7,
+    "active_study_modified": false
+  }
+}

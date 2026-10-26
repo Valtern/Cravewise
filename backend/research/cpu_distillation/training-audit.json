@@ -1,0 +1,461 @@
+{
+  "blind_grades_sha256": "6638a590dac263c843d96d201106deb7c998b1c3659bff69b7628aae50f0c370",
+  "cases": [
+    {
+      "decision": "retain",
+      "grade": "D",
+      "qid": "train-970-0",
+      "quotes": [
+        "pour in cabbage and stir-fry",
+        "Slice pork belly"
+      ],
+      "reason": "The requested steamed rice, salted pork and bok choy are not this stir-fried cabbage and pork belly dish.",
+      "rid": 983,
+      "teacher_argmax": "C",
+      "teacher_probabilities": [
+        2.5272563989459096e-12,
+        5.543295267251835e-10,
+        0.7310585379600525,
+        0.2689414322376251
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "D",
+      "qid": "train-478-2",
+      "quotes": [
+        "Heat oil in pan. Add chickpeas and seasonings.",
+        "Cook over medium-high heat for 10-15 minutes."
+      ],
+      "reason": "Pan-cooked seasoned chickpeas are not a chilled vegetable soup. No broth or cold serving is established.",
+      "rid": 438,
+      "teacher_argmax": "C",
+      "teacher_probabilities": [
+        2.4299638690106207e-11,
+        0.00026046045240946114,
+        0.8264964818954468,
+        0.17324307560920715
+      ]
+    },
+    {
+      "decision": "exclude",
+      "grade": "D",
+      "qid": "train-452-1",
+      "quotes": [
+        "Grill meat over a medium-high flame for 4-5 minutes per side",
+        "1 lb Chicken Breasts or Skirt Steak, bones/skin removed"
+      ],
+      "reason": "A cooked meat-and-pepper fajita dish is not the requested dry seasoning mix; smoked paprika, brown sugar and garlic powder are not established.",
+      "rid": 453,
+      "teacher_argmax": "B",
+      "teacher_probabilities": [
+        1.1125491255370434e-05,
+        0.9999784231185913,
+        1.0451431080582552e-05,
+        2.093566875416286e-09
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "A",
+      "qid": "train-477-0",
+      "quotes": [
+        "Fry pork in batches until golden and crispy.",
+        "add vinegar and starch slurry",
+        "Serve while hot"
+      ],
+      "reason": "Crisp fried pork, a sugar-vinegar glaze and hot serving are all explicit.",
+      "rid": 477,
+      "teacher_argmax": "A",
+      "teacher_probabilities": [
+        1.0,
+        2.2637343111142627e-09,
+        9.343548157403347e-11,
+        4.4642721051986467e-13
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "D",
+      "qid": "train-495-2",
+      "quotes": [
+        "2 tsp Cumin",
+        "Add cumin, mint, thyme"
+      ],
+      "reason": "The explicit request for coriander rather than cumin contradicts a soup seasoned with cumin. Sourness moderation is also not established.",
+      "rid": 582,
+      "teacher_argmax": "C",
+      "teacher_probabilities": [
+        4.890376645305672e-11,
+        0.0373268760740757,
+        0.9626728296279907,
+        2.681306057183974e-07
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "C",
+      "qid": "train-954-1",
+      "quotes": [
+        "Lard will render out of the pork allowing it to confit cook in its own juice.",
+        "add the ketchup, hoisin sauce and honey."
+      ],
+      "reason": "Slow pork belly with ginger and chili is related, but the source confits in rendered fat and coats with hoisin/honey; Hunan-style star-anise simmering is not supported.",
+      "rid": 484,
+      "teacher_argmax": "B",
+      "teacher_probabilities": [
+        2.7704752381119135e-10,
+        0.651350736618042,
+        0.3486429452896118,
+        6.3952375057851896e-06
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "D",
+      "qid": "train-983-1",
+      "quotes": [
+        "add \"light soy sauce\", \"dark soy sauce\", \"baby Chinese cabbage\"",
+        "Stew over high heat for 15-20 minutes"
+      ],
+      "reason": "Cabbage is stewed with fish and water, rather than itself stir-fried and finished with vinegar. Stir-frying the spices does not establish a stir-fried cabbage dish.",
+      "rid": 942,
+      "teacher_argmax": "C",
+      "teacher_probabilities": [
+        1.8920472827366197e-11,
+        0.0031723694410175085,
+        0.996728777885437,
+        9.883817983791232e-05
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "D",
+      "qid": "train-567-2",
+      "quotes": [
+        "Add chicken to flour mixture, then toss to coat.",
+        "Heat the same non-stick pan over medium and add oil, then chicken."
+      ],
+      "reason": "The requested charcoal-grilled technique directly conflicts with flour-coated chicken cooked in a pan with oil. Reduced spiciness is not established.",
+      "rid": 567,
+      "teacher_argmax": "C",
+      "teacher_probabilities": [
+        4.056508601246733e-11,
+        0.0014709256356582046,
+        0.9482724666595459,
+        0.050256598740816116
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "D",
+      "qid": "train-939-0",
+      "quotes": [
+        "One large head of green cabbage",
+        "Refrigerate for at least an hour before serving"
+      ],
+      "reason": "A refrigerated cabbage/carrot coleslaw does not satisfy Chinese braised prawns or a scallion-oil reduction.",
+      "rid": 436,
+      "teacher_argmax": "D",
+      "teacher_probabilities": [
+        7.513994851673922e-13,
+        1.8204743268412926e-11,
+        0.14033624529838562,
+        0.859663724899292
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "A",
+      "qid": "train-586-1",
+      "quotes": [
+        "Wholemeal Wheat Flour",
+        "8g dry yeast",
+        "280ml lukewarm water",
+        "3.5 spoon olive oil"
+      ],
+      "reason": "Wholemeal wheat dough, dry yeast, olive oil and lukewarm water are all explicitly listed and combined.",
+      "rid": 586,
+      "teacher_argmax": "A",
+      "teacher_probabilities": [
+        0.9999804496765137,
+        1.9525885363691486e-05,
+        2.7305315786207984e-09,
+        6.2596646616119855e-12
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "B",
+      "qid": "train-513-2",
+      "quotes": [
+        "A glass of cream or milk",
+        "Add a tablespoon of flour, stir."
+      ],
+      "reason": "This is a mushroom pan sauce with an explicit milk alternative to cream, but the requested significant comparative creaminess reduction is not measured; flour and butter also affect texture.",
+      "rid": 513,
+      "teacher_argmax": "C",
+      "teacher_probabilities": [
+        9.126616996868453e-12,
+        0.12940269708633423,
+        0.8705970048904419,
+        2.5412205673092103e-07
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "A",
+      "qid": "train-565-0",
+      "quotes": [
+        "Italian plum tomatoes",
+        "Simmer the sauce and meatballs for 30-45 minutes while cooking the spaghetti"
+      ],
+      "reason": "The named spaghetti-and-meatballs dish uses Italian plum tomatoes and explicitly simmers its meatballs in the tomato sauce.",
+      "rid": 565,
+      "teacher_argmax": "A",
+      "teacher_probabilities": [
+        0.9993120431900024,
+        0.0006878511048853397,
+        7.729100559572544e-08,
+        7.986461492137664e-11
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "A",
+      "qid": "train-964-1",
+      "quotes": [
+        "Put in the remaining about 10g ginger slices to burst aroma.",
+        "Put in all prepared carrots, corn, and Chinese yam.",
+        "slow simmer for 40 minutes"
+      ],
+      "reason": "Ginger and ribs are stir-fried before adding water, carrots, corn and yam for a slow simmer, matching the requested sequence.",
+      "rid": 964,
+      "teacher_argmax": "B",
+      "teacher_probabilities": [
+        0.299940288066864,
+        0.6973820328712463,
+        0.0026773656718432903,
+        3.356164199885825e-07
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "A",
+      "qid": "train-980-0",
+      "quotes": [
+        "cook for **1-2 minutes**, until the enoki mushrooms soften.",
+        "15 ml light soy sauce"
+      ],
+      "reason": "Enoki mushrooms are boiled briefly until softened and dressed with light soy sauce; the query does not impose a cold-serving requirement.",
+      "rid": 980,
+      "teacher_argmax": "A",
+      "teacher_probabilities": [
+        0.9449936151504517,
+        0.05500521883368492,
+        1.074046735993761e-06,
+        1.0425699192850857e-09
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "A",
+      "qid": "train-420-0",
+      "quotes": [
+        "Beat butter, sugar, and vanilla extract until incorporated.",
+        "Beat in egg yolks *one at a time*."
+      ],
+      "reason": "Vanilla butter cake explicitly beats butter with vanilla and then incorporates egg yolks, supporting the requested ingredients and preparation.",
+      "rid": 420,
+      "teacher_argmax": "A",
+      "teacher_probabilities": [
+        0.86701500415802,
+        0.13296106457710266,
+        2.3874516045907512e-05,
+        3.783187541017696e-09
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "A",
+      "qid": "train-471-1",
+      "quotes": [
+        "Boil for 10 minutes.",
+        "Wait for the solution to cool down to room temperature.",
+        "there are only ice crystals: no liquid water and no ice blocks."
+      ],
+      "reason": "Lemon juice/pulp and sugar are boiled, cooled, frozen into ice crystals and served, supporting all requested conditions.",
+      "rid": 471,
+      "teacher_argmax": "A",
+      "teacher_probabilities": [
+        0.9999940395355225,
+        5.955139386060182e-06,
+        2.4097184248006442e-09,
+        5.029849800552988e-12
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "C",
+      "qid": "train-456-1",
+      "quotes": [
+        "2 cup Sweet Potatoes, chopped and peeled",
+        "1-1/2 cup Cooked Chickpeas",
+        "3 cup Stock or Water"
+      ],
+      "reason": "A chickpea/sweet-potato soup is related, but fennel, mashed cannellini, chicken broth and lemon/parmesan finishing are not established.",
+      "rid": 478,
+      "teacher_argmax": "C",
+      "teacher_probabilities": [
+        2.339085956176712e-12,
+        1.161061646826056e-07,
+        0.9999891519546509,
+        1.0783311154227704e-05
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "D",
+      "qid": "train-545-2",
+      "quotes": [
+        "Preheat the oven to 465°F",
+        "Bake in the oven for about 10 minutes, until golden brown."
+      ],
+      "reason": "The source explicitly oven-bakes the flatbread, contradicting the requested stovetop pan-toasting instead of baking.",
+      "rid": 545,
+      "teacher_argmax": "C",
+      "teacher_probabilities": [
+        1.121939485759782e-10,
+        0.015353419817984104,
+        0.6949488520622253,
+        0.2896977663040161
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "D",
+      "qid": "train-568-0",
+      "quotes": [
+        "2 cups Potatoes, peeled and shredded",
+        "Sprinkle top with cheese"
+      ],
+      "reason": "The casserole is based on potatoes and cheddar, not the requested spinach/brown rice with sunflower-seed topping.",
+      "rid": 489,
+      "teacher_argmax": "D",
+      "teacher_probabilities": [
+        1.2785788866456066e-13,
+        5.936999503131091e-11,
+        0.0003569705877453089,
+        0.9996429681777954
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "B",
+      "qid": "train-505-2",
+      "quotes": [
+        "1 tbsp Sichuan peppercorns crushed",
+        "Add the tofu, lower the gas, and braise for around 15 mins"
+      ],
+      "reason": "This is braised mapo tofu, but a tablespoon of crushed Sichuan peppercorns gives no evidence of noticeably reduced numbing relative to other versions. Pepper presence is not an absolute ban.",
+      "rid": 505,
+      "teacher_argmax": "B",
+      "teacher_probabilities": [
+        1.0147686024808422e-09,
+        0.4923304617404938,
+        0.4923304617404938,
+        0.015339024364948273
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "D",
+      "qid": "train-421-2",
+      "quotes": [
+        "Spaghetti aglio e olio",
+        "1 pound (500g) spaghetti (or similarly shaped pasta)",
+        "Add the oil and garlic to the skillet"
+      ],
+      "reason": "Garlic/oil spaghetti is a different named dish from cacio e pepe, and the requested macaroni form is not supported. Less cheese does not mean replacing the entire dish identity.",
+      "rid": 409,
+      "teacher_argmax": "C",
+      "teacher_probabilities": [
+        2.8020194671463106e-12,
+        2.97376800517668e-06,
+        0.9930932521820068,
+        0.006903817877173424
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "D",
+      "qid": "train-552-2",
+      "quotes": [
+        "Add the chicken, stir well and put the pot in the preheated oven.",
+        "Stir in the raw shrimp"
+      ],
+      "reason": "Chicken/shrimp rice jambalaya is not a broiled sardine-cake dish; oven cooking alone cannot satisfy its main-food and form conditions.",
+      "rid": 557,
+      "teacher_argmax": "D",
+      "teacher_probabilities": [
+        1.0438401038719361e-13,
+        1.187809919867e-11,
+        7.48462334740907e-05,
+        0.9999251365661621
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "A",
+      "qid": "train-499-1",
+      "quotes": [
+        "4 15oz cans of kidney beans",
+        "until they begin to brown.",
+        "Add the tomato sauce, diced tomatoes, sweet corn, beans, and rice.",
+        "Let cool for a few minutes and then serve in bowls."
+      ],
+      "reason": "Kidney beans, sweet corn, chili powder and cooked rice are explicitly combined after browning onions; cooking followed by brief cooling and service supports a warm bowl.",
+      "rid": 499,
+      "teacher_argmax": "A",
+      "teacher_probabilities": [
+        0.8519328832626343,
+        0.14804372191429138,
+        2.345920802326873e-05,
+        8.643159965515679e-09
+      ]
+    },
+    {
+      "decision": "retain",
+      "grade": "C",
+      "qid": "train-507-0",
+      "quotes": [
+        "mash the cookies into a powder and mix it with the margarine",
+        "until the meringe on top becomes golden brown."
+      ],
+      "reason": "This related sweet tart uses a cookie/margarine crumb base and lemon/condensed-milk filling with meringue. A golden baked shortcrust and fruit-jam finish are not established.",
+      "rid": 576,
+      "teacher_argmax": "D",
+      "teacher_probabilities": [
+        1.6099976169955954e-12,
+        3.737726128605345e-09,
+        0.014063626527786255,
+        0.9859364032745361
+      ]
+    }
+  ],
+  "excluded": [
+    [
+      "train-452-1",
+      453
+    ]
+  ],
+  "exclusion_rule": "Review ordinal class disagreements >=2 against quoted source; retain adjacent-class ambiguities and preserve all raw teacher probabilities.",
+  "graded_at_utc": "2026-10-22T10:26:00.976094+00:00",
+  "method": "Primary source grading before viewing teacher probabilities; large class differences require explicit review before exclusion",
+  "primary_review_complete": true,
+  "reviewed_at_utc": "2026-10-22T10:39:23.131707+00:00",
+  "selection_sha256": "bcf811beecfb76bb9369443f80195827417111ad3114da1d714eb52b335af019",
+  "teacher_predictions_hidden_during_primary_grading": true,
+  "teacher_probabilities_viewed_for_join": true,
+  "teacher_sha256": "91fdfbcba0b5fb2b7eccb1763e58d65849e57b9ce6c92316bc84efa127ea3a01"
+}

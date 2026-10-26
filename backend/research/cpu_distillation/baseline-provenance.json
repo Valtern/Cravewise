@@ -1,0 +1,25 @@
+{
+  "baseline_policy": "cosine-phase1-ties-v1",
+  "metadata": {
+    "catalog_captured_at": "2026-10-19T02:03:15.441623+00:00",
+    "catalog_recipes": 888,
+    "catalog_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+    "gpu_policy": "source-verified-top20-v1",
+    "minilm_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "price_context": "Frozen reference prices; estimated additional TWD spend, not a store quote",
+    "python": "3.11.2",
+    "representation": "recipe-evidence-v1",
+    "source_hashes": {
+      "app/services/craving_pipeline.py": "e154e15a13581c856a1a73098f5fe2ede507d138e0399714b5b47ae8943b5487",
+      "app/services/craving_plan.py": "d14185a835749b981ebc246fe83c7cf494de42f896e1512fd0eb1f2f9a723263",
+      "app/services/craving_reranker.py": "cbf2d62c7cb9330bf5d74c96cfb3fa8989a1c993a6fa302134c8f17fef62f743",
+      "app/services/craving_verifier.py": "34d257a009b31ba2418d1c9331d4995aea2d64f5888da94fb5358e0387975f96",
+      "app/services/recommendations.py": "308c682283ecb8e664ec569ede4ac7450e253ec3d7d3aa3e3c47cfc18804d60b",
+      "app/services/semantic.py": "8e6ffadc6f494968f84990fc1a4260ff989cd7ad270ce5fc303e4e9556bb8715",
+      "research/human_study/engine.py": "3216ace9798c51da99873ae4ed22b7136e0279e5869bded759997b8a3f0a3a7a"
+    }
+  },
+  "production_model_sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+  "vectors_sha256": "6e31dac211e5fb6885207fb9ee083ecd81ace9bdebd85f6674f1eb70a558efad"
+}

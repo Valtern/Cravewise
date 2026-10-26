@@ -1,0 +1,64 @@
+{
+  "actual_cpu_inference": true,
+  "checks": [
+    {
+      "empty_pantry_zero_budget": "passed",
+      "existing_query_guard": "passed",
+      "feasible_count": 58,
+      "kind": "bi",
+      "top_five": [
+        {
+          "id": 157,
+          "name": "Double Pea Soup"
+        },
+        {
+          "id": 152,
+          "name": "Tuwo Shinkafa (Nigerian Mashed Rice)"
+        },
+        {
+          "id": 379,
+          "name": "Green Bean and Rice Casserole"
+        },
+        {
+          "id": 366,
+          "name": "Tuwo Alkama (Wheat Swallow)"
+        },
+        {
+          "id": 208,
+          "name": "Oven-Roasted Potatoes"
+        }
+      ],
+      "vegan_and_garlic_exclusion_membership": "passed"
+    },
+    {
+      "empty_pantry_zero_budget": "passed",
+      "existing_query_guard": "passed",
+      "feasible_count": 58,
+      "kind": "cross",
+      "top_five": [
+        {
+          "id": 195,
+          "name": "Rice with Tofu and Nuts"
+        },
+        {
+          "id": 208,
+          "name": "Oven-Roasted Potatoes"
+        },
+        {
+          "id": 193,
+          "name": "Maple Cumin Glazed Grilled Bananas"
+        },
+        {
+          "id": 159,
+          "name": "Cabbage Salad"
+        },
+        {
+          "id": 343,
+          "name": "Fried Potatoes"
+        }
+      ],
+      "vegan_and_garlic_exclusion_membership": "passed"
+    }
+  ],
+  "live_services_changed": false
+}

@@ -1,5 +1,27 @@
 # Live craving comparison study
 
+## Controlled Camber submission follow-up 22 October 2026
+
+The owner's later authorization permitted one real L4 probe before all provider
+guarantees were established. The official job submission was attempted and
+rejected with code 1005 (job creation unavailable on the free tier), despite the
+Student $0 plan display. No job was created or study query transferred. See the
+[observed experiment](camber-migration.md#authorized-live-submission-follow-up-22-october-2026).
+This does not activate a cloud continuation, amend existing consent, retire the
+laptop workflow or authorize a paid upgrade. The original protocol, seven paired
+searches, 98 explicit grades and optional training consent remain unchanged.
+
+## Proposed Camber continuation 22 October 2026
+
+The owner authorized a Camber migration and conditional merge within PR #40.
+The [migration assessment](camber-migration.md) records Student-plan access but
+unresolved job-control, spending, real GPU compatibility and consent requirements.
+The live v1 protocol below is preserved; no cloud continuation or participant
+transfer has been activated. Laptop controls retire only after a verified
+replacement. Existing consent names laptop processing and requires a versioned
+affirmative acknowledgment before new requests go to Camber. Historical records
+and optional training-consent boundaries remain unchanged.
+
 20 October 2026. Build a temporary standalone mobile web study, separate from
 Flutter and Android. The participant supplies a craving and existing Phase 1
 preferences, reviews two separately blinded lists, and records selections,

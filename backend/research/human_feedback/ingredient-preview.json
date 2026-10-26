@@ -1,0 +1,110 @@
+[
+  {
+    "recipe": "Kure-no-Nikujaga (Kure style Meat and Potato Stew)",
+    "canonical_name": "sake",
+    "display_name": "Sake",
+    "catalog_amount": "60 ml",
+    "amount_notice": "Catalog amount",
+    "original_measure": "大さじ4",
+    "optional": false
+  },
+  {
+    "recipe": "Amanatto no osekihan",
+    "canonical_name": "rice",
+    "display_name": "Rice",
+    "catalog_amount": null,
+    "amount_notice": "See original measure",
+    "original_measure": "1合",
+    "optional": false
+  },
+  {
+    "recipe": "Stir-Fried Pork with Cucumber",
+    "canonical_name": "garlic",
+    "display_name": "Garlic",
+    "catalog_amount": null,
+    "amount_notice": "See original measure",
+    "original_measure": "蒜瓣 = 2  瓣  * 份数",
+    "optional": false
+  },
+  {
+    "recipe": "Kuri Gohan(=Chestnut rice)",
+    "canonical_name": "salt",
+    "display_name": "Salt",
+    "catalog_amount": null,
+    "amount_notice": "See original measure",
+    "original_measure": "小さじ1・1/2",
+    "optional": false
+  },
+  {
+    "recipe": "Iwashi no Dangojiru",
+    "canonical_name": "water",
+    "display_name": "Water",
+    "catalog_amount": "800 ml",
+    "amount_notice": "Catalog amount",
+    "original_measure": "4カップ",
+    "optional": false
+  },
+  {
+    "recipe": "Stewed Carp with Chinese Cabbage",
+    "canonical_name": "star anise",
+    "display_name": "Star anise",
+    "catalog_amount": null,
+    "amount_notice": "See original measure",
+    "original_measure": "八角：3 个",
+    "optional": false
+  },
+  {
+    "recipe": "Cantonese Braised Beef Brisket with Daikon Radish",
+    "canonical_name": "star anise",
+    "display_name": "Star anise",
+    "catalog_amount": null,
+    "amount_notice": "See original measure",
+    "original_measure": "八角 2 片",
+    "optional": false
+  },
+  {
+    "recipe": "Kensan Yaki",
+    "canonical_name": "sugar",
+    "display_name": "Sugar",
+    "catalog_amount": null,
+    "amount_notice": "See original measure",
+    "original_measure": "大さじ1/2",
+    "optional": false
+  },
+  {
+    "recipe": "Hunan Home-Style Braised Pork",
+    "canonical_name": "water",
+    "display_name": "Water",
+    "catalog_amount": null,
+    "amount_notice": "See original measure",
+    "original_measure": "冷水下锅; 加开水没过肉",
+    "optional": false
+  },
+  {
+    "recipe": "Cantonese Braised Beef Brisket with Daikon Radish",
+    "canonical_name": "dried chili",
+    "display_name": "Dried chili",
+    "catalog_amount": null,
+    "amount_notice": "See original measure",
+    "original_measure": "干辣椒 2 个",
+    "optional": false
+  },
+  {
+    "recipe": "Soomintashiya",
+    "canonical_name": "green onion",
+    "display_name": "Green onion",
+    "catalog_amount": null,
+    "amount_notice": "See original measure",
+    "original_measure": "少々",
+    "optional": false
+  },
+  {
+    "recipe": "Steamed Egg with Minced Pork Patty",
+    "canonical_name": "sesame oil",
+    "display_name": "Sesame oil",
+    "catalog_amount": null,
+    "amount_notice": "See original measure",
+    "original_measure": "芝麻香油 10-15ml",
+    "optional": false
+  }
+]

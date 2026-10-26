@@ -30,6 +30,17 @@ reusable access keys and a local researcher dashboard. It does not change normal
 Flutter or Railway retrieval. See the [study protocol](docs/research/human-study-spec.md)
 and [verification results](docs/research/human-study-verification.md).
 
+The [human-feedback audit and offline polishing](docs/research/human-feedback-results.md)
+reports seven frozen paired searches, presentation findings and three rejected CPU
+ranking variants. Production and the active study remain unchanged; the
+[research package](backend/research/human_feedback/README.md) reproduces the comparisons.
+
+The [CPU distillation experiment](docs/research/cpu-distillation-results.md) trains
+two lightweight students from frozen Qwen judgments on Colab A100. Neither earns
+promotion; normal MiniLM and the live study remain unchanged. The
+[offline package](backend/research/cpu_distillation/README.md) preserves trained
+model metadata, public data, complete rankings and CPU measurements.
+
 The Flutter app connects to the publicly deployed Railway development API:
 **`https://cravewise-api-development.up.railway.app`**
 

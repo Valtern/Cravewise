@@ -1,0 +1,18 @@
+{
+  "human_records_uploaded": 0,
+  "idle_seconds": 600,
+  "maximum_seconds": 2700,
+  "post_assignments": 0,
+  "post_balance_compute_units": 317.6,
+  "post_usage_rate_per_hour": 0.0,
+  "pre_assignments": 0,
+  "pre_balance_compute_units": 321.33,
+  "public_bundle_sha256": "995496a1f74b04807b23d816e35bb80ff4ae0c7abbd6bcc26211c3561f9aca41",
+  "reported_balance_decrease": 3.73,
+  "requested_at_utc": "2026-10-22T10:17:40.567936+00:00",
+  "requested_gpu": "A100",
+  "session": "cravewise-student-a100-20261022",
+  "shutdown": "Guarded session terminated after artifact retrieval; CLI confirmed termination and independent inventory was empty",
+  "status": "terminated_and_server_verified",
+  "verified_at_utc": "2026-10-22T11:08:05.542243+00:00"
+}

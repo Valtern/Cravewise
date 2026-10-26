@@ -1,0 +1,12 @@
+{
+  "development_only": true,
+  "groups": 24,
+  "human_queries_used": 0,
+  "input_sha256": "1f306190c3fa2ce45f745c77c9771c827b04b263bafa966b219b1f9d5260c36f",
+  "policy": "offline-full-query-rrf60-v1",
+  "protocol_sha256": "0a4ba5211d74ab31e50e18463f06d4cf41f255c28fcfa47aac39730fccd4016d",
+  "source_input_sha256": "ce1bc4854d59bc2affc0707d3b276ff952b920c6cc16fe5e8319431347ffcd6b",
+  "source_output_sha256": "4ad0d994664833b0e4b0baa1ac813ed7ad3501183b9ccff5d2747fd9115c494c",
+  "source_sha256": "57f0066516885ef26ee490d5a91991a5917f130188e4899ec76e372ccb327760",
+  "source_snapshot_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b"
+}

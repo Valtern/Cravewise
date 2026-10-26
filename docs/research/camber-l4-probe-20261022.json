@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "purpose": "Single owner-authorized bounded L4 execution probe; no participant data",
+  "cli_version": "1.0.42 - 435f260",
+  "plan_ui": {"plan": "Student", "monthly_usd": 0, "current": true, "gpu": "Single L4"},
+  "authentication": {
+    "method": "Documented interactive camber login and browser Allow Access",
+    "verified_before_and_after_submission": true,
+    "local_session_note": "CLI token metadata located under WSL /tmp; keeping one WSL shell open retained this test login",
+    "durable_hosted_authentication_verified": false
+  },
+  "request": {
+    "attempt_count": 1,
+    "started_at_utc": "2026-10-22T02:13:30.103453+00:00",
+    "response_elapsed_seconds": 2.375,
+    "engine": "base",
+    "gpu": true,
+    "size": "xsmall",
+    "num_nodes": 1,
+    "path": "<personal-stash>/cravewise-probe-20261022-l4-probe-01/",
+    "cmd": "timeout --signal=KILL 20s nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader",
+    "command_deadline_seconds": 20,
+    "provider_enforced_deadline_verified": false
+  },
+  "response": {
+    "cli_exit_code": 1,
+    "provider_error_code": 1005,
+    "provider_message": "Job creation is not available on the free tier. Please upgrade your plan.",
+    "job_created": false,
+    "job_id": null,
+    "gpu_execution_verified": false
+  },
+  "reconciliation": {
+    "checked_at_utc": "2026-10-22T02:13:53.408981+00:00",
+    "job_list_total_before": 0,
+    "job_list_total_after": 0,
+    "job_list_after": null,
+    "usage_ui_job_history": "No usage history found",
+    "usage_ui_total_hours": 0.0,
+    "measured_gpu_runtime_seconds": null,
+    "measured_billed_usage": null,
+    "remaining_gpu_hours": null,
+    "cancellation_test_performed": false
+  },
+  "disposition": {
+    "automatic_retries": 0,
+    "inference_queries_executed": 0,
+    "paid_upgrade_or_payment_change": false,
+    "participant_transfers": 0,
+    "cutover_enabled": false,
+    "merge_allowed": false,
+    "required_action": "Provider clarification of Student job entitlement; no paid upgrade authorized"
+  }
+}
