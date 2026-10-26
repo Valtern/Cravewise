@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  driverMessageSchema,
+  invocationSchema,
+} from "../scripts/connector-preview/protocol.mjs";
+import {
   armSystem,
   selectedResult,
   summarizeSearches,
@@ -8,6 +12,32 @@ import {
   validateOrder,
   validatePreferences,
 } from "../lib/study-contract.mjs";
+
+test("connector envelopes preserve nested arguments and result objects with patched Zod", () => {
+  const invocation = {
+    connectorId: "example",
+    actionName: "inspect",
+    arguments: { count: 2, nested: { enabled: true }, items: ["one", null] },
+  };
+  assert.deepEqual(invocationSchema.parse(invocation), invocation);
+  const response = {
+    jsonrpc: "2.0",
+    id: "a21bee8f-8211-4010-8f81-22f35c420bd7",
+    result: { content: [{ type: "text", text: "public fixture" }] },
+  };
+  assert.deepEqual(driverMessageSchema.parse(response), response);
+});
+
+test("connector envelopes reject arrays and extra authority fields", () => {
+  const invocation = { connectorId: "example", actionName: "inspect", arguments: {} };
+  for (const invalid of [
+    { ...invocation, arguments: [] },
+    { ...invocation, accountId: "untrusted" },
+    { ...invocation, toolName: "untrusted" },
+  ]) {
+    assert.equal(invocationSchema.safeParse(invalid).success, false);
+  }
+});
 
 test("inference failures and pending jobs stay separate from query guards", () => {
   const result = summarizeSearches(
