@@ -270,6 +270,12 @@ source-diverse tail sample; mark unscreened catalog regions unknown. For a subse
 complete the feasible-catalog opportunity review so an absence claim has support.
 Keep cookbook entailment separate from whether someone wants to cook the result.
 
+Record essential versus negotiable preferences and distinguish a direct statement
+from an adjudicated culinary inference. “Not explicitly called tangy” must not
+automatically mean “not tangy,” while an inference must not be promoted into a
+verbatim source fact. Compare those two assessment policies prospectively. A
+useful partial match can remain useful without silently rewriting it as complete.
+
 Measure useful and complete success@5, P@5, exact violated conditions, known
 candidate recall at 50/80/20, judged coverage and clarification/abstention
 risk-versus-coverage. Report query-level regressions and group uncertainty. A
