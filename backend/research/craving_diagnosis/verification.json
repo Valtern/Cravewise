@@ -25,5 +25,10 @@
     "price_wait_for_ci": false,
     "configuration_changed": false
   },
-  "note": "A restricted Windows full-test run stalled on TestClient and was stopped; the normal-permission synthetic-fixture run passed. Model/format changes after that run are archive/reproduction-only and get focused reproduction plus CI. Final CI and Word preservation evidence are added after completion."
+  "ci_verified_head": "775cea9757d45637434f8fd9c13cb62e21a96c9e",
+  "ci": {"push_run": 40522869559, "pull_request_run": 40522877368, "android_safety_run": 40522877369, "all_passed": true, "signed_publication": "skipped"},
+  "linux_backend": {"passed": 1323, "skipped": 4},
+  "word_preservation_record": "word-history-verification.json",
+  "review": "Primary self-review of accounting bounds, source provenance, frozen inputs, code isolation, permissions and resource use; AGY did not receive private source code.",
+  "note": "A restricted Windows full-test run stalled on TestClient and was stopped; the normal-permission synthetic-fixture run passed. Archive/reproduction-only changes also passed reproduction and CI. Final metadata-commit CI is recorded on PR #42 without claiming an unobserved result here."
 }

@@ -1,0 +1,18 @@
+{
+  "date_local": "2026-10-27",
+  "document": "Cravewise dev documentation.docx",
+  "before_sha256": "b43b7761911971133414c392598e0858e43bb91f78313d52d04c0a4efa418f30",
+  "after_sha256": "bdda86960f457aec4d1888aa3429395af3044c2bca229c232334a50beade7f3f",
+  "baseline_pages": 81,
+  "candidate_pages": 82,
+  "prior_paragraphs": 879,
+  "appended_paragraphs": 8,
+  "words_added": 582,
+  "prior_xml_bytes_preserved": true,
+  "other_zip_members_unchanged": 16,
+  "prior_pages_text_identical": true,
+  "prior_pages_pixel_identical": true,
+  "renderer": "Microsoft Word COM PDF export, same engine as baseline",
+  "new_page_82_visually_reviewed": true,
+  "installed": true
+}
