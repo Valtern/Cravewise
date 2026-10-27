@@ -1,0 +1,13 @@
+{
+  "model": "gemini-3.8-flash-high",
+  "return_code": 0,
+  "seconds": 119.83,
+  "prompt_sha256": "af5ce83ec3bff86d1c935636ffec297575cbb830cd00cfa765854082dc9a7614",
+  "response_sha256": "631369cd8c7bd3ba8d16cac84e050bf8bf3e91ce7655a11143ba6d3c3b388b46",
+  "response_bytes": 32895,
+  "private_repository_or_study_data_supplied": false,
+  "permissions_bypassed": false,
+  "prompt_normalized_lf_sha256": "af5ce83ec3bff86d1c935636ffec297575cbb830cd00cfa765854082dc9a7614",
+  "response_normalized_lf_sha256": "631369cd8c7bd3ba8d16cac84e050bf8bf3e91ce7655a11143ba6d3c3b388b46",
+  "cli_mode_note": "CLI warned plan mode has no effect with slash expansion disabled; normal request-review permissions retained, no bypass. Prompt forbade commands; public file read was authorized."
+}

@@ -1,0 +1,113 @@
+{
+  "assessor": "Primary Codex AI; pre-score implementer review, not human gold",
+  "rows": [
+    {
+      "id": "s01-1",
+      "recipe_id": 424,
+      "expected": "supported",
+      "quote": "Coat one side of each chicken breast with mayo."
+    },
+    {
+      "id": "s01-2",
+      "recipe_id": 424,
+      "expected": "unknown",
+      "quote": null
+    },
+    {
+      "id": "s01-3",
+      "recipe_id": 424,
+      "expected": "underspecified",
+      "quote": null
+    },
+    {
+      "id": "s02-1",
+      "recipe_id": 426,
+      "expected": "supported",
+      "quote": "Cover the pan with a lid and simmer the dish for 45 to 60 minutes."
+    },
+    {
+      "id": "s02-2",
+      "recipe_id": 426,
+      "expected": "unknown",
+      "quote": null
+    },
+    {
+      "id": "s03-1",
+      "recipe_id": 477,
+      "expected": "supported",
+      "quote": "Fry until sauce clings to the pork and caramelizes slightly."
+    },
+    {
+      "id": "s03-2",
+      "recipe_id": 477,
+      "expected": "unknown",
+      "quote": null
+    },
+    {
+      "id": "s04-1",
+      "recipe_id": 493,
+      "expected": "supported",
+      "quote": "Once boiling again, Add the rice, Garam Masala and Lemon juice / Vinegar to the pot."
+    },
+    {
+      "id": "s04-2",
+      "recipe_id": 493,
+      "expected": "unknown",
+      "quote": null
+    },
+    {
+      "id": "s05-1",
+      "recipe_id": 961,
+      "expected": "supported",
+      "quote": "Add the cucumber, add 2 grams of salt, stir-fry evenly over high heat for half a minute"
+    },
+    {
+      "id": "s05-2",
+      "recipe_id": 961,
+      "expected": "contradicted",
+      "quote": "Add the cucumber, add 2 grams of salt, stir-fry evenly over high heat for half a minute"
+    },
+    {
+      "id": "s06-1",
+      "recipe_id": 969,
+      "expected": "supported",
+      "quote": "Add the cucumber slices. Immediately turn off the heat after the water boils again"
+    },
+    {
+      "id": "s06-2",
+      "recipe_id": 969,
+      "expected": "contradicted",
+      "quote": "Stir-fry over low heat until the surfaces of the preserved eggs and garlic are slightly browned, add water"
+    },
+    {
+      "id": "s07-1",
+      "recipe_id": 973,
+      "expected": "supported",
+      "quote": "Place the mixed noodles on the steamer tier again, steam again for 10 minutes"
+    },
+    {
+      "id": "s07-2",
+      "recipe_id": 973,
+      "expected": "contradicted",
+      "quote": "Place the mixed noodles on the steamer tier again, steam again for 10 minutes"
+    },
+    {
+      "id": "s07-3",
+      "recipe_id": 973,
+      "expected": "unknown",
+      "quote": null
+    },
+    {
+      "id": "s08-1",
+      "recipe_id": 981,
+      "expected": "supported",
+      "quote": "Use a kitchen knife to smash the cucumber flat"
+    },
+    {
+      "id": "s08-2",
+      "recipe_id": 981,
+      "expected": "contradicted",
+      "quote": "finish eating within 8 hours, otherwise the cucumber will lose its crisp texture due to excessive marinating"
+    }
+  ]
+}

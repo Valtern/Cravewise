@@ -1,0 +1,165 @@
+{
+  "both_correct": 5,
+  "input_sha256": "8bfafdacce82fe60d707629e3b26bb6666c9aeddf3b9011bd732cfa12a5ea01c",
+  "kind": "Implementer-authored diagnostic probes, not recipe relevance or human validation",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "pairs": 12,
+  "rows": [
+    {
+      "both_directions_correct": false,
+      "family": "binding",
+      "id": "binding-texture",
+      "margins": [
+        0.044331,
+        -0.024014
+      ],
+      "query_status": [
+        "semantic",
+        "semantic"
+      ]
+    },
+    {
+      "both_directions_correct": false,
+      "family": "binding",
+      "id": "binding-sauce",
+      "margins": [
+        -0.011057,
+        0.017308
+      ],
+      "query_status": [
+        "semantic",
+        "semantic"
+      ]
+    },
+    {
+      "both_directions_correct": true,
+      "family": "binding",
+      "id": "binding-temperature",
+      "margins": [
+        0.00159,
+        0.000807
+      ],
+      "query_status": [
+        "semantic",
+        "semantic"
+      ]
+    },
+    {
+      "both_directions_correct": true,
+      "family": "method",
+      "id": "patient-method",
+      "margins": [
+        0.006469,
+        0.000794
+      ],
+      "query_status": [
+        "semantic",
+        "semantic"
+      ]
+    },
+    {
+      "both_directions_correct": false,
+      "family": "method",
+      "id": "patient-stir-fry",
+      "margins": [
+        -0.074432,
+        0.084063
+      ],
+      "query_status": [
+        "semantic",
+        "semantic"
+      ]
+    },
+    {
+      "both_directions_correct": false,
+      "family": "state",
+      "id": "final-temperature",
+      "margins": [
+        -0.020024,
+        0.029278
+      ],
+      "query_status": [
+        "semantic",
+        "semantic"
+      ]
+    },
+    {
+      "both_directions_correct": false,
+      "family": "state",
+      "id": "final-texture",
+      "margins": [
+        0.00156,
+        -0.033217
+      ],
+      "query_status": [
+        "semantic",
+        "semantic"
+      ]
+    },
+    {
+      "both_directions_correct": true,
+      "family": "relation",
+      "id": "broth-retained",
+      "margins": [
+        0.074432,
+        0.107151
+      ],
+      "query_status": [
+        "semantic",
+        "semantic"
+      ]
+    },
+    {
+      "both_directions_correct": true,
+      "family": "relation",
+      "id": "cooked-together",
+      "margins": [
+        0.009447,
+        0.060345
+      ],
+      "query_status": [
+        "semantic",
+        "semantic"
+      ]
+    },
+    {
+      "both_directions_correct": false,
+      "family": "negation",
+      "id": "garlic-not-onion",
+      "margins": [
+        -0.003842,
+        0.011835
+      ],
+      "query_status": [
+        "restriction_guidance",
+        "restriction_guidance"
+      ]
+    },
+    {
+      "both_directions_correct": false,
+      "family": "negation",
+      "id": "dairy-negation",
+      "margins": [
+        0.019459,
+        -0.02326
+      ],
+      "query_status": [
+        "restriction_guidance",
+        "restriction_guidance"
+      ]
+    },
+    {
+      "both_directions_correct": true,
+      "family": "quantity",
+      "id": "cheese-amount",
+      "margins": [
+        0.075034,
+        0.084309
+      ],
+      "query_status": [
+        "semantic",
+        "semantic"
+      ]
+    }
+  ]
+}

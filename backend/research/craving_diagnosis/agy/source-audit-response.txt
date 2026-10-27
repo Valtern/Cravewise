@@ -1,0 +1,112 @@
+{
+  "rows": [
+    {
+      "id": "s05-1",
+      "verdict": "supported",
+      "quote": "Add the cucumber, add 2 grams of salt, stir-fry evenly over high heat for half a minute, and remove from the wok",
+      "reason": "The cucumber is added in step 8 to stir-fry over high heat for half a minute before being removed from the wok at the end of cooking."
+    },
+    {
+      "id": "s01-2",
+      "verdict": "unknown",
+      "quote": null,
+      "reason": "The recipe specifies mayonnaise only as a coating for the chicken prior to baking and does not mention any creamy sauce served separately."
+    },
+    {
+      "id": "s05-2",
+      "verdict": "contradicted",
+      "quote": "Add the cucumber, add 2 grams of salt, stir-fry evenly over high heat for half a minute, and remove from the wok",
+      "reason": "The recipe explicitly directs stir-frying the cucumber over high heat in the wok, contradicting the claim that it is never heated."
+    },
+    {
+      "id": "s06-1",
+      "verdict": "supported",
+      "quote": "add water, and turn to high heat to bring to a boil\n\n5. Add the cucumber slices.",
+      "reason": "The recipe directs bringing the water to a boil in step 4 before adding the cucumber slices in step 5."
+    },
+    {
+      "id": "s03-1",
+      "verdict": "supported",
+      "quote": "Fry until sauce clings to the pork and caramelizes slightly.",
+      "reason": "The recipe instructs to toss the fried crispy pork and fry it until the sauce clings to the meat."
+    },
+    {
+      "id": "s06-2",
+      "verdict": "contradicted",
+      "quote": "Stir-fry over low heat until the surfaces of the preserved eggs and garlic are slightly browned, add water, and turn to high heat to bring to a boil\n\n5. Add the cucumber slices.",
+      "reason": "The recipe explicitly specifies that preserved eggs and garlic are stir-fried until browned before water is added, whereas the cucumber is added later after boiling."
+    },
+    {
+      "id": "s03-2",
+      "verdict": "contradicted",
+      "quote": "Mix starch with water into thick cream-like batter.",
+      "reason": "The recipe explicitly defines the cream-like batter as consisting of starch mixed with water rather than dairy cream."
+    },
+    {
+      "id": "s04-2",
+      "verdict": "unknown",
+      "quote": null,
+      "reason": "The recipe does not state the heat level of the finished biriyani and instructs to adjust spice levels as required."
+    },
+    {
+      "id": "s02-1",
+      "verdict": "supported",
+      "quote": "Cover the pan with a lid and simmer the dish for 45 to 60 minutes.",
+      "reason": "Step 9 explicitly instructs to cover the pan and simmer the dish for 45 to 60 minutes."
+    },
+    {
+      "id": "s07-1",
+      "verdict": "supported",
+      "quote": "After the noodles are steamed cooked, take them out, use chopsticks and ruthless iron hands to pull them apart and spread them out on the cutting board, cool at room temperature",
+      "reason": "The noodles are steamed for 15 minutes, cooled at room temperature in step 10, and steamed again for 10 minutes in step 12."
+    },
+    {
+      "id": "s08-1",
+      "verdict": "supported",
+      "quote": "Use a kitchen knife to smash the cucumber flat, then chop into 3 cm long bite-sized pieces\n\n2. Put the smashed cucumber into a bowl\n\n3. Smash the garlic and chop into minced garlic\n\n4. Add 5 g white sugar to the bowl, mix evenly and marinate for 15 minutes (marinating with sugar tastes better, and the color is better and will not wilt)\n\n5. Pour vinegar, soy sauce, salt, oyster sauce, and garlic in sequence into the bowl and mix evenly",
+      "reason": "The recipe specifies smashing the cucumber and mixing it in a bowl with minced garlic, vinegar, and other seasonings."
+    },
+    {
+      "id": "s04-1",
+      "verdict": "supported",
+      "quote": "Once boiling again, Add the rice, Garam Masala and Lemon juice / Vinegar to the pot.",
+      "reason": "The recipe directs adding the rice directly to the pot where the mutton has been simmering."
+    },
+    {
+      "id": "s02-2",
+      "verdict": "unknown",
+      "quote": null,
+      "reason": "The recipe suggests patting raw chicken thighs for crispier skin before cooking, but provides no statement or guarantee regarding skin crispiness after simmering."
+    },
+    {
+      "id": "s01-3",
+      "verdict": "underspecified",
+      "quote": null,
+      "reason": "The recipe lists 1/4 cup of cheddar cheese but provides no standard or reference baseline for a usual version to evaluate the comparison."
+    },
+    {
+      "id": "s07-3",
+      "verdict": "unknown",
+      "quote": null,
+      "reason": "The recipe does not state that the finished noodles are served chilled, and cooling at room temperature is an intermediate step before a second steaming stage."
+    },
+    {
+      "id": "s07-2",
+      "verdict": "contradicted",
+      "quote": "Place the mixed noodles on the steamer tier again, steam again for 10 minutes, turn off the heat",
+      "reason": "Cooling at room temperature occurs in step 10, after which the noodles are mixed with ingredients and steamed again for 10 minutes."
+    },
+    {
+      "id": "s01-1",
+      "verdict": "supported",
+      "quote": "Coat one side of each chicken breast with mayo.",
+      "reason": "Step 3 directs coating one side of each chicken breast with mayonnaise before baking in step 4."
+    },
+    {
+      "id": "s08-2",
+      "verdict": "contradicted",
+      "quote": "finish eating within 8 hours, otherwise the cucumber will lose its crisp texture due to excessive marinating",
+      "reason": "The recipe explicitly warns that refrigerated cucumber will lose its crisp texture after 8 hours, contradicting the claim that it stays crisp regardless of duration."
+    }
+  ]
+}

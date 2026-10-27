@@ -1,0 +1,29 @@
+{
+  "date_local": "2026-10-27",
+  "baseline_main": "3c6ae86304bdb31a883943bff53a334df77f53e3",
+  "pre_scoring_probe_commit": "6a76fb3",
+  "local_backend": {"passed": 1301, "skipped": 26, "seconds": 194.95},
+  "new_tests": 7,
+  "ruff_check": "passed repository-wide",
+  "ruff_format": "269 files passed",
+  "reproduction": {"artifacts": 18, "cpu_models_recomputed": true, "gpu_used": false, "network_used": false},
+  "source_boundaries": {
+    "production_code_or_index_changed": false,
+    "phase1_rules_changed": false,
+    "old_research_artifacts_changed": false,
+    "private_study_export_acquired": false,
+    "human_records_sent_to_agy": false,
+    "private_source_sent_to_agy": false,
+    "live_database_used": false,
+    "deployment_or_release_initiated": false,
+    "training_performed": false
+  },
+  "pre_push_railway_read_only_check": {
+    "all_three_existing_services_source_main": true,
+    "api_wait_for_ci": true,
+    "cleanup_wait_for_ci": true,
+    "price_wait_for_ci": false,
+    "configuration_changed": false
+  },
+  "note": "A restricted Windows full-test run stalled on TestClient and was stopped; the normal-permission synthetic-fixture run passed. Model/format changes after that run are archive/reproduction-only and get focused reproduction plus CI. Final CI and Word preservation evidence are added after completion."
+}
