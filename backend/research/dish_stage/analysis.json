@@ -1,0 +1,2053 @@
+{
+  "consumed": {
+    "conditions": {
+      "broad_changed_orders": 0,
+      "broad_queries": 4,
+      "broad_useful_hit_losses": 0,
+      "broad_useful_hit_wins": 0,
+      "first_losses": 11,
+      "first_pair_unknown": 3,
+      "first_ties": 34
+    },
+    "current": {
+      "broad_changed_orders": 2,
+      "broad_queries": 4,
+      "broad_useful_hit_losses": 0,
+      "broad_useful_hit_wins": 0,
+      "first_losses": 3,
+      "first_ties": 44,
+      "first_wins": 1
+    },
+    "fields": {
+      "broad_changed_orders": 4,
+      "broad_queries": 4,
+      "broad_useful_hit_losses": 1,
+      "broad_useful_hit_wins": 1,
+      "first_losses": 2,
+      "first_pair_unknown": 6,
+      "first_ties": 39,
+      "first_wins": 1
+    },
+    "identity": {
+      "broad_changed_orders": 0,
+      "broad_queries": 4,
+      "broad_useful_hit_losses": 0,
+      "broad_useful_hit_wins": 0,
+      "first_losses": 13,
+      "first_pair_unknown": 2,
+      "first_ties": 33
+    },
+    "ordinary": {
+      "broad_changed_orders": 0,
+      "broad_queries": 4,
+      "broad_useful_hit_losses": 0,
+      "broad_useful_hit_wins": 0,
+      "first_ties": 48
+    }
+  },
+  "consumed_fallbacks": {
+    "TimeoutError: Source inference budget exhausted": 5,
+    "applied": 43
+  },
+  "controlled": {
+    "conditions": {
+      "counts": {
+        "broad_exact_ordinary": 5,
+        "broad_total": 5,
+        "identity_pair_correct": 12,
+        "identity_pair_total": 14,
+        "known_contradictions_top5": 1,
+        "pair_contradicted_correct": 2,
+        "pair_contradicted_total": 5,
+        "pair_unknown_correct": 13,
+        "pair_unknown_total": 13,
+        "queries_with_audited_supported": 18,
+        "supported_cards_top5": 12,
+        "supported_hit5": 12,
+        "unknown_cards_top5": 112
+      },
+      "rows": [
+        {
+          "audited_positions": {
+            "585": 2,
+            "724": 6
+          },
+          "id": "title-trap-0",
+          "status": null,
+          "top5": [
+            538,
+            585,
+            750,
+            490,
+            736
+          ]
+        },
+        {
+          "audited_positions": {
+            "585": 309,
+            "724": 274
+          },
+          "id": "title-trap-1",
+          "status": "restriction_guidance",
+          "top5": [
+            620,
+            532,
+            355,
+            338,
+            412
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 51,
+            "559": 37
+          },
+          "id": "pasta-or-protein-0",
+          "status": null,
+          "top5": [
+            756,
+            717,
+            758,
+            600,
+            378
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 504,
+            "559": 454
+          },
+          "id": "pasta-or-protein-1",
+          "status": "restriction_guidance",
+          "top5": [
+            620,
+            532,
+            355,
+            338,
+            412
+          ]
+        },
+        {
+          "audited_positions": {
+            "539": 1,
+            "753": 7
+          },
+          "id": "component-or-dish-0",
+          "status": null,
+          "top5": [
+            539,
+            612,
+            528,
+            275,
+            158
+          ]
+        },
+        {
+          "audited_positions": {
+            "539": 537,
+            "753": 10
+          },
+          "id": "component-or-dish-1",
+          "status": null,
+          "top5": [
+            754,
+            722,
+            780,
+            607,
+            695
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 56,
+            "702": 1
+          },
+          "id": "rice-analogue-0",
+          "status": null,
+          "top5": [
+            702,
+            985,
+            674,
+            685,
+            780
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 4,
+            "702": 99
+          },
+          "id": "rice-analogue-1",
+          "status": null,
+          "top5": [
+            181,
+            150,
+            152,
+            171,
+            780
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 829,
+            "973": 230
+          },
+          "id": "intermediate-or-final-0",
+          "status": null,
+          "top5": [
+            704,
+            710,
+            802,
+            633,
+            747
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 117,
+            "973": 1
+          },
+          "id": "intermediate-or-final-1",
+          "status": null,
+          "top5": [
+            973,
+            758,
+            717,
+            756,
+            975
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 8,
+            "589": 19
+          },
+          "id": "coating-or-dip-0",
+          "status": null,
+          "top5": [
+            638,
+            289,
+            426,
+            566,
+            640
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 93,
+            "589": 3
+          },
+          "id": "coating-or-dip-1",
+          "status": null,
+          "top5": [
+            340,
+            602,
+            589,
+            747,
+            125
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 42,
+            "969": 3
+          },
+          "id": "action-patient-0",
+          "status": null,
+          "top5": [
+            398,
+            460,
+            969,
+            713,
+            451
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 45,
+            "969": 21
+          },
+          "id": "action-patient-1",
+          "status": null,
+          "top5": [
+            783,
+            166,
+            720,
+            714,
+            398
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 1,
+            "692": 6
+          },
+          "id": "named-multilingual-0",
+          "status": null,
+          "top5": [
+            505,
+            836,
+            406,
+            943,
+            672
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 8,
+            "692": 1
+          },
+          "id": "named-multilingual-1",
+          "status": null,
+          "top5": [
+            692,
+            979,
+            836,
+            672,
+            943
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 44,
+            "559": 1
+          },
+          "id": "natural-1",
+          "status": null,
+          "top5": [
+            559,
+            548,
+            599,
+            526,
+            736
+          ]
+        },
+        {
+          "audited_positions": {
+            "585": 3,
+            "724": 1
+          },
+          "id": "natural-2",
+          "status": null,
+          "top5": [
+            724,
+            736,
+            585,
+            768,
+            608
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 16,
+            "973": 5
+          },
+          "id": "natural-3",
+          "status": null,
+          "top5": [
+            717,
+            758,
+            756,
+            975,
+            973
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 19,
+            "589": 24
+          },
+          "id": "natural-4",
+          "status": null,
+          "top5": [
+            785,
+            596,
+            426,
+            717,
+            751
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 15,
+            "969": 7
+          },
+          "id": "natural-5",
+          "status": null,
+          "top5": [
+            713,
+            398,
+            166,
+            725,
+            825
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 1,
+            "692": 3
+          },
+          "id": "natural-6",
+          "status": null,
+          "top5": [
+            505,
+            847,
+            692,
+            834,
+            838
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 1,
+            "702": 9
+          },
+          "id": "natural-7",
+          "status": null,
+          "top5": [
+            171,
+            274,
+            780,
+            152,
+            685
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 785,
+            "589": 67
+          },
+          "id": "natural-8",
+          "status": null,
+          "top5": [
+            624,
+            735,
+            981,
+            929,
+            973
+          ]
+        },
+        {
+          "audited_positions": {
+            "355": 5,
+            "585": 1
+          },
+          "id": "natural-9",
+          "status": null,
+          "top5": [
+            585,
+            537,
+            255,
+            724,
+            355
+          ]
+        }
+      ]
+    },
+    "current": {
+      "counts": {
+        "broad_exact_ordinary": 1,
+        "broad_total": 5,
+        "identity_pair_correct": 10,
+        "identity_pair_total": 14,
+        "known_contradictions_top5": 3,
+        "pair_contradicted_correct": 2,
+        "pair_contradicted_total": 5,
+        "pair_unknown_correct": 12,
+        "pair_unknown_total": 13,
+        "queries_with_audited_supported": 18,
+        "supported_cards_top5": 12,
+        "supported_hit5": 12,
+        "unknown_cards_top5": 110
+      },
+      "rows": [
+        {
+          "audited_positions": {
+            "585": 1,
+            "724": 9
+          },
+          "id": "title-trap-0",
+          "status": null,
+          "top5": [
+            585,
+            586,
+            490,
+            538,
+            222
+          ]
+        },
+        {
+          "audited_positions": {
+            "585": 309,
+            "724": 274
+          },
+          "id": "title-trap-1",
+          "status": "restriction_guidance",
+          "top5": [
+            620,
+            532,
+            355,
+            338,
+            412
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 25,
+            "559": 4
+          },
+          "id": "pasta-or-protein-0",
+          "status": null,
+          "top5": [
+            726,
+            405,
+            600,
+            559,
+            758
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 504,
+            "559": 454
+          },
+          "id": "pasta-or-protein-1",
+          "status": "restriction_guidance",
+          "top5": [
+            620,
+            532,
+            355,
+            338,
+            412
+          ]
+        },
+        {
+          "audited_positions": {
+            "539": 1,
+            "753": 6
+          },
+          "id": "component-or-dish-0",
+          "status": null,
+          "top5": [
+            539,
+            528,
+            263,
+            158,
+            275
+          ]
+        },
+        {
+          "audited_positions": {
+            "539": 537,
+            "753": 12
+          },
+          "id": "component-or-dish-1",
+          "status": null,
+          "top5": [
+            607,
+            695,
+            718,
+            791,
+            703
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 51,
+            "702": 1
+          },
+          "id": "rice-analogue-0",
+          "status": null,
+          "top5": [
+            702,
+            985,
+            674,
+            685,
+            972
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 4,
+            "702": 99
+          },
+          "id": "rice-analogue-1",
+          "status": null,
+          "top5": [
+            181,
+            150,
+            152,
+            171,
+            780
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 829,
+            "973": 230
+          },
+          "id": "intermediate-or-final-0",
+          "status": null,
+          "top5": [
+            704,
+            710,
+            737,
+            802,
+            747
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 117,
+            "973": 7
+          },
+          "id": "intermediate-or-final-1",
+          "status": null,
+          "top5": [
+            614,
+            913,
+            756,
+            782,
+            758
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 1,
+            "589": 11
+          },
+          "id": "coating-or-dip-0",
+          "status": null,
+          "top5": [
+            424,
+            638,
+            750,
+            289,
+            786
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 93,
+            "589": 3
+          },
+          "id": "coating-or-dip-1",
+          "status": null,
+          "top5": [
+            340,
+            602,
+            589,
+            125,
+            120
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 7,
+            "969": 1
+          },
+          "id": "action-patient-0",
+          "status": null,
+          "top5": [
+            969,
+            981,
+            170,
+            924,
+            398
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 2,
+            "969": 4
+          },
+          "id": "action-patient-1",
+          "status": null,
+          "top5": [
+            981,
+            134,
+            166,
+            969,
+            924
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 1,
+            "692": 18
+          },
+          "id": "named-multilingual-0",
+          "status": null,
+          "top5": [
+            505,
+            839,
+            833,
+            820,
+            406
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 17,
+            "692": 1
+          },
+          "id": "named-multilingual-1",
+          "status": null,
+          "top5": [
+            692,
+            672,
+            979,
+            406,
+            578
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 1,
+            "559": 4
+          },
+          "id": "natural-1",
+          "status": null,
+          "top5": [
+            335,
+            646,
+            881,
+            559,
+            558
+          ]
+        },
+        {
+          "audited_positions": {
+            "585": 12,
+            "724": 1
+          },
+          "id": "natural-2",
+          "status": null,
+          "top5": [
+            724,
+            539,
+            610,
+            666,
+            379
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 50,
+            "973": 14
+          },
+          "id": "natural-3",
+          "status": null,
+          "top5": [
+            632,
+            870,
+            913,
+            975,
+            782
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 23,
+            "589": 12
+          },
+          "id": "natural-4",
+          "status": null,
+          "top5": [
+            428,
+            596,
+            449,
+            361,
+            537
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 3,
+            "969": 2
+          },
+          "id": "natural-5",
+          "status": null,
+          "top5": [
+            981,
+            969,
+            134,
+            961,
+            924
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 4,
+            "692": 76
+          },
+          "id": "natural-6",
+          "status": null,
+          "top5": [
+            672,
+            406,
+            309,
+            505,
+            821
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 1,
+            "702": 6
+          },
+          "id": "natural-7",
+          "status": null,
+          "top5": [
+            171,
+            152,
+            814,
+            674,
+            274
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 785,
+            "589": 68
+          },
+          "id": "natural-8",
+          "status": null,
+          "top5": [
+            624,
+            735,
+            929,
+            736,
+            870
+          ]
+        },
+        {
+          "audited_positions": {
+            "355": 4,
+            "585": 7
+          },
+          "id": "natural-9",
+          "status": null,
+          "top5": [
+            537,
+            255,
+            724,
+            355,
+            736
+          ]
+        }
+      ]
+    },
+    "fields": {
+      "counts": {
+        "broad_exact_ordinary": 1,
+        "broad_total": 5,
+        "identity_pair_correct": 10,
+        "identity_pair_total": 14,
+        "known_contradictions_top5": 4,
+        "pair_contradicted_correct": 1,
+        "pair_contradicted_total": 5,
+        "pair_unknown_correct": 13,
+        "pair_unknown_total": 13,
+        "queries_with_audited_supported": 18,
+        "supported_cards_top5": 14,
+        "supported_hit5": 14,
+        "unknown_cards_top5": 107
+      },
+      "rows": [
+        {
+          "audited_positions": {
+            "585": 1,
+            "724": 11
+          },
+          "id": "title-trap-0",
+          "status": null,
+          "top5": [
+            585,
+            594,
+            710,
+            538,
+            516
+          ]
+        },
+        {
+          "audited_positions": {
+            "585": 309,
+            "724": 274
+          },
+          "id": "title-trap-1",
+          "status": "restriction_guidance",
+          "top5": [
+            620,
+            532,
+            355,
+            338,
+            412
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 2,
+            "559": 1
+          },
+          "id": "pasta-or-protein-0",
+          "status": null,
+          "top5": [
+            559,
+            335,
+            405,
+            558,
+            385
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 504,
+            "559": 454
+          },
+          "id": "pasta-or-protein-1",
+          "status": "restriction_guidance",
+          "top5": [
+            620,
+            532,
+            355,
+            338,
+            412
+          ]
+        },
+        {
+          "audited_positions": {
+            "539": 1,
+            "753": 8
+          },
+          "id": "component-or-dish-0",
+          "status": null,
+          "top5": [
+            539,
+            585,
+            773,
+            648,
+            724
+          ]
+        },
+        {
+          "audited_positions": {
+            "539": 550,
+            "753": 43
+          },
+          "id": "component-or-dish-1",
+          "status": null,
+          "top5": [
+            754,
+            271,
+            607,
+            685,
+            179
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 22,
+            "702": 1
+          },
+          "id": "rice-analogue-0",
+          "status": null,
+          "top5": [
+            702,
+            985,
+            188,
+            674,
+            616
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 3,
+            "702": 60
+          },
+          "id": "rice-analogue-1",
+          "status": null,
+          "top5": [
+            181,
+            150,
+            171,
+            152,
+            274
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 829,
+            "973": 261
+          },
+          "id": "intermediate-or-final-0",
+          "status": null,
+          "top5": [
+            704,
+            802,
+            787,
+            701,
+            977
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 121,
+            "973": 1
+          },
+          "id": "intermediate-or-final-1",
+          "status": null,
+          "top5": [
+            973,
+            975,
+            758,
+            756,
+            181
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 1,
+            "589": 42
+          },
+          "id": "coating-or-dip-0",
+          "status": null,
+          "top5": [
+            424,
+            427,
+            519,
+            750,
+            385
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 109,
+            "589": 5
+          },
+          "id": "coating-or-dip-1",
+          "status": null,
+          "top5": [
+            710,
+            313,
+            271,
+            125,
+            589
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 2,
+            "969": 1
+          },
+          "id": "action-patient-0",
+          "status": null,
+          "top5": [
+            969,
+            134,
+            170,
+            981,
+            175
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 2,
+            "969": 1
+          },
+          "id": "action-patient-1",
+          "status": null,
+          "top5": [
+            969,
+            134,
+            961,
+            981,
+            175
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 1,
+            "692": 17
+          },
+          "id": "named-multilingual-0",
+          "status": null,
+          "top5": [
+            505,
+            833,
+            820,
+            836,
+            406
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 7,
+            "692": 1
+          },
+          "id": "named-multilingual-1",
+          "status": null,
+          "top5": [
+            692,
+            672,
+            836,
+            979,
+            578
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 2,
+            "559": 1
+          },
+          "id": "natural-1",
+          "status": null,
+          "top5": [
+            559,
+            335,
+            646,
+            558,
+            557
+          ]
+        },
+        {
+          "audited_positions": {
+            "585": 3,
+            "724": 1
+          },
+          "id": "natural-2",
+          "status": null,
+          "top5": [
+            724,
+            988,
+            585,
+            379,
+            539
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 78,
+            "973": 2
+          },
+          "id": "natural-3",
+          "status": null,
+          "top5": [
+            975,
+            973,
+            758,
+            756,
+            717
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 29,
+            "589": 4
+          },
+          "id": "natural-4",
+          "status": null,
+          "top5": [
+            428,
+            596,
+            385,
+            589,
+            426
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 1,
+            "969": 4
+          },
+          "id": "natural-5",
+          "status": null,
+          "top5": [
+            134,
+            175,
+            981,
+            969,
+            961
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 1,
+            "692": 16
+          },
+          "id": "natural-6",
+          "status": null,
+          "top5": [
+            505,
+            309,
+            836,
+            833,
+            406
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 5,
+            "702": 1
+          },
+          "id": "natural-7",
+          "status": null,
+          "top5": [
+            702,
+            674,
+            985,
+            188,
+            171
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 785,
+            "589": 4
+          },
+          "id": "natural-8",
+          "status": null,
+          "top5": [
+            735,
+            685,
+            515,
+            589,
+            777
+          ]
+        },
+        {
+          "audited_positions": {
+            "355": 3,
+            "585": 1
+          },
+          "id": "natural-9",
+          "status": null,
+          "top5": [
+            585,
+            255,
+            355,
+            785,
+            536
+          ]
+        }
+      ]
+    },
+    "identity": {
+      "counts": {
+        "broad_exact_ordinary": 5,
+        "broad_total": 5,
+        "identity_pair_correct": 13,
+        "identity_pair_total": 14,
+        "known_contradictions_top5": 1,
+        "pair_contradicted_correct": 3,
+        "pair_contradicted_total": 5,
+        "pair_unknown_correct": 13,
+        "pair_unknown_total": 13,
+        "queries_with_audited_supported": 18,
+        "supported_cards_top5": 11,
+        "supported_hit5": 11,
+        "unknown_cards_top5": 113
+      },
+      "rows": [
+        {
+          "audited_positions": {
+            "585": 3,
+            "724": 6
+          },
+          "id": "title-trap-0",
+          "status": null,
+          "top5": [
+            538,
+            539,
+            585,
+            736,
+            750
+          ]
+        },
+        {
+          "audited_positions": {
+            "585": 309,
+            "724": 274
+          },
+          "id": "title-trap-1",
+          "status": "restriction_guidance",
+          "top5": [
+            620,
+            532,
+            355,
+            338,
+            412
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 43,
+            "559": 28
+          },
+          "id": "pasta-or-protein-0",
+          "status": null,
+          "top5": [
+            758,
+            528,
+            756,
+            717,
+            529
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 504,
+            "559": 454
+          },
+          "id": "pasta-or-protein-1",
+          "status": "restriction_guidance",
+          "top5": [
+            620,
+            532,
+            355,
+            338,
+            412
+          ]
+        },
+        {
+          "audited_positions": {
+            "539": 1,
+            "753": 14
+          },
+          "id": "component-or-dish-0",
+          "status": null,
+          "top5": [
+            539,
+            528,
+            275,
+            263,
+            612
+          ]
+        },
+        {
+          "audited_positions": {
+            "539": 537,
+            "753": 10
+          },
+          "id": "component-or-dish-1",
+          "status": null,
+          "top5": [
+            754,
+            722,
+            780,
+            607,
+            695
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 56,
+            "702": 1
+          },
+          "id": "rice-analogue-0",
+          "status": null,
+          "top5": [
+            702,
+            274,
+            985,
+            712,
+            674
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 4,
+            "702": 99
+          },
+          "id": "rice-analogue-1",
+          "status": null,
+          "top5": [
+            181,
+            150,
+            152,
+            171,
+            780
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 829,
+            "973": 230
+          },
+          "id": "intermediate-or-final-0",
+          "status": null,
+          "top5": [
+            704,
+            710,
+            802,
+            633,
+            747
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 117,
+            "973": 1
+          },
+          "id": "intermediate-or-final-1",
+          "status": null,
+          "top5": [
+            973,
+            758,
+            717,
+            181,
+            756
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 16,
+            "589": 31
+          },
+          "id": "coating-or-dip-0",
+          "status": null,
+          "top5": [
+            289,
+            638,
+            305,
+            639,
+            637
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 93,
+            "589": 3
+          },
+          "id": "coating-or-dip-1",
+          "status": null,
+          "top5": [
+            340,
+            602,
+            589,
+            747,
+            125
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 22,
+            "969": 16
+          },
+          "id": "action-patient-0",
+          "status": null,
+          "top5": [
+            753,
+            713,
+            375,
+            478,
+            783
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 30,
+            "969": 24
+          },
+          "id": "action-patient-1",
+          "status": null,
+          "top5": [
+            753,
+            370,
+            371,
+            713,
+            720
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 1,
+            "692": 5
+          },
+          "id": "named-multilingual-0",
+          "status": null,
+          "top5": [
+            505,
+            839,
+            836,
+            812,
+            692
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 13,
+            "692": 2
+          },
+          "id": "named-multilingual-1",
+          "status": null,
+          "top5": [
+            579,
+            692,
+            979,
+            836,
+            943
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 49,
+            "559": 1
+          },
+          "id": "natural-1",
+          "status": null,
+          "top5": [
+            559,
+            528,
+            726,
+            600,
+            539
+          ]
+        },
+        {
+          "audited_positions": {
+            "585": 2,
+            "724": 4
+          },
+          "id": "natural-2",
+          "status": null,
+          "top5": [
+            539,
+            585,
+            736,
+            724,
+            177
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 7,
+            "973": 4
+          },
+          "id": "natural-3",
+          "status": null,
+          "top5": [
+            758,
+            717,
+            756,
+            973,
+            975
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 24,
+            "589": 39
+          },
+          "id": "natural-4",
+          "status": null,
+          "top5": [
+            426,
+            785,
+            566,
+            716,
+            717
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 26,
+            "969": 17
+          },
+          "id": "natural-5",
+          "status": null,
+          "top5": [
+            753,
+            371,
+            713,
+            375,
+            478
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 1,
+            "692": 4
+          },
+          "id": "natural-6",
+          "status": null,
+          "top5": [
+            505,
+            897,
+            884,
+            692,
+            833
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 1,
+            "702": 13
+          },
+          "id": "natural-7",
+          "status": null,
+          "top5": [
+            171,
+            274,
+            689,
+            181,
+            777
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 785,
+            "589": 67
+          },
+          "id": "natural-8",
+          "status": null,
+          "top5": [
+            624,
+            735,
+            981,
+            929,
+            973
+          ]
+        },
+        {
+          "audited_positions": {
+            "355": 5,
+            "585": 1
+          },
+          "id": "natural-9",
+          "status": null,
+          "top5": [
+            585,
+            537,
+            255,
+            724,
+            355
+          ]
+        }
+      ]
+    },
+    "ordinary": {
+      "counts": {
+        "broad_exact_ordinary": 5,
+        "broad_total": 5,
+        "identity_pair_correct": 12,
+        "identity_pair_total": 14,
+        "known_contradictions_top5": 4,
+        "pair_contradicted_correct": 2,
+        "pair_contradicted_total": 5,
+        "pair_unknown_correct": 13,
+        "pair_unknown_total": 13,
+        "queries_with_audited_supported": 18,
+        "supported_cards_top5": 12,
+        "supported_hit5": 12,
+        "unknown_cards_top5": 109
+      },
+      "rows": [
+        {
+          "audited_positions": {
+            "585": 3,
+            "724": 9
+          },
+          "id": "title-trap-0",
+          "status": null,
+          "top5": [
+            538,
+            222,
+            585,
+            586,
+            516
+          ]
+        },
+        {
+          "audited_positions": {
+            "585": 309,
+            "724": 274
+          },
+          "id": "title-trap-1",
+          "status": "restriction_guidance",
+          "top5": [
+            620,
+            532,
+            355,
+            338,
+            412
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 25,
+            "559": 1
+          },
+          "id": "pasta-or-protein-0",
+          "status": null,
+          "top5": [
+            559,
+            726,
+            758,
+            405,
+            600
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 504,
+            "559": 454
+          },
+          "id": "pasta-or-protein-1",
+          "status": "restriction_guidance",
+          "top5": [
+            620,
+            532,
+            355,
+            338,
+            412
+          ]
+        },
+        {
+          "audited_positions": {
+            "539": 1,
+            "753": 5
+          },
+          "id": "component-or-dish-0",
+          "status": null,
+          "top5": [
+            539,
+            528,
+            275,
+            263,
+            753
+          ]
+        },
+        {
+          "audited_positions": {
+            "539": 537,
+            "753": 10
+          },
+          "id": "component-or-dish-1",
+          "status": null,
+          "top5": [
+            754,
+            722,
+            780,
+            607,
+            695
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 51,
+            "702": 1
+          },
+          "id": "rice-analogue-0",
+          "status": null,
+          "top5": [
+            702,
+            685,
+            985,
+            674,
+            712
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 4,
+            "702": 99
+          },
+          "id": "rice-analogue-1",
+          "status": null,
+          "top5": [
+            181,
+            150,
+            152,
+            171,
+            780
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 829,
+            "973": 230
+          },
+          "id": "intermediate-or-final-0",
+          "status": null,
+          "top5": [
+            704,
+            710,
+            802,
+            633,
+            747
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 117,
+            "973": 8
+          },
+          "id": "intermediate-or-final-1",
+          "status": null,
+          "top5": [
+            782,
+            756,
+            758,
+            717,
+            614
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 1,
+            "589": 11
+          },
+          "id": "coating-or-dip-0",
+          "status": null,
+          "top5": [
+            424,
+            638,
+            289,
+            786,
+            750
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 93,
+            "589": 3
+          },
+          "id": "coating-or-dip-1",
+          "status": null,
+          "top5": [
+            340,
+            602,
+            589,
+            747,
+            125
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 7,
+            "969": 1
+          },
+          "id": "action-patient-0",
+          "status": null,
+          "top5": [
+            969,
+            981,
+            924,
+            945,
+            170
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 3,
+            "969": 2
+          },
+          "id": "action-patient-1",
+          "status": null,
+          "top5": [
+            981,
+            969,
+            134,
+            924,
+            166
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 1,
+            "692": 18
+          },
+          "id": "named-multilingual-0",
+          "status": null,
+          "top5": [
+            505,
+            820,
+            406,
+            839,
+            847
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 17,
+            "692": 1
+          },
+          "id": "named-multilingual-1",
+          "status": null,
+          "top5": [
+            692,
+            979,
+            672,
+            578,
+            839
+          ]
+        },
+        {
+          "audited_positions": {
+            "335": 2,
+            "559": 1
+          },
+          "id": "natural-1",
+          "status": null,
+          "top5": [
+            559,
+            335,
+            646,
+            881,
+            557
+          ]
+        },
+        {
+          "audited_positions": {
+            "585": 12,
+            "724": 1
+          },
+          "id": "natural-2",
+          "status": null,
+          "top5": [
+            724,
+            379,
+            539,
+            666,
+            988
+          ]
+        },
+        {
+          "audited_positions": {
+            "299": 50,
+            "973": 14
+          },
+          "id": "natural-3",
+          "status": null,
+          "top5": [
+            632,
+            756,
+            717,
+            975,
+            782
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 22,
+            "589": 11
+          },
+          "id": "natural-4",
+          "status": null,
+          "top5": [
+            643,
+            428,
+            802,
+            596,
+            449
+          ]
+        },
+        {
+          "audited_positions": {
+            "134": 4,
+            "969": 2
+          },
+          "id": "natural-5",
+          "status": null,
+          "top5": [
+            981,
+            969,
+            924,
+            134,
+            961
+          ]
+        },
+        {
+          "audited_positions": {
+            "505": 2,
+            "692": 76
+          },
+          "id": "natural-6",
+          "status": null,
+          "top5": [
+            309,
+            505,
+            845,
+            672,
+            821
+          ]
+        },
+        {
+          "audited_positions": {
+            "171": 1,
+            "702": 4
+          },
+          "id": "natural-7",
+          "status": null,
+          "top5": [
+            171,
+            152,
+            814,
+            702,
+            274
+          ]
+        },
+        {
+          "audited_positions": {
+            "424": 785,
+            "589": 67
+          },
+          "id": "natural-8",
+          "status": null,
+          "top5": [
+            624,
+            735,
+            981,
+            929,
+            973
+          ]
+        },
+        {
+          "audited_positions": {
+            "355": 5,
+            "585": 1
+          },
+          "id": "natural-9",
+          "status": null,
+          "top5": [
+            585,
+            537,
+            255,
+            724,
+            355
+          ]
+        }
+      ]
+    }
+  },
+  "controlled_fallbacks": {
+    "applied": 23,
+    "serving_guard": 2
+  },
+  "gates": {
+    "conditions": {
+      "complete_hits_at_least_24": false,
+      "first_at_least_34": false,
+      "useful_hits_at_least_37": false
+    },
+    "fields": {
+      "complete_hits_at_least_24": false,
+      "first_at_least_34": false,
+      "useful_hits_at_least_37": false
+    },
+    "identity": {
+      "complete_hits_at_least_24": false,
+      "first_at_least_34": false,
+      "useful_hits_at_least_37": false
+    }
+  },
+  "opportunity": {
+    "complete_dense50": 24,
+    "complete_observed_anywhere": 24,
+    "complete_stage_pool": 24,
+    "useful_dense50": 38,
+    "useful_observed_anywhere": 38,
+    "useful_stage_pool": 38
+  }
+}

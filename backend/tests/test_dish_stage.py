@@ -48,3 +48,9 @@ def test_guard_ambiguity_and_no_identity_abstain_without_inventing_food():
     assert abstains({**plan, "identity": "crunchy"}, "restriction_guidance")
     with pytest.raises(ValueError):
         validate_plan("Something crunchy", {**plan, "identity": "chicken"})
+
+
+def test_frozen_artifacts_reproduce_without_inference():
+    from research.dish_stage.verify import verify
+
+    verify()
