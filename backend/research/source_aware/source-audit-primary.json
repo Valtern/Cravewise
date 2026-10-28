@@ -1,0 +1,65 @@
+{
+  "kind": "Primary AI source audit, written before reading the supporting audit; not human validation",
+  "rows": [
+    {
+      "case_id": "test-973-0/973",
+      "grade": "COMPLETE",
+      "reason": "Pork belly, celery, steamed wheat noodles and final re-steaming are explicit."
+    },
+    {
+      "case_id": "test-973-0/553",
+      "grade": "PARTIAL",
+      "reason": "Ham and baked pasta; no celery, pork belly or steamed noodles."
+    },
+    {
+      "case_id": "test-559-0/559",
+      "grade": "COMPLETE",
+      "reason": "Shrimp and garlic powder are sauteed; fettuccine is an explicit pasta option; sauce tops noodles."
+    },
+    {
+      "case_id": "test-559-0/335",
+      "grade": "PARTIAL",
+      "reason": "Shrimp sauteed with fresh garlic; neither garlic powder nor fettuccine is supported."
+    },
+    {
+      "case_id": "test-956-0/656",
+      "grade": "PARTIAL",
+      "reason": "Tenderloin is grilled/broiled, not ground pork steamed with soy sauce."
+    },
+    {
+      "case_id": "test-956-0/477",
+      "grade": "PARTIAL",
+      "reason": "Sliced tenderloin is fried and glazed; ground pork, steaming and light soy sauce are absent."
+    },
+    {
+      "case_id": "test-543-0/799",
+      "grade": "PARTIAL",
+      "reason": "Cubed red potatoes simmer in chicken-base liquid; sliced waxy potatoes and rich chicken stock are not explicit."
+    },
+    {
+      "case_id": "test-543-0/400",
+      "grade": "PARTIAL",
+      "reason": "Potatoes are sliced and shallow-fried; simmering in chicken stock is contradicted."
+    },
+    {
+      "case_id": "test-953-0/953",
+      "grade": "COMPLETE",
+      "reason": "Brisket braises with star anise, then white radish until soft."
+    },
+    {
+      "case_id": "test-953-0/548",
+      "grade": "PARTIAL",
+      "reason": "Chuck roast in tomato sauce; no brisket, radish or star anise."
+    },
+    {
+      "case_id": "test-480-0/480",
+      "grade": "COMPLETE",
+      "reason": "Lentils, diced ham and water slow-cook together."
+    },
+    {
+      "case_id": "test-480-0/582",
+      "grade": "PARTIAL",
+      "reason": "Lentil soup exists but no ham; does not satisfy the full request."
+    }
+  ]
+}

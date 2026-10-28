@@ -93,11 +93,18 @@ foreach ($notes in @("# 0.2.1`n- Change", '# 0.2.2', "# 0.2.2`n- ", "# 0.2.2`nUn
     Test-ReleaseCase 'invalid release notes' { Get-AndroidReleaseNotes $notes '0.2.2' } -Reject
 }
 $health = @{status = 'ok'}
-$schema = @{paths = @{'/api/v1/auth/preferences' = @{get = @{responses = @{}}; put = @{responses = @{}}}}}
+$schema = @{
+    paths = @{'/api/v1/auth/preferences' = @{get = @{responses = @{}}; put = @{responses = @{}}}}
+    components = @{schemas = @{
+        MealSearchConstraints = @{properties = @{search_mode = @{default = 'ordinary'; enum = @('ordinary', 'experimental')}}}
+        RecommendationResponse = @{properties = @{applied_search_mode = @{enum = @('ordinary', 'experimental')}}}
+    }}
+}
 Test-ReleaseCase 'live preference contract' { Assert-AndroidReleaseBackend $health $schema }
 Test-ReleaseCase 'unhealthy backend' { Assert-AndroidReleaseBackend @{status = 'error'} $schema } -Reject
 Test-ReleaseCase 'old backend' { Assert-AndroidReleaseBackend $health @{paths = @{}} } -Reject
 Test-ReleaseCase 'missing preference PUT' { Assert-AndroidReleaseBackend $health @{paths = @{'/api/v1/auth/preferences' = @{get = @{responses = @{}}}}} } -Reject
+Test-ReleaseCase 'missing source-aware contract' { Assert-AndroidReleaseBackend $health @{paths = $schema.paths} } -Reject
 $badging = "package: name='com.cravewise.cravewise' versionCode='4' versionName='0.2.2'"
 $signature = "Signer #1 certificate SHA-256 digest: $CraveWiseCertificate"
 Test-ReleaseCase 'permanent APK' { Assert-AndroidReleaseApk $badging $signature '0.2.2' 4 }

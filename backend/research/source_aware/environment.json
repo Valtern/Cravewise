@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-10-28T10:31:10.699889+00:00",
+  "gpu_sessions_started": 0,
+  "local_docker": "engine unavailable; no container fit claimed",
+  "machine": "AMD64",
+  "packages": {
+    "numpy": "2.4.6",
+    "onnxruntime": "1.23.2",
+    "pydantic": "2.13.5",
+    "tokenizers": "0.22.2"
+  },
+  "python": "3.11.2",
+  "railway_observed_limits": {
+    "memory_mb": 1023.997,
+    "vcpu": 2
+  },
+  "system": "Windows",
+  "training": false
+}

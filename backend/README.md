@@ -6,6 +6,12 @@ before enabling them. The application extends the benchmark-frozen retrieval
 configuration in `app/core/settings.py`; semantic settings and frozen hashes remain
 unchanged. New passwords require 8–128 characters.
 
+Opt-in CPU source-aware search accepts `search_mode: "experimental"`; omission
+keeps Ordinary MiniLM. See [the runtime contract](../docs/source-aware-search.md)
+for build-time model provisioning, applied-mode metadata, safe fallback and
+operator controls, and [the results](../docs/research/source-aware-search-results.md)
+for the exploratory comparison. No new database migration is needed.
+
 The current experimental milestone adds optional semantic craving ranking after
 Phase 1 eligibility, using a local pretrained CPU encoder and offline recipe
 vectors. See [the runtime contract](../docs/semantic-cravings.md),

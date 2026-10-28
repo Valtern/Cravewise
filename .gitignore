@@ -51,6 +51,7 @@ app.*.map.json
 backend/.venv/
 backend/.semantic-model/
 backend/.semantic-reranker/
+backend/.source-aware-model/
 backend/.semantic-query-planner/
 backend/.ingredient-cache/
 backend/.retail-research/

@@ -1,0 +1,508 @@
+{
+  "active": {
+    "applied": "experimental",
+    "fallback": null,
+    "ids": [
+      428,
+      589,
+      596,
+      361,
+      426
+    ],
+    "names": [
+      "Chicken Satay with Peanut Sauce",
+      "crunchy chicken fingers with tangy dipping sauce",
+      "sweet-and-sour chicken",
+      "Rosemary Balsamic Chicken Wings",
+      "Chicken Paprikash"
+    ],
+    "query": "crispy chicken with a creamy dipping sauce",
+    "revision": "0c06396d8c88e49ff7715c66175547c525d2a6d4603c8d808b7c4b7dfaeeed69",
+    "seconds": 3.984999999869615,
+    "status": "applied",
+    "total": 884
+  },
+  "busy": {
+    "applied": "ordinary",
+    "fallback": "busy",
+    "ids": [
+      753,
+      608,
+      478,
+      758,
+      782
+    ],
+    "names": [
+      "Tomato Soup",
+      "zesty tomato soup",
+      "Gypsy Soup",
+      "Oodles of Noodles",
+      "Easy Chicken and Egg Noodle Soup"
+    ],
+    "query": "spicy tomato soup with soft noodles",
+    "revision": "d9ef4c85b8fd2b3152a1a72caed0596c9d1853ba62949b74f270dfcce9ab9efc",
+    "seconds": 1.1869999999180436,
+    "status": "fallback",
+    "total": 884
+  },
+  "cached": {
+    "applied": "experimental",
+    "fallback": null,
+    "ids": [
+      428,
+      596,
+      802,
+      401,
+      426
+    ],
+    "names": [
+      "Chicken Satay with Peanut Sauce",
+      "sweet-and-sour chicken",
+      "Barbecue Chicken or Turkey Salad",
+      "Chicken and Celery Stir-Fry",
+      "Chicken Paprikash"
+    ],
+    "query": "crispy chicken with creamy sauce",
+    "revision": "7a4c82f71bfdb1048c4903f593ec53bd3f7c705a73841fc88ad9c4027c2fc830",
+    "seconds": 1.577999999979511,
+    "status": "applied",
+    "total": 884
+  },
+  "cold": {
+    "applied": "ordinary",
+    "fallback": "loading",
+    "ids": [
+      428,
+      643,
+      596,
+      802,
+      401
+    ],
+    "names": [
+      "Chicken Satay with Peanut Sauce",
+      "20-minute chicken creole",
+      "sweet-and-sour chicken",
+      "Barbecue Chicken or Turkey Salad",
+      "Chicken and Celery Stir-Fry"
+    ],
+    "query": "crispy chicken with creamy sauce",
+    "revision": "e701d7bb459df72283f133632289b86f7ee49dd7eac19a29569813c32722c52b",
+    "seconds": 1.1400000001303852,
+    "status": "fallback",
+    "total": 884
+  },
+  "kind": "Windows CPU smoke checks, not relevance judgments",
+  "memory": {
+    "peak_rss_bytes": 457310208,
+    "rss_bytes": 407359488
+  },
+  "parallel_ordinary": {
+    "applied": "ordinary",
+    "fallback": null,
+    "ids": [
+      428,
+      643,
+      596,
+      802,
+      401
+    ],
+    "names": [
+      "Chicken Satay with Peanut Sauce",
+      "20-minute chicken creole",
+      "sweet-and-sour chicken",
+      "Barbecue Chicken or Turkey Salad",
+      "Chicken and Celery Stir-Fry"
+    ],
+    "query": "crispy chicken with creamy sauce",
+    "revision": "e701d7bb459df72283f133632289b86f7ee49dd7eac19a29569813c32722c52b",
+    "seconds": 1.2340000001713634,
+    "status": "not_requested",
+    "total": 884
+  },
+  "rows": [
+    {
+      "experimental": {
+        "applied": "experimental",
+        "fallback": null,
+        "ids": [
+          428,
+          596,
+          802,
+          401,
+          426
+        ],
+        "names": [
+          "Chicken Satay with Peanut Sauce",
+          "sweet-and-sour chicken",
+          "Barbecue Chicken or Turkey Salad",
+          "Chicken and Celery Stir-Fry",
+          "Chicken Paprikash"
+        ],
+        "query": "crispy chicken with creamy sauce",
+        "revision": "7a4c82f71bfdb1048c4903f593ec53bd3f7c705a73841fc88ad9c4027c2fc830",
+        "seconds": 4.125,
+        "status": "applied",
+        "total": 884
+      },
+      "ordinary": {
+        "applied": "ordinary",
+        "fallback": null,
+        "ids": [
+          428,
+          643,
+          596,
+          802,
+          401
+        ],
+        "names": [
+          "Chicken Satay with Peanut Sauce",
+          "20-minute chicken creole",
+          "sweet-and-sour chicken",
+          "Barbecue Chicken or Turkey Salad",
+          "Chicken and Celery Stir-Fry"
+        ],
+        "query": "crispy chicken with creamy sauce",
+        "revision": "e701d7bb459df72283f133632289b86f7ee49dd7eac19a29569813c32722c52b",
+        "seconds": 1.297000000020489,
+        "status": "not_requested",
+        "total": 884
+      }
+    },
+    {
+      "experimental": {
+        "applied": "experimental",
+        "fallback": null,
+        "ids": [
+          255,
+          355,
+          537,
+          785,
+          724
+        ],
+        "names": [
+          "Caramelized Pineapple",
+          "Pineapple Juice",
+          "Pininyahang Manok",
+          "Pineapple Chicken",
+          "Pizza Green Beans"
+        ],
+        "query": "pineapple pizza but make it less cheesy",
+        "revision": "aab51ba523acc2ea8904ba596a895e027ede45a00b10365406b42d210f4311dc",
+        "seconds": 1.5619999999180436,
+        "status": "applied",
+        "total": 884
+      },
+      "ordinary": {
+        "applied": "ordinary",
+        "fallback": null,
+        "ids": [
+          255,
+          355,
+          537,
+          785,
+          724
+        ],
+        "names": [
+          "Caramelized Pineapple",
+          "Pineapple Juice",
+          "Pininyahang Manok",
+          "Pineapple Chicken",
+          "Pizza Green Beans"
+        ],
+        "query": "pineapple pizza but make it less cheesy",
+        "revision": "b535bb208279060c08b1d7536dfe50a343c9f98fee065685c56b9386bf68c08b",
+        "seconds": 0.5940000000409782,
+        "status": "not_requested",
+        "total": 884
+      }
+    },
+    {
+      "experimental": {
+        "applied": "experimental",
+        "fallback": null,
+        "ids": [
+          608,
+          753,
+          182,
+          548,
+          158
+        ],
+        "names": [
+          "zesty tomato soup",
+          "Tomato Soup",
+          "Tomato Salad",
+          "Red Sauce (Ragu all'Italiana)",
+          "Akarange (Rwandan Tomato Sauce)"
+        ],
+        "query": "spicy tomato soup but not too sour",
+        "revision": "ea7df1410bbf6cbeef45adce46f6abd819fd801c35c77302dcbff6463d03b968",
+        "seconds": 4.563000000081956,
+        "status": "applied",
+        "total": 884
+      },
+      "ordinary": {
+        "applied": "ordinary",
+        "fallback": null,
+        "ids": [
+          608,
+          753,
+          182,
+          548,
+          158
+        ],
+        "names": [
+          "zesty tomato soup",
+          "Tomato Soup",
+          "Tomato Salad",
+          "Red Sauce (Ragu all'Italiana)",
+          "Akarange (Rwandan Tomato Sauce)"
+        ],
+        "query": "spicy tomato soup but not too sour",
+        "revision": "2a695d84f42d2af63614e8ba1fb72305724f5deaa55b906391c862433b835787",
+        "seconds": 1.202999999979511,
+        "status": "not_requested",
+        "total": 884
+      }
+    },
+    {
+      "experimental": {
+        "applied": "experimental",
+        "fallback": null,
+        "ids": [
+          505,
+          833,
+          836,
+          847,
+          812
+        ],
+        "names": [
+          "Mapo Tofu (麻婆豆腐)",
+          "Tofu Dengaku",
+          "Tofumeshi (Tofu and Rice)",
+          "Imotaki",
+          "Shimi-dofu no Tamago-toji (simmered Freeze-dried Tofu with Eggs)"
+        ],
+        "query": "mapo tofu",
+        "revision": "71ef62a57a96feb1c33f0c8aefe981b5b8637b110a4a3171af6a9046501a12a5",
+        "seconds": 4.437999999849126,
+        "status": "applied",
+        "total": 884
+      },
+      "ordinary": {
+        "applied": "ordinary",
+        "fallback": null,
+        "ids": [
+          505,
+          812,
+          847,
+          833,
+          406
+        ],
+        "names": [
+          "Mapo Tofu (麻婆豆腐)",
+          "Shimi-dofu no Tamago-toji (simmered Freeze-dried Tofu with Eggs)",
+          "Imotaki",
+          "Tofu Dengaku",
+          "Broccoli with Asian Tofu"
+        ],
+        "query": "mapo tofu",
+        "revision": "d643df2819e621cd0af354f2b2763792f9434465012e6a3f60b0f9cf760cb4c4",
+        "seconds": 1.1400000001303852,
+        "status": "not_requested",
+        "total": 884
+      }
+    },
+    {
+      "experimental": {
+        "applied": "experimental",
+        "fallback": null,
+        "ids": [
+          356,
+          477,
+          633,
+          515,
+          952
+        ],
+        "names": [
+          "Plain Lassi",
+          "Guobaorou (sweet-and-sour pork)",
+          "quick beef casserole",
+          "Newfoundland Cod Chowder",
+          "Stir-Fried Yellow Beef"
+        ],
+        "query": "crispy sweet and tangy meat",
+        "revision": "a0b28b19c8ad8e08719431a50ea805e54d8581b562eef9bd9ba0263d2174c963",
+        "seconds": 4.765000000130385,
+        "status": "applied",
+        "total": 884
+      },
+      "ordinary": {
+        "applied": "ordinary",
+        "fallback": null,
+        "ids": [
+          356,
+          625,
+          477,
+          633,
+          515
+        ],
+        "names": [
+          "Plain Lassi",
+          "cocoa-spiced beef tenderloin with pineapple salsa",
+          "Guobaorou (sweet-and-sour pork)",
+          "quick beef casserole",
+          "Newfoundland Cod Chowder"
+        ],
+        "query": "crispy sweet and tangy meat",
+        "revision": "5c5612e81e61264e597b113652390240b0b07d7625ed6cbfa0d2cbeb31f774cc",
+        "seconds": 1.25,
+        "status": "not_requested",
+        "total": 884
+      }
+    },
+    {
+      "experimental": {
+        "applied": "experimental",
+        "fallback": null,
+        "ids": [
+          597,
+          632,
+          756,
+          717,
+          782
+        ],
+        "names": [
+          "buttons and bows pasta",
+          "japanese-style beef and noodle soup",
+          "Noodles With Peanut Butter Sauce",
+          "Chicken or Turkey Noodles",
+          "Easy Chicken and Egg Noodle Soup"
+        ],
+        "query": "cold noodles with hot broth served separately",
+        "revision": "496101cd1fcf8c27011e15b158ab6d4355c2493eb6b73ca64c12915c21b8a2d6",
+        "seconds": 4.922000000020489,
+        "status": "applied",
+        "total": 884
+      },
+      "ordinary": {
+        "applied": "ordinary",
+        "fallback": null,
+        "ids": [
+          717,
+          782,
+          756,
+          758,
+          597
+        ],
+        "names": [
+          "Chicken or Turkey Noodles",
+          "Easy Chicken and Egg Noodle Soup",
+          "Noodles With Peanut Butter Sauce",
+          "Oodles of Noodles",
+          "buttons and bows pasta"
+        ],
+        "query": "cold noodles with hot broth served separately",
+        "revision": "a73f169cd2d22329c8f626a53c4465a08cafc933e029be25e15117ca37472f41",
+        "seconds": 1.1409999998286366,
+        "status": "not_requested",
+        "total": 884
+      }
+    },
+    {
+      "experimental": {
+        "applied": "experimental",
+        "fallback": null,
+        "ids": [
+          639,
+          375,
+          449,
+          387,
+          637
+        ],
+        "names": [
+          "chicken picadillo",
+          "Vegetable Soup with Chicken",
+          "Easy Chicken and Rice Casserole",
+          "Chicken Stir-Fry with Rice",
+          "chicken and mushroom fricassee"
+        ],
+        "query": "chicken with crispy vegetables",
+        "revision": "9023a457a3b1f52f21dcaee6dc77a9db19fdc3e3dd039fe6e62c202bd3fe1c92",
+        "seconds": 4.813000000081956,
+        "status": "applied",
+        "total": 884
+      },
+      "ordinary": {
+        "applied": "ordinary",
+        "fallback": null,
+        "ids": [
+          639,
+          637,
+          375,
+          449,
+          596
+        ],
+        "names": [
+          "chicken picadillo",
+          "chicken and mushroom fricassee",
+          "Vegetable Soup with Chicken",
+          "Easy Chicken and Rice Casserole",
+          "sweet-and-sour chicken"
+        ],
+        "query": "chicken with crispy vegetables",
+        "revision": "ee43fb34c37164fc75afa0dd528634dd780850171815e9dd0bbdb9c5dfbad311",
+        "seconds": 1.202999999979511,
+        "status": "not_requested",
+        "total": 884
+      }
+    },
+    {
+      "experimental": {
+        "applied": "ordinary",
+        "fallback": null,
+        "ids": [
+          620,
+          532,
+          355,
+          338,
+          412
+        ],
+        "names": [
+          "grapesicles",
+          "Peanut Butter",
+          "Pineapple Juice",
+          "Algerian Mint Tea",
+          "Banana and oatmeal cookies"
+        ],
+        "query": "no peanuts",
+        "revision": "16c78ca21c81b5e38f94c15d983a60f51f1cfafb7565f9275df0ceeb05881ea3",
+        "seconds": 1.078999999910593,
+        "status": "not_applicable",
+        "total": 884
+      },
+      "ordinary": {
+        "applied": "ordinary",
+        "fallback": null,
+        "ids": [
+          620,
+          532,
+          355,
+          338,
+          412
+        ],
+        "names": [
+          "grapesicles",
+          "Peanut Butter",
+          "Pineapple Juice",
+          "Algerian Mint Tea",
+          "Banana and oatmeal cookies"
+        ],
+        "query": "no peanuts",
+        "revision": "16c78ca21c81b5e38f94c15d983a60f51f1cfafb7565f9275df0ceeb05881ea3",
+        "seconds": 1.046000000089407,
+        "status": "not_requested",
+        "total": 884
+      }
+    }
+  ]
+}

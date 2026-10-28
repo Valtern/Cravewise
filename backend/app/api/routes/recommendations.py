@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_session
 from app.schemas.constraints import MealSearchConstraints
 from app.schemas.recommendations import RecommendationResponse
-from app.services.recommendations import recommend_meals
+from app.services.search import recommend_meals
 
 router = APIRouter(prefix="/recommendations", tags=["recommendations"])
 

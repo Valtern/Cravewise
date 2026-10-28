@@ -1,0 +1,97 @@
+{
+  "files": {
+    "README.md": {
+      "normalize_lf": true,
+      "sha256": "48536537e0ce686da0539dda1b9ff5e20377203ff593fa3899e409224ddf06cb"
+    },
+    "architecture-brief.txt": {
+      "normalize_lf": true,
+      "sha256": "0a69eb1f7c48b3162987103a8ff7f58040e4bcf8b9f2f4414cfd6f2500cd70ce"
+    },
+    "architecture-provenance.json": {
+      "normalize_lf": true,
+      "sha256": "2ff1cc819f0d57bdfb4376abfaf166dc8084e9ba40828a5233b366a37e364e81"
+    },
+    "architecture-response.txt": {
+      "normalize_lf": true,
+      "sha256": "c3b1c4bb95e7fc1bf8941741aeb75d419bc411bbe70c65754e10db55efc7eb26"
+    },
+    "environment.json": {
+      "normalize_lf": true,
+      "sha256": "e61af091b8838e0e671bad687c313b60f93925f0474b45b12810f9d16fa4ab73"
+    },
+    "evaluate.py": {
+      "normalize_lf": true,
+      "sha256": "38b295da0b4bfe1e66219a1253c96d3d053ae47168f92c772431c435810c45d9"
+    },
+    "fresh-probes-original.json": {
+      "normalize_lf": true,
+      "sha256": "9bf97bbb992ab1aec0568a663abc3e1e1e2acd415f49e0b83f4b4ae218e63187"
+    },
+    "fresh-probes.json": {
+      "normalize_lf": true,
+      "sha256": "77fa4ce61a4bebf5ec4357f29b80596a05e309ab627eb7a14f30a3a7c0c9c318"
+    },
+    "index-rebuild.json": {
+      "normalize_lf": true,
+      "sha256": "7349ce8aa09bbe6938f10b3c2854468252083d80859731d9e3ad966fc2006ab7"
+    },
+    "legacy-probes.json": {
+      "normalize_lf": true,
+      "sha256": "8bfafdacce82fe60d707629e3b26bb6666c9aeddf3b9011bd732cfa12a5ea01c"
+    },
+    "probe-results.json": {
+      "normalize_lf": true,
+      "sha256": "95f3df03fa1bfa0b96fcc0a8bacb12d1d0507a391d508773e69ebe69e54e5baa"
+    },
+    "probes.py": {
+      "normalize_lf": true,
+      "sha256": "f0ce8acec96da60a3788a57ddb4242241cb17f43fbea3bdbe8cf755a627037dd"
+    },
+    "ranking-context-fixed.json.gz": {
+      "normalize_lf": false,
+      "sha256": "ebcef73142b569db582488e2a820c46d74f970ebce1009645d672ddc0a3b5ccd"
+    },
+    "ranking-first.json.gz": {
+      "normalize_lf": false,
+      "sha256": "4789302a77b7ba6ccdfba596acdc8db56f5ac35531ec448510a56f15cfdc5549"
+    },
+    "ranking-head8.json.gz": {
+      "normalize_lf": false,
+      "sha256": "31274f06b23080738afad850cae5663dfa9f8fdcc6dbf2f637efc596648d58f8"
+    },
+    "runtime.json": {
+      "normalize_lf": true,
+      "sha256": "9b4407aea82d02acb22079a8a29d0e9241644af870016eb6b6c2b0f103769a70"
+    },
+    "runtime.py": {
+      "normalize_lf": true,
+      "sha256": "c68a2479c54f9be0fe4cb9355be2dc7c0ac4c68db61f8c8ff6176a94743106db"
+    },
+    "source-audit-brief.txt": {
+      "normalize_lf": true,
+      "sha256": "5e4d5d46d8dffe5318687a6819640bf111aeb0f23bac1580c1f10ce462e16d61"
+    },
+    "source-audit-packet.json": {
+      "normalize_lf": true,
+      "sha256": "ff63d2b600c9fc4edec843a5794933dba830bdb3460ab2ede24524aa1d1cf808"
+    },
+    "source-audit-primary.json": {
+      "normalize_lf": true,
+      "sha256": "ee8de17fef80c45a9a5388d388510050fc3b4dafe269bdceac3ea1fd9d0436b6"
+    },
+    "source-audit-provenance.json": {
+      "normalize_lf": true,
+      "sha256": "281a953f933548634bc34dfdc57bcb0a096d68335c12cc5538a19590221c2266"
+    },
+    "source-audit-response.txt": {
+      "normalize_lf": true,
+      "sha256": "c363b9576f178955dd78b1a7a393a1ba43c4464468eaee020a323186abc06f46"
+    },
+    "verify.py": {
+      "normalize_lf": true,
+      "sha256": "055b1b6f147aac36a472332e330691c0ed6c3b6c5bf2251041d30686a7c02d72"
+    }
+  },
+  "version": "source-aware-cpu-v1"
+}

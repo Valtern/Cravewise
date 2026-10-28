@@ -83,6 +83,14 @@ class RecipeDiscovery(BaseModel):
 
 
 class RecommendationResponse(BaseModel):
+    requested_search_mode: Literal["ordinary", "experimental"] = "ordinary"
+    applied_search_mode: Literal["ordinary", "experimental"] = "ordinary"
+    experimental_status: Literal["not_requested", "applied", "not_applicable", "fallback"] = (
+        "not_requested"
+    )
+    experimental_fallback_reason: (
+        Literal["disabled", "loading", "unavailable", "busy", "timeout"] | None
+    ) = None
     craving_status: Literal[
         "empty",
         "vague",

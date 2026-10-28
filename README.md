@@ -5,6 +5,13 @@ instructions are documented in [Account security](docs/account-security.md).
 
 CraveWise is a meal planning companion with a Flutter mobile and web frontend and a FastAPI backend with deterministic Phase 1 meal recommendations.
 
+Meals offers **Ordinary / Experimental** directly below the craving field.
+Ordinary remains the default. Experimental uses local CPU source passages and a
+small pretrained entailment model; it can fall back visibly to Ordinary.
+The [runtime contract](docs/source-aware-search.md) and
+[measured comparison](docs/research/source-aware-search-results.md) explain its
+mixed results and limitations. No general accuracy improvement is established.
+
 The [first formal Phase 1 evaluation](docs/research/phase1-results.md) compares 104
 frozen scenarios with an independent reference calculation. See the
 [protocol](docs/research/phase1-protocol.md) and

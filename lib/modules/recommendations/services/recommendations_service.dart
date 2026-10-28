@@ -19,27 +19,64 @@ class RecommendationsService {
     String recipeScope = 'meals',
     bool cookNow = false,
     String craving = '',
+    SearchMode searchMode = SearchMode.ordinary,
   }) async {
+    final payload = <String, dynamic>{
+      'budget': budget,
+      'recipe_scope': recipeScope,
+      'cook_now': cookNow,
+      'craving': craving,
+      'currency': 'TWD',
+      'available_ingredients': availableIngredients,
+      'excluded_ingredients': excludedIngredients,
+      'restrictions': restrictions,
+      'limit': limit,
+      'offset': offset,
+      // Omission preserves compatibility with an older backend during rollout.
+      if (searchMode == SearchMode.experimental) 'search_mode': searchMode.name,
+    };
     try {
-      final response = await _dio.post<dynamic>(
-        ApiConfig.recommendationsEndpoint,
-        data: {
-          'budget': budget,
-          'recipe_scope': recipeScope,
-          'cook_now': cookNow,
-          'craving': craving,
-          'currency': 'TWD',
-          'available_ingredients': availableIngredients,
-          'excluded_ingredients': excludedIngredients,
-          'restrictions': restrictions,
-          'limit': limit,
-          'offset': offset,
-        },
-      );
+      Response<dynamic> response;
+      var oldServerFallback = false;
+      try {
+        response = await _dio.post<dynamic>(
+          ApiConfig.recommendationsEndpoint,
+          data: payload,
+        );
+      } on DioException catch (e) {
+        final data = e.response?.data;
+        final errors = data is Map ? data['detail'] : null;
+        final unsupported =
+            searchMode == SearchMode.experimental &&
+            e.response?.statusCode == 422 &&
+            errors is List &&
+            errors.isNotEmpty &&
+            errors.every(
+              (item) =>
+                  item is Map &&
+                  item['type'] == 'extra_forbidden' &&
+                  item['loc'] is List &&
+                  (item['loc'] as List).join('.') == 'body.search_mode',
+            );
+        if (!unsupported) rethrow;
+        oldServerFallback = true;
+        response = await _dio.post<dynamic>(
+          ApiConfig.recommendationsEndpoint,
+          data: Map<String, dynamic>.of(payload)..remove('search_mode'),
+        );
+      }
 
       final data = response.data;
       if (data is Map<String, dynamic>) {
-        return RecommendationResponse.fromJson(data);
+        return RecommendationResponse.fromJson({
+          ...data,
+          if (oldServerFallback) ...{
+            'requested_search_mode': 'experimental',
+            'applied_search_mode': 'ordinary',
+            'experimental_status': 'fallback',
+            'experimental_fallback_reason': 'server_unsupported',
+          },
+        });
       }
       throw const ApiException.unknown(
         'Unexpected recommendation response format received.',
