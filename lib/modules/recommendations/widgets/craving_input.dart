@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/routing/app_routes.dart';
 import '../../../shared/widgets/app_panel.dart';
+import '../../../shared/theme/app_motion.dart';
+import '../../../shared/theme/app_theme.dart';
 import '../../constraints/providers/constraints_provider.dart';
+import '../models/recommendation_response.dart';
 import '../providers/recommendations_provider.dart';
 
 class CravingInput extends ConsumerStatefulWidget {
@@ -63,6 +66,59 @@ class _CravingInputState extends ConsumerState<CravingInput> {
             ),
             onSubmitted: busy ? null : (_) => _apply(),
           ),
+          const SizedBox(height: 4),
+          LayoutBuilder(
+            builder: (context, layout) {
+              final scaled = MediaQuery.textScalerOf(context).scale(14);
+              final vertical = layout.maxWidth < scaled * 12 + 64;
+              return SegmentedButton<SearchMode>(
+                key: const ValueKey('search_mode_selector'),
+                direction: vertical ? Axis.vertical : Axis.horizontal,
+                expandedInsets: vertical ? null : EdgeInsets.zero,
+                showSelectedIcon: false,
+                style: SegmentedButton.styleFrom(
+                  selectedBackgroundColor: AppPalette.gold,
+                  selectedForegroundColor: AppPalette.charcoal,
+                  foregroundColor: AppPalette.charcoal,
+                  backgroundColor: AppPalette.paper,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ).copyWith(animationDuration: AppMotion.duration(context, 160)),
+                segments: const [
+                  ButtonSegment(
+                    value: SearchMode.ordinary,
+                    label: Text('Ordinary'),
+                  ),
+                  ButtonSegment(
+                    value: SearchMode.experimental,
+                    label: Text('Experimental'),
+                  ),
+                ],
+                selected: {state.searchMode},
+                onSelectionChanged: (selected) {
+                  ref.read(constraintsProvider.notifier).setCraving(_text.text);
+                  ref
+                      .read(recommendationsProvider.notifier)
+                      .setSearchMode(selected.single);
+                  FocusScope.of(context).unfocus();
+                },
+              );
+            },
+          ),
+          AnimatedSize(
+            duration: AppMotion.duration(context, 160),
+            alignment: Alignment.topLeft,
+            child: state.searchMode == SearchMode.experimental
+                ? const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      'Experimental looks more closely at recipe ingredients and preparation. Results may still miss your craving.',
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
+          const SizedBox(height: 8),
           const Text(
             'Cravings guide the order. Your pantry, budget and selected restrictions still apply.',
           ),
@@ -70,7 +126,22 @@ class _CravingInputState extends ConsumerState<CravingInput> {
             spacing: 8,
             children: [
               FilledButton(
-                onPressed: busy ? null : _apply,
+                onPressed: busy
+                    ? null
+                    : () {
+                        ref
+                            .read(constraintsProvider.notifier)
+                            .setCraving(_text.text);
+                        FocusScope.of(context).unfocus();
+                        ref
+                            .read(recommendationsProvider.notifier)
+                            .fetchRecommendations(
+                              force:
+                                  state.searchMode == SearchMode.experimental &&
+                                  state.response?.experimentalStatus ==
+                                      'fallback',
+                            );
+                      },
                 child: const Text('Find my craving'),
               ),
               TextButton(

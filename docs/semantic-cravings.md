@@ -1,5 +1,10 @@
 # Semantic craving contract (0.7 milestone)
 
+Current Meals also offers the opt-in **CPU** Ordinary/Experimental selector.
+See [its runtime contract](source-aware-search.md) and
+[mixed diagnostic results](research/source-aware-search-results.md). The older
+optional CUDA research pipeline described below is separate from this selector.
+
 `POST /api/v1/recommendations` accepts optional `craving: string`, default empty.
 The raw bound is 300 characters, applied before whitespace normalization.
 Unsupported ASCII controls, non-strings and oversized input return 422. All

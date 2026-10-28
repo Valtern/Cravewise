@@ -26,6 +26,7 @@ class RecommendationsState {
     this.visiblePage = 1,
     this.generation = 0,
     this.isLoadingMore = false,
+    this.searchMode = SearchMode.ordinary,
   });
 
   final RecommendationStatus status;
@@ -39,6 +40,7 @@ class RecommendationsState {
   final int visiblePage;
   final int generation;
   final bool isLoadingMore;
+  final SearchMode searchMode;
   int get pageCount => ((response?.totalFeasible ?? 0) + 4) ~/ 5;
   List<MealRecommendation> get visibleMeals {
     final start = (visiblePage - 1) * 5 - pageOffset;
@@ -89,6 +91,7 @@ class RecommendationsState {
       visiblePage: visiblePage ?? this.visiblePage,
       generation: generation ?? this.generation,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      searchMode: searchMode,
     );
   }
 }
@@ -128,6 +131,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
   final _cache =
       <String, ({RecommendationResponse response, DateTime expires})>{};
   String? _responseKey;
+  int _requestId = 0;
   static const _limit = 100;
 
   String _requestKey() {
@@ -135,6 +139,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     return jsonEncode([
       constraints.budget, 'TWD', constraints.recipeScope, constraints.cookNow,
       constraints.craving,
+      state.searchMode.name,
       _ref.read(pantryProvider).toList()..sort(),
       const <String>[], // excluded_ingredients in this flow
       constraints.restrictions.toList()..sort(), _limit,
@@ -156,7 +161,8 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
       }
       final previous = state.response!;
       if (previous.totalFeasible != response.totalFeasible ||
-          previous.catalogRevision != response.catalogRevision) {
+          previous.catalogRevision != response.catalogRevision ||
+          previous.appliedSearchMode != response.appliedSearchMode) {
         state = state.copyWith(
           status: RecommendationStatus.error,
           isLoadingMore: false,
@@ -194,6 +200,20 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     _cooldownTimer?.cancel();
     _cache.clear();
     super.dispose();
+  }
+
+  Future<void> setSearchMode(SearchMode mode) async {
+    if (mode == state.searchMode) return;
+    ++_requestId; // Pending work from another mode must never replace this state.
+    _responseKey = null;
+    state = RecommendationsState(
+      searchMode: mode,
+      generation: state.generation + 1,
+      retryAfterSeconds: state.retryAfterSeconds,
+      rateLimitedUntil: state.rateLimitedUntil,
+      remainingCooldownSeconds: state.remainingCooldownSeconds,
+    );
+    await fetchRecommendations();
   }
 
   Future<void> fetchRecommendations({
@@ -249,6 +269,8 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
     );
 
     final service = _ref.read(recommendationsServiceProvider);
+    final requestId = ++_requestId;
+    final searchMode = state.searchMode;
 
     try {
       final response = await service.getRecommendations(
@@ -256,21 +278,28 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         recipeScope: constraints.recipeScope,
         cookNow: constraints.cookNow,
         craving: constraints.craving,
+        searchMode: searchMode,
         availableIngredients: pantrySnapshot.toList(growable: false),
         restrictions: constraints.restrictions.toList(),
         limit: _limit,
         offset: offset,
       );
 
-      if (!mounted) return;
+      if (!mounted || requestId != _requestId) return;
       if (force && offset == 0) {
         _cache.removeWhere((cachedKey, _) => cachedKey.startsWith('$key:'));
       }
       _cache.remove(cacheKey);
-      _cache[cacheKey] = (
-        response: response,
-        expires: _now().add(const Duration(minutes: 5)),
-      );
+      // A warming/failed experiment must be retryable immediately, rather than
+      // caching its Ordinary fallback for five minutes.
+      if (searchMode != SearchMode.experimental ||
+          response.experimentalStatus == 'applied' ||
+          response.experimentalStatus == 'not_applicable') {
+        _cache[cacheKey] = (
+          response: response,
+          expires: _now().add(const Duration(minutes: 5)),
+        );
+      }
       while (_cache.length > 8) {
         _cache.remove(_cache.keys.first);
       }
@@ -278,12 +307,13 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
       _show(response, key, offset, pageNavigation: pageNavigation, page: page);
     } on ApiRateLimitException catch (e) {
       if (!mounted) return;
+      final current = requestId == _requestId;
       final waitSec = e.retryAfterSeconds ?? 60;
       _cooldownTimer?.cancel();
       state = state.copyWith(
-        status: RecommendationStatus.error,
-        isLoadingMore: false,
-        errorMessage: e.message,
+        status: current ? RecommendationStatus.error : state.status,
+        isLoadingMore: current ? false : state.isLoadingMore,
+        errorMessage: current ? e.message : state.errorMessage,
         retryAfterSeconds: waitSec,
         rateLimitedUntil: DateTime.now().add(Duration(seconds: waitSec)),
         remainingCooldownSeconds: waitSec > 0 ? waitSec : 0,
@@ -306,14 +336,14 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         });
       }
     } on ApiException catch (e) {
-      if (!mounted) return;
+      if (!mounted || requestId != _requestId) return;
       state = state.copyWith(
         status: RecommendationStatus.error,
         isLoadingMore: false,
         errorMessage: e.message,
       );
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || requestId != _requestId) return;
       state = state.copyWith(
         status: RecommendationStatus.error,
         isLoadingMore: false,

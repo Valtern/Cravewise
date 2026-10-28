@@ -8,10 +8,15 @@ from functools import lru_cache
 
 from pydantic import Field, SecretStr
 
+from app.core.config import BACKEND_DIR
 from app.core.config import Settings as RetrievalSettings
 
 
 class Settings(RetrievalSettings):
+    # Optional capability; Ordinary remains the omitted request's default.
+    experimental_search_enabled: bool = True
+    experimental_search_model_dir: str = str(BACKEND_DIR / ".source-aware-model")
+    experimental_search_budget_seconds: float = Field(default=4.5, gt=0, le=5)
     # Explicit operator rollout after migration 0008 and incremental grants.
     auth_security_enabled: bool = False
     email_delivery_enabled: bool = False

@@ -1,0 +1,120 @@
+[
+  {
+    "case_id": "test-973-0/973",
+    "essential_conditions": [
+      "savory pork belly slices",
+      "tender celery",
+      "steamed wheat noodles",
+      "served over steamed wheat noodles"
+    ],
+    "grade": "COMPLETE",
+    "evidence": null
+  },
+  {
+    "case_id": "test-973-0/553",
+    "essential_conditions": [
+      "savory pork belly slices",
+      "tender celery",
+      "steamed wheat noodles",
+      "served over steamed wheat noodles"
+    ],
+    "grade": "UNSUPPORTED",
+    "evidence": "Recipe uses cubed ham/smoked roast instead of pork belly slices, contains no celery, and uses baked pasta instead of steamed wheat noodles."
+  },
+  {
+    "case_id": "test-559-0/559",
+    "essential_conditions": [
+      "tender shrimp sautéed with garlic powder",
+      "served over fettuccine",
+      "easy weeknight Italian dinner"
+    ],
+    "grade": "COMPLETE",
+    "evidence": null
+  },
+  {
+    "case_id": "test-559-0/335",
+    "essential_conditions": [
+      "tender shrimp sautéed with garlic powder",
+      "served over fettuccine",
+      "easy weeknight Italian dinner"
+    ],
+    "grade": "PARTIAL",
+    "evidence": "Recipe sautés shrimp with minced fresh garlic rather than garlic powder, and completely lacks fettuccine or pasta (served as shrimp alone with lemon butter sauce)."
+  },
+  {
+    "case_id": "test-956-0/656",
+    "essential_conditions": [
+      "seasoned ground pork",
+      "mixed with light soy sauce",
+      "steamed until tender"
+    ],
+    "grade": "PARTIAL",
+    "evidence": "Recipe uses whole pork tenderloin cut into slices rather than ground pork, and is cooked under a grill/broiler rather than steamed until tender."
+  },
+  {
+    "case_id": "test-956-0/477",
+    "essential_conditions": [
+      "seasoned ground pork",
+      "mixed with light soy sauce",
+      "steamed until tender"
+    ],
+    "grade": "UNSUPPORTED",
+    "evidence": "Recipe uses sliced pork tenderloin instead of ground pork, contains no soy sauce (uses sweet-and-sour vinegar/sugar/tomato sauce), and is deep-fried in oil instead of steamed."
+  },
+  {
+    "case_id": "test-543-0/799",
+    "essential_conditions": [
+      "sliced waxy potatoes",
+      "simmered gently in rich chicken stock"
+    ],
+    "grade": "PARTIAL",
+    "evidence": "Red potatoes are cubed 1 inch rather than sliced, and are simmered within a mixed bean, chicken, and vegetable stew rather than featured as sliced potatoes."
+  },
+  {
+    "case_id": "test-543-0/400",
+    "essential_conditions": [
+      "sliced waxy potatoes",
+      "simmered gently in rich chicken stock"
+    ],
+    "grade": "UNSUPPORTED",
+    "evidence": "Potatoes are shallow-fried in lard until crisp rather than simmered gently, and recipe completely lacks chicken stock."
+  },
+  {
+    "case_id": "test-953-0/953",
+    "essential_conditions": [
+      "tender beef brisket",
+      "stewed with white radish",
+      "star anise"
+    ],
+    "grade": "COMPLETE",
+    "evidence": null
+  },
+  {
+    "case_id": "test-953-0/548",
+    "essential_conditions": [
+      "tender beef brisket",
+      "stewed with white radish",
+      "star anise"
+    ],
+    "grade": "UNSUPPORTED",
+    "evidence": "Recipe uses chuck roast and salt pork instead of beef brisket, simmers in tomato sauce, and completely lacks white radish and star anise."
+  },
+  {
+    "case_id": "test-480-0/480",
+    "essential_conditions": [
+      "hearty lentil soup",
+      "savory diced ham"
+    ],
+    "grade": "COMPLETE",
+    "evidence": null
+  },
+  {
+    "case_id": "test-480-0/582",
+    "essential_conditions": [
+      "hearty lentil soup",
+      "savory diced ham"
+    ],
+    "grade": "PARTIAL",
+    "evidence": "Recipe is a vegetarian red lentil soup made with vegetable broth and completely lacks diced ham."
+  }
+]

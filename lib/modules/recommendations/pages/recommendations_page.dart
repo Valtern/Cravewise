@@ -56,6 +56,10 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
           : 'Recipes whose estimated missing-ingredient costs fit your budget.',
       children: [
         const CravingInput(),
+        if (!state.isStale && state.response?.experimentalMessage != null) ...[
+          const SizedBox(height: 8),
+          Text(state.response!.experimentalMessage!),
+        ],
         if (!state.isStale && state.response?.cravingMessage != null) ...[
           const SizedBox(height: 8),
           Text(state.response!.cravingMessage!),
