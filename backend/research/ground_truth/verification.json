@@ -1,0 +1,38 @@
+{
+  "date_local": "2026-10-28",
+  "baseline_experimental": "a3b9ce8465f5611dec6065282895facd85f05ff2",
+  "baseline_main": "3c6ae86304bdb31a883943bff53a334df77f53e3",
+  "original_protocol_freeze": "a734bc3",
+  "independent_authorship_freeze": "d710dd7",
+  "local_backend": {"passed": 1316, "skipped": 26, "seconds": 123.35},
+  "new_tests": 15,
+  "ruff": {"check": "passed repository-wide", "formatted_files": 276},
+  "new_reproduction": {"artifacts": 28, "cpu_models_recomputed": true, "network_used": false, "gpu_used": false},
+  "historical_reproduction": {"artifacts": 18, "cpu_models_recomputed": true, "unchanged": true},
+  "browser": {
+    "interpretation_before_evidence": "passed",
+    "locked_intent": "passed",
+    "incomplete_card_rejection": "passed",
+    "false_unsupported_rejection": "passed",
+    "synthetic_progress_export": "passed; kind=synthetic_fixture, human_attested=false",
+    "final_page_errors_or_warnings": 0,
+    "javascript_syntax": "passed",
+    "note": "Synthetic browser rehearsal is not a human assessment. Export completion was unusually slow; no human data was created."
+  },
+  "review": "Primary review of code, measurement bounds, independence attestations, source/unknown policies, UI content handling and scope isolation; AGY did not receive private code.",
+  "human_judgments": 0,
+  "human_metrics": null,
+  "boundaries": {
+    "production_code_or_vectors_changed": false,
+    "phase1_rules_changed": false,
+    "historical_research_artifacts_changed": false,
+    "live_database_accessed": false,
+    "protected_study_export_accessed": false,
+    "study_or_consent_changed": false,
+    "private_code_or_customer_data_sent_to_agy": false,
+    "training_or_gpu_used": false,
+    "deployment_or_release_initiated": false
+  },
+  "ci": "Pending pushed head verification; final results are recorded on PR #42 and the final completion metadata.",
+  "word": "Append and page preservation verification pending; final record will be word-history-verification.json."
+}

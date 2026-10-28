@@ -1,5 +1,5 @@
 {
-  "version": "craving-ground-truth-v2",
+  "version": "craving-ground-truth-v2.1",
   "cases": [
     {
       "id": "p01-1",
@@ -254,7 +254,7 @@
         },
         {
           "id": "c3",
-          "claim": "Seasoned with fresh epazote",
+          "claim": "Seasoned with epazote",
           "importance": "essential"
         },
         {
@@ -493,7 +493,7 @@
       "draft_stratum": "apparently_answerable",
       "authorship": "agy_independent_no_catalog_access_primary_checked",
       "anchor_id": null,
-      "text": "Want a simple weeknight pasta using dried penne tossed with sautéed zucchini coins, olive oil, minced garlic, and toasted pine nuts, without any heavy cream.",
+      "text": "Want a simple weeknight pasta using dried penne tossed with sautÃ©ed zucchini coins, olive oil, minced garlic, and toasted pine nuts, without any heavy cream.",
       "conditions": [
         {
           "id": "c1",
@@ -502,12 +502,12 @@
         },
         {
           "id": "c2",
-          "claim": "Sautéed zucchini coins prepared with olive oil and minced garlic",
+          "claim": "SautÃ©ed zucchini coins prepared with olive oil and minced garlic",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "Garnished with toasted pine nuts",
+          "claim": "Toasted pine nuts included with the pasta",
           "importance": "essential"
         },
         {
@@ -856,7 +856,7 @@
       "conditions": [
         {
           "id": "c1",
-          "claim": "Pan-seared shrimp as a non-soup seafood component",
+          "claim": "Pan-seared shrimp",
           "importance": "essential"
         },
         {

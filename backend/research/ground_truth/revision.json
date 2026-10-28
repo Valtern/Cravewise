@@ -20,5 +20,12 @@
     "stress2: removed unrequested pan-specific sauce-making inference"
   ],
   "human_judgments_at_revision": 0,
-  "no_candidate_ranking_for_replacements_seen_before_revision": true
+  "no_candidate_ranking_for_replacements_seen_before_revision": true,
+  "query_only_final_review_corrections": [
+    "p03-2: epazote condition no longer requires unstated freshness after request shortening",
+    "p06-1: included pine nuts, not an invented garnish role",
+    "p10-1: pan-seared shrimp, without inventing a categorical non-soup condition"
+  ],
+  "corrections_before_human_review": true,
+  "candidate_performance_used_for_corrections": false
 }

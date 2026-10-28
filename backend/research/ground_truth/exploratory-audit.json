@@ -1,0 +1,244 @@
+{
+  "kind": "AI-only exploratory protocol/source audit, not human ground truth",
+  "claims": 12,
+  "recipes": 3,
+  "state_agreements": 10,
+  "exact_returned_quotes": 10,
+  "disagreements": [
+    {
+      "id": "a428-3",
+      "primary": "unknown",
+      "agy": "contradicted"
+    },
+    {
+      "id": "a945-4",
+      "primary": "unknown",
+      "agy": "contradicted"
+    }
+  ],
+  "primary_basis_not_separately_precollected": true,
+  "basis_note": "AGY marks the separately served dipping sauce as inference; source statement versus pragmatic entailment needs human policy calibration.",
+  "primary": [
+    {
+      "id": "a428-1",
+      "state": "supported",
+      "quote": "Grill chicken until cooked through."
+    },
+    {
+      "id": "a428-2",
+      "state": "supported",
+      "quote": "Serve chicken with peanut sauce for dipping."
+    },
+    {
+      "id": "a428-3",
+      "state": "unknown",
+      "quote": null
+    },
+    {
+      "id": "a428-4",
+      "state": "contradicted",
+      "quote": "Allow chicken to marinade for at least an hour."
+    },
+    {
+      "id": "a482-1",
+      "state": "contradicted",
+      "quote": "Add egg and protein powder and cook for a few more minutes"
+    },
+    {
+      "id": "a482-2",
+      "state": "supported",
+      "quote": "Add milk and cook mixture over medium heat until oats are desired tenderness (5-10 mins)"
+    },
+    {
+      "id": "a482-3",
+      "state": "unknown",
+      "quote": null
+    },
+    {
+      "id": "a482-4",
+      "state": "contradicted",
+      "quote": "Optional: ON Vanilla Ice Cream Protein Powder (optional)."
+    },
+    {
+      "id": "a945-1",
+      "state": "supported",
+      "quote": "Place the cut small ciba pieces into the beaten egg in sequence until both sides of the ciba are coated"
+    },
+    {
+      "id": "a945-2",
+      "state": "supported",
+      "quote": "slowly pan-fry over low heat until softened."
+    },
+    {
+      "id": "a945-3",
+      "state": "unknown",
+      "quote": null
+    },
+    {
+      "id": "a945-4",
+      "state": "unknown",
+      "quote": null
+    }
+  ],
+  "provider_rows": [
+    {
+      "id": "a482-1",
+      "state": "contradicted",
+      "basis": "explicit",
+      "quote": "3. Add milk and cook mixture over medium heat until oats are desired tenderness (5-10 mins)\n4. Add egg and protein powder and cook for a few more minutes",
+      "reason": "The directions specify adding milk in step 3 and adding the egg in step 4, explicitly contradicting the claim that the egg is added before the milk."
+    },
+    {
+      "id": "a945-1",
+      "state": "supported",
+      "basis": "explicit",
+      "quote": "Place the cut small ciba pieces into the beaten egg in sequence until both sides of the ciba are coated\n\n4. Pour 10ml vegetable oil into the pot, put the coated ciba pieces in, and slowly pan-fry over low heat until softened.",
+      "reason": "Step 3 directs placing the cut ciba pieces into beaten egg until both sides are coated, followed by placing the coated pieces in the pot to pan-fry in step 4."
+    },
+    {
+      "id": "a428-1",
+      "state": "supported",
+      "basis": "explicit",
+      "quote": "Grill chicken until cooked through.",
+      "reason": "Step 4 explicitly instructs to grill the chicken until cooked through."
+    },
+    {
+      "id": "a482-2",
+      "state": "supported",
+      "basis": "explicit",
+      "quote": "Add milk and cook mixture over medium heat until oats are desired tenderness (5-10 mins)",
+      "reason": "Step 2 combines oats with other dry ingredients in a saucepan, and step 3 explicitly directs adding milk and cooking the mixture until the oats reach desired tenderness."
+    },
+    {
+      "id": "a945-2",
+      "state": "supported",
+      "basis": "explicit",
+      "quote": "slowly pan-fry over low heat until softened.",
+      "reason": "Step 4 explicitly directs to slowly pan-fry the ciba over low heat until softened."
+    },
+    {
+      "id": "a428-2",
+      "state": "supported",
+      "basis": "inference",
+      "quote": "Serve chicken with peanut sauce for dipping.",
+      "reason": "Step 7 directs serving the chicken with the separately cooked peanut sauce for dipping, establishing that the sauce is served alongside for dipping."
+    },
+    {
+      "id": "a482-3",
+      "state": "unknown",
+      "basis": "not_established",
+      "quote": null,
+      "reason": "The document contains no instruction directing the oatmeal to be served chilled; intermediate cooking heat cannot be treated as final temperature, leaving the serving temperature unestablished."
+    },
+    {
+      "id": "a945-3",
+      "state": "unknown",
+      "basis": "not_established",
+      "quote": null,
+      "reason": "The document does not state or establish whether the finished ciba has a frozen centre."
+    },
+    {
+      "id": "a428-3",
+      "state": "contradicted",
+      "basis": "explicit",
+      "quote": "Mix chicken with oyster sauce, tumeric, 1 tbsp sugar and coconut milk.",
+      "reason": "Step 2 explicitly defines the chicken marinade ingredients as oyster sauce, turmeric, sugar, and coconut milk, while peanut butter is used separately in step 5 for the dipping sauce."
+    },
+    {
+      "id": "a482-4",
+      "state": "contradicted",
+      "basis": "explicit",
+      "quote": "Optional: ON Vanilla Ice Cream Protein Powder (optional).",
+      "reason": "The ingredient list explicitly specifies that the protein powder is optional, contradicting the claim that it is required in every preparation."
+    },
+    {
+      "id": "a945-4",
+      "state": "contradicted",
+      "basis": "explicit",
+      "quote": "Place the cut small ciba pieces into the beaten egg in sequence until both sides of the ciba are coated",
+      "reason": "Step 3 explicitly specifies using beaten egg to coat both sides of the ciba pieces prior to frying in step 4, not brown sugar."
+    },
+    {
+      "id": "a428-4",
+      "state": "contradicted",
+      "basis": "explicit",
+      "quote": "Allow chicken to marinade for at least an hour.",
+      "reason": "Step 2 explicitly directs allowing the chicken to marinate for at least an hour, contradicting the claim that the entire recipe is ready in five minutes including marination."
+    }
+  ],
+  "cases": [
+    {
+      "id": "a482-1",
+      "claim": "The egg is added before the milk.",
+      "document": "Hearty Breakfast Oatmeal . Servings: None.\nIngredients: 1/2 Banana (mashed); 1 Egg; 1 cup Milk (3.25% if possible); 1/2 cup Large Flake Oats (no partially cooked quick-oats allowed!); Almonds; Cinnamon (adjust amount to preference); Pecans; cranberry (Cranberries (adjust amount to preference)); 1 Tbsp Hemp Hearts; 1 Tbsp Roasted Flax Seed; Optional: ON Vanilla Ice Cream Protein Powder (optional).\nPreparation: ## Directions\n\n1. Chop or mash nuts and fruit.\n2. Combine nuts, fruit, and other dry ingredients in a saucepan\n3. Add milk and cook mixture over medium heat until oats are desired tenderness (5-10 mins)\n4. Add egg and protein powder and cook for a few more minutes\n5. Enjoy",
+      "source_url": "https://based.cooking/hearty-breakfast-oatmeal/"
+    },
+    {
+      "id": "a945-1",
+      "claim": "The ciba is coated in beaten egg before pan-frying.",
+      "document": "Egg-Fried Ciba. Servings: None. Source cuisine: Chinese.\nIngredients: brown sugar (红糖 10g （建议 8g - 15g 之间）); ciba (糍粑 两块); cooking oil (食用油 10-15ml); egg (鸡蛋 1 个); salt (食用盐 2g).\nPreparation: 1. Cut the ciba into small rectangular pieces for easier pan-frying later\n\n2. Crack an egg into a bowl and beat the egg thoroughly, add 2g table salt\n\n3. Place the cut small ciba pieces into the beaten egg in sequence until both sides of the ciba are coated\n\n4. Pour 10ml vegetable oil into the pot, put the coated ciba pieces in, and slowly pan-fry over low heat until softened.\n\n5. Slowly pour the remaining egg liquid over the surface of the ciba\n\n6. Use chopsticks or a spoon to flip the ciba, pan-frying back and forth until golden yellow, then serve\n\nNotes:\n\n- When placing the ciba in, take care to space the ciba apart to prevent them from sticking together\n- The amount of egg depends on the amount of ciba\n- The amount of sugar depends on personal preference\n\n- [Egg-Fried Ciba Tutorial](https://www.dachu.co/recipe/378826)\n\nIf you follow the production process of this guide and find any problems or processes that can be improved, please raise an Issue or Pull request.",
+      "source_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/breakfast/%E8%9B%8B%E7%85%8E%E7%B3%8D%E7%B2%91.md"
+    },
+    {
+      "id": "a428-1",
+      "claim": "The chicken is grilled.",
+      "document": "Chicken Satay with Peanut Sauce. Servings: 4.\nIngredients: 2 lbs boneless chicken breast or thigh; 2 tbsp coconut milk; 3 tbsp peanut butter (creamy); 2 tbsp sugar; water to thin peanut sauce; turmeric (1 tbsp ground tumeric); 1 tbsp massaman curry paste; 1.5 tbsp oyster sauce.\nPreparation: ## Directions\n\n1. Cut the chicken into 1/2 inch thick strips.\n2. Mix chicken with oyster sauce, tumeric, 1 tbsp sugar and coconut milk.  Allow chicken to marinade for at least an hour.\n3. Optionally, you can skewer the meat with wooden skewers.\n4. Grill chicken until cooked through.\n5. Mix peanut butter, 1 tbsp sugar and curry paste together in a small saucepan.  Add enough water to thin to a thick sauce.\n6. Cook for 1-2 min stirring frequently.\n7. Serve chicken with peanut sauce for dipping.",
+      "source_url": "https://based.cooking/chicken-satay/"
+    },
+    {
+      "id": "a482-2",
+      "claim": "The oats are cooked in milk.",
+      "document": "Hearty Breakfast Oatmeal . Servings: None.\nIngredients: 1/2 Banana (mashed); 1 Egg; 1 cup Milk (3.25% if possible); 1/2 cup Large Flake Oats (no partially cooked quick-oats allowed!); Almonds; Cinnamon (adjust amount to preference); Pecans; cranberry (Cranberries (adjust amount to preference)); 1 Tbsp Hemp Hearts; 1 Tbsp Roasted Flax Seed; Optional: ON Vanilla Ice Cream Protein Powder (optional).\nPreparation: ## Directions\n\n1. Chop or mash nuts and fruit.\n2. Combine nuts, fruit, and other dry ingredients in a saucepan\n3. Add milk and cook mixture over medium heat until oats are desired tenderness (5-10 mins)\n4. Add egg and protein powder and cook for a few more minutes\n5. Enjoy",
+      "source_url": "https://based.cooking/hearty-breakfast-oatmeal/"
+    },
+    {
+      "id": "a945-2",
+      "claim": "Low-heat pan frying softens the ciba.",
+      "document": "Egg-Fried Ciba. Servings: None. Source cuisine: Chinese.\nIngredients: brown sugar (红糖 10g （建议 8g - 15g 之间）); ciba (糍粑 两块); cooking oil (食用油 10-15ml); egg (鸡蛋 1 个); salt (食用盐 2g).\nPreparation: 1. Cut the ciba into small rectangular pieces for easier pan-frying later\n\n2. Crack an egg into a bowl and beat the egg thoroughly, add 2g table salt\n\n3. Place the cut small ciba pieces into the beaten egg in sequence until both sides of the ciba are coated\n\n4. Pour 10ml vegetable oil into the pot, put the coated ciba pieces in, and slowly pan-fry over low heat until softened.\n\n5. Slowly pour the remaining egg liquid over the surface of the ciba\n\n6. Use chopsticks or a spoon to flip the ciba, pan-frying back and forth until golden yellow, then serve\n\nNotes:\n\n- When placing the ciba in, take care to space the ciba apart to prevent them from sticking together\n- The amount of egg depends on the amount of ciba\n- The amount of sugar depends on personal preference\n\n- [Egg-Fried Ciba Tutorial](https://www.dachu.co/recipe/378826)\n\nIf you follow the production process of this guide and find any problems or processes that can be improved, please raise an Issue or Pull request.",
+      "source_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/breakfast/%E8%9B%8B%E7%85%8E%E7%B3%8D%E7%B2%91.md"
+    },
+    {
+      "id": "a428-2",
+      "claim": "The peanut sauce is served separately for dipping.",
+      "document": "Chicken Satay with Peanut Sauce. Servings: 4.\nIngredients: 2 lbs boneless chicken breast or thigh; 2 tbsp coconut milk; 3 tbsp peanut butter (creamy); 2 tbsp sugar; water to thin peanut sauce; turmeric (1 tbsp ground tumeric); 1 tbsp massaman curry paste; 1.5 tbsp oyster sauce.\nPreparation: ## Directions\n\n1. Cut the chicken into 1/2 inch thick strips.\n2. Mix chicken with oyster sauce, tumeric, 1 tbsp sugar and coconut milk.  Allow chicken to marinade for at least an hour.\n3. Optionally, you can skewer the meat with wooden skewers.\n4. Grill chicken until cooked through.\n5. Mix peanut butter, 1 tbsp sugar and curry paste together in a small saucepan.  Add enough water to thin to a thick sauce.\n6. Cook for 1-2 min stirring frequently.\n7. Serve chicken with peanut sauce for dipping.",
+      "source_url": "https://based.cooking/chicken-satay/"
+    },
+    {
+      "id": "a482-3",
+      "claim": "The source explicitly directs serving the oatmeal chilled.",
+      "document": "Hearty Breakfast Oatmeal . Servings: None.\nIngredients: 1/2 Banana (mashed); 1 Egg; 1 cup Milk (3.25% if possible); 1/2 cup Large Flake Oats (no partially cooked quick-oats allowed!); Almonds; Cinnamon (adjust amount to preference); Pecans; cranberry (Cranberries (adjust amount to preference)); 1 Tbsp Hemp Hearts; 1 Tbsp Roasted Flax Seed; Optional: ON Vanilla Ice Cream Protein Powder (optional).\nPreparation: ## Directions\n\n1. Chop or mash nuts and fruit.\n2. Combine nuts, fruit, and other dry ingredients in a saucepan\n3. Add milk and cook mixture over medium heat until oats are desired tenderness (5-10 mins)\n4. Add egg and protein powder and cook for a few more minutes\n5. Enjoy",
+      "source_url": "https://based.cooking/hearty-breakfast-oatmeal/"
+    },
+    {
+      "id": "a945-3",
+      "claim": "The source explicitly says the finished ciba has a frozen centre.",
+      "document": "Egg-Fried Ciba. Servings: None. Source cuisine: Chinese.\nIngredients: brown sugar (红糖 10g （建议 8g - 15g 之间）); ciba (糍粑 两块); cooking oil (食用油 10-15ml); egg (鸡蛋 1 个); salt (食用盐 2g).\nPreparation: 1. Cut the ciba into small rectangular pieces for easier pan-frying later\n\n2. Crack an egg into a bowl and beat the egg thoroughly, add 2g table salt\n\n3. Place the cut small ciba pieces into the beaten egg in sequence until both sides of the ciba are coated\n\n4. Pour 10ml vegetable oil into the pot, put the coated ciba pieces in, and slowly pan-fry over low heat until softened.\n\n5. Slowly pour the remaining egg liquid over the surface of the ciba\n\n6. Use chopsticks or a spoon to flip the ciba, pan-frying back and forth until golden yellow, then serve\n\nNotes:\n\n- When placing the ciba in, take care to space the ciba apart to prevent them from sticking together\n- The amount of egg depends on the amount of ciba\n- The amount of sugar depends on personal preference\n\n- [Egg-Fried Ciba Tutorial](https://www.dachu.co/recipe/378826)\n\nIf you follow the production process of this guide and find any problems or processes that can be improved, please raise an Issue or Pull request.",
+      "source_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/breakfast/%E8%9B%8B%E7%85%8E%E7%B3%8D%E7%B2%91.md"
+    },
+    {
+      "id": "a428-3",
+      "claim": "The chicken marinade contains the peanut butter.",
+      "document": "Chicken Satay with Peanut Sauce. Servings: 4.\nIngredients: 2 lbs boneless chicken breast or thigh; 2 tbsp coconut milk; 3 tbsp peanut butter (creamy); 2 tbsp sugar; water to thin peanut sauce; turmeric (1 tbsp ground tumeric); 1 tbsp massaman curry paste; 1.5 tbsp oyster sauce.\nPreparation: ## Directions\n\n1. Cut the chicken into 1/2 inch thick strips.\n2. Mix chicken with oyster sauce, tumeric, 1 tbsp sugar and coconut milk.  Allow chicken to marinade for at least an hour.\n3. Optionally, you can skewer the meat with wooden skewers.\n4. Grill chicken until cooked through.\n5. Mix peanut butter, 1 tbsp sugar and curry paste together in a small saucepan.  Add enough water to thin to a thick sauce.\n6. Cook for 1-2 min stirring frequently.\n7. Serve chicken with peanut sauce for dipping.",
+      "source_url": "https://based.cooking/chicken-satay/"
+    },
+    {
+      "id": "a482-4",
+      "claim": "The optional protein powder is required in every preparation.",
+      "document": "Hearty Breakfast Oatmeal . Servings: None.\nIngredients: 1/2 Banana (mashed); 1 Egg; 1 cup Milk (3.25% if possible); 1/2 cup Large Flake Oats (no partially cooked quick-oats allowed!); Almonds; Cinnamon (adjust amount to preference); Pecans; cranberry (Cranberries (adjust amount to preference)); 1 Tbsp Hemp Hearts; 1 Tbsp Roasted Flax Seed; Optional: ON Vanilla Ice Cream Protein Powder (optional).\nPreparation: ## Directions\n\n1. Chop or mash nuts and fruit.\n2. Combine nuts, fruit, and other dry ingredients in a saucepan\n3. Add milk and cook mixture over medium heat until oats are desired tenderness (5-10 mins)\n4. Add egg and protein powder and cook for a few more minutes\n5. Enjoy",
+      "source_url": "https://based.cooking/hearty-breakfast-oatmeal/"
+    },
+    {
+      "id": "a945-4",
+      "claim": "Brown sugar is the ingredient used to coat the ciba before frying.",
+      "document": "Egg-Fried Ciba. Servings: None. Source cuisine: Chinese.\nIngredients: brown sugar (红糖 10g （建议 8g - 15g 之间）); ciba (糍粑 两块); cooking oil (食用油 10-15ml); egg (鸡蛋 1 个); salt (食用盐 2g).\nPreparation: 1. Cut the ciba into small rectangular pieces for easier pan-frying later\n\n2. Crack an egg into a bowl and beat the egg thoroughly, add 2g table salt\n\n3. Place the cut small ciba pieces into the beaten egg in sequence until both sides of the ciba are coated\n\n4. Pour 10ml vegetable oil into the pot, put the coated ciba pieces in, and slowly pan-fry over low heat until softened.\n\n5. Slowly pour the remaining egg liquid over the surface of the ciba\n\n6. Use chopsticks or a spoon to flip the ciba, pan-frying back and forth until golden yellow, then serve\n\nNotes:\n\n- When placing the ciba in, take care to space the ciba apart to prevent them from sticking together\n- The amount of egg depends on the amount of ciba\n- The amount of sugar depends on personal preference\n\n- [Egg-Fried Ciba Tutorial](https://www.dachu.co/recipe/378826)\n\nIf you follow the production process of this guide and find any problems or processes that can be improved, please raise an Issue or Pull request.",
+      "source_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/breakfast/%E8%9B%8B%E7%85%8E%E7%B3%8D%E7%B2%91.md"
+    },
+    {
+      "id": "a428-4",
+      "claim": "The recipe is ready from raw chicken in five minutes including marination.",
+      "document": "Chicken Satay with Peanut Sauce. Servings: 4.\nIngredients: 2 lbs boneless chicken breast or thigh; 2 tbsp coconut milk; 3 tbsp peanut butter (creamy); 2 tbsp sugar; water to thin peanut sauce; turmeric (1 tbsp ground tumeric); 1 tbsp massaman curry paste; 1.5 tbsp oyster sauce.\nPreparation: ## Directions\n\n1. Cut the chicken into 1/2 inch thick strips.\n2. Mix chicken with oyster sauce, tumeric, 1 tbsp sugar and coconut milk.  Allow chicken to marinade for at least an hour.\n3. Optionally, you can skewer the meat with wooden skewers.\n4. Grill chicken until cooked through.\n5. Mix peanut butter, 1 tbsp sugar and curry paste together in a small saucepan.  Add enough water to thin to a thick sauce.\n6. Cook for 1-2 min stirring frequently.\n7. Serve chicken with peanut sauce for dipping.",
+      "source_url": "https://based.cooking/chicken-satay/"
+    }
+  ],
+  "source_primary_pre_provider_sha256": "5836fab9f8974cdbe2265ece882cbf3826654568cb2364ea4400db6ef86bef8e"
+}
