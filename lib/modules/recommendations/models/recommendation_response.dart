@@ -3,6 +3,8 @@
 String formatEstimatedTwd(String value) =>
     'NT\$${value.replaceFirst(RegExp(r'\.0+$'), '')}';
 
+enum SearchMode { ordinary, experimental }
+
 class RecommendationResponse {
   const RecommendationResponse({
     required this.currency,
@@ -11,6 +13,10 @@ class RecommendationResponse {
     this.catalogRevision,
     this.cravingStatus = 'empty',
     this.discovery,
+    this.requestedSearchMode = SearchMode.ordinary,
+    this.appliedSearchMode = SearchMode.ordinary,
+    this.experimentalStatus = 'not_requested',
+    this.experimentalFallbackReason,
   });
 
   final String currency;
@@ -19,6 +25,25 @@ class RecommendationResponse {
   final String? catalogRevision;
   final String cravingStatus;
   final RecipeDiscovery? discovery;
+  final SearchMode requestedSearchMode;
+  final SearchMode appliedSearchMode;
+  final String experimentalStatus;
+  final String? experimentalFallbackReason;
+
+  String? get experimentalMessage {
+    if (requestedSearchMode != SearchMode.experimental) return null;
+    if (appliedSearchMode == SearchMode.experimental &&
+        experimentalStatus == 'applied') {
+      return 'Experimental ordering applied. Check each recipe’s ingredients and preparation.';
+    }
+    if (experimentalStatus == 'not_applicable') {
+      return 'Experimental applies to craving searches. Showing Ordinary browsing for this request.';
+    }
+    if (experimentalFallbackReason == 'loading') {
+      return 'Experimental is warming up. Showing Ordinary results; you can try Find my craving again.';
+    }
+    return 'Experimental was not applied. Showing Ordinary results.';
+  }
 
   String? get cravingMessage => switch (cravingStatus) {
     'semantic' => 'Ordered for your craving, within your selected needs.',
@@ -50,6 +75,16 @@ class RecommendationResponse {
       recommendations: List.unmodifiable(list),
       catalogRevision: json['catalog_revision'] as String?,
       cravingStatus: json['craving_status'] as String? ?? 'empty',
+      requestedSearchMode: json['requested_search_mode'] == 'experimental'
+          ? SearchMode.experimental
+          : SearchMode.ordinary,
+      appliedSearchMode: json['applied_search_mode'] == 'experimental'
+          ? SearchMode.experimental
+          : SearchMode.ordinary,
+      experimentalStatus:
+          json['experimental_status'] as String? ?? 'not_requested',
+      experimentalFallbackReason:
+          json['experimental_fallback_reason'] as String?,
       discovery: json['discovery'] is Map<String, dynamic>
           ? RecipeDiscovery.fromJson(json['discovery'])
           : null,
