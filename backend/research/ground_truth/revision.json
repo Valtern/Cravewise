@@ -1,0 +1,24 @@
+{
+  "reason": "Repair authorship/answerability confounding and unrealistic negative probes before humans; initial source anchors were all within dense top five, not a human result.",
+  "original_pre_ranking_commit": "a734bc3",
+  "original_cases_sha256": "a165b4719efad1e25d6b04b79a36d369254c5515377be69c372bdad81cd3b1cf",
+  "replacement_ids": {
+    "ordinary1": "p02-1",
+    "ordinary2": "p04-1",
+    "ordinary3": "p06-1",
+    "ordinary4": "p08-1",
+    "ordinary5": "p10-1",
+    "stress1": "p03-2",
+    "stress2": "p04-2",
+    "stress3": "p06-2",
+    "stress4": "p08-2",
+    "stress5": "p10-2"
+  },
+  "primary_edits": [
+    "ordinary1: shortened request, removed unrequested searing inference from condition; OR retained",
+    "stress1: shortened request; removed seeded/fresh modifiers from condition to match wording",
+    "stress2: removed unrequested pan-specific sauce-making inference"
+  ],
+  "human_judgments_at_revision": 0,
+  "no_candidate_ranking_for_replacements_seen_before_revision": true
+}

@@ -1,5 +1,5 @@
 {
-  "version": "craving-ground-truth-v1",
+  "version": "craving-ground-truth-v2",
   "cases": [
     {
       "id": "p01-1",
@@ -103,43 +103,39 @@
     },
     {
       "id": "p02-1",
-      "scenario": "butter-sauce",
-      "group": "butter-sauce",
+      "scenario": "Pork chops with orchard fruit",
+      "group": "independent-ordinary1",
       "split": "development",
       "draft_stratum": "apparently_answerable",
-      "authorship": "implementer_source_conditioned",
-      "anchor_id": 184,
-      "text": "A buttery lemon sauce thickened with egg yolks, whisked over simmering water. A little pepper is okay.",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Bone-in pork chops with sliced apples and rosemary, either cooked in a cast iron skillet or baked. A little Dijon would be nice.",
       "conditions": [
         {
           "id": "c1",
-          "claim": "butter in the sauce",
+          "claim": "Bone-in pork chops as the primary protein",
           "importance": "essential"
         },
         {
           "id": "c2",
-          "claim": "lemon in the sauce",
+          "claim": "Cooked either in a cast iron skillet OR baked in the oven",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "egg yolk thickening",
+          "claim": "Prepared with sliced apples and fresh rosemary",
           "importance": "essential"
         },
         {
           "id": "c4",
-          "claim": "whisk over simmering water",
-          "importance": "essential"
-        },
-        {
-          "id": "c5",
-          "claim": "pepper",
+          "claim": "Addition of Dijon mustard",
           "importance": "negotiable"
         }
       ],
-      "scope": "component",
-      "rationale": "component-only exhaustive opportunity; do not infer richness from a name",
-      "exhaustive_review": false
+      "scope": "all",
+      "rationale": "Everyday home-cooked pork chop dish specifying two interchangeable cooking methods and a natural seasoning preference. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "ordinary1"
     },
     {
       "id": "p02-2",
@@ -238,33 +234,39 @@
     },
     {
       "id": "p03-2",
-      "scenario": "potato-omelet",
-      "group": "egg-omelets",
-      "split": "validation",
+      "scenario": "Mesoamerican braised poultry",
+      "group": "independent-stress1",
+      "split": "development",
       "draft_stratum": "apparently_unsupported",
-      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
       "anchor_id": null,
-      "text": "I fancy a rolled omelet with crispy potato layers inside and a cold yogurt centre for breakfast.",
+      "text": "Chicken thighs braised tender in Oaxacan-style salsa verde with charred tomatillos, serrano peppers and epazote. Warm corn tortillas would be nice.",
       "conditions": [
         {
           "id": "c1",
-          "claim": "rolled omelet",
+          "claim": "Chicken thighs braised until tender in an Oaxacan-style preparation",
           "importance": "essential"
         },
         {
           "id": "c2",
-          "claim": "crispy potato layers inside",
+          "claim": "Salsa verde with charred tomatillos and serrano peppers",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "cold yogurt centre",
+          "claim": "Seasoned with fresh epazote",
           "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "Accompanied by warm corn tortillas",
+          "importance": "negotiable"
         }
       ],
-      "scope": "breakfast",
-      "rationale": "method attaches to potatoes; egg final state; joins rolled-egg group",
-      "exhaustive_review": false
+      "scope": "all",
+      "rationale": "Culturally grounded regional stew challenging catalog coverage of specific indigenous fresh herbs and braised salsa components. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "stress1"
     },
     {
       "id": "p03-3",
@@ -298,68 +300,70 @@
     },
     {
       "id": "p04-1",
-      "scenario": "berry-bowl",
-      "group": "berry-bowl",
+      "scenario": "Legume skillet / White bean stew",
+      "group": "independent-ordinary2",
       "split": "development",
       "draft_stratum": "apparently_answerable",
-      "authorship": "implementer_source_conditioned",
-      "anchor_id": 754,
-      "text": "Something for breakfast with pureed strawberries stirred into Greek yogurt, kept cold and served in a bowl.",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Looking to make a hearty white cannellini bean skillet with wilted baby spinach, minced garlic, and crushed canned tomatoes, preferably topped with melted parmesan cheese.",
       "conditions": [
         {
           "id": "c1",
-          "claim": "breakfast bowl",
+          "claim": "White cannellini beans cooked in a skillet",
           "importance": "essential"
         },
         {
           "id": "c2",
-          "claim": "strawberries pureed",
+          "claim": "Inclusion of wilted baby spinach and minced garlic",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "puree stirred into Greek yogurt",
+          "claim": "Inclusion of crushed canned tomatoes",
           "importance": "essential"
         },
         {
           "id": "c4",
-          "claim": "served cold",
-          "importance": "essential"
+          "claim": "Garnished on top with melted parmesan cheese",
+          "importance": "negotiable"
         }
       ],
-      "scope": "breakfast",
-      "rationale": "serving temperature explicit; unsupported probe independent of source",
-      "exhaustive_review": false
+      "scope": "all",
+      "rationale": "Accessible pantry-style bean dish combining standard aromatics, leafy greens, and canned tomatoes with an optional cheese topping. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "ordinary2"
     },
     {
       "id": "p04-2",
-      "scenario": "berry-bowl",
-      "group": "berry-bowl",
+      "scenario": "Seared waterfowl with fruit reduction",
+      "group": "independent-stress2",
       "split": "development",
       "draft_stratum": "apparently_unsupported",
-      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
       "anchor_id": null,
-      "text": "A breakfast bowl of strawberry yogurt with a hot crisp shell enclosing a frozen liquid centre.",
+      "text": "Need a dinner recipe for pan-seared duck breast with deeply scored crisp skin, paired with a tart blackberry and balsamic vinegar reduction spooned on top.",
       "conditions": [
         {
           "id": "c1",
-          "claim": "strawberry yogurt bowl",
+          "claim": "Duck breast pan-seared with deeply scored crisp skin",
           "importance": "essential"
         },
         {
           "id": "c2",
-          "claim": "hot crisp enclosing shell",
+          "claim": "Tart blackberry and balsamic vinegar reduction",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "frozen liquid centre",
+          "claim": "Sauce spooned over the top of the seared duck breast",
           "importance": "essential"
         }
       ],
-      "scope": "breakfast",
-      "rationale": "serving temperature explicit; unsupported probe independent of source",
-      "exhaustive_review": false
+      "scope": "all",
+      "rationale": "Challenges catalog depth regarding precise target skin texture bound to a specific berry-vinegar reduction sauce relationship. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "stress2"
     },
     {
       "id": "p04-3",
@@ -483,68 +487,70 @@
     },
     {
       "id": "p06-1",
-      "scenario": "cold-pasta",
-      "group": "cold-pasta",
+      "scenario": "Mediterranean pasta",
+      "group": "independent-ordinary3",
       "split": "development",
       "draft_stratum": "apparently_answerable",
-      "authorship": "implementer_source_conditioned",
-      "anchor_id": 657,
-      "text": "Cold pasta with chickpeas and summer vegetables, tossed in oil and vinegar. Parmesan on top is optional for me.",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Want a simple weeknight pasta using dried penne tossed with sautéed zucchini coins, olive oil, minced garlic, and toasted pine nuts, without any heavy cream.",
       "conditions": [
         {
           "id": "c1",
-          "claim": "cold pasta",
+          "claim": "Dried penne pasta as the starch component",
           "importance": "essential"
         },
         {
           "id": "c2",
-          "claim": "chickpeas and summer vegetables",
+          "claim": "Sautéed zucchini coins prepared with olive oil and minced garlic",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "oil-vinegar dressing",
+          "claim": "Garnished with toasted pine nuts",
           "importance": "essential"
         },
         {
           "id": "c4",
-          "claim": "parmesan topping",
-          "importance": "negotiable"
+          "claim": "Exclusion of heavy cream",
+          "importance": "essential"
         }
       ],
       "scope": "all",
-      "rationale": "cooled pasta is not soup; negotiable topping must not become essential",
-      "exhaustive_review": false
+      "rationale": "Standard weeknight pasta request incorporating an explicit ingredient exclusion based on personal preparation preference. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "ordinary3"
     },
     {
       "id": "p06-2",
-      "scenario": "cold-pasta",
-      "group": "cold-pasta",
+      "scenario": "Charred chicory and whole grain salad",
+      "group": "independent-stress3",
       "split": "development",
       "draft_stratum": "apparently_unsupported",
-      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
       "anchor_id": null,
-      "text": "Cold chickpea pasta with the vegetables cooked inside each noodle, sitting in a hot clear broth.",
+      "text": "Looking to char quartered heads of radicchio on a grill pan until wilted at the edges, then toss with warm cooked farro, toasted walnuts, and crumbled gorgonzola.",
       "conditions": [
         {
           "id": "c1",
-          "claim": "cold pasta",
+          "claim": "Quartered radicchio charred on a grill pan until edges are wilted",
           "importance": "essential"
         },
         {
           "id": "c2",
-          "claim": "chickpea and vegetables inside noodles",
+          "claim": "Tossed with warm cooked farro and toasted walnuts",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "served in hot clear broth",
+          "claim": "Tossed with crumbled gorgonzola",
           "importance": "essential"
         }
       ],
       "scope": "all",
-      "rationale": "cooled pasta is not soup; negotiable topping must not become essential",
-      "exhaustive_review": false
+      "rationale": "Tests catalog coverage of warm bitter salads that require specific thermal and structural states of the greens blended with ancient grains. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "stress3"
     },
     {
       "id": "p06-3",
@@ -663,68 +669,65 @@
     },
     {
       "id": "p08-1",
-      "scenario": "oatmeal",
-      "group": "oatmeal",
-      "split": "development",
+      "scenario": "Whole roasted brassicas / Vegetarian mains",
+      "group": "independent-ordinary4",
+      "split": "validation",
       "draft_stratum": "apparently_answerable",
-      "authorship": "implementer_source_conditioned",
-      "anchor_id": 482,
-      "text": "Warm breakfast oats cooked in milk with banana and nuts, with an egg stirred in and cooked too.",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Looking for a whole cauliflower head roasted until tender and browned, seasoned with ground cumin and smoked paprika, served alongside a lemon tahini drizzle.",
       "conditions": [
         {
           "id": "c1",
-          "claim": "breakfast oats",
+          "claim": "Whole head of cauliflower roasted to a tender and browned state",
           "importance": "essential"
         },
         {
           "id": "c2",
-          "claim": "cooked in milk",
+          "claim": "Seasoned with ground cumin and smoked paprika",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "banana and nuts",
-          "importance": "essential"
-        },
-        {
-          "id": "c4",
-          "claim": "egg added and cooked",
+          "claim": "Served with a lemon tahini drizzle",
           "importance": "essential"
         }
       ],
-      "scope": "breakfast",
-      "rationale": "ingredient presence versus stage; familiar food not identified",
-      "exhaustive_review": false
+      "scope": "all",
+      "rationale": "Vegetable-forward centerpiece request specifying target roasted texture, complementary dry spices, and an accompanying sauce. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "ordinary4"
     },
     {
       "id": "p08-2",
-      "scenario": "oatmeal",
-      "group": "oatmeal",
+      "scenario": "Slow-braised ovine meat with fruit",
+      "group": "independent-stress4",
       "split": "development",
       "draft_stratum": "apparently_unsupported",
-      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
       "anchor_id": null,
-      "text": "A savoury breakfast oat waffle with melted tofu hidden in a crispy onion shell.",
+      "text": "Want to braise bone-in lamb shanks slowly in dry red wine with dried mission figs and fresh rosemary until the meat pulls apart easily.",
       "conditions": [
         {
           "id": "c1",
-          "claim": "savoury oat waffle",
+          "claim": "Bone-in lamb shanks slow-braised until easily pulled apart",
           "importance": "essential"
         },
         {
           "id": "c2",
-          "claim": "tofu filling",
+          "claim": "Braising liquid based on dry red wine",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "crispy onion shell",
+          "claim": "Braised with dried mission figs and fresh rosemary",
           "importance": "essential"
         }
       ],
-      "scope": "breakfast",
-      "rationale": "ingredient presence versus stage; familiar food not identified",
-      "exhaustive_review": false
+      "scope": "all",
+      "rationale": "Challenges recipe catalog breadth on secondary red meat cuts combined with whole dried fruit within a wine-based braise. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "stress4"
     },
     {
       "id": "p08-3",
@@ -843,68 +846,65 @@
     },
     {
       "id": "p10-1",
-      "scenario": "chilled-miso",
-      "group": "chilled-miso",
+      "scenario": "Pan-seared shellfish & warm grain porridge",
+      "group": "independent-ordinary5",
       "split": "development",
       "draft_stratum": "apparently_answerable",
-      "authorship": "implementer_source_conditioned",
-      "anchor_id": 825,
-      "text": "A cold miso soup with sliced cucumber and shiso, mixed with cold water and served straight away.",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Planning a quick dinner of pan-seared shrimp cooked with sweet corn kernels and diced red bell pepper, ideally served over warm cooked polenta if possible.",
       "conditions": [
         {
           "id": "c1",
-          "claim": "cold miso soup",
+          "claim": "Pan-seared shrimp as a non-soup seafood component",
           "importance": "essential"
         },
         {
           "id": "c2",
-          "claim": "sliced cucumber and shiso",
+          "claim": "Cooked with sweet corn kernels and diced red bell pepper",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "mixed with cold water",
-          "importance": "essential"
-        },
-        {
-          "id": "c4",
-          "claim": "served after mixing",
-          "importance": "essential"
+          "claim": "Served over warm cooked polenta",
+          "importance": "negotiable"
         }
       ],
       "scope": "all",
-      "rationale": "cold water goes into final soup, not just washing",
-      "exhaustive_review": false
+      "rationale": "Non-soup seafood skillet meal pairing pan-seared crustaceans with vegetables and a flexible base pairing. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "ordinary5"
     },
     {
       "id": "p10-2",
-      "scenario": "chilled-miso",
-      "group": "chilled-miso",
+      "scenario": "Stuffed unleavened flatbreads",
+      "group": "independent-stress5",
       "split": "development",
       "draft_stratum": "apparently_unsupported",
-      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
       "anchor_id": null,
-      "text": "A hot crunchy cucumber miso soup where the cucumber stays frozen inside a steamed dumpling.",
+      "text": "Searching for a griddled flatbread stuffed with spiced mashed pumpkin, sliced scallions, and ground coriander, pressed in an oiled skillet without using yeast in the dough.",
       "conditions": [
         {
           "id": "c1",
-          "claim": "hot cucumber miso soup",
+          "claim": "Stuffed flatbread dough made without yeast",
           "importance": "essential"
         },
         {
           "id": "c2",
-          "claim": "crunchy cucumber",
+          "claim": "Filling composed of spiced mashed pumpkin, sliced scallions, and ground coriander",
           "importance": "essential"
         },
         {
           "id": "c3",
-          "claim": "frozen cucumber inside steamed dumpling",
+          "claim": "Pressed and cooked in an oiled skillet",
           "importance": "essential"
         }
       ],
       "scope": "all",
-      "rationale": "cold water goes into final soup, not just washing",
-      "exhaustive_review": false
+      "rationale": "Challenges recipe coverage for filled unleavened flatbreads using seasonal squash while asserting an explicit dough preparation constraint. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "stress5"
     },
     {
       "id": "p10-3",
