@@ -35,6 +35,7 @@ class MealSearchConstraints(BaseModel):
     # Presence only: every required canonical identity, including water/seasonings.
     cook_now: bool = Field(default=False, strict=True)
     craving: str = Field(default="", max_length=300, strict=True)
+    search_mode: Literal["ordinary", "experimental"] = "ordinary"
     recipe_scope: Literal[
         "meals", "all", "main", "breakfast", "side", "snack", "dessert", "beverage", "component"
     ] = "meals"

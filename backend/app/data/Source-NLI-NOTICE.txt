@@ -1,0 +1,12 @@
+CraveWise Experimental search uses the published, pretrained
+cross-encoder/nli-MiniLM2-L6-H768 under Apache License 2.0.
+See MiniLM-LICENSE.txt for the license text.
+
+Upstream: https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768
+Revision: b95119ce93d3e065de6214e38cd4a97b0f2f2c6d
+Original artifact: onnx/model_quint8_avx2.onnx
+The author publishes three labels in order: contradiction, entailment, neutral.
+CraveWise does not modify or train these weights. Its classifications are
+uncalibrated model signals, not verified food properties or allergy guidance.
+Model/tokenizer checksums are pinned in app/services/source_nli.py.
+Recipe credits and original license terms remain in the catalog and snapshot.
