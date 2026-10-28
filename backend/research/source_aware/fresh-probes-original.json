@@ -1,0 +1,108 @@
+{
+  "pairs": [
+    {
+      "id": "pair_01_relation_binding",
+      "family": "relation_binding",
+      "queries": [
+        "lemon butter on salmon and plain steamed green beans",
+        "lemon butter on green beans and plain pan seared salmon"
+      ],
+      "documents": [
+        "Sear the salmon fillet in a dry skillet with salt. In a separate pan, melt butter with fresh lemon juice. Transfer the cooked salmon to a warm plate and spoon the warm lemon butter directly over the fish. Steam the whole green beans in water until tender, drain completely, and serve them alongside the fish completely plain without sauce or butter.",
+        "Heat a skillet and sear the salmon fillet seasoned only with salt, adding no fat or sauces to the fish. In a saucepan, whisk fresh lemon juice into melted butter. Steam fresh green beans, drain, and immediately toss the hot beans in the lemon butter until thoroughly glazed. Plate the buttered green beans next to the plain, unglazed salmon."
+      ],
+      "rationale": "Both documents contain identical ingredients (salmon, green beans, lemon butter) and identical cooking techniques (searing, steaming). Matching requires strictly binding the modifier 'lemon butter' to the intended entity (salmon in d0, green beans in d1) while confirming the unseasoned state of the other."
+    },
+    {
+      "id": "pair_02_final_state_reversal",
+      "family": "final_state_after_reversing_operations",
+      "queries": [
+        "crisp skin chicken thighs finished dry without braising",
+        "chicken thighs browned first then braised until skin is soft"
+      ],
+      "documents": [
+        "Place chicken thighs skin-side down in a hot skillet and cook until the skin is deep golden and completely crisp. Remove the chicken and rest it on an elevated wire rack. Simmer diced tomatoes and wine in the skillet to make a sauce. Ladle sauce onto the plate and set the dry chicken on top to ensure the skin remains crackling crisp.",
+        "Melt oil in a heavy Dutch oven. Sear the chicken thighs skin-side down until golden brown and crackling. Pour chicken broth and wine directly over the thighs until they are mostly submerged, including the skin. Cover tightly with a heavy lid and simmer over low heat for 45 minutes until the skin turns completely tender, soft, and gelatinous."
+      ],
+      "rationale": "Both recipes describe rendering and browning the chicken skin until crisp in early steps. Document d0 preserves the crisp state by resting on a rack, whereas d1 reverses the state by submerging and simmering the skin in liquid until soft."
+    },
+    {
+      "id": "pair_03_sauce_vs_coating",
+      "family": "separate_sauce_vs_coating",
+      "queries": [
+        "fried chicken cutlets served with dipping sauce on the side",
+        "fried chicken cutlets tossed and coated directly in sauce"
+      ],
+      "documents": [
+        "Dredge chicken cutlets in seasoned breadcrumbs and shallow fry in hot vegetable oil until deeply browned and crunchy. Drain briefly on paper towels, slice into thick strips, and arrange on a dry platter. Whisk honey, chili flakes, and soy sauce in a small ceramic bowl. Set the dipping bowl beside the chicken strips, leaving the fried crust completely dry.",
+        "Coat thin chicken cutlets in breadcrumbs and fry in hot vegetable oil until crisp and cooked through. In a wide stainless steel bowl, whisk honey, soy sauce, and red chili flakes into a sticky glaze. Transfer the hot, freshly fried chicken directly into the bowl and toss vigorously until every piece is completely coated and wet with glaze."
+      ],
+      "rationale": "Both documents involve fried chicken cutlets and an identical chili-honey-soy sauce. Document d0 serves the sauce in an isolated ramekin for dipping, while d1 directly drenches and coats the cutlets in the glaze."
+    },
+    {
+      "id": "pair_04_retained_liquid",
+      "family": "retained_vs_discarded_cooking_liquid",
+      "queries": [
+        "pasta with reserved starchy cooking water emulsified into sauce",
+        "pasta with cooking water completely drained and discarded"
+      ],
+      "documents": [
+        "Cook spaghetti in four quarts of boiling salted water until al dente. Carefully dip a heatproof measuring cup into the pot and save one cup of the cloudy, starchy cooking water. Empty the remaining water through a colander. Return pasta to the skillet with grated pecorino, pour in the reserved cooking liquid, and stir vigorously to form a creamy, cohesive sauce.",
+        "Drop spaghetti into boiling salted water and cook until tender. Dump the entire contents of the pot through a fine mesh colander resting over the sink, allowing all of the cooking water to pour down the drain until empty. Shake the colander thoroughly so no moisture remains. Dump dry pasta into a bowl and mix with olive oil."
+      ],
+      "rationale": "Both documents describe boiling pasta in salted water. Document d0 explicitly captures and retains the liquid to build an emulsion, whereas d1 explicitly dumps all liquid down the drain, leaving no reserved liquid."
+    },
+    {
+      "id": "pair_05_optional_ingredient_scope",
+      "family": "optional_ingredient_scope",
+      "queries": [
+        "strictly dairy-free pesto without optional cheese additions",
+        "pesto requiring parmesan cheese blended into the core paste"
+      ],
+      "documents": [
+        "In a mortar, grind fresh basil leaves, sea salt, toasted pine nuts, and raw garlic cloves into a smooth green paste. Stream in extra virgin olive oil while pounding continuously until a rich sauce forms. The core paste is completely dairy-free. Note: Diners may optionally scatter grated parmesan across individual plates at the table, but omit this step entirely.",
+        "Combine fresh basil leaves, pine nuts, garlic, and coarse sea salt in a food processor. Pulse several times, then add finely grated parmesan cheese directly into the bowl. Process continuously while slowly drizzling in olive oil. The grated cheese is mandatory to bind the oils and basil into an integrated, creamy emulsion before plating."
+      ],
+      "rationale": "Document d0 formulates a baseline recipe free of dairy, isolating cheese to an optional table garnish that can be skipped. Document d1 integrates the dairy component as a mandatory structural binding agent within the primary processing step."
+    },
+    {
+      "id": "pair_06_quantity_comparison",
+      "family": "quantity_comparison_with_explicit_reference",
+      "queries": [
+        "garlic broth using at least five whole heads of garlic",
+        "garlic broth using no more than two cloves of garlic total"
+      ],
+      "documents": [
+        "Take six whole heads of garlic and slice each head horizontally across the middle to expose the cloves. Place all twelve cut halves into a stockpot with leeks, thyme, and two quarts of water. Bring to a gentle boil and simmer for two hours until an intensely pungent, sweet, and heavily concentrated garlic broth develops.",
+        "Slice two leeks, one carrot, and precisely two single cloves of garlic into thin rounds. Place into a pot with two quarts of fresh water and a pinch of salt. Simmer gently for forty minutes, then strain out all solids. The resulting broth is clean and delicate, with the pair of cloves contributing only an extremely faint hint of garlic."
+      ],
+      "rationale": "The queries specify explicit numerical constraints on garlic quantity. Document d0 uses 6 whole heads (exceeding 'at least 5 heads'), while d1 restricts garlic to exactly 2 cloves (matching 'no more than 2 cloves total')."
+    },
+    {
+      "id": "pair_07_or_condition",
+      "family": "disjunction_or_condition",
+      "queries": [
+        "salad dressing accepting either apple cider vinegar or lemon juice",
+        "salad dressing requiring both apple cider vinegar and lemon juice together"
+      ],
+      "documents": [
+        "In a glass jar, combine olive oil, minced shallot, and Dijon mustard. For the required acid component, pour in two tablespoons of apple cider vinegar; alternatively, if vinegar is unavailable, squeeze in two tablespoons of fresh lemon juice instead. Whisk until blended. Use whichever single acid you prefer to finish the emulsion.",
+        "Measure olive oil, cracked black pepper, and salt into a bowl. Add one tablespoon of tart apple cider vinegar and one tablespoon of fresh lemon juice into the same bowl. Both acidic ingredients must be used together to marry the fermented apple tang with bright citrus fruit notes. Whisk vigorously until the dressing holds together."
+      ],
+      "rationale": "Document d0 defines an exclusive substitution branch (OR disjunction: use vinegar OR lemon juice). Document d1 explicitly mandates conjunctive inclusion (AND conjunction: both acid sources combined simultaneously)."
+    },
+    {
+      "id": "pair_08_negation_absence",
+      "family": "negation_and_counterevidence",
+      "queries": [
+        "raw cabbage salad prepared without any heat or cooking",
+        "cabbage salad wilted with hot cooked dressing"
+      ],
+      "documents": [
+        "Finely shred green cabbage and carrots into thin ribbons. Place the vegetables in an iced bowl to keep them cold and crisp. In a separate bowl, whisk mayonnaise, cider vinegar, and celery seeds without heating. Pour the cold dressing over the cabbage and toss gently. Serve immediately chilled, ensuring the vegetables remain completely raw and uncooked.",
+        "Finely shred green cabbage into a large heatproof bowl. In a small saucepan over medium flame, combine bacon fat, cider vinegar, and sugar, bringing the mixture to a rolling boil. Pour the boiling liquid directly over the shredded cabbage, tossing continuously so the heat collapses the cell walls and wilts the leaves into a warm, cooked slaw."
+      ],
+      "rationale": "Document d0 provides explicit counterevidence against heat application, maintaining a chilled raw state. Document d1 applies a boiling dressing that directly cooks and wilts the vegetable tissue."
+    }
+  ]
+}

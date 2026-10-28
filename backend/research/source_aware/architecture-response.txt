@@ -1,0 +1,311 @@
+# Systems & Research Engineering Memo: Evaluation of Source-Aware Method Search
+
+**To:** Engineering Leadership & Product Team  
+**From:** Independent Systems & Research Engineering  
+**Subject:** Adversarial Assessment and Architecture Review of Opt-In Method-Aware Recipe Search  
+**Constraints:** 2 vCPU cores, 1.0 GB total system memory, 0 cloud/provider API calls, no training pipeline, preservation of existing MiniLM dense baseline + hard filters ("Ordinary Search").
+
+---
+
+## 1. Adversarial Architecture Critique & Conservative Fallback Design
+
+The proposed pipeline—dense/lexical head selection $\rightarrow$ recipe window precomputation $\rightarrow$ cross-encoder scoring—contains critical failure modes inherent to recipe semantics and resource-constrained inference.
+
+### Core Failure Modes
+
+1. **Cherry-Picking Intermediate States (The State-Mutation Blindspot)**  
+   Cooking is a directed, state-transforming process. A naive passage selector or cross-encoder scoring a window containing `"fry chicken skin until blistered and crisp"` will register high entailment/relevance for `"crispy skin chicken"`. However, step 6 may read `"submerge chicken in braising liquid and simmer covered for 45 minutes"`, which completely softens the skin. Extracting local snippets breaks temporal causality. A recipe is an imperative state machine, not a bag of topical assertions.
+
+2. **Optional Ingredient Branches & Counterfactual Paths**  
+   Recipe authors frequently include conditionals: *"Optional: garnish with crushed peanuts"*, *"If you prefer a thicker sauce, stir in cornstarch slurry"*, or *"Substitute tofu for beef if vegetarian"*. Standard lexical and cross-encoder models assign positive relevance to matched entities regardless of whether they exist inside an optional branch or conditional guard. Without syntactic scoping, searching for an ingredient matches recipes where that ingredient is merely suggested as a variation.
+
+3. **Relation Binding Failures (Entity-Action-Target Misalignment)**  
+   Cross-encoders relying on cross-attention often degrade into soft entity co-occurrence when presented with complex clauses. For a query like `"toss asparagus in garlic butter and serve salmon plain"`, a recipe that *"brushes garlic butter onto salmon and steams asparagus plain"* features near-identical lexical and semantic overlap. The self-attention layers frequently fail to strictly bind the modifier/action to the exact target noun phrase.
+
+4. **Absent vs. Contradictory Evidence (Open-World Semantic Vacuum)**  
+   Pretrained Natural Language Inference (NLI) operates under an open-world assumption: unmentioned details yield a `neutral` classification. In recipe search, users operate under a closed-world expectation: if a query specifies *"no added salt"* or *"without butter"*, the omission of salt or butter is an intended match, whereas an explicit mention of adding butter is a contradiction. Conversely, an NLI model trained on general text often treats trivial stylistic variance as contradiction or uncertainty.
+
+5. **Question-vs.-Hypothesis Syntax Mismatch in Pretrained NLI**  
+   NLI models (e.g., trained on MNLI/SNLI) expect pairs of declarative assertions:  
+   - *Premise:* *"The sauce was simmered in a separate pot and served on the side."*  
+   - *Hypothesis:* *"The sauce is not poured over the meat."*  
+   Search queries are telegraphic, keyword-heavy, or interrogative: `"sauce on side not coated chicken"`. Feeding raw search queries into an NLI cross-encoder introduces severe out-of-distribution distortion. Heuristically templating queries into pseudo-declarative sentences introduces syntactic biases that degrade accuracy.
+
+6. **Conjunctive Queries and Penalty Dilution**  
+   In multi-clause queries (*"crispy skin AND sauce on the side AND under 4 cloves garlic"*), standard cross-encoders output a single aggregated score. Strong satisfaction of two clauses can numerically mask the total violation of the third. An unweighted or pooled cross-encoder does not behave as a logical `AND`.
+
+7. **Unsafe Negative Constraints (Dietary / Allergy Hazard)**  
+   A statistical cross-encoder or soft reranker must **never** handle safety-critical constraints (e.g., gluten-free, peanut allergy, vegan). A 0.90 entailment score with a 0.10 contradiction probability represents an unacceptable physical safety hazard. Soft scoring cannot replace deterministic exclusions.
+
+---
+
+### Conservative Ranking Design
+
+To maintain stability and avoid penalty dilution, the scoring pipeline must decouple logical filtering from semantic scoring:
+
+```
+[Incoming Query]
+       │
+       ▼
+┌───────────────────────────────────────────────┐
+│ 1. Deterministic Hard Filters (Safety/Diet)   │ ──(Violated)──► [Exclude Document]
+└───────────────────────────────────────────────┘
+       │ (Pass)
+       ▼
+┌───────────────────────────────────────────────┐
+│ 2. Hybrid Baseline Retrieval (MiniLM + BM25)  │ ──► Candidate Head (Top K = 15)
+└───────────────────────────────────────────────┘
+       │
+       ▼
+┌───────────────────────────────────────────────┐
+│ 3. Conservative Constraint Gating             │
+│    - Deterministic Regex/Lexicon Check        │ ──(Contradicted)──► Demote to Bottom
+│    - Clause-level scoring (if multi-clause)   │
+└───────────────────────────────────────────────┘
+       │
+       ▼
+┌───────────────────────────────────────────────┐
+│ 4. Bounded Cross-Encoder Score Integration   │
+│    Score = α·Score_base + (1-α)·Score_method  │
+└───────────────────────────────────────────────┘
+```
+
+- **Top-$K$ Head Budget:** Bound the reranking head strictly to $K \le 15$ candidates.
+- **Score Formulation:**  
+  $$\text{FinalScore} = \alpha \cdot S_{\text{ordinary}} + (1 - \alpha) \cdot S_{\text{method\_rerank}} - \beta \cdot P(\text{contradiction})$$  
+  Where $\alpha \ge 0.4$ ensures the baseline dense relevance anchors the result, preventing high-scoring semantic anomalies with poor overall topical fit from overtaking the top positions.
+
+---
+
+### Bounded Fallback Design (Hardware Constraints: 2 vCPU, 1 GB RAM)
+
+On a dual-core machine with 1 GB total RAM, running concurrent ONNX neural inference alongside an active web server can trigger out-of-memory (OOM) kills or CPU thread starvation.
+
+| Parameter | Operational Threshold | Enforcement Mechanism |
+| :--- | :--- | :--- |
+| **Inference Wall-Clock Budget** | **120 ms max** | Per-request cancellation context (`deadline`). |
+| **Worker Concurrency** | **Max 1 active thread** | Thread-pool semaphore (`intra_op_num_threads=1`). |
+| **Candidate Cap ($K$)** | **15 documents** | Slice array prior to tokenization. |
+| **Max Sequence Length** | **192 tokens** | Truncate document context; skip docs exceeding token limit. |
+| **Memory Tripwire** | **> 850 MB RSS** | If process memory hits 85% of 1 GB, skip reranker instantly. |
+
+**Fallback Mechanism:**  
+If the deadline expires, an exception occurs, or the memory tripwire fires:
+1. Terminate the cross-encoder task immediately.
+2. Return the Ordinary Search result list verbatim.
+3. Attach response headers/metadata: `{"method_search_applied": false, "fallback_reason": "timeout|resource_constraint"}`.
+4. Do not retry within the same request lifecycle.
+
+---
+
+### UI Claims to Prohibit
+
+The UI must avoid misleading user-facing claims:
+- **Prohibited:** *"Allergen-Safe"*, *"Dietary-Certified"*, or *"Guaranteed to match your technique"*.
+- **Prohibited:** *"Understands recipe methods and instructions"*.
+- **Permitted Framing:** *"Experimental Method Search (Beta): Scores recipes based on step and ingredient text matches. Always review the full recipe method before cooking."*
+
+---
+
+## 2. Component Trade-offs, Simpler Alternatives & Minimal Shipping Recommendation
+
+### Comparison of Technical Choices
+
+| Dimension | Option A | Option B | Trade-off Analysis |
+| :--- | :--- | :--- | :--- |
+| **Scoring Objective** | **NLI Cross-Encoder** (Entailment / Contradiction / Neutral) | **Passage Relevance Cross-Encoder** (e.g., MS MARCO MiniLM-L6) | **Relevance Cross-Encoder wins on stability.** NLI enables down-weighting explicit contradictions, but queries are not natural hypotheses. NLI models suffer massive out-of-distribution penalties on search syntax. Passage cross-encoders handle telegraphic search queries naturally, though they struggle with pure logical negation. |
+| **Hypothesis Granularity** | **Full-Query String** | **Clause-Level Decomposed Hypotheses** | **Full-Query wins on compute budget.** Decomposing queries into $M$ clauses requires $M \times K$ forward passes. On 2 vCPUs, $3 \text{ clauses} \times 15 \text{ docs} = 45$ forward passes, running 400–700 ms (unacceptable). Full-query requires 15 passes (~90–120 ms using INT8 ONNX). |
+| **Context Windowing** | **Selected Snippet Window** (~128 tokens) | **Full Sequential Recipe Text** (~512+ tokens) | **Snippet Window wins on memory/speed, loses on causal coherence.** Full context preserves state transitions but quadratic attention over 512 tokens on 2 vCPUs exceeds latency budgets. A hybrid "Structured Digest" is required: ingredients summary + final 2 serving steps. |
+
+---
+
+### Creative Simpler Alternative: Deterministic State-Transition Matcher
+
+Instead of running an uncalibrated neural cross-encoder over noisy steps, implement a **Rule-Guided State & Span Validator** directly on extracted recipe steps:
+
+1. **State Lexicon:** Define a finite mapping of mutative culinary verbs and state adjectives:
+   - *Separation:* `["side", "ramekin", "separate bowl", "dipping"]` vs. `["coat", "toss", "submerge", "drizzle"]`.
+   - *Liquid disposal:* `["drain and discard", "pour down sink"]` vs. `["reserve", "ladle", "emulsify"]`.
+   - *Texture alteration:* `["braise", "steam", "cover"]` (softening) vs. `["broil", "bake uncovered", "fry"]` (crisping).
+2. **Positional State Verification:** When a query contains a state keyword (e.g., *"sauce on side"*), execute a regular expression / span search across the method steps. Verify that the matching step index is the **terminal** action applied to that entity.
+3. **Resource Profile:** Runs in $< 2\text{ ms}$ on a single core, consumes $< 100\text{ KB}$ RAM, involves zero model drift, and provides 100% deterministic, debuggable rationale.
+
+---
+
+### Minimal Viable Implementation Worth Shipping
+
+To test source-aware search without risking memory exhaustion or latency degradation:
+
+1. **Model:** INT8-quantized `cross-encoder/ms-marco-MiniLM-L-6-v2` via ONNX Runtime.
+   - Total model size: ~22 MB on disk / memory.
+   - Thread limit: 1 vCPU thread allocated to ONNX runtime.
+2. **Input Representation (Structured Digest, max 192 tokens):**
+   ```
+   Query: [raw_user_query]
+   Passage: INGREDIENTS: [top 6 primary ingredients] | METHOD: [relevant matched step] ... FINISHING: [final recipe step]
+   ```
+3. **Execution Cap:** $K = 10$ candidates from the hybrid baseline. Wall-clock timeout = $100\text{ ms}$.
+4. **Guardrail:** If the query triggers any allergen or negation term, skip neural reranking and maintain Ordinary Search order.
+
+---
+
+## 3. Evaluation and Systems Stress Plan
+
+### Preserving Eligibility & Baseline Parity
+
+```mermaid
+flowchart TD
+    Q[Search Query] --> FilterCheck{Eligibility Filters Passed?}
+    FilterCheck -- No --> Exclude[Drop Document Completely]
+    FilterCheck -- Yes --> Baseline[MiniLM + BM25 Search]
+    
+    Baseline --> ModeCheck{Opt-In Method Search Active?}
+    ModeCheck -- No --> OrdResult[Return Ordinary Search Unchanged]
+    
+    ModeCheck -- Yes --> BudgetCheck{Latency < 120ms & Memory < 850MB?}
+    BudgetCheck -- No --> Fallback[Trigger Silent Fallback]
+    Fallback --> OrdResult
+    
+    BudgetCheck -- Yes --> QuantRerank[INT8 Cross-Encoder Rerank]
+    QuantRerank --> BlendedResult[Return Reranked Results]
+```
+
+- **Invariant Verification:** Let $S_{\text{eligible}}$ be the set of documents satisfying hard dietary and category constraints. For any ranking $R$, $R \subseteq S_{\text{eligible}}$ must hold across 100% of runs. The reranker must never possess the ability to resurrect excluded documents.
+- **Ordinary Parity Test:** For any query executed with `method_search=false`, compare the result permutation against the legacy production output. The diff must be empty.
+
+---
+
+### Operational Concurrency & Lifecycle Stress Vectors
+
+1. **Pagination Drift Under Fallback Inconsistency**  
+   - *Hazard:* A user requests Page 1 (`offset=0, limit=10`). System load is low; the cross-encoder reranks results. The user then navigates to Page 2 (`offset=10, limit=10`). CPU load spikes, the reranker times out, and the system falls back to Ordinary Search. Page 2 of Ordinary Search will likely return documents that were already shown on Page 1 under the reranked order, or drop items entirely.  
+   - *Remediation:* Fallback state must be pinned to the search session cursor, or pagination must operate strictly over a cached candidate ID list generated during the Page 1 evaluation.
+
+2. **Stale Method Indexes vs. Live Invalidation**  
+   - *Hazard:* If precomputed method windows are cached separately from the primary recipe document store, updating an ingredient or editing a method step creates split-brain state.  
+   - *Remediation:* Method windows must not be stored in independent asynchronous indexes unless version-keyed against the recipe `updated_at` timestamp.
+
+3. **Client-Side Toggle Race Conditions**  
+   - *Hazard:* A user toggles "Method Search" ON, then rapidly OFF while the query is in-flight. If the slower reranked response resolves after the fast Ordinary response, the UI displays outdated or unexpected results.  
+   - *Remediation:* The frontend must discard any response whose response `request_id` or `applied_mode` does not match the current client UI state.
+
+4. **Resource Saturation & Deadline Propagation**  
+   - *Stress Benchmark:* 10 concurrent requests on 2 vCPUs.  
+   - *Design Expectation:* Rather than allowing all 10 requests to queue and cause tail latencies to balloon to $> 1500\text{ ms}$, the semaphore must admit 2 active inferences and instantly trigger Ordinary fallback for the remaining 8. Tail latency (p99) must remain bounded by the Ordinary search latency + 120 ms timeout cap.
+
+---
+
+## 4. Synthetic Diagnostic Minimal Pairs
+
+```json
+{
+  "pairs": [
+    {
+      "id": "pair_01_relation_binding",
+      "family": "relation_binding",
+      "queries": [
+        "lemon butter on salmon and plain steamed green beans",
+        "lemon butter on green beans and plain pan seared salmon"
+      ],
+      "documents": [
+        "Sear the salmon fillet in a dry skillet with salt. In a separate pan, melt butter with fresh lemon juice. Transfer the cooked salmon to a warm plate and spoon the warm lemon butter directly over the fish. Steam the whole green beans in water until tender, drain completely, and serve them alongside the fish completely plain without sauce or butter.",
+        "Heat a skillet and sear the salmon fillet seasoned only with salt, adding no fat or sauces to the fish. In a saucepan, whisk fresh lemon juice into melted butter. Steam fresh green beans, drain, and immediately toss the hot beans in the lemon butter until thoroughly glazed. Plate the buttered green beans next to the plain, unglazed salmon."
+      ],
+      "rationale": "Both documents contain identical ingredients (salmon, green beans, lemon butter) and identical cooking techniques (searing, steaming). Matching requires strictly binding the modifier 'lemon butter' to the intended entity (salmon in d0, green beans in d1) while confirming the unseasoned state of the other."
+    },
+    {
+      "id": "pair_02_final_state_reversal",
+      "family": "final_state_after_reversing_operations",
+      "queries": [
+        "crisp skin chicken thighs finished dry without braising",
+        "chicken thighs browned first then braised until skin is soft"
+      ],
+      "documents": [
+        "Place chicken thighs skin-side down in a hot skillet and cook until the skin is deep golden and completely crisp. Remove the chicken and rest it on an elevated wire rack. Simmer diced tomatoes and wine in the skillet to make a sauce. Ladle sauce onto the plate and set the dry chicken on top to ensure the skin remains crackling crisp.",
+        "Melt oil in a heavy Dutch oven. Sear the chicken thighs skin-side down until golden brown and crackling. Pour chicken broth and wine directly over the thighs until they are mostly submerged, including the skin. Cover tightly with a heavy lid and simmer over low heat for 45 minutes until the skin turns completely tender, soft, and gelatinous."
+      ],
+      "rationale": "Both recipes describe rendering and browning the chicken skin until crisp in early steps. Document d0 preserves the crisp state by resting on a rack, whereas d1 reverses the state by submerging and simmering the skin in liquid until soft."
+    },
+    {
+      "id": "pair_03_sauce_vs_coating",
+      "family": "separate_sauce_vs_coating",
+      "queries": [
+        "fried chicken cutlets served with dipping sauce on the side",
+        "fried chicken cutlets tossed and coated directly in sauce"
+      ],
+      "documents": [
+        "Dredge chicken cutlets in seasoned breadcrumbs and shallow fry in hot vegetable oil until deeply browned and crunchy. Drain briefly on paper towels, slice into thick strips, and arrange on a dry platter. Whisk honey, chili flakes, and soy sauce in a small ceramic bowl. Set the dipping bowl beside the chicken strips, leaving the fried crust completely dry.",
+        "Coat thin chicken cutlets in breadcrumbs and fry in hot vegetable oil until crisp and cooked through. In a wide stainless steel bowl, whisk honey, soy sauce, and red chili flakes into a sticky glaze. Transfer the hot, freshly fried chicken directly into the bowl and toss vigorously until every piece is completely coated and wet with glaze."
+      ],
+      "rationale": "Both documents involve fried chicken cutlets and an identical chili-honey-soy sauce. Document d0 serves the sauce in an isolated ramekin for dipping, while d1 directly drenches and coats the cutlets in the glaze."
+    },
+    {
+      "id": "pair_04_retained_liquid",
+      "family": "retained_vs_discarded_cooking_liquid",
+      "queries": [
+        "pasta with reserved starchy cooking water emulsified into sauce",
+        "pasta with cooking water completely drained and discarded"
+      ],
+      "documents": [
+        "Cook spaghetti in four quarts of boiling salted water until al dente. Carefully dip a heatproof measuring cup into the pot and save one cup of the cloudy, starchy cooking water. Empty the remaining water through a colander. Return pasta to the skillet with grated pecorino, pour in the reserved cooking liquid, and stir vigorously to form a creamy, cohesive sauce.",
+        "Drop spaghetti into boiling salted water and cook until tender. Dump the entire contents of the pot through a fine mesh colander resting over the sink, allowing all of the cooking water to pour down the drain until empty. Shake the colander thoroughly so no moisture remains. Dump dry pasta into a bowl and mix with olive oil."
+      ],
+      "rationale": "Both documents describe boiling pasta in salted water. Document d0 explicitly captures and retains the liquid to build an emulsion, whereas d1 explicitly dumps all liquid down the drain, leaving no reserved liquid."
+    },
+    {
+      "id": "pair_05_optional_ingredient_scope",
+      "family": "optional_ingredient_scope",
+      "queries": [
+        "strictly dairy-free pesto without optional cheese additions",
+        "pesto requiring parmesan cheese blended into the core paste"
+      ],
+      "documents": [
+        "In a mortar, grind fresh basil leaves, sea salt, toasted pine nuts, and raw garlic cloves into a smooth green paste. Stream in extra virgin olive oil while pounding continuously until a rich sauce forms. The core paste is completely dairy-free. Note: Diners may optionally scatter grated parmesan across individual plates at the table, but omit this step entirely.",
+        "Combine fresh basil leaves, pine nuts, garlic, and coarse sea salt in a food processor. Pulse several times, then add finely grated parmesan cheese directly into the bowl. Process continuously while slowly drizzling in olive oil. The grated cheese is mandatory to bind the oils and basil into an integrated, creamy emulsion before plating."
+      ],
+      "rationale": "Document d0 formulates a baseline recipe free of dairy, isolating cheese to an optional table garnish that can be skipped. Document d1 integrates the dairy component as a mandatory structural binding agent within the primary processing step."
+    },
+    {
+      "id": "pair_06_quantity_comparison",
+      "family": "quantity_comparison_with_explicit_reference",
+      "queries": [
+        "garlic broth using at least five whole heads of garlic",
+        "garlic broth using no more than two cloves of garlic total"
+      ],
+      "documents": [
+        "Take six whole heads of garlic and slice each head horizontally across the middle to expose the cloves. Place all twelve cut halves into a stockpot with leeks, thyme, and two quarts of water. Bring to a gentle boil and simmer for two hours until an intensely pungent, sweet, and heavily concentrated garlic broth develops.",
+        "Slice two leeks, one carrot, and precisely two single cloves of garlic into thin rounds. Place into a pot with two quarts of fresh water and a pinch of salt. Simmer gently for forty minutes, then strain out all solids. The resulting broth is clean and delicate, with the pair of cloves contributing only an extremely faint hint of garlic."
+      ],
+      "rationale": "The queries specify explicit numerical constraints on garlic quantity. Document d0 uses 6 whole heads (exceeding 'at least 5 heads'), while d1 restricts garlic to exactly 2 cloves (matching 'no more than 2 cloves total')."
+    },
+    {
+      "id": "pair_07_or_condition",
+      "family": "disjunction_or_condition",
+      "queries": [
+        "salad dressing accepting either apple cider vinegar or lemon juice",
+        "salad dressing requiring both apple cider vinegar and lemon juice together"
+      ],
+      "documents": [
+        "In a glass jar, combine olive oil, minced shallot, and Dijon mustard. For the required acid component, pour in two tablespoons of apple cider vinegar; alternatively, if vinegar is unavailable, squeeze in two tablespoons of fresh lemon juice instead. Whisk until blended. Use whichever single acid you prefer to finish the emulsion.",
+        "Measure olive oil, cracked black pepper, and salt into a bowl. Add one tablespoon of tart apple cider vinegar and one tablespoon of fresh lemon juice into the same bowl. Both acidic ingredients must be used together to marry the fermented apple tang with bright citrus fruit notes. Whisk vigorously until the dressing holds together."
+      ],
+      "rationale": "Document d0 defines an exclusive substitution branch (OR disjunction: use vinegar OR lemon juice). Document d1 explicitly mandates conjunctive inclusion (AND conjunction: both acid sources combined simultaneously)."
+    },
+    {
+      "id": "pair_08_negation_absence",
+      "family": "negation_and_counterevidence",
+      "queries": [
+        "raw cabbage salad prepared without any heat or cooking",
+        "cabbage salad wilted with hot cooked dressing"
+      ],
+      "documents": [
+        "Finely shred green cabbage and carrots into thin ribbons. Place the vegetables in an iced bowl to keep them cold and crisp. In a separate bowl, whisk mayonnaise, cider vinegar, and celery seeds without heating. Pour the cold dressing over the cabbage and toss gently. Serve immediately chilled, ensuring the vegetables remain completely raw and uncooked.",
+        "Finely shred green cabbage into a large heatproof bowl. In a small saucepan over medium flame, combine bacon fat, cider vinegar, and sugar, bringing the mixture to a rolling boil. Pour the boiling liquid directly over the shredded cabbage, tossing continuously so the heat collapses the cell walls and wilts the leaves into a warm, cooked slaw."
+      ],
+      "rationale": "Document d0 provides explicit counterevidence against heat application, maintaining a chilled raw state. Document d1 applies a boiling dressing that directly cooks and wilts the vegetable tissue."
+    }
+  ]
+}
+```
+
+*Disclaimer: The synthetic minimal pairs above are independent AI-authored diagnostic tests designed to evaluate ranking systems, not validated culinary advice or empirical human baseline data.*

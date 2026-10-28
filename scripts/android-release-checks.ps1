@@ -28,6 +28,12 @@ function Assert-AndroidReleaseBackend($Health, $Schema) {
     if ($Health.status -ne 'ok' -or -not $preferences.get -or -not $preferences.put) {
         throw 'Deploy the healthy GET/PUT preference backend before publishing.'
     }
+    $mode = $Schema.components.schemas.MealSearchConstraints.properties.search_mode
+    $applied = $Schema.components.schemas.RecommendationResponse.properties.applied_search_mode
+    if ($mode.default -cne 'ordinary' -or $mode.enum -cnotcontains 'ordinary' -or
+        $mode.enum -cnotcontains 'experimental' -or $applied.enum -cnotcontains 'experimental') {
+        throw 'Deploy the compatible Ordinary/Experimental search backend before publishing.'
+    }
 }
 
 function Assert-AndroidReleaseCode([long]$Code, $Previous, [switch]$VerifyOnly) {
