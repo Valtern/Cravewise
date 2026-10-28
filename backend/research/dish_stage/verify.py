@@ -9,7 +9,7 @@ from app.services.source_evidence import source_text
 from research.cpu_distillation.data import read
 from research.dish_stage.analyze import analyze
 from research.dish_stage.experiment import MODES, summarize
-from research.dish_stage.rank import abstains, field_orders, field_rank, validate_plan
+from research.dish_stage.rank import abstains, field_orders, field_rank, head, validate_plan
 from research.known_item.dataset import frozen_catalog
 from research.source_aware.evaluate import bounds
 
@@ -57,6 +57,8 @@ def verify():
         if abstains(row["plan"], row["status"]):
             assert row["orders"]["identity"] == row["orders"]["conditions"] == ordinary
         channels = field_orders(row["text"], ordinary, titles, ingredients)
+        assert row["pool"] == head(ordinary, channels[0])
+        assert row["stage_abstained"] == abstains(row["plan"], row["status"])
         assert row["orders"]["fields"] == (
             ordinary if row["status"] else field_rank(ordinary, channels)
         )
@@ -65,6 +67,17 @@ def verify():
             assert row["orders"]["current"] == old[row["id"]]["orders"]["experimental"]
             labels = previous[row["id"]]["teacher"]["labels"]
             assert row["metrics"] == {m: bounds(row["orders"][m], labels) for m in MODES}
+            grades = {int(rid): max(range(4), key=lambda i: p[i]) for rid, p in labels.items()}
+            assert row["first"] == {
+                mode: (
+                    "unknown"
+                    if ids[0] not in grades
+                    else "useful"
+                    if grades[ids[0]] <= 1
+                    else "other"
+                )
+                for mode, ids in row["orders"].items()
+            }
     for case, audit in zip(
         read(ROOT / "audit-input.json")["cases"],
         read(ROOT / "audit-primary.json")["rows"],

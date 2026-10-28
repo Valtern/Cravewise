@@ -1,0 +1,28 @@
+{
+  "xml": {
+    "before_sha256": "304ad8975b49e9d6a98fb6bd7f51c73f8b999c7a9a1b38181d23639b5d510c50",
+    "candidate_sha256": "623b84dbfb015e41afe24f98ee43cde3419ee5306963df1ac9f5fe16bb03b06c",
+    "prior_paragraphs": 909,
+    "appended_paragraphs": 13,
+    "prior_xml_bytes_preserved": true,
+    "other_zip_members_unchanged": 16,
+    "words_added": 810
+  },
+  "pages": {
+    "baseline_pages": 85,
+    "candidate_pages": 87,
+    "prior_pages_text_identical": true,
+    "prior_pages_pixel_identical": true,
+    "new_page_images": [
+      "C:\\Users\\anton\\.codex\\visualizations\\2026\\10\\19\\01a1526d-560d-7c82-94a8-b7c2672078b4\\dish-stage-20261028\\word\\history-page-86.png",
+      "C:\\Users\\anton\\.codex\\visualizations\\2026\\10\\19\\01a1526d-560d-7c82-94a8-b7c2672078b4\\dish-stage-20261028\\word\\history-page-87.png"
+    ]
+  },
+  "installation": {
+    "installed": "D:\\Internship project\\Documentation\\Cravewise dev documentation.docx",
+    "sha256": "623b84dbfb015e41afe24f98ee43cde3419ee5306963df1ac9f5fe16bb03b06c",
+    "pages": 87,
+    "prior_pages_preserved": 85
+  },
+  "visual_review": "All appended pages visually reviewed; previous pages are pixel-identical."
+}

@@ -187,7 +187,8 @@ Across all 73 requests, p95 **added** work is .032 s for C/I and .062 s for D.
 Cheap startup is 5.56 s; observed peak process working set is 330.6 MB decimal,
 including snapshot/model/index, versus 488.2 MB after loading/running B. These
 are process observations, not incremental model sizes or container capacity
-guarantees. Cheap runs had zero observed errors, with deliberate abstention.
+guarantees. Cheap runs had zero observed errors. I/D deliberately abstain on
+6/48 consumed requests and 8/25 new controls, retaining exact Ordinary rankings.
 B retains five historical timeouts in 48; the 25 new controls have 23 applied
 requests, two guards and zero timeouts. New-control B median/p95 is 2.813/3.468 s.
 Do not pool old/new timing cohorts as a production latency estimate.
@@ -264,7 +265,21 @@ records are other dishes. This is a bounded catalog task, not proof of general
 catalog insufficiency, and it will not resolve an unspecified “less cheesy”
 comparison. Do not start another model-training or architecture campaign.
 
-Validation and final Word preservation evidence are recorded in the package's
-`validation.json` and `word-history-verification.json`. Reproduction instructions
-are in its README. The 85 historical Word pages are protected by exact OOXML,
-paragraph, extracted-text and pixel comparisons before the append is installed.
+Implementation push CI [40711218005](https://github.com/Valtern/Cravewise/actions/runs/40711218005)
+and PR CI [40711229444](https://github.com/Valtern/Cravewise/actions/runs/40711229444)
+pass at `7148196`: **1,381 backend tests / four skips**, Flutter and study checks.
+Android safety passes and signed publication is skipped. The first CI attempt
+correctly exposed ignored local log files in the manifest; packaging was repaired
+without changing experimental scores. The actual Git archive was checked before
+the successful retry. Local full-suite validation was 1,358 passes / 26 environment
+skips, followed by the added artifact-integrity test; Flutter has 201 passes,
+study contracts ten passes, and Android release safety 93 passes.
+
+The Word log is now **87 pages**: every previous **85 pages** is text- and
+pixel-identical, all **909 earlier paragraphs** and original XML outside the
+insertion are preserved, and 16 other package members are unchanged. The two
+appended pages were visually reviewed before atomic installation. Its SHA256 is
+`623b84dbfb015e41afe24f98ee43cde3419ee5306963df1ac9f5fe16bb03b06c`.
+All **34 package artifacts** and 365 complete-order metrics reproduce without
+inference. Validation and preservation proofs are in `validation.json` and
+`word-history-verification.json`; reproduction commands are in the README.

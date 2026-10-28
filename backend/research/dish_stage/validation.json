@@ -23,7 +23,7 @@
   },
   "gpu_jobs_started": 0,
   "reproduction": {
-    "artifacts": 33,
+    "artifacts": 34,
     "complete_orders": 365,
     "status": "pass"
   },
@@ -44,5 +44,26 @@
       "skipped": 4
     },
     "repair": "Manifest now contains only tracked/unignored deliverables; the useful timeout stderr is archived as .txt. No evaluation scores changed."
+  },
+  "github_implementation": {
+    "head": "7148196f290a415127ceefcf807e40ec8992e212",
+    "push_ci": 40711218005,
+    "pr_ci": 40711229444,
+    "conclusion": "success",
+    "backend_passed": 1381,
+    "backend_skipped": 4,
+    "android_safety": 40711229381,
+    "signed_publication": "skipped"
+  },
+  "main_unchanged": "2129241daad6f7a33db25643277cd94a355d9cb0",
+  "public_release_unchanged": {
+    "version": "0.7.11",
+    "build": 30
+  },
+  "word": {
+    "pages": 87,
+    "prior_pages_identical": 85,
+    "prior_paragraphs": 909,
+    "added_paragraphs": 13
   }
 }
