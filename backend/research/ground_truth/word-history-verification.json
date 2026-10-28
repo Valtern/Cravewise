@@ -1,0 +1,27 @@
+{
+  "preservation": {
+    "before_sha256": "bdda86960f457aec4d1888aa3429395af3044c2bca229c232334a50beade7f3f",
+    "candidate_sha256": "21f1a03d9a278d93aef60eb23c93908f42fe68aae78182b4e847a03924268a75",
+    "prior_paragraphs": 887,
+    "appended_paragraphs": 9,
+    "prior_xml_bytes_preserved": true,
+    "other_zip_members_unchanged": 16,
+    "words_added": 658
+  },
+  "verification": {
+    "baseline_pages": 82,
+    "candidate_pages": 83,
+    "prior_pages_text_identical": true,
+    "prior_pages_pixel_identical": true,
+    "new_page_images": [
+      "C:\\Users\\anton\\.codex\\visualizations\\2026\\10\\19\\01a1526d-560d-7c82-94a8-b7c2672078b4\\ground-truth-20261028\\word\\history-page-83.png"
+    ]
+  },
+  "installation": {
+    "installed": "D:\\Internship project\\Documentation\\Cravewise dev documentation.docx",
+    "sha256": "21f1a03d9a278d93aef60eb23c93908f42fe68aae78182b4e847a03924268a75",
+    "pages": 83,
+    "prior_pages_preserved": 82
+  },
+  "new_pages_visually_reviewed": true
+}
