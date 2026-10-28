@@ -23,12 +23,26 @@
   },
   "gpu_jobs_started": 0,
   "reproduction": {
-    "artifacts": 36,
+    "artifacts": 33,
     "complete_orders": 365,
     "status": "pass"
   },
   "known_limitations": [
     "26 local environment-dependent skips; CI PostgreSQL supplies the database cases.",
     "Existing live recommendation requests timed out; no prototype or operational change deployed."
-  ]
+  ],
+  "ci_initial_failure": {
+    "runs": [
+      40710492415,
+      40710485112
+    ],
+    "head": "1460e51435eadedc5f8fb04a6ad0b08727d93929",
+    "reason": "Manifest incorrectly included ignored local stderr.log files; a clean Git checkout lacked them.",
+    "tests_before_failure": {
+      "passed": 1380,
+      "failed": 1,
+      "skipped": 4
+    },
+    "repair": "Manifest now contains only tracked/unignored deliverables; the useful timeout stderr is archived as .txt. No evaluation scores changed."
+  }
 }
