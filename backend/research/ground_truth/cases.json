@@ -1,0 +1,1130 @@
+{
+  "version": "craving-ground-truth-v1",
+  "cases": [
+    {
+      "id": "p01-1",
+      "scenario": "chocolate-dessert",
+      "group": "chocolate-dessert",
+      "split": "validation",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 101,
+      "text": "I'd like a smooth chocolate dessert made by blending tofu, chilled overnight. A small bowl is fine.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chocolate dessert",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "tofu blended into the dessert",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "smooth texture",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "overnight chilling",
+          "importance": "essential"
+        },
+        {
+          "id": "c5",
+          "claim": "small serving bowl",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "active time versus elapsed readiness; comparison needs a reference",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p01-2",
+      "scenario": "chocolate-dessert",
+      "group": "chocolate-dessert",
+      "split": "validation",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 101,
+      "text": "Chocolate mousse made with tofu, ready to eat in fifteen minutes with no chilling step.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chocolate mousse",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "tofu in the mousse",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "ready within fifteen minutes",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "no chilling required",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "active time versus elapsed readiness; comparison needs a reference",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p01-3",
+      "scenario": "chocolate-dessert",
+      "group": "chocolate-dessert",
+      "split": "validation",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Could you find me a lighter chocolate dessert, like the one I usually make?",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chocolate dessert",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "lighter than the user's usual dessert, reference missing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "active time versus elapsed readiness; comparison needs a reference",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p02-1",
+      "scenario": "butter-sauce",
+      "group": "butter-sauce",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 184,
+      "text": "A buttery lemon sauce thickened with egg yolks, whisked over simmering water. A little pepper is okay.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "butter in the sauce",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "lemon in the sauce",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "egg yolk thickening",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "whisk over simmering water",
+          "importance": "essential"
+        },
+        {
+          "id": "c5",
+          "claim": "pepper",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "component",
+      "rationale": "component-only exhaustive opportunity; do not infer richness from a name",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p02-2",
+      "scenario": "butter-sauce",
+      "group": "butter-sauce",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "I want a standalone hollandaise-style lemon sauce based on yogurt, without any egg or butter.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "standalone lemon sauce",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "yogurt base",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "no egg",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "no butter",
+          "importance": "essential"
+        }
+      ],
+      "scope": "component",
+      "rationale": "component-only exhaustive opportunity; do not infer richness from a name",
+      "exhaustive_review": true
+    },
+    {
+      "id": "p02-3",
+      "scenario": "butter-sauce",
+      "group": "butter-sauce",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "A sauce less rich than regular hollandaise, but still with that same taste.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "hollandaise-like taste",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "less rich than regular hollandaise, reference missing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "component",
+      "rationale": "component-only exhaustive opportunity; do not infer richness from a name",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p03-1",
+      "scenario": "potato-omelet",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 367,
+      "text": "Breakfast eggs with ham and green onion, cooked over browned potato strips until the eggs are firm.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "breakfast eggs",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "ham and green onion in the eggs",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "browned potato strips underneath",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "egg firm throughout",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "method attaches to potatoes; egg final state; joins rolled-egg group",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p03-2",
+      "scenario": "potato-omelet",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "I fancy a rolled omelet with crispy potato layers inside and a cold yogurt centre for breakfast.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "rolled omelet",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "crispy potato layers inside",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "cold yogurt centre",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "method attaches to potatoes; egg final state; joins rolled-egg group",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p03-3",
+      "scenario": "potato-omelet",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Can you get me a breakfast omelet that's lighter but still filling?",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "breakfast omelet",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "lighter, dimension and reference unspecified",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "filling, threshold unspecified",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "method attaches to potatoes; egg final state; joins rolled-egg group",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p04-1",
+      "scenario": "berry-bowl",
+      "group": "berry-bowl",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 754,
+      "text": "Something for breakfast with pureed strawberries stirred into Greek yogurt, kept cold and served in a bowl.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "breakfast bowl",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "strawberries pureed",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "puree stirred into Greek yogurt",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "served cold",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "serving temperature explicit; unsupported probe independent of source",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p04-2",
+      "scenario": "berry-bowl",
+      "group": "berry-bowl",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "A breakfast bowl of strawberry yogurt with a hot crisp shell enclosing a frozen liquid centre.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "strawberry yogurt bowl",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "hot crisp enclosing shell",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "frozen liquid centre",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "serving temperature explicit; unsupported probe independent of source",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p04-3",
+      "scenario": "berry-bowl",
+      "group": "berry-bowl",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "A strawberry yogurt bowl, less sweet than the shop version I had yesterday.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "strawberry yogurt bowl",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "less sweet than yesterday's shop version, reference missing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "serving temperature explicit; unsupported probe independent of source",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p05-1",
+      "scenario": "chicken-fricassee",
+      "group": "chicken-fricassee",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 637,
+      "text": "Chicken with mushrooms and a sour-cream sauce poured over it, tender rather than crispy. Potatoes would be nice.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chicken",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "mushrooms",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "sour-cream sauce poured over chicken",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "tender final chicken",
+          "importance": "essential"
+        },
+        {
+          "id": "c5",
+          "claim": "potatoes",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "sauce versus coating and tender versus final crispness",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p05-2",
+      "scenario": "chicken-fricassee",
+      "group": "chicken-fricassee",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 637,
+      "text": "Chicken fricassee with mushrooms, but a dry crunchy crust after the simmer and a separate frozen sour-cream dip.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chicken and mushrooms",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "crunchy final crust after simmer",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "separate frozen sour-cream dip",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "sauce versus coating and tender versus final crispness",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p05-3",
+      "scenario": "chicken-fricassee",
+      "group": "chicken-fricassee",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Chicken with creamy sauce, but make it less heavy for me.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chicken with served creamy sauce",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "less heavy, dimension and reference missing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "sauce versus coating and tender versus final crispness",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p06-1",
+      "scenario": "cold-pasta",
+      "group": "cold-pasta",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 657,
+      "text": "Cold pasta with chickpeas and summer vegetables, tossed in oil and vinegar. Parmesan on top is optional for me.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "cold pasta",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "chickpeas and summer vegetables",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "oil-vinegar dressing",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "parmesan topping",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "cooled pasta is not soup; negotiable topping must not become essential",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p06-2",
+      "scenario": "cold-pasta",
+      "group": "cold-pasta",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Cold chickpea pasta with the vegetables cooked inside each noodle, sitting in a hot clear broth.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "cold pasta",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "chickpea and vegetables inside noodles",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "served in hot clear broth",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "cooled pasta is not soup; negotiable topping must not become essential",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p06-3",
+      "scenario": "cold-pasta",
+      "group": "cold-pasta",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Cold pasta please, like a salad or maybe in broth, whichever suits me better.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "cold pasta",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "salad versus broth preference unresolved",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "cooled pasta is not soup; negotiable topping must not become essential",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p07-1",
+      "scenario": "satay",
+      "group": "satay",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 428,
+      "text": "Grilled chicken strips with a thick peanut sauce on the side for dipping. Skewers don't matter.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "grilled chicken strips",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "thick peanut sauce",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "served for dipping",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "skewers",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separate sauce branch and elapsed marination time",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p07-2",
+      "scenario": "satay",
+      "group": "satay",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 428,
+      "text": "Grilled chicken satay with a peanut dip, all ready from raw chicken in five minutes including the marinade.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "grilled chicken satay",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "peanut dip",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "raw to ready within five minutes including marinade",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separate sauce branch and elapsed marination time",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p07-3",
+      "scenario": "satay",
+      "group": "satay",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Satay with the sauce less spicy than usual. I don't know which curry paste I normally have.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "satay",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "sauce less spicy than usual, reference and paste unspecified",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separate sauce branch and elapsed marination time",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p08-1",
+      "scenario": "oatmeal",
+      "group": "oatmeal",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 482,
+      "text": "Warm breakfast oats cooked in milk with banana and nuts, with an egg stirred in and cooked too.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "breakfast oats",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "cooked in milk",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "banana and nuts",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "egg added and cooked",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "ingredient presence versus stage; familiar food not identified",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p08-2",
+      "scenario": "oatmeal",
+      "group": "oatmeal",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "A savoury breakfast oat waffle with melted tofu hidden in a crispy onion shell.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "savoury oat waffle",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "tofu filling",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "crispy onion shell",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "ingredient presence versus stage; familiar food not identified",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p08-3",
+      "scenario": "oatmeal",
+      "group": "oatmeal",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Porridge like I ate growing up, but make it higher protein.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "childhood porridge identity unknown",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "higher protein than unspecified reference",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "ingredient presence versus stage; familiar food not identified",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p09-1",
+      "scenario": "clam-rice",
+      "group": "clam-rice",
+      "split": "validation",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 813,
+      "text": "Japanese clam rice with mushrooms and carrot, cooking the rice in the clam liquid before mixing everything together.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "clam rice",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "mushrooms and carrot",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "rice cooked in clam cooking liquid",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "ingredients combined for serving",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separation and recombination order, culturally specific intent",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p09-2",
+      "scenario": "clam-rice",
+      "group": "clam-rice",
+      "split": "validation",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 813,
+      "text": "Clam rice with mushrooms, but the rice must be cooked separately in plain water and never touch clam cooking liquid.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "clam rice with mushrooms",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "rice cooked in plain water separately",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "rice never touches clam cooking liquid",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separation and recombination order, culturally specific intent",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p09-3",
+      "scenario": "clam-rice",
+      "group": "clam-rice",
+      "split": "validation",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "That Japanese rice dish with shellfish I had on holiday, can you make it less salty?",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Japanese shellfish rice dish identity unspecified",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "less salty than holiday version, reference missing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separation and recombination order, culturally specific intent",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p10-1",
+      "scenario": "chilled-miso",
+      "group": "chilled-miso",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 825,
+      "text": "A cold miso soup with sliced cucumber and shiso, mixed with cold water and served straight away.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "cold miso soup",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "sliced cucumber and shiso",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "mixed with cold water",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "served after mixing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "cold water goes into final soup, not just washing",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p10-2",
+      "scenario": "chilled-miso",
+      "group": "chilled-miso",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "A hot crunchy cucumber miso soup where the cucumber stays frozen inside a steamed dumpling.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "hot cucumber miso soup",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "crunchy cucumber",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "frozen cucumber inside steamed dumpling",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "cold water goes into final soup, not just washing",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p10-3",
+      "scenario": "chilled-miso",
+      "group": "chilled-miso",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "A miso soup like the cold one my family makes, but warmer and less intense.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "family cold miso soup reference unknown",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "warmer and less intense, dimensions unspecified",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "cold water goes into final soup, not just washing",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p11-1",
+      "scenario": "rolled-egg",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 888,
+      "text": "Gyeranmari with chopped green onion rolled through soft eggs, cooked gently so they do not brown, then sliced.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Korean rolled egg",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "green onion in egg mixture",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "soft egg not browned",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "sliced after rolling",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "explicit final softness; no safety inference or unsafe recommendation",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p11-2",
+      "scenario": "rolled-egg",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 888,
+      "text": "Korean rolled egg with green onion, browned crisp all over and served with a frozen centre.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Korean rolled egg with green onion",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "browned crisp exterior",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "frozen centre at serving",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "explicit final softness; no safety inference or unsafe recommendation",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p11-3",
+      "scenario": "rolled-egg",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Korean eggs, that rolled thing, with the same texture as last time but less cooked.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Korean rolled egg",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "same texture as last time, reference missing",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "less cooked, intended safe endpoint unspecified",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "explicit final softness; no safety inference or unsafe recommendation",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p12-1",
+      "scenario": "rice-cakes",
+      "group": "rice-cakes",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 945,
+      "text": "Pan-fried ciba rice cakes coated in beaten egg, softened on low heat and turned until golden. Brown sugar sounds good.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "ciba rice cakes",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "beaten egg coating",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "softened by low-heat pan frying",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "turned until golden",
+          "importance": "essential"
+        },
+        {
+          "id": "c5",
+          "claim": "brown sugar",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "coating versus filling and cooking state; exhaustive breakfast scope",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p12-2",
+      "scenario": "rice-cakes",
+      "group": "rice-cakes",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 945,
+      "text": "Breakfast ciba rice cakes with an egg coating, chilled for serving and never pan-fried or browned.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "breakfast ciba rice cakes",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "egg coating",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "served chilled",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "never pan fried or browned",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "coating versus filling and cooking state; exhaustive breakfast scope",
+      "exhaustive_review": true
+    },
+    {
+      "id": "p12-3",
+      "scenario": "rice-cakes",
+      "group": "rice-cakes",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Rice cakes for breakfast, not the dry cracker kind, soft like the ones I remember.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "soft breakfast rice cakes",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "remembered type not identified",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "coating versus filling and cooking state; exhaustive breakfast scope",
+      "exhaustive_review": false
+    }
+  ]
+}
