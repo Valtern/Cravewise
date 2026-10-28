@@ -24,7 +24,7 @@ def verify():
         )
         assert hashlib.sha256(raw).hexdigest() == expected["sha256"], name
     assert hashlib.sha256(INDEX_PATH.read_bytes()).hexdigest() == INDEX_SHA256
-    result = read(ROOT / "ranking-head8.json.gz")
+    result = read(ROOT / "ranking-head8-v2.json.gz")
     previous = read(ROOT.parent / "cpu_distillation/evaluation.json.gz")["results"]
     assert result["policy"] == POLICY and result["index_sha256"] == INDEX_SHA256
     assert result["queries"] == len(result["rows"]) == 48
@@ -60,10 +60,14 @@ def verify():
         (a["grade"] == "COMPLETE") == (b["grade"] == "COMPLETE")
         for a, b in zip(primary, supporting, strict=True)
     )
-    runtime = read(ROOT / "runtime.json")
+    runtime = read(ROOT / "runtime-v2.json")
     assert runtime["cold"]["fallback"] == "loading"
     assert runtime["busy"]["fallback"] == "busy"
     assert runtime["cached"]["applied"] == "experimental"
+    live = read(ROOT / "live-source-preflight-v2.json")
+    assert live["active_records"] == 888 and not live["mismatches"] and live["writes"] == 0
+    rebuilt = read(ROOT / "index-rebuild-v2.json")
+    assert rebuilt["sha256"] == INDEX_SHA256 and rebuilt["independent_rebuild_identical"]
     print(
         json.dumps(
             {

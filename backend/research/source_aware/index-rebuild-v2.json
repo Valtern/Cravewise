@@ -1,0 +1,10 @@
+{
+  "bytes": 5247731,
+  "expanded_bytes": 7703494,
+  "independent_rebuild_identical": true,
+  "records": 888,
+  "representation": "ordered-source-context-v2",
+  "sha256": "82c1cdf22734552ae8e714e90093349cdc80b69d1c2a428d4bb596790e2ca751",
+  "snapshot_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+  "windows": 3155
+}

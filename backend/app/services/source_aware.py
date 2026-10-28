@@ -21,9 +21,9 @@ from app.services import semantic
 from app.services.source_evidence import REPRESENTATION, context, fingerprint, hypothesis
 from app.services.source_nli import MODEL_REVISION, NliScorer
 
-POLICY = "ordered-context-nli-head8-v1"
+POLICY = "ordered-context-nli-head8-v2"
 INDEX_PATH = BACKEND_DIR / "app/data/source_aware_index.json.gz"
-INDEX_SHA256 = "6218315124fb92d6477e7b770c06e2f0b6eaa3d77d3df77da21a4c7bc52a22be"
+INDEX_SHA256 = "82c1cdf22734552ae8e714e90093349cdc80b69d1c2a428d4bb596790e2ca751"
 logger = logging.getLogger(__name__)
 
 

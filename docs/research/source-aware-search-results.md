@@ -24,9 +24,10 @@ identical Phase 1, whole-source overlapping windows, bounded complementary
 candidate discovery, ordered source context, three-way NLI, conservative blended
 head ranking, unchanged tail, revision hashing and pagination. The frozen
 snapshot has 888 records, 884 eligible under unlimited budget/all scope. The
-new index holds 3,155 windows and is 5,247,400 bytes, SHA-256
-`6218315124fb92d6477e7b770c06e2f0b6eaa3d77d3df77da21a4c7bc52a22be`.
-A separate rebuild reproduced this artifact exactly.
+canonical v2 index holds 3,155 windows and is 5,247,731 bytes, SHA-256
+`82c1cdf22734552ae8e714e90093349cdc80b69d1c2a428d4bb596790e2ca751`.
+The original v1 exact rebuild and observations remain in the package.
+A separate v2 rebuild also reproduced the current artifact exactly.
 
 We considered the existing failed generic MS MARCO cross-encoder experiment,
 deterministic culinary extraction, source-window retrieval alone and a small
@@ -40,7 +41,8 @@ and [Sentence Transformers NLI documentation](https://github.com/huggingface/sen
 establish the pretrained objective, Apache-2.0 license and class order.
 We use the 82.1-million-parameter int8 export at revision
 `b95119ce93d3e065de6214e38cd4a97b0f2f2c6d`, with pinned file hashes.
-No model weights are fitted or selected on this comparison.
+No training or weight tuning is performed. Model/objective choice and candidate
+capacity are development decisions, so these results are not independent validation.
 
 ## Full catalog comparison
 
@@ -53,16 +55,16 @@ are read unchanged, and unjudged items are never assigned irrelevance.
 
 | Observed top-five proxy | Ordinary | Experimental |
 | --- | --- | --- |
-| Useful P@5 | 20.00% | 20.00–24.58% |
-| Complete P@5 | 10.00% | 10.00–14.58% |
-| At least one useful recipe | 36/48 | 37–40/48 |
-| At least one complete recipe | 24/48 | 24–28/48 |
-| Known useful first result | 31/48 | 27/48 lower bound |
+| Useful P@5 | 20.00% | 20.00–23.75% |
+| Complete P@5 | 10.00% | 10.00–13.75% |
+| At least one useful recipe | 36/48 | 37–38/48 |
+| At least one complete recipe | 24/48 | 24–27/48 |
+| Known useful first result | 31/48 | 29/48 lower bound |
 
-The ranges assign all eleven unjudged Experimental cards respectively zero or
-full credit. Only 39 of 48 Experimental top fives are fully judged. These bounds
-do not establish superiority. On known useful card counts there are two query
-wins, two losses and 44 ties; one request gains an observed useful result and
+The ranges assign all nine unjudged Experimental cards respectively zero or
+full credit. Only 40 of 48 Experimental top fives are fully judged. These bounds
+do not establish superiority. On known useful card counts there is one query
+win, one loss and 46 ties; one request gains an observed useful result and
 none loses its last observed useful result. The first-result proxy worsens.
 Do not claim 70% genuine craving success from these AI labels.
 
@@ -97,33 +99,41 @@ mismatching claims**. Relative ordering can improve while absolute support
 remains wrong. The UI therefore displays no generated food-property assertions
 or satisfaction percentage.
 
-A primary source review of twelve selected actual recipe/request cases was
+A primary source review of twelve selected v1 recipe/request cases was
 written before reading the blinded Gemini supporting review. Four support the
 complete craving and eight miss an essential condition; both reviews agree on
 that binary distinction for all twelve. They disagree on whether four incomplete
 cases should be called partial or unsupported. These selected cases deliberately
 inspect errors and are not a random precision estimate. Historical Qwen labels
-are not regraded. For example, Turkish Red Lentil Soup adds a teacher-useful card
-to a ham-and-lentil request while supplying no ham. That is a metric gain with a
-clear essential-condition failure.
+are not regraded. For example, v1 added Turkish Red Lentil Soup as a teacher-useful
+card for a ham-and-lentil request while supplying no ham. That is a metric gain
+with a clear essential-condition failure. V2 no longer introduces that card for
+this request; the original audit and disagreement remain visible.
 
 ## Concrete outcomes and remaining failures
 
-* Steamed Braised Noodles falls from first to third for pork belly and celery
-  over steamed noodles; baked ham pasta rises to first. This is a real ranking
-  regression even though the complete recipe stays in the top five.
+* Steamed Braised Noodles remains first in v2 for pork belly and celery over
+  steamed noodles. V1 demoted it to third behind baked ham pasta. That earlier
+  regression remains in the observations rather than being discarded.
 * Shrimp Fettuccine Alfredo falls from first to fifth for garlic-powder shrimp
   over fettuccine. The promoted lemon-butter shrimp has fresh garlic and no pasta.
-* The correct Cantonese brisket/radish/star-anise recipe falls from first to
-  third behind tomato meat sauce and vegetable stew.
+* The correct Cantonese brisket/radish/star-anise recipe stays first in v2;
+  v1 placed it third behind tomato meat sauce and vegetable stew. This sensitivity
+  to ingredient-list context is itself a model limitation.
 * Mapo Tofu stays first in both modes. The earlier named-dish regression is not
   repeated in this selected smoke check.
-* For the short crispy sweet/tangy meat example, Guobaorou moves from third to
-  second, but Plain Lassi still leads. This remains an unsatisfactory result.
+* For the short crispy sweet/tangy meat example, v2 keeps the original top five,
+  with Guobaorou third and Plain Lassi leading. V1 moved Guobaorou to second.
+  Neither result satisfies the craving well.
 * Pineapple pizza with less cheese retains pineapple desserts/drinks ahead of
   pizza. The experimental model does not resolve dish identity and comparative
   cheese preference here. Spicy tomato soup with less sourness also retains the
   original top five; sourness is not established.
+* V2's one observed useful-request gain adds Insamcha for a savory herbal tonic
+  with simmered lotus seeds. The source has ginseng, jujubes, water and honey,
+  but no lotus seeds. It is a partial teacher-label win, not complete satisfaction.
+  The one card-count loss is the mixed-language tofu/broccoli noodle-soup request,
+  whose known useful top-five count drops from two to one.
 
 Full source coverage in the offline index is not full context in the NLI input.
 The overview/relevant-window/ending selection can omit earlier component links,
@@ -143,14 +153,14 @@ that Railway inference has identical speed.
 The first 20-candidate implementation was not shippable within its three-second
 budget: all 48 requests fell back. A separate uncapped diagnostic took about
 eight seconds for seventeen selected passages. Candidate capacity was reduced
-for that performance reason, before the smaller model's quality comparison.
+for that performance reason, before the smaller scoring pool's quality comparison.
 The initial source-context serialization bug and all timed-out observations are
 retained separately; failed experiments are not silently replaced.
 
-For the final head of at most eight, NLI/index load took 0.766 seconds. Added
-source inference had median 3.196 seconds and maximum 4.516 seconds, including
-timeout overhead; **3/48 (6.25%)** fell back at the 4.5-second cutoff. Peak process
-working set was 481,353,728 bytes, about 459 MiB. Existing MiniLM scoring alone
+For the final canonical v2 head of at most eight, NLI/index load took 0.875 seconds.
+Added source inference had median 3.508 seconds and maximum 4.562 seconds,
+including timeout overhead; **5/48 (10.42%)** fell back at the 4.5-second cutoff.
+Peak process working set was 481,148,928 bytes, about 459 MiB. MiniLM scoring alone
 had median 0.109 seconds in this diagnostic. Short two-document probes were much
 faster and were not used as the serving latency estimate.
 
@@ -160,6 +170,17 @@ execution for seven public non-guard queries, cache reuse, and a concurrent
 one second of unchanged Phase 1/serialization work in that run. Local Docker
 was unavailable, so no container-limit fit result is claimed. Live Railway
 latency/memory and deployment identifiers are recorded after rollout.
+
+The first deployment exposed a source-order mismatch and returned honest
+`loading`, then `unavailable` responses while health and authentication stayed
+healthy. SQL ingredient relationships have no defined iteration order, and the
+snapshots used mixed ordering conventions. Representation v2 sorts canonical
+ingredient names and rebuilds the index; method order is unchanged. A read-only
+preflight using the restricted API role confirms all **888 live public sources
+match**, with zero writes. Reversal tests cover every frozen recipe. The entire
+48-query evaluation is repeated and retained as `ranking-head8-v2.json.gz`;
+all v1 observations and original grades remain unchanged. Timing variability
+also contributes to differences in fallbacks between runs.
 
 ## Antigravity contribution
 

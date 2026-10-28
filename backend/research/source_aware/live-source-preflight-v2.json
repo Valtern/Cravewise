@@ -1,0 +1,8 @@
+{
+  "kind": "Read-only live public recipe source preflight",
+  "role": "restricted API",
+  "active_records": 888,
+  "index_sha256": "82c1cdf22734552ae8e714e90093349cdc80b69d1c2a428d4bb596790e2ca751",
+  "mismatches": [],
+  "writes": 0
+}

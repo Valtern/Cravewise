@@ -16,6 +16,18 @@ from app.services import source_evidence as evidence
 from app.services import source_nli
 
 
+def test_source_fingerprint_does_not_depend_on_database_relationship_order():
+    from test_recommendations import meal, requirement
+
+    first, second = requirement("chicken"), requirement("rice", optional=True)
+    first.ingredient.id, second.ingredient.id = 10, 2
+    recipe = meal([first, second])
+    before = evidence.source_text(recipe)
+    recipe.ingredients = [second, first]
+    assert evidence.source_text(recipe) == before
+    assert "Optional: rice" in before and before.index("chicken") < before.index("rice")
+
+
 @pytest.fixture
 def engine(tmp_path, monkeypatch):
     text = "Chicken. Ingredients: chicken. Preparation: fry chicken. Serve hot."
