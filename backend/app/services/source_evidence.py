@@ -3,13 +3,18 @@
 import hashlib
 import re
 
-REPRESENTATION = "ordered-source-context-v1"
+REPRESENTATION = "ordered-source-context-v2"
 MAX_SOURCE_CHARS = 40000
 
 
 def source_text(recipe):
     ingredients = []
-    for line in recipe.ingredients:
+    # SQL relationship iteration has no ordering guarantee. Canonical names are
+    # unique per recipe and stable across both database and snapshot orderings.
+    for line in sorted(
+        recipe.ingredients,
+        key=lambda item: item.ingredient.normalized_name,
+    ):
         name = line.ingredient.normalized_name
         amount = line.source_measure
         if not amount:

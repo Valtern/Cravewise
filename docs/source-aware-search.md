@@ -48,7 +48,8 @@ cook-now boundary. Recipe content, prices, attribution and all feasible IDs
 remain intact. Experimental changes order and craving provenance only.
 
 The offline artifact contains 3,155 overlapping windows over all 888 frozen
-source records, using quantities, explicitly marked optional ingredients and
+source records, with ingredient names in canonical alphabetical order,
+using quantities, explicitly marked optional ingredients and
 ordered instructions. Each window has a pinned MiniLM embedding; its complete
 text remains available even beyond the original 256-token representation.
 Source footers are excluded from model input; returned recipe credits remain.
@@ -105,6 +106,13 @@ the whole experiment fall back; no stale evidence is mixed into the result.
 The 32-entry in-memory result cache includes policy, model revision, craving
 hash input, all eligible IDs, source hashes and original cosine scores.
 No customer query is persisted or added to logs by this feature.
+
+Representation v2 canonicalizes the ingredient list before indexing and live
+fingerprinting. SQL relationship iteration is unordered, and the historical
+snapshots used mixed list orderings. The initial rollout safely returned
+`unavailable` for this mismatch. The follow-up verifies every one of the 888
+live public recipe records against the v2 index in a read-only transaction,
+and tests reversed relationship lists without changing method order or content.
 
 ## Flutter behavior and delivery
 

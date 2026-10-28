@@ -9,7 +9,13 @@ The 48 requests and Qwen grades are **already consumed development diagnostics**
 Unjudged cards get bounds, never automatic zero relevance. Full rankings, failures
 and the final timed observations are retained. `ranking-first` records the
 serialized-context bug, `ranking-context-fixed` records all 48 three-second
-timeouts at head20, and `ranking-head8` is the final bounded comparison. Timings
+timeouts at head20, and `ranking-head8` is the initial bounded comparison.
+`ranking-head8-v2` is the final canonical-source comparison. SQL relationship
+iteration is unordered; v2 sorts ingredient names without changing method order.
+All 888 live public sources match the corrected artifact in a read-only preflight,
+and every frozen recipe is checked with reversed ingredient lists. The original
+v1 data and `runtime.json` remain; `runtime-v2.json` records the corrected adapter.
+Timings
 are observed, not deterministic benchmarks; rerunning under load can change
 fallbacks. Stored metrics can be reproduced exactly without inference.
 
