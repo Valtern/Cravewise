@@ -12,6 +12,11 @@ The [runtime contract](docs/source-aware-search.md) and
 [measured comparison](docs/research/source-aware-search-results.md) explain its
 mixed results and limitations. No general accuracy improvement is established.
 
+The [November latency recovery and bounded token experiment](docs/research/retrieval-recovery-2026-11-07.md)
+records the deployed database/region fixes and one rejected promotion. Fresh
+complex-query HTTP checks took about 1.8–2.0 seconds Ordinary and 2.7–2.9 seconds
+Experimental. MiniLM remains the default; the new offline ranker is not deployed.
+
 The [first formal Phase 1 evaluation](docs/research/phase1-results.md) compares 104
 frozen scenarios with an independent reference calculation. See the
 [protocol](docs/research/phase1-protocol.md) and

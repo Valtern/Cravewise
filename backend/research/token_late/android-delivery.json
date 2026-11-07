@@ -1,0 +1,10 @@
+{
+  "release": "v0.7.12",
+  "version_code": 31,
+  "source_commit": "5ff304a8d67c5fab7ced0cddf565c68e1f5c29ae",
+  "source_pr": 45,
+  "public_apk_bytes": 55740255,
+  "public_apk_sha256": "c859ed85be3c182245bbf0434e99ca37a0ff3c1661d731cf450aa9ec6317dca1",
+  "ci_run": 42323513585,
+  "ci_conclusion": "success"
+}

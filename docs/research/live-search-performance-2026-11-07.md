@@ -1,7 +1,7 @@
 # Live search latency recovery — 7 November 2026
 
-Status: confirmed query fixes are implemented and under verification. This file
-will record the reviewed main deployment and end-to-end results when completed.
+Status: deployed and verified through focused PR #45, main merge `5ff304a`.
+The single API instance now runs in Singapore near its existing database.
 No retrieval experiment has been promoted by this performance change.
 
 ## Evidence and cause
@@ -80,13 +80,33 @@ after the bounded checks and both local key files and the task host record were
 deleted. No account/customer data was read by the profiling scripts, no live
 migration/grant/write was performed, and no GPU session was started.
 
-The focused delivery must exclude PR #42's research. Development stays on
-`experimental`; the already-merged, existing `codex/source-aware-search` branch
-can carry only the verified patch to a new PR. Main CI, Railway source identity,
-public search/auth/constraint checks and automatic Android delivery must complete
-before this recovery is declared deployed. A single-instance API region move
-near the existing database can address the confirmed network distance without
-an infrastructure upgrade; measure and record it separately if applied.
+The focused delivery excluded PR #42's research. Development stayed on
+`experimental`; the existing `codex/source-aware-search` branch carried only the
+verified patch to PR #45. Main CI and automatic signed Android delivery passed.
+Railway served main `5ff304a8d67c5fab7ced0cddf565c68e1f5c29ae` in SFO first:
+Ordinary all-catalog 11.226 s first / 6.174 s warm; Experimental 6.116 s loading
+fallback / 9.071 s applied. Breakfast Ordinary 2.910/2.518 s, Experimental
+3.885/3.339 s.
+
+An atomic single-replica placement change then removed SFO from the API and set
+Singapore `asia-southeast1-eqsg3a=1`. Successful deployment
+`1c753296-b258-46cd-9ad1-50158f47cfd5` uses the same main source. All eight
+corresponding search responses are hash-identical. Ordinary all-catalog measured
+2.105/1.647 s; Experimental 1.664 s loading fallback / 2.724 s applied. Breakfast
+Ordinary .811/.654 s, Experimental 1.104/.965 s. Three fresh complex cravings take
+1.837–1.987 s Ordinary and 2.725–2.841 s Experimental. A concurrent pair also
+completed, in 3.840/2.610 s. Small ordered samples and repeated NLI cache access
+are disclosed; these are not production percentiles.
+
+The 926-ingredient catalog, account-route rejection, existing auth capabilities,
+disabled minimum-build enforcement, exclusions, pagination and zero results for
+strict empty-pantry cook-now all passed. API memory after queries is 427 MB;
+8-vCPU/8-GB limits remain. Price-sync/cleanup both deployed the reviewed source
+successfully and remain in SFO. No source archive, account or study data was
+changed. Android v0.7.12/build31 was published automatically; streaming the actual
+55,740,255-byte public APK verified its release SHA256. Full sanitized evidence
+is in `backend/research/token_late/latency-verification.json` and the
+[bounded retrieval report](retrieval-recovery-2026-11-07.md).
 
 ## Primary implementation references
 

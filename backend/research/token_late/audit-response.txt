@@ -1,0 +1,323 @@
+# Independent Source-Evidence Audit of Public Recipe Cards
+
+> **Notice:** The evaluations below are AI judgments based strictly on the text provided in [audit-public.json](file:///C:/Users/anton/.codex/visualizations/2026/10/19/01a1526d-560d-7c82-94a8-b7c2672078b4/retrieval-20261107/blind/audit-public.json), and do not represent independent human ground truth.
+
+---
+
+## Case 01
+
+**Craving:** *"Fancying a rustic 面包抹酱 that is chunky and coarse rather than blended smooth."*
+
+### Card Judgments
+
+```json
+{
+  "card": "01A",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "Steamed Braised Noodles.",
+  "explanation": "The recipe is for a traditional Chinese steamed noodle dish with pork belly and vegetables, which completely violates the required dish identity of a coarse bread spread (面包抹酱)."
+}
+```
+
+```json
+{
+  "card": "01B",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "Shaanxi Oil-Splashed Noodles.",
+  "explanation": "The recipe describes Shaanxi oil-splashed wheat noodles, completely failing the core craving and dish identity of a bread spread (面包抹酱)."
+}
+```
+
+### Pairwise Comparison & Synthesis
+- **Outcome:** Tie (Both `mismatch`).
+- **Critical Evaluation:** Neither card supports the craving in any manner. Both cards present staple Chinese noodle dishes (Steamed Braised Noodles and Shaanxi Oil-Splashed Noodles) rather than a chunky, rustic bread spread.
+
+---
+
+## Case 02
+
+**Craving:** *"Ordering savoury 芝士烤鸡胸 that is less cheesy and simmered in broth instead of baked."*
+
+### Card Judgments
+
+```json
+{
+  "card": "02A",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "pork belly (五花肉 350g);",
+  "explanation": "The recipe is for steamed braised noodles featuring pork belly. It contains no chicken breast and no cheese, violating the core dish identity and protein requirements."
+}
+```
+
+```json
+{
+  "card": "02B",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "beef top sirloin steak (1 lb lean beef top sirloin, sliced very thin);",
+  "explanation": "Although the dish is simmered in broth, it is a Japanese-style noodle soup featuring beef top sirloin rather than chicken breast, and contains no cheese (a preparation note merely mentions regular tofu's texture in casseroles), completely missing the primary protein and dairy requirements."
+}
+```
+
+### Pairwise Comparison & Synthesis
+- **Outcome:** Tie (Both `mismatch`).
+- **Critical Evaluation:** Neither recipe supports the craving. While 02B utilizes broth simmering, it is an udon noodle soup built around beef top sirloin with no cheese or chicken breast. 02A is a pork belly noodle dish. Neither card matches the core craving of 芝士烤鸡胸.
+
+---
+
+## Case 03
+
+**Craving:** *"Seeking mildly spiced 印度香饭 prepared with less chilli powder and crispy pan-fried lamb."*
+
+### Card Judgments
+
+```json
+{
+  "card": "03A",
+  "verdict": "useful",
+  "essential_violation": "yes",
+  "quote": "Add the mutton/ lamb and 2 cups (500ml) of water.",
+  "explanation": "The card provides an authentic Lamb Biriyani (印度香饭) with basmati rice, serving the core dish craving. However, the lamb is stewed and simmered in liquid for 40-50 minutes rather than crispy pan-fried. In addition, 'less chilli powder' is an unanchored relative attribute that cannot be substantiated from the 1 Tbsp specified."
+}
+```
+
+```json
+{
+  "card": "03B",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "mussel (1 lb (500g) Mussels);",
+  "explanation": "The recipe is for Honghaptang, a Korean clear mussel soup. It contains neither lamb nor rice and bears no relation to Indian biryani (印度香饭)."
+}
+```
+
+### Pairwise Comparison & Synthesis
+- **Outcome:** 03A preferred over 03B (`useful` vs. `mismatch`).
+- **Critical Evaluation:** 03A serves the core culinary identity of 印度香饭 (Lamb Biriyani) with lamb and spiced basmati rice, but fails complete support because the lamb is boiled/stewed in water rather than pan-fried crispy, and the relative claim 'less chilli powder' lacks an external reference baseline. 03B is an unrelated Korean seafood soup. Neither card supports the complete craving.
+
+---
+
+## Case 04
+
+**Craving:** *"Wishing for a rich 火腿扁豆汤 that is chilled cold and not slow-cooked."*
+
+### Card Judgments
+
+```json
+{
+  "card": "04A",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "cucumber (小1本); miso paste (大さじ2～2と1/2); shiso leaf (4枚); water (4カップ).",
+  "explanation": "While this is a chilled soup, it is a Japanese cucumber-miso soup that completely lacks ham (火腿) and lentils (扁豆), violating the core dish identity and essential ingredients."
+}
+```
+
+```json
+{
+  "card": "04B",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "japanese-style beef and noodle soup.",
+  "explanation": "The card provides a hot beef and udon noodle soup, lacking both ham (火腿) and lentils (扁豆), and served hot rather than chilled."
+}
+```
+
+### Pairwise Comparison & Synthesis
+- **Outcome:** Tie (Both `mismatch`).
+- **Critical Evaluation:** Neither source provides a ham and lentil soup (火腿扁豆汤). 04A matches only the chilled soup serving state but contains cucumber and miso with no ham or lentils. 04B is a hot beef noodle soup. Both are complete mismatches.
+
+---
+
+## Case 05
+
+**Craving:** *"Dreaming of a comforting bowl of noodle soup instead of 炒面, not too oily with cubed tofu and broccoli."*
+
+### Card Judgments
+
+```json
+{
+  "card": "05A",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "Tofu and Cashew Chow Mein.",
+  "explanation": "The recipe is explicitly for Chow Mein (炒面), a dry stir-fried noodle dish, directly violating the explicit craving requirement for a 'noodle soup instead of 炒面'."
+}
+```
+
+```json
+{
+  "card": "05B",
+  "verdict": "useful",
+  "essential_violation": "unclear",
+  "quote": "frozen stir-fry vegetables (1 bag (12 oz) frozen vegetable stir-fry);",
+  "explanation": "The recipe is a comforting broth-based noodle soup containing diced (cubed) firm silken tofu, directly addressing the core desire for noodle soup over chow mein. However, broccoli is neither confirmed nor excluded because the vegetable component is underspecified as generic 'frozen vegetable stir-fry', and 'not too oily' is an unanchored relative attribute."
+}
+```
+
+### Pairwise Comparison & Synthesis
+- **Outcome:** 05B preferred over 05A (`useful` vs. `mismatch`).
+- **Critical Evaluation:** 05B matches the requested format—a comforting noodle soup rather than fried noodles—and includes cubed/diced tofu in broth. However, 05B cannot be rated complete because broccoli is not explicitly stated in the generic frozen vegetable mix. 05A directly contradicts the prompt's exclusion by being a Chow Mein (炒面) stir-fry.
+
+---
+
+## Case 06
+
+**Craving:** *"I need a light summer lunch side dish of smashed cucumber dressed with minced garlic and vinegar."*
+
+### Card Judgments
+
+```json
+{
+  "card": "06A",
+  "verdict": "complete",
+  "essential_violation": "no",
+  "quote": "Use a kitchen knife to smash the cucumber flat, then chop into 3 cm long bite-sized pieces",
+  "explanation": "All essential conditions are explicitly verified: cucumbers are smashed flat, garlic is minced, and the dish is dressed with vinegar and garlic into a chilled summer side dish."
+}
+```
+
+```json
+{
+  "card": "06B",
+  "verdict": "useful",
+  "essential_violation": "yes",
+  "quote": "cucumber (3 medium cucumber, sliced);",
+  "explanation": "The recipe is a chilled cucumber salad with vinegar serving the general summer side dish craving. However, the cucumbers are sliced rather than smashed, garlic powder is used instead of minced garlic, and the dressing is sour cream-based."
+}
+```
+
+### Pairwise Comparison & Synthesis
+- **Outcome:** 06A preferred over 06B (`complete` vs. `useful`).
+- **Critical Evaluation:** 06A is fully supported by explicit textual evidence for every condition (smashed cucumber technique, minced garlic, and vinegar dressing). 06B provides a plausible cold cucumber side dish but violates specific mechanical and ingredient requirements by using sliced cucumbers, garlic powder, and sour cream.
+
+---
+
+## Case 07
+
+**Craving:** *"Craving a warm stir-fried dish rather than 拍黄瓜, dressed with minced garlic and fragrant sesame oil."*
+
+### Card Judgments
+
+```json
+{
+  "card": "07A",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "Put in the noodles, stir gently with chopsticks to prevent sticking, and cook until the noodles float",
+  "explanation": "The recipe is for boiled wheat noodles with hot cooking oil splashed over the bowl, not a warm stir-fried dish (炒菜). Furthermore, it uses standard cooking oil rather than sesame oil."
+}
+```
+
+```json
+{
+  "card": "07B",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "Remove the pan from the heat and let the kondowole cool completely before serving.",
+  "explanation": "The recipe describes toasted sesame seeds served completely cooled. It contains no garlic, no sesame oil, and does not constitute a warm stir-fried dish."
+}
+```
+
+### Pairwise Comparison & Synthesis
+- **Outcome:** Tie (Both `mismatch`).
+- **Critical Evaluation:** Neither card satisfies the craving. 07A is a boiled noodle preparation utilizing oil-splashing rather than wok stir-frying and lacks sesame oil. 07B is a cooled toasted sesame seed condiment with no garlic. Both are mismatches.
+
+---
+
+## Case 08
+
+**Craving:** *"Relishing a bubbly 鸡肉焗饭 that is prepared extra peppery and not baked dry."*
+
+### Card Judgments
+
+```json
+{
+  "card": "08A",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "Bibim-naengmyeon.",
+  "explanation": "The recipe is for Korean cold buckwheat noodles with beef brisket (Bibim-naengmyeon), bearing no relationship to baked chicken rice (鸡肉焗饭)."
+}
+```
+
+```json
+{
+  "card": "08B",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "Yudemochi(boiled rice cake).",
+  "explanation": "The recipe describes sweet boiled red bean paste dumplings, which is a sweet confection lacking chicken, rice grains, pepper, and baking."
+}
+```
+
+### Pairwise Comparison & Synthesis
+- **Outcome:** Tie (Both `mismatch`).
+- **Critical Evaluation:** Neither card supports the craving for bubbly baked chicken rice (鸡肉焗饭). 08A is a cold beef noodle dish, and 08B is a boiled sweet dumpling. Both are complete mismatches.
+
+---
+
+## Case 09
+
+**Craving:** *"A comforting family supper casserole combining diced chicken, white rice, and vegetables."*
+
+### Card Judgments
+
+```json
+{
+  "card": "09A",
+  "verdict": "useful",
+  "essential_violation": "yes",
+  "quote": "long grain brown rice (1 cup Brown rice, long-grain, regular, dry);",
+  "explanation": "The card provides a baked casserole combining diced chicken and vegetables, serving the core family casserole craving. However, it explicitly requires brown rice rather than the requested white rice, violating a specific essential condition."
+}
+```
+
+```json
+{
+  "card": "09B",
+  "verdict": "complete",
+  "essential_violation": "no",
+  "quote": "rice (2/3 cup Long Grain White Rice);",
+  "explanation": "The recipe explicitly calls for long-grain white rice, cooked chicken, and mixed vegetables (peas, carrots, celery, onion, mushrooms) baked together in a covered baking dish, satisfying all essential conditions for a chicken, white rice, and vegetable casserole."
+}
+```
+
+### Pairwise Comparison & Synthesis
+- **Outcome:** 09B preferred over 09A (`complete` vs. `useful`).
+- **Critical Evaluation:** 09B explicitly supports every essential element: white rice ('Long Grain White Rice'), cooked chicken cut into pieces, and assorted vegetables baked in a family casserole. 09A matches the casserole format, diced chicken, and vegetables, but explicitly uses brown rice instead of white rice.
+
+---
+
+## Case 10
+
+**Craving:** *"In the mood for a comforting family dinner dish of seasoned ground pork mixed with light soy sauce and steamed until tender."*
+
+### Card Judgments
+
+```json
+{
+  "card": "10A",
+  "verdict": "mismatch",
+  "essential_violation": "yes",
+  "quote": "Preheat grill or oven broiler (with rack 3 inches from heat source) on high temperature.",
+  "explanation": "The recipe uses whole pork tenderloin sliced into 1-inch thick pieces and cooks it via grilling or broiling rather than steaming, violating both the ground pork format and the required cooking method."
+}
+```
+
+```json
+{
+  "card": "10B",
+  "verdict": "complete",
+  "essential_violation": "no",
+  "quote": "In a bowl, add minced pork, cooking wine, light soy sauce, white pepper powder, egg, and sesame oil, mix well.",
+  "explanation": "The recipe explicitly calls for ground pork (minced pork) seasoned and mixed with light soy sauce, shaped into a patty, and steamed in a pot with water for 15 minutes until cooked."
+}
+```
+
+### Pairwise Comparison & Synthesis
+- **Outcome:** 10B preferred over 10A (`complete` vs. `mismatch`).
+- **Critical Evaluation:** 10B explicitly verifies all elements: ground/minced pork mixed with light soy sauce and seasonings, then steamed in a covered pot. 10A is a mismatch that prepares whole tenderloin steaks under direct high heat (grilling/broiling).

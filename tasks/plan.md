@@ -1,3 +1,21 @@
+# Latency recovery and bounded semantic experiment 7 November 2026
+
+Current owner contract: repair live latency first; select at most three genuinely
+distinct candidates, one fixed round each, with one targeted defect correction;
+stop when none earns promotion. Develop on experimental. Deliver justified main
+changes separately, without merging PR #42 wholesale. Preserve Ordinary, Phase 1,
+auth, recipe provenance, study data and UI. No GPU or infrastructure upgrade.
+
+Outcome: focused performance PR #45 merged and verified in Singapore using the
+same single API replica; main CI, automatic Android v0.7.12 and actual APK hash
+passed. One trained token late-interaction candidate was frozen before scoring,
+tested once and left offline. No correction was used. Independent AGY public
+research and a blind 20-card source audit are preserved, including disagreements
+and a teacher-label conflict. Final research CI and the exact Word-history append
+complete this milestone. See [results](../docs/research/retrieval-recovery-2026-11-07.md).
+
+The earlier plans below are historical, not a request to restart those experiments.
+
 # CraveWise 1,000 and semantic intelligence (2026-10-13)
 
 Approved brief: the user's attached milestone and explicit Agent Skills request.

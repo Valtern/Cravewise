@@ -1,0 +1,102 @@
+{
+  "01A": {
+    "mode": "ordinary",
+    "query_id": "test-448-2",
+    "recipe_id": 973
+  },
+  "01B": {
+    "mode": "token_late",
+    "query_id": "test-448-2",
+    "recipe_id": 975
+  },
+  "02A": {
+    "mode": "ordinary",
+    "query_id": "test-424-2",
+    "recipe_id": 973
+  },
+  "02B": {
+    "mode": "token_late",
+    "query_id": "test-424-2",
+    "recipe_id": 632
+  },
+  "03A": {
+    "mode": "token_late",
+    "query_id": "test-493-2",
+    "recipe_id": 493
+  },
+  "03B": {
+    "mode": "ordinary",
+    "query_id": "test-493-2",
+    "recipe_id": 916
+  },
+  "04A": {
+    "mode": "token_late",
+    "query_id": "test-480-2",
+    "recipe_id": 825
+  },
+  "04B": {
+    "mode": "ordinary",
+    "query_id": "test-480-2",
+    "recipe_id": 632
+  },
+  "05A": {
+    "mode": "ordinary",
+    "query_id": "test-578-2",
+    "recipe_id": 578
+  },
+  "05B": {
+    "mode": "token_late",
+    "query_id": "test-578-2",
+    "recipe_id": 632
+  },
+  "06A": {
+    "mode": "token_late",
+    "query_id": "test-981-0",
+    "recipe_id": 981
+  },
+  "06B": {
+    "mode": "ordinary",
+    "query_id": "test-981-0",
+    "recipe_id": 221
+  },
+  "07A": {
+    "mode": "token_late",
+    "query_id": "test-981-2",
+    "recipe_id": 975
+  },
+  "07B": {
+    "mode": "ordinary",
+    "query_id": "test-981-2",
+    "recipe_id": 279
+  },
+  "08A": {
+    "mode": "token_late",
+    "query_id": "test-449-2",
+    "recipe_id": 929
+  },
+  "08B": {
+    "mode": "ordinary",
+    "query_id": "test-449-2",
+    "recipe_id": 851
+  },
+  "09A": {
+    "mode": "token_late",
+    "query_id": "test-449-0",
+    "recipe_id": 796
+  },
+  "09B": {
+    "mode": "ordinary",
+    "query_id": "test-449-0",
+    "recipe_id": 449
+  },
+  "10A": {
+    "mode": "ordinary",
+    "query_id": "test-956-0",
+    "recipe_id": 656
+  },
+  "10B": {
+    "mode": "token_late",
+    "query_id": "test-956-0",
+    "recipe_id": 956
+  }
+}
