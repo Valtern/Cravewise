@@ -39,14 +39,22 @@ def api_transaction_limits(session, transaction, connection):
     # SET LOCAL works with transaction poolers and is reapplied after auth commits.
     # This marker is set only by the HTTP dependency; ingestion is unaffected.
     if session.info.get("api_request") and connection.dialect.name == "postgresql":
-        for name, value in (
-            ("statement_timeout", "8000ms"),
-            ("lock_timeout", "2000ms"),
-            ("idle_in_transaction_session_timeout", "15000ms"),
-        ):
-            connection.execute(
-                text("SELECT set_config(:name, :value, true)"), {"name": name, "value": value}
-            )
+        # One network round trip, with the same transaction-local protections.
+        connection.execute(
+            text(
+                "SELECT set_config(:statement_name, :statement_value, true), "
+                "set_config(:lock_name, :lock_value, true), "
+                "set_config(:idle_name, :idle_value, true)"
+            ),
+            {
+                "statement_name": "statement_timeout",
+                "statement_value": "8000ms",
+                "lock_name": "lock_timeout",
+                "lock_value": "2000ms",
+                "idle_name": "idle_in_transaction_session_timeout",
+                "idle_value": "15000ms",
+            },
+        )
 
 
 def get_session(request: Request) -> Iterator[Session]:
