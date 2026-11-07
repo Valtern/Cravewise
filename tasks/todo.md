@@ -11,7 +11,7 @@
 - [x] Freeze and run one trained token candidate; preserve complete orders and unknowns.
 - [x] Stop without promotion; retain Ordinary and opt-in Experimental behavior.
 - [x] Reproduce research diagnostics and pass 1,367 local backend tests and lint.
-- [ ] Verify final PR #42 CI and append/render/compare all 87 prior Word pages.
+- [x] Verify PR #42 CI and append/render/compare all 87 prior Word pages (now 89 pages).
 
 Earlier milestone records below are historical and remain preserved.
 

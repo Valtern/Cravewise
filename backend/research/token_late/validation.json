@@ -1,0 +1,33 @@
+{
+  "code_tested_head": "3d5350328ce1d699b1c5f295a6cd3196380fea19",
+  "local_backend": {
+    "passed": 1367,
+    "skipped": 33
+  },
+  "linux_backend": {
+    "passed": 1396,
+    "skipped": 4
+  },
+  "flutter": {
+    "passed": 201,
+    "analysis": "no issues"
+  },
+  "android_safety_checks": 93,
+  "study_web_ci": "success",
+  "ruff_and_format_files": 305,
+  "push_ci": 42325422674,
+  "pr_ci": 42325427750,
+  "android_safety_runs": [
+    42325427672,
+    42325430755
+  ],
+  "new_candidate_deployed": false,
+  "new_inference_runs": 1,
+  "candidates_selected": 1,
+  "implementation_defect_corrections_used": 0,
+  "historical_research_and_study_flutter_android_diff_vs_89e06c4": "empty",
+  "serving_app_diff_vs_main_5ff304a": "empty",
+  "research_pr_merged": false,
+  "word_pages": 89,
+  "earlier_word_pages_identical": 87
+}

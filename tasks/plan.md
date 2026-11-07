@@ -11,8 +11,9 @@ same single API replica; main CI, automatic Android v0.7.12 and actual APK hash
 passed. One trained token late-interaction candidate was frozen before scoring,
 tested once and left offline. No correction was used. Independent AGY public
 research and a blind 20-card source audit are preserved, including disagreements
-and a teacher-label conflict. Final research CI and the exact Word-history append
-complete this milestone. See [results](../docs/research/retrieval-recovery-2026-11-07.md).
+and a teacher-label conflict. Research CI passed 1,396 Linux backend tests, 201
+Flutter tests and 93 Android safety checks. The Word log is now 89 pages, with
+all 87 previous pages identical. See [results](../docs/research/retrieval-recovery-2026-11-07.md).
 
 The earlier plans below are historical, not a request to restart those experiments.
 

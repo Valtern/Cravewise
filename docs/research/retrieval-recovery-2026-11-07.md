@@ -202,6 +202,16 @@ rankings, unknown bounds, the fixed protocol and executable reproduction. It is
 not merged wholesale. See [the artifact README](../../backend/research/token_late/README.md)
 and `verification.json` for final checks and Word-history preservation evidence.
 
+Final validation: **1,396 Linux backend tests / four skips**, 201 Flutter tests,
+93 Android safety checks, study web CI and Ruff/format all pass on the research
+head. Local Windows runs pass 1,367 / 33 environment skips. Push CI
+`42325422674` and PR CI `42325427750` passed. `token_late.verify` reproduces the
+saved diagnostics without new inference. The Word log is **89 pages**; all
+**87 earlier pages** have identical extracted text and pixels, all **922 earlier
+paragraphs** and original XML outside the append are preserved, and all sixteen
+other ZIP members are unchanged. The installed DOCX SHA256 is
+`7e5e9fb236810f508daa0730d0be686142cbd1ad45d30813c9363c1d5b91374c`.
+
 ## Primary sources
 
 * [Answer.AI model and implementation links](https://huggingface.co/answerdotai/answerai-colbert-small-v1)
