@@ -252,8 +252,14 @@ def test_postgres_transaction_limits_are_api_only_and_parameterized():
     api_transaction_limits(Mock(info={}), None, connection)
     connection.execute.assert_not_called()
     api_transaction_limits(Mock(info={"api_request": True}), None, connection)
-    assert [call.args[1] for call in connection.execute.call_args_list] == [
-        {"name": "statement_timeout", "value": "8000ms"},
-        {"name": "lock_timeout", "value": "2000ms"},
-        {"name": "idle_in_transaction_session_timeout", "value": "15000ms"},
-    ]
+    connection.execute.assert_called_once()
+    query, bindings = connection.execute.call_args.args
+    assert str(query).count("set_config(") == 3
+    assert bindings == {
+        "statement_name": "statement_timeout",
+        "statement_value": "8000ms",
+        "lock_name": "lock_timeout",
+        "lock_value": "2000ms",
+        "idle_name": "idle_in_transaction_session_timeout",
+        "idle_value": "15000ms",
+    }

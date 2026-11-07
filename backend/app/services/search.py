@@ -56,5 +56,7 @@ def recommend_meals(session, constraints):
     return recommend_from_candidates(
         list_recipe_candidates(session, scope=constraints.recipe_scope, serving=True),
         constraints,
-        categories=catalog_distribution(session),
+        # The complete active catalog is already loaded for all-scope searches.
+        # Ordinary computes this same reviewed distribution while evaluating it.
+        categories=(None if constraints.recipe_scope == "all" else catalog_distribution(session)),
     )

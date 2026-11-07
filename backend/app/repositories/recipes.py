@@ -1,6 +1,6 @@
 """Recipe catalog queries. Future candidate retrieval can grow here."""
 
-from sqlalchemy import JSON, and_, case, func, or_, select, type_coerce
+from sqlalchemy import JSON, and_, case, cast, column, func, literal, or_, select, type_coerce
 from sqlalchemy.orm import Session, joinedload, selectinload, with_loader_criteria
 
 from app.core.recipe_quality import KINDS, POLICY
@@ -27,14 +27,37 @@ SERVING_DATA_KEYS = (
 
 def serving_import(session: Session):
     """Project operational JSON without replacing or loading the archival column."""
-    fields = [part for key in SERVING_DATA_KEYS for part in (key, ImportedRecipe.data[key])]
-    constructor = (
-        func.json_object if session.get_bind().dialect.name == "sqlite" else func.json_build_object
-    )
+    if session.get_bind().dialect.name == "postgresql":
+        # PostgreSQL JSON reparses the complete archived document for each ->.
+        # Expand the requested fields together, retaining missing keys as null.
+        # Match ->'key' on malformed/non-object metadata without raising.
+        safe_data = case(
+            (func.json_typeof(ImportedRecipe.data) == "object", ImportedRecipe.data),
+            else_=cast(literal("{}"), JSON),
+        )
+        record = (
+            func.json_to_record(safe_data)
+            .table_valued(*(column(key, JSON) for key in SERVING_DATA_KEYS))
+            .render_derived(with_types=True)
+        )
+        projection = (
+            select(func.row_to_json(record.table_valued()))
+            .select_from(record)
+            .correlate(ImportedRecipe)
+            .scalar_subquery()
+        )
+    else:
+        fields = [part for key in SERVING_DATA_KEYS for part in (key, ImportedRecipe.data[key])]
+        constructor = (
+            func.json_object
+            if session.get_bind().dialect.name == "sqlite"
+            else func.json_build_object
+        )
+        projection = constructor(*fields)
     return (
         joinedload(Recipe.import_record)
         .defer(ImportedRecipe.data, raiseload=True)
-        .with_expression(ImportedRecipe.serving_data, type_coerce(constructor(*fields), JSON))
+        .with_expression(ImportedRecipe.serving_data, type_coerce(projection, JSON))
     )
 
 

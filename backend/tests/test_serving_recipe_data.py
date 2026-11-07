@@ -1,9 +1,11 @@
 """Customer reads omit archival text without altering persisted source evidence."""
 
 from datetime import UTC, datetime
+from unittest.mock import Mock
 
 import pytest
 from sqlalchemy import create_engine, event, select
+from sqlalchemy.dialects import postgresql
 from sqlalchemy.exc import InvalidRequestError
 from sqlalchemy.orm import Session
 from test_quantity_estimates import freeze, modeled_item
@@ -11,9 +13,44 @@ from test_quantity_estimates import freeze, modeled_item
 from app.core.database import Base
 from app.data.seed_catalog import load_catalog, seed_catalog
 from app.models import ImportedRecipe, Recipe
-from app.repositories.recipes import list_recipe_candidates
+from app.repositories.recipes import catalog_distribution, list_recipe_candidates, serving_import
 from app.schemas.constraints import MealSearchConstraints
 from app.services.recommendations import recommend_from_candidates
+from app.services.search import recommend_meals
+
+
+def test_postgres_projects_archive_fields_together_without_selecting_archive():
+    session = Mock()
+    session.get_bind.return_value.dialect.name = "postgresql"
+    sql = str(select(Recipe).options(serving_import(session)).compile(dialect=postgresql.dialect()))
+    assert sql.count("json_to_record(") == 1
+    assert "row_to_json(" in sql
+    assert "original_source" not in sql
+    assert "imported_recipes_1.data AS" not in sql
+
+
+@pytest.mark.parametrize("scope", ["all", "meals", "breakfast", "component"])
+def test_distribution_reuses_all_scope_but_preserves_global_scoped_counts(seeded_engine, scope):
+    constraints = MealSearchConstraints(budget=None, recipe_scope=scope, limit=5)
+    with Session(seeded_engine) as session:
+        expected = recommend_from_candidates(
+            list_recipe_candidates(session, scope=scope, serving=True),
+            constraints,
+            categories=catalog_distribution(session),
+        )
+    statements = []
+
+    def record(connection, cursor, statement, *args):
+        statements.append(statement)
+
+    event.listen(seeded_engine, "before_cursor_execute", record)
+    try:
+        with Session(seeded_engine) as session:
+            actual = recommend_meals(session, constraints)
+            assert actual.model_dump() == expected.model_dump()
+        assert any("GROUP BY" in statement for statement in statements) == (scope != "all")
+    finally:
+        event.remove(seeded_engine, "before_cursor_execute", record)
 
 
 @pytest.mark.parametrize("minimal", [False, True])
