@@ -425,7 +425,7 @@ def test_retail_beats_newer_wholesale_with_compatible_units():
         )
     assert reference_price(item, "TWD", now=NOW).id == 4
     ingredient.prices = ingredient.prices[1:2]
-    assert reference_price(item, "TWD").id == 2
+    assert reference_price(item, "TWD", now=NOW).id == 2
 
 
 def test_compatible_price_intersection_is_not_name_only():

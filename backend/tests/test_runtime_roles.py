@@ -12,9 +12,9 @@ from alembic.config import Config
 from fastapi.testclient import TestClient
 from pwdlib import PasswordHash
 from pwdlib.hashers.argon2 import Argon2Hasher
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, select, text
 from sqlalchemy.engine import make_url
-from sqlalchemy.exc import DBAPIError
+from sqlalchemy.exc import DBAPIError, InvalidRequestError
 from sqlalchemy.orm import Session
 
 from alembic import command
@@ -30,6 +30,8 @@ from app.data.price_sync import (
 )
 from app.data.seed_catalog import load_catalog, seed_catalog
 from app.main import create_app
+from app.models import ImportedRecipe, Recipe
+from app.repositories.recipes import SERVING_DATA_KEYS, list_recipe_candidates
 
 LOCAL_URL = os.getenv("CRAVEWISE_LOCAL_POSTGRES_URL")
 pytestmark = pytest.mark.skipif(not LOCAL_URL, reason="Requires fresh local synthetic PostgreSQL")
@@ -391,3 +393,70 @@ def test_price_role_cannot_read_or_mutate_account_security(roles, table):
                 connection.exec_driver_sql(statement)
             assert isinstance(failure.value.orig, psycopg.errors.InsufficientPrivilege)
             connection.rollback()
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {
+            "quality_review": {"policy": "fixture"},
+            "license": {"name": "Public fixture"},
+            "semantic_metadata": {"native_title": "料理"},
+            "curation": {"uncertain_restrictions": ["soy"]},
+            "original_source": {"text": "immutable archive " * 10000},
+        },
+        {},
+        ["malformed metadata"],
+        None,
+        "scalar metadata",
+        7,
+    ],
+)
+def test_postgres_serving_projection_matches_fields_and_keeps_archive_deferred(roles, payload):
+    admin, api, _ = roles
+    with Session(admin) as session, session.begin():
+        recipe = Recipe(
+            name="Projection fixture", instructions="Public synthetic fixture.", is_active=True
+        )
+        recipe.import_record = ImportedRecipe(
+            source="fixture",
+            external_id="projection-" + uuid4().hex,
+            source_url="https://example.test/fixture",
+            fetched_at=NOW,
+            content_hash="c" * 64,
+            data=payload,
+        )
+        session.add(recipe)
+        session.flush()
+        rid = recipe.id
+    try:
+        with Session(api) as session:
+            recipes = list_recipe_candidates(session, serving=True)
+            source = next(r.import_record for r in recipes if r.id == rid)
+            expected = {
+                key: payload.get(key) if isinstance(payload, dict) else None
+                for key in SERVING_DATA_KEYS
+            }
+            assert source.operational_data == expected
+            with pytest.raises(InvalidRequestError):
+                _ = source.data
+            assert not session.new and not session.dirty
+        with Session(admin) as session:
+            assert (
+                session.scalar(select(ImportedRecipe).where(ImportedRecipe.recipe_id == rid)).data
+                == payload
+            )
+    finally:
+        with Session(admin) as session, session.begin():
+            session.delete(session.get(Recipe, rid))
+
+
+def test_postgres_batched_api_limits_reapply_after_commit(roles):
+    _, api, _ = roles
+    engine = api_engine_for_url(api.url.render_as_string(hide_password=False))
+    with Session(engine, info={"api_request": True}) as session:
+        for _ in range(2):
+            assert session.scalar(text("SHOW statement_timeout")) == "8s"
+            assert session.scalar(text("SHOW lock_timeout")) == "2s"
+            assert session.scalar(text("SHOW idle_in_transaction_session_timeout")) == "15s"
+            session.commit()
