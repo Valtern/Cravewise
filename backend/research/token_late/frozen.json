@@ -1,0 +1,27 @@
+{
+  "frozen_ranker_commit": "d310187",
+  "candidate_count": 1,
+  "quality_rounds": 1,
+  "allowed_targeted_defect_corrections": 1,
+  "model_revision": "934fa8bb4ce2284f4c2baa232d81aca4d076fa5e",
+  "files": {
+    "encoder.py": "5e22456972c3b24aa7e0b073d7b7e973202cd9da3505f6b426373b31dda0bd4c",
+    "experiment.py": "55fb56e1448a9457551c22c1e3867a2a53acf3d831197570a6f47f250d268079",
+    "analyze.py": "6a3cc20f26ff70876f5d3fc74a33bce250fc8e16fe2f5231c40f2db251fa65d3",
+    "protocol.md": "ec8ff349725c3fc4c35832e13c03bf55c6c52b3c795cbc69d9e2214d1b46b26c"
+  },
+  "inputs": {
+    "research\\dish_stage\\frozen.json": "d893de0dd05c673528143686d4833a248460ef94ea47adab8e2385436b255ed9",
+    "research\\dish_stage\\results.json.gz": "e814536f466a9606d76788a3d999b8582ea03d4720933b986c1dae02a7977b54",
+    "research\\cpu_distillation\\evaluation.json.gz": "b682bb03bd0dc8d838d5775b4135965aa5afafb20b7472338fb6e3b7f57eb0a8"
+  },
+  "preflight_planet_scores": [
+    30.5701675415,
+    31.4895439148,
+    31.3032875061,
+    31.3075408936
+  ],
+  "preflight_model_card_tolerance": 0.002,
+  "quality_scores_observed": false,
+  "known_method_limit": "Token coverage is additive, not a proof of component binding, negation or final state."
+}
