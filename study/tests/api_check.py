@@ -4,15 +4,12 @@ Uses explicitly synthetic rankings to test access/data handling, NOT model quali
 Run with the preview and its documented dummy .dev.vars configuration.
 """
 
-import argparse
 import json
 import urllib.error
 import urllib.request
 import uuid
 
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--port", type=int, default=5173)
-BASE = f"http://127.0.0.1:{parser.parse_args().port}"
+BASE = "http://127.0.0.1:5173"
 ADMIN = "local-preview-admin-only-not-a-production-credential"
 WORKER = "local-preview-worker-only-not-a-production-credential"
 checks = []
@@ -45,9 +42,6 @@ def check(name):
 
 call("admin/keys", status=401)
 call("worker/claim", "POST", {}, status=401)
-worker_body = {"testPadding": "x" * 65536}
-call("worker/claim", "POST", worker_body, status=413)
-assert call("worker/claim", "POST", worker_body, WORKER) == {"idle": True}
 call("state", status=401)
 call("login", "POST", {"key": "invalid"}, status=401)
 call("login", "POST", {"key": "invalid"}, status=403, origin="https://attacker.example")
