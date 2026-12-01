@@ -73,60 +73,90 @@ class _PantryBrowserState extends State<PantryBrowser> {
       return a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase());
     });
     if (!searching && _view == 'common') matches = matches.take(24).toList();
+    final shortList = matches.length <= 5;
+    final maxListHeight = (MediaQuery.sizeOf(context).height * 0.42)
+        .clamp(220, 420)
+        .toDouble();
+    final list = Scrollbar(
+      controller: _scroll,
+      thumbVisibility: true,
+      child: ListView.separated(
+        key: const ValueKey('pantry_ingredient_list'),
+        controller: _scroll,
+        primary: false,
+        shrinkWrap: shortList,
+        itemCount: matches.length,
+        separatorBuilder: (_, _) => const Divider(height: 1),
+        itemBuilder: (context, index) {
+          final item = matches[index];
+          return IngredientTile(
+            key: ValueKey('ingredient_${item.name}'),
+            ingredient: item,
+            selected: widget.selected.contains(item.name),
+            onTap: () => widget.onToggle(item.name),
+          );
+        },
+      ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DropdownButtonFormField<String>(
-          key: ValueKey('category_$category'),
-          initialValue: category,
-          isExpanded: true,
-          decoration: const InputDecoration(labelText: 'Browse a category'),
-          items: [
-            const DropdownMenuItem(value: 'all', child: Text('All categories')),
-            for (final name in categories)
-              DropdownMenuItem(
-                value: name,
-                child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        if (!searching) ...[
+          DropdownButtonFormField<String>(
+            key: ValueKey('category_$category'),
+            initialValue: category,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'Browse a category'),
+            items: [
+              const DropdownMenuItem(
+                value: 'all',
+                child: Text('All categories'),
               ),
-          ],
-          onChanged: searching
-              ? null
-              : (value) {
-                  setState(() {
-                    _category = value ?? 'all';
-                    _view = 'all';
-                  });
-                  _resetScroll();
-                },
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final entry in {
-              'common': 'Common',
-              'all': 'All ingredients',
-              'selected': 'Selected (${widget.selected.length})',
-            }.entries)
-              FilterChip(
-                key: ValueKey('pantry_view_${entry.key}'),
-                label: Text(entry.value),
-                selected: !searching && _view == entry.key,
-                onSelected: searching
-                    ? null
-                    : (_) {
-                        setState(() {
-                          _view = entry.key;
-                          _category = 'all';
-                        });
-                        _resetScroll();
-                      },
-              ),
-          ],
-        ),
-        const SizedBox(height: 6),
+              for (final name in categories)
+                DropdownMenuItem(
+                  value: name,
+                  child: Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+            onChanged: (value) {
+              setState(() {
+                _category = value ?? 'all';
+                _view = 'all';
+              });
+              _resetScroll();
+            },
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final entry in {
+                'common': 'Common',
+                'all': 'All ingredients',
+                'selected': 'Selected (${widget.selected.length})',
+              }.entries)
+                FilterChip(
+                  key: ValueKey('pantry_view_${entry.key}'),
+                  label: Text(entry.value),
+                  selected: _view == entry.key,
+                  onSelected: (_) {
+                    setState(() {
+                      _view = entry.key;
+                      _category = 'all';
+                    });
+                    _resetScroll();
+                  },
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+        ],
         Semantics(
           liveRegion: true,
           child: Text(
@@ -147,32 +177,12 @@ class _PantryBrowserState extends State<PantryBrowser> {
                         : 'No ingredients in this view. Choose All ingredients or another category.',
                   ),
                 )
-              : SizedBox(
-                  height: (MediaQuery.sizeOf(context).height * 0.42)
-                      .clamp(220, 420)
-                      .clamp(0, (matches.length * 76.0).clamp(120, 420))
-                      .toDouble(),
-                  child: Scrollbar(
-                    controller: _scroll,
-                    thumbVisibility: true,
-                    child: ListView.separated(
-                      key: const ValueKey('pantry_ingredient_list'),
-                      controller: _scroll,
-                      primary: false,
-                      itemCount: matches.length,
-                      separatorBuilder: (_, _) => const Divider(height: 1),
-                      itemBuilder: (context, index) {
-                        final item = matches[index];
-                        return IngredientTile(
-                          key: ValueKey('ingredient_${item.name}'),
-                          ingredient: item,
-                          selected: widget.selected.contains(item.name),
-                          onTap: () => widget.onToggle(item.name),
-                        );
-                      },
-                    ),
-                  ),
-                ),
+              : shortList
+              ? ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: maxListHeight),
+                  child: list,
+                )
+              : SizedBox(height: maxListHeight, child: list),
         ),
       ],
     );
