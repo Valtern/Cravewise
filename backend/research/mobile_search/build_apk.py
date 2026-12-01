@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 
 
-def build(sdk, jdk, ndk, libraries, executable, out):
+def build(sdk, jdk, ndk, libraries, executable, out, contextual=None):
     out.mkdir(parents=True, exist_ok=True)
     tools = sdk / "build-tools/36.0.0"
     platform = sdk / "platforms/android-36/android.jar"
@@ -28,6 +28,7 @@ def build(sdk, jdk, ndk, libraries, executable, out):
             "-d",
             classes,
             ROOT / "MainActivity.java",
+            ROOT / "ContextSearch.java",
         ],
         check=True,
         cwd=out,
@@ -66,7 +67,7 @@ def build(sdk, jdk, ndk, libraries, executable, out):
     strip = ndk / "toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-strip.exe"
     with zipfile.ZipFile(apk, "a") as archive:
         archive.write(out / "classes.dex", "classes.dex")
-        for origin in [executable, *subset]:
+        for origin in [executable, *([contextual] if contextual else []), *subset]:
             staged = out / origin.name
             shutil.copyfile(origin, staged)
             subprocess.run([strip, "--strip-unneeded", staged], check=True)
@@ -124,4 +125,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("sdk", "jdk", "ndk", "libraries", "executable", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--contextual", type=Path)
     build(**vars(p.parse_args()))

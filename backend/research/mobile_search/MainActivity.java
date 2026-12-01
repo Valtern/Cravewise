@@ -13,6 +13,9 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -52,6 +55,7 @@ public final class MainActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Object processLock = new Object();
+    private final ContextSearch contextual = new ContextSearch();
 
     private volatile Process process;
     private volatile boolean destroyed;
@@ -69,6 +73,8 @@ public final class MainActivity extends Activity {
     // Accessed on the UI thread.
     private EditText input;
     private Button search;
+    private Spinner modePicker;
+    private static final String[] MODES = {null, "rerank", "verifier", "combined"};
     private TextView status;
     private ResultView results;
     private boolean resumed;
@@ -153,9 +159,21 @@ public final class MainActivity extends Activity {
 
         input = new EditText(this);
         input.setSingleLine(true);
+        input.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         input.setHint("Search recipes");
         input.setContentDescription("Recipe search");
         root.addView(input);
+        modePicker = new Spinner(this);
+        modePicker.setContentDescription("Search model");
+        ArrayAdapter<String> choices = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item,
+                new String[]{"Embedding", "Reranker", "Complete-request verifier", "Reranker and verifier"});
+        choices.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        modePicker.setAdapter(choices);
+        String initialMode = getIntent().getStringExtra("context");
+        for (int i = 1; i < MODES.length; i++) {
+            if (MODES[i].equals(initialMode)) modePicker.setSelection(i);
+        }
+        if (new File(getApplicationInfo().nativeLibraryDir, "libcwcontext.so").isFile()) root.addView(modePicker);
 
         search = new Button(this);
         search.setText("Search");
@@ -173,6 +191,14 @@ public final class MainActivity extends Activity {
 
         setContentView(root);
         search.setOnClickListener(v -> startInteractive());
+        input.setOnEditorActionListener((v, action, event) -> {
+            if (action != EditorInfo.IME_ACTION_SEARCH) {
+                if (event == null || event.getKeyCode() != android.view.KeyEvent.KEYCODE_ENTER) return false;
+                if (event.getAction() != android.view.KeyEvent.ACTION_DOWN || event.getRepeatCount() != 0) return true;
+            }
+            startInteractive();
+            return true;
+        });
 
         // A recreated Activity must not replay the launch Intent.
         if (state == null && isBatchIntent(getIntent())) {
@@ -251,6 +277,7 @@ public final class MainActivity extends Activity {
     private void startInteractive() {
         if (busy || !resumed) return;
         final String text = input.getText().toString();
+        final String mode = MODES[modePicker.getSelectedItemPosition()];
         try {
             validateQuery(text);
         } catch (Exception e) {
@@ -260,6 +287,7 @@ public final class MainActivity extends Activity {
 
         busy = true;
         search.setEnabled(false);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         status.setText("Searching…");
         final int run = generation;
         final long submitted = SystemClock.elapsedRealtimeNanos();
@@ -267,9 +295,20 @@ public final class MainActivity extends Activity {
         worker.execute(() -> {
             String message;
             try {
-                Answer answer = searchEngine(text, run);
-                drawAnswer(answer.display, run);
-                double elapsed = elapsedMs(submitted);
+                Answer answer = searchEngine(text, run, mode);
+                long drawnAt = drawAnswer(answer.display, run);
+                double elapsed = (drawnAt - submitted) / 1_000_000.0;
+                if (getIntent().getBooleanExtra("recordAcceptance", false)) {
+                    JSONObject record = new JSONObject();
+                    record.put("query", text);
+                    record.put("mode", mode);
+                    record.put("top5", new JSONArray(answer.ids.subList(0, 5)));
+                    record.put("submit_to_draw_ms", elapsed);
+                    record.put("stages", contextual.measurements());
+                    record.put("sensors", powerSnapshot());
+                    Files.write(new File(externalDir(), "acceptance.json").toPath(),
+                            record.toString().getBytes(StandardCharsets.UTF_8));
+                }
                 message = String.format(java.util.Locale.ROOT,
                         "Search complete. Submit to draw: %.1f ms.", elapsed);
             } catch (Exception e) {
@@ -296,7 +335,19 @@ public final class MainActivity extends Activity {
         List<Query> queries = readQueries(new File(dir, "queries.tsv"));
         boolean powerTrial = getIntent().getBooleanExtra("power", false);
         boolean coldTrial = getIntent().getBooleanExtra("cold", false);
+        boolean contextualPower = getIntent().getBooleanExtra("contextPower", false);
+        if (contextualPower) powerTrial = true;
         if (powerTrial || coldTrial) queries = queries.subList(0, Math.min(20, queries.size()));
+        if (contextualPower) {
+            queries = new ArrayList<>(queries.subList(0, 4));
+            List<Query> firstFour = new ArrayList<>(queries);
+            queries.addAll(firstFour);
+            queries.addAll(firstFour);
+        } else if (getIntent().hasExtra("limit")) {
+            int limit = getIntent().getIntExtra("limit", 1);
+            if (limit < 1 || limit > queries.size()) throw new Exception("Invalid benchmark count.");
+            queries = queries.subList(0, limit);
+        }
         String base = "bench-" + UUID.randomUUID();
         File partial = new File(dir, base + ".partial");
         File complete = new File(dir, base + ".jsonl");
@@ -308,7 +359,7 @@ public final class MainActivity extends Activity {
                          new OutputStreamWriter(stream, StandardCharsets.UTF_8))) {
                 long blockStart = 0;
                 if (powerTrial) {
-                    main.post(() -> status.setText("Unplug USB and leave this screen open for nine minutes."));
+                    main.post(() -> status.setText("Unplug USB and leave this screen open until Finished."));
                     long deadline = SystemClock.elapsedRealtime() + 300000;
                     while (powerSnapshot().getInt("plugged") != 0) {
                         checkRun(run);
@@ -317,27 +368,35 @@ public final class MainActivity extends Activity {
                     }
                     Thread.sleep(15000);
                     main.post(() -> status.setText("Measuring idle power. Keep this screen open."));
-                    for (int i = 0; i < 20; i++) {
+                    int idleSamples = contextualPower ? 10 : 20;
+                    for (int i = 0; i < idleSamples; i++) {
                         recordUnplugged(writer, "idle", i);
                         Thread.sleep(12000);
                         checkRun(run);
                     }
-                    recordUnplugged(writer, "idle", 20);
-                    main.post(() -> status.setText("Measuring 20 searches. Keep this screen open."));
+                    recordUnplugged(writer, "idle", idleSamples);
+                    main.post(() -> status.setText("Measuring searches. Keep this screen open."));
                     blockStart = SystemClock.elapsedRealtime();
                 }
                 int n = 0;
                 for (Query query : queries) {
                     checkRun(run);
-                    if (powerTrial) recordUnplugged(writer, "active", n);
+                    String mode = contextualPower ? new String[]{"rerank", "verifier", "combined"}[n / 4]
+                            : getIntent().getStringExtra("context");
+                    String phase = contextualPower ? mode : "active";
+                    if (powerTrial) recordUnplugged(writer, phase, contextualPower ? n % 4 : n);
                     if (coldTrial) killProcess();
                     long submitted = SystemClock.elapsedRealtimeNanos();
-                    Answer answer = searchEngine(query.text, run);
+                    Answer answer = searchEngine(query.text, run, mode);
                     long drawnAt = drawAnswer(answer.display, run);
                     checkRun(run);
 
                     JSONObject row = new JSONObject();
                     row.put("id", query.id);
+                    if (mode != null) {
+                        row.put("mode", mode);
+                        row.put("stages", contextual.measurements());
+                    }
                     row.put("ordered_ids", new JSONArray(answer.ids));
                     row.put("engine_ms", answer.engineMs);
                     row.put("cold_warm", answer.cold ? "cold" : "warm");
@@ -350,9 +409,10 @@ public final class MainActivity extends Activity {
                     writer.write(row.toString());
                     writer.newLine();
                     n++;
-                    if (powerTrial) Thread.sleep(Math.max(0, blockStart + 12000L * n - SystemClock.elapsedRealtime()));
+                    if (contextualPower && n % 4 == 0) recordUnplugged(writer, phase, 4);
+                    if (powerTrial && !contextualPower) Thread.sleep(Math.max(0, blockStart + 12000L * n - SystemClock.elapsedRealtime()));
                 }
-                if (powerTrial) recordUnplugged(writer, "active", n);
+                if (powerTrial && !contextualPower) recordUnplugged(writer, "active", n);
                 writer.flush();
                 stream.getFD().sync();
             }
@@ -371,6 +431,10 @@ public final class MainActivity extends Activity {
     }
 
     private Answer searchEngine(String text, int run) throws Exception {
+        return searchEngine(text, run, getIntent().getStringExtra("context"));
+    }
+
+    private Answer searchEngine(String text, int run, String mode) throws Exception {
         validateQuery(text);
         checkRun(run);
         long beforeStartup = SystemClock.elapsedRealtimeNanos();
@@ -416,6 +480,12 @@ public final class MainActivity extends Activity {
             ids.add(id);
         }
 
+        if (mode != null) {
+            long contextStart = SystemClock.elapsedRealtimeNanos();
+            ids = contextual.refine(new File(getApplicationInfo().nativeLibraryDir), externalDir(),
+                    text, ids, mode, () -> !destroyed && generation == run);
+            engineMs += elapsedMs(contextStart);
+        }
         StringBuilder display = new StringBuilder("Top recipes\n");
         for (int i = 0; i < Math.min(5, ids.size()); i++) {
             display.append(i + 1).append(". ").append(catalog.get(ids.get(i))).append('\n');
@@ -508,6 +578,7 @@ public final class MainActivity extends Activity {
     }
 
     private void killProcess() {
+        contextual.cancel();
         synchronized (processLock) {
             Process p = process;
             process = null;
@@ -642,6 +713,9 @@ public final class MainActivity extends Activity {
     private void recordUnplugged(BufferedWriter writer, String phase, int sample) throws Exception {
         JSONObject point = powerSnapshot();
         if (point.getInt("plugged") != 0) throw new Exception("Power connected during battery trial.");
+        if (point.optInt("thermal_status") >= 3 || point.optInt("temperature_deci_c") >= 430) {
+            throw new Exception("Battery trial stopped at its thermal cutoff.");
+        }
         point.put("phase", phase);
         point.put("sample", sample);
         writer.write(point.toString());

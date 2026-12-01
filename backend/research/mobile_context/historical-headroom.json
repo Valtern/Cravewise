@@ -1,0 +1,13 @@
+{
+  "cohort": "source-generated known item",
+  "n": 192,
+  "origin_found": {
+    "embedding_top5": 169,
+    "embedding_top8": 174,
+    "historical_expanded_top80": 191,
+    "historical_reranked_top20": 190,
+    "historical_reranked_top5": 186,
+    "historical_verified_top5": 177,
+    "minilm_top5": 146
+  }
+}

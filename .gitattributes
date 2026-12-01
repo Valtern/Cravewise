@@ -15,3 +15,4 @@ backend/research/token_late/*.py text eol=lf
 backend/research/token_late/*.md text eol=lf
 backend/research/token_late/*.json text eol=lf
 backend/research/token_late/*.txt text eol=lf
+backend/research/mobile_context/*.sh text eol=lf

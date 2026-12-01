@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 
-def build(source, libraries, ndk, output):
+def build(source, libraries, ndk, output, *, contextual=False):
     compiler = (
         ndk / "toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android28-clang++.cmd"
     )
@@ -21,7 +21,11 @@ def build(source, libraries, ndk, output):
             "-Wl,-rpath,$ORIGIN",
             "-I" + str(source / "include"),
             "-I" + str(source / "ggml/include"),
-            str(Path(__file__).with_name("search.cpp")),
+            str(
+                Path(__file__).parent.parent / "mobile_context/context.cpp"
+                if contextual
+                else Path(__file__).with_name("search.cpp")
+            ),
             "-L" + str(libraries),
             "-lllama",
             "-lggml",
@@ -37,4 +41,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("source", "libraries", "ndk", "output"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--contextual", action="store_true")
     build(**vars(parser.parse_args()))
