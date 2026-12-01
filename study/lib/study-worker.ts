@@ -12,16 +12,19 @@ import {
 } from "./study-runtime";
 import { savePair } from "./study-search";
 
-// Only the local inference process holds this independent credential. No participant
-// notes, access keys or feedback are ever sent back to the worker.
-export async function workerRoute(request: Request, path: string[]) {
-  if (
-    !env.STUDY_WORKER_KEY ||
-    !secureEqual(
+// Only the local inference process holds this independent credential.
+export function workerAuthorized(request: Request) {
+  return (
+    !!env.STUDY_WORKER_KEY &&
+    secureEqual(
       request.headers.get("authorization") || "",
       "Bearer " + env.STUDY_WORKER_KEY,
     )
-  )
+  );
+}
+
+export async function workerRoute(request: Request, path: string[]) {
+  if (!workerAuthorized(request))
     throw new StudyError(401, "Worker authorization required");
   if (request.method !== "POST") throw new StudyError(405, "Use POST");
   const value = await body(request, 16 * 1024 * 1024);
