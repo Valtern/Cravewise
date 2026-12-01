@@ -230,6 +230,10 @@ class APISafeguards:
                     # Match Request.json() decoding before using the route's
                     # validation (display names, Unicode and IDNA included).
                     email = LoginRequest.model_validate(json.loads(buffer)).email
+                except RecursionError:
+                    # The route uses the same JSON decoder and would fail again.
+                    await reject(422, "Invalid login request")
+                    return
                 except ValueError:
                     # Invalid credentials cannot reach password verification.
                     email = None
