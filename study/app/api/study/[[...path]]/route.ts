@@ -24,7 +24,7 @@ import {
   uid,
   workerStatus,
 } from "@/lib/study-runtime";
-import { workerAuthorized, workerRoute } from "@/lib/study-worker";
+import { workerRoute } from "@/lib/study-worker";
 import {
   ownArm,
   ownSearch,
@@ -35,8 +35,12 @@ import {
 
 export const dynamic = "force-dynamic";
 
-async function dispatch(request: Request, path: string[]) {
+async function dispatch(request: Request) {
   const url = new URL(request.url),
+    path = url.pathname
+      .replace(/^\/api\/study\/?/, "")
+      .split("/")
+      .filter(Boolean),
     method = request.method;
   if (path[0] === "admin")
     return json(await adminRoute(request, path.slice(1)));
@@ -284,17 +288,14 @@ async function dispatch(request: Request, path: string[]) {
 
 async function handle(request: Request) {
   try {
-    const path = new URL(request.url).pathname
-      .replace(/^\/api\/study\/?/, "")
-      .split("/")
-      .filter(Boolean);
+    // Drain bounded mutation bodies before early auth rejection. This also avoids
+    // leaving an unread POST stream in the local Worker HTTP gateway.
     if (request.body) {
-      // Drain bounded bodies for the local gateway and reserve the larger
-      // ingestion allowance for an authenticated worker.
-      const limit =
-        path[0] === "worker" && workerAuthorized(request)
-          ? 16 * 1024 * 1024
-          : 65536;
+      const limit = new URL(request.url).pathname.startsWith(
+        "/api/study/worker/",
+      )
+        ? 16 * 1024 * 1024
+        : 65536;
       const reader = request.body.getReader();
       let size = 0;
       const chunks: Uint8Array[] = [];
@@ -320,7 +321,7 @@ async function handle(request: Request) {
         body: buffer,
       });
     }
-    return await dispatch(request, path);
+    return await dispatch(request);
   } catch (error) {
     if (error instanceof StudyError)
       return json({ error: error.message }, error.status);
