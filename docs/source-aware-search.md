@@ -23,7 +23,14 @@ Additive response fields distinguish the requested strategy from its result:
 | `experimental_status` | `not_requested`, `applied`, `not_applicable`, `fallback` |
 | `experimental_fallback_reason` | null, `disabled`, `loading`, `unavailable`, `busy`, `timeout` |
 
-Empty, vague, restriction-guidance and no-candidate requests retain ordinary
+Experimental recognizes a complete original dish name from the reviewed HowToCook
+and Hansik sources (for example, `凉拌黄瓜` or `백김치`). After Phase 1, a match
+with the recorded source and content hash moves to the front. Its status is
+`source_title`. Matching uses Unicode NFC and surrounding-space trimming.
+Added words, ingredients, translated spellings and partial names do not qualify.
+The feature uses a bundled name table and the existing Experimental enable switch.
+
+Other vague, empty, restriction-guidance and no-candidate requests retain ordinary
 browsing and `not_applicable`. Existing English restriction guards remain;
 craving text does not enforce allergen or diet safety. Explicit restrictions
 and exclusions do. Original semantic failure retains its original Phase 1
