@@ -97,6 +97,7 @@ class RecommendationResponse(BaseModel):
         "restriction_guidance",
         "no_candidates",
         "weak_match",
+        "source_title",
         "semantic",
         "unavailable",
     ] = "empty"
