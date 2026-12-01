@@ -1,0 +1,686 @@
+{
+  "乾隆白菜": [
+    [
+      "howtocook",
+      "d28fa4fd5313a2706d45aba57eedb2a65c7527223a1a87e90237cc67ebf55f19"
+    ]
+  ],
+  "冬瓜桑拿鸡": [
+    [
+      "howtocook",
+      "59b80541c144b260909a7e0db77a4b4a860fc5de3e1400553e3c4c444e34f8c0"
+    ]
+  ],
+  "凉拌油麦菜": [
+    [
+      "howtocook",
+      "bb9fa5ab29cc04f516b6d9b7e6c9b1555a49ad3bca167c434a072eb282f46029"
+    ]
+  ],
+  "凉拌莴笋": [
+    [
+      "howtocook",
+      "449b21be12bbba96011d412f48cea9b9c892ebf7960ac4cac8b92a5df143a88d"
+    ]
+  ],
+  "凉拌豆腐": [
+    [
+      "howtocook",
+      "bd9957afbbdfc1c2ce5044889ae677eb12aa55897744d6b66db5307751408906"
+    ]
+  ],
+  "凉拌金针菇": [
+    [
+      "howtocook",
+      "52bb92c91c7aecf25d3fd8bfb8ef5a42166f861a190a47bdd18b3d41357112f3"
+    ]
+  ],
+  "凉拌黄瓜": [
+    [
+      "howtocook",
+      "6fce3cf33ab445f22671ced2578a3ad1933b73b6ac3e8949910fffac2e43605b"
+    ]
+  ],
+  "反沙芋头": [
+    [
+      "howtocook",
+      "b02166231067e9d53105c14abcd06eaf654d9b758837dfb892c44c097505d435"
+    ]
+  ],
+  "口水鸡": [
+    [
+      "howtocook",
+      "598d607abf2856ea84f59cf3cf0b2f271bc39d66932fd927d24e5a834cb10e67"
+    ]
+  ],
+  "可乐鸡翅": [
+    [
+      "howtocook",
+      "df1f477c4ed1d09a9eaa42130ee5c9cf4a68fa9154fc78002ab7d1f05fa9a17b"
+    ]
+  ],
+  "咸肉菜饭": [
+    [
+      "howtocook",
+      "5cf5526840f01ab31b6744fcdd8ecb64d545ec1f8e1718a40aaee55e7f8420dc"
+    ]
+  ],
+  "姜葱捞鸡": [
+    [
+      "howtocook",
+      "b80fcb910d4e95a08dc3e546cc450836eea99c273d246ef7e45914f8064b40be"
+    ]
+  ],
+  "小炒藕丁": [
+    [
+      "howtocook",
+      "fdcd1afff7ee06b2fcdc332ed3bdc016a3a7289f34c2df2b295325c96e288c70"
+    ]
+  ],
+  "小炒黄牛肉": [
+    [
+      "howtocook",
+      "134ce93bba2dd8deb3f8d83d404d7f6e4fc6fcae7479a47b2d67a5ed7be09a63"
+    ]
+  ],
+  "小龙虾": [
+    [
+      "howtocook",
+      "46d2778f963525c5629633ebba25f88f6a0f46f5b850c797bc4c91687481405e"
+    ]
+  ],
+  "山药南瓜炖鸡汤": [
+    [
+      "howtocook",
+      "8464ceee5d5e93053afbf61055b2ab3ff820396f5888ff76db134b596f2aac59"
+    ]
+  ],
+  "广式萝卜牛腩": [
+    [
+      "howtocook",
+      "c07a9da7ef063e7ec0122323a885134aca5476ca92de8dac3ec8ee6ce7d1bf37"
+    ]
+  ],
+  "手撕包菜": [
+    [
+      "howtocook",
+      "cad0af66044fb8247452942bb737f4029c10668680bee29fd36b017bc864f858"
+    ]
+  ],
+  "排骨山药玉米汤": [
+    [
+      "howtocook",
+      "54d20e25307b711ecbe6e2fc6144361c10ab05971c3fee997d64856453e0f101"
+    ]
+  ],
+  "排骨苦瓜汤": [
+    [
+      "howtocook",
+      "213a7c9e28728eb9a0c5339717447a6a6a132abaa8c4a6b327e72be1f1358582"
+    ]
+  ],
+  "桂圆红枣粥": [
+    [
+      "howtocook",
+      "719fec4f898c18a501146f8a93c8b069a30006069f5aae39b5b4d64ea9800550"
+    ]
+  ],
+  "油焖大虾": [
+    [
+      "howtocook",
+      "9026c71e6c143854bf25463bea887a78a088d31a6d4af67af35614a8a4ccc054"
+    ]
+  ],
+  "洋葱炒鸡蛋": [
+    [
+      "howtocook",
+      "02fd282b61a71184b65cf64c99ed39f60a261c68cd0d5cbe8c9dafb7c906cf7b"
+    ]
+  ],
+  "清炒花菜": [
+    [
+      "howtocook",
+      "96749816482acc711d76d5d965d973b187947e61359e039ccc5725d5b0c3fe70"
+    ]
+  ],
+  "湖南家常红烧肉": [
+    [
+      "howtocook",
+      "f2cf74a32b62fc576315b913294785b330e15d65804c46b71aefb63fb2cbdf2e"
+    ]
+  ],
+  "炒凉粉": [
+    [
+      "howtocook",
+      "6f50281a3a562b714fd6d3e717d471919f7e3595a42fdadb34ef62b9be3ae591"
+    ]
+  ],
+  "炒年糕": [
+    [
+      "howtocook",
+      "e776acd4bc56234e6985a9b02b597cc7abbd60482ba58bd8a0bba97a29044ebe"
+    ]
+  ],
+  "炒青菜": [
+    [
+      "howtocook",
+      "222e68463a0a2de122f1111b85bab4e837c882ef569243aa3b2541b1020558fa"
+    ]
+  ],
+  "玉米排骨汤": [
+    [
+      "howtocook",
+      "c4cfb830c18c8a862da981dc2eb599fe2ce6cae41a788a4f47eba196b1d53449"
+    ]
+  ],
+  "白灼虾": [
+    [
+      "howtocook",
+      "a920195124f559e39685da86d33f6a207fb44a0c68bfdf75ab652e375f96f91c"
+    ]
+  ],
+  "皮蛋豆腐": [
+    [
+      "howtocook",
+      "e0e2a903e259d4dae490de010c7001130e25f789a9849c0681ab96db61804d4d"
+    ]
+  ],
+  "素炒豆角": [
+    [
+      "howtocook",
+      "451ff5ffe06a2d9348b4f71f10f2a368ae31a3e8fa49e1eea6b3ff1672e68658"
+    ]
+  ],
+  "红烧猪蹄": [
+    [
+      "howtocook",
+      "a0fcb247fca5ff57438e0efb020ae6ea8f1ec176bbb06cf593f21747136d5dfb"
+    ]
+  ],
+  "红烧鱼": [
+    [
+      "howtocook",
+      "73f5fd236875b040a6a790dee62bded9052019429054ccd594ef06b9f4409a38"
+    ]
+  ],
+  "肉饼炖蛋": [
+    [
+      "howtocook",
+      "9442558d6bf7364fb6532543cd6b1e2e86b4a1ee200852666755a759ef81a5a1"
+    ]
+  ],
+  "腊八粥": [
+    [
+      "howtocook",
+      "de5a62636cd12f041a6bdd23fc52db48144522b46ae07df208f5496335ab1b43"
+    ]
+  ],
+  "荷兰豆炒腊肠": [
+    [
+      "howtocook",
+      "81ab85241ace87ed67e72da960e82fcd61f575bed0b01e41a9c6750a181abc4a"
+    ]
+  ],
+  "葱烧鸡腿": [
+    [
+      "howtocook",
+      "4bebdf344a15ac3e099e45b4692a90bbea145c06c1641a1c13bd588ee150403b"
+    ]
+  ],
+  "蒜苔炒肉末": [
+    [
+      "howtocook",
+      "d2fed964a005fd069807d0cffc9701052aca403074de805368a79a06a9c1442a"
+    ]
+  ],
+  "蒸卤面": [
+    [
+      "howtocook",
+      "e330af02eee5899b79a518d94a4e60a72bbbe20c94360c987502e627c9f5459a"
+    ]
+  ],
+  "蚂蚁上树": [
+    [
+      "howtocook",
+      "35d30011c7146902e6d0b264e081e4c8359056d46e7684cdc2f5c189be8d93a2"
+    ]
+  ],
+  "蛋煎糍粑": [
+    [
+      "howtocook",
+      "0e745389e91c2ce181f6baf95efb6be27c905118f4756c84af58e5edbc62eb46"
+    ]
+  ],
+  "醪糟小汤圆": [
+    [
+      "howtocook",
+      "4b0e0a795fb1f3d6a6ae5397d511567fd0763115fde034a729cd0e679e740f5d"
+    ]
+  ],
+  "银耳莲子粥": [
+    [
+      "howtocook",
+      "035c8f031af1bbfb140bcaf4dabbcafbf46afd6649583161ce703c1261ea423e"
+    ]
+  ],
+  "陕西油泼面": [
+    [
+      "howtocook",
+      "36b3254c525e0a66eb80388d7919e356090561ced9bf6ae8b56a2286283c60b2"
+    ]
+  ],
+  "鲤鱼炖白菜": [
+    [
+      "howtocook",
+      "c7653d197913a2c89f8134f7080c792ad54c273124573a9f20da54966e63ca0f"
+    ]
+  ],
+  "鳊鱼炖豆腐": [
+    [
+      "howtocook",
+      "159ec0dc03f531ce90810ef6735da582d714433bac0da51928f7053f78aece6a"
+    ]
+  ],
+  "黄瓜炒肉": [
+    [
+      "howtocook",
+      "0a77324c768ed3072db6a69d25ee84154ff83b68fce86b75260a3fdf66de04b8"
+    ]
+  ],
+  "黄瓜皮蛋汤": [
+    [
+      "howtocook",
+      "76b7250269c71e5cc31c3f2e4e26c88468a2ba44c48fcbad06eb813f1506c590"
+    ]
+  ],
+  "黔式腊肠娃娃菜": [
+    [
+      "howtocook",
+      "386aab1fc815f4868a01cb0e868e199edf27ccfa3eaf2992cc3407dadef0a33e"
+    ]
+  ],
+  "龟苓膏": [
+    [
+      "howtocook",
+      "bd7c9af4675ec39c77d263015ea20e0c80a4e56584a3594cc767ecc4518b5337"
+    ]
+  ],
+  "갈비찜": [
+    [
+      "hansik",
+      "34326ea9a5d7206927612edfa9fc56a140b407d358235705a454096a5c4b1a8a"
+    ]
+  ],
+  "갈비탕": [
+    [
+      "hansik",
+      "1691aeee5386e04e64c937a92c1cc44a43b966e17673615ea5baf49682c00d65"
+    ]
+  ],
+  "갈치조림": [
+    [
+      "hansik",
+      "e5acc8284263cc91df82a6f9e61a18cfc4ba13fc8161e6b3f51936d71d9c23f5"
+    ]
+  ],
+  "감자전": [
+    [
+      "hansik",
+      "d9c738a1174e99a07de00b43812f218213c85538a50dceea0649cdef8e958c2e"
+    ]
+  ],
+  "감자조림": [
+    [
+      "hansik",
+      "542a1f33cac860c35b8aef2322229c832d19a3bad98eeb1a951d8b3b01ad195c"
+    ]
+  ],
+  "감자탕": [
+    [
+      "hansik",
+      "6912c99d47100064e88b5d0d46b979658a3b5c9a73b02d82fd31842993eb3f85"
+    ]
+  ],
+  "겉절이": [
+    [
+      "hansik",
+      "766b6d6e51cd0a13b7577a389c99ef53e72616c6b7873090c9e3649d6aecf362"
+    ]
+  ],
+  "계란말이": [
+    [
+      "hansik",
+      "590732e471871fa5db053a4b7fc722fc5b232c2cbcb7f1df40f5603697143da0"
+    ]
+  ],
+  "계란찜": [
+    [
+      "hansik",
+      "f9841b93b6ea0e5a71db19d1238979840d153ecb32150cb19f3ff7c4ad0e0191"
+    ]
+  ],
+  "고등어구이": [
+    [
+      "hansik",
+      "2d21fc2b0ec0a387102d4a9c4307fdb592dbc83fcc0a342151962fe69da3bc4f"
+    ]
+  ],
+  "곤드레나물밥": [
+    [
+      "hansik",
+      "64690205efeb4a4df0ab0459cb233260f2c7ee83861d427f8edd111d707545d2"
+    ]
+  ],
+  "국수전골": [
+    [
+      "hansik",
+      "f17182cbb97d1a1a7c9f8a207254d976217bc5d5cd4c067a71e54030613f6085"
+    ]
+  ],
+  "궁중떡볶이": [
+    [
+      "hansik",
+      "ee02c11a0bd6cf5a6d1cb6bb0efdd54f6fd20d6d0271ceeccb850eed18e601d5"
+    ]
+  ],
+  "근대된장국": [
+    [
+      "hansik",
+      "d5a84d53a6b626623a64cd6ddea8ea095d3f22b3b74df95cc394dac5735b9244"
+    ]
+  ],
+  "꽃게탕": [
+    [
+      "hansik",
+      "49b2718537150b605498a6a51e2db6d4fc4ade0027731b77ef04cec83b1f1750"
+    ]
+  ],
+  "나박김치": [
+    [
+      "hansik",
+      "dab69354ba820dfc806f0ed44b1ae8fba35c7f76aa1a6810ffe1570b1fb1a63d"
+    ]
+  ],
+  "낙지볶음": [
+    [
+      "hansik",
+      "056662b607c49bdf803732bccb61a482fa89bf4515953c1f15b026aadacdc497"
+    ]
+  ],
+  "닭갈비": [
+    [
+      "hansik",
+      "d6ef0ce54ec23682efd6f7605474ab2711ccdcc629bfa1aaf0d48709789a71b6"
+    ]
+  ],
+  "더덕구이": [
+    [
+      "hansik",
+      "630096eb23838ec216ed1c09488dfa9fd3a8ee6369037ae8fc21939767db4d9c"
+    ]
+  ],
+  "도토리묵": [
+    [
+      "hansik",
+      "769a9c511b970a6f4d44562958d531454518206398598f7211864e5ac3c3fb49"
+    ]
+  ],
+  "돼지갈비구이": [
+    [
+      "hansik",
+      "4107990681b48ed2a3587bf97a8d362f98485826c50ed0c4c6b4938774aac42d"
+    ]
+  ],
+  "두부조림": [
+    [
+      "hansik",
+      "a1dc328888e9e1c5a54fe2f685adaafc69e923379be4c6f5f98ba0574f260fd4"
+    ]
+  ],
+  "떡갈비": [
+    [
+      "hansik",
+      "137d128a96da0ed0f8a5d13a984ad0d65b211e00f6a1b6b806226e64c39a1f3f"
+    ]
+  ],
+  "떡국": [
+    [
+      "hansik",
+      "b028810f6a906d356090a7328e9534e6e079af0c3a91962012ac1f8661a37820"
+    ]
+  ],
+  "모둠전": [
+    [
+      "hansik",
+      "a94e1d7e2e3c3761c34ef325f4779bba35bb56bd270b5c04b7429f55f9acd5ce"
+    ]
+  ],
+  "무생채": [
+    [
+      "hansik",
+      "f813dcc777f2382add8238e1e21c018cf55e33a0a363317a99ad25d11d8f4706"
+    ]
+  ],
+  "물냉면": [
+    [
+      "hansik",
+      "96adb4b111a704f86272dd756a9c588868c4bc4ce5ee64bf91140cc925a4409e"
+    ]
+  ],
+  "미역국": [
+    [
+      "hansik",
+      "0ed357a35f8837cef5e22b239e54ed660aae4ecf44f9b776069f02f083e3ba43"
+    ]
+  ],
+  "민어매운탕": [
+    [
+      "hansik",
+      "827fcf3fd6ad2dd799f445890a6dfe1abd563c53b58dbc65e60681244a0baded"
+    ]
+  ],
+  "백김치": [
+    [
+      "hansik",
+      "fbb65614e4c0e42532ea3197399ace560b9de3e1633966867e379c99416bdf0b"
+    ]
+  ],
+  "백설기": [
+    [
+      "hansik",
+      "36359b54c24772ccbf26ed62bbc4783df7acb8b1c20166bc76ca3a16f5fc5092"
+    ]
+  ],
+  "부대찌개": [
+    [
+      "hansik",
+      "acbfca1138a2e73db36aceadbc47013a90eb770372a9abef43897fc7fac433e6"
+    ]
+  ],
+  "북엇국": [
+    [
+      "hansik",
+      "435c8a92b085851c38537d058effa033078ceadacb51457110733ebf4ae6dfea"
+    ]
+  ],
+  "비빔냉면": [
+    [
+      "hansik",
+      "260a5af30fb4270e23cba8388ae856384ab16acbe935344a258d9f5ebd83d074"
+    ]
+  ],
+  "새싹비빔밥": [
+    [
+      "hansik",
+      "1467005b9fced7d244a99da6c33364bdd97d7540e394b2e4fa82a8f3d66eecfc"
+    ]
+  ],
+  "새우구이": [
+    [
+      "hansik",
+      "c9bfc359bbe3d0dd77682186d070d2c31bef801b60c875848dc13c79bb94c563"
+    ]
+  ],
+  "소갈비구이": [
+    [
+      "hansik",
+      "04f729241ab6f615ca8d2a92439a96696e14efa94439a434b8f9efdadeb95a88"
+    ]
+  ],
+  "소고기편채": [
+    [
+      "hansik",
+      "af87b2dfb119b67833a096e5ceb009800d0616b2f760efb884ac3e5cdab9845f"
+    ]
+  ],
+  "수정과": [
+    [
+      "hansik",
+      "e80b5b5273b86db6d46ce88750ae41a6ef9c65a67579662fc40f7873d1e8550a"
+    ]
+  ],
+  "순두부찌개": [
+    [
+      "hansik",
+      "0546eb3038229feba1afe5cd73cc6fd67710c20f96067bfa31dd985f9e610f70"
+    ]
+  ],
+  "양지머리 편육": [
+    [
+      "hansik",
+      "d36888c54a8400df62677431481566e9f8fe1186a79a13fe64f590e1ee98a5f9"
+    ]
+  ],
+  "영양돌솥밥": [
+    [
+      "hansik",
+      "a7032a28b5f8f87428fe9820c0563da8436718a7d07e2bbc5453924e35ef210d"
+    ]
+  ],
+  "오곡밥": [
+    [
+      "hansik",
+      "2609f8e807b0007a9eaa370740ba8f0871711ac9fdaa7ccb7ec12f5f64fbb83a"
+    ]
+  ],
+  "오리구이": [
+    [
+      "hansik",
+      "14b11e6004180e0bf334705d0ad3786684cb64c529ba930a9c830774be7d10f2"
+    ]
+  ],
+  "오미자화채": [
+    [
+      "hansik",
+      "f8d74c55f8ef98df327037a3ce92889162b47b016d1af25af0ebd20d6f9bc1cd"
+    ]
+  ],
+  "오이냉국": [
+    [
+      "hansik",
+      "c5011b2001277302b1d39947113c3039cf32b39585ac80f42800aeccfdf372e6"
+    ]
+  ],
+  "오이소박이": [
+    [
+      "hansik",
+      "2aa78e594f10dfece6e73c3f1426f438b735948249f9e0d4135023f485c930d3"
+    ]
+  ],
+  "오징어볶음": [
+    [
+      "hansik",
+      "5ba2fc4f10117b5aef9d1e5140422731c3846e59ef93a015756a3101b9451b28"
+    ]
+  ],
+  "우거지갈비탕": [
+    [
+      "hansik",
+      "ceb290f5dcebcbf7bc4ddb7b4aee66dcda0843f9f0085439d1835c90fd28090f"
+    ]
+  ],
+  "우렁된장비빔밥": [
+    [
+      "hansik",
+      "9c59fe9fb17db94f124605e61f650221530698181ea2fa97af19373506631cf9"
+    ]
+  ],
+  "육개장": [
+    [
+      "hansik",
+      "c0cf07997b1364e336cdfca38ce3434282d097e9ecd15d054f227bdc37c77e28"
+    ]
+  ],
+  "은대구조림": [
+    [
+      "hansik",
+      "da256ced20c1120ea30a077fa373a21ee3d7771ecbe3f36b174d0c1ff97804c0"
+    ]
+  ],
+  "인삼차": [
+    [
+      "hansik",
+      "dd386f17a4fe270e99fbc365eb870c29607705a1a29005b7f1e9cc3ac8f30212"
+    ]
+  ],
+  "잔치국수": [
+    [
+      "hansik",
+      "299dba83e94e8feb65c58d7ae80d56f14d0b6afed7850da226f93a2371290f82"
+    ]
+  ],
+  "장어구이": [
+    [
+      "hansik",
+      "cb3898af01be4d2f69050741f4597293330c19a01c2fe23b0d0ad8f7106c51c7"
+    ]
+  ],
+  "재첩국": [
+    [
+      "hansik",
+      "ac2537ed9f3bc1fd0d50edf4dfe2bb17f7d67cdf6ff848a772cd2f94f0c79028"
+    ]
+  ],
+  "제육덮밥": [
+    [
+      "hansik",
+      "f217d6776bba193b5d3d60fa65126975af4fd99e7f68c5e28bb68d10796bde02"
+    ]
+  ],
+  "제육볶음": [
+    [
+      "hansik",
+      "a1d17663bd916bba087838abc1a99bc99fa73b379c4822f897311969b66652de"
+    ]
+  ],
+  "파전": [
+    [
+      "hansik",
+      "abf746f106c9468db153d38700ee312cba32899793073e0c7035c66590e34ad3"
+    ]
+  ],
+  "팥죽": [
+    [
+      "hansik",
+      "11242991cd92e606658e28c3d026ea5e16b8d31ee46d9e38e7e94e23dd36e7bc"
+    ]
+  ],
+  "해파리냉채": [
+    [
+      "hansik",
+      "a089574323381bda55ef76bc8217e4f78855724fac122b465b049ba21bfa8ed2"
+    ]
+  ],
+  "홍합탕": [
+    [
+      "hansik",
+      "7730e56717b689fc3b53b89bd6e0a761aa25469085e86ec8a03768ddab73f4ef"
+    ]
+  ],
+  "황태구이": [
+    [
+      "hansik",
+      "5b153d07f4b9f355ddb1f339a96158a310925a345695fd5d749aa8aab09a1899"
+    ]
+  ]
+}

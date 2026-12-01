@@ -64,6 +64,7 @@ void main() {
       'vague',
       'restriction_guidance',
       'weak_match',
+      'source_title',
       'unavailable',
     ]) {
       final response = RecommendationResponse.fromJson({

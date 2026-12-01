@@ -46,6 +46,7 @@ class RecommendationResponse {
   }
 
   String? get cravingMessage => switch (cravingStatus) {
+    'source_title' => 'Recipes with this original dish name appear first.',
     'semantic' => 'Ordered for your craving, within your selected needs.',
     'vague' =>
       'Try a taste, texture or dish you feel like eating. Showing your usual matches.',
