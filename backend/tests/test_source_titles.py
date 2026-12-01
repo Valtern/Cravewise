@@ -3,6 +3,7 @@
 import unicodedata
 from types import SimpleNamespace
 
+import pytest
 from test_recommendations import meal, requirement
 
 from app.models import ImportedRecipe
@@ -52,3 +53,32 @@ def test_exact_native_lookup_preserves_filters_pages_and_rollback(monkeypatch):
     preferred.import_record.content_hash = revision
     settings.experimental_search_enabled = False
     assert request().recommendations == control.recommendations
+
+
+@pytest.mark.parametrize("manifest", [None, b"{", b"[]", b'{"name":[["hansik",null]]}'])
+def test_unavailable_manifest_returns_ordinary_page(tmp_path, monkeypatch, caplog, manifest):
+    monkeypatch.setattr(source_titles, "BACKEND_DIR", tmp_path)
+    monkeypatch.setattr(
+        search, "get_settings", lambda: SimpleNamespace(experimental_search_enabled=True)
+    )
+    if manifest is not None:
+        path = tmp_path / "app/data/source_titles.json"
+        path.parent.mkdir(parents=True)
+        path.write_bytes(manifest)
+    rows = [meal([requirement()], name=name, id=i) for i, name in enumerate(["A", "B"], 1)]
+    request = MealSearchConstraints(
+        budget=None, recipe_scope="all", craving="백김치", limit=1, offset=1
+    )
+    ordinary = search.recommend_from_candidates(rows, request)
+    source_titles._titles.cache_clear()
+    try:
+        response = search.recommend_from_candidates(
+            rows, request.model_copy(update={"search_mode": "experimental"})
+        )
+        assert response.recommendations == ordinary.recommendations
+        assert response.catalog_revision == ordinary.catalog_revision
+        assert response.craving_status == ordinary.craving_status == "vague"
+        assert response.experimental_status == "not_applicable"
+        assert "Source-title manifest unavailable" in caplog.text
+    finally:
+        source_titles._titles.cache_clear()
