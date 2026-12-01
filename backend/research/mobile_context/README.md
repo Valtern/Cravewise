@@ -31,6 +31,8 @@ For raw classifier observations, stage the executable, Android libraries, TSV in
 
 The CPU path is the default. The research executable also accepts `CW_CONTEXT_VULKAN=1` with a matching Vulkan backend placed next to it. It rejects unavailable Vulkan devices. Inspect llama.cpp’s offloaded layer count and the device identity before attributing any timing to GPU execution.
 
+The Adreno test built the `ggml-vulkan` shared backend at the same llama.cpp revision using the NDK's CMake Android toolchain, arm64-v8a, API 28, Release, `GGML_BACKEND_DL=ON`, `GGML_VULKAN=ON` and the NDK's host `glslc`. The build used Khronos Vulkan-Headers revision `b5c8f996` and SPIRV-Headers revision `04f10f` for the C++ and SPIR-V headers. Use a short build path on Windows for the shader generator. Put the matching runtime and plugin in a separate device directory. Feed the same TSV recipes, bound the run to 180 seconds, and compare logits-derived scores as well as timing. The research APK uses the CPU path.
+
 For unplugged measurements use `--ez batch true --ez contextPower true` at launch, unplug when instructed and reconnect after completion. The lab measures two minutes of screen-on idle, then runs the same four cravings in each contextual mode. Wait for the on-screen completion before pulling the run file. Thermal cutoffs apply, and the fixed phase order and coarse charge steps limit power attribution.
 
 ## Quality and stage comparisons
@@ -45,3 +47,7 @@ python -m research.mobile_context.evaluate <scratch>/orders.json --grades resear
 python -m research.mobile_context.diagnostics <scratch>/orders.json <scratch>/metrics.json
 python -m research.mobile_context.headroom
 ```
+
+## Replay the captured handset checkpoint
+
+From `backend`, run `python -m research.mobile_context.checkpoint`. It checks the archived phone measurements against the published tables, reconstructs the four fully observed contextual comparisons and calculates bounds from every graded six-card shortlist. The archive contains public recipe IDs, probabilities, timings, sensor readings and the typed test result. The two 4B scores from the incomplete fifth request are preserved and excluded from complete-query counts. The saved embedding-only battery file belongs to the previous milestone. [Results and outstanding measurements](../../../docs/research/on-device-contextual-results.md)

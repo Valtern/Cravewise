@@ -1,10 +1,19 @@
 """Cross-stage integrity checks for the public Android contextual-scoring experiment."""
 
 import json
+from itertools import combinations
 
 import pytest
 
+from research.mobile_context.shortlist_bounds import hit_bounds
 from research.mobile_context.trial import load_scores, ordered
+
+
+def test_shortlist_ceiling_agrees_with_every_possible_five_card_selection():
+    for matches in range(7):
+        labels = ["U"] * matches + ["X"] * (6 - matches)
+        possible = [int("U" in row) for row in combinations(labels, 5)]
+        assert hit_bounds(labels, {"C", "U"}, 5) == [min(possible), max(possible)]
 
 
 def test_tied_classifier_scores_preserve_order_and_tail():

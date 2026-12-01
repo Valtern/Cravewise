@@ -11,8 +11,8 @@ from research.mobile_context.diagnostics import analyze
 from research.mobile_context.evaluate import evaluate, load_cases, load_grades
 from research.mobile_context.headroom import historical
 from research.mobile_context.parity import compare, reference_tokens
-from research.mobile_context.resources import process_samples, summarize
-from research.mobile_context.trial import HERE, collect
+from research.mobile_context.resources import jsonl, prepare_device_records, summarize
+from research.mobile_context.trial import HERE, ROOT, collect
 
 FILES = [
     "acceptance.json",
@@ -20,6 +20,7 @@ FILES = [
     "token-reference.json",
     "pss-samples.json",
     "rank-gpu.jsonl",
+    "rank-gpu-device.txt",
     "rank-wide.jsonl",
     "verify-wide.jsonl",
     *(
@@ -38,11 +39,34 @@ FILES = [
 ARCHIVE = HERE / "handset-evidence.zip"
 
 
+def compare_app_orders(power_path, orders):
+    heads = {case["id"]: case["orders"] for case in orders["queries"]}
+    original = read(ROOT / "mobile_search/phone-orders.json.gz")
+    comparisons = []
+    for row in jsonl(power_path):
+        if "mode" not in row:
+            continue
+        q, mode = row["id"], row["mode"]
+        head = heads[q][mode]
+        expected = head + original[q][len(head) :]
+        actual = [int(rid) for rid in row["ordered_ids"]]
+        assert len(expected) == len(actual) and set(expected) == set(actual)
+        comparisons.append(
+            {
+                "query": q,
+                "mode": mode,
+                "first_five_identical": actual[:5] == expected[:5],
+                "full_order_identical": actual == expected,
+                "displayed": actual[:5],
+                "batch_top_five": expected[:5],
+            }
+        )
+    assert len(comparisons) == 12
+    return comparisons
+
+
 def pack(directory):
-    write(
-        directory / "pss-samples.json",
-        process_samples((directory / "combined-pss.txt").read_text("utf-8-sig")),
-    )
+    prepare_device_records(directory)
     write(
         directory / "token-reference.json",
         {s: reference_tokens(directory, s) for s in ("rank", "verify")},
@@ -72,10 +96,13 @@ def replay(save=False):
         grades = load_grades(HERE / "grades.json")
         metrics = evaluate(load_cases(d / "orders.json"), grades)
         assert not metrics["missing_keys"]
+        orders = read(d / "orders.json")
+        resources = summarize(d)
+        resources["app_vs_batch_orders"] = compare_app_orders(d / "power.jsonl", orders)
         artifacts = {
-            "orders.json.gz": read(d / "orders.json"),
+            "orders.json.gz": orders,
             "quality.json.gz": metrics,
-            "resources.json": summarize(d),
+            "resources.json": resources,
             "parity.json": compare(d),
             "diagnostics.json": analyze(read(d / "orders.json"), metrics, grades),
             "historical-headroom.json": historical(),

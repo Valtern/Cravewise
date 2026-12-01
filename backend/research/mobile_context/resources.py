@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from research.cpu_distillation.data import write
 from research.mobile_context.trial import load_scores
 
 
@@ -32,6 +33,18 @@ def process_samples(text):
     if not samples:
         raise ValueError("No complete UI, embedding and classifier process memory samples")
     return samples
+
+
+def prepare_device_records(directory):
+    lines = (directory / "rank-gpu.log").read_text("utf-8-sig").splitlines()
+    device = [line for line in lines if line.startswith("CW_VULKAN_DEVICE ")]
+    offload = [line for line in lines if "offloaded " in line and "layers to GPU" in line]
+    assert len(device) == len(offload) == 1
+    (directory / "rank-gpu-device.txt").write_text("\n".join(device + offload) + "\n", "utf8")
+    write(
+        directory / "pss-samples.json",
+        process_samples((directory / "combined-pss.txt").read_text("utf-8-sig")),
+    )
 
 
 def stage_data(directory, stage):

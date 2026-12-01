@@ -1,0 +1,419 @@
+{
+  "all_four_arms_on_fully_measured_unguarded_queries": {
+    "combined": {
+      "complete_cards": 4,
+      "complete_first": 2,
+      "complete_hit5": 2,
+      "mismatch_first": 0,
+      "unknown_cards": 0,
+      "useful_cards": 17,
+      "useful_first": 4,
+      "useful_hit5": 4
+    },
+    "embed": {
+      "complete_cards": 4,
+      "complete_first": 2,
+      "complete_hit5": 2,
+      "mismatch_first": 0,
+      "unknown_cards": 0,
+      "useful_cards": 14,
+      "useful_first": 4,
+      "useful_hit5": 4
+    },
+    "rerank": {
+      "complete_cards": 4,
+      "complete_first": 2,
+      "complete_hit5": 2,
+      "mismatch_first": 0,
+      "unknown_cards": 0,
+      "useful_cards": 16,
+      "useful_first": 4,
+      "useful_hit5": 4
+    },
+    "verifier": {
+      "complete_cards": 4,
+      "complete_first": 2,
+      "complete_hit5": 2,
+      "mismatch_first": 0,
+      "unknown_cards": 0,
+      "useful_cards": 14,
+      "useful_first": 4,
+      "useful_hit5": 4
+    }
+  },
+  "cohort": 64,
+  "embedding_and_reranker_on_full_cohort": {
+    "embed": {
+      "complete_cards": 49,
+      "complete_first": 15,
+      "complete_hit5": 23,
+      "mismatch_first": 20,
+      "unknown_cards": 37,
+      "useful_cards": 160,
+      "useful_first": 36,
+      "useful_hit5": 47
+    },
+    "rerank": {
+      "complete_cards": 48,
+      "complete_first": 17,
+      "complete_hit5": 22,
+      "mismatch_first": 18,
+      "unknown_cards": 45,
+      "useful_cards": 163,
+      "useful_first": 37,
+      "useful_hit5": 46
+    }
+  },
+  "fully_measured_query_results": {
+    "f01": {
+      "combined": {
+        "grades": [
+          "C",
+          "C",
+          "U",
+          "M",
+          "U"
+        ],
+        "top5": [
+          635,
+          439,
+          187,
+          155,
+          428
+        ]
+      },
+      "embed": {
+        "grades": [
+          "C",
+          "U",
+          "C",
+          "U",
+          "M"
+        ],
+        "top5": [
+          635,
+          428,
+          439,
+          187,
+          351
+        ]
+      },
+      "rerank": {
+        "grades": [
+          "C",
+          "U",
+          "C",
+          "M",
+          "M"
+        ],
+        "top5": [
+          635,
+          428,
+          439,
+          351,
+          155
+        ]
+      },
+      "verifier": {
+        "grades": [
+          "C",
+          "C",
+          "U",
+          "U",
+          "M"
+        ],
+        "top5": [
+          635,
+          439,
+          187,
+          428,
+          488
+        ]
+      }
+    },
+    "f02": {
+      "combined": {
+        "grades": [
+          "U",
+          "U",
+          "U",
+          "U",
+          "U"
+        ],
+        "top5": [
+          719,
+          668,
+          730,
+          723,
+          670
+        ]
+      },
+      "embed": {
+        "grades": [
+          "U",
+          "U",
+          "U",
+          "M",
+          "U"
+        ],
+        "top5": [
+          730,
+          728,
+          719,
+          671,
+          723
+        ]
+      },
+      "rerank": {
+        "grades": [
+          "U",
+          "U",
+          "U",
+          "U",
+          "U"
+        ],
+        "top5": [
+          670,
+          728,
+          719,
+          723,
+          668
+        ]
+      },
+      "verifier": {
+        "grades": [
+          "U",
+          "U",
+          "U",
+          "U",
+          "M"
+        ],
+        "top5": [
+          719,
+          730,
+          723,
+          670,
+          671
+        ]
+      }
+    },
+    "f03": {
+      "combined": {
+        "grades": [
+          "U",
+          "U",
+          "M",
+          "U",
+          "M"
+        ],
+        "top5": [
+          195,
+          836,
+          832,
+          815,
+          812
+        ]
+      },
+      "embed": {
+        "grades": [
+          "U",
+          "U",
+          "M",
+          "M",
+          "M"
+        ],
+        "top5": [
+          836,
+          815,
+          838,
+          812,
+          847
+        ]
+      },
+      "rerank": {
+        "grades": [
+          "U",
+          "U",
+          "U",
+          "M",
+          "U"
+        ],
+        "top5": [
+          195,
+          836,
+          820,
+          812,
+          815
+        ]
+      },
+      "verifier": {
+        "grades": [
+          "U",
+          "M",
+          "M",
+          "U",
+          "M"
+        ],
+        "top5": [
+          836,
+          838,
+          847,
+          815,
+          812
+        ]
+      }
+    },
+    "f04": {
+      "combined": {
+        "grades": [
+          "C",
+          "C",
+          "U",
+          "U",
+          "U"
+        ],
+        "top5": [
+          766,
+          742,
+          494,
+          568,
+          737
+        ]
+      },
+      "embed": {
+        "grades": [
+          "C",
+          "C",
+          "U",
+          "M",
+          "U"
+        ],
+        "top5": [
+          766,
+          742,
+          737,
+          229,
+          494
+        ]
+      },
+      "rerank": {
+        "grades": [
+          "C",
+          "C",
+          "U",
+          "U",
+          "M"
+        ],
+        "top5": [
+          766,
+          742,
+          494,
+          737,
+          229
+        ]
+      },
+      "verifier": {
+        "grades": [
+          "C",
+          "C",
+          "U",
+          "U",
+          "M"
+        ],
+        "top5": [
+          766,
+          742,
+          494,
+          737,
+          495
+        ]
+      }
+    }
+  },
+  "guarded": 15,
+  "peak_three_process_pss_including_swap_kib": 6002076,
+  "ranker_pairs": 392,
+  "reranker_batch_resources": {
+    "document_ms": {
+      "n": 392,
+      "p50": 986.639,
+      "p95": 2093.197199999999
+    },
+    "eight_documents_ms": {
+      "n": 49,
+      "p50": 8481.952000000001,
+      "p95": 14096.953199999998
+    },
+    "load_ms": [
+      642.105
+    ],
+    "maximum_thermal_status": 1,
+    "mean_cpu_core_equivalents": 3.9309619486277487,
+    "peak_native_rss_kib": 1310900,
+    "peak_sampled_pss_kib": 1308349,
+    "temperature_range_c": [
+      30.5,
+      36.1
+    ],
+    "truncated": 0
+  },
+  "shortlist_limits_independent_of_verifier_order": {
+    "combined": {
+      "complete_hit5": [
+        12,
+        22
+      ],
+      "useful_hit5": [
+        41,
+        47
+      ]
+    },
+    "verifier": {
+      "complete_hit5": [
+        13,
+        23
+      ],
+      "useful_hit5": [
+        41,
+        47
+      ]
+    }
+  },
+  "three_process_pss_samples": 18,
+  "typed_combined_search": {
+    "mode": "combined",
+    "query": "crispy chicken with creamy sauce",
+    "sensors": {
+      "charge_uah": 2246335,
+      "elapsed_ms": 1134998071,
+      "percent": 45,
+      "plugged": 1,
+      "temperature_deci_c": 364,
+      "thermal_status": 1,
+      "voltage_mv": 3818
+    },
+    "stages": {
+      "rank": {
+        "load_ms": 511.818,
+        "peak_rss_kib": 1322176,
+        "recipes": 8,
+        "wall_ms": 7335.479737
+      },
+      "verify": {
+        "load_ms": 5328.409,
+        "peak_rss_kib": 5259316,
+        "recipes": 6,
+        "wall_ms": 75180.508252
+      }
+    },
+    "submit_to_draw_ms": 83462.631062,
+    "top5": [
+      "424",
+      "589",
+      "426",
+      "349",
+      "596"
+    ]
+  },
+  "verifier_pairs": 34
+}
