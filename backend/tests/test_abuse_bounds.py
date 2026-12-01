@@ -6,6 +6,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from app.core import security
 from app.core.database import api_transaction_limits
 from app.core.security import APISafeguards, FixedWindowLimiter
 from app.core.settings import Settings
@@ -162,6 +163,22 @@ def test_login_account_quota_survives_ip_rotation_and_normalizes_email(emails, e
         assert guard.active == 0
 
     asyncio.run(scenario())
+
+
+def test_login_parser_recursion_returns_client_error(monkeypatch):
+    parse = Mock(side_effect=RecursionError)
+    monkeypatch.setattr(security, "json", Mock(loads=parse))
+    downstream = Mock(side_effect=AssertionError("Login should not reach the route"))
+    guard = APISafeguards(
+        downstream,
+        settings=Settings(_env_file=None),
+        limiter=FixedWindowLimiter(60),
+    )
+    response = TestClient(guard).post("/api/v1/auth/login", json={})
+    assert response.status_code == 422
+    assert response.json() == {"detail": "Invalid login request"}
+    assert not guard.account_limiter.buckets
+    assert guard.active == 0
 
 
 @pytest.mark.parametrize("failure", [False, True])
