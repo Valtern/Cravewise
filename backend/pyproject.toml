@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=84.0.0"]
+requires = ["setuptools>=84.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -19,6 +19,9 @@ dependencies = [
   "email-validator>=2.2,<3",
   # Avoid the revoked emSign trust anchors in transitive HTTP clients.
   "certifi>=2026.10.19",
+  # Safe transitive floors for email-validator and huggingface_hub.
+  "dnspython>=2.9.2,<3",
+  "filelock>=4.2.1,<5",
   "onnxruntime==1.23.2",
   "tokenizers==0.22.2",
   "numpy>=2,<3",
