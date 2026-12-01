@@ -241,15 +241,17 @@ hook is empty and its restricted role cannot run Alembic.
 
 ## Railway development deployment
 
-The development API is deployed at [CraveWise development health](https://cravewise-api-development.up.railway.app/health). Railway project `CraveWise`, environment `development`, service `cravewise-api` builds `Valtern/Cravewise` branch `experimental` with root directory `/backend`, Wait for CI, one replica and the existing Dockerfile.
+Railway builds `cravewise-api` in the `CraveWise` project's `development` environment from `main` after CI. It uses the Dockerfile under `/backend` and one Singapore replica. [Development API health](https://cravewise-api-development.up.railway.app/health)
 
 Configure these in Railway service settings:
 
+- Enable Serverless on `cravewise-api` and deploy to apply it to the running container. Inactivity is measured from outbound traffic, including database connections. To check for sleep without waking the API, read the deployment status in Railway. An HTTP health monitor wakes it. To roll back, disable Serverless on the API and deploy the same verified commit. [Railway Serverless](https://docs.railway.com/deployments/serverless)
+- The two scheduled services run their own commands with independent database credentials. Price sync runs at 22:30 Taiwan time and account cleanup at 00:30. Inspect their Railway cron run records separately from API health.
 - Pre-deploy command: empty; healthcheck path: `/health`. Migrations are a separate explicitly approved administrator operation.
 - Variables: `DATABASE_URL` uses the restricted `cravewise_api` role on Neon's live `development` branch; `CORS_ORIGINS` is `http://localhost:3000,http://127.0.0.1:3000`. The scheduled price service has its own `cravewise_price_sync` credential. Keep secrets only in Railway variables and protected ignored/private files; see [role operating and removal instructions](ops/README.md).
 - Uvicorn binds to `0.0.0.0` using Railway's automatic `PORT` variable (default 8000 locally), with `--no-proxy-headers` so arbitrary forwarded headers cannot rewrite its socket peer.
 
-Use service settings to reproduce this configuration. Public health returns `200 {"status":"ok"}`; the expanded canonical catalog contains 708 ingredients. Interactive `/docs` is disabled by default and `/openapi.json` remains available for release contract checks. The Neon production branch is unused.
+Public health returns `200 {"status":"ok"}`. The canonical catalog contains 926 ingredients. Interactive `/docs` is disabled by default and `/openapi.json` remains available for release contract checks. The Neon production branch is unused.
 
 On 30 September 2026, Railway pre-deploy failed because development had already been upgraded to `0002_customer_auth` while the revision was still uncommitted. Publishing the tested migration through `experimental` PR #4 restored deployment after PR/main CI passed. Live register/login/name-update/refresh/logout and recommendation checks passed. Keep every applied revision in the deployed repository; do not fix this mismatch by stamping backward or resetting data.
 

@@ -180,6 +180,13 @@ class PrimaryNavigationBar extends StatelessWidget {
   });
   final String currentRoute;
   final ValueChanged<String> onSelected;
+
+  static double _itemHeight(BuildContext context) {
+    final labelSize = MediaQuery.textScalerOf(context).scale(10);
+    if (labelSize <= 10) return 52;
+    return (31 + labelSize * 2.2).clamp(52, double.infinity);
+  }
+
   @override
   Widget build(BuildContext context) => DecoratedBox(
     key: const ValueKey('farm_navigation_ground'),
@@ -190,6 +197,7 @@ class PrimaryNavigationBar extends StatelessWidget {
       ),
     ),
     child: NavigationBar(
+      height: _itemHeight(context) + 12,
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
@@ -251,7 +259,7 @@ class _NavItem extends StatelessWidget {
     key: ValueKey('nav_${label}_$active'),
     duration: AppMotion.duration(context, 180),
     width: (MediaQuery.sizeOf(context).width / 4 - 12).clamp(60, 76),
-    height: 52,
+    height: PrimaryNavigationBar._itemHeight(context),
     decoration: BoxDecoration(
       color: Colors.transparent,
       border: Border.all(
@@ -267,7 +275,8 @@ class _NavItem extends StatelessWidget {
         const SizedBox(height: 3),
         Text(
           label,
-          maxLines: 1,
+          maxLines: MediaQuery.textScalerOf(context).scale(10) > 10 ? 2 : 1,
+          textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 10,
             height: 1.1,

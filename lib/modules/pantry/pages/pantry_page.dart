@@ -32,6 +32,11 @@ class _PantryPageState extends ConsumerState<PantryPage> {
   Widget build(BuildContext context) {
     final catalogAsync = ref.watch(pantryCatalogProvider);
     final selected = ref.watch(pantryProvider);
+    final selectedChips = SelectedPantryChips(
+      selected: selected.take(8).toSet(),
+      catalog: catalogAsync.valueOrNull ?? const [],
+      onDeleted: ref.read(pantryProvider.notifier).remove,
+    );
 
     return AppScaffold(
       currentRoute: AppRoutes.pantry,
@@ -63,15 +68,14 @@ class _PantryPageState extends ConsumerState<PantryPage> {
           trailing: '${selected.length} selected',
         ),
         const SizedBox(height: 6),
-        AnimatedSize(
-          duration: AppMotion.duration(context, 250),
-          curve: Curves.easeInOut,
-          child: SelectedPantryChips(
-            selected: selected.take(8).toSet(),
-            catalog: catalogAsync.valueOrNull ?? const [],
-            onDeleted: ref.read(pantryProvider.notifier).remove,
+        if (AppMotion.reduced(context))
+          selectedChips
+        else
+          AnimatedSize(
+            duration: AppMotion.duration(context, 250),
+            curve: Curves.easeInOut,
+            child: selectedChips,
           ),
-        ),
         if (selected.length > 8)
           Text(
             'Use Selected below to view all ${selected.length} ingredients.',
@@ -79,7 +83,7 @@ class _PantryPageState extends ConsumerState<PantryPage> {
         const SizedBox(height: 16),
         const SectionHeading(title: 'Find ingredients'),
         const Text(
-          'Choose the specific form you have. Categories help you browse; related forms remain separate ingredients.',
+          'Choose the form you have. Related forms are separate ingredients.',
         ),
         const SizedBox(height: 12),
         AnimatedSwitcher(

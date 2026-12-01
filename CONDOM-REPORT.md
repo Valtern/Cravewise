@@ -1,0 +1,27 @@
+# CraveWise application security review
+
+1 December 2026. The review covers the Flutter app, its FastAPI and PostgreSQL backend, the Railway container, and GitHub's Android delivery workflow.
+
+## Findings and fixes
+
+| Severity | Finding | Change and verification |
+| --- | --- | --- |
+| High | GitHub allowed direct changes to `main`, the source of signed Android releases. Dependabot alerts were disabled. | The repository now requires a PR and four GitHub Actions checks on the current base, including for administrators. Force pushes are disabled. GitHub readback confirmed the rules and alert enablement. The solo-owner workflow requires no additional reviewer. |
+| Medium | OSV matched the installed `dnspython` 2.8.0, `filelock` 4.1.1 and `setuptools` 84.0.0. The email-validation path does not request DNS deliverability checks. Other advisories affect file handling or installation. | Raised the dependency floors to 2.9.2, 4.2.1 and 84.1.0. OSV returned no records for those three versions. Local backend checks ran with the patched packages. [dnspython](https://github.com/advisories/GHSA-vvf4-9x63-8xvv), [filelock](https://github.com/advisories/GHSA-69hj-f68j-2879), [setuptools](https://github.com/advisories/GHSA-xmj3-9gf7-h52w) |
+| Medium | App CI and Android publication selected actions by movable version tags. The publication job handles the signing material. | Pinned app build and release actions to the full commit IDs resolved from their existing tags. The signing environment restricts deployment to `main`. All 93 release safety checks passed locally. [GitHub secure-use reference](https://docs.github.com/en/actions/reference/security/secure-use) |
+| Low | The API container ran as root. | The Dockerfile installs dependencies and verifies model artifacts at build time, then runs the service under a dedicated unprivileged account. The local Linux Docker daemon was unavailable. |
+| Low | The login admission parser could return a server error when the JSON decoder reached its recursion limit. | The admission middleware returns a generic 422. A local regression test injected the decoder error and verified the response. |
+
+## Controls and scope
+
+- The API resolves bearer sessions against PostgreSQL and binds preferences to the authenticated customer. Password hashes use Argon2id. Verification and recovery use one-time HMAC codes, and password recovery revokes existing sessions and device tokens. The tests exercised synthetic accounts.
+- The API limits login and recommendation requests, input size and concurrency. The database role scripts give account operations and scheduled price updates separate privileges. Catalog ingestion and price writes use independent operator workflows. CORS uses explicit origins.
+- The Android application disables backup. Fingerprint unlock uses the Android Keystore. The updater checks the downloaded APK digest, package identity, certificate and version. The release workflow checks the merged PR and successful main CI before signing.
+- A targeted review of tracked files and reachable history found no confirmed active credential exposure. Hosted customer records and private credentials were excluded. This pattern check cannot rule out every historical secret.
+- The Dart advisory service returned no matches for the 58 hosted packages in `pubspec.lock`. Flutter SDK components, Android native transitive dependencies and the base OS image were outside that lookup. The optional local model toolchain retains Transformers advisories. The normal Railway image omits the reranking extra. The optional loaders take operator-provisioned local files, check pinned hashes, require safetensors and disable remote code.
+
+## Privacy and verification limits
+
+The sign-up flow collects a name and email. The source review found no collection notice in that flow and no account deletion endpoint. Retention, the operator's contact details, jurisdiction and distribution policy need owner confirmation before publishing a notice. This is a technical review. [Taiwan Personal Data Protection Act](https://law.pdpc.gov.tw/EngLawContent.aspx?id=5&lan=E)
+
+The audit ran 171 local backend and related checks with the patched Python packages. Ruff lint and formatting passed on the changed Python source. Runtime grants were reviewed from source. The review did not connect to PostgreSQL as an administrator or inspect customer records. PR CI, Railway deployment, and the published Android artifact are verified separately in the milestone delivery record.
