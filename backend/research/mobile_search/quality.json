@@ -1,0 +1,2000 @@
+{
+  "broad": {
+    "experimental": {
+      "complete_cards": 38,
+      "complete_hit5": 17,
+      "mismatch_first": 22,
+      "unknown": 32,
+      "useful_cards": 138,
+      "useful_first": 35,
+      "useful_hit5": 44
+    },
+    "ordinary": {
+      "complete_cards": 38,
+      "complete_hit5": 17,
+      "mismatch_first": 22,
+      "unknown": 33,
+      "useful_cards": 137,
+      "useful_first": 36,
+      "useful_hit5": 43
+    },
+    "phone": {
+      "complete_cards": 49,
+      "complete_hit5": 23,
+      "mismatch_first": 20,
+      "unknown": 37,
+      "useful_cards": 160,
+      "useful_first": 36,
+      "useful_hit5": 47
+    }
+  },
+  "cases": {
+    "f01": {
+      "experimental": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f02": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f03": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f04": {
+      "experimental": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f05": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f06": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f07": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f08": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f09": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f10": {
+      "experimental": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 3,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f11": {
+      "experimental": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f12": {
+      "experimental": {
+        "complete_cards": 5,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 5,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 5,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f13": {
+      "experimental": {
+        "complete_cards": 4,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 5,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 3,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f14": {
+      "experimental": {
+        "complete_cards": 4,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 4,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 5,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f15": {
+      "experimental": {
+        "complete_cards": 3,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 3,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 4,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f16": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f17": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f18": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    },
+    "f19": {
+      "experimental": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f20": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    },
+    "f21": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f22": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f23": {
+      "experimental": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f24": {
+      "experimental": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f25": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    },
+    "f26": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    },
+    "f27": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f28": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f29": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 1,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 1,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 1,
+        "useful_cards": 1,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f30": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f31": {
+      "experimental": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f32": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f33": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f34": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f35": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f36": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    },
+    "f37": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f38": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f39": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f40": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f41": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f42": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f43": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f44": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f45": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f46": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f47": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 4,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 4,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 4,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f48": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 5,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 5,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 5,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f49": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 3,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 3,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 4,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    },
+    "f50": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 3,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 4,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 4,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    },
+    "f51": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f52": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 2,
+        "useful_cards": 3,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 2,
+        "useful_cards": 3,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 2,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    },
+    "f53": {
+      "experimental": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f54": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 1,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 1,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 3,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 2,
+        "useful_cards": 3,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    },
+    "f55": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f56": {
+      "experimental": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f57": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 3,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 3,
+        "useful_cards": 1,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 3,
+        "useful_cards": 1,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f58": {
+      "experimental": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f59": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 1,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 1,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 2,
+        "useful_cards": 2,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f60": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 5,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 5,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 5,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f61": {
+      "experimental": {
+        "complete_cards": 4,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 3,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 3,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 4,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 1,
+        "useful_cards": 4,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    },
+    "f62": {
+      "experimental": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "ordinary": {
+        "complete_cards": 2,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 4,
+        "useful_first": 1,
+        "useful_hit5": 1
+      },
+      "phone": {
+        "complete_cards": 3,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 0,
+        "useful_cards": 5,
+        "useful_first": 1,
+        "useful_hit5": 1
+      }
+    },
+    "f63": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 1,
+        "unknown": 0,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      }
+    },
+    "f64": {
+      "experimental": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 5,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "ordinary": {
+        "complete_cards": 0,
+        "complete_hit5": 0,
+        "mismatch_first": 0,
+        "unknown": 5,
+        "useful_cards": 0,
+        "useful_first": 0,
+        "useful_hit5": 0
+      },
+      "phone": {
+        "complete_cards": 1,
+        "complete_hit5": 1,
+        "mismatch_first": 0,
+        "unknown": 4,
+        "useful_cards": 1,
+        "useful_first": 0,
+        "useful_hit5": 1
+      }
+    }
+  },
+  "known_item": {
+    "baseline": {
+      "queries": 192,
+      "top1": 96,
+      "top5": 146
+    },
+    "phone": {
+      "queries": 192,
+      "top1": 128,
+      "top5": 169
+    },
+    "verified_full": {
+      "queries": 192,
+      "top1": 145,
+      "top5": 177
+    }
+  },
+  "masked_repeat_agreement": [
+    45,
+    53
+  ],
+  "new_pairs_graded": 143,
+  "pairs": {
+    "experimental": {
+      "complete_hit5": {
+        "exact_p_two_sided": 0.0703125,
+        "losses": [
+          "f56"
+        ],
+        "wins": [
+          "f06",
+          "f09",
+          "f16",
+          "f26",
+          "f54",
+          "f55",
+          "f64"
+        ]
+      },
+      "useful_first": {
+        "exact_p_two_sided": 1,
+        "losses": [
+          "f20",
+          "f61"
+        ],
+        "wins": [
+          "f30",
+          "f57",
+          "f59"
+        ]
+      },
+      "useful_hit5": {
+        "exact_p_two_sided": 0.25,
+        "losses": [],
+        "wins": [
+          "f25",
+          "f49",
+          "f64"
+        ]
+      }
+    },
+    "ordinary": {
+      "complete_hit5": {
+        "exact_p_two_sided": 0.0703125,
+        "losses": [
+          "f56"
+        ],
+        "wins": [
+          "f06",
+          "f09",
+          "f16",
+          "f26",
+          "f54",
+          "f55",
+          "f64"
+        ]
+      },
+      "useful_first": {
+        "exact_p_two_sided": 1,
+        "losses": [
+          "f20",
+          "f61"
+        ],
+        "wins": [
+          "f06",
+          "f59"
+        ]
+      },
+      "useful_hit5": {
+        "exact_p_two_sided": 0.125,
+        "losses": [],
+        "wins": [
+          "f25",
+          "f49",
+          "f50",
+          "f64"
+        ]
+      }
+    }
+  },
+  "teacher": {
+    "complete_p5_lower": 4.800000000000002,
+    "complete_p5_upper": 18.199999999999992,
+    "complete_request_lower": 24,
+    "complete_request_upper": 41,
+    "unjudged_top5": 67,
+    "useful_p5_lower": 9.800000000000002,
+    "useful_p5_upper": 23.199999999999996,
+    "useful_request_lower": 34,
+    "useful_request_upper": 46
+  }
+}
