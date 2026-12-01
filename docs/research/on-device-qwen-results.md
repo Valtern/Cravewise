@@ -47,6 +47,19 @@ Physical device: Samsung SM-S928B Galaxy S24 Ultra, Snapdragon SM8650, arm64, An
 
 The process-cold series had a warm OS file cache. The thermal run used different queries in its first and last 30, so their p95s (203 and 290 ms) cannot isolate throttling. The GPU counter was sampled at intervals and cannot rule out short display activity. The engine was explicitly CPU-only. A separate 2 GB Android API 36 x86-64 emulator with ARM translation installed the APK and drew five ranked titles for one query. Its timing and memory are excluded from handset results. One flagship and an emulator cannot establish midrange physical compatibility.
 
+### Unplugged battery trial
+
+The Samsung stayed unplugged for all 42 readings. At fixed screen settings it spent four minutes idle, followed by four minutes returning five results for each of 20 searches. The first search included a fresh engine launch. The charge counter moved in 4.937 mAh steps.
+
+| Whole-phone measurement | Screen-on idle | Five searches per minute |
+| --- | ---: | ---: |
+| Charge consumed in four minutes | 4.937 mAh (one counter step) | 19.748 mAh (four steps) |
+| Mean power estimated from charge and voltage | 0.29 W | 1.15 W |
+| Displayed battery level | 57% → 57% | 57% → 56% |
+| Battery temperature | 31.9 → 30.2 °C | 30.2 → 29.7 °C |
+
+The phone used about 14.8 mAh more over the search block. The active block always came second, the battery was already cooling, and Android recorded no thermal warning in either block. One short pair with a coarse counter cannot establish daily battery life or meet the preregistered three-block energy test. [Recorded measurements](../../backend/research/mobile_search/resources.json)
+
 ## Original Arknights as a reference
 
 The prototype's attributable files total **657,499,564 bytes** (657.50 MB): 639,150,592 for the GGUF, 3,624,408 for the index, 24,115 for names, 4,216,121 for the debug APK and 10,484,328 for its extracted native libraries. This count excludes transient benchmark logs, Android's allocation overhead and any production Flutter app. An Arknights player reported a final install just over **15 GB** after downloading the English voice pack in June 2026. The two footprints differ by roughly a factor of 23. The game's size varies with version and optional assets. [Player's installation report](https://www.reddit.com/r/arknights/comments/1uco1s8/en_posted_about_the_current_google_play_pc_issues/)

@@ -83,6 +83,9 @@ def summarize(data):
     }
     power = data["power"]
     if power:
+        searches = [v for v in power if "cold_warm" in v]
+        assert [v["id"] for v in searches] == [v["id"] for v in items[:20]]
+        assert [v["cold_warm"] for v in searches] == ["cold"] + ["warm"] * 19
         phases = {}
         for name in ("idle", "active"):
             rows = [v for v in power if v.get("phase") == name]

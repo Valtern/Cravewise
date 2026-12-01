@@ -10,6 +10,10 @@ On the Galaxy S24 Ultra, p95 was **251 ms warm** and **671 ms across 20 engine r
 
 Queries ran offline. Counted deployment components totaled about **657.5 MB**, below the 700 MB ceiling, though actual download bytes were unmeasured. Sampled combined PSS reached **1.32 GiB**. Battery temperature rose from 28.8 to 31.1 °C with no reported thermal severity. Different early and late queries prevent attributing the p95 change to throttling.
 
-The four-minute idle and four-minute, 20-search capture awaits reconnection. One pair cannot clear the three-block energy and slowdown protocol.
+At this initial review the unplugged capture was still on the handset.
 
 Arknights was never launched, per the user’s comparison limit. Its published 2 GB RAM and free-storage minima and one iPhone Air owner’s reported 10% drain in 40 minutes establish no same-handset power comparison.
+
+## Final review after the unplugged run
+
+On the unplugged Galaxy S24 Ultra, estimated whole-phone power averaged 0.289 W during four minutes of screen-on idle and 1.149 W during four minutes with 20 successful searches. Battery temperature fell throughout, and reported thermal severity stayed at zero. The single idle-then-active pair, with one charge-counter step versus four, supports higher draw during the search block. It cannot isolate Qwen’s energy per search or satisfy the three-block energy and slowdown protocol. The quality gate still governs adoption. Reject on-device Qwen for Experimental and retain the existing server Experimental and Ordinary modes.

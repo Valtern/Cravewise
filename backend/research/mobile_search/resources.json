@@ -32,6 +32,36 @@
   "max_native_rss_kib": 1262476,
   "max_sampled_combined_pss_kib": 1382616,
   "max_thermal_status": 0,
+  "power": {
+    "active": {
+      "avg_device_watts": 1.1486799509763947,
+      "mah": 19.748,
+      "max_thermal_status": 0,
+      "minutes": 4.000016666666666,
+      "soc_start_end": [
+        57,
+        56
+      ],
+      "temp_c_start_end": [
+        30.2,
+        29.7
+      ]
+    },
+    "idle": {
+      "avg_device_watts": 0.28863548857524834,
+      "mah": 4.937,
+      "max_thermal_status": 0,
+      "minutes": 4.00165,
+      "soc_start_end": [
+        57,
+        57
+      ],
+      "temp_c_start_end": [
+        31.9,
+        30.2
+      ]
+    }
+  },
   "temperature_c": [
     28.8,
     31.1
