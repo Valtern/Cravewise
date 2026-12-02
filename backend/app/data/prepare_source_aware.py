@@ -42,7 +42,30 @@ def download(directory):
             temporary.unlink(missing_ok=True)
 
 
-def build(snapshot, model_directory, output):
+def _bounded_windows(text, windows, title, tokenizer):
+    # Source boundary expansion can push a token-dense window over the encoder limit.
+    # Keep the entire interval with overlapping token spans if that happens.
+    bounded = []
+    for a, b in windows:
+        if len(tokenizer.encode(f"{title}. {text[a:b]}").ids) <= 256:
+            bounded.append((a, b))
+            continue
+        offsets = [
+            (start, end)
+            for start, end in tokenizer.encode(text[a:b], add_special_tokens=False).offsets
+            if end > start
+        ]
+        for first in range(0, len(offsets), 96):
+            last = min(first + 127, len(offsets) - 1)
+            start = a + offsets[first][0] if first else a
+            end = b if last == len(offsets) - 1 else a + offsets[last][1]
+            bounded.append((start, end))
+            if end == b:
+                break
+    return list(dict.fromkeys(bounded))
+
+
+def build(snapshot, model_directory, output, *, base_index=None):
     from tokenizers import Tokenizer
 
     from research.phase1.snapshot import candidates, load
@@ -54,6 +77,19 @@ def build(snapshot, model_directory, output):
     tokenizer.no_padding()
     tokenizer.no_truncation()
     records, vectors = {}, []
+    old_vectors = b""
+    if base_index:
+        if output.resolve() == base_index.resolve():
+            raise ValueError("Use a separate output for the expanded source index")
+        base = json.loads(gzip.decompress(base_index.read_bytes()))
+        if base["representation"] != REPRESENTATION or base["model_revision"] != MODEL_REVISION:
+            raise ValueError("Incompatible base source index")
+        records = base["records"]
+        old_vectors = base64.b64decode(base["vectors"], validate=True)
+        keys = {fingerprint(source_text(recipe)) for recipe in recipes}
+        if not records.keys() <= keys or len(old_vectors) % (384 * 4):
+            raise ValueError("Base source index differs from the expanded catalog")
+    offset = len(old_vectors) // (384 * 4)
     for recipe in sorted(recipes, key=lambda r: r.id):
         text = source_text(recipe)
         key = fingerprint(text)
@@ -61,13 +97,14 @@ def build(snapshot, model_directory, output):
             continue
         record = {"text": text, **spans(text, tokenizer)}
         rows = []
-        for a, b in record["windows"]:
-            passage = f"{recipe.name[:80]}. {text[a:b]}"
+        title = recipe.name[:80]
+        for a, b in _bounded_windows(text, record["windows"], title, tokenizer):
+            passage = f"{title}. {text[a:b]}"
             if len(tokenizer.encode(passage).ids) > 256:
                 raise ValueError(f"Offline source window would truncate: {recipe.id}")
             # Single-window quantized inference is independent of batch padding.
             vector = encoder.encode([passage])[0]
-            rows.append((a, b, len(vectors)))
+            rows.append((a, b, offset + len(vectors)))
             vectors.append(vector)
         record["windows"] = rows
         records[key] = record
@@ -77,17 +114,20 @@ def build(snapshot, model_directory, output):
         "model_revision": MODEL_REVISION,
         "snapshot_sha256": snapshot_sha,
         "records": records,
-        "vectors": base64.b64encode(matrix.tobytes()).decode(),
+        "vectors": base64.b64encode(old_vectors + matrix.tobytes()).decode(),
     }
     raw = (json.dumps(result, sort_keys=True, separators=(",", ":")) + "\n").encode()
     if len(raw) > 32 * 1024 * 1024:
         raise ValueError("Source index exceeds serving budget")
-    output.write_bytes(gzip.compress(raw, mtime=0))
+    compressed = gzip.compress(raw, mtime=0)
+    if len(compressed) > 8 * 1024 * 1024:
+        raise ValueError("Compressed source index exceeds serving budget")
+    output.write_bytes(compressed)
     print(
         json.dumps(
             {
                 "records": len(records),
-                "windows": len(vectors),
+                "windows": offset + len(vectors),
                 "expanded_bytes": len(raw),
                 "bytes": output.stat().st_size,
                 "sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
@@ -103,9 +143,10 @@ if __name__ == "__main__":
     p.add_argument("--model-dir", type=Path)
     p.add_argument("--encoder-dir", type=Path)
     p.add_argument("--snapshot", type=Path)
+    p.add_argument("--base-index", type=Path)
     p.add_argument("--output", type=Path)
     a = p.parse_args()
     if a.download:
         download(a.model_dir)
     if a.snapshot:
-        build(a.snapshot, a.encoder_dir, a.output)
+        build(a.snapshot, a.encoder_dir, a.output, base_index=a.base_index)

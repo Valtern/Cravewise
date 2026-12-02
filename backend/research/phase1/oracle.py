@@ -198,19 +198,22 @@ class Oracle:
         if (
             not row["lines"]
             or not safety(row, s, {self.name(line) for line in row["lines"]})
-            or any(self.name(line) in s.get("excluded_ingredients", []) for line in row["lines"])
+            or any(
+                self.name(line).lower() in s.get("excluded_ingredients", [])
+                for line in row["lines"]
+            )
         ):
             return None, "safety"
         required = [line for line in row["lines"] if not line["is_optional"]]
         pantry = set(s.get("available_ingredients", []))
-        covered = sum(self.name(line) in pantry for line in required)
+        covered = sum(self.name(line).lower() in pantry for line in required)
         if s.get("cook_now", False) and covered != len(required):
             return None, "cook_now"
         total, complete, costs = 0, True, {}
         for line in sorted(required, key=self.name):
             name, quantity, unit = self.name(line), line["quantity"], line["unit"]
             # Selected identity needs no purchase, regardless of missing amount.
-            if name in pantry:
+            if name.lower() in pantry:
                 continue
             amount = F(quantity) if quantity is not None else None
             price = self.price(line, unit) if amount is not None and unit in UNITS else None

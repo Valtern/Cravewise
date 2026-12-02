@@ -22,7 +22,9 @@ SOURCE = "CraveWise synthetic development catalog 0.4; placeholder, not a market
 OBSERVED_AT = datetime(2026, 10, 6, tzinfo=UTC)
 
 
-def reviewed_selection(records: list[dict] | None = None) -> tuple[Batch, Promotion]:
+def reviewed_selection(
+    records: list[dict] | None = None, *, canonical_additions: dict | None = None
+) -> tuple[Batch, Promotion]:
     records = REVIEWED_RECIPES["recipes"] if records is None else records
     for row in records:
         data = row["data"]
@@ -38,7 +40,7 @@ def reviewed_selection(records: list[dict] | None = None) -> tuple[Batch, Promot
         with Session(engine) as session, session.begin():
             stage_batch(session, batch, dry_run=False)
             session.flush()
-            promote(session, selection)
+            promote(session, selection, canonical_additions=canonical_additions)
     finally:
         engine.dispose()
     return batch, selection

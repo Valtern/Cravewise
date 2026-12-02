@@ -1,0 +1,27 @@
+{
+  "arm": "arm3",
+  "baseline_sha256": "88961762a9d8a6a2e54b480f6b064d61a2ba538c4b68011350aa973fa246c7c1",
+  "bounds_inclusive_counts": {
+    "complete_at_5": [
+      14,
+      49
+    ],
+    "useful_at_1": [
+      18,
+      48
+    ],
+    "useful_at_5": [
+      38,
+      50
+    ]
+  },
+  "evidence_class": "consumed historical AI source grades; diagnostic proxy only, not human ratings",
+  "matched_prior_grade_positions": 168,
+  "method": "Reuse only identical query and identical old/new source_text; unknown or ungraded remains possible, not positive.",
+  "old_snapshot_sha256_uncompressed": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+  "prior_grades_sha256": "1f8a44c95948444ae4ec0b628284fad8157ba4030dbacbfb3f962c67230f8c88",
+  "prior_queries_sha256": "ad9762c55f93ac780578f5b21169aa219271e7c0d6b1a8dc92a5d3907be4356f",
+  "queries": 64,
+  "top5_positions": 320,
+  "unknown_or_ungraded_positions": 166
+}

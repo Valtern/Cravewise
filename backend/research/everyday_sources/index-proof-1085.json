@@ -1,0 +1,23 @@
+{
+  "snapshot_payload_sha256": "668173fc9dc506fd7c2bce0ec90783c04e38223cf36238f77b27b94cc43c3227",
+  "serving_base_sha256": {
+    "ordinary": "c31dfe6387812c3e585b45f8b3645b80f3edf9d18e383ef5983df97b1eb39d27",
+    "source_aware": "3aa8ac809447aa088553da2951e4202de0f527a7d0b512a2111bf84140d9012b"
+  },
+  "ordinary": {
+    "sha256": "d10d5cd9ced4e86ea60133b9166b9133d48a92dede04d54ce659368e88b93294",
+    "compressed_bytes": 1867290,
+    "expanded_bytes": 5219323,
+    "keys": 1085,
+    "old_vectors_exact": 927
+  },
+  "source_aware": {
+    "sha256": "b4353bfb98c6f70aa11d2d2869b23cf40e4d30976f934c2e3cd4a08cb3464bfa",
+    "compressed_bytes": 6358797,
+    "expanded_bytes": 9348659,
+    "keys": 1085,
+    "windows": 3819,
+    "old_records_exact": 927,
+    "old_window_vectors_exact": 3217
+  }
+}

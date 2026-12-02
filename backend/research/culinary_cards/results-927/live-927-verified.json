@@ -1,0 +1,90 @@
+[
+  {
+    "scenario": "meals",
+    "eligible": 470,
+    "status": "empty",
+    "names": [
+      "Chinese millet porridge (Xiaomi Zhou)",
+      "Microwaved Scrambled Egg",
+      "Scribbled Eggs"
+    ],
+    "elapsed_ms": 6894
+  },
+  {
+    "scenario": "spend300",
+    "eligible": 33,
+    "status": "empty",
+    "names": [
+      "Garden Pasta Salad",
+      "Chinese spinach and egg stir-fry",
+      "Egg fried rice"
+    ],
+    "elapsed_ms": 2702
+  },
+  {
+    "scenario": "spend1000",
+    "eligible": 47,
+    "status": "empty",
+    "names": [
+      "Garden Pasta Salad",
+      "Chinese spinach and egg stir-fry",
+      "Egg fried rice"
+    ],
+    "elapsed_ms": 2206
+  },
+  {
+    "scenario": "vegetarian",
+    "eligible": 20,
+    "status": "empty",
+    "names": [
+      "Microwaved Scrambled Egg",
+      "Basic Scrambled Eggs",
+      "Fried Eggs (Olive Oil-basted)"
+    ],
+    "elapsed_ms": 2652
+  },
+  {
+    "scenario": "vegan",
+    "eligible": 8,
+    "status": "empty",
+    "names": [
+      "Green Bean and Rice Casserole",
+      "Tofu and Couscous",
+      "Double Pea Soup"
+    ],
+    "elapsed_ms": 2871
+  },
+  {
+    "scenario": "no_pork",
+    "eligible": 216,
+    "status": "empty",
+    "names": [
+      "Chinese millet porridge (Xiaomi Zhou)",
+      "Microwaved Scrambled Egg",
+      "Scribbled Eggs"
+    ],
+    "elapsed_ms": 2731
+  },
+  {
+    "scenario": "peanut_guard",
+    "eligible": 470,
+    "status": "restriction_guidance",
+    "names": [
+      "Chinese millet porridge (Xiaomi Zhou)",
+      "Microwaved Scrambled Egg",
+      "Scribbled Eggs"
+    ],
+    "elapsed_ms": 3302
+  },
+  {
+    "scenario": "new_dish",
+    "eligible": 470,
+    "status": "semantic",
+    "names": [
+      "Tomato and egg stir-fry (Xihongshi Chao Jidan)",
+      "Scrambled Eggs with Vegetables",
+      "Egg and tomato toast"
+    ],
+    "elapsed_ms": 3526
+  }
+]

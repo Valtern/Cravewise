@@ -34,7 +34,8 @@ MODEL_FILES = {
     ),
 }
 INDEX_PATH = BACKEND_DIR / "app/data/culinary_hybrid_index.json.gz"
-POLICY = "multilingual-e5-bm25-facets-v1"
+POLICY = "multilingual-e5-bm25-facets-v2"
+MAX_PASSAGE_TOKENS = 512
 MAX_RECIPES = 10000
 MAX_COMPRESSED = 12 * 1024 * 1024
 MAX_EXPANDED = 48 * 1024 * 1024
@@ -108,7 +109,7 @@ _load_lock = Lock()
 
 
 class HybridEncoder(Encoder):
-    def __init__(self, directory):
+    def __init__(self, directory, *, max_tokens=192):
         import onnxruntime as ort
         from tokenizers import Tokenizer
 
@@ -118,7 +119,7 @@ class HybridEncoder(Encoder):
                     raise ValueError("Hybrid model checksum mismatch")
         self.np = np
         self.tokenizer = Tokenizer.from_file(str(directory / "tokenizer.json"))
-        self.tokenizer.enable_truncation(max_length=192)
+        self.tokenizer.enable_truncation(max_length=max_tokens)
         self.tokenizer.enable_padding()
         options = ort.SessionOptions()
         options.intra_op_num_threads = 1

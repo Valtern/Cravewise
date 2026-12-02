@@ -110,7 +110,9 @@ def safety_blockers(recipe: Recipe, constraints: MealSearchConstraints) -> set[s
     tags = {tag.name for tag in recipe.tags}
     uncertain = uncertain_restrictions(recipe)
     excluded = set(constraints.excluded_ingredients)
-    ingredient_names = {item.ingredient.normalized_name for item in recipe.ingredients}
+    ingredient_names = {
+        normalize_name(item.ingredient.normalized_name) for item in recipe.ingredients
+    }
     unresolved_oil = set()
     if "cooking oil" in ingredient_names:
         if "peanut oil" in excluded:
@@ -161,7 +163,7 @@ def evaluate_recipe(
     unlimited = constraints.budget is None
     pantry = set(constraints.available_ingredients)
     if constraints.cook_now and any(
-        not item.is_optional and item.ingredient.normalized_name not in pantry
+        not item.is_optional and normalize_name(item.ingredient.normalized_name) not in pantry
         for item in recipe.ingredients
     ):
         return reject("cook_now")
@@ -189,7 +191,7 @@ def evaluate_recipe(
             "source_measure": display_measures.get(name, item.source_measure),
             "related_forms": related_forms(name),
         }
-        if fields["name"] in pantry:
+        if normalize_name(name) in pantry:
             covered.append(IngredientRequirement(**fields))
             continue
         reason = (
@@ -285,6 +287,36 @@ def evaluate_recipe(
     )
 
 
+def request_price_lookup(now: datetime) -> Callable[..., IngredientPrice | None]:
+    """Share one evidence date and price selection per ingredient/unit per request."""
+    price_cache = {}
+
+    def price_lookup(item: RecipeIngredient, currency: str, *, unit: str | None = None):
+        key = (id(item.ingredient), currency, unit or item.unit)
+        if key not in price_cache:
+            price_cache[key] = reference_price(item, currency, now=now, unit=unit)
+        return price_cache[key]
+
+    return price_lookup
+
+
+def confirmed_price_revision(confirmed: Iterable[Recommendation]) -> str:
+    """Fingerprint all confirmed purchase evidence before craving ranking or pagination."""
+    evidence = [
+        row.model_dump(
+            mode="json",
+            include={
+                "id",
+                "estimated_additional_cost",
+                "cost_is_approximate",
+                "missing_ingredients",
+            },
+        )
+        for row in sorted(confirmed, key=lambda row: row.id)
+    ]
+    return sha256(json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
 def recommend_from_candidates(
     candidates: Iterable[Recipe],
     constraints: MealSearchConstraints,
@@ -296,16 +328,7 @@ def recommend_from_candidates(
     rerank_documents = {}
     distribution, excluded = Counter(), Counter()
     category_total = 0
-    # One evidence date and selection per shared ingredient/unit in this request.
-    # This dictionary never survives a request, so changed prices remain visible.
-    price_cache = {}
-    now = datetime.now(UTC)
-
-    def price_lookup(item: RecipeIngredient, currency: str, *, unit: str | None = None):
-        key = (id(item.ingredient), currency, unit or item.unit)
-        if key not in price_cache:
-            price_cache[key] = reference_price(item, currency, now=now, unit=unit)
-        return price_cache[key]
+    price_lookup = request_price_lookup(datetime.now(UTC))
 
     for recipe in candidates:
         if recipe.is_active is False:
@@ -328,6 +351,11 @@ def recommend_from_candidates(
                     from app.services.craving_reranker import recipe_evidence
 
                     rerank_documents[result.id] = recipe_evidence(recipe)
+    price_revision = (
+        confirmed_price_revision(feasible)
+        if constraints.budget is not None and constraints.budget > 0 and not constraints.cook_now
+        else None
+    )
     feasible.sort(
         key=lambda result: (
             -Fraction(
@@ -359,6 +387,7 @@ def recommend_from_candidates(
             excluded=dict(excluded),
         ),
         craving_status=craving_status,
+        confirmed_price_revision=price_revision,
         catalog_revision=sha256(
             json.dumps(
                 [r.model_dump(mode="json") for r in feasible],

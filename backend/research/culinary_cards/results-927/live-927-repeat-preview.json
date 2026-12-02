@@ -1,0 +1,55 @@
+{
+  "dry_run": true,
+  "release_ready": true,
+  "recipes": 927,
+  "changes": {
+    "estimates": {
+      "dry_run": false,
+      "input_hash": "e72dde9940136c397972ff53226623f4e3b6666262fff00b6b72e2387c31ac2c",
+      "recipes_updated": 0,
+      "quantity_estimates": 3978,
+      "authored_quantities_changed": 0,
+      "source_hashes_changed": 0,
+      "prices_changed": 0
+    },
+    "si": {
+      "policy": "source-exact-si-v1",
+      "dry_run": false,
+      "quantities_repaired": 0,
+      "recipes_updated": 0,
+      "prices_changed": 0
+    },
+    "evidence": {
+      "policy": "phase1-source-evidence-v1",
+      "dry_run": false,
+      "recipes_updated": 0,
+      "quantities_planned": 0,
+      "quantities_applied": 0,
+      "restrictions_planned": 0,
+      "restrictions_applied": 0,
+      "recipes_skipped_for_drift": 0,
+      "prices_changed": 0
+    },
+    "everyday": {
+      "policy": "everyday-project-recipes-v1",
+      "dry_run": false,
+      "recipes_added": 0,
+      "ingredients_added": 0,
+      "prices_added": 0,
+      "existing_recipes_changed": 0
+    },
+    "sources": {
+      "policy": "everyday-source-coverage-v1",
+      "dry_run": false,
+      "recipes_added": 0,
+      "ingredients_added": 0,
+      "prices_added": 0,
+      "existing_recipes_changed": 0
+    },
+    "safety": {
+      "recipes_updated": 0,
+      "required_water_rows": 0
+    }
+  },
+  "target_transaction_read_only": true
+}

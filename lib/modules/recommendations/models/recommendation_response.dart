@@ -5,12 +5,18 @@ String formatEstimatedTwd(String value) =>
 
 enum SearchMode { ordinary, experimental }
 
+final _sha256 = RegExp(r'^[0-9a-f]{64}$');
+
+String? _parsePriceRevision(Object? value) =>
+    value is String && _sha256.hasMatch(value) ? value : null;
+
 class RecommendationResponse {
   const RecommendationResponse({
     required this.currency,
     required this.totalFeasible,
     required this.recommendations,
     this.catalogRevision,
+    this.confirmedPriceRevision,
     this.cravingStatus = 'empty',
     this.cravingAnswerability,
     this.discovery,
@@ -24,6 +30,7 @@ class RecommendationResponse {
   final int totalFeasible;
   final List<MealRecommendation> recommendations;
   final String? catalogRevision;
+  final String? confirmedPriceRevision;
   final String cravingStatus;
   final String? cravingAnswerability;
   final RecipeDiscovery? discovery;
@@ -86,6 +93,7 @@ class RecommendationResponse {
       totalFeasible: (json['total_feasible'] as num?)?.toInt() ?? list.length,
       recommendations: List.unmodifiable(list),
       catalogRevision: json['catalog_revision'] as String?,
+      confirmedPriceRevision: _parsePriceRevision(json['confirmed_price_revision']),
       cravingStatus: json['craving_status'] as String? ?? 'empty',
       cravingAnswerability: json['craving_answerability'] as String?,
       requestedSearchMode: json['requested_search_mode'] == 'experimental'
@@ -134,6 +142,39 @@ class RecipeDiscovery {
   }
 }
 
+class IncompleteCostPage {
+  const IncompleteCostPage({
+    required this.total,
+    required this.recipes,
+    this.revision,
+    this.confirmedPriceRevision,
+    this.guidance,
+  });
+
+  final int total;
+  final List<MealRecommendation> recipes;
+  final String? revision;
+  final String? confirmedPriceRevision;
+  final String? guidance;
+
+  factory IncompleteCostPage.fromJson(Map<String, dynamic> json) {
+    return IncompleteCostPage(
+      total: (json['total_unresolved'] as num).toInt(),
+      revision: json['catalog_revision'] as String?,
+      confirmedPriceRevision: _parsePriceRevision(json['confirmed_price_revision']),
+      guidance: json['guidance'] as String?,
+      recipes: List.unmodifiable(
+        (json['recipes'] as List).map(
+          (item) => MealRecommendation.fromJson(
+            item as Map<String, dynamic>,
+            incompletePrice: true,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class MealRecommendation {
   const MealRecommendation({
     required this.id,
@@ -149,6 +190,8 @@ class MealRecommendation {
     this.instructions = '',
     this.attribution,
     this.costIsApproximate = false,
+    this.incompletePrice = false,
+    this.knownSubtotal,
   });
 
   final int id;
@@ -157,6 +200,8 @@ class MealRecommendation {
   final String instructions;
   final RecipeAttribution? attribution;
   final bool costIsApproximate;
+  final bool incompletePrice;
+  final String? knownSubtotal;
   final int? prepMinutes;
   final int? servings;
   String get timingLabel =>
@@ -180,7 +225,21 @@ class MealRecommendation {
       ? 'Cost unavailable'
       : '${costIsApproximate ? 'Approx. ' : ''}${formatEstimatedTwd(estimatedAdditionalCost!)}';
 
-  factory MealRecommendation.fromJson(Map<String, dynamic> json) {
+  String get costLabel {
+    if (incompletePrice) {
+      return knownSubtotal == null
+          ? 'Price unavailable'
+          : '${formatEstimatedTwd(knownSubtotal!)} known subtotal';
+    }
+    return estimatedAdditionalCost == null
+        ? 'Total cost unavailable'
+        : '$formattedCost estimated additional';
+  }
+
+  factory MealRecommendation.fromJson(
+    Map<String, dynamic> json, {
+    bool incompletePrice = false,
+  }) {
     final covered = <RecipeIngredientItem>[];
     if (json['covered_ingredients'] is List) {
       for (final c in json['covered_ingredients'] as List) {
@@ -228,8 +287,12 @@ class MealRecommendation {
       tags: List.unmodifiable(tagsList),
       coveredIngredients: List.unmodifiable(covered),
       missingIngredients: List.unmodifiable(missing),
-      estimatedAdditionalCost: costStr,
+      estimatedAdditionalCost: incompletePrice ? null : costStr,
       costIsApproximate: json['cost_is_approximate'] == true,
+      incompletePrice: incompletePrice,
+      knownSubtotal: incompletePrice
+          ? json['known_subtotal']?.toString()
+          : null,
     );
   }
 }

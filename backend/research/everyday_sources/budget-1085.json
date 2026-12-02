@@ -1,0 +1,24 @@
+{
+  "snapshot_payload_sha256": "668173fc9dc506fd7c2bce0ec90783c04e38223cf36238f77b27b94cc43c3227",
+  "price_clock": "2026-10-19T02:03:15.441623+00:00",
+  "budget_twd": 300,
+  "pantry": [],
+  "scopes": {
+    "meals": {
+      "confirmed": 31,
+      "browse": 528,
+      "known_subtotal": 491,
+      "price_unavailable": 37,
+      "overlap": 0,
+      "confirmed_price_revision": "d492b992ad522941587cd32394148b7d63dbed14a6c477bea21365e15191ed6c"
+    },
+    "all": {
+      "confirmed": 107,
+      "browse": 920,
+      "known_subtotal": 847,
+      "price_unavailable": 73,
+      "overlap": 0,
+      "confirmed_price_revision": "4a35602b54b2f6198d145ccd27f2bdacc4b46cbe43d3779a79333520044f38bb"
+    }
+  }
+}

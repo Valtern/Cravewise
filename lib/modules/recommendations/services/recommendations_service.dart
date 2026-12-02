@@ -2,12 +2,41 @@ import 'package:dio/dio.dart';
 
 import '../../../core/network/api_config.dart';
 import '../../../core/network/api_exception.dart';
+import '../../constraints/models/meal_constraints.dart';
 import '../models/recommendation_response.dart';
 
 class RecommendationsService {
   const RecommendationsService(this._dio);
 
   final Dio _dio;
+
+  Future<IncompleteCostPage> getIncompleteCosts({
+    required MealConstraints constraints,
+    required List<String> availableIngredients,
+    List<String> excludedIngredients = const [],
+    required int limit,
+    required int offset,
+  }) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '${ApiConfig.recommendationsEndpoint}/incomplete-costs',
+        data: {
+          'budget': constraints.budget,
+          'recipe_scope': constraints.recipeScope,
+          'cook_now': constraints.cookNow,
+          'craving': constraints.craving,
+          'available_ingredients': availableIngredients,
+          'excluded_ingredients': excludedIngredients,
+          'restrictions': constraints.restrictions.toList(),
+          'limit': limit,
+          'offset': offset,
+        },
+      );
+      return IncompleteCostPage.fromJson(response.data!);
+    } on DioException catch (e) {
+      throw ApiException.fromDioException(e);
+    }
+  }
 
   Future<RecommendationResponse> getRecommendations({
     required int? budget,

@@ -1,0 +1,12 @@
+{
+  "version": "0.7.15",
+  "versionCode": 34,
+  "apkUrl": "https://github.com/Valtern/Cravewise-Releases/releases/download/v0.7.15/cravewise-v0.7.15.apk",
+  "sha256": "903ddbb5c4952a7d0f315f51e87fbadec955ede2aa7f122032e9dd5d37ec9b2a",
+  "releaseNotes": [
+    "Find more everyday dishes and see ingredient quantities recovered from the original recipes.",
+    "Get clearer guidance when a craving includes an ingredient exclusion or a dietary restriction."
+  ],
+  "sourceCommit": "0bff24d3c861d9af240a57b87caee3194a711854",
+  "sourcePr": 42
+}

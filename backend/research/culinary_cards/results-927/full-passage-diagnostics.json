@@ -1,0 +1,117 @@
+{
+  "cards_sha256": "489013af83fe9d63503e18c0ef93589491a3fb8ce778f91a49541b741eb5d7ae",
+  "full_rank_cpu": {
+    "first_ms": 82.64670008793473,
+    "model_and_index_load_seconds": 0.9942876000422984,
+    "requests": 106,
+    "scope": "Local sequential CPU over all eligible recipes. Includes freshness checks. Timing starts after Phase 1 and excludes HTTP.",
+    "warm_p50_ms": 138.6373001150787,
+    "warm_p95_ms": 210.38132002577186
+  },
+  "geometry": {
+    "compiled_minilm": {
+      "distinct_nearest_neighbors": 541,
+      "max_top1_occurrences": 7,
+      "mean_pairwise_cosine": 0.3205030810423702,
+      "top1_hubs": [
+        {
+          "name": "Potatoes Colcannon",
+          "occurrences": 7,
+          "recipe_id": 358
+        },
+        {
+          "name": "Tofu Stir Fry",
+          "occurrences": 6,
+          "recipe_id": 579
+        },
+        {
+          "name": "Chicken and Celery Stir-Fry",
+          "occurrences": 6,
+          "recipe_id": 401
+        },
+        {
+          "name": "Pasta sauce",
+          "occurrences": 6,
+          "recipe_id": 528
+        },
+        {
+          "name": "Bean Soup",
+          "occurrences": 5,
+          "recipe_id": 713
+        }
+      ]
+    },
+    "compiled_multilingual_e5": {
+      "distinct_nearest_neighbors": 567,
+      "max_top1_occurrences": 6,
+      "mean_pairwise_cosine": 0.7985941654428729,
+      "top1_hubs": [
+        {
+          "name": "Oatmeal Pancakes",
+          "occurrences": 6,
+          "recipe_id": 518
+        },
+        {
+          "name": "Bread",
+          "occurrences": 6,
+          "recipe_id": 418
+        },
+        {
+          "name": "Easy Chicken and Rice Casserole",
+          "occurrences": 5,
+          "recipe_id": 449
+        },
+        {
+          "name": "Chicken Stir-Fry with Rice",
+          "occurrences": 5,
+          "recipe_id": 387
+        },
+        {
+          "name": "Egg fried rice",
+          "occurrences": 5,
+          "recipe_id": 989
+        }
+      ]
+    },
+    "raw_minilm": {
+      "distinct_nearest_neighbors": 521,
+      "max_top1_occurrences": 8,
+      "mean_pairwise_cosine": 0.3895908268814606,
+      "top1_hubs": [
+        {
+          "name": "pasta primavera",
+          "occurrences": 8,
+          "recipe_id": 600
+        },
+        {
+          "name": "Takakibi Dango",
+          "occurrences": 8,
+          "recipe_id": 874
+        },
+        {
+          "name": "Steamed Rice",
+          "occurrences": 7,
+          "recipe_id": 181
+        },
+        {
+          "name": "buttons and bows pasta",
+          "occurrences": 7,
+          "recipe_id": 597
+        },
+        {
+          "name": "Greens and Beans Soup",
+          "occurrences": 6,
+          "recipe_id": 783
+        }
+      ]
+    }
+  },
+  "hybrid_index_sha256": "4430cd8491f636744222eaf0951c5876435b1cdcb89551b6f5860a164f9f68b4",
+  "hybrid_passage_tokens": {
+    "limit": 512,
+    "max": 243,
+    "would_truncate": 0
+  },
+  "recipes": 927,
+  "snapshot_sha256": "64f9f66858448f82e75ef4f0af2b8edbaefe2cf9e390664cde8c01cbdc82e462"
+}

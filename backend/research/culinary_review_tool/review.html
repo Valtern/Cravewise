@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Offline recipe review</title><style>
+:root{font:120%/1.5 system-ui,sans-serif;color:#1d2526;background:#f4f3ef}*{box-sizing:border-box}body{margin:0}main{max-width:55rem;margin:auto;padding:1rem}h1,h2,h3{line-height:1.2}h1{font-size:1.6rem}h2{font-size:1.3rem}p{margin:.6rem 0}button,input,textarea{font:inherit}button{background:#17594d;color:white;border:2px solid #17594d;border-radius:.35rem;padding:.6rem .9rem;cursor:pointer;min-height:2.75rem}button.secondary{background:white;color:#174e43}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:4px solid #d18a00;outline-offset:3px}input[type=text],textarea{width:100%;padding:.5rem;border:2px solid #586663;border-radius:.3rem}input[type=radio]{width:1.25rem;height:1.25rem;flex:none}label.option{display:flex;gap:.65rem;align-items:center;padding:.4rem .2rem}fieldset{border:1px solid #9aa6a1;border-radius:.35rem;margin:1rem 0;padding:.7rem}legend{font-weight:700}section,.panel{background:#fff;border:1px solid #cbd1cc;border-radius:.5rem;padding:1rem;margin:1rem 0;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}details{margin:1rem 0}summary{cursor:pointer;font-weight:700}#notice{font-weight:600;color:#813e0b}small{font-size:.84rem}.hidden{display:none} @media(max-width:400px){main{padding:.7rem}.actions button{flex:1 1 100%}}
+fieldset { min-inline-size: 0; }
+input[type=file], legend, button { max-inline-size: 100%; }
+.actions > label { min-inline-size: 0; max-inline-size: 100%; }
+input[type=file] { display: block; inline-size: 100%; }
+button, legend, main { overflow-wrap: anywhere; }
+</style></head><body><main>
+<h1>Offline recipe review</h1><p><strong>Development demonstration.</strong> These are not human study results. Review independently; do not share answers with other reviewers.</p>
+<details><summary>Rating guide</summary><p>Judge the finished dish against the craving and stated constraints, using the original recipe evidence. Do not infer allergy, dietary or budget safety from culinary description.</p><p><strong>2 Complete:</strong> fits key expectations. <strong>1 Useful compromise:</strong> helpful with a minor difference. <strong>0 Mismatch:</strong> wrong essential expectation. <strong>Unresolved:</strong> too ambiguous to judge.</p><p>Separately record whether the source contradicts the displayed recipe. Briefly explain a contradiction or unresolved judgment. The pooled cards are not the full catalog; this screen cannot establish that a craving is unanswerable.</p></details>
+<section id="setup"><h2>Start or resume</h2><label for="reviewer">Anonymous reviewer ID</label><p><small>Use a coordinator-issued code, 4–32 letters, numbers, underscores or hyphens. Do not use a name or email.</small></p><input id="reviewer" type="text" maxlength="32" autocomplete="off"><div class="actions"><button id="start">Start review</button></div></section>
+<div id="work" class="hidden"><p id="progress" aria-live="polite"></p><div class="actions"><button id="pause" class="secondary">Pause timer</button><button id="export" class="secondary">Export progress</button><label>Restore export <input id="restore" type="file" accept="application/json,.json"></label></div><p><small>Work in short sessions. Timing counts visible, focused review time until paused; idle time while focused is included. Export a backup before closing or switching devices.</small></p>
+<section><p id="position"></p><h2>Craving</h2><p id="craving"></p><p><strong>Constraints:</strong> <span id="constraints"></span></p><h2 id="dish"></h2><p><small>Query ID: <span id="qid"></span><br>Blind card ID: <span id="cid"></span></small></p><div id="evidence"></div></section>
+<section><fieldset><legend>How well does the dish fit?</legend><div id="grades"></div></fieldset><fieldset><legend>Does the source contradict the displayed recipe?</legend><div id="contradictions"></div></fieldset><label for="reason">Brief reason, required for contradiction or unresolved</label><textarea id="reason" rows="3"></textarea><p id="timer"></p><div class="actions"><button id="save">Save and next</button><button id="previous" class="secondary">Previous</button><button id="skip" class="secondary">Skip / next</button></div><p id="notice" role="status"></p></section></div>
+</main><script>
+'use strict';
+const DATA = /*ASSIGNMENT_DATA*/;
+const key = 'cravewise-review-v1:' + DATA.packet_sha256 + ':' + DATA.assignment;
+const $ = id => document.getElementById(id);
+let state = {reviewer:'', index:0, records:{}, drafts:{}}, running=false, started=0, persistence=true;
+try { const raw=localStorage.getItem(key); if(raw) state=JSON.parse(raw); } catch(e) { persistence=false; }
+function persist(){ try { localStorage.setItem(key, JSON.stringify(state)); } catch(e) { persistence=false; $('notice').textContent='Local autosave unavailable. Export your progress before closing.'; } }
+function current(){return DATA.cards[state.index];}
+function draft(){let id=current().card_id; return state.drafts[id] ||= {grade:'',source_contradiction:'',reason:'',seconds:0};}
+function tick(){if(running){let now=Date.now(); draft().seconds += Math.max(0,now-started)/1000; started=now;}}
+function radio(group, choices){const root=$(group); root.replaceChildren(); for(const [value,label] of choices){let l=document.createElement('label');l.className='option';let input=document.createElement('input');input.type='radio';input.name=group;input.value=value;input.checked=draft()[group==='grades'?'grade':'source_contradiction']===value;input.addEventListener('change', capture);l.append(input,document.createTextNode(label));root.append(l);}}
+function capture(){tick();const d=draft();d.grade=document.querySelector('input[name=grades]:checked')?.value || '';d.source_contradiction=document.querySelector('input[name=contradictions]:checked')?.value || '';d.reason=$('reason').value;persist();}
+function text(tag, label, value, parent){if(value===null||value===undefined||value==='')return;const el=document.createElement(tag); if(label){let strong=document.createElement('strong');strong.textContent=label;el.append(strong);}el.append(document.createTextNode(String(value)));parent.append(el);}
+function render(){let c=current(),d=draft();$('position').textContent=`Card ${state.index+1} of ${DATA.cards.length}`;$('progress').textContent=`Saved ${Object.keys(state.records).length} of ${DATA.cards.length} cards · Assignment ${DATA.assignment}`;$('craving').textContent=c.text;$('constraints').textContent=JSON.stringify(c.constraints);$('dish').textContent=c.name;$('qid').textContent=c.query_id;$('cid').textContent=c.card_id;let root=$('evidence');root.replaceChildren();let ev=c.evidence || {};for(let [k,v] of Object.entries(ev)){if(v===null||v===''||k==='ingredients'||k==='instructions'||k==='title')continue;text('p',k.replaceAll('_',' ')+': ',typeof v==='object'?JSON.stringify(v):v,root);}if(Array.isArray(ev.ingredients)){let h=document.createElement('h3');h.textContent='Ingredients';root.append(h);let ul=document.createElement('ul');for(const item of ev.ingredients){let li=document.createElement('li');li.textContent=typeof item==='string'?item:[item.measure||item.name, item.source_text&&item.source_text!==item.measure?'Source: '+item.source_text:'',item.optional?'Optional':''].filter(Boolean).join(' · ');ul.append(li);}root.append(ul);}text('h3','', 'Instructions',root);text('pre','',ev.instructions,root);radio('grades',[['2','2 — Complete'],['1','1 — Useful compromise'],['0','0 — Mismatch'],['unresolved','Unresolved']]);radio('contradictions',[['yes','Yes'],['no','No'],['unknown','Unknown']]);$('reason').value=d.reason;$('previous').disabled=state.index===0;$('skip').disabled=state.index===DATA.cards.length-1;$('notice').textContent=persistence?'':'Local autosave unavailable. Export your progress before closing.';updateTimer();}
+function updateTimer(){$('timer').textContent=`Recorded review time: ${Math.round(draft().seconds)} seconds${running?'':' (paused)'}`;$('pause').textContent=running?'Pause timer':'Resume timer';}
+function go(i){capture();state.index=i;persist();render();window.scrollTo(0,0);}
+$('start').onclick=()=>{let id=$('reviewer').value.trim();if(!/^[A-Za-z0-9_-]{4,32}$/.test(id)){alert('Enter an anonymous ID of 4–32 letters, numbers, underscores or hyphens.');return;}if(state.reviewer && state.reviewer!==id){alert('This assignment is already associated with a different reviewer ID. Use the original ID.');return;}state.reviewer=id;persist();$('setup').classList.add('hidden');$('work').classList.remove('hidden');running=true;started=Date.now();render();};
+$('reason').addEventListener('input',capture);
+$('save').onclick=()=>{capture();let d=draft();if(!d.grade||!d.source_contradiction||((d.grade==='unresolved'||d.source_contradiction==='yes')&&!d.reason.trim())){$('notice').textContent='Choose both answers and add a reason for unresolved or contradiction.';return;}let c=current();state.records[c.card_id]={query_id:c.query_id,card_id:c.card_id,grade:d.grade==='unresolved'?'unresolved':Number(d.grade),source_contradiction:d.source_contradiction,reason:d.reason.trim(),reviewer:state.reviewer,seconds:Math.round(d.seconds)};persist();if(state.index<DATA.cards.length-1)go(state.index+1);else{render();$('notice').textContent='Saved. Export progress when ready.';}};
+$('previous').onclick=()=>go(state.index-1);$('skip').onclick=()=>go(state.index+1);
+$('pause').onclick=()=>{if(running){capture();running=false;}else{running=true;started=Date.now();}updateTimer();};
+$('export').onclick=()=>{capture();const data={version:1,assignment:DATA.assignment,packet_sha256:DATA.packet_sha256,reviewer:state.reviewer,records:Object.values(state.records),drafts:state.drafts,index:state.index};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=`review-${DATA.assignment}-${state.reviewer}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+function restoredProgress(backup) {
+  const cards = new Map(DATA.cards.map(card => [card.card_id, card]));
+  if (backup?.version !== 1 || backup.assignment !== DATA.assignment ||
+      backup.packet_sha256 !== DATA.packet_sha256 || backup.reviewer !== state.reviewer ||
+      !Array.isArray(backup.records) || !backup.drafts || typeof backup.drafts !== 'object' ||
+      Array.isArray(backup.drafts) || !Number.isInteger(backup.index) ||
+      backup.index < 0 || backup.index >= cards.size) {
+    throw Error('Wrong assignment, reviewer or format');
+  }
+  function validAnswer(answer, saved) {
+    if (!answer || !Number.isFinite(answer.seconds) || answer.seconds < 0 ||
+        typeof answer.reason !== 'string') return false;
+    const grades = saved ? [0, 1, 2, 'unresolved'] : ['', '0', '1', '2', 'unresolved'];
+    const flags = saved ? ['yes', 'no', 'unknown'] : ['', 'yes', 'no', 'unknown'];
+    return grades.includes(answer.grade) && flags.includes(answer.source_contradiction) &&
+        (!saved || (answer.grade !== 'unresolved' && answer.source_contradiction !== 'yes') ||
+        answer.reason.trim().length > 0);
+  }
+  const records = {};
+  for (const record of backup.records) {
+    const card = cards.get(record?.card_id);
+    if (!card || Object.hasOwn(records, record.card_id) || card.query_id !== record.query_id ||
+        record.reviewer !== state.reviewer || !validAnswer(record, true)) {
+      throw Error('Invalid saved judgment');
+    }
+    records[record.card_id] = record;
+  }
+  for (const [id, draft] of Object.entries(backup.drafts)) {
+    if (!cards.has(id) || !validAnswer(draft, false)) throw Error('Invalid draft');
+  }
+  return {reviewer: backup.reviewer, index: backup.index, records, drafts: backup.drafts};
+}
+$('restore').onchange = async event => {
+  try {
+    const file = event.target.files[0];
+    if (!file) return;
+    const restored = restoredProgress(JSON.parse(await file.text()));
+    if (!confirm('Replace local progress with this backup?')) return;
+    state = restored;
+    started = Date.now();
+    persist();
+    render();
+  } catch (error) {
+    $('notice').textContent = 'Could not restore: ' + error.message;
+  } finally {
+    event.target.value = '';
+  }
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){capture();running=false;updateTimer();}});window.addEventListener('blur',()=>{if(running){capture();running=false;updateTimer();}});window.addEventListener('beforeunload',()=>{if(!$('work').classList.contains('hidden'))capture();});setInterval(()=>{if(running){tick();persist();updateTimer();}},1000);$('reviewer').value=state.reviewer;
+</script></body></html>

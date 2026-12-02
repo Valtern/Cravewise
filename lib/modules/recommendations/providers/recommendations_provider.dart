@@ -162,6 +162,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
       final previous = state.response!;
       if (previous.totalFeasible != response.totalFeasible ||
           previous.catalogRevision != response.catalogRevision ||
+          previous.confirmedPriceRevision != response.confirmedPriceRevision ||
           previous.appliedSearchMode != response.appliedSearchMode) {
         state = state.copyWith(
           status: RecommendationStatus.error,
@@ -307,34 +308,7 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
       _show(response, key, offset, pageNavigation: pageNavigation, page: page);
     } on ApiRateLimitException catch (e) {
       if (!mounted) return;
-      final current = requestId == _requestId;
-      final waitSec = e.retryAfterSeconds ?? 60;
-      _cooldownTimer?.cancel();
-      state = state.copyWith(
-        status: current ? RecommendationStatus.error : state.status,
-        isLoadingMore: current ? false : state.isLoadingMore,
-        errorMessage: current ? e.message : state.errorMessage,
-        retryAfterSeconds: waitSec,
-        rateLimitedUntil: DateTime.now().add(Duration(seconds: waitSec)),
-        remainingCooldownSeconds: waitSec > 0 ? waitSec : 0,
-      );
-      if (waitSec > 0) {
-        _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-          // tick includes missed intervals if the event loop was suspended.
-          final remaining = (waitSec - timer.tick).clamp(0, waitSec);
-          if (remaining == 0) {
-            timer.cancel();
-            _cooldownTimer = null;
-          }
-          state = state.copyWith(
-            remainingCooldownSeconds: remaining,
-            clearRateLimit: remaining == 0,
-            errorMessage: remaining == 0
-                ? 'You can request recommendations again.'
-                : 'Too many requests. Please wait $remaining seconds before trying again.',
-          );
-        });
-      }
+      _applyRateLimit(e, affectsRecommendations: requestId == _requestId);
     } on ApiException catch (e) {
       if (!mounted || requestId != _requestId) return;
       state = state.copyWith(
@@ -350,6 +324,63 @@ class RecommendationsController extends StateNotifier<RecommendationsState> {
         errorMessage: 'An unexpected error occurred while loading meals.',
       );
     }
+  }
+
+  Future<IncompleteCostPage> fetchIncompleteCosts({
+    required int limit,
+    required int offset,
+  }) async {
+    try {
+      return await _ref
+          .read(recommendationsServiceProvider)
+          .getIncompleteCosts(
+            constraints: _ref.read(constraintsProvider),
+            availableIngredients: _ref
+                .read(pantryProvider)
+                .toList(growable: false),
+            limit: limit,
+            offset: offset,
+          );
+    } on ApiRateLimitException catch (e) {
+      if (mounted) _applyRateLimit(e, browseOnly: true);
+      rethrow;
+    }
+  }
+
+  void _applyRateLimit(
+    ApiRateLimitException error, {
+    bool affectsRecommendations = false,
+    bool browseOnly = false,
+  }) {
+    final wait = error.retryAfterSeconds ?? 60;
+    _cooldownTimer?.cancel();
+    state = state.copyWith(
+      status: affectsRecommendations
+          ? RecommendationStatus.error
+          : state.status,
+      isLoadingMore: affectsRecommendations ? false : state.isLoadingMore,
+      errorMessage: affectsRecommendations ? error.message : state.errorMessage,
+      retryAfterSeconds: wait,
+      rateLimitedUntil: DateTime.now().add(Duration(seconds: wait)),
+      remainingCooldownSeconds: wait > 0 ? wait : 0,
+    );
+    if (wait <= 0) return;
+    _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      final remaining = (wait - timer.tick).clamp(0, wait);
+      if (remaining == 0) {
+        timer.cancel();
+        _cooldownTimer = null;
+      }
+      state = state.copyWith(
+        remainingCooldownSeconds: remaining,
+        clearRateLimit: remaining == 0,
+        errorMessage: browseOnly
+            ? state.errorMessage
+            : remaining == 0
+            ? 'You can request recommendations again.'
+            : 'Too many requests. Please wait $remaining seconds before trying again.',
+      );
+    });
   }
 
   Future<void> goToPage(int page) async {

@@ -21,3 +21,6 @@ backend/research/mobile_context/*.sh text eol=lf
 backend/research/culinary_cards/*.py text eol=lf
 backend/research/culinary_cards/*.md text eol=lf
 backend/research/culinary_cards/*.json text eol=lf
+backend/research/everyday_sources/second-v2-exact-change-ledger.json text eol=lf
+backend/research/everyday_sources/final-1085-feasibility.json text eol=lf
+backend/research/everyday_sources/second_replay_v3.py text eol=lf

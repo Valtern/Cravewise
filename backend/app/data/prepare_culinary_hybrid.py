@@ -15,6 +15,7 @@ import numpy as np
 from app.services.culinary_hybrid import (
     FACET_TIERS,
     INDEX_PATH,
+    MAX_PASSAGE_TOKENS,
     MAX_RECIPES,
     MODEL_FILES,
     MODEL_ID,
@@ -124,7 +125,10 @@ def build(snapshot_path, cards_path, model_dir, output):
         }
 
     postings = bm25_postings(documents)
-    encoder = HybridEncoder(model_dir)
+    encoder = HybridEncoder(model_dir, max_tokens=MAX_PASSAGE_TOKENS)
+    encoder.tokenizer.no_truncation()
+    if any(len(encoder.tokenizer.encode(p).ids) > MAX_PASSAGE_TOKENS for p in passages):
+        raise ValueError("Compiled passage exceeds the encoder context")
     vectors = np.concatenate(
         [encoder.encode(passages[start : start + 8]) for start in range(0, len(passages), 8)]
     ).astype("<f4")

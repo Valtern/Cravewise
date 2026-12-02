@@ -1,0 +1,160 @@
+{
+  "1093": {
+    "status": "superseded before admission",
+    "catalog_rows": 1093,
+    "cards_sha256": "52fb10fc43970ff8dc0f9556e9ebde3b8bd9509741b4383a273b67143d93dba5",
+    "peak_cuda_allocated_bytes": 11672226816,
+    "gpu_generation_seconds_including_prior_batches": 10814.567,
+    "encoder_truncation": {
+      "abstract": {
+        "max_tokens": 173,
+        "would_truncate": 0
+      },
+      "baseline": {
+        "max_tokens": 1184,
+        "would_truncate": 332
+      },
+      "title_aliases_abstract": {
+        "max_tokens": 215,
+        "would_truncate": 0
+      }
+    },
+    "local_hybrid_api": {
+      "scope": "Local ASGI and SQLite. Sequential requests. First call cold. Excludes WAN.",
+      "warm_observations": 31,
+      "first_ms": 3602.298,
+      "warm_p50_ms": 2372.961,
+      "warm_p95_ms": 2573.4735,
+      "peak_process_bytes_including_fixture_setup": 715075584
+    },
+    "local_ordinary_api": {
+      "scope": "Local ASGI and SQLite. Sequential requests. First call cold. Excludes WAN.",
+      "warm_observations": 31,
+      "first_ms": 1852.789,
+      "warm_p50_ms": 1995.456,
+      "warm_p95_ms": 2153.508,
+      "peak_process_bytes_including_fixture_setup": 341327872
+    },
+    "four_arm_summary": {
+      "answerability": {
+        "human_answerable": 0,
+        "human_unanswerable": 0,
+        "unknown": 124
+      },
+      "arms_present": [
+        "arm0",
+        "arm1",
+        "arm2",
+        "arm3",
+        "ordinary_current_router"
+      ],
+      "changed_guard": 3,
+      "cpu_query_ms": {
+        "p50": 6.898699910379946,
+        "p95": 12.131725007202474
+      },
+      "current_guards": {
+        "food_safety_guidance": 2,
+        "ranked": 92,
+        "restriction_guidance": 14,
+        "vague": 16
+      },
+      "eligible_count_range": [
+        0,
+        1089
+      ],
+      "empty_feasible": 2,
+      "evidence_class": "proxy-only diagnostics, not human judgments or promotion gates",
+      "grade_bounds": {
+        "complete_at_5": [
+          0,
+          122
+        ],
+        "denominator": 124,
+        "meaning": "unreviewed grades: logical bounds only",
+        "useful_at_1": [
+          0,
+          122
+        ]
+      },
+      "historical_guards": {
+        "ranked": 93,
+        "restriction_guidance": 15,
+        "vague": 16
+      },
+      "multilingual_guards": {
+        "food_safety_guidance": 2,
+        "ranked": 108,
+        "restriction_guidance": 14
+      },
+      "requests": 124,
+      "slices": {
+        "authored": 40,
+        "choice": 16,
+        "cjk_mixed": 20,
+        "clear": 16,
+        "constrained": 20,
+        "en": 104,
+        "guarded": 16,
+        "new_dish": 20,
+        "prior": 64,
+        "source_informed": 20,
+        "uncertain": 16
+      },
+      "target_proxy": {
+        "arm0": {
+          "requests": 20,
+          "target_at_1": 20,
+          "target_at_5": 20,
+          "target_eligible": 20
+        },
+        "arm1": {
+          "requests": 20,
+          "target_at_1": 19,
+          "target_at_5": 20,
+          "target_eligible": 20
+        },
+        "arm2": {
+          "requests": 20,
+          "target_at_1": 20,
+          "target_at_5": 20,
+          "target_eligible": 20
+        },
+        "arm3": {
+          "requests": 20,
+          "target_at_1": 20,
+          "target_at_5": 20,
+          "target_eligible": 20
+        },
+        "ordinary_current_router": {
+          "requests": 20,
+          "target_at_1": 20,
+          "target_at_5": 20,
+          "target_eligible": 20
+        }
+      }
+    }
+  },
+  "1086": {
+    "status": "superseded before admission",
+    "catalog_rows": 1086,
+    "cards_sha256": "9124a7144491a56a2dc27d3e4681636243e384c36cb264baa9ea997cf1b8525e",
+    "peak_cuda_allocated_bytes": 11672226816,
+    "gpu_generation_seconds_including_prior_batches": 11678.224,
+    "encoder_truncation": {
+      "abstract": {
+        "max_tokens": 173,
+        "would_truncate": 0
+      },
+      "baseline": {
+        "max_tokens": 1184,
+        "would_truncate": 329
+      },
+      "title_aliases_abstract": {
+        "max_tokens": 215,
+        "would_truncate": 0
+      }
+    },
+    "cpu_ablation_status": "Frozen serving-code check declined the CPU arm after the additive budget response changed. The final 1085 sensitivity run uses newly frozen serving code."
+  }
+}
