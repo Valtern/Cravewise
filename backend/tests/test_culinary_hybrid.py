@@ -40,8 +40,12 @@ def bundle(tmp_path, monkeypatch):
     compiler.write_atomic(compiled, {"schema_version": compiler.SCHEMA_VERSION, "cards": cards})
 
     class Encoder:
-        def __init__(self, _):
-            pass
+        def __init__(self, _, *, max_tokens=192):
+            from tokenizers import Tokenizer, models, pre_tokenizers
+
+            self.tokenizer = Tokenizer(models.WordLevel({"[UNK]": 0}, unk_token="[UNK]"))
+            self.tokenizer.pre_tokenizer = pre_tokenizers.Whitespace()
+            self.tokenizer.enable_truncation(max_length=max_tokens)
 
         def encode(self, texts):
             return np.tile(np.eye(384, dtype=np.float32)[0], (len(texts), 1))
@@ -59,6 +63,17 @@ def bundle(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(search, "get_settings", lambda: settings)
     return candidates(snapshot), settings
+
+
+def test_offline_index_rejects_truncation(bundle, tmp_path):
+    compiled = tmp_path / "cards.json.gz"
+    cards = compiler.read_json(compiled)
+    cards["cards"][0]["abstract"] = "q!" * 270
+    compiler.write_atomic(compiled, cards)
+    output = tmp_path / "rejected-overflow.json.gz"
+    with pytest.raises(ValueError, match="exceeds the encoder context"):
+        prepare_culinary_hybrid.build(tmp_path / "snapshot.json.gz", compiled, tmp_path, output)
+    assert not output.exists()
 
 
 def request(recipes, query, mode="experimental", **kwargs):

@@ -191,8 +191,12 @@ class _CookingInstructionsSheetState
               Text(meal.name, style: textTheme.headlineMedium),
               const SizedBox(height: 8),
               Text(
-                '${meal.timingLabel}${attribution == null || meal.prepMinutes == null ? '' : ' preparation'} · ${meal.servingsLabel} · ${meal.estimatedAdditionalCost == null ? 'Total cost unavailable' : '${meal.formattedCost} estimated additional'}',
+                '${meal.timingLabel}${attribution == null || meal.prepMinutes == null ? '' : ' preparation'} · ${meal.servingsLabel} · ${meal.costLabel}',
               ),
+              if (meal.incompletePrice) ...[
+                const SizedBox(height: 8),
+                const Text('Check the full ingredient cost before shopping.'),
+              ],
               if (meal.description.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Text(meal.description),
@@ -251,8 +255,9 @@ class _CookingInstructionsSheetState
                                 icon: Icons.check_box_outline_blank,
                                 name: item.displayName,
                                 relatedForms: item.relatedForms,
-                                detail:
-                                    '${item.amountLabel} · ${item.formattedCost}',
+                                detail: meal.incompletePrice
+                                    ? item.amountLabel
+                                    : '${item.amountLabel} · ${item.formattedCost}',
                                 evidenceLabel: [
                                   item.pricing?.label,
                                   item.quantityEstimateLabel,
@@ -299,11 +304,12 @@ class _CookingInstructionsSheetState
                       ),
                     ),
                   ),
-              PantryAdaptations(
-                missingNames: meal.missingIngredients
-                    .map((item) => item.name)
-                    .toSet(),
-              ),
+              if (!meal.incompletePrice)
+                PantryAdaptations(
+                  missingNames: meal.missingIngredients
+                      .map((item) => item.name)
+                      .toSet(),
+                ),
               const SizedBox(height: 18),
               Text('Instructions', style: textTheme.titleMedium),
               const SizedBox(height: 8),

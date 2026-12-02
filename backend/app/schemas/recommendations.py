@@ -108,3 +108,4 @@ class RecommendationResponse(BaseModel):
     total_feasible: int
     recommendations: list[Recommendation]
     discovery: RecipeDiscovery | None = None
+    confirmed_price_revision: str | None = None

@@ -16,6 +16,18 @@ from app.services.recommendations import (
 OBSERVED_AT = datetime(2026, 9, 30, tzinfo=UTC)
 
 
+def test_historical_mixed_case_identity_matches_exclusions_and_pantry():
+    recipe = meal([requirement(name="Guizhou-style sausage", price=None)])
+    excluded = MealSearchConstraints(budget=None, excluded_ingredients=["Guizhou-style sausage"])
+    assert evaluate_recipe(recipe, excluded) is None
+    pantry = MealSearchConstraints(
+        budget=0, cook_now=True, available_ingredients=["Guizhou-style sausage"]
+    )
+    result = evaluate_recipe(recipe, pantry)
+    assert result is not None and result.estimated_additional_cost == 0
+    assert [line.name for line in result.covered_ingredients] == ["Guizhou-style sausage"]
+
+
 def requirement(
     name="rice", quantity="200", unit="g", reference_quantity="100", price="12", optional=False
 ):

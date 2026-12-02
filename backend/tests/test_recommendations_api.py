@@ -150,6 +150,7 @@ def test_zero_budget_empty_and_full_pantry(catalog_client):
         "total_feasible": 0,
         "recommendations": [],
         "catalog_revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "confirmed_price_revision": None,
         "discovery": {
             "catalog_total": 100,
             "categories": {"main": 100},

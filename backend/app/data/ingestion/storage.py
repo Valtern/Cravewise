@@ -118,9 +118,16 @@ def promote(
     dry_run: bool = True,
     allow_stale_prices: bool = False,
     now: datetime | None = None,
+    canonical_additions: dict | None = None,
+    quality_reviews: dict | None = None,
 ) -> dict:
     """Validate ALL selected records before mutation; no deletion or inferred diets."""
     now = now or datetime.now(UTC)
+    canonical = CANONICAL
+    if canonical_additions:
+        if CANONICAL.keys() & canonical_additions.keys():
+            raise ValueError("Offline canonical declarations cannot replace existing identities")
+        canonical = CANONICAL | canonical_additions
     recipe_plan, price_plan = [], []
     if len({(r.source, r.external_id) for r in selection.recipes}) != len(selection.recipes):
         raise ValueError("Duplicate recipe selection")
@@ -146,21 +153,21 @@ def promote(
             if not set(review.tags) <= known_tags or len(set(review.tags)) != len(review.tags):
                 raise ValueError("Invalid reviewed tags")
             if any(
-                item.get("canonical") not in CANONICAL or item.get("unit") not in UNITS
+                item.get("canonical") not in canonical or item.get("unit") not in UNITS
                 for item in row.data["ingredients"]
             ):
                 raise ValueError("Recipe requires a reviewed canonical identity and unit")
             contains = {
                 tag
                 for item in row.data["ingredients"]
-                for tag in CANONICAL[item["canonical"]]["tags"]
+                for tag in canonical[item["canonical"]]["tags"]
             }
             if not contains <= set(review.tags):
                 raise ValueError("Review cannot remove curated contains-* classifications")
             uncertainty = {
                 restriction
                 for item in row.data["ingredients"]
-                for restriction in CANONICAL[item["canonical"]].get("uncertain_restrictions", [])
+                for restriction in canonical[item["canonical"]].get("uncertain_restrictions", [])
             }
             valid_uncertainty = {tag.removeprefix("contains-") for tag in RESTRICTION_TAGS}
             if (
@@ -175,7 +182,7 @@ def promote(
                 # never establish a diet; the explicit review is still required.
                 animal_constituents = set()
                 for item in row.data["ingredients"]:
-                    for metadata in (CANONICAL[item["canonical"]], item):
+                    for metadata in (canonical[item["canonical"]], item):
                         declared = metadata.get("animal_constituents", [])
                         if not isinstance(declared, list) or any(
                             not isinstance(value, str) or not value.strip() for value in declared
@@ -317,6 +324,10 @@ def promote(
         row.recipe_id = recipe.id
         row.data = row.data | {"curation": review.model_dump()}
         quality = review_for(row.data)
+        if quality_reviews and (offline := quality_reviews.get((row.source, row.external_id))):
+            if quality and quality != offline:
+                raise ValueError("Offline quality review cannot replace an existing review")
+            quality = offline
         if quality:
             row.data = row.data | {"quality_review": quality}
     for row in price_plan:

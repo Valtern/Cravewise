@@ -137,6 +137,12 @@ def release_inputs():
 
 
 def verify_release(session, baseline, final):
+    if len(final["recipes"]) != 927:
+        raise ValueError("Unexpected frozen 927-recipe release count")
+    return verify_catalog(list_recipe_candidates(session), baseline, final)
+
+
+def verify_catalog(recipes, baseline, final, *, exact_data_for=()):
     from datetime import UTC, datetime
     from decimal import Decimal
 
@@ -147,12 +153,15 @@ def verify_release(session, baseline, final):
 
     expected = {key(row): row for row in final["recipes"]}
     originals = {key(row): row["recipe"]["id"] for row in baseline["recipes"]}
-    recipes = list_recipe_candidates(session)
     actual = {
         (r.import_record.source, r.import_record.external_id): r for r in recipes if r.import_record
     }
-    if len(expected) != 927 or len(actual) != len(recipes) or actual.keys() != expected.keys():
-        raise ValueError("Active catalog differs from the frozen 927-recipe release")
+    if (
+        len(expected) != len(final["recipes"])
+        or len(actual) != len(recipes)
+        or actual.keys() != expected.keys()
+    ):
+        raise ValueError(f"Active catalog differs from the frozen {len(expected)}-recipe release")
     names = {
         r["ingredient"]["id"]: r["ingredient"]["normalized_name"] for r in final["ingredients"]
     }
@@ -178,6 +187,8 @@ def verify_release(session, baseline, final):
             raise ValueError(f"Source timestamp differs from frozen release: {identity}")
         data = imported.data
         frozen_data = row["import"]["data"]
+        if identity in exact_data_for and data != frozen_data:
+            raise ValueError(f"Source evidence differs from frozen release: {identity}")
         if {k: v for k, v in data.items() if k != "quantity_estimates"} != {
             k: v for k, v in frozen_data.items() if k != "quantity_estimates"
         }:

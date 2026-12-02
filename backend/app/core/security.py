@@ -17,6 +17,7 @@ from app.core.settings import Settings
 from app.schemas.auth import LoginRequest
 
 logger = logging.getLogger(__name__)
+RECOMMENDATION_PATHS = {"/api/v1/recommendations", "/api/v1/recommendations/incomplete-costs"}
 
 
 class FixedWindowLimiter:
@@ -84,14 +85,14 @@ class APISafeguards:
                 ]
                 if (
                     scope["path"].startswith("/api/v1/auth/")
-                    or scope["path"].rstrip("/") == "/api/v1/recommendations"
+                    or scope["path"].rstrip("/") in RECOMMENDATION_PATHS
                 ):
                     message["headers"].append((b"cache-control", b"no-store"))
             await send(message)
 
         method, path = scope["method"], scope["path"].rstrip("/")
         bucket = None
-        if method == "POST" and path == "/api/v1/recommendations":
+        if method == "POST" and path in RECOMMENDATION_PATHS:
             bucket = ("recommendations", self.settings.recommendation_rate_limit)
         elif method == "GET" and path in {"/api/v1/ingredients", "/api/v1/recipes"}:
             bucket = ("reads", self.settings.read_rate_limit)

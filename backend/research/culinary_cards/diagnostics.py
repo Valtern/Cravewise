@@ -99,9 +99,9 @@ def run(args):
             "compiled_multilingual_e5": geometry(hybrid.vectors[index_rows], recipes),
         },
         "hybrid_passage_tokens": {
-            "limit": 192,
+            "limit": culinary_hybrid.MAX_PASSAGE_TOKENS,
             "max": max(lengths),
-            "would_truncate": sum(n > 192 for n in lengths),
+            "would_truncate": sum(n > culinary_hybrid.MAX_PASSAGE_TOKENS for n in lengths),
         },
         "full_rank_cpu": {
             "scope": (

@@ -19,6 +19,29 @@ _COLD_SERVICE = re.compile(
 _COATING = re.compile(r"\b(?:coat\w*|bread ?crumbs?|crust)\b", re.I)
 
 
+def resolve_flagged_card(source, record):
+    """Apply the reviewed Saba somen correction only to its exact published evidence."""
+    if not correction_reason(source, record):
+        return
+    if (
+        source["source_key"] != "maff:maff-en-3529"
+        or c.digest(source) != "121b6422b7fe74c1282871f1ff8f2c23f0376ca5015c9e0445998204ee0a2b9b"
+    ):
+        raise ValueError(f"Unresolved culinary source contradiction: {source['source_key']}")
+    card = record["card"]
+    record["pre_editorial_abstract"] = card["abstract"]
+    card["abstract"] = (
+        "Saba somen pairs grilled mackerel with thin somen noodles and green onions. "
+        "The fish simmers in a seasoned broth until the liquid reduces. The cook lifts "
+        "the mackerel onto the plate and briefly heats the green onions in the strained "
+        "broth. The noodles are boiled and rinsed, then added to the broth after it "
+        "comes back to a boil with water, sugar, sake and mirin. The noodles and green "
+        "onions are arranged around the fish and served with the broth."
+    )
+    card["facets"]["serving_temp"] = {"evidence_tier": "unknown", "value": None}
+    record["editorial_source_steps"] = [1, 3, 4, 5, 6, 7]
+
+
 def correction_reason(source, record):
     if "card" not in record:
         return "Previous model output failed validation."
@@ -163,6 +186,7 @@ def finish(args):
             continue
         record, measurement = retry_source(source, previous, reason, tokenizer, model, torch)
         record["correction_reason"] = reason
+        resolve_flagged_card(source, record)
         record["still_flagged"] = correction_reason(source, record) is not None
         checkpoint["rows"][key] = record
         checkpoint["batches"].append(measurement)
@@ -180,6 +204,12 @@ def finish(args):
                     "first_card": rows[str(s["recipe_id"])].get("card"),
                     "original_rejected": "card" not in rows[str(s["recipe_id"])],
                     "still_flagged": checkpoint["rows"][str(s["recipe_id"])]["still_flagged"],
+                    "editorial_source_steps": checkpoint["rows"][str(s["recipe_id"])].get(
+                        "editorial_source_steps"
+                    ),
+                    "pre_editorial_abstract": checkpoint["rows"][str(s["recipe_id"])].get(
+                        "pre_editorial_abstract"
+                    ),
                 }
                 for s, reason in targets
             ],

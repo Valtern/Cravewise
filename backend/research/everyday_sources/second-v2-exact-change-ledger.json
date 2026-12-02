@@ -1,0 +1,4569 @@
+{
+  "candidate_count_after": 159,
+  "candidate_count_before": 166,
+  "changes": [
+    {
+      "data": {
+        "content_hash": {
+          "after": "9813356074a6771706417dd88d7b51a32476412bf0f7b6d10a6f48589d88808f",
+          "before": "3f669d88ef20582ae43a805954b573b153e80f8c5e6269d6b22f44b6b801a0bc"
+        }
+      },
+      "external_id": "howtocook-515e68668fde3909",
+      "ingredients": {
+        "egg": {
+          "source_measure": {
+            "after": "鸡蛋两个",
+            "before": "鸡蛋两个 — 2 piece"
+          }
+        }
+      },
+      "name": "Skillet oat and egg pancake",
+      "quality": {
+        "content_hash": {
+          "after": "9813356074a6771706417dd88d7b51a32476412bf0f7b6d10a6f48589d88808f",
+          "before": "3f669d88ef20582ae43a805954b573b153e80f8c5e6269d6b22f44b6b801a0bc"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "9813356074a6771706417dd88d7b51a32476412bf0f7b6d10a6f48589d88808f",
+          "before": "3f669d88ef20582ae43a805954b573b153e80f8c5e6269d6b22f44b6b801a0bc"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/breakfast/%E7%87%95%E9%BA%A6%E9%B8%A1%E8%9B%8B%E9%A5%BC.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "e4b571db3aed89d4151e6b2da3bf0a9ccc92b9d6630cb526caa3415a7e3edf70",
+          "before": "c6a394b2a13f084eead29046b3e6356fa351848e972032d44654b3992ff2ec53"
+        }
+      },
+      "external_id": "howtocook-9d5b2964d96ab532",
+      "ingredients": {
+        "dried wood ear mushroom": {
+          "source_measure": {
+            "after": "干木耳: 20g",
+            "before": "干木耳: 20g — 20 g"
+          }
+        }
+      },
+      "name": "Chilled wood ear mushroom salad",
+      "quality": {
+        "content_hash": {
+          "after": "e4b571db3aed89d4151e6b2da3bf0a9ccc92b9d6630cb526caa3415a7e3edf70",
+          "before": "c6a394b2a13f084eead29046b3e6356fa351848e972032d44654b3992ff2ec53"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "e4b571db3aed89d4151e6b2da3bf0a9ccc92b9d6630cb526caa3415a7e3edf70",
+          "before": "c6a394b2a13f084eead29046b3e6356fa351848e972032d44654b3992ff2ec53"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E6%9C%A8%E8%80%B3/%E5%87%89%E6%8B%8C%E6%9C%A8%E8%80%B3.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "82cb51dbd904f0829c64e84d477bb17a9ab3e7e7cc8d1bebecdf334af2bac579",
+          "before": "851e7a29efd2766d83ad8638bdf468764828e496e895e9dc2ac2e2445334d93b"
+        }
+      },
+      "external_id": "howtocook-b9ce9dd134001c23",
+      "ingredients": {
+        "boiled sweet corn": {
+          "source_measure": {
+            "after": "玉米粒 200 g（自备煮熟）",
+            "before": "也可自备煮熟 — 200 g"
+          }
+        },
+        "carrot": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        }
+      },
+      "name": "Chinese sweet corn with toasted pine nuts",
+      "quality": {
+        "content_hash": {
+          "after": "82cb51dbd904f0829c64e84d477bb17a9ab3e7e7cc8d1bebecdf334af2bac579",
+          "before": "851e7a29efd2766d83ad8638bdf468764828e496e895e9dc2ac2e2445334d93b"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "82cb51dbd904f0829c64e84d477bb17a9ab3e7e7cc8d1bebecdf334af2bac579",
+          "before": "851e7a29efd2766d83ad8638bdf468764828e496e895e9dc2ac2e2445334d93b"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E6%9D%BE%E4%BB%81%E7%8E%89%E7%B1%B3.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "c045147d3ff5467eb0b88b2f5705fb015f9b9b594d2a59edb07bfdc4c8002820",
+          "before": "3f7f8f1915af19bf0d074327d6638af043144e7cc44004913a0f43db0941033c"
+        }
+      },
+      "external_id": "howtocook-bf3ccf273f058637",
+      "ingredients": {
+        "oyster sauce": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        },
+        "sugar": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        }
+      },
+      "name": "Wok-fried eggs in sweet vinegar sauce",
+      "quality": {
+        "content_hash": {
+          "after": "c045147d3ff5467eb0b88b2f5705fb015f9b9b594d2a59edb07bfdc4c8002820",
+          "before": "3f7f8f1915af19bf0d074327d6638af043144e7cc44004913a0f43db0941033c"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "c045147d3ff5467eb0b88b2f5705fb015f9b9b594d2a59edb07bfdc4c8002820",
+          "before": "3f7f8f1915af19bf0d074327d6638af043144e7cc44004913a0f43db0941033c"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E6%B2%B9%E9%86%8B%E7%88%86%E8%9B%8B.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "d8242b643036cb2b0aeda76278281284c755ba7656e03b64d4f51eb6ce149c9d",
+          "before": "88f0c26347439ddd15106caf58582323c389b5b666e58d700cef544c3a503bc9"
+        }
+      },
+      "external_id": "howtocook-4d2ca8f35f3b92a5",
+      "ingredients": {
+        "tomato": {
+          "source_measure": {
+            "after": "西红柿 100g",
+            "before": "西红柿 100g — 100 g"
+          }
+        }
+      },
+      "name": "Zucchini, tomato and scrambled egg stir-fry",
+      "quality": {
+        "content_hash": {
+          "after": "d8242b643036cb2b0aeda76278281284c755ba7656e03b64d4f51eb6ce149c9d",
+          "before": "88f0c26347439ddd15106caf58582323c389b5b666e58d700cef544c3a503bc9"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "d8242b643036cb2b0aeda76278281284c755ba7656e03b64d4f51eb6ce149c9d",
+          "before": "88f0c26347439ddd15106caf58582323c389b5b666e58d700cef544c3a503bc9"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "cd0fae11515a446d0607cbe852358c3f8404939d506eb3f046db2ff190eee760",
+          "before": "0637b7921ca8d009da19dd396954f2d7bd54c43549e08daff0e6be1100dd8933"
+        }
+      },
+      "external_id": "howtocook-598880791fadadb7",
+      "ingredients": {
+        "chili": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        }
+      },
+      "name": "Century eggs with blistered green peppers",
+      "quality": {
+        "content_hash": {
+          "after": "cd0fae11515a446d0607cbe852358c3f8404939d506eb3f046db2ff190eee760",
+          "before": "0637b7921ca8d009da19dd396954f2d7bd54c43549e08daff0e6be1100dd8933"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "cd0fae11515a446d0607cbe852358c3f8404939d506eb3f046db2ff190eee760",
+          "before": "0637b7921ca8d009da19dd396954f2d7bd54c43549e08daff0e6be1100dd8933"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E9%9B%B7%E6%A4%92%E7%9A%AE%E8%9B%8B.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "6c8d2cdfe676b0f85c9fa1b2c3e8959adb8832ace83563c05782c6cfecd4edb8",
+          "before": "69bc254b1cce2293f572bef4c75cdbc4822af8c5c07812ec2f58d22c807194ec"
+        }
+      },
+      "external_id": "howtocook-e21f5bfb5fe6ef44",
+      "ingredients": {
+        "potato": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        }
+      },
+      "name": "Japanese-style beef and potato curry",
+      "quality": {
+        "content_hash": {
+          "after": "6c8d2cdfe676b0f85c9fa1b2c3e8959adb8832ace83563c05782c6cfecd4edb8",
+          "before": "69bc254b1cce2293f572bef4c75cdbc4822af8c5c07812ec2f58d22c807194ec"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "6c8d2cdfe676b0f85c9fa1b2c3e8959adb8832ace83563c05782c6cfecd4edb8",
+          "before": "69bc254b1cce2293f572bef4c75cdbc4822af8c5c07812ec2f58d22c807194ec"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/meat_dish/%E5%92%96%E5%96%B1%E8%82%A5%E7%89%9B/%E5%92%96%E5%96%B1%E8%82%A5%E7%89%9B.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "f70c9bde838411da8c6437b4d6c1ac59463f41d4febfe4ef20f26e1de22b05f2",
+          "before": "dd3c002d42f446e4e83875b504fe4787f6e70354148b2ea3a6a0c04029dbecc4"
+        }
+      },
+      "external_id": "howtocook-949bd05cd61f985d",
+      "ingredients": {
+        "coriander leaf": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        },
+        "cumin": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        }
+      },
+      "name": "Chinese lamb soup with white pepper",
+      "quality": {
+        "content_hash": {
+          "after": "f70c9bde838411da8c6437b4d6c1ac59463f41d4febfe4ef20f26e1de22b05f2",
+          "before": "dd3c002d42f446e4e83875b504fe4787f6e70354148b2ea3a6a0c04029dbecc4"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "f70c9bde838411da8c6437b4d6c1ac59463f41d4febfe4ef20f26e1de22b05f2",
+          "before": "dd3c002d42f446e4e83875b504fe4787f6e70354148b2ea3a6a0c04029dbecc4"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/soup/%E7%BE%8A%E8%82%89%E6%B1%A4/%E7%BE%8A%E8%82%89%E6%B1%A4.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "4087131a3f077700274597ea2c87ef78f51781b44522beaa33ed1e79a91a186b",
+          "before": "e063a957a7044e518079d830f6249e55e03f4fd001a91931f5c910b5c7aef30f"
+        }
+      },
+      "external_id": "47816",
+      "ingredients": {
+        "coconut vinegar": {
+          "source_measure": {
+            "after": "⅓ cup (80 ml) vinegar made from coconut juice",
+            "before": "vinegar made from coconut juice — 80 ml"
+          }
+        }
+      },
+      "name": "Filipino chicken adobo with coconut vinegar",
+      "quality": {
+        "content_hash": {
+          "after": "4087131a3f077700274597ea2c87ef78f51781b44522beaa33ed1e79a91a186b",
+          "before": "e063a957a7044e518079d830f6249e55e03f4fd001a91931f5c910b5c7aef30f"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "4087131a3f077700274597ea2c87ef78f51781b44522beaa33ed1e79a91a186b",
+          "before": "e063a957a7044e518079d830f6249e55e03f4fd001a91931f5c910b5c7aef30f"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4630209",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "a7d2a6fa9e4972bde64a52a55e3cfcf8d273916b71ee8844c48e6a5ef981e44c",
+          "before": "26c666de94d90094e5c171bc39b3ab86c4d862918f6515df2bbb4f8fd7639f54"
+        }
+      },
+      "external_id": "30691",
+      "ingredients": {
+        "dried penne": {
+          "source_measure": {
+            "after": "¾ pound (330 g) dried penne",
+            "before": "dried penne — 330 g"
+          }
+        },
+        "water": {
+          "source_measure": {
+            "after": "Water, a large pot for boiling the pasta",
+            "before": "water"
+          }
+        }
+      },
+      "name": "Roasted vegetable penne with leeks and red peppers",
+      "quality": {
+        "content_hash": {
+          "after": "a7d2a6fa9e4972bde64a52a55e3cfcf8d273916b71ee8844c48e6a5ef981e44c",
+          "before": "26c666de94d90094e5c171bc39b3ab86c4d862918f6515df2bbb4f8fd7639f54"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "a7d2a6fa9e4972bde64a52a55e3cfcf8d273916b71ee8844c48e6a5ef981e44c",
+          "before": "26c666de94d90094e5c171bc39b3ab86c4d862918f6515df2bbb4f8fd7639f54"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4605237",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "b3406889bef53c16dccd7088e020dff6dbe43ccda3d3d06d882f5c623ad0e417",
+          "before": "9ce42b95246fc1a0f33efa2cba1639aaaecd4b83d1d52fd4a827c31a0ef3a6eb"
+        }
+      },
+      "external_id": "30168",
+      "ingredients": {
+        "sesame oil": {
+          "source_measure": {
+            "after": "1 Tbsp sesame oil",
+            "before": "sesame oil"
+          }
+        },
+        "soy sauce": {
+          "source_measure": {
+            "after": "Shoyu soy sauce, to taste",
+            "before": "shoyu soy sauce"
+          }
+        }
+      },
+      "name": "Kinpira-style carrots with sesame and shoyu",
+      "quality": {
+        "content_hash": {
+          "after": "b3406889bef53c16dccd7088e020dff6dbe43ccda3d3d06d882f5c623ad0e417",
+          "before": "9ce42b95246fc1a0f33efa2cba1639aaaecd4b83d1d52fd4a827c31a0ef3a6eb"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "b3406889bef53c16dccd7088e020dff6dbe43ccda3d3d06d882f5c623ad0e417",
+          "before": "9ce42b95246fc1a0f33efa2cba1639aaaecd4b83d1d52fd4a827c31a0ef3a6eb"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4629803",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "12690907cc24e4ad367b6b15aaf72e456c0f8f6e877b24461e8ba0993c75f85a",
+          "before": "0c2e95d2f4149197dd0b4d855e992281e2b1a47476779473a4b6545eeecce6d1"
+        }
+      },
+      "external_id": "463002",
+      "ingredients": {
+        "cooked rice": {
+          "source_measure": {
+            "after": "Cooked rice, to serve",
+            "before": "rice"
+          }
+        },
+        "ghee": {
+          "source_measure": {
+            "after": "2 tbsp ghee",
+            "before": "ghee"
+          }
+        }
+      },
+      "name": "Moong dal with cumin, curry leaves and rice",
+      "quality": {
+        "content_hash": {
+          "after": "12690907cc24e4ad367b6b15aaf72e456c0f8f6e877b24461e8ba0993c75f85a",
+          "before": "0c2e95d2f4149197dd0b4d855e992281e2b1a47476779473a4b6545eeecce6d1"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "12690907cc24e4ad367b6b15aaf72e456c0f8f6e877b24461e8ba0993c75f85a",
+          "before": "0c2e95d2f4149197dd0b4d855e992281e2b1a47476779473a4b6545eeecce6d1"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4515496",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "4b8dac2e2339868832ac9d06bbb6096f7855b0e997769c71831625fed13f91d0",
+          "before": "2cbef1ebc23f317e92dd4138febd8a4c0b4db66b19f35b422edbff69cee4a552"
+        }
+      },
+      "external_id": "456521",
+      "ingredients": {
+        "white miso": {
+          "source_measure": {
+            "after": "1 tablespoon (about 15 ml) white miso paste",
+            "before": "white"
+          }
+        }
+      },
+      "name": "Japanese miso soup with wakame and tofu",
+      "quality": {
+        "content_hash": {
+          "after": "4b8dac2e2339868832ac9d06bbb6096f7855b0e997769c71831625fed13f91d0",
+          "before": "2cbef1ebc23f317e92dd4138febd8a4c0b4db66b19f35b422edbff69cee4a552"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "4b8dac2e2339868832ac9d06bbb6096f7855b0e997769c71831625fed13f91d0",
+          "before": "2cbef1ebc23f317e92dd4138febd8a4c0b4db66b19f35b422edbff69cee4a552"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4569942",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "bc65285399f4e495cb03ddd3bdc35c947e606050f20616002b53fb7158b11d80",
+          "before": "bf2a231cec9a51df5a43ca8fb54a7ecc639da8a0cbc72c7b7b21742f8872c406"
+        }
+      },
+      "external_id": "103038",
+      "ingredients": {
+        "corn oil": {
+          "source_measure": {
+            "after": "2 tablespoons (30 mL) corn oil",
+            "before": "corn oil — 30 ml"
+          }
+        },
+        "red wine vinegar": {
+          "source_measure": {
+            "after": "2 tablespoons (30 mL) red wine vinegar",
+            "before": "red — 30 ml"
+          }
+        }
+      },
+      "name": "Black bean chili with chipotle and ancho",
+      "quality": {
+        "content_hash": {
+          "after": "bc65285399f4e495cb03ddd3bdc35c947e606050f20616002b53fb7158b11d80",
+          "before": "bf2a231cec9a51df5a43ca8fb54a7ecc639da8a0cbc72c7b7b21742f8872c406"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "bc65285399f4e495cb03ddd3bdc35c947e606050f20616002b53fb7158b11d80",
+          "before": "bf2a231cec9a51df5a43ca8fb54a7ecc639da8a0cbc72c7b7b21742f8872c406"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4523913",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "1c584c818f3ae9ac45813d977812134f2b9a291ef06e0b235ec8f91898bc50d1",
+          "before": "a85c8e17fe095dcf171375ce67d61cd2e2279a5abf93c35b67efe934b0d9c2ee"
+        }
+      },
+      "external_id": "221980",
+      "ingredients": {
+        "muenster cheese": {
+          "source_measure": {
+            "after": "3 slices Muenster",
+            "before": "Muenster"
+          }
+        }
+      },
+      "name": "Baked paprika chicken breast in Muenster cream",
+      "quality": {
+        "content_hash": {
+          "after": "1c584c818f3ae9ac45813d977812134f2b9a291ef06e0b235ec8f91898bc50d1",
+          "before": "a85c8e17fe095dcf171375ce67d61cd2e2279a5abf93c35b67efe934b0d9c2ee"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "1c584c818f3ae9ac45813d977812134f2b9a291ef06e0b235ec8f91898bc50d1",
+          "before": "a85c8e17fe095dcf171375ce67d61cd2e2279a5abf93c35b67efe934b0d9c2ee"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4606560",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "b03a8f30825d3dd3fc4f71f0ec97ab58c1af82e3be3c5dcd376f95b0e3c4d818",
+          "before": "f76ec7248d261e23b17c43849ac4f3af33bed8373fccd84142cc14e5843ea70d"
+        },
+        "instructions": {
+          "after": "Mix all-purpose flour, water and eggs until smooth without overmixing. Fold in the cabbage and green onions.\nHeat a griddle over medium heat and add a tablespoon of oil. Flatten one-third cup of batter in the pan and fry for 2–3 minutes until golden underneath.\nPress thin bacon slices lightly into the batter, turn and fry for five minutes. Turn once more and fry for another minute, topping side up.\nServe with the bottled okonomiyaki sauce and add powdered nori and/or dried bonito flakes if desired.",
+          "before": "Mix all-purpose flour, water and eggs until smooth without overmixing. Fold in the cabbage and green onions.\nHeat a griddle over medium heat and add a tablespoon of oil. Flatten one-third cup of batter in the pan and fry for 2–3 minutes until golden underneath.\nPress thin bacon slices lightly into the batter, turn and fry for five minutes or until golden on the second side. Turn once more and fry for another minute, topping side up.\nServe with the bottled okonomiyaki sauce and add powdered nori and/or dried bonito flakes if desired."
+        }
+      },
+      "external_id": "167913",
+      "ingredients": {
+        "bacon": {
+          "source_measure": {
+            "after": "10 small slices of bacon",
+            "before": "bacon"
+          }
+        },
+        "plain flour": {
+          "source_measure": {
+            "after": "1 cup all-purpose flour",
+            "before": "all-purpose flour"
+          }
+        }
+      },
+      "name": "Japanese okonomiyaki with bacon and cabbage",
+      "quality": {
+        "content_hash": {
+          "after": "b03a8f30825d3dd3fc4f71f0ec97ab58c1af82e3be3c5dcd376f95b0e3c4d818",
+          "before": "f76ec7248d261e23b17c43849ac4f3af33bed8373fccd84142cc14e5843ea70d"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "b03a8f30825d3dd3fc4f71f0ec97ab58c1af82e3be3c5dcd376f95b0e3c4d818",
+          "before": "f76ec7248d261e23b17c43849ac4f3af33bed8373fccd84142cc14e5843ea70d"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4605252",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "66bf406bd64ae828866d9c979bff401d5e599fe0cbd1d4a90f164b43b2105307",
+          "before": "b102a288f71f981f5c454d6f02d9ac1ef5f5fd83f1ee65858aadb20343f00db0"
+        }
+      },
+      "external_id": "8329",
+      "ingredients": {
+        "cheddar cheese": {
+          "source_measure": {
+            "after": "1 cup shredded cheddar cheese",
+            "before": "cheddar"
+          }
+        },
+        "sour cream": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        }
+      },
+      "name": "Soft tacos with refried beans and plant-based crumbles",
+      "quality": {
+        "content_hash": {
+          "after": "66bf406bd64ae828866d9c979bff401d5e599fe0cbd1d4a90f164b43b2105307",
+          "before": "b102a288f71f981f5c454d6f02d9ac1ef5f5fd83f1ee65858aadb20343f00db0"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "66bf406bd64ae828866d9c979bff401d5e599fe0cbd1d4a90f164b43b2105307",
+          "before": "b102a288f71f981f5c454d6f02d9ac1ef5f5fd83f1ee65858aadb20343f00db0"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518777",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "ea143eae2458aabfc2694dd25fef5ff876f08f80d0e4ec8170ea441921a2e001",
+          "before": "cd747c58ba937f7fd802a15deda92b902562b01e3352bc6a528f31c143b97d0d"
+        }
+      },
+      "external_id": "252226",
+      "ingredients": {
+        "corn tortilla": {
+          "source_measure": {
+            "after": "5 corn tortillas",
+            "before": "corn — 5 piece"
+          }
+        }
+      },
+      "name": "Smoked salmon and scrambled egg breakfast burrito",
+      "quality": {
+        "content_hash": {
+          "after": "ea143eae2458aabfc2694dd25fef5ff876f08f80d0e4ec8170ea441921a2e001",
+          "before": "cd747c58ba937f7fd802a15deda92b902562b01e3352bc6a528f31c143b97d0d"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "ea143eae2458aabfc2694dd25fef5ff876f08f80d0e4ec8170ea441921a2e001",
+          "before": "cd747c58ba937f7fd802a15deda92b902562b01e3352bc6a528f31c143b97d0d"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4523410",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "6a1ec9d8ff6c33e8ca61f47e0fe5f8654db5e8544b7db092e7fb1712a046c450",
+          "before": "fbf85404b7d8118f4ae172ea2f9dcbfabb1725cc3d97ae36a26a26d82ea4de8a"
+        },
+        "instructions": {
+          "after": "Blend coconut milk, avocado, honey, and optional spinach in a blender until smooth.\nAdd ice and serve chilled.",
+          "before": "Blend coconut, avocado, honey, and spinach in a blender until smooth.\nAdd ice and serve chilled."
+        }
+      },
+      "external_id": "457298",
+      "ingredients": {
+        "ice": {
+          "source_measure": {
+            "after": "Ice, for serving",
+            "before": "Ice"
+          }
+        }
+      },
+      "name": "Avocado coconut smoothie",
+      "quality": {
+        "content_hash": {
+          "after": "6a1ec9d8ff6c33e8ca61f47e0fe5f8654db5e8544b7db092e7fb1712a046c450",
+          "before": "fbf85404b7d8118f4ae172ea2f9dcbfabb1725cc3d97ae36a26a26d82ea4de8a"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "6a1ec9d8ff6c33e8ca61f47e0fe5f8654db5e8544b7db092e7fb1712a046c450",
+          "before": "fbf85404b7d8118f4ae172ea2f9dcbfabb1725cc3d97ae36a26a26d82ea4de8a"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4510654",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "5913109fd51b9c1b924079b04ac53a84b503a3545f9f314500821d3d833dbf55",
+          "before": "d7207d72702b30ec31d4530b1e394817ba70dd96777c6127cbad1781775774a2"
+        },
+        "instructions": {
+          "after": "Heat the oil in a non-stick skillet, and fry the garlic until golden brown.\nAdd the bacon, prawn, and char siu, then cook slightly for 5 minutes.\nAdd the scallion, peas, and egg, and cook until all cooked.\nStir in the rice, salt, pepper and, if using, jalapeño.",
+          "before": "Heat the oil in a non-stick skillet, and fry the garlic until golden brown.\nAdd the bacon, prawn, and char siu, then cook slightly for 5 minutes.\nAdd the scallion, peas, and egg, and cook until all cooked.\nStir in the rice, salt, pepper and jalapeno."
+        }
+      },
+      "external_id": "198691",
+      "ingredients": {},
+      "name": "Yangzhou fried rice with shrimp and char siu",
+      "quality": {
+        "content_hash": {
+          "after": "5913109fd51b9c1b924079b04ac53a84b503a3545f9f314500821d3d833dbf55",
+          "before": "d7207d72702b30ec31d4530b1e394817ba70dd96777c6127cbad1781775774a2"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "5913109fd51b9c1b924079b04ac53a84b503a3545f9f314500821d3d833dbf55",
+          "before": "d7207d72702b30ec31d4530b1e394817ba70dd96777c6127cbad1781775774a2"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4525780",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "45dcd2e49aca47a6115c6a1a793c933950ac6f762746a323869ad013d95924b6",
+          "before": "fe8552e7d9869fdf588233028902b19b927101313405f56d926802801947f8d8"
+        }
+      },
+      "external_id": "412243",
+      "ingredients": {
+        "cooked chicken": {
+          "source_measure": {
+            "after": "1 cup cooked chicken",
+            "before": "chicken"
+          }
+        }
+      },
+      "name": "Thai khao pad with cooked chicken",
+      "quality": {
+        "content_hash": {
+          "after": "45dcd2e49aca47a6115c6a1a793c933950ac6f762746a323869ad013d95924b6",
+          "before": "fe8552e7d9869fdf588233028902b19b927101313405f56d926802801947f8d8"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "45dcd2e49aca47a6115c6a1a793c933950ac6f762746a323869ad013d95924b6",
+          "before": "fe8552e7d9869fdf588233028902b19b927101313405f56d926802801947f8d8"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4512943",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "84e58c154c15c80af88f303e6f37d18a548e87ab46f08e33c6804a64979d0290",
+          "before": "3f4e7e0a5f13b060e93ab0e709e52c7d19c30011309a88d9d5723c9bdc134d20"
+        }
+      },
+      "external_id": "howtocook-93eb7c2440893496",
+      "ingredients": {
+        "cooking wine": {
+          "source_measure": {
+            "after": "料酒 30g",
+            "before": "料酒 — 30 g"
+          }
+        }
+      },
+      "name": "Giant freshwater prawns in mustard butter",
+      "quality": {
+        "content_hash": {
+          "after": "84e58c154c15c80af88f303e6f37d18a548e87ab46f08e33c6804a64979d0290",
+          "before": "3f4e7e0a5f13b060e93ab0e709e52c7d19c30011309a88d9d5723c9bdc134d20"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "84e58c154c15c80af88f303e6f37d18a548e87ab46f08e33c6804a64979d0290",
+          "before": "3f4e7e0a5f13b060e93ab0e709e52c7d19c30011309a88d9d5723c9bdc134d20"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/aquatic/%E8%8A%A5%E6%9C%AB%E9%BB%84%E6%B2%B9%E7%BD%97%E6%B0%8F%E8%99%BE/%E8%8A%A5%E6%9C%AB%E9%BB%84%E6%B2%B9%E7%BD%97%E6%B0%8F%E8%99%BE.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "ad3179886b15c90af9b16e52623ca5afa6db94e816dd66848a69ee5c5a517f15",
+          "before": "92b3ac7c117956a4a671e6928147be41f753be7e268db7ed00c451b9a084f3d9"
+        }
+      },
+      "external_id": "howtocook-eaaaaa89ddc317c1",
+      "ingredients": {
+        "chinese fermented broad bean chili paste": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        },
+        "seasoned rice crumbs for steaming": {
+          "source_measure": {
+            "after": "蒸肉米粉 100g",
+            "before": "蒸肉米粉 100g — 100 g"
+          }
+        }
+      },
+      "name": "Chinese rice-crumb steamed pork belly over potatoes",
+      "quality": {
+        "content_hash": {
+          "after": "ad3179886b15c90af9b16e52623ca5afa6db94e816dd66848a69ee5c5a517f15",
+          "before": "92b3ac7c117956a4a671e6928147be41f753be7e268db7ed00c451b9a084f3d9"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "ad3179886b15c90af9b16e52623ca5afa6db94e816dd66848a69ee5c5a517f15",
+          "before": "92b3ac7c117956a4a671e6928147be41f753be7e268db7ed00c451b9a084f3d9"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/meat_dish/%E7%B2%89%E8%92%B8%E8%82%89.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "c9368ac29c2de16c046d8115e09afa152e68092f8447b41cc1341f41818e6f2f",
+          "before": "8211c501e00a2afb8004b381021e97919f4a729bfde968a22318d4f264586062"
+        }
+      },
+      "external_id": "howtocook-ba3ce0d2e7674607",
+      "ingredients": {
+        "cooking oil": {
+          "source_measure": {
+            "after": "食用油 10 ml（不打算淋热油）",
+            "before": "不打算淋热油为 10 ml — 10 ml"
+          }
+        }
+      },
+      "name": "Cantonese steamed spareribs with fermented black beans",
+      "quality": {
+        "content_hash": {
+          "after": "c9368ac29c2de16c046d8115e09afa152e68092f8447b41cc1341f41818e6f2f",
+          "before": "8211c501e00a2afb8004b381021e97919f4a729bfde968a22318d4f264586062"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "c9368ac29c2de16c046d8115e09afa152e68092f8447b41cc1341f41818e6f2f",
+          "before": "8211c501e00a2afb8004b381021e97919f4a729bfde968a22318d4f264586062"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/meat_dish/%E8%B1%89%E6%B1%81%E6%8E%92%E9%AA%A8.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "b940d4157bd973120486ba51f41a04ecc2771869f899f2c634476f3a67c18d6c",
+          "before": "40008955434b6cb747ac8039a6c5080578085bfc8ac9f0474c5f9e6858b29959"
+        }
+      },
+      "external_id": "howtocook-41754f839cbffa65",
+      "ingredients": {
+        "chinese green chili pepper": {
+          "source_measure": {
+            "after": "螺丝椒 3 个/份",
+            "before": "螺丝椒 — 3 piece"
+          }
+        },
+        "soy sauce": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        }
+      },
+      "name": "Hunan-style lean pork with blistered green chilies",
+      "quality": {
+        "content_hash": {
+          "after": "b940d4157bd973120486ba51f41a04ecc2771869f899f2c634476f3a67c18d6c",
+          "before": "40008955434b6cb747ac8039a6c5080578085bfc8ac9f0474c5f9e6858b29959"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "b940d4157bd973120486ba51f41a04ecc2771869f899f2c634476f3a67c18d6c",
+          "before": "40008955434b6cb747ac8039a6c5080578085bfc8ac9f0474c5f9e6858b29959"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/meat_dish/%E8%BE%A3%E6%A4%92%E7%82%92%E8%82%89.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "c451eed994c3908abbfa0cbbd49129049ab321d87ef1f3839f6ad07f6f46c377",
+          "before": "e6004b4f545ac2682a1e18f45fd6fc83fd58b1d6e5556a1d85ba65d98c90500a"
+        }
+      },
+      "external_id": "blueberry-smoothie",
+      "ingredients": {
+        "rolled oats": {
+          "source_measure": {
+            "after": "Oats (optional)",
+            "before": "Oats"
+          }
+        }
+      },
+      "name": "Blueberry and Greek yogurt smoothie",
+      "quality": {
+        "content_hash": {
+          "after": "c451eed994c3908abbfa0cbbd49129049ab321d87ef1f3839f6ad07f6f46c377",
+          "before": "e6004b4f545ac2682a1e18f45fd6fc83fd58b1d6e5556a1d85ba65d98c90500a"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "c451eed994c3908abbfa0cbbd49129049ab321d87ef1f3839f6ad07f6f46c377",
+          "before": "e6004b4f545ac2682a1e18f45fd6fc83fd58b1d6e5556a1d85ba65d98c90500a"
+        }
+      },
+      "revision_url": "https://github.com/LukeSmithxyz/based.cooking/blob/9d4a31a040eedd61e4fb608cb0c114ff9a7c4dd2/content/blueberry-smoothie.md",
+      "source": "basedcooking"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "90a3b744e7bcbe23965d320714b1cc5d6fe7380808f693c40776c21510a5335c",
+          "before": "8bc375988fe1d68c299abe3db2b8baa975b44e5cf1a5e2c201d5123b975bc683"
+        }
+      },
+      "external_id": "baked-mostaccioli",
+      "ingredients": {
+        "dried mostaccioli rigati": {
+          "source_measure": {
+            "after": "1 box mostaccioli rigati",
+            "before": "mostaccioli rigati"
+          }
+        }
+      },
+      "name": "Baked mostaccioli with spicy tomato sauce",
+      "quality": {
+        "content_hash": {
+          "after": "90a3b744e7bcbe23965d320714b1cc5d6fe7380808f693c40776c21510a5335c",
+          "before": "8bc375988fe1d68c299abe3db2b8baa975b44e5cf1a5e2c201d5123b975bc683"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "90a3b744e7bcbe23965d320714b1cc5d6fe7380808f693c40776c21510a5335c",
+          "before": "8bc375988fe1d68c299abe3db2b8baa975b44e5cf1a5e2c201d5123b975bc683"
+        }
+      },
+      "revision_url": "https://github.com/LukeSmithxyz/based.cooking/blob/9d4a31a040eedd61e4fb608cb0c114ff9a7c4dd2/content/baked-mostaccioli.md",
+      "source": "basedcooking"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "a94b9ad9763de0615cf93907d395dc077b6b45b457f137efd06a8f1e3c38a0b3",
+          "before": "38f0dd01a4bba154744daa8435512674b1d8b575a86cdc81f6fb83024d05961b"
+        }
+      },
+      "external_id": "red-lentil-dahl",
+      "ingredients": {
+        "dried red chili pepper": {
+          "source_measure": {
+            "after": "Dried red chilies, to taste",
+            "before": "Dried Red Chili's"
+          }
+        }
+      },
+      "name": "Red lentil dal with tomato and lemon",
+      "quality": {
+        "content_hash": {
+          "after": "a94b9ad9763de0615cf93907d395dc077b6b45b457f137efd06a8f1e3c38a0b3",
+          "before": "38f0dd01a4bba154744daa8435512674b1d8b575a86cdc81f6fb83024d05961b"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "a94b9ad9763de0615cf93907d395dc077b6b45b457f137efd06a8f1e3c38a0b3",
+          "before": "38f0dd01a4bba154744daa8435512674b1d8b575a86cdc81f6fb83024d05961b"
+        }
+      },
+      "revision_url": "https://github.com/LukeSmithxyz/based.cooking/blob/9d4a31a040eedd61e4fb608cb0c114ff9a7c4dd2/content/red-lentil-dahl.md",
+      "source": "basedcooking"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "4a5f4d4ab5a07244ccd29a0bd8c81ee06d297191acd29de923c0006af4ccc971",
+          "before": "255b72a8004306910e138fee1c9b702dada6d603ee094351fee87c6563255022"
+        }
+      },
+      "external_id": "207337",
+      "ingredients": {
+        "canola oil": {
+          "source_measure": {
+            "after": "2½ quarts canola oil",
+            "before": "canola oil"
+          }
+        }
+      },
+      "name": "Crispy ground chicken sandwiches",
+      "quality": {
+        "content_hash": {
+          "after": "4a5f4d4ab5a07244ccd29a0bd8c81ee06d297191acd29de923c0006af4ccc971",
+          "before": "255b72a8004306910e138fee1c9b702dada6d603ee094351fee87c6563255022"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "4a5f4d4ab5a07244ccd29a0bd8c81ee06d297191acd29de923c0006af4ccc971",
+          "before": "255b72a8004306910e138fee1c9b702dada6d603ee094351fee87c6563255022"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518208",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "3010be16349fa1c9709521c67c9488a16cfacb2cd5b656c3f4e6c08ec8426919",
+          "before": "09361b3b8f1e688c76d7f93a3f8c901290699ca6fd4a6ef9dc5c852871a98b1f"
+        }
+      },
+      "external_id": "108458",
+      "ingredients": {
+        "tomato": {
+          "source_measure": {
+            "after": "4 cups diced fresh tomatoes",
+            "before": "diced tomatoes"
+          }
+        }
+      },
+      "name": "Creamy cayenne tomato soup",
+      "quality": {
+        "content_hash": {
+          "after": "3010be16349fa1c9709521c67c9488a16cfacb2cd5b656c3f4e6c08ec8426919",
+          "before": "09361b3b8f1e688c76d7f93a3f8c901290699ca6fd4a6ef9dc5c852871a98b1f"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "3010be16349fa1c9709521c67c9488a16cfacb2cd5b656c3f4e6c08ec8426919",
+          "before": "09361b3b8f1e688c76d7f93a3f8c901290699ca6fd4a6ef9dc5c852871a98b1f"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4525247",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "2589bc1b47e96dc8bdd8a003b856f9411a5cbfc2f2cfbef8eb1045278d717b1b",
+          "before": "50f114cd7ec782017bf0479c808fa97dc9cf3a55aeda9e1ce6f11c438b235033"
+        }
+      },
+      "external_id": "77626",
+      "ingredients": {
+        "cooked rice": {
+          "source_measure": {
+            "after": "Cooked rice, to serve",
+            "before": "rice"
+          }
+        }
+      },
+      "name": "Khatti dal with tamarind and pigeon peas over rice",
+      "quality": {
+        "content_hash": {
+          "after": "2589bc1b47e96dc8bdd8a003b856f9411a5cbfc2f2cfbef8eb1045278d717b1b",
+          "before": "50f114cd7ec782017bf0479c808fa97dc9cf3a55aeda9e1ce6f11c438b235033"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "2589bc1b47e96dc8bdd8a003b856f9411a5cbfc2f2cfbef8eb1045278d717b1b",
+          "before": "50f114cd7ec782017bf0479c808fa97dc9cf3a55aeda9e1ce6f11c438b235033"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4615154",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "6c96567f17c165b7af3ad18f5dfeae56f3c439e687bf6c59e10a457908f95d9d",
+          "before": "802582dbf5661490c055fa5de4d2aeb3864777a4fb34a3ec68abff821f47a7f1"
+        }
+      },
+      "external_id": "18238",
+      "ingredients": {
+        "lemon juice": {
+          "source_measure": {
+            "after": "1 tbsp lemon juice",
+            "before": "lemon juice"
+          }
+        },
+        "pickled cucumber": {
+          "source_measure": {
+            "after": "½ kg pickled cucumbers",
+            "before": "pickles — 500 g"
+          }
+        }
+      },
+      "name": "Bulgarian Snezhanka yogurt and pickle salad",
+      "quality": {
+        "content_hash": {
+          "after": "6c96567f17c165b7af3ad18f5dfeae56f3c439e687bf6c59e10a457908f95d9d",
+          "before": "802582dbf5661490c055fa5de4d2aeb3864777a4fb34a3ec68abff821f47a7f1"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "6c96567f17c165b7af3ad18f5dfeae56f3c439e687bf6c59e10a457908f95d9d",
+          "before": "802582dbf5661490c055fa5de4d2aeb3864777a4fb34a3ec68abff821f47a7f1"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518170",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "4f0cfb2047a765a4e47dae5b3463154b933844a0f0d852baa31f80a059e04f90",
+          "before": "40d64de1bb547a45d02e81e017688c5c4defd0b4859c46390489a9d88bc97ef9"
+        },
+        "instructions": {
+          "after": "Mix the yogurt, cucumber, dill, salt, vinegar, oil and optional walnuts, using enough water so the soup is about the consistency of milk\nServe cold in a soup dish, adding a couple ice cubes if it's not cold.",
+          "before": "Mix all the ingredients, using enough water so the soup is about the consistency of milk\nServe cold in a soup dish, adding a couple ice cubes if it's not cold."
+        }
+      },
+      "external_id": "18236",
+      "ingredients": {},
+      "name": "Cold Bulgarian tarator with cucumber and dill",
+      "quality": {
+        "content_hash": {
+          "after": "4f0cfb2047a765a4e47dae5b3463154b933844a0f0d852baa31f80a059e04f90",
+          "before": "40d64de1bb547a45d02e81e017688c5c4defd0b4859c46390489a9d88bc97ef9"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "4f0cfb2047a765a4e47dae5b3463154b933844a0f0d852baa31f80a059e04f90",
+          "before": "40d64de1bb547a45d02e81e017688c5c4defd0b4859c46390489a9d88bc97ef9"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4510891",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "03548f109ce4d07b0ecf572e5044d0786812edcb00c725a42e53f30a6ee2f345",
+          "before": "154ae3fe820cf63cf6967e8979495db3c383e07ecff7971cf1cae9d61ab3bcc6"
+        }
+      },
+      "external_id": "18234",
+      "ingredients": {
+        "bell pepper": {
+          "source_measure": {
+            "after": "2 fresh green bell peppers",
+            "before": "green bell peppers — 2 piece"
+          }
+        },
+        "feta cheese": {
+          "source_measure": {
+            "after": "½ pound (225 g) feta (optional)",
+            "before": "feta — 225 g"
+          }
+        },
+        "red onion": {
+          "source_measure": {
+            "after": "2 spoonfuls chopped red onion",
+            "before": "red onion"
+          }
+        }
+      },
+      "name": "Shopska salad with feta and green bell pepper",
+      "quality": {
+        "content_hash": {
+          "after": "03548f109ce4d07b0ecf572e5044d0786812edcb00c725a42e53f30a6ee2f345",
+          "before": "154ae3fe820cf63cf6967e8979495db3c383e07ecff7971cf1cae9d61ab3bcc6"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "03548f109ce4d07b0ecf572e5044d0786812edcb00c725a42e53f30a6ee2f345",
+          "before": "154ae3fe820cf63cf6967e8979495db3c383e07ecff7971cf1cae9d61ab3bcc6"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518166",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "916974cf2c48c4950870a843b514a654a4cf6e7c11410cfc2f13e3f7c320c58f",
+          "before": "77ac103d7adaeb55658e08579091a72cd9d09a17049ae88b1f7dc566a309f9f6"
+        }
+      },
+      "external_id": "446699",
+      "ingredients": {
+        "white wine vinegar": {
+          "source_measure": {
+            "after": "1 tbsp white wine vinegar",
+            "before": "white wine vinegar"
+          }
+        }
+      },
+      "name": "Tofu saltado over pan-fried potatoes",
+      "quality": {
+        "content_hash": {
+          "after": "916974cf2c48c4950870a843b514a654a4cf6e7c11410cfc2f13e3f7c320c58f",
+          "before": "77ac103d7adaeb55658e08579091a72cd9d09a17049ae88b1f7dc566a309f9f6"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "916974cf2c48c4950870a843b514a654a4cf6e7c11410cfc2f13e3f7c320c58f",
+          "before": "77ac103d7adaeb55658e08579091a72cd9d09a17049ae88b1f7dc566a309f9f6"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4531780",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "ee45fb9aee40620a1e15cb077f15ef9d8139ac202c957b78242108e7db232b57",
+          "before": "7de0ad4deabba19cf5c7bc50c878f743cc7c81081d5bf9be33257165307e0fc1"
+        }
+      },
+      "external_id": "109334",
+      "ingredients": {
+        "canned chipotle pepper": {
+          "source_measure": {
+            "after": "1 tablespoon finely chopped canned chipotle chile",
+            "before": "finely-chopped canned chipotle chile"
+          }
+        },
+        "creme fraiche": {
+          "source_measure": {
+            "after": "Crème fraîche, for garnish",
+            "before": "Crème fraîche"
+          }
+        },
+        "jalapeno pepper": {
+          "source_measure": {
+            "after": "1 jalapeño chile, very finely diced",
+            "before": "jalapeño — 1 piece"
+          }
+        },
+        "tomato": {
+          "source_measure": {
+            "after": "1 cup peeled, seeded and chopped fresh tomato, plus 1 large tomato, finely diced",
+            "before": "tomato"
+          }
+        }
+      },
+      "name": "Black bean soup with fresh tomatillo salsa",
+      "quality": {
+        "content_hash": {
+          "after": "ee45fb9aee40620a1e15cb077f15ef9d8139ac202c957b78242108e7db232b57",
+          "before": "7de0ad4deabba19cf5c7bc50c878f743cc7c81081d5bf9be33257165307e0fc1"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "ee45fb9aee40620a1e15cb077f15ef9d8139ac202c957b78242108e7db232b57",
+          "before": "7de0ad4deabba19cf5c7bc50c878f743cc7c81081d5bf9be33257165307e0fc1"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518352",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "7e68688c0222d14d256552da7f51877060c686bf03a0036a228abb20a4895cb7",
+          "before": "1c11cd581a7536c7df2f406ba2b938d6680bdd5a1f503c6a4da8b3b06ac18209"
+        },
+        "instructions": {
+          "after": "Soak the beans in cold water for 3–4 hours. Drain and cover with fresh water.\nBoil beans in an earthenware pot together with the oil, finely chopped carrots, onion, and celery. Cook until beans are tender.\nAdd the sliced bell peppers and chiles, grated tomatoes, and mint.\nSeason with salt and boil for another 15–20 minutes.\nServe sprinkled with finely-chopped parsley.",
+          "before": "Soak the beans in cold water for 3–4 hours. Drain and cover with fresh water.\nBoil beans in an earthenware pot together with the oil, finely chopped carrots, onion, and celery. Cook until beans are tender.\nAdd sliced peppers, grated tomatoes, and mint.\nSeason with salt and boil for another 15–20 minutes.\nServe sprinkled with finely-chopped parsley."
+        }
+      },
+      "external_id": "18247",
+      "ingredients": {
+        "mint": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          },
+          "original": {
+            "after": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]\nAdd sliced peppers, grated tomatoes, and mint.",
+            "before": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]"
+          },
+          "source_locator": {
+            "after": "i8,s3",
+            "before": "i8"
+          },
+          "source_measure": {
+            "after": "Mint, amount unspecified",
+            "before": "Optional: parsley, mint, sunflower oil, salt"
+          }
+        },
+        "parsley": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          },
+          "original": {
+            "after": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]\nServe sprinkled with finely-chopped parsley.",
+            "before": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]"
+          },
+          "source_locator": {
+            "after": "i8,s5",
+            "before": "i8"
+          },
+          "source_measure": {
+            "after": "Parsley, amount unspecified",
+            "before": "Optional: parsley, mint, sunflower oil, salt"
+          }
+        },
+        "salt": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          },
+          "original": {
+            "after": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]\nSeason with salt and boil for another 15–20 minutes.",
+            "before": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]"
+          },
+          "source_locator": {
+            "after": "i8,s4",
+            "before": "i8"
+          },
+          "source_measure": {
+            "after": "Salt, amount unspecified",
+            "before": "Optional: parsley, mint, sunflower oil, salt"
+          }
+        },
+        "sunflower oil": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          },
+          "original": {
+            "after": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]\nBoil beans in an earthenware pot together with the oil, finely chopped carrots, onion, and celery. Cook until beans are tender.",
+            "before": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]"
+          },
+          "source_locator": {
+            "after": "i8,s2",
+            "before": "i8"
+          },
+          "source_measure": {
+            "after": "Sunflower oil, amount unspecified",
+            "before": "Optional: parsley, mint, sunflower oil, salt"
+          }
+        }
+      },
+      "name": "Bulgarian white bean soup with mint and peppers",
+      "quality": {
+        "content_hash": {
+          "after": "7e68688c0222d14d256552da7f51877060c686bf03a0036a228abb20a4895cb7",
+          "before": "1c11cd581a7536c7df2f406ba2b938d6680bdd5a1f503c6a4da8b3b06ac18209"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "7e68688c0222d14d256552da7f51877060c686bf03a0036a228abb20a4895cb7",
+          "before": "1c11cd581a7536c7df2f406ba2b938d6680bdd5a1f503c6a4da8b3b06ac18209"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4531772",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "ac48f7e7819f8ebbd1277e91fa2884c9c16c55d2468fdacd1a190876214fa2ea",
+          "before": "1aa75884303f1b6b6a825e10cde44e6a7aa042e02822f6e85f48632238e88a9a"
+        }
+      },
+      "external_id": "howtocook-636808171f3d3a8b",
+      "ingredients": {
+        "dried fenugreek leaf": {
+          "is_optional": {
+            "after": false,
+            "before": true
+          }
+        }
+      },
+      "name": "Indian butter chicken with cashew-tomato sauce",
+      "quality": {
+        "content_hash": {
+          "after": "ac48f7e7819f8ebbd1277e91fa2884c9c16c55d2468fdacd1a190876214fa2ea",
+          "before": "1aa75884303f1b6b6a825e10cde44e6a7aa042e02822f6e85f48632238e88a9a"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "ac48f7e7819f8ebbd1277e91fa2884c9c16c55d2468fdacd1a190876214fa2ea",
+          "before": "1aa75884303f1b6b6a825e10cde44e6a7aa042e02822f6e85f48632238e88a9a"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/meat_dish/%E9%BB%84%E6%B2%B9%E9%B8%A1.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "57217f5b69676e676d6cec1c03b23d8655853d8ed17f47fc74deb742b2c467a3",
+          "before": "bc34bd5d430b5789147f2ddf77d395c28ad984aa36b17a4b3e55d07000c5e163"
+        }
+      },
+      "external_id": "howtocook-832e8ac5e9aae360",
+      "ingredients": {
+        "water": {
+          "source_measure": {
+            "after": "清水，以能淹住鸡肉为准",
+            "before": "清水"
+          }
+        }
+      },
+      "name": "Shandong-style braised chicken with shiitake and green pepper",
+      "quality": {
+        "content_hash": {
+          "after": "57217f5b69676e676d6cec1c03b23d8655853d8ed17f47fc74deb742b2c467a3",
+          "before": "bc34bd5d430b5789147f2ddf77d395c28ad984aa36b17a4b3e55d07000c5e163"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "57217f5b69676e676d6cec1c03b23d8655853d8ed17f47fc74deb742b2c467a3",
+          "before": "bc34bd5d430b5789147f2ddf77d395c28ad984aa36b17a4b3e55d07000c5e163"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/meat_dish/%E9%BB%84%E7%84%96%E9%B8%A1.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "140efa4b647c1acac09da94cd4bb1af2da040e571560790a912c69a88d6d4c22",
+          "before": "e3b2d8d349de442daf0521759ada4ca23079ff1dd305cd13e985ce3dc0fc5bfe"
+        }
+      },
+      "external_id": "howtocook-e511d3a4430aac99",
+      "ingredients": {
+        "yellow catfish": {
+          "source_measure": {
+            "after": "昂刺鱼 一条",
+            "before": "昂刺鱼 — 1 piece"
+          }
+        }
+      },
+      "name": "Chinese yellow catfish and tofu soup",
+      "quality": {
+        "content_hash": {
+          "after": "140efa4b647c1acac09da94cd4bb1af2da040e571560790a912c69a88d6d4c22",
+          "before": "e3b2d8d349de442daf0521759ada4ca23079ff1dd305cd13e985ce3dc0fc5bfe"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "140efa4b647c1acac09da94cd4bb1af2da040e571560790a912c69a88d6d4c22",
+          "before": "e3b2d8d349de442daf0521759ada4ca23079ff1dd305cd13e985ce3dc0fc5bfe"
+        }
+      },
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/soup/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4.md",
+      "source": "howtocook"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "43c289a2c8a96e8ec4a627dfcdcfbfd4cb78896032c0d6705ee29bf225bd1111",
+          "before": "6b1579a798e7b2b10e6e5d6cd616560c3761de7a20cfc498e370c47a5484c6d6"
+        }
+      },
+      "external_id": "17921",
+      "ingredients": {
+        "palm sugar": {
+          "source_measure": {
+            "after": "¼ cup and 1 tablespoon (75 ml) palm sugar",
+            "before": "palm sugar — 75 ml"
+          }
+        },
+        "rice vinegar": {
+          "source_measure": {
+            "after": "3+ tablespoons (50 ml) rice vinegar",
+            "before": "rice vinegar — 50 ml"
+          }
+        },
+        "tofu": {
+          "source_measure": {
+            "after": "½ pound (225 g) tofu",
+            "before": "tofu — 225 g"
+          }
+        }
+      },
+      "name": "Tofu pad thai with tamarind and peanuts",
+      "quality": {
+        "content_hash": {
+          "after": "43c289a2c8a96e8ec4a627dfcdcfbfd4cb78896032c0d6705ee29bf225bd1111",
+          "before": "6b1579a798e7b2b10e6e5d6cd616560c3761de7a20cfc498e370c47a5484c6d6"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "43c289a2c8a96e8ec4a627dfcdcfbfd4cb78896032c0d6705ee29bf225bd1111",
+          "before": "6b1579a798e7b2b10e6e5d6cd616560c3761de7a20cfc498e370c47a5484c6d6"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4581549",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "ebaf856c29253b9debbc365208db15c83f88e7aec79fa873bb05c31daa47bf0e",
+          "before": "6790c8b76443bd209d4985ad32d74a95004692692b8ea7996334281d5ae926f5"
+        }
+      },
+      "external_id": "461728",
+      "ingredients": {
+        "tomato": {
+          "source_measure": {
+            "after": "4 large tomatoes",
+            "before": "4 large — 4 piece"
+          }
+        }
+      },
+      "name": "Karnataka tomato rasam with pigeon peas and coconut",
+      "quality": {
+        "content_hash": {
+          "after": "ebaf856c29253b9debbc365208db15c83f88e7aec79fa873bb05c31daa47bf0e",
+          "before": "6790c8b76443bd209d4985ad32d74a95004692692b8ea7996334281d5ae926f5"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "ebaf856c29253b9debbc365208db15c83f88e7aec79fa873bb05c31daa47bf0e",
+          "before": "6790c8b76443bd209d4985ad32d74a95004692692b8ea7996334281d5ae926f5"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4615175",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "992753c5dd2bbe9247b855369282038f35b1d148aa9e742a98cd25bb14745c80",
+          "before": "91e0472f53b2d1269c6dbcda9e9364313843fb20176632bc33f30fbf6ea67b3c"
+        }
+      },
+      "external_id": "257299",
+      "ingredients": {
+        "coconut cream": {
+          "source_measure": {
+            "after": "2 tbsp coconut cream",
+            "before": "coconut cream"
+          }
+        },
+        "ghee": {
+          "source_measure": {
+            "after": "1–2 tbsp ghee",
+            "before": "ghee"
+          }
+        }
+      },
+      "name": "Murghi korma with saffron cream and fried onions",
+      "quality": {
+        "content_hash": {
+          "after": "992753c5dd2bbe9247b855369282038f35b1d148aa9e742a98cd25bb14745c80",
+          "before": "91e0472f53b2d1269c6dbcda9e9364313843fb20176632bc33f30fbf6ea67b3c"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "992753c5dd2bbe9247b855369282038f35b1d148aa9e742a98cd25bb14745c80",
+          "before": "91e0472f53b2d1269c6dbcda9e9364313843fb20176632bc33f30fbf6ea67b3c"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4630284",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "253075185258e4979a04df15bfbc2b82434b359b7975cf2efe1233d5b7336cd7",
+          "before": "ba37100b4a783e948fdf4886dca91c0ae8a2a94ed34a89fd64fec6253b8fdc56"
+        },
+        "instructions": {
+          "after": "Brush salmon with olive oil and sprinkle liberally with salt and freshly ground black pepper. Set aside.\nHeat a large chimney starter's worth of charcoal briquets. Once hot, disperse evenly around the bottom of the grill and reapply the grate.\nQuickly grease the grate with a flame-resistant towel tied with twine and soaked in oil. Add salmon fillets, skin side down, and cook, covered, turning often, until fish is pink throughout and flakes easily when tested with a fork.\nRemove and keep warm.\nFold together lemon and butter. Melt over medium heat in a large saucepan.\nDrizzle butter over salmon fillets and serve warm.",
+          "before": "Brush salmon with olive oil and sprinkle liberally with salt and freshly ground black pepper. Set aside.\nHeat a large chimney starter's worth of charcoal briquets. Once hot, disperse evenly around the bottom of the grill and reapply the grate.\nQuickly grease the grate with the towel. Add salmon fillets, skin side down, and cook, covered, turning often, until fish is pink throughout and flakes easily when tested with a fork.\nRemove and keep warm.\nFold together lemon and butter. Melt over medium heat in a large saucepan.\nDrizzle butter over salmon fillets and serve warm."
+        }
+      },
+      "external_id": "203805",
+      "ingredients": {},
+      "name": "Grilled coho salmon with lemon butter sauce",
+      "quality": {
+        "content_hash": {
+          "after": "253075185258e4979a04df15bfbc2b82434b359b7975cf2efe1233d5b7336cd7",
+          "before": "ba37100b4a783e948fdf4886dca91c0ae8a2a94ed34a89fd64fec6253b8fdc56"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "253075185258e4979a04df15bfbc2b82434b359b7975cf2efe1233d5b7336cd7",
+          "before": "ba37100b4a783e948fdf4886dca91c0ae8a2a94ed34a89fd64fec6253b8fdc56"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4510126",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "e3d561cb62881c483230d5335ca1d86615d495d7d0296a45ee276cb497d4ea23",
+          "before": "58629a2e348e5491ed104a1ac49ba04ee7d35dc5d0a9ea053783cd7f372567f0"
+        }
+      },
+      "external_id": "464693",
+      "ingredients": {
+        "annatto": {
+          "source_measure": {
+            "after": "Annatto",
+            "before": "annatto"
+          }
+        }
+      },
+      "name": "Filipino kwek-kwek with annatto and spicy vinegar",
+      "quality": {
+        "content_hash": {
+          "after": "e3d561cb62881c483230d5335ca1d86615d495d7d0296a45ee276cb497d4ea23",
+          "before": "58629a2e348e5491ed104a1ac49ba04ee7d35dc5d0a9ea053783cd7f372567f0"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "e3d561cb62881c483230d5335ca1d86615d495d7d0296a45ee276cb497d4ea23",
+          "before": "58629a2e348e5491ed104a1ac49ba04ee7d35dc5d0a9ea053783cd7f372567f0"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4508216",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "e779b10b90beb2a3ab2fc9657e55307da5ec72a2aa546a716a0a5696a9a5bef8",
+          "before": "09f083ecf72c1f35e76643d3d2be6d805e7c2e9acf9e5daa7c8474207c0098a7"
+        }
+      },
+      "external_id": "5710",
+      "ingredients": {
+        "canned kidney bean": {
+          "source_measure": {
+            "after": "1 cup canned kidney beans, drained and rinsed",
+            "before": "canned beans"
+          }
+        }
+      },
+      "name": "Coconut brown rice with kidney beans",
+      "quality": {
+        "content_hash": {
+          "after": "e779b10b90beb2a3ab2fc9657e55307da5ec72a2aa546a716a0a5696a9a5bef8",
+          "before": "09f083ecf72c1f35e76643d3d2be6d805e7c2e9acf9e5daa7c8474207c0098a7"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "e779b10b90beb2a3ab2fc9657e55307da5ec72a2aa546a716a0a5696a9a5bef8",
+          "before": "09f083ecf72c1f35e76643d3d2be6d805e7c2e9acf9e5daa7c8474207c0098a7"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4533870",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "15bb10827d116f8018927cfdd188c7867b52a79adb35609a3259d8cb6e5d0062",
+          "before": "a037822499f6fa0185966a797860d583aedb9bae84d44714b922e1b9ccdb105d"
+        }
+      },
+      "external_id": "113022",
+      "ingredients": {
+        "catfish": {
+          "source_measure": {
+            "after": "1 whole catfish",
+            "before": "catfish — 1 piece"
+          }
+        }
+      },
+      "name": "Vietnamese canh chua catfish soup with pineapple and sour bamboo",
+      "quality": {
+        "content_hash": {
+          "after": "15bb10827d116f8018927cfdd188c7867b52a79adb35609a3259d8cb6e5d0062",
+          "before": "a037822499f6fa0185966a797860d583aedb9bae84d44714b922e1b9ccdb105d"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "15bb10827d116f8018927cfdd188c7867b52a79adb35609a3259d8cb6e5d0062",
+          "before": "a037822499f6fa0185966a797860d583aedb9bae84d44714b922e1b9ccdb105d"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4682244",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "c705c2a4eddadbcf38288298b307d4866dc943d59c3a4f4088a7a9aacaf08dee",
+          "before": "672a6c59f2ee7f3c26f0e7efc16d43abcd05c92ff5c33233223b7d903abf8678"
+        }
+      },
+      "external_id": "23143",
+      "ingredients": {
+        "chicken stock": {
+          "source_measure": {
+            "after": "6 cups chicken stock or broth",
+            "before": "chicken stock or broth"
+          }
+        },
+        "cooked chicken": {
+          "source_measure": {
+            "after": "⅓ cup cooked shredded chicken",
+            "before": "cooked shredded chicken"
+          }
+        }
+      },
+      "name": "Chinese hot and sour soup with chicken and tofu",
+      "quality": {
+        "content_hash": {
+          "after": "c705c2a4eddadbcf38288298b307d4866dc943d59c3a4f4088a7a9aacaf08dee",
+          "before": "672a6c59f2ee7f3c26f0e7efc16d43abcd05c92ff5c33233223b7d903abf8678"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "c705c2a4eddadbcf38288298b307d4866dc943d59c3a4f4088a7a9aacaf08dee",
+          "before": "672a6c59f2ee7f3c26f0e7efc16d43abcd05c92ff5c33233223b7d903abf8678"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518420",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "cb4fa08adf8a6c996c4f389aa673e7f4e628ec8f9a7ea9d7ad3540dcc592125e",
+          "before": "da06bc49ae82308d4ae163f18e95c2618dc1d54fad33c657e2cf4d0b6bf7dd50"
+        }
+      },
+      "external_id": "85651",
+      "ingredients": {
+        "white wine": {
+          "source_measure": {
+            "after": "¼ cup (60 ml) white wine",
+            "before": "white wine — 60 ml"
+          }
+        }
+      },
+      "name": "Slow-cooked chicken cacciatore with tomato and mushrooms",
+      "quality": {
+        "content_hash": {
+          "after": "cb4fa08adf8a6c996c4f389aa673e7f4e628ec8f9a7ea9d7ad3540dcc592125e",
+          "before": "da06bc49ae82308d4ae163f18e95c2618dc1d54fad33c657e2cf4d0b6bf7dd50"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "cb4fa08adf8a6c996c4f389aa673e7f4e628ec8f9a7ea9d7ad3540dcc592125e",
+          "before": "da06bc49ae82308d4ae163f18e95c2618dc1d54fad33c657e2cf4d0b6bf7dd50"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4540895",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "b4b106680f9d6d7d46f5e01113b10982e9caa647d3911941faf40b9fd7c98ee4",
+          "before": "ee78cc84071e0eebe343eadd16f983629b292324600b8c7a9ca23982beec1b91"
+        },
+        "instructions": {
+          "after": "Grind all the ingredients for the curry paste together with a mortar and pestle.\nFry the curry paste with oil for a couple of minutes in a big pot. Add leeks and bell pepper. Shortly after, add the coconut milk, cover, and let simmer 20–30 minutes.\nMeanwhile, crush garlic into a bowl with some soy sauce and mix in the chicken meat cubes. Let marinate.\nFry the marinated meat with oil.\nAdd the cooked meat to the curry pot, then season with basil, salt and, if using, fish sauce to taste.",
+          "before": "Grind all the ingredients for the curry paste together with a mortar and pestle.\nFry the curry paste with oil for a couple of minutes in a big pot. Add leeks and bell pepper. Shortly after, add the coconut milk, cover, and let simmer 20–30 minutes.\nMeanwhile, crush garlic into a bowl with some soy sauce and mix in the chicken meat cubes. Let marinate.\nFry the marinated meat with oil.\nAdd the cooked meat to the curry pot, then season with basil, salt, and fish sauce to taste."
+        }
+      },
+      "external_id": "158109",
+      "ingredients": {},
+      "name": "Green chicken curry with lemongrass, leeks and coconut milk",
+      "quality": {
+        "content_hash": {
+          "after": "b4b106680f9d6d7d46f5e01113b10982e9caa647d3911941faf40b9fd7c98ee4",
+          "before": "ee78cc84071e0eebe343eadd16f983629b292324600b8c7a9ca23982beec1b91"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "b4b106680f9d6d7d46f5e01113b10982e9caa647d3911941faf40b9fd7c98ee4",
+          "before": "ee78cc84071e0eebe343eadd16f983629b292324600b8c7a9ca23982beec1b91"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4517539",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "85bfc6c00f4d78459455bf93b2e3b90a4ebff115befde8240c75222f37def527",
+          "before": "c308114be192c1803f4f9763bc853ee11802103eda5736640f8e3fc08452d162"
+        }
+      },
+      "external_id": "207546",
+      "ingredients": {
+        "ground beef": {
+          "source_measure": {
+            "after": "Ground beef — source gives 500 g (½ lb), conflicting equivalents",
+            "before": "beef"
+          }
+        }
+      },
+      "name": "Bell peppers stuffed with beef and rice in tomato sauce",
+      "quality": {
+        "content_hash": {
+          "after": "85bfc6c00f4d78459455bf93b2e3b90a4ebff115befde8240c75222f37def527",
+          "before": "c308114be192c1803f4f9763bc853ee11802103eda5736640f8e3fc08452d162"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "85bfc6c00f4d78459455bf93b2e3b90a4ebff115befde8240c75222f37def527",
+          "before": "c308114be192c1803f4f9763bc853ee11802103eda5736640f8e3fc08452d162"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518716",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "a0bde6fa8a51000713a8763a7e51ddec3e8291a29652441f3d35de13ed820f11",
+          "before": "d93b4bf9e3a174c01419bf48d614a2ba76360cc896be521236a614cb8159e3de"
+        }
+      },
+      "external_id": "128587",
+      "ingredients": {
+        "coriander leaf": {
+          "source_measure": {
+            "after": "1 tablespoon chopped fresh cilantro",
+            "before": "chopped fresh cilantro"
+          }
+        },
+        "corn tortilla chips": {
+          "source_measure": {
+            "after": "Crunchy tortilla chips",
+            "before": "tortilla chips"
+          }
+        },
+        "jalapeno pepper": {
+          "source_measure": {
+            "after": "1 jalapeño, seeded and diced (optional)",
+            "before": "jalapeno — 1 piece"
+          }
+        },
+        "monterey jack cheese": {
+          "source_measure": {
+            "after": "Grated Monterey Jack",
+            "before": "Monterey Jack"
+          }
+        }
+      },
+      "name": "Chicken tortilla soup with Monterey Jack and olives",
+      "quality": {
+        "content_hash": {
+          "after": "a0bde6fa8a51000713a8763a7e51ddec3e8291a29652441f3d35de13ed820f11",
+          "before": "d93b4bf9e3a174c01419bf48d614a2ba76360cc896be521236a614cb8159e3de"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "a0bde6fa8a51000713a8763a7e51ddec3e8291a29652441f3d35de13ed820f11",
+          "before": "d93b4bf9e3a174c01419bf48d614a2ba76360cc896be521236a614cb8159e3de"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4600878",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "4042c9bc45910dc1a1391d9d11dec59c08e8f9a09110013d80f7bfc679ec915b",
+          "before": "b0619d1f59fb0c933d74df38d5d447db197b6e5be71d6e4d7391571bdae3d562"
+        }
+      },
+      "external_id": "298548",
+      "ingredients": {
+        "chicken stock": {
+          "source_measure": {
+            "after": "5¼ cups chicken stock",
+            "before": "chicken stock"
+          }
+        },
+        "olive": {
+          "source_measure": {
+            "after": "½ cup olives (pitted)",
+            "before": "olives (pitted)"
+          }
+        }
+      },
+      "name": "Dominican locrio chicken and rice with olives",
+      "quality": {
+        "content_hash": {
+          "after": "4042c9bc45910dc1a1391d9d11dec59c08e8f9a09110013d80f7bfc679ec915b",
+          "before": "b0619d1f59fb0c933d74df38d5d447db197b6e5be71d6e4d7391571bdae3d562"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "4042c9bc45910dc1a1391d9d11dec59c08e8f9a09110013d80f7bfc679ec915b",
+          "before": "b0619d1f59fb0c933d74df38d5d447db197b6e5be71d6e4d7391571bdae3d562"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4587144",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "e9317c787d23b2b3f610726cf74f1ec5602ad636bb55a7eb019e4cac7a6d9407",
+          "before": "72d0e210c10c6fb96cf218726df8e99928b9b7d19734cd2a9c2e0dae44ff5a17"
+        }
+      },
+      "external_id": "113272",
+      "ingredients": {
+        "chicken stock": {
+          "source_measure": {
+            "after": "5 cups homemade chicken stock, plus more if needed",
+            "before": "homemade chicken stock"
+          }
+        },
+        "dried pinto bean": {
+          "source_measure": {
+            "after": "3 cups dried pinto beans",
+            "before": "pinto beans"
+          }
+        },
+        "spelt berry": {
+          "source_measure": {
+            "after": "1 cup spelt berries",
+            "before": "spelt"
+          }
+        },
+        "tomato": {
+          "source_measure": {
+            "after": "1 cup peeled, seeded and diced fresh tomatoes",
+            "before": "diced tomatoes"
+          }
+        }
+      },
+      "name": "Tuscan bean, spelt and sausage soup",
+      "quality": {
+        "content_hash": {
+          "after": "e9317c787d23b2b3f610726cf74f1ec5602ad636bb55a7eb019e4cac7a6d9407",
+          "before": "72d0e210c10c6fb96cf218726df8e99928b9b7d19734cd2a9c2e0dae44ff5a17"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "e9317c787d23b2b3f610726cf74f1ec5602ad636bb55a7eb019e4cac7a6d9407",
+          "before": "72d0e210c10c6fb96cf218726df8e99928b9b7d19734cd2a9c2e0dae44ff5a17"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4515570",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "f6d2a0d1c0f629db7a32e9b3845c76eebcfd1432adc4f1cb79bb438efee29011",
+          "before": "fcfabdb404eb80f166c24ded490311124248d54cf72d2b5a31ed03c192926a2c"
+        }
+      },
+      "external_id": "127703",
+      "ingredients": {
+        "basil": {
+          "source_measure": {
+            "after": "¼ cup packed fresh basil leaves",
+            "before": "fresh basil leaves"
+          }
+        },
+        "canned cannellini bean": {
+          "source_measure": {
+            "after": "2 cans (2 lbs) cannellini beans, drained",
+            "before": "cannellini"
+          }
+        }
+      },
+      "name": "White bean and basil soup with garlic croutons",
+      "quality": {
+        "content_hash": {
+          "after": "f6d2a0d1c0f629db7a32e9b3845c76eebcfd1432adc4f1cb79bb438efee29011",
+          "before": "fcfabdb404eb80f166c24ded490311124248d54cf72d2b5a31ed03c192926a2c"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "f6d2a0d1c0f629db7a32e9b3845c76eebcfd1432adc4f1cb79bb438efee29011",
+          "before": "fcfabdb404eb80f166c24ded490311124248d54cf72d2b5a31ed03c192926a2c"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4534251",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "8aa283a17fcf71b1ae34a4f9e57a9feb296f05c496c5bc5118fb3124217b2394",
+          "before": "978b9da96bd89fdbc2a5a16dd8fd5f6a9bc30fdc56d114d19c65cafe0bcfa631"
+        }
+      },
+      "external_id": "cochinita-pibil",
+      "ingredients": {
+        "sour orange juice": {
+          "source_measure": {
+            "after": "1 cup sour orange juice for the marinade and 1 cup for the salsa",
+            "before": "sour orange juice"
+          }
+        }
+      },
+      "name": "Yucatecan cochinita pibil with radish-habanero salsa",
+      "quality": {
+        "content_hash": {
+          "after": "8aa283a17fcf71b1ae34a4f9e57a9feb296f05c496c5bc5118fb3124217b2394",
+          "before": "978b9da96bd89fdbc2a5a16dd8fd5f6a9bc30fdc56d114d19c65cafe0bcfa631"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "8aa283a17fcf71b1ae34a4f9e57a9feb296f05c496c5bc5118fb3124217b2394",
+          "before": "978b9da96bd89fdbc2a5a16dd8fd5f6a9bc30fdc56d114d19c65cafe0bcfa631"
+        }
+      },
+      "revision_url": "https://github.com/LukeSmithxyz/based.cooking/blob/9d4a31a040eedd61e4fb608cb0c114ff9a7c4dd2/content/cochinita-pibil.md",
+      "source": "basedcooking"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "c3693475e900e9753badf973c90caa124188c9325504ab4daaa5d5246d38dcdc",
+          "before": "07b0d8ea81f3cd1c97853ca5bb67e43c8b856a781a2f38cb16d53ff8c105c6a3"
+        }
+      },
+      "external_id": "frijol-con-puerco",
+      "ingredients": {
+        "epazote": {
+          "source_measure": {
+            "after": "4 branches of fresh epazote",
+            "before": "epazote"
+          }
+        },
+        "pork loin": {
+          "source_measure": {
+            "after": "2 kg pork loin, cut into 5 cm pieces",
+            "before": "pork loin — 2000 g"
+          }
+        }
+      },
+      "name": "Yucatecan black beans with pork loin and tortillas",
+      "quality": {
+        "content_hash": {
+          "after": "c3693475e900e9753badf973c90caa124188c9325504ab4daaa5d5246d38dcdc",
+          "before": "07b0d8ea81f3cd1c97853ca5bb67e43c8b856a781a2f38cb16d53ff8c105c6a3"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "c3693475e900e9753badf973c90caa124188c9325504ab4daaa5d5246d38dcdc",
+          "before": "07b0d8ea81f3cd1c97853ca5bb67e43c8b856a781a2f38cb16d53ff8c105c6a3"
+        }
+      },
+      "revision_url": "https://github.com/LukeSmithxyz/based.cooking/blob/9d4a31a040eedd61e4fb608cb0c114ff9a7c4dd2/content/frijol-con-puerco.md",
+      "source": "basedcooking"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "2b2bbdb683a0222f546f2f1fe8746281d8cdd41a43676610cde21e4a336d9490",
+          "before": "2ad801196976373edfc83c95885fe0eba4b0364bc206833511f2be340b9e6cce"
+        }
+      },
+      "external_id": "372176",
+      "ingredients": {
+        "basil": {
+          "source_measure": {
+            "after": "15–20 sweet basil leaves",
+            "before": "sweet basil leaves"
+          }
+        }
+      },
+      "name": "Thai basil chicken and green beans with fried egg and rice",
+      "quality": {
+        "content_hash": {
+          "after": "2b2bbdb683a0222f546f2f1fe8746281d8cdd41a43676610cde21e4a336d9490",
+          "before": "2ad801196976373edfc83c95885fe0eba4b0364bc206833511f2be340b9e6cce"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "2b2bbdb683a0222f546f2f1fe8746281d8cdd41a43676610cde21e4a336d9490",
+          "before": "2ad801196976373edfc83c95885fe0eba4b0364bc206833511f2be340b9e6cce"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4535146",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "ac86e75d276178a5b357d8832b75c4e70ac577fecb8cd7dfc4dbd02094ee884f",
+          "before": "df115a82297e68f67767cae1a8a50339d42fa9de8cd33ba2ab0cee1f28a76040"
+        }
+      },
+      "external_id": "128964",
+      "ingredients": {
+        "sesame seed": {
+          "source_measure": {
+            "after": "2 tbsp (30 ml) sesame seed",
+            "before": "sesame seed — 30 ml"
+          }
+        }
+      },
+      "name": "Steamed asparagus with toasted sesame and soy",
+      "quality": {
+        "content_hash": {
+          "after": "ac86e75d276178a5b357d8832b75c4e70ac577fecb8cd7dfc4dbd02094ee884f",
+          "before": "df115a82297e68f67767cae1a8a50339d42fa9de8cd33ba2ab0cee1f28a76040"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "ac86e75d276178a5b357d8832b75c4e70ac577fecb8cd7dfc4dbd02094ee884f",
+          "before": "df115a82297e68f67767cae1a8a50339d42fa9de8cd33ba2ab0cee1f28a76040"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4630868",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "a6ffa689454f126eb6fdaf0a531a0b6d48c457fc08da0acea96f82f9ddcaca8a",
+          "before": "c60407a783d4ac7810fe4d183837b7f038fbc2b919302f6f97d0e34eb36a7c2d"
+        }
+      },
+      "external_id": "4989",
+      "ingredients": {
+        "chapatti": {
+          "source_measure": {
+            "after": "Chapattis, to serve",
+            "before": "chapattis"
+          }
+        }
+      },
+      "name": "Masaledaar chole with chapatti",
+      "quality": {
+        "content_hash": {
+          "after": "a6ffa689454f126eb6fdaf0a531a0b6d48c457fc08da0acea96f82f9ddcaca8a",
+          "before": "c60407a783d4ac7810fe4d183837b7f038fbc2b919302f6f97d0e34eb36a7c2d"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "a6ffa689454f126eb6fdaf0a531a0b6d48c457fc08da0acea96f82f9ddcaca8a",
+          "before": "c60407a783d4ac7810fe4d183837b7f038fbc2b919302f6f97d0e34eb36a7c2d"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518589",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "d4c08711a82665cdbd92b13e85b46c7cea0d633d81ef8b466afd3a355cd142be",
+          "before": "e4f6a99c5544afc4198c69a51c6794b2f946acb368d0e3bfe07b020b062482b7"
+        }
+      },
+      "external_id": "188298",
+      "ingredients": {
+        "cooked chickpea": {
+          "source_measure": {
+            "after": "500 g of cooked chickpeas",
+            "before": "500 g of cooked chickpeas — 500 g"
+          }
+        },
+        "tomato": {
+          "source_measure": {
+            "after": "6–8 medium tomatoes, chopped",
+            "before": "medium tomatoes, chopped"
+          }
+        }
+      },
+      "name": "Peanut and chickpea stew with zucchini over rice",
+      "quality": {
+        "content_hash": {
+          "after": "d4c08711a82665cdbd92b13e85b46c7cea0d633d81ef8b466afd3a355cd142be",
+          "before": "e4f6a99c5544afc4198c69a51c6794b2f946acb368d0e3bfe07b020b062482b7"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "d4c08711a82665cdbd92b13e85b46c7cea0d633d81ef8b466afd3a355cd142be",
+          "before": "e4f6a99c5544afc4198c69a51c6794b2f946acb368d0e3bfe07b020b062482b7"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518592",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "afd95cac00bbd8b09f6ff37f703e3a584c1b726cbfd22aef262f872289d415c8",
+          "before": "d5d5bfa52b5bed339d2414506db94dffbc392aef59982073cd3e2d28b6be14a5"
+        }
+      },
+      "external_id": "3484",
+      "ingredients": {
+        "cooked rice": {
+          "source_measure": {
+            "after": "Cooked rice, to serve",
+            "before": "rice"
+          }
+        },
+        "eggplant": {
+          "source_measure": {
+            "after": "1 small eggplant, quartered and sliced",
+            "before": "1 small eggplant — 1 piece"
+          }
+        },
+        "thai basil": {
+          "source_measure": {
+            "after": "8–12 fresh Thai basil leaves",
+            "before": "Thai basil"
+          }
+        }
+      },
+      "name": "Eggplant and chickpea skillet with broccoli over rice",
+      "quality": {
+        "content_hash": {
+          "after": "afd95cac00bbd8b09f6ff37f703e3a584c1b726cbfd22aef262f872289d415c8",
+          "before": "d5d5bfa52b5bed339d2414506db94dffbc392aef59982073cd3e2d28b6be14a5"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "afd95cac00bbd8b09f6ff37f703e3a584c1b726cbfd22aef262f872289d415c8",
+          "before": "d5d5bfa52b5bed339d2414506db94dffbc392aef59982073cd3e2d28b6be14a5"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4610541",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "483654931e951f3bb724bd3ad0b68db669f9495f4614c41416ac25cb0a73a1e8",
+          "before": "f38a5a3f6328b9c7efa2c2f6b761fdab697ec462497d8c31ba9836fdebb73117"
+        }
+      },
+      "external_id": "45325",
+      "ingredients": {
+        "ghee": {
+          "source_measure": {
+            "after": "Ghee, to serve",
+            "before": "ghee"
+          }
+        },
+        "split mung bean": {
+          "source_measure": {
+            "after": "1 teacup moong dhal (split mung beans)",
+            "before": "moong dhal"
+          }
+        }
+      },
+      "name": "South Asian moong dal and rice khichdi with ghee",
+      "quality": {
+        "content_hash": {
+          "after": "483654931e951f3bb724bd3ad0b68db669f9495f4614c41416ac25cb0a73a1e8",
+          "before": "f38a5a3f6328b9c7efa2c2f6b761fdab697ec462497d8c31ba9836fdebb73117"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "483654931e951f3bb724bd3ad0b68db669f9495f4614c41416ac25cb0a73a1e8",
+          "before": "f38a5a3f6328b9c7efa2c2f6b761fdab697ec462497d8c31ba9836fdebb73117"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4515103",
+      "source": "wikibooks"
+    },
+    {
+      "data": {},
+      "external_id": "119575",
+      "ingredients": {},
+      "name": "Italian veal and Parmesan meatballs",
+      "quality": {},
+      "review": {
+        "tags": {
+          "after": [
+            "contains-beef",
+            "contains-dairy",
+            "contains-egg",
+            "contains-gluten"
+          ],
+          "before": [
+            "contains-dairy",
+            "contains-egg",
+            "contains-gluten"
+          ]
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4514964",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "21aaa37837d9cd9bb2dc6a484eb90e75c93832cbcc53179e4183e8c5ac244367",
+          "before": "ecddd0254c0300c001ac93049bd10dd549f7ab5153d6f01dbf718f039714c02c"
+        }
+      },
+      "external_id": "159957",
+      "ingredients": {
+        "smoked salmon": {
+          "source_measure": {
+            "after": "250 g smoked salmon, chopped",
+            "before": "smoked — 250 g"
+          }
+        }
+      },
+      "name": "Creamy smoked salmon and dill spaghetti",
+      "quality": {
+        "content_hash": {
+          "after": "21aaa37837d9cd9bb2dc6a484eb90e75c93832cbcc53179e4183e8c5ac244367",
+          "before": "ecddd0254c0300c001ac93049bd10dd549f7ab5153d6f01dbf718f039714c02c"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "21aaa37837d9cd9bb2dc6a484eb90e75c93832cbcc53179e4183e8c5ac244367",
+          "before": "ecddd0254c0300c001ac93049bd10dd549f7ab5153d6f01dbf718f039714c02c"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4525167",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "16f70b9631ba46138397198b2c9e106b1f6fe0a9275f0ae583dc7f938df8f4bb",
+          "before": "bad703ad4c0fe6128125c5cef750521dbb5a025a3cd0cb365e38c3d9ffb3ac91"
+        }
+      },
+      "external_id": "254772",
+      "ingredients": {
+        "butter": {
+          "source_measure": {
+            "after": "3 tablespoons (45 g) butter",
+            "before": "butter — 45 g"
+          }
+        },
+        "frozen pea": {
+          "source_measure": {
+            "after": "100 g (3½ oz) frozen peas",
+            "before": "peas — 100 g"
+          }
+        }
+      },
+      "name": "Creamy tuna and pea curry over rice",
+      "quality": {
+        "content_hash": {
+          "after": "16f70b9631ba46138397198b2c9e106b1f6fe0a9275f0ae583dc7f938df8f4bb",
+          "before": "bad703ad4c0fe6128125c5cef750521dbb5a025a3cd0cb365e38c3d9ffb3ac91"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "16f70b9631ba46138397198b2c9e106b1f6fe0a9275f0ae583dc7f938df8f4bb",
+          "before": "bad703ad4c0fe6128125c5cef750521dbb5a025a3cd0cb365e38c3d9ffb3ac91"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4517577",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "cf675eb005520ff7d6b13d553839438dfb9171e909af4cad2255c8594f3d4e38",
+          "before": "7ee3a0175dcb4e3d19a9275fe7b00b76df00a3bb3e4c743dab8c134acba4d33e"
+        }
+      },
+      "external_id": "457197",
+      "ingredients": {
+        "injera": {
+          "source_measure": {
+            "after": "Injera, to serve",
+            "before": "injera"
+          }
+        },
+        "parsley": {
+          "source_measure": {
+            "after": "Fresh parsley, chopped, for garnish",
+            "before": "parsley"
+          }
+        }
+      },
+      "name": "Ethiopian mesir wat red lentil stew with berbere",
+      "quality": {
+        "content_hash": {
+          "after": "cf675eb005520ff7d6b13d553839438dfb9171e909af4cad2255c8594f3d4e38",
+          "before": "7ee3a0175dcb4e3d19a9275fe7b00b76df00a3bb3e4c743dab8c134acba4d33e"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "cf675eb005520ff7d6b13d553839438dfb9171e909af4cad2255c8594f3d4e38",
+          "before": "7ee3a0175dcb4e3d19a9275fe7b00b76df00a3bb3e4c743dab8c134acba4d33e"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518654",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "d451b6998dd5c58b6c591791c51a18c1b3f145e25fc0700d0e80d106e96af954",
+          "before": "c36d6df57fa31a7b9bd894d143935e02ed520ba1d152cfde082a70e7397d2ba7"
+        }
+      },
+      "external_id": "111143",
+      "ingredients": {
+        "milk": {
+          "source_measure": {
+            "after": "¼ cup milk",
+            "before": "milk"
+          }
+        }
+      },
+      "name": "Creamy shrimp and corn chowder with dill",
+      "quality": {
+        "content_hash": {
+          "after": "d451b6998dd5c58b6c591791c51a18c1b3f145e25fc0700d0e80d106e96af954",
+          "before": "c36d6df57fa31a7b9bd894d143935e02ed520ba1d152cfde082a70e7397d2ba7"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "d451b6998dd5c58b6c591791c51a18c1b3f145e25fc0700d0e80d106e96af954",
+          "before": "c36d6df57fa31a7b9bd894d143935e02ed520ba1d152cfde082a70e7397d2ba7"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4630397",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "b773b4e0f0825204eeaa29bdbecfcdc77cd08f57f40f680c1b900f8c330a2261",
+          "before": "6d8013c50437141034602b97475d23bd09b9945fde9ab1840a2d0cc882336b07"
+        },
+        "instructions": {
+          "after": "Boil the potatoes in water until tender and mash them. In a stockpot, heat canola oil and stir carrots, onions and celery until the onions are transparent. Add tarragon and salmon stock to deglaze the bottom.\nStir in the potatoes and crumbled smoked salmon and bring to a simmer. Stir in milk and black pepper and serve.",
+          "before": "Boil the potatoes in water until tender and mash them. In a stockpot, heat canola oil and stir carrots, onions and celery until the onions are transparent. Add tarragon and fish stock to deglaze the bottom.\nStir in the potatoes and crumbled smoked salmon and bring to a simmer. Stir in milk and black pepper and serve."
+        }
+      },
+      "external_id": "252233",
+      "ingredients": {
+        "canola oil": {
+          "source_measure": {
+            "after": "2 tbsp canola oil",
+            "before": "canola oil"
+          }
+        },
+        "fish stock": {
+          "source_measure": {
+            "after": "½ gallon salmon stock",
+            "before": "salmon"
+          }
+        },
+        "water": {
+          "source_measure": {
+            "after": "Water for boiling the potatoes",
+            "before": "3 potatoes, boiled and smashed"
+          }
+        }
+      },
+      "name": "Smoked salmon chowder with potatoes and tarragon",
+      "quality": {
+        "content_hash": {
+          "after": "b773b4e0f0825204eeaa29bdbecfcdc77cd08f57f40f680c1b900f8c330a2261",
+          "before": "6d8013c50437141034602b97475d23bd09b9945fde9ab1840a2d0cc882336b07"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "b773b4e0f0825204eeaa29bdbecfcdc77cd08f57f40f680c1b900f8c330a2261",
+          "before": "6d8013c50437141034602b97475d23bd09b9945fde9ab1840a2d0cc882336b07"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4522739",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "0c849cbe149f164cf4958854d311099828856795af2b2d63de360b2fb2c330dc",
+          "before": "06b7260706e1afb543d7af9fe0da52b3c6e40bdfb2b3a6de6cc981f37fe6fccd"
+        }
+      },
+      "external_id": "456865",
+      "ingredients": {
+        "dried macaroni": {
+          "source_measure": {
+            "after": "1 cup small macaroni",
+            "before": "small macaroni"
+          }
+        },
+        "parsley": {
+          "source_measure": {
+            "after": "Fresh parsley, chopped, for garnish",
+            "before": "parsley"
+          }
+        }
+      },
+      "name": "Egyptian koshari with lentils and crispy onions",
+      "quality": {
+        "content_hash": {
+          "after": "0c849cbe149f164cf4958854d311099828856795af2b2d63de360b2fb2c330dc",
+          "before": "06b7260706e1afb543d7af9fe0da52b3c6e40bdfb2b3a6de6cc981f37fe6fccd"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "0c849cbe149f164cf4958854d311099828856795af2b2d63de360b2fb2c330dc",
+          "before": "06b7260706e1afb543d7af9fe0da52b3c6e40bdfb2b3a6de6cc981f37fe6fccd"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4515104",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "a0edfd449f7bd61191d26a63ff2c09b030f1116a490b2a7aef39b74e70e32fa0",
+          "before": "0b9eb1029c98c7a34dd5b7fda5fcad1d041be054031a3b269a0e75fec40df674"
+        }
+      },
+      "external_id": "132729",
+      "ingredients": {
+        "cooked chicken": {
+          "source_measure": {
+            "after": "2 cups cooked chicken",
+            "before": "cooked chicken"
+          }
+        }
+      },
+      "name": "Peanut chicken and celery stir-fry over rice",
+      "quality": {
+        "content_hash": {
+          "after": "a0edfd449f7bd61191d26a63ff2c09b030f1116a490b2a7aef39b74e70e32fa0",
+          "before": "0b9eb1029c98c7a34dd5b7fda5fcad1d041be054031a3b269a0e75fec40df674"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "a0edfd449f7bd61191d26a63ff2c09b030f1116a490b2a7aef39b74e70e32fa0",
+          "before": "0b9eb1029c98c7a34dd5b7fda5fcad1d041be054031a3b269a0e75fec40df674"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4513031",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "676e7a17172b344aae25361af36ce3a3a12895d03d031bdc94c148f16f7505a5",
+          "before": "c0cc20ec337ea91bd16e6dcf933e4b0c1370690b7c681b907ac068deb08fb28e"
+        }
+      },
+      "external_id": "456835",
+      "ingredients": {
+        "parsley": {
+          "source_measure": {
+            "after": "Fresh parsley, chopped, for garnish",
+            "before": "parsley"
+          }
+        },
+        "water": {
+          "source_measure": {
+            "after": "4 cups water for cooking, plus water to rinse the rice",
+            "before": "water"
+          }
+        }
+      },
+      "name": "Gambian one-pot seasoned rice and lamb with peppers",
+      "quality": {
+        "content_hash": {
+          "after": "676e7a17172b344aae25361af36ce3a3a12895d03d031bdc94c148f16f7505a5",
+          "before": "c0cc20ec337ea91bd16e6dcf933e4b0c1370690b7c681b907ac068deb08fb28e"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "676e7a17172b344aae25361af36ce3a3a12895d03d031bdc94c148f16f7505a5",
+          "before": "c0cc20ec337ea91bd16e6dcf933e4b0c1370690b7c681b907ac068deb08fb28e"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4513966",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "cf8ecde1b936575bbed3fc28f68a34cae58b0b1618b4b33c6ca5f3fb1509eb02",
+          "before": "d07dd10dbf7339e322c24ef687669abf0dd12ec89bee5a7a2dedb0b81e400c6b"
+        }
+      },
+      "external_id": "138197",
+      "ingredients": {
+        "bulgur": {
+          "source_measure": {
+            "after": "1 cup bulgur",
+            "before": "bulgur"
+          }
+        },
+        "vegetable stock": {
+          "source_measure": {
+            "after": "2 cups vegetable broth",
+            "before": "vegetable"
+          }
+        }
+      },
+      "name": "Bulgur pilaf with mushrooms, celery and dill",
+      "quality": {
+        "content_hash": {
+          "after": "cf8ecde1b936575bbed3fc28f68a34cae58b0b1618b4b33c6ca5f3fb1509eb02",
+          "before": "d07dd10dbf7339e322c24ef687669abf0dd12ec89bee5a7a2dedb0b81e400c6b"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "cf8ecde1b936575bbed3fc28f68a34cae58b0b1618b4b33c6ca5f3fb1509eb02",
+          "before": "d07dd10dbf7339e322c24ef687669abf0dd12ec89bee5a7a2dedb0b81e400c6b"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4610535",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "ba149470c3769f3ce86a2734bf8997af0eb6300e0e36fe4da6678461d8801a94",
+          "before": "f45c48ff0a4bc66bfb176caa29b79e9e2c813663b4e9961141dc5823fbbd50d8"
+        }
+      },
+      "external_id": "457281",
+      "ingredients": {
+        "cooked rice": {
+          "source_measure": {
+            "after": "Cooked rice, to serve",
+            "before": "rice"
+          }
+        },
+        "parsley": {
+          "source_measure": {
+            "after": "Fresh parsley, chopped, for garnish",
+            "before": "parsley"
+          }
+        }
+      },
+      "name": "Ethiopian mushroom tibs with berbere and rice",
+      "quality": {
+        "content_hash": {
+          "after": "ba149470c3769f3ce86a2734bf8997af0eb6300e0e36fe4da6678461d8801a94",
+          "before": "f45c48ff0a4bc66bfb176caa29b79e9e2c813663b4e9961141dc5823fbbd50d8"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "ba149470c3769f3ce86a2734bf8997af0eb6300e0e36fe4da6678461d8801a94",
+          "before": "f45c48ff0a4bc66bfb176caa29b79e9e2c813663b4e9961141dc5823fbbd50d8"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4510143",
+      "source": "wikibooks"
+    },
+    {
+      "data": {
+        "content_hash": {
+          "after": "3e21be7a706fdba2e5e0ceac4d6ec5add49bd5311dcea76e00b48b0008ac3f55",
+          "before": "182ade5b8d4ed305e29ed9a906bed6157adca5351b5bba8fe680fea4aaa3daa4"
+        }
+      },
+      "external_id": "256191",
+      "ingredients": {
+        "parsley": {
+          "source_measure": {
+            "after": "1 tablespoon chopped parsley",
+            "before": "parsley"
+          }
+        }
+      },
+      "name": "Baked tuna and ricotta fishcakes with capers",
+      "quality": {
+        "content_hash": {
+          "after": "3e21be7a706fdba2e5e0ceac4d6ec5add49bd5311dcea76e00b48b0008ac3f55",
+          "before": "182ade5b8d4ed305e29ed9a906bed6157adca5351b5bba8fe680fea4aaa3daa4"
+        }
+      },
+      "review": {
+        "content_hash": {
+          "after": "3e21be7a706fdba2e5e0ceac4d6ec5add49bd5311dcea76e00b48b0008ac3f55",
+          "before": "182ade5b8d4ed305e29ed9a906bed6157adca5351b5bba8fe680fea4aaa3daa4"
+        }
+      },
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4525570",
+      "source": "wikibooks"
+    }
+  ],
+  "correction_version": "everyday-source-coverage-second-v2",
+  "held": [
+    {
+      "external_id": "howtocook-28a9b2f06a8d98ee",
+      "name": "Tomato beef and egg drop soup",
+      "original_content_hash": "a2737d844a8a1ead04b4038860a97644a8b81eec0983bb3b4e42eb59215fc29a",
+      "original_served_method": "### 配菜处理\n\n1. 牛肉切成薄片\n2. 番茄切成小块\n3. 葱切成葱花\n4. 姜切成姜片\n5. 蒜剁成蒜泥\n\n### 牛肉的预处理\n\n1. 牛肉放入碗中\n2. 加盐、胡椒粉腌制 15-20 分钟\n\n### 煮汤\n\n1. 加水煮开\n2. 加入姜片和牛肉片，煮至牛肉变色\n3. 加入番茄块，煮至番茄变软\n4. 打散鸡蛋液，缓慢地倒入锅中，用筷子搅拌形成蛋花\n5. 加入盐和胡椒粉调味\n6. 最后加入葱花，即可出锅",
+      "original_sha256": "968a779af81eb85f75f09afde118a0ffc0a33c5b9bdbcdfa39d887dd6c9a7096",
+      "reason": "The source minces required garlic and never adds it.",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/soup/%E7%95%AA%E8%8C%84%E7%89%9B%E8%82%89%E8%9B%8B%E8%8A%B1%E6%B1%A4.md",
+      "source": "howtocook"
+    },
+    {
+      "external_id": "23038",
+      "name": "Oven-crisp breaded chicken thighs",
+      "original_content_hash": "e509bb52bfc4baf8794d6c8672900a072f65a4327a30ee99ed6ce5677cc6ebe7",
+      "original_served_method": "Remove the skin and fat from the chicken thighs with kitchen shears.\nPlace thighs in a container with Italian dressing. Seal and shake to coat.\nIf you have the time, allow the chicken to marinate for extra flavor.\nWhile chicken marinates, put bread crumbs in a medium bowl.\nPut marinated chicken thighs in the bowl one at a time, and coat them with crumbs, adding extra bread crumbs as needed.\nPlace breaded chicken on a cookie sheet or other baking pan.\nBake on the oven's center rack at 350°F for 45 to 55 minutes or until bread crumbs are browned.",
+      "original_sha256": "89e7a0f12338765e88d1374e51b49152ed2df7d489b4ee7e377bfffafb0dbd1b",
+      "reason": "Allows breadcrumb color to end cooking bone-in chicken thighs.",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4513495",
+      "source": "wikibooks"
+    },
+    {
+      "external_id": "howtocook-e1297263237b454a",
+      "name": "Stir-fried pork tenderloin and firm seasoned tofu",
+      "original_content_hash": "2a5b2aceb82004dc9bb0509c3210e7b76eb4f32ce1baf2d3bd4bd6a9da4e42d2",
+      "original_served_method": "### 准备工作\n\n1. `肉丝`（没有肉丝，自己切）用生抽(3ml)，生粉混合均匀待用。\n2. 将`青椒`洗净，再用`滚刀手法`切好备用。\n3. `大蒜`横切成片，`香干`切丝。\n4. `淀粉`与水(10ml)混合，搅拌均匀。\n\n### 起锅\n\n1. 干净锅 15ml 油，不用等油热就倒入肉丝慢慢划散，肉丝熟了，立马捞出，留油到锅里。\n2. 将蒜片和香干放入锅中，加入 2ml 生抽，翻炒均匀。\n3. 2-3 分钟，看火大小，将青椒丝放入锅中混合，翻炒。\n4. 1 分钟后，放入肉丝混合。\n5. 倒入淀粉与水的混合物勾芡，加入盐 3g，鸡精 2g，翻炒 2-3 分钟出锅。\n6. 成品。\n\n注意，不同的锅具或者灶台，会影响翻炒的时间，建议，不确定是否熟了，可以试吃下。",
+      "original_sha256": "90c0120ea8d84270c4c1f3a9626091a6eabe9fb9b5a4d423c127aaa716ad91b5",
+      "reason": "Suggests tasting pork to tell whether it is cooked.",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/meat_dish/%E9%A6%99%E5%B9%B2%E8%82%89%E4%B8%9D.md",
+      "source": "howtocook"
+    },
+    {
+      "external_id": "howtocook-e38c861fa4b779d7",
+      "name": "Chinese black pepper beef with bell pepper and onion",
+      "original_content_hash": "758156d757304ab07a466c10a4abe1c07466f615d046940e5cfe3606c73cfb28",
+      "original_served_method": "1. 将牛肉切条，长度最好控制在 8 厘米以下，厚度约 5-10 毫米，宽度约 1 厘米（要求不严格）\n2. 利用腌料腌制牛肉，混合均匀后静置，用量与时间请参照商品说明，可以延长不能缩短。\n3. 如果使用液态腌料，可以在腌制结束前三分钟撒一层黑胡椒粉，然后再加入淀粉，再次混合均匀后静置 20 分钟。\n4. 开火，热锅，加入花生油。\n5. 当能看到锅里的油冒出一丝烟时，放入牛肉，翻炒。\n6. 开中火偏大，翻炒 2 分钟至牛肉外表变色（即不出现明显血色，有血色部分说明翻炒不到位）（此处应小心油滴溅射）。\n7. 放入洋葱和菜椒，翻炒 2 分钟。\n8. 加入盐，再次撒一份黑胡椒粉，翻炒 30 秒，搅拌均匀。\n9. 观察洋葱已经变软即可关火，出锅，盛盘。",
+      "original_sha256": "fd7eda5bb2548cbbdf388b11983d95484492f3c0a1765165ddf2d552e24eabad",
+      "reason": "Explicitly judges beef cooking by outside color and visible blood alone.",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/meat_dish/%E9%BB%91%E6%A4%92%E7%89%9B%E6%9F%B3/%E9%BB%91%E6%A4%92%E7%89%9B%E6%9F%B3.md",
+      "source": "howtocook"
+    },
+    {
+      "external_id": "127957",
+      "name": "Tonkatsu pork cutlets with shredded cabbage and rice",
+      "original_content_hash": "90b457f7accb635c14d7e6a56f83138c39b7fbc7106e2389f88de45b80056ce0",
+      "original_served_method": "Combine the soy sauce, sugar, Worcestershire, and ketchup. Beat with fork until consistent.\nIf desired, chill sauce for a half hour to thicken.\nPound pork with meat mallet until thin, perhaps ¼ inch (a little more than 0.5 cm) thick. To reduce splatter you should put the meat in an open ziplock bag.\nSeason pounded cutlets with salt and pepper on each side.\nPut beaten egg, flour, and bread crumbs in separate shallow bowls.\nPlace pork in the flour, then egg, then crumbs (in that order) so that it is completely coated with each.\nHeat oil in a frying pan to about ½ inch or 1.25 cm deep. Drop in crumbs to test when the oil is ready—the crumbs should float and sizzle.\nFry pork until deep golden or golden brown, most likely a for a few minutes on either side.\nWith a sharp knife cut pork into strips.\nServe with Japanese short grain rice and thinly shredded cabbage.",
+      "original_sha256": "07d111a2b70ac47964f6bf5cf60e3fd679956611043f340f9e4e7254c056c0c4",
+      "reason": "Uses crust color to judge pork cutlet doneness.",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4633386",
+      "source": "wikibooks"
+    },
+    {
+      "external_id": "eggroll-in-a-bowl",
+      "name": "Ground turkey, cabbage and hoisin skillet",
+      "original_content_hash": "c96e94c6d904d72296e64473fbf829f075e401429e491fc823f5b0762f0cbc9e",
+      "original_served_method": "Mince the ginger and garlic, grinding with a little salt. Mince the onion.\nHeat peanut oil and sesame oil in a wok. Cook the turkey until no longer raw, seasoning with soy sauce. Add onion and cook until translucent and the meat is browned. Add garlic and ginger and cook about a minute.\nAdd the coleslaw mix and more soy sauce. Cook until the cabbage just softens. Stir in the hoisin and adjust salt. Serve with sweet chili sauce and green onions.",
+      "original_sha256": "59b3e7648cdcb570cfd8df5fad978cea909377ad088dcac6b2a65aaaae102001",
+      "reason": "Ground turkey has no supported endpoint beyond no longer looking raw and browning.",
+      "revision_url": "https://github.com/LukeSmithxyz/based.cooking/blob/9d4a31a040eedd61e4fb608cb0c114ff9a7c4dd2/content/eggroll-in-a-bowl.md",
+      "source": "basedcooking"
+    },
+    {
+      "external_id": "485740",
+      "name": "Roasted pepper and chorizo pizza",
+      "original_content_hash": "3068782d2bee946685b28aa9956f56dfe2118bc8165a0ad4dd0d41e1b40ebf7b",
+      "original_served_method": "Heat a dash of oil in a frying pan over low heat. Add the onion and diced bell peppers, and cook, stirring, for half an hour.\nStretch and roll the pizza dough out to about 8–12 inches (20–30 cm) in diameter, and place in a pizza pan or on a sheet pan.\nTop the dough with the tomatoes, then the cooked onion-pepper mixture.\nScatter the cheeses evenly over top, then arrange the 4 reserved pepper rings decoratively on top.\nBake for 10 minutes at 220°C (430°F), then top with the chorizo and bake for another 5 minutes.\nfr:Livre de cuisine/Pizza aux poivrons",
+      "original_sha256": "f5c4c5ceeadcc8398cc9ce21efef8e26bab6924bce830aa293378bb8395dfba7",
+      "reason": "Chorizo is unspecified as raw or ready-to-eat and gets only a short topping bake.",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4671683",
+      "source": "wikibooks"
+    }
+  ],
+  "identity_changes": {
+    "ground veal": {
+      "tags": {
+        "after": [
+          "contains-beef"
+        ],
+        "before": []
+      }
+    }
+  },
+  "original_candidate_sha256": "eb3d466f6c0af895a88ef9fc80f1cd373105de05df3751f4c02abcb67aebebdb",
+  "original_evidence_sha256": "e6ac0ff8c00afc23d9ddb141b9605692c71fb0d53be46d9cceb3e24aa47c30cf",
+  "retired_identities": [
+    {
+      "name": "black-pepper marinade (composition unspecified)",
+      "tags": [],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "unit": "ml"
+    },
+    {
+      "name": "coleslaw mix (composition unspecified)",
+      "tags": [],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "unit": "g"
+    },
+    {
+      "name": "comte cheese",
+      "tags": [
+        "contains-dairy"
+      ],
+      "uncertain_restrictions": [],
+      "unit": "g"
+    },
+    {
+      "name": "cooked japanese short-grain rice",
+      "tags": [],
+      "uncertain_restrictions": [],
+      "unit": "g"
+    },
+    {
+      "name": "prepared Italian dressing",
+      "tags": [],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "unit": "ml"
+    },
+    {
+      "name": "seasoned pressed tofu",
+      "tags": [
+        "contains-soy"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "unit": "g"
+    }
+  ],
+  "selected_measures": [
+    {
+      "after": "鸡蛋两个",
+      "before": "鸡蛋两个 — 2 piece",
+      "chosen_source_text": "鸡蛋两个",
+      "disposition": "retained",
+      "external_id": "howtocook-515e68668fde3909",
+      "ingredient": "egg",
+      "locator": "q1",
+      "name": "Skillet oat and egg pancake",
+      "ordinal": 1,
+      "pinned": "鸡蛋两个，亦可选择两个蛋清，一个蛋黄。",
+      "quantity": "2",
+      "reviewed_measure": "鸡蛋两个",
+      "source": "howtocook",
+      "unit": "piece"
+    },
+    {
+      "after": "干木耳: 20g",
+      "before": "干木耳: 20g — 20 g",
+      "chosen_source_text": "干木耳: 20g",
+      "disposition": "retained",
+      "external_id": "howtocook-9d5b2964d96ab532",
+      "ingredient": "dried wood ear mushroom",
+      "locator": "q1",
+      "name": "Chilled wood ear mushroom salad",
+      "ordinal": 2,
+      "pinned": "干木耳: 20g / 湿木耳: 120g",
+      "quantity": "20",
+      "reviewed_measure": "干木耳: 20g",
+      "source": "howtocook",
+      "unit": "g"
+    },
+    {
+      "after": "玉米粒 200 g（自备煮熟）",
+      "before": "也可自备煮熟 — 200 g",
+      "chosen_source_text": "也可自备煮熟",
+      "disposition": "retained",
+      "external_id": "howtocook-b9ce9dd134001c23",
+      "ingredient": "boiled sweet corn",
+      "locator": "q1",
+      "name": "Chinese sweet corn with toasted pine nuts",
+      "ordinal": 3,
+      "pinned": "玉米粒 200 g（可用罐头甜玉米，也可自备煮熟）",
+      "quantity": "200",
+      "reviewed_measure": "玉米粒 200 g（自备煮熟）",
+      "source": "howtocook",
+      "unit": "g"
+    },
+    {
+      "after": "西红柿 100g",
+      "before": "西红柿 100g — 100 g",
+      "chosen_source_text": "西红柿 100g",
+      "disposition": "retained",
+      "external_id": "howtocook-4d2ca8f35f3b92a5",
+      "ingredient": "tomato",
+      "locator": "q2",
+      "name": "Zucchini, tomato and scrambled egg stir-fry",
+      "ordinal": 4,
+      "pinned": "西红柿 100g",
+      "quantity": "100",
+      "reviewed_measure": "西红柿 100g",
+      "source": "howtocook",
+      "unit": "g"
+    },
+    {
+      "after": "⅓ cup (80 ml) vinegar made from coconut juice",
+      "before": "vinegar made from coconut juice — 80 ml",
+      "chosen_source_text": "vinegar made from coconut juice",
+      "disposition": "retained",
+      "external_id": "47816",
+      "ingredient": "coconut vinegar",
+      "locator": "i2",
+      "name": "Filipino chicken adobo with coconut vinegar",
+      "ordinal": 5,
+      "pinned": "* ⅓ cup (80 ml) vinegar made from coconut juice (as a variant, try balsamic vinegar)",
+      "quantity": "80",
+      "reviewed_measure": "⅓ cup (80 ml) vinegar made from coconut juice",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "2 tbsp honey",
+      "before": "2 tbsp honey",
+      "chosen_source_text": "2 tbsp honey",
+      "disposition": "retained",
+      "external_id": "370553",
+      "ingredient": "honey",
+      "locator": "i3",
+      "name": "Peanut butter and banana smoothie",
+      "ordinal": 6,
+      "pinned": "* 2 tbsp honey (or agave nectar to make it vegan)",
+      "quantity": null,
+      "reviewed_measure": "2 tbsp honey",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Water, a large pot for boiling the pasta",
+      "before": "water",
+      "chosen_source_text": "water",
+      "disposition": "retained",
+      "external_id": "30691",
+      "ingredient": "water",
+      "locator": "i6,s5",
+      "name": "Roasted vegetable penne with leeks and red peppers",
+      "ordinal": 7,
+      "pinned": "*Vegetable stock or water\nBoil a large pot of water, and add the salt and pasta. Cook the pasta for about 6–8 minutes until al dente.",
+      "quantity": null,
+      "reviewed_measure": "Water, a large pot for boiling the pasta",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "¾ pound (330 g) dried penne",
+      "before": "dried penne — 330 g",
+      "chosen_source_text": "dried penne",
+      "disposition": "retained",
+      "external_id": "30691",
+      "ingredient": "dried penne",
+      "locator": "i12",
+      "name": "Roasted vegetable penne with leeks and red peppers",
+      "ordinal": 8,
+      "pinned": "*¾ pound (330 g) dried penne or other pasta",
+      "quantity": "330",
+      "reviewed_measure": "¾ pound (330 g) dried penne",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 Tbsp sesame oil",
+      "before": "sesame oil",
+      "chosen_source_text": "sesame oil",
+      "disposition": "retained",
+      "external_id": "30168",
+      "ingredient": "sesame oil",
+      "locator": "i2",
+      "name": "Kinpira-style carrots with sesame and shoyu",
+      "ordinal": 9,
+      "pinned": "*1 Tbsp vegetable oil, preferably sesame oil",
+      "quantity": null,
+      "reviewed_measure": "1 Tbsp sesame oil",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "Shoyu soy sauce, to taste",
+      "before": "shoyu soy sauce",
+      "chosen_source_text": "shoyu soy sauce",
+      "disposition": "retained",
+      "external_id": "30168",
+      "ingredient": "soy sauce",
+      "locator": "i4",
+      "name": "Kinpira-style carrots with sesame and shoyu",
+      "ordinal": 10,
+      "pinned": "*Tamari or shoyu soy sauce, to taste",
+      "quantity": null,
+      "reviewed_measure": "Shoyu soy sauce, to taste",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "Potato starch",
+      "before": "Potato starch",
+      "chosen_source_text": "Potato starch",
+      "disposition": "retained",
+      "external_id": "24098",
+      "ingredient": "potato starch",
+      "locator": "i2",
+      "name": "Japanese agedashi tofu",
+      "ordinal": 11,
+      "pinned": "* Potato starch or corn starch",
+      "quantity": null,
+      "reviewed_measure": "Potato starch",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "2 tbsp ghee",
+      "before": "ghee",
+      "chosen_source_text": "ghee",
+      "disposition": "retained",
+      "external_id": "463002",
+      "ingredient": "ghee",
+      "locator": "i6",
+      "name": "Moong dal with cumin, curry leaves and rice",
+      "ordinal": 12,
+      "pinned": "* 2 tbsp cooking oil or ghee",
+      "quantity": null,
+      "reviewed_measure": "2 tbsp ghee",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Cooked rice, to serve",
+      "before": "rice",
+      "chosen_source_text": "rice",
+      "disposition": "retained",
+      "external_id": "463002",
+      "ingredient": "cooked rice",
+      "locator": "s4",
+      "name": "Moong dal with cumin, curry leaves and rice",
+      "ordinal": 13,
+      "pinned": "Serve hot with rice or rotis.",
+      "quantity": null,
+      "reviewed_measure": "Cooked rice, to serve",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 tablespoon (about 15 ml) white miso paste",
+      "before": "white",
+      "chosen_source_text": "white",
+      "disposition": "retained",
+      "external_id": "456521",
+      "ingredient": "white miso",
+      "locator": "i4",
+      "name": "Japanese miso soup with wakame and tofu",
+      "ordinal": 14,
+      "pinned": "* 1 tablespoon (about 15 ml) miso paste (either white, red, or a mixture)",
+      "quantity": null,
+      "reviewed_measure": "1 tablespoon (about 15 ml) white miso paste",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "2 tablespoons (30 mL) corn oil",
+      "before": "corn oil — 30 ml",
+      "chosen_source_text": "corn oil",
+      "disposition": "retained",
+      "external_id": "103038",
+      "ingredient": "corn oil",
+      "locator": "i2",
+      "name": "Black bean chili with chipotle and ancho",
+      "ordinal": 15,
+      "pinned": "* 2 tablespoons (30 mL) corn oil or other vegetable oil",
+      "quantity": "30",
+      "reviewed_measure": "2 tablespoons (30 mL) corn oil",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "2 tablespoons (30 mL) red wine vinegar",
+      "before": "red — 30 ml",
+      "chosen_source_text": "red",
+      "disposition": "retained",
+      "external_id": "103038",
+      "ingredient": "red wine vinegar",
+      "locator": "i12",
+      "name": "Black bean chili with chipotle and ancho",
+      "ordinal": 16,
+      "pinned": "* 2 tablespoons (30 mL) wine vinegar (red or white)",
+      "quantity": "30",
+      "reviewed_measure": "2 tablespoons (30 mL) red wine vinegar",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "3 slices Muenster",
+      "before": "Muenster",
+      "chosen_source_text": "Muenster",
+      "disposition": "retained",
+      "external_id": "221980",
+      "ingredient": "muenster cheese",
+      "locator": "i5",
+      "name": "Baked paprika chicken breast in Muenster cream",
+      "ordinal": 17,
+      "pinned": "* 3 slices of Provel (a brand of processed cheese product) or Muenster",
+      "quantity": null,
+      "reviewed_measure": "3 slices Muenster",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 cup all-purpose flour",
+      "before": "all-purpose flour",
+      "chosen_source_text": "all-purpose flour",
+      "disposition": "retained",
+      "external_id": "167913",
+      "ingredient": "plain flour",
+      "locator": "i1",
+      "name": "Japanese okonomiyaki with bacon and cabbage",
+      "ordinal": 18,
+      "pinned": "* 1 cup all-purpose flour (or yam flour if you can get it)",
+      "quantity": null,
+      "reviewed_measure": "1 cup all-purpose flour",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 cup water",
+      "before": "1 cup water",
+      "chosen_source_text": "1 cup water",
+      "disposition": "retained",
+      "external_id": "167913",
+      "ingredient": "water",
+      "locator": "i2",
+      "name": "Japanese okonomiyaki with bacon and cabbage",
+      "ordinal": 19,
+      "pinned": "* 1 cup water (or stock)",
+      "quantity": null,
+      "reviewed_measure": "1 cup water",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "10 small slices of bacon",
+      "before": "bacon",
+      "chosen_source_text": "bacon",
+      "disposition": "retained",
+      "external_id": "167913",
+      "ingredient": "bacon",
+      "locator": "i7",
+      "name": "Japanese okonomiyaki with bacon and cabbage",
+      "ordinal": 20,
+      "pinned": "* 10 small slices of chicken, bacon or beef (your choice)",
+      "quantity": null,
+      "reviewed_measure": "10 small slices of bacon",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 cup shredded cheddar cheese",
+      "before": "cheddar",
+      "chosen_source_text": "cheddar",
+      "disposition": "retained",
+      "external_id": "8329",
+      "ingredient": "cheddar cheese",
+      "locator": "i14",
+      "name": "Soft tacos with refried beans and plant-based crumbles",
+      "ordinal": 21,
+      "pinned": "*1 cup shredded Colby-Jack cheese (or cheddar)",
+      "quantity": null,
+      "reviewed_measure": "1 cup shredded cheddar cheese",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "5 corn tortillas",
+      "before": "corn — 5 piece",
+      "chosen_source_text": "corn",
+      "disposition": "retained",
+      "external_id": "252226",
+      "ingredient": "corn tortilla",
+      "locator": "i1",
+      "name": "Smoked salmon and scrambled egg breakfast burrito",
+      "ordinal": 22,
+      "pinned": "*5 corn/wheat tortillas",
+      "quantity": "5",
+      "reviewed_measure": "5 corn tortillas",
+      "source": "wikibooks",
+      "unit": "piece"
+    },
+    {
+      "after": "1 cup cooked chicken",
+      "before": "chicken",
+      "chosen_source_text": "chicken",
+      "disposition": "retained",
+      "external_id": "412243",
+      "ingredient": "cooked chicken",
+      "locator": "i7",
+      "name": "Thai khao pad with cooked chicken",
+      "ordinal": 23,
+      "pinned": "*1 cup cooked meat (e.g. shrimp, pork, chicken, etc.)",
+      "quantity": null,
+      "reviewed_measure": "1 cup cooked chicken",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "料酒 30g",
+      "before": "料酒 — 30 g",
+      "chosen_source_text": "料酒",
+      "disposition": "retained",
+      "external_id": "howtocook-93eb7c2440893496",
+      "ingredient": "cooking wine",
+      "locator": "q8,s6",
+      "name": "Giant freshwater prawns in mustard butter",
+      "ordinal": 24,
+      "pinned": "料酒、朗姆酒或啤酒 15g 到 30g\n6. 下入调好的酱汁，继续大火煮沸，翻炒虾，至酱汁收汁，加入酒（料酒、啤酒可以放 30g，朗姆酒味道浓郁放 15g 即可。）",
+      "quantity": "30",
+      "reviewed_measure": "料酒 30g",
+      "source": "howtocook",
+      "unit": "g"
+    },
+    {
+      "after": "蒸肉米粉 100g",
+      "before": "蒸肉米粉 100g — 100 g",
+      "chosen_source_text": "蒸肉米粉 100g",
+      "disposition": "retained",
+      "external_id": "howtocook-eaaaaa89ddc317c1",
+      "ingredient": "seasoned rice crumbs for steaming",
+      "locator": "i2",
+      "name": "Chinese rice-crumb steamed pork belly over potatoes",
+      "ordinal": 25,
+      "pinned": "蒸肉米粉 100g（推荐使用李锦记或自制）",
+      "quantity": "100",
+      "reviewed_measure": "蒸肉米粉 100g",
+      "source": "howtocook",
+      "unit": "g"
+    },
+    {
+      "after": "食用油 10 ml（不打算淋热油）",
+      "before": "不打算淋热油为 10 ml — 10 ml",
+      "chosen_source_text": "不打算淋热油为 10 ml",
+      "disposition": "retained",
+      "external_id": "howtocook-ba3ce0d2e7674607",
+      "ingredient": "cooking oil",
+      "locator": "q10",
+      "name": "Cantonese steamed spareribs with fermented black beans",
+      "ordinal": 26,
+      "pinned": "食用油 20 ml（不打算淋热油为 10 ml）",
+      "quantity": "10",
+      "reviewed_measure": "食用油 10 ml（不打算淋热油）",
+      "source": "howtocook",
+      "unit": "ml"
+    },
+    {
+      "after": "螺丝椒 3 个/份",
+      "before": "螺丝椒 — 3 piece",
+      "chosen_source_text": "螺丝椒",
+      "disposition": "retained",
+      "external_id": "howtocook-41754f839cbffa65",
+      "ingredient": "chinese green chili pepper",
+      "locator": "q1,i1",
+      "name": "Hunan-style lean pork with blistered green chilies",
+      "ordinal": 27,
+      "pinned": "青椒的数量 = 份数 * 3 个。\n青椒（吃辣的话推荐用杭椒，螺丝椒，不吃辣的用尖椒，甜椒）",
+      "quantity": "3",
+      "reviewed_measure": "螺丝椒 3 个/份",
+      "source": "howtocook",
+      "unit": "piece"
+    },
+    {
+      "after": "Oats (optional)",
+      "before": "Oats",
+      "chosen_source_text": "Oats",
+      "disposition": "retained",
+      "external_id": "blueberry-smoothie",
+      "ingredient": "rolled oats",
+      "locator": "i5",
+      "name": "Blueberry and Greek yogurt smoothie",
+      "ordinal": 28,
+      "pinned": "Oats/Granola (optional)",
+      "quantity": null,
+      "reviewed_measure": "Oats (optional)",
+      "source": "basedcooking",
+      "unit": "g"
+    },
+    {
+      "after": "1 box mostaccioli rigati",
+      "before": "mostaccioli rigati",
+      "chosen_source_text": "mostaccioli rigati",
+      "disposition": "retained",
+      "external_id": "baked-mostaccioli",
+      "ingredient": "dried mostaccioli rigati",
+      "locator": "i2",
+      "name": "Baked mostaccioli with spicy tomato sauce",
+      "ordinal": 29,
+      "pinned": "1 box mostaccioli rigati or penne rigate",
+      "quantity": null,
+      "reviewed_measure": "1 box mostaccioli rigati",
+      "source": "basedcooking",
+      "unit": "g"
+    },
+    {
+      "after": "Dried red chilies, to taste",
+      "before": "Dried Red Chili's",
+      "chosen_source_text": "Dried Red Chili's",
+      "disposition": "retained",
+      "external_id": "red-lentil-dahl",
+      "ingredient": "dried red chili pepper",
+      "locator": "i12",
+      "name": "Red lentil dal with tomato and lemon",
+      "ordinal": 30,
+      "pinned": "Dried Red Chili's or cayenne pepper, to taste",
+      "quantity": null,
+      "reviewed_measure": "Dried red chilies, to taste",
+      "source": "basedcooking",
+      "unit": "g"
+    },
+    {
+      "after": "2½ quarts canola oil",
+      "before": "canola oil",
+      "chosen_source_text": "canola oil",
+      "disposition": "retained",
+      "external_id": "207337",
+      "ingredient": "canola oil",
+      "locator": "i5",
+      "name": "Crispy ground chicken sandwiches",
+      "ordinal": 31,
+      "pinned": "* 2 ½ quarts peanut or canola oil",
+      "quantity": null,
+      "reviewed_measure": "2½ quarts canola oil",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "4 cups diced fresh tomatoes",
+      "before": "diced tomatoes",
+      "chosen_source_text": "diced tomatoes",
+      "disposition": "retained",
+      "external_id": "108458",
+      "ingredient": "tomato",
+      "locator": "i1",
+      "name": "Creamy cayenne tomato soup",
+      "ordinal": 32,
+      "pinned": "* 4 cups diced tomatoes (canned is fine)",
+      "quantity": null,
+      "reviewed_measure": "4 cups diced fresh tomatoes",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Cooked rice, to serve",
+      "before": "rice",
+      "chosen_source_text": "rice",
+      "disposition": "retained",
+      "external_id": "77626",
+      "ingredient": "cooked rice",
+      "locator": "s8",
+      "name": "Khatti dal with tamarind and pigeon peas over rice",
+      "ordinal": 33,
+      "pinned": "Serve with a roti or poured over rice.",
+      "quantity": null,
+      "reviewed_measure": "Cooked rice, to serve",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "½ kg pickled cucumbers",
+      "before": "pickles — 500 g",
+      "chosen_source_text": "pickles",
+      "disposition": "retained",
+      "external_id": "18238",
+      "ingredient": "pickled cucumber",
+      "locator": "i2",
+      "name": "Bulgarian Snezhanka yogurt and pickle salad",
+      "ordinal": 34,
+      "pinned": "* ½ kg pickles or cucumbers or mixed",
+      "quantity": "500",
+      "reviewed_measure": "½ kg pickled cucumbers",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 tbsp lemon juice",
+      "before": "lemon juice",
+      "chosen_source_text": "lemon juice",
+      "disposition": "retained",
+      "external_id": "18238",
+      "ingredient": "lemon juice",
+      "locator": "i4",
+      "name": "Bulgarian Snezhanka yogurt and pickle salad",
+      "ordinal": 35,
+      "pinned": "* 1 tbsp vinegar or lemon juice",
+      "quantity": null,
+      "reviewed_measure": "1 tbsp lemon juice",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "2 fresh green bell peppers",
+      "before": "green bell peppers — 2 piece",
+      "chosen_source_text": "green bell peppers",
+      "disposition": "retained",
+      "external_id": "18234",
+      "ingredient": "bell pepper",
+      "locator": "i3",
+      "name": "Shopska salad with feta and green bell pepper",
+      "ordinal": 36,
+      "pinned": "* 2 roasted peppers or fresh green bell peppers",
+      "quantity": "2",
+      "reviewed_measure": "2 fresh green bell peppers",
+      "source": "wikibooks",
+      "unit": "piece"
+    },
+    {
+      "after": "2 spoonfuls chopped red onion",
+      "before": "red onion",
+      "chosen_source_text": "red onion",
+      "disposition": "retained",
+      "external_id": "18234",
+      "ingredient": "red onion",
+      "locator": "i5",
+      "name": "Shopska salad with feta and green bell pepper",
+      "ordinal": 37,
+      "pinned": "* 2 spoonfuls chopped red onion or green onion",
+      "quantity": null,
+      "reviewed_measure": "2 spoonfuls chopped red onion",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "½ pound (225 g) feta (optional)",
+      "before": "feta — 225 g",
+      "chosen_source_text": "feta",
+      "disposition": "retained",
+      "external_id": "18234",
+      "ingredient": "feta cheese",
+      "locator": "i6",
+      "name": "Shopska salad with feta and green bell pepper",
+      "ordinal": 38,
+      "pinned": "* ½ pound (225 g) white cheese (feta; optional)",
+      "quantity": "225",
+      "reviewed_measure": "½ pound (225 g) feta (optional)",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 tbsp white wine vinegar",
+      "before": "white wine vinegar",
+      "chosen_source_text": "white wine vinegar",
+      "disposition": "retained",
+      "external_id": "446699",
+      "ingredient": "white wine vinegar",
+      "locator": "i10",
+      "name": "Tofu saltado over pan-fried potatoes",
+      "ordinal": 39,
+      "pinned": "* 1 tbsp rice wine vinegar or white wine vinegar",
+      "quantity": null,
+      "reviewed_measure": "1 tbsp white wine vinegar",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "1 cup peeled, seeded and chopped fresh tomato, plus 1 large tomato, finely diced",
+      "before": "tomato",
+      "chosen_source_text": "tomato",
+      "disposition": "retained",
+      "external_id": "109334",
+      "ingredient": "tomato",
+      "locator": "i6,i12",
+      "name": "Black bean soup with fresh tomatillo salsa",
+      "ordinal": 40,
+      "pinned": "* 1 cup peeled, seeded, and chopped tomato (fresh or canned)\n* 1 large tomato, finely diced",
+      "quantity": null,
+      "reviewed_measure": "1 cup peeled, seeded and chopped fresh tomato, plus 1 large tomato, finely diced",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 tablespoon finely chopped canned chipotle chile",
+      "before": "finely-chopped canned chipotle chile",
+      "chosen_source_text": "finely-chopped canned chipotle chile",
+      "disposition": "retained",
+      "external_id": "109334",
+      "ingredient": "canned chipotle pepper",
+      "locator": "i8",
+      "name": "Black bean soup with fresh tomatillo salsa",
+      "ordinal": 41,
+      "pinned": "* 1 tablespoon finely-chopped canned chipotle chile (or ¼ teaspoon cayenne pepper or to taste)",
+      "quantity": null,
+      "reviewed_measure": "1 tablespoon finely chopped canned chipotle chile",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 jalapeño chile, very finely diced",
+      "before": "jalapeño — 1 piece",
+      "chosen_source_text": "jalapeño",
+      "disposition": "retained",
+      "external_id": "109334",
+      "ingredient": "jalapeno pepper",
+      "locator": "i15",
+      "name": "Black bean soup with fresh tomatillo salsa",
+      "ordinal": 42,
+      "pinned": "* 1 serrano or jalapeño chile, very finely diced",
+      "quantity": "1",
+      "reviewed_measure": "1 jalapeño chile, very finely diced",
+      "source": "wikibooks",
+      "unit": "piece"
+    },
+    {
+      "after": "Crème fraîche, for garnish",
+      "before": "Crème fraîche",
+      "chosen_source_text": "Crème fraîche",
+      "disposition": "retained",
+      "external_id": "109334",
+      "ingredient": "creme fraiche",
+      "locator": "i18",
+      "name": "Black bean soup with fresh tomatillo salsa",
+      "ordinal": 43,
+      "pinned": "* Crème fraîche or sour cream, for garnish",
+      "quantity": null,
+      "reviewed_measure": "Crème fraîche, for garnish",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "清水，以能淹住鸡肉为准",
+      "before": "清水",
+      "chosen_source_text": "清水",
+      "disposition": "retained",
+      "external_id": "howtocook-832e8ac5e9aae360",
+      "ingredient": "water",
+      "locator": "s11",
+      "name": "Shandong-style braised chicken with shiitake and green pepper",
+      "ordinal": 44,
+      "pinned": "6. 倒入香菇水或清水，以能淹住鸡肉为准",
+      "quantity": null,
+      "reviewed_measure": "清水，以能淹住鸡肉为准",
+      "source": "howtocook",
+      "unit": "ml"
+    },
+    {
+      "after": "昂刺鱼 一条",
+      "before": "昂刺鱼 — 1 piece",
+      "chosen_source_text": "昂刺鱼",
+      "disposition": "retained",
+      "external_id": "howtocook-e511d3a4430aac99",
+      "ingredient": "yellow catfish",
+      "locator": "q1",
+      "name": "Chinese yellow catfish and tofu soup",
+      "ordinal": 45,
+      "pinned": "昂刺鱼或者沙光鱼 一条",
+      "quantity": "1",
+      "reviewed_measure": "昂刺鱼 一条",
+      "source": "howtocook",
+      "unit": "piece"
+    },
+    {
+      "after": "Cooked salmon",
+      "before": "Cooked salmon",
+      "chosen_source_text": "Cooked salmon",
+      "disposition": "retained",
+      "external_id": "14077",
+      "ingredient": "cooked salmon",
+      "locator": "n23",
+      "name": "Japanese salmon onigiri wrapped in nori",
+      "ordinal": 46,
+      "pinned": "** Cooked salmon",
+      "quantity": null,
+      "reviewed_measure": "Cooked salmon",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "3+ tablespoons (50 ml) rice vinegar",
+      "before": "rice vinegar — 50 ml",
+      "chosen_source_text": "rice vinegar",
+      "disposition": "retained",
+      "external_id": "17921",
+      "ingredient": "rice vinegar",
+      "locator": "i3",
+      "name": "Tofu pad thai with tamarind and peanuts",
+      "ordinal": 47,
+      "pinned": "*3+ tablespoons (50 ml) white vinegar (or rice vinegar)",
+      "quantity": "50",
+      "reviewed_measure": "3+ tablespoons (50 ml) rice vinegar",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "¼ cup and 1 tablespoon (75 ml) palm sugar",
+      "before": "palm sugar — 75 ml",
+      "chosen_source_text": "palm sugar",
+      "disposition": "retained",
+      "external_id": "17921",
+      "ingredient": "palm sugar",
+      "locator": "i5",
+      "name": "Tofu pad thai with tamarind and peanuts",
+      "ordinal": 48,
+      "pinned": "*¼ cup and 1 tablespoon (75 ml) palm sugar (or granulated sugar)",
+      "quantity": "75",
+      "reviewed_measure": "¼ cup and 1 tablespoon (75 ml) palm sugar",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "½ pound (225 g) tofu",
+      "before": "tofu — 225 g",
+      "chosen_source_text": "tofu",
+      "disposition": "retained",
+      "external_id": "17921",
+      "ingredient": "tofu",
+      "locator": "i9",
+      "name": "Tofu pad thai with tamarind and peanuts",
+      "ordinal": 49,
+      "pinned": "*½ pound (225 g) of shrimp, tofu, chicken, squid, or beef (or a combination thereof)",
+      "quantity": "225",
+      "reviewed_measure": "½ pound (225 g) tofu",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "4 large tomatoes",
+      "before": "4 large — 4 piece",
+      "chosen_source_text": "4 large",
+      "disposition": "retained",
+      "external_id": "461728",
+      "ingredient": "tomato",
+      "locator": "i2",
+      "name": "Karnataka tomato rasam with pigeon peas and coconut",
+      "ordinal": 50,
+      "pinned": "* 4 large (16 oz can) tomatoes OR 2 tbsp tamarind (concentrate extract) paste",
+      "quantity": "4",
+      "reviewed_measure": "4 large tomatoes",
+      "source": "wikibooks",
+      "unit": "piece"
+    },
+    {
+      "after": "1–2 tbsp ghee",
+      "before": "ghee",
+      "chosen_source_text": "ghee",
+      "disposition": "retained",
+      "external_id": "257299",
+      "ingredient": "ghee",
+      "locator": "i13",
+      "name": "Murghi korma with saffron cream and fried onions",
+      "ordinal": 51,
+      "pinned": "* 1–2 tbsp ghee or butter",
+      "quantity": null,
+      "reviewed_measure": "1–2 tbsp ghee",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "2 tbsp coconut cream",
+      "before": "coconut cream",
+      "chosen_source_text": "coconut cream",
+      "disposition": "retained",
+      "external_id": "257299",
+      "ingredient": "coconut cream",
+      "locator": "i16",
+      "name": "Murghi korma with saffron cream and fried onions",
+      "ordinal": 52,
+      "pinned": "* 2 tbsp coconut cream/crushed coconut",
+      "quantity": null,
+      "reviewed_measure": "2 tbsp coconut cream",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": null,
+      "before": "peanut",
+      "chosen_source_text": "peanut",
+      "disposition": "held",
+      "external_id": "eggroll-in-a-bowl",
+      "ingredient": "peanut oil",
+      "locator": "s4",
+      "name": "Ground turkey, cabbage and hoisin skillet",
+      "ordinal": 53,
+      "pinned": "2. In a hot wok or skillet add a few tablespoons of cooking oil, preferably peanut, and a tsp of sesame oil. Add the ground turkey and cook until no longer raw seasoning with soy sauce.",
+      "quantity": null,
+      "reviewed_measure": "A few tablespoons of peanut oil",
+      "source": "basedcooking",
+      "unit": "ml"
+    },
+    {
+      "after": "Red chilies",
+      "before": "Red chilies",
+      "chosen_source_text": "Red chilies",
+      "disposition": "retained",
+      "external_id": "chicken-tomato-spinach-curry",
+      "ingredient": "chili",
+      "locator": "i7",
+      "name": "Chicken, fresh tomato and spinach curry",
+      "ordinal": 54,
+      "pinned": "Red chilies (or red chilli paste)",
+      "quantity": null,
+      "reviewed_measure": "Red chilies",
+      "source": "basedcooking",
+      "unit": "g"
+    },
+    {
+      "after": "Annatto",
+      "before": "annatto",
+      "chosen_source_text": "annatto",
+      "disposition": "retained",
+      "external_id": "464693",
+      "ingredient": "annatto",
+      "locator": "i4",
+      "name": "Filipino kwek-kwek with annatto and spicy vinegar",
+      "ordinal": 55,
+      "pinned": "*Orange food coloring or annatto",
+      "quantity": null,
+      "reviewed_measure": "Annatto",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 cup canned kidney beans, drained and rinsed",
+      "before": "canned beans",
+      "chosen_source_text": "canned beans",
+      "disposition": "retained",
+      "external_id": "5710",
+      "ingredient": "canned kidney bean",
+      "locator": "i1,s2",
+      "name": "Coconut brown rice with kidney beans",
+      "ordinal": 56,
+      "pinned": "*1 cup beans (kidney beans, black beans, pinto beans) (also known as \"peas\"), dried or canned\nDrain and rinse the beans (even canned beans) prior to use.",
+      "quantity": null,
+      "reviewed_measure": "1 cup canned kidney beans, drained and rinsed",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 whole catfish",
+      "before": "catfish — 1 piece",
+      "chosen_source_text": "catfish",
+      "disposition": "retained",
+      "external_id": "113022",
+      "ingredient": "catfish",
+      "locator": "i1",
+      "name": "Vietnamese canh chua catfish soup with pineapple and sour bamboo",
+      "ordinal": 57,
+      "pinned": "* 1 whole catfish or other firm white fish",
+      "quantity": "1",
+      "reviewed_measure": "1 whole catfish",
+      "source": "wikibooks",
+      "unit": "piece"
+    },
+    {
+      "after": "6 cups chicken stock or broth",
+      "before": "chicken stock or broth",
+      "chosen_source_text": "chicken stock or broth",
+      "disposition": "retained",
+      "external_id": "23143",
+      "ingredient": "chicken stock",
+      "locator": "i1",
+      "name": "Chinese hot and sour soup with chicken and tofu",
+      "ordinal": 58,
+      "pinned": "* 6 cups chicken stock or broth (or 4 cups water and 4 chicken bouillon cubes)",
+      "quantity": null,
+      "reviewed_measure": "6 cups chicken stock or broth",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "⅓ cup cooked shredded chicken",
+      "before": "cooked shredded chicken",
+      "chosen_source_text": "cooked shredded chicken",
+      "disposition": "retained",
+      "external_id": "23143",
+      "ingredient": "cooked chicken",
+      "locator": "i3",
+      "name": "Chinese hot and sour soup with chicken and tofu",
+      "ordinal": 59,
+      "pinned": "* ⅓ cup cooked shredded chicken or pork",
+      "quantity": null,
+      "reviewed_measure": "⅓ cup cooked shredded chicken",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "¼ cup (60 ml) white wine",
+      "before": "white wine — 60 ml",
+      "chosen_source_text": "white wine",
+      "disposition": "retained",
+      "external_id": "85651",
+      "ingredient": "white wine",
+      "locator": "i12",
+      "name": "Slow-cooked chicken cacciatore with tomato and mushrooms",
+      "ordinal": 60,
+      "pinned": "* ¼ cup (60 ml) of white wine, chicken broth, or alcohol-free white wine",
+      "quantity": "60",
+      "reviewed_measure": "¼ cup (60 ml) white wine",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "Ground beef — source gives 500 g (½ lb), conflicting equivalents",
+      "before": "beef",
+      "chosen_source_text": "beef",
+      "disposition": "retained",
+      "external_id": "207546",
+      "ingredient": "ground beef",
+      "locator": "i2",
+      "name": "Bell peppers stuffed with beef and rice in tomato sauce",
+      "ordinal": 61,
+      "pinned": "* 500 g (½ lb) ground meat of your choice (e.g. beef, pork, or a mixture)",
+      "quantity": null,
+      "reviewed_measure": "Ground beef — source gives 500 g (½ lb), conflicting equivalents",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 tablespoon chopped fresh cilantro",
+      "before": "chopped fresh cilantro",
+      "chosen_source_text": "chopped fresh cilantro",
+      "disposition": "retained",
+      "external_id": "128587",
+      "ingredient": "coriander leaf",
+      "locator": "i7",
+      "name": "Chicken tortilla soup with Monterey Jack and olives",
+      "ordinal": 62,
+      "pinned": "* 1 tablespoon chopped fresh cilantro or 1 teaspoon dried cilantro",
+      "quantity": null,
+      "reviewed_measure": "1 tablespoon chopped fresh cilantro",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 jalapeño, seeded and diced (optional)",
+      "before": "jalapeno — 1 piece",
+      "chosen_source_text": "jalapeno",
+      "disposition": "retained",
+      "external_id": "128587",
+      "ingredient": "jalapeno pepper",
+      "locator": "i11",
+      "name": "Chicken tortilla soup with Monterey Jack and olives",
+      "ordinal": 63,
+      "pinned": "* 1 jalapeno, seeded and diced, or ½ teaspoon dried cayenne pepper (optional, Tabasco sauce can be added to individual bowls to adjust heat to taste)",
+      "quantity": "1",
+      "reviewed_measure": "1 jalapeño, seeded and diced (optional)",
+      "source": "wikibooks",
+      "unit": "piece"
+    },
+    {
+      "after": "Crunchy tortilla chips",
+      "before": "tortilla chips",
+      "chosen_source_text": "tortilla chips",
+      "disposition": "retained",
+      "external_id": "128587",
+      "ingredient": "corn tortilla chips",
+      "locator": "i12",
+      "name": "Chicken tortilla soup with Monterey Jack and olives",
+      "ordinal": 64,
+      "pinned": "* Crunchy tortillas or tortilla chips",
+      "quantity": null,
+      "reviewed_measure": "Crunchy tortilla chips",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Grated Monterey Jack",
+      "before": "Monterey Jack",
+      "chosen_source_text": "Monterey Jack",
+      "disposition": "retained",
+      "external_id": "128587",
+      "ingredient": "monterey jack cheese",
+      "locator": "i13",
+      "name": "Chicken tortilla soup with Monterey Jack and olives",
+      "ordinal": 65,
+      "pinned": "* Grated Monterey Jack or other Mexican cheeses",
+      "quantity": null,
+      "reviewed_measure": "Grated Monterey Jack",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Water",
+      "before": "Water",
+      "chosen_source_text": "Water",
+      "disposition": "retained",
+      "external_id": "180182",
+      "ingredient": "water",
+      "locator": "i6",
+      "name": "Szegedin pork and sauerkraut goulash",
+      "ordinal": 66,
+      "pinned": "* Water or beef stock",
+      "quantity": null,
+      "reviewed_measure": "Water",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "½ cup olives (pitted)",
+      "before": "olives (pitted)",
+      "chosen_source_text": "olives (pitted)",
+      "disposition": "retained",
+      "external_id": "298548",
+      "ingredient": "olive",
+      "locator": "i4",
+      "name": "Dominican locrio chicken and rice with olives",
+      "ordinal": 67,
+      "pinned": "* ½ cup olives (pitted) or capers",
+      "quantity": null,
+      "reviewed_measure": "½ cup olives (pitted)",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "5¼ cups chicken stock",
+      "before": "chicken stock",
+      "chosen_source_text": "chicken stock",
+      "disposition": "retained",
+      "external_id": "298548",
+      "ingredient": "chicken stock",
+      "locator": "i10",
+      "name": "Dominican locrio chicken and rice with olives",
+      "ordinal": 68,
+      "pinned": "* 5¼ cups chicken stock or water",
+      "quantity": null,
+      "reviewed_measure": "5¼ cups chicken stock",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "3 cups dried pinto beans",
+      "before": "pinto beans",
+      "chosen_source_text": "pinto beans",
+      "disposition": "retained",
+      "external_id": "113272",
+      "ingredient": "dried pinto bean",
+      "locator": "i1",
+      "name": "Tuscan bean, spelt and sausage soup",
+      "ordinal": 69,
+      "pinned": "* 3 cups cranberry or pinto beans",
+      "quantity": null,
+      "reviewed_measure": "3 cups dried pinto beans",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 cup spelt berries",
+      "before": "spelt",
+      "chosen_source_text": "spelt",
+      "disposition": "retained",
+      "external_id": "113272",
+      "ingredient": "spelt berry",
+      "locator": "i2",
+      "name": "Tuscan bean, spelt and sausage soup",
+      "ordinal": 70,
+      "pinned": "* 1 cup spelt or wheat berries (available at gourmet-food shops)",
+      "quantity": null,
+      "reviewed_measure": "1 cup spelt berries",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "5 cups homemade chicken stock, plus more if needed",
+      "before": "homemade chicken stock",
+      "chosen_source_text": "homemade chicken stock",
+      "disposition": "retained",
+      "external_id": "113272",
+      "ingredient": "chicken stock",
+      "locator": "i10",
+      "name": "Tuscan bean, spelt and sausage soup",
+      "ordinal": 71,
+      "pinned": "* 5 cups homemade chicken stock, or canned low-sodium stock, plus more if needed",
+      "quantity": null,
+      "reviewed_measure": "5 cups homemade chicken stock, plus more if needed",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "1 cup peeled, seeded and diced fresh tomatoes",
+      "before": "diced tomatoes",
+      "chosen_source_text": "diced tomatoes",
+      "disposition": "retained",
+      "external_id": "113272",
+      "ingredient": "tomato",
+      "locator": "i11",
+      "name": "Tuscan bean, spelt and sausage soup",
+      "ordinal": 72,
+      "pinned": "* 1 cup peeled, seeded, and diced tomatoes, or drained canned diced tomatoes",
+      "quantity": null,
+      "reviewed_measure": "1 cup peeled, seeded and diced fresh tomatoes",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "2 cans (2 lbs) cannellini beans, drained",
+      "before": "cannellini",
+      "chosen_source_text": "cannellini",
+      "disposition": "retained",
+      "external_id": "127703",
+      "ingredient": "canned cannellini bean",
+      "locator": "i1",
+      "name": "White bean and basil soup with garlic croutons",
+      "ordinal": 73,
+      "pinned": "* 2 cans (2 lbs) white beans, such as cannellini, drained",
+      "quantity": null,
+      "reviewed_measure": "2 cans (2 lbs) cannellini beans, drained",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "¼ cup packed fresh basil leaves",
+      "before": "fresh basil leaves",
+      "chosen_source_text": "fresh basil leaves",
+      "disposition": "retained",
+      "external_id": "127703",
+      "ingredient": "basil",
+      "locator": "i5",
+      "name": "White bean and basil soup with garlic croutons",
+      "ordinal": 74,
+      "pinned": "* ¼ cup packed fresh basil leaves, or 1 teaspoon dried basil leaves",
+      "quantity": null,
+      "reviewed_measure": "¼ cup packed fresh basil leaves",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 cup sour orange juice for the marinade and 1 cup for the salsa",
+      "before": "sour orange juice",
+      "chosen_source_text": "sour orange juice",
+      "disposition": "retained",
+      "external_id": "cochinita-pibil",
+      "ingredient": "sour orange juice",
+      "locator": "i5,i20",
+      "name": "Yucatecan cochinita pibil with radish-habanero salsa",
+      "ordinal": 75,
+      "pinned": "1 cup sour orange juice (or ½ cup vinegar + ½ cup regular orange juice)\n1 cup sour orange juice (or vinegar)",
+      "quantity": null,
+      "reviewed_measure": "1 cup sour orange juice for the marinade and 1 cup for the salsa",
+      "source": "basedcooking",
+      "unit": "ml"
+    },
+    {
+      "after": "2 kg pork loin, cut into 5 cm pieces",
+      "before": "pork loin — 2000 g",
+      "chosen_source_text": "pork loin",
+      "disposition": "retained",
+      "external_id": "frijol-con-puerco",
+      "ingredient": "pork loin",
+      "locator": "i2",
+      "name": "Yucatecan black beans with pork loin and tortillas",
+      "ordinal": 76,
+      "pinned": "**2 kg** of pork loin or ribs cut into **5 cm** pieces, it can be mixture of the two.",
+      "quantity": "2000",
+      "reviewed_measure": "2 kg pork loin, cut into 5 cm pieces",
+      "source": "basedcooking",
+      "unit": "g"
+    },
+    {
+      "after": "4 branches of fresh epazote",
+      "before": "epazote",
+      "chosen_source_text": "epazote",
+      "disposition": "retained",
+      "external_id": "frijol-con-puerco",
+      "ingredient": "epazote",
+      "locator": "i4",
+      "name": "Yucatecan black beans with pork loin and tortillas",
+      "ordinal": 77,
+      "pinned": "**4 branches of fresh _epazote_**, or **15 branches of coriander** tied with kitchen twine.",
+      "quantity": null,
+      "reviewed_measure": "4 branches of fresh epazote",
+      "source": "basedcooking",
+      "unit": "g"
+    },
+    {
+      "after": "15–20 sweet basil leaves",
+      "before": "sweet basil leaves",
+      "chosen_source_text": "sweet basil leaves",
+      "disposition": "retained",
+      "external_id": "372176",
+      "ingredient": "basil",
+      "locator": "i9",
+      "name": "Thai basil chicken and green beans with fried egg and rice",
+      "ordinal": 78,
+      "pinned": "*15–20 Thai or sweet basil leaves",
+      "quantity": null,
+      "reviewed_measure": "15–20 sweet basil leaves",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "2 tbsp (30 ml) sesame seed",
+      "before": "sesame seed — 30 ml",
+      "chosen_source_text": "sesame seed",
+      "disposition": "retained",
+      "external_id": "128964",
+      "ingredient": "sesame seed",
+      "locator": "i4",
+      "name": "Steamed asparagus with toasted sesame and soy",
+      "ordinal": 79,
+      "pinned": "*2 tbsp (30 ml) sesame seed (If available, use Gomasio instead, and omit the salt)",
+      "quantity": "30",
+      "reviewed_measure": "2 tbsp (30 ml) sesame seed",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "Chapattis, to serve",
+      "before": "chapattis",
+      "chosen_source_text": "chapattis",
+      "disposition": "retained",
+      "external_id": "4989",
+      "ingredient": "chapatti",
+      "locator": "s8",
+      "name": "Masaledaar chole with chapatti",
+      "ordinal": 80,
+      "pinned": "Garnish with cilantro and serve with chapattis or paratha.",
+      "quantity": null,
+      "reviewed_measure": "Chapattis, to serve",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "500 g of cooked chickpeas",
+      "before": "500 g of cooked chickpeas — 500 g",
+      "chosen_source_text": "500 g of cooked chickpeas",
+      "disposition": "retained",
+      "external_id": "188298",
+      "ingredient": "cooked chickpea",
+      "locator": "i1",
+      "name": "Peanut and chickpea stew with zucchini over rice",
+      "ordinal": 81,
+      "pinned": "* 150 g of dry or 500 g of cooked chickpeas",
+      "quantity": "500",
+      "reviewed_measure": "500 g of cooked chickpeas",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "6–8 medium tomatoes, chopped",
+      "before": "medium tomatoes, chopped",
+      "chosen_source_text": "medium tomatoes, chopped",
+      "disposition": "retained",
+      "external_id": "188298",
+      "ingredient": "tomato",
+      "locator": "i5",
+      "name": "Peanut and chickpea stew with zucchini over rice",
+      "ordinal": 82,
+      "pinned": "* 6–8 medium tomatoes, chopped, or 2–3 cups of canned tomatoes",
+      "quantity": null,
+      "reviewed_measure": "6–8 medium tomatoes, chopped",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 small eggplant, quartered and sliced",
+      "before": "1 small eggplant — 1 piece",
+      "chosen_source_text": "1 small eggplant",
+      "disposition": "retained",
+      "external_id": "3484",
+      "ingredient": "eggplant",
+      "locator": "i4",
+      "name": "Eggplant and chickpea skillet with broccoli over rice",
+      "ordinal": 83,
+      "pinned": "*1 small eggplant (aubergine) or 2 Italian eggplants, quartered and sliced",
+      "quantity": "1",
+      "reviewed_measure": "1 small eggplant, quartered and sliced",
+      "source": "wikibooks",
+      "unit": "piece"
+    },
+    {
+      "after": "8–12 fresh Thai basil leaves",
+      "before": "Thai basil",
+      "chosen_source_text": "Thai basil",
+      "disposition": "retained",
+      "external_id": "3484",
+      "ingredient": "thai basil",
+      "locator": "i10",
+      "name": "Eggplant and chickpea skillet with broccoli over rice",
+      "ordinal": 84,
+      "pinned": "*8–12 fresh basil leaves (preferably Thai basil)",
+      "quantity": null,
+      "reviewed_measure": "8–12 fresh Thai basil leaves",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Cooked rice, to serve",
+      "before": "rice",
+      "chosen_source_text": "rice",
+      "disposition": "retained",
+      "external_id": "3484",
+      "ingredient": "cooked rice",
+      "locator": "s5",
+      "name": "Eggplant and chickpea skillet with broccoli over rice",
+      "ordinal": 85,
+      "pinned": "Serve over rice or couscous.",
+      "quantity": null,
+      "reviewed_measure": "Cooked rice, to serve",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 teacup moong dhal (split mung beans)",
+      "before": "moong dhal",
+      "chosen_source_text": "moong dhal",
+      "disposition": "retained",
+      "external_id": "45325",
+      "ingredient": "split mung bean",
+      "locator": "i2",
+      "name": "South Asian moong dal and rice khichdi with ghee",
+      "ordinal": 86,
+      "pinned": "* 1 teacup dal (e.g. moong dhal, arhar dal or masoor dal or combination thereof)",
+      "quantity": null,
+      "reviewed_measure": "1 teacup moong dhal (split mung beans)",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Ghee, to serve",
+      "before": "ghee",
+      "chosen_source_text": "ghee",
+      "disposition": "retained",
+      "external_id": "45325",
+      "ingredient": "ghee",
+      "locator": "s5",
+      "name": "South Asian moong dal and rice khichdi with ghee",
+      "ordinal": 87,
+      "pinned": "Allow to cool. Serve with ghee or buttermilk.",
+      "quantity": null,
+      "reviewed_measure": "Ghee, to serve",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "250 g smoked salmon, chopped",
+      "before": "smoked — 250 g",
+      "chosen_source_text": "smoked",
+      "disposition": "retained",
+      "external_id": "159957",
+      "ingredient": "smoked salmon",
+      "locator": "i3",
+      "name": "Creamy smoked salmon and dill spaghetti",
+      "ordinal": 88,
+      "pinned": "* 250 g smoked or fresh salmon, chopped",
+      "quantity": "250",
+      "reviewed_measure": "250 g smoked salmon, chopped",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "3 tablespoons (45 g) butter",
+      "before": "butter — 45 g",
+      "chosen_source_text": "butter",
+      "disposition": "retained",
+      "external_id": "254772",
+      "ingredient": "butter",
+      "locator": "i1",
+      "name": "Creamy tuna and pea curry over rice",
+      "ordinal": 89,
+      "pinned": "* 3 tablespoons (45 g / 45 ml) butter or olive oil",
+      "quantity": "45",
+      "reviewed_measure": "3 tablespoons (45 g) butter",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "100 g (3½ oz) frozen peas",
+      "before": "peas — 100 g",
+      "chosen_source_text": "peas",
+      "disposition": "retained",
+      "external_id": "254772",
+      "ingredient": "frozen pea",
+      "locator": "i6",
+      "name": "Creamy tuna and pea curry over rice",
+      "ordinal": 90,
+      "pinned": "* 100 g (3½ oz) frozen vegetables, such as carrot slices, green beans, or peas",
+      "quantity": "100",
+      "reviewed_measure": "100 g (3½ oz) frozen peas",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Fresh parsley, chopped, for garnish",
+      "before": "parsley",
+      "chosen_source_text": "parsley",
+      "disposition": "retained",
+      "external_id": "457197",
+      "ingredient": "parsley",
+      "locator": "i12",
+      "name": "Ethiopian mesir wat red lentil stew with berbere",
+      "ordinal": 91,
+      "pinned": "* Fresh parsley or cilantro, chopped, for garnish",
+      "quantity": null,
+      "reviewed_measure": "Fresh parsley, chopped, for garnish",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Injera, to serve",
+      "before": "injera",
+      "chosen_source_text": "injera",
+      "disposition": "retained",
+      "external_id": "457197",
+      "ingredient": "injera",
+      "locator": "s11",
+      "name": "Ethiopian mesir wat red lentil stew with berbere",
+      "ordinal": 92,
+      "pinned": "Garnish with fresh chopped parsley or cilantro. Enjoy hot with injera or bread.",
+      "quantity": null,
+      "reviewed_measure": "Injera, to serve",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "¼ cup milk",
+      "before": "milk",
+      "chosen_source_text": "milk",
+      "disposition": "retained",
+      "external_id": "111143",
+      "ingredient": "milk",
+      "locator": "i9",
+      "name": "Creamy shrimp and corn chowder with dill",
+      "ordinal": 93,
+      "pinned": "* ¼ cup light cream or milk",
+      "quantity": null,
+      "reviewed_measure": "¼ cup milk",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "2 tbsp canola oil",
+      "before": "canola oil",
+      "chosen_source_text": "canola oil",
+      "disposition": "retained",
+      "external_id": "252233",
+      "ingredient": "canola oil",
+      "locator": "i1",
+      "name": "Smoked salmon chowder with potatoes and tarragon",
+      "ordinal": 94,
+      "pinned": "*2 tbsp grape seed/safflower/canola oil",
+      "quantity": null,
+      "reviewed_measure": "2 tbsp canola oil",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "½ gallon salmon stock",
+      "before": "salmon",
+      "chosen_source_text": "salmon",
+      "disposition": "retained",
+      "external_id": "252233",
+      "ingredient": "fish stock",
+      "locator": "i8",
+      "name": "Smoked salmon chowder with potatoes and tarragon",
+      "ordinal": 95,
+      "pinned": "*½ gallon salmon/fish stock",
+      "quantity": null,
+      "reviewed_measure": "½ gallon salmon stock",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "1 cup small macaroni",
+      "before": "small macaroni",
+      "chosen_source_text": "small macaroni",
+      "disposition": "retained",
+      "external_id": "456865",
+      "ingredient": "dried macaroni",
+      "locator": "i3",
+      "name": "Egyptian koshari with lentils and crispy onions",
+      "ordinal": 96,
+      "pinned": "* 1 cup small macaroni or short pasta",
+      "quantity": null,
+      "reviewed_measure": "1 cup small macaroni",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Fresh parsley, chopped, for garnish",
+      "before": "parsley",
+      "chosen_source_text": "parsley",
+      "disposition": "retained",
+      "external_id": "456865",
+      "ingredient": "parsley",
+      "locator": "i14",
+      "name": "Egyptian koshari with lentils and crispy onions",
+      "ordinal": 97,
+      "pinned": "* Fresh parsley or cilantro, chopped (for garnish)",
+      "quantity": null,
+      "reviewed_measure": "Fresh parsley, chopped, for garnish",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "2 cups cooked chicken",
+      "before": "cooked chicken",
+      "chosen_source_text": "cooked chicken",
+      "disposition": "retained",
+      "external_id": "132729",
+      "ingredient": "cooked chicken",
+      "locator": "i4",
+      "name": "Peanut chicken and celery stir-fry over rice",
+      "ordinal": 98,
+      "pinned": "* 2 cups cooked chicken or turkey",
+      "quantity": null,
+      "reviewed_measure": "2 cups cooked chicken",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "4 cups water for cooking, plus water to rinse the rice",
+      "before": "water",
+      "chosen_source_text": "water",
+      "disposition": "retained",
+      "external_id": "456835",
+      "ingredient": "water",
+      "locator": "i16,s1",
+      "name": "Gambian one-pot seasoned rice and lamb with peppers",
+      "ordinal": 99,
+      "pinned": "* 4 cups water or broth\nRinse the long-grain rice under cold water until the water runs clear. Set aside.",
+      "quantity": null,
+      "reviewed_measure": "4 cups water for cooking, plus water to rinse the rice",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "Fresh parsley, chopped, for garnish",
+      "before": "parsley",
+      "chosen_source_text": "parsley",
+      "disposition": "retained",
+      "external_id": "456835",
+      "ingredient": "parsley",
+      "locator": "i17",
+      "name": "Gambian one-pot seasoned rice and lamb with peppers",
+      "ordinal": 100,
+      "pinned": "* Fresh parsley or cilantro, chopped (for garnish)",
+      "quantity": null,
+      "reviewed_measure": "Fresh parsley, chopped, for garnish",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 cup bulgur",
+      "before": "bulgur",
+      "chosen_source_text": "bulgur",
+      "disposition": "retained",
+      "external_id": "138197",
+      "ingredient": "bulgur",
+      "locator": "i5",
+      "name": "Bulgur pilaf with mushrooms, celery and dill",
+      "ordinal": 101,
+      "pinned": "* 1 cup bulgur or cracked wheat",
+      "quantity": null,
+      "reviewed_measure": "1 cup bulgur",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "2 cups vegetable broth",
+      "before": "vegetable",
+      "chosen_source_text": "vegetable",
+      "disposition": "retained",
+      "external_id": "138197",
+      "ingredient": "vegetable stock",
+      "locator": "i10",
+      "name": "Bulgur pilaf with mushrooms, celery and dill",
+      "ordinal": 102,
+      "pinned": "* 2 cups chicken or vegetable broth",
+      "quantity": null,
+      "reviewed_measure": "2 cups vegetable broth",
+      "source": "wikibooks",
+      "unit": "ml"
+    },
+    {
+      "after": "Fresh parsley, chopped, for garnish",
+      "before": "parsley",
+      "chosen_source_text": "parsley",
+      "disposition": "retained",
+      "external_id": "457281",
+      "ingredient": "parsley",
+      "locator": "i15",
+      "name": "Ethiopian mushroom tibs with berbere and rice",
+      "ordinal": 103,
+      "pinned": "* Fresh parsley or cilantro, chopped, for garnish",
+      "quantity": null,
+      "reviewed_measure": "Fresh parsley, chopped, for garnish",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "Cooked rice, to serve",
+      "before": "rice",
+      "chosen_source_text": "rice",
+      "disposition": "retained",
+      "external_id": "457281",
+      "ingredient": "cooked rice",
+      "locator": "s8",
+      "name": "Ethiopian mushroom tibs with berbere and rice",
+      "ordinal": 104,
+      "pinned": "Serve hot as a main course or a side dish, accompanied by injera or rice.",
+      "quantity": null,
+      "reviewed_measure": "Cooked rice, to serve",
+      "source": "wikibooks",
+      "unit": "g"
+    },
+    {
+      "after": "1 tablespoon chopped parsley",
+      "before": "parsley",
+      "chosen_source_text": "parsley",
+      "disposition": "retained",
+      "external_id": "256191",
+      "ingredient": "parsley",
+      "locator": "i7",
+      "name": "Baked tuna and ricotta fishcakes with capers",
+      "ordinal": 105,
+      "pinned": "* 1 tablespoon chopped parsley or basil",
+      "quantity": null,
+      "reviewed_measure": "1 tablespoon chopped parsley",
+      "source": "wikibooks",
+      "unit": "g"
+    }
+  ]
+}

@@ -105,12 +105,7 @@ class _MealCardState extends State<MealCard>
               children: [
                 _Detail(Icons.schedule_outlined, meal.timingLabel),
                 _Detail(Icons.people_outline, meal.servingsLabel),
-                _Detail(
-                  Icons.shopping_bag_outlined,
-                  meal.estimatedAdditionalCost == null
-                      ? 'Total cost unavailable'
-                      : '${meal.formattedCost} estimated additional',
-                ),
+                _Detail(Icons.shopping_bag_outlined, meal.costLabel),
               ],
             ),
             const SizedBox(height: 6),
@@ -143,7 +138,7 @@ class _MealCardState extends State<MealCard>
               )
             else
               Text(
-                'To pick up (${meal.missingIngredients.length}): ${meal.missingIngredients.map((e) => '${e.displayName} · ${e.formattedCost}').join(', ')}',
+                'To pick up (${meal.missingIngredients.length}): ${meal.missingIngredients.map((e) => meal.incompletePrice ? e.displayName : '${e.displayName} · ${e.formattedCost}').join(', ')}',
                 style: const TextStyle(fontSize: 11, color: AppPalette.muted),
               ),
             if (meal.coveredIngredients.isNotEmpty) ...[

@@ -10,6 +10,7 @@ import '../../../shared/widgets/index_navigation.dart';
 import '../../constraints/providers/constraints_provider.dart';
 import '../../pantry/providers/pantry_provider.dart';
 import '../providers/recommendations_provider.dart';
+import '../widgets/incomplete_cost_section.dart';
 import '../widgets/meal_results_list.dart';
 import '../widgets/craving_input.dart';
 import '../widgets/recipe_discovery_summary.dart';
@@ -38,8 +39,16 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(recommendationsProvider);
-    final pantryCount = ref.watch(pantryProvider).length;
+    final pantry = ref.watch(pantryProvider);
+    final pantryCount = pantry.length;
     final constraints = ref.watch(constraintsProvider);
+    final showPriceBrowse =
+        (constraints.budget ?? 0) > 0 &&
+        !constraints.cookNow &&
+        !state.isStale &&
+        state.response != null &&
+        state.response?.cravingStatus != 'restriction_guidance' &&
+        state.response?.cravingStatus != 'food_safety_guidance';
 
     return AppScaffold(
       currentRoute: AppRoutes.recommendations,
@@ -179,30 +188,39 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
           AppPanel(
             color: AppPalette.gold.withValues(alpha: 0.22),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
-                  Icons.info_outline,
-                  color: AppPalette.amber,
-                  size: 20,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    'Your pantry or needs have changed. Refresh to update results.',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppPalette.charcoal,
-                      fontWeight: FontWeight.w600,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(
+                      Icons.info_outline,
+                      color: AppPalette.amber,
+                      size: 20,
                     ),
-                  ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Your pantry or needs have changed. Refresh to update results.',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: AppPalette.charcoal,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                TextButton(
-                  onPressed: state.isLoading || state.isRateLimited
-                      ? null
-                      : () => ref
-                            .read(recommendationsProvider.notifier)
-                            .fetchRecommendations(force: true),
-                  child: const Text('Update now'),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    onPressed: state.isLoading || state.isRateLimited
+                        ? null
+                        : () => ref
+                              .read(recommendationsProvider.notifier)
+                              .fetchRecommendations(force: true),
+                    child: const Text('Update now'),
+                  ),
                 ),
               ],
             ),
@@ -233,9 +251,24 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
 
         // Result content with smooth AnimatedSwitcher
         AnimatedSwitcher(
+          key: const ValueKey('recommendation_results'),
           duration: AppMotion.duration(context, 280),
           child: _buildStateContent(context, state),
         ),
+        if (showPriceBrowse) ...[
+          const SizedBox(height: 24),
+          IncompleteCostSection(
+            key: ValueKey((
+              ref.watch(recommendationsProvider.notifier),
+              constraints,
+              pantry,
+              state.searchMode,
+              state.generation,
+            )),
+            budget: constraints.budget!,
+            hasCraving: constraints.craving.isNotEmpty,
+          ),
+        ],
       ],
     );
   }
