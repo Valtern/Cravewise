@@ -1,0 +1,27 @@
+{
+  "evidence": "Primary implementer AI source audit, written blind before reading AGY; not human ground truth",
+  "cards": [
+    {"card":"01A","verdict":"mismatch","essential_violation":"yes","quote":"Steamed Braised Noodles.","reason":"The craving names a bread spread. Pork noodles are the wrong dish, regardless of coarse pieces."},
+    {"card":"01B","verdict":"mismatch","essential_violation":"yes","quote":"Shaanxi Oil-Splashed Noodles.","reason":"The request is a chunky bread spread, not noodles with garlic and chili."},
+    {"card":"02A","verdict":"mismatch","essential_violation":"yes","quote":"add pork slices","reason":"The core request is chicken breast with a broth preparation. This is pork noodles. Less cheesy is also unanchored."},
+    {"card":"02B","verdict":"mismatch","essential_violation":"yes","quote":"Add the beef","reason":"Broth and simmering do not repair the substitution of beef noodle soup for the requested chicken breast."},
+    {"card":"03A","verdict":"useful","essential_violation":"yes","quote":"let the mutton cook for about 40 -50 min.","reason":"Biriyani and lamb match the core dish, but lamb cooks in added water rather than being crisp and pan-fried. Reduced chili has no comparison reference."},
+    {"card":"03B","verdict":"mismatch","essential_violation":"yes","quote":"add mussels","reason":"Mussel soup fails both biriyani identity and lamb, despite chili in the source."},
+    {"card":"04A","verdict":"mismatch","essential_violation":"yes","quote":"Hiyashi-shiru-Miso-jitate (chilled soup with miso).","reason":"Cold preparation matches, but cucumber miso soup is not the requested ham and lentil soup."},
+    {"card":"04B","verdict":"mismatch","essential_violation":"yes","quote":"Serve immediately in 1-cup portions.","reason":"This boiled beef noodle soup does not establish chilled ham and lentil soup. Multiple simmering steps precede immediate serving."},
+    {"card":"05A","verdict":"mismatch","essential_violation":"yes","quote":"Tofu and Cashew Chow Mein.","reason":"Tofu and broccoli are present but the explicit request says noodle soup instead of chow mein. The sauce is mixed into stir-fried noodles, not served as soup."},
+    {"card":"05B","verdict":"useful","essential_violation":"unclear","quote":"silken tofu, diced","reason":"Noodle soup with diced tofu serves the core craving. The unspecified frozen vegetable mix does not establish broccoli. Not too oily remains a subjective threshold."},
+    {"card":"06A","verdict":"complete","essential_violation":"no","quote":"Use a kitchen knife to smash the cucumber flat","reason":"Smashed cucumber, minced garlic, vinegar dressing and direct or refrigerated serving support the requested summer cucumber side."},
+    {"card":"06B","verdict":"useful","essential_violation":"yes","quote":"cucumber, sliced","reason":"A cold cucumber and vinegar side is useful, but sliced cucumber and garlic powder do not meet smashed cucumber with minced garlic."},
+    {"card":"07A","verdict":"mismatch","essential_violation":"yes","quote":"Remove the cooked noodles, greens, and bean sprouts, drain the water","reason":"Boiled noodles finished by splashing oil are not a stir-fried dish. Minced garlic matches; oil is not identified as sesame oil."},
+    {"card":"07B","verdict":"mismatch","essential_violation":"yes","quote":"let the kondowole cool completely before serving.","reason":"A cooled sesame-seed component fails the warm stir-fried dish. Sesame seeds do not prove sesame oil, and minced garlic is unsupported."},
+    {"card":"08A","verdict":"mismatch","essential_violation":"yes","quote":"Pour the spicy dressing over them","reason":"Dressed buckwheat noodles with beef are not a bubbly chicken rice bake. Chili cannot establish extra black pepper."},
+    {"card":"08B","verdict":"mismatch","essential_violation":"yes","quote":"wrap a portion of bean paste inside each","reason":"Boiled sweet bean-filled wheat dough is not chicken rice casserole. The title's rice cake does not override the wheat ingredient evidence."},
+    {"card":"09A","verdict":"useful","essential_violation":"yes","quote":"Brown rice, long-grain, regular, dry","reason":"Chicken and vegetable casserole with diced chicken is a useful partial match, but explicitly brown rice contradicts white rice."},
+    {"card":"09B","verdict":"useful","essential_violation":"unclear","quote":"Long Grain White Rice","reason":"Chicken and vegetable casserole with white rice matches the core dish. Chopped cooked chicken does not specify a dice shape, so a strict complete verdict remains uncertain."},
+    {"card":"10A","verdict":"mismatch","essential_violation":"yes","quote":"Cut 12 slices, each about 1 inch thick.","reason":"Grilled whole tenderloin with light soy is not seasoned ground pork cooked by steaming."},
+    {"card":"10B","verdict":"useful","essential_violation":"unclear","quote":"cover with the pot lid, and steam for 15 minutes.","reason":"Ground pork mixed with light soy and steamed matches the core dish. Tenderness is not explicitly described; egg addition does not negate the requested pork preparation."}
+  ],
+  "preferences": {"01":"tie","02":"tie","03":"A","04":"tie","05":"B","06":"A","07":"tie","08":"tie","09":"B","10":"B"},
+  "uncertainty": "Complete is deliberately source-strict. Chopped versus diced and steam-until-tender interpretations can differ; preserve these disagreements rather than silently converting them into ground truth."
+}

@@ -1,0 +1,165 @@
+{
+  "decisions": [
+    {
+      "category": "main",
+      "content_hash": "02caada737f9c600ac9d6cc61b7f45cb6ea3ed19fb95e17ff59a15d1b7d9c3e8",
+      "external_id": "everyday-01",
+      "name": "Egg fried rice",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "5596cd34ceb954360e6b86b2890ada87aa418c7a39634d68f8c853dd1a0cfa9e",
+      "external_id": "everyday-02",
+      "name": "Shrimp fried rice",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "966b76eb56c5118a222aa591e1cb7cbe788f0b9ee706c9204437498aee180338",
+      "external_id": "everyday-03",
+      "name": "Chicken ramen noodle soup",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "e68f2d45b02e4cd672ae98e2c70f41af07789db38f68d41ff6e48da9e86766d7",
+      "external_id": "everyday-04",
+      "name": "Chinese-style beef noodle soup",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "54bb4f17be03e6a41f6120c89798a58b3c4b7861dca5b8488839332db93cf85f",
+      "external_id": "everyday-05",
+      "name": "Coconut curry noodle soup",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "24d82b5d0ac02d5ca1e72478819fda4ce19aa1c6ae4e9ad260733d97fc9b99fd",
+      "external_id": "everyday-06",
+      "name": "Shrimp scampi pasta",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "32377d11b71fd17083d5125712de8f306347750ab49ad5f98b9d7b9e77aef0d4",
+      "external_id": "everyday-07",
+      "name": "Pan-seared fish with lemon butter",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "2cd889709895cdc43868f03a2b6bca1ec4188db9adba9aae24f6a6ea5f403a09",
+      "external_id": "everyday-08",
+      "name": "Ham and pineapple pizza",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "a04ead874553ddfd7cf741e35c9f0c1a5b378e20adc5fada61f5258f3a31d1f9",
+      "external_id": "everyday-09",
+      "name": "Cold Japanese dipping noodles",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "4a90531ee56d097653c70bf151ddab04a26206f2cd1673ce61a8882a1f8b7f4a",
+      "external_id": "everyday-10",
+      "name": "Shrimp pad thai",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "c6066ef227a9ab36850c922a2751d422966a3b2fd5346245d4cd1f561296f33b",
+      "external_id": "everyday-11",
+      "name": "Beef and vegetable bibimbap",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "beverage",
+      "content_hash": "40ce034d5632abe5bf28810fbbf015ddd5af5ce46208d1363e5200f8c2fa61b6",
+      "external_id": "everyday-12",
+      "name": "Banana milk smoothie",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "breakfast",
+      "content_hash": "ddb542efb053282573f9f31dcef6667ffeb52a1a9dfa0c511c3fb7f1a4e6ac52",
+      "external_id": "everyday-13",
+      "name": "Apple cinnamon oatmeal",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "853d4d1acc495caedf479842b3274e467e3105fbfc27b5bb4114cf81ee49518d",
+      "external_id": "everyday-14",
+      "name": "Cold lentil cucumber salad",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "side",
+      "content_hash": "fc7324ebe8867efd436c1f51b9ebad9c50b24bc9ae42e9379ac343b907432749",
+      "external_id": "everyday-15",
+      "name": "Oven-roasted carrots",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "f9651fe6c223a6590009233282dc8c9283900da7e551375091e455609eab17e0",
+      "external_id": "everyday-16",
+      "name": "Spaghetti carbonara",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "a30eb9fdaa9d79318f650193e97cdc46845a3cf052d422c27bfae0ab7cb73567",
+      "external_id": "everyday-17",
+      "name": "Bulgogi-style beef rice bowl",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "137e6ec987d9fa75e40905766e1201cb2bb91b41cd1c7b94414b9c5c371d1942",
+      "external_id": "everyday-18",
+      "name": "Ginger tofu rice bowl",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "main",
+      "content_hash": "ec1df3b2a26295f4601177cf29cc962d337f61ca31e347724fbb88d1dc8f8e2f",
+      "external_id": "everyday-19",
+      "name": "Chicken and vegetable soup",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    },
+    {
+      "category": "breakfast",
+      "content_hash": "5d46fa4dd38fc549351ecfcf6a183ef1f0c56980f15cd204890009d372c9538a",
+      "external_id": "everyday-20",
+      "name": "Egg and tomato toast",
+      "reason": "Complete project-authored preparation; AI-assisted draft.",
+      "source": "manual"
+    }
+  ],
+  "policy": "recipe-quality-v1"
+}

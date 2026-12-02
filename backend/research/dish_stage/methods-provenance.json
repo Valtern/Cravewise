@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3.8-flash-high",
+  "return_code": 0,
+  "seconds": 305.88,
+  "prompt_sha256": "821e3e75c9ed0c3b305f228512505a342c5eaa640973bd303966e1dba59efaf8",
+  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "response_bytes": 0,
+  "private_code_or_personal_data_supplied": false,
+  "permissions_bypassed": false
+}

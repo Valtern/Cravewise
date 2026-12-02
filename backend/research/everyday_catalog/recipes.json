@@ -1,0 +1,654 @@
+[
+  [
+    "Egg fried rice",
+    "main",
+    [
+      [
+        "rice",
+        160
+      ],
+      [
+        "water",
+        350
+      ],
+      [
+        "egg",
+        2
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "green onion",
+        25
+      ],
+      [
+        "cooking oil",
+        15
+      ],
+      [
+        "soy sauce",
+        20
+      ]
+    ],
+    "Cook the rice in the water, spread it out and refrigerate until cold. Dice the carrot and slice the green onion. Heat the oil in a pan, cook the carrot until tender, then scramble the eggs. Add the cold rice and soy sauce; stir-fry until piping hot throughout. Finish with green onion and serve immediately."
+  ],
+  [
+    "Shrimp fried rice",
+    "main",
+    [
+      [
+        "rice",
+        160
+      ],
+      [
+        "water",
+        350
+      ],
+      [
+        "shrimp",
+        180
+      ],
+      [
+        "egg",
+        2
+      ],
+      [
+        "green onion",
+        25
+      ],
+      [
+        "cooking oil",
+        15
+      ],
+      [
+        "soy sauce",
+        20
+      ]
+    ],
+    "Cook the rice in the water, spread out and refrigerate until cold. Heat oil in a pan, cook the shrimp until opaque and fully cooked, then scramble the eggs. Add the cold rice and soy sauce; stir-fry until piping hot throughout. Add sliced green onion and serve."
+  ],
+  [
+    "Chicken ramen noodle soup",
+    "main",
+    [
+      [
+        "wheat noodles",
+        160
+      ],
+      [
+        "chicken breast",
+        200
+      ],
+      [
+        "chicken stock",
+        700
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "spinach",
+        80
+      ],
+      [
+        "soy sauce",
+        20
+      ],
+      [
+        "egg",
+        2
+      ]
+    ],
+    "Simmer the chicken in the stock until fully cooked, then slice. Cook the eggs until both whites and yolks are firm, peel and halve. Simmer sliced mushrooms in the stock until tender; add soy sauce and spinach. Cook the noodles separately according to the package, drain and divide between bowls. Pour over the hot broth and arrange the chicken and eggs on top."
+  ],
+  [
+    "Chinese-style beef noodle soup",
+    "main",
+    [
+      [
+        "wheat noodles",
+        160
+      ],
+      [
+        "beef strips",
+        200
+      ],
+      [
+        "beef stock",
+        700
+      ],
+      [
+        "ginger",
+        15
+      ],
+      [
+        "soy sauce",
+        25
+      ],
+      [
+        "green onion",
+        25
+      ],
+      [
+        "spinach",
+        100
+      ]
+    ],
+    "Simmer the beef stock with sliced ginger and soy sauce for 10 minutes. Add the beef and simmer until fully cooked. Cook the noodles separately according to the package; drain into bowls. Add spinach to the broth until wilted, then ladle broth and beef over the noodles. Top with sliced green onion."
+  ],
+  [
+    "Coconut curry noodle soup",
+    "main",
+    [
+      [
+        "rice noodles",
+        160
+      ],
+      [
+        "coconut milk",
+        250
+      ],
+      [
+        "water",
+        400
+      ],
+      [
+        "curry powder",
+        10
+      ],
+      [
+        "tofu",
+        200
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "cooking oil",
+        10
+      ],
+      [
+        "lime",
+        40
+      ]
+    ],
+    "Heat oil in a saucepan and briefly stir in curry powder. Add coconut milk, water and thinly sliced carrot; simmer until the carrot is tender. Add cubed tofu and heat through. Cook the rice noodles separately according to the package and divide between bowls. Ladle the curry soup over the noodles and squeeze lime over each bowl."
+  ],
+  [
+    "Shrimp scampi pasta",
+    "main",
+    [
+      [
+        "pasta",
+        180
+      ],
+      [
+        "shrimp",
+        220
+      ],
+      [
+        "garlic",
+        10
+      ],
+      [
+        "butter",
+        25
+      ],
+      [
+        "olive oil",
+        10
+      ],
+      [
+        "lemon",
+        50
+      ],
+      [
+        "parsley",
+        10
+      ]
+    ],
+    "Cook pasta in boiling water until tender and reserve a little cooking water. Warm butter and olive oil in a pan; gently cook minced garlic without browning. Add shrimp and cook until opaque and fully cooked. Toss with drained pasta, lemon juice, chopped parsley and enough reserved water to coat. Serve hot."
+  ],
+  [
+    "Pan-seared fish with lemon butter",
+    "main",
+    [
+      [
+        "white fish",
+        300
+      ],
+      [
+        "butter",
+        25
+      ],
+      [
+        "lemon",
+        60
+      ],
+      [
+        "salt",
+        2
+      ],
+      [
+        "cooking oil",
+        10
+      ]
+    ],
+    "Pat the fish dry and season with salt. Heat oil in a skillet and cook the fish on both sides until opaque and it flakes easily. Transfer to plates. Melt butter in the pan, add lemon juice and spoon the sauce over the fish."
+  ],
+  [
+    "Ham and pineapple pizza",
+    "main",
+    [
+      [
+        "plain flour",
+        250
+      ],
+      [
+        "yeast",
+        4
+      ],
+      [
+        "water",
+        160
+      ],
+      [
+        "salt",
+        3
+      ],
+      [
+        "olive oil",
+        10
+      ],
+      [
+        "tomato puree",
+        80
+      ],
+      [
+        "mozzarella cheese",
+        120
+      ],
+      [
+        "ham",
+        100
+      ],
+      [
+        "pineapple",
+        100
+      ]
+    ],
+    "Mix flour, yeast, water, salt and olive oil into a dough. Knead until smooth, cover and leave to rise until puffy. Heat the oven to 230 C. Stretch the dough on a baking tray, spread with tomato puree and top with mozzarella, ham and drained pineapple. Bake until the crust is browned and the cheese bubbles, about 12 to 18 minutes."
+  ],
+  [
+    "Cold Japanese dipping noodles",
+    "main",
+    [
+      [
+        "somen noodles",
+        180
+      ],
+      [
+        "soy sauce",
+        30
+      ],
+      [
+        "dashi stock",
+        120
+      ],
+      [
+        "mirin",
+        20
+      ],
+      [
+        "sugar",
+        5
+      ],
+      [
+        "green onion",
+        20
+      ],
+      [
+        "ginger",
+        10
+      ]
+    ],
+    "Simmer the dashi, mirin, sugar and soy sauce briefly, then chill the dipping sauce. Cook somen according to the package, drain and rinse thoroughly under cold running water until cool. Serve the cold noodles separately from the chilled sauce, with sliced green onion and grated ginger to stir into the sauce."
+  ],
+  [
+    "Shrimp pad thai",
+    "main",
+    [
+      [
+        "rice noodles",
+        160
+      ],
+      [
+        "shrimp",
+        180
+      ],
+      [
+        "egg",
+        2
+      ],
+      [
+        "bean sprouts",
+        100
+      ],
+      [
+        "green onion",
+        25
+      ],
+      [
+        "fish sauce",
+        20
+      ],
+      [
+        "tamarind paste",
+        20
+      ],
+      [
+        "lime",
+        50
+      ],
+      [
+        "sugar",
+        10
+      ],
+      [
+        "cooking oil",
+        15
+      ],
+      [
+        "peanut",
+        20
+      ]
+    ],
+    "Soak or cook rice noodles according to the package and drain. Mix fish sauce, tamarind paste, lime juice and sugar. Heat oil in a pan, cook shrimp until opaque, then scramble the eggs. Toss in noodles and sauce until hot; fold in bean sprouts and sliced green onion. Serve with chopped peanuts."
+  ],
+  [
+    "Beef and vegetable bibimbap",
+    "main",
+    [
+      [
+        "rice",
+        160
+      ],
+      [
+        "water",
+        350
+      ],
+      [
+        "ground beef",
+        180
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "egg",
+        2
+      ],
+      [
+        "soy sauce",
+        20
+      ],
+      [
+        "sesame oil",
+        10
+      ],
+      [
+        "gochujang paste",
+        20
+      ]
+    ],
+    "Cook rice in the water. Cook ground beef thoroughly in a pan and season with soy sauce. Separately cook the spinach until wilted and the shredded carrot until tender. Fry the eggs until whites and yolks are firm. Divide rice into bowls, arrange beef and vegetables on top, add an egg, sesame oil and gochujang, and mix before eating."
+  ],
+  [
+    "Banana milk smoothie",
+    "beverage",
+    [
+      [
+        "banana",
+        200
+      ],
+      [
+        "milk",
+        250
+      ],
+      [
+        "oats",
+        20
+      ]
+    ],
+    "Peel and slice the banana. Blend the banana, milk and oats until smooth. Serve cold immediately."
+  ],
+  [
+    "Apple cinnamon oatmeal",
+    "breakfast",
+    [
+      [
+        "oats",
+        100
+      ],
+      [
+        "milk",
+        350
+      ],
+      [
+        "apple",
+        150
+      ],
+      [
+        "cinnamon",
+        2
+      ]
+    ],
+    "Dice the apple. Simmer oats and milk in a saucepan, stirring, until the oats are tender. Stir in the apple and cinnamon and cook until the apple softens. Divide between bowls and serve warm."
+  ],
+  [
+    "Cold lentil cucumber salad",
+    "main",
+    [
+      [
+        "lentil",
+        160
+      ],
+      [
+        "cucumber",
+        150
+      ],
+      [
+        "tomato",
+        150
+      ],
+      [
+        "lemon",
+        50
+      ],
+      [
+        "olive oil",
+        15
+      ],
+      [
+        "salt",
+        2
+      ]
+    ],
+    "Simmer the lentils in plenty of water until tender, drain and chill. Dice cucumber and tomato. Toss the cold lentils and vegetables with lemon juice, olive oil and salt. Serve chilled."
+  ],
+  [
+    "Oven-roasted carrots",
+    "side",
+    [
+      [
+        "carrot",
+        400
+      ],
+      [
+        "olive oil",
+        15
+      ],
+      [
+        "salt",
+        2
+      ]
+    ],
+    "Heat the oven to 220 C. Cut carrots into even sticks and toss with olive oil and salt. Spread on a baking tray and roast, turning once, until tender and browned, about 25 to 35 minutes."
+  ],
+  [
+    "Spaghetti carbonara",
+    "main",
+    [
+      [
+        "pasta",
+        180
+      ],
+      [
+        "bacon",
+        100
+      ],
+      [
+        "egg",
+        2
+      ],
+      [
+        "parmesan cheese",
+        40
+      ]
+    ],
+    "Cook pasta in boiling water until tender and reserve some cooking water. Cook diced bacon until browned. Beat eggs with finely grated Parmesan. Take the pan off the heat, add drained pasta and a splash of cooking water, then toss in the egg mixture until creamy. Return to very gentle heat and stir until the sauce is fully cooked without scrambling; serve immediately."
+  ],
+  [
+    "Bulgogi-style beef rice bowl",
+    "main",
+    [
+      [
+        "beef strips",
+        220
+      ],
+      [
+        "rice",
+        160
+      ],
+      [
+        "water",
+        350
+      ],
+      [
+        "soy sauce",
+        25
+      ],
+      [
+        "sugar",
+        8
+      ],
+      [
+        "garlic",
+        10
+      ],
+      [
+        "sesame oil",
+        10
+      ],
+      [
+        "green onion",
+        25
+      ]
+    ],
+    "Cook rice in the water. Mix soy sauce, sugar, minced garlic and sesame oil; coat the beef. Cook the beef in a hot skillet until fully cooked, then add sliced green onion. Serve over the rice."
+  ],
+  [
+    "Ginger tofu rice bowl",
+    "main",
+    [
+      [
+        "rice",
+        160
+      ],
+      [
+        "water",
+        350
+      ],
+      [
+        "tofu",
+        250
+      ],
+      [
+        "ginger",
+        15
+      ],
+      [
+        "soy sauce",
+        20
+      ],
+      [
+        "cooking oil",
+        10
+      ],
+      [
+        "spinach",
+        100
+      ]
+    ],
+    "Cook rice in the water. Pat the tofu dry and cut into cubes. Heat oil in a pan, brown the tofu, then add grated ginger and soy sauce and heat through. Wilt spinach in the pan and serve the tofu and spinach over rice."
+  ],
+  [
+    "Chicken and vegetable soup",
+    "main",
+    [
+      [
+        "chicken breast",
+        220
+      ],
+      [
+        "chicken stock",
+        700
+      ],
+      [
+        "carrot",
+        120
+      ],
+      [
+        "potato",
+        200
+      ],
+      [
+        "onion",
+        100
+      ]
+    ],
+    "Dice the carrot, potato and onion and simmer them in chicken stock until nearly tender. Add diced chicken and simmer until fully cooked and the vegetables are tender. Serve hot."
+  ],
+  [
+    "Egg and tomato toast",
+    "breakfast",
+    [
+      [
+        "bread",
+        160
+      ],
+      [
+        "egg",
+        2
+      ],
+      [
+        "tomato",
+        150
+      ],
+      [
+        "cooking oil",
+        10
+      ]
+    ],
+    "Toast the bread. Slice the tomato. Heat oil in a pan and fry the eggs until whites and yolks are firm. Put tomato and an egg on each slice of toast and serve immediately."
+  ]
+]

@@ -1,0 +1,948 @@
+{
+  "source_commit": "5ff304a8d67c5fab7ced0cddf565c68e1f5c29ae",
+  "focused_pr": 45,
+  "main_ci_run": 42323213534,
+  "main_ci_conclusion": "success",
+  "sfo_code_deployment": "a2b8ebca-f7e5-4667-90ad-5448ab589999",
+  "singapore_deployment": "1c753296-b258-46cd-9ad1-50158f47cfd5",
+  "persistent_api_replicas": 1,
+  "region": "asia-southeast1-eqsg3a",
+  "ordinary_before_sfo_single_all_seconds": 7.687,
+  "sfo_code_http": [
+    {
+      "label": "health",
+      "seconds": 0.609,
+      "http": 200,
+      "data": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "ordinary-all-0",
+      "seconds": 11.226,
+      "http": 200,
+      "total": 884,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "33f1dfb9adeab60ef302011eed0b93a1edd45284bfad5b49e6556b10c708eb40",
+      "ids": [
+        559,
+        335,
+        646,
+        881,
+        557
+      ],
+      "names": [
+        "Shrimp Fettuccine Alfredo",
+        "Garlic Shrimp with Lemon Butter Sauce",
+        "spanish-style shrimp stew",
+        "Haeparinaengchae",
+        "Shrimp and Chicken Jambalaya"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "component": 102,
+          "main": 385,
+          "side": 198,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "snack": 37
+        },
+        "category_total": 884,
+        "excluded": {}
+      },
+      "response_sha256": "679e7bee84b34a0876ff890713eaf69f1365c14917535562f4e9b59c1f52de84"
+    },
+    {
+      "label": "ordinary-all-1",
+      "seconds": 6.174,
+      "http": 200,
+      "total": 884,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "33f1dfb9adeab60ef302011eed0b93a1edd45284bfad5b49e6556b10c708eb40",
+      "ids": [
+        559,
+        335,
+        646,
+        881,
+        557
+      ],
+      "names": [
+        "Shrimp Fettuccine Alfredo",
+        "Garlic Shrimp with Lemon Butter Sauce",
+        "spanish-style shrimp stew",
+        "Haeparinaengchae",
+        "Shrimp and Chicken Jambalaya"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "component": 102,
+          "main": 385,
+          "side": 198,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "snack": 37
+        },
+        "category_total": 884,
+        "excluded": {}
+      },
+      "response_sha256": "679e7bee84b34a0876ff890713eaf69f1365c14917535562f4e9b59c1f52de84"
+    },
+    {
+      "label": "ordinary-breakfast-0",
+      "seconds": 2.91,
+      "http": 200,
+      "total": 57,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "4dd3fac612bba58d2f9b0ce671b251f681d93a2272546c7630c09676f5747b8b",
+      "ids": [
+        203,
+        147,
+        190,
+        170,
+        778
+      ],
+      "names": [
+        "Basic Scrambled Eggs",
+        "Microwaved Scrambled Egg",
+        "Fried Eggs (Olive Oil-basted)",
+        "Scrambled Eggs with Vegetables",
+        "Spinach Egg Bake"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "main": 385,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "component": 102,
+          "snack": 37,
+          "side": 198
+        },
+        "category_total": 57,
+        "excluded": {}
+      },
+      "response_sha256": "dad55bc413dee47dc2c4bc5acfabe86306021c6008fda047663d47097d8f9266"
+    },
+    {
+      "label": "ordinary-breakfast-1",
+      "seconds": 2.518,
+      "http": 200,
+      "total": 57,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "4dd3fac612bba58d2f9b0ce671b251f681d93a2272546c7630c09676f5747b8b",
+      "ids": [
+        203,
+        147,
+        190,
+        170,
+        778
+      ],
+      "names": [
+        "Basic Scrambled Eggs",
+        "Microwaved Scrambled Egg",
+        "Fried Eggs (Olive Oil-basted)",
+        "Scrambled Eggs with Vegetables",
+        "Spinach Egg Bake"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "main": 385,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "component": 102,
+          "snack": 37,
+          "side": 198
+        },
+        "category_total": 57,
+        "excluded": {}
+      },
+      "response_sha256": "dad55bc413dee47dc2c4bc5acfabe86306021c6008fda047663d47097d8f9266"
+    },
+    {
+      "label": "experimental-all-0",
+      "seconds": 6.116,
+      "http": 200,
+      "total": 884,
+      "applied": "ordinary",
+      "status": "fallback",
+      "fallback": "loading",
+      "revision": "33f1dfb9adeab60ef302011eed0b93a1edd45284bfad5b49e6556b10c708eb40",
+      "ids": [
+        559,
+        335,
+        646,
+        881,
+        557
+      ],
+      "names": [
+        "Shrimp Fettuccine Alfredo",
+        "Garlic Shrimp with Lemon Butter Sauce",
+        "spanish-style shrimp stew",
+        "Haeparinaengchae",
+        "Shrimp and Chicken Jambalaya"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "component": 102,
+          "main": 385,
+          "side": 198,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "snack": 37
+        },
+        "category_total": 884,
+        "excluded": {}
+      },
+      "response_sha256": "a90994dece34d6c7e7e011ceb48b967b05a06e0cbbda396272e9afb5113ca14c"
+    },
+    {
+      "label": "experimental-all-1",
+      "seconds": 9.071,
+      "http": 200,
+      "total": 884,
+      "applied": "experimental",
+      "status": "applied",
+      "fallback": null,
+      "revision": "fcba41711b2f401d27632e933fa9c7f22518de8a97890089aa043fdaa00896e2",
+      "ids": [
+        335,
+        646,
+        881,
+        559,
+        558
+      ],
+      "names": [
+        "Garlic Shrimp with Lemon Butter Sauce",
+        "spanish-style shrimp stew",
+        "Haeparinaengchae",
+        "Shrimp Fettuccine Alfredo",
+        "Shrimp Creole"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "component": 102,
+          "main": 385,
+          "side": 198,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "snack": 37
+        },
+        "category_total": 884,
+        "excluded": {}
+      },
+      "response_sha256": "3fff6936a4296ea49be8af28b4c4122f01e0927be39dd3116f3258e347357c3d"
+    },
+    {
+      "label": "experimental-breakfast-0",
+      "seconds": 3.885,
+      "http": 200,
+      "total": 57,
+      "applied": "experimental",
+      "status": "applied",
+      "fallback": null,
+      "revision": "7eaf409e9e46792e2c1e08b08f0efbc1c47a7f248f5f9abbb571b577b7d6bdb5",
+      "ids": [
+        203,
+        147,
+        190,
+        170,
+        778
+      ],
+      "names": [
+        "Basic Scrambled Eggs",
+        "Microwaved Scrambled Egg",
+        "Fried Eggs (Olive Oil-basted)",
+        "Scrambled Eggs with Vegetables",
+        "Spinach Egg Bake"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "main": 385,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "component": 102,
+          "snack": 37,
+          "side": 198
+        },
+        "category_total": 57,
+        "excluded": {}
+      },
+      "response_sha256": "512dc8a81b6ea14f3620486a28ab713c05f52bc215d70213e79f83c90168b2c0"
+    },
+    {
+      "label": "experimental-breakfast-1",
+      "seconds": 3.339,
+      "http": 200,
+      "total": 57,
+      "applied": "experimental",
+      "status": "applied",
+      "fallback": null,
+      "revision": "7eaf409e9e46792e2c1e08b08f0efbc1c47a7f248f5f9abbb571b577b7d6bdb5",
+      "ids": [
+        203,
+        147,
+        190,
+        170,
+        778
+      ],
+      "names": [
+        "Basic Scrambled Eggs",
+        "Microwaved Scrambled Egg",
+        "Fried Eggs (Olive Oil-basted)",
+        "Scrambled Eggs with Vegetables",
+        "Spinach Egg Bake"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "main": 385,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "component": 102,
+          "snack": 37,
+          "side": 198
+        },
+        "category_total": 57,
+        "excluded": {}
+      },
+      "response_sha256": "512dc8a81b6ea14f3620486a28ab713c05f52bc215d70213e79f83c90168b2c0"
+    }
+  ],
+  "singapore_http": [
+    {
+      "label": "health",
+      "seconds": 0.321,
+      "http": 200,
+      "data": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "ordinary-all-0",
+      "seconds": 2.105,
+      "http": 200,
+      "total": 884,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "33f1dfb9adeab60ef302011eed0b93a1edd45284bfad5b49e6556b10c708eb40",
+      "ids": [
+        559,
+        335,
+        646,
+        881,
+        557
+      ],
+      "names": [
+        "Shrimp Fettuccine Alfredo",
+        "Garlic Shrimp with Lemon Butter Sauce",
+        "spanish-style shrimp stew",
+        "Haeparinaengchae",
+        "Shrimp and Chicken Jambalaya"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "component": 102,
+          "main": 385,
+          "side": 198,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "snack": 37
+        },
+        "category_total": 884,
+        "excluded": {}
+      },
+      "response_sha256": "679e7bee84b34a0876ff890713eaf69f1365c14917535562f4e9b59c1f52de84"
+    },
+    {
+      "label": "ordinary-all-1",
+      "seconds": 1.647,
+      "http": 200,
+      "total": 884,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "33f1dfb9adeab60ef302011eed0b93a1edd45284bfad5b49e6556b10c708eb40",
+      "ids": [
+        559,
+        335,
+        646,
+        881,
+        557
+      ],
+      "names": [
+        "Shrimp Fettuccine Alfredo",
+        "Garlic Shrimp with Lemon Butter Sauce",
+        "spanish-style shrimp stew",
+        "Haeparinaengchae",
+        "Shrimp and Chicken Jambalaya"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "component": 102,
+          "main": 385,
+          "side": 198,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "snack": 37
+        },
+        "category_total": 884,
+        "excluded": {}
+      },
+      "response_sha256": "679e7bee84b34a0876ff890713eaf69f1365c14917535562f4e9b59c1f52de84"
+    },
+    {
+      "label": "ordinary-breakfast-0",
+      "seconds": 0.811,
+      "http": 200,
+      "total": 57,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "4dd3fac612bba58d2f9b0ce671b251f681d93a2272546c7630c09676f5747b8b",
+      "ids": [
+        203,
+        147,
+        190,
+        170,
+        778
+      ],
+      "names": [
+        "Basic Scrambled Eggs",
+        "Microwaved Scrambled Egg",
+        "Fried Eggs (Olive Oil-basted)",
+        "Scrambled Eggs with Vegetables",
+        "Spinach Egg Bake"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "main": 385,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "component": 102,
+          "snack": 37,
+          "side": 198
+        },
+        "category_total": 57,
+        "excluded": {}
+      },
+      "response_sha256": "dad55bc413dee47dc2c4bc5acfabe86306021c6008fda047663d47097d8f9266"
+    },
+    {
+      "label": "ordinary-breakfast-1",
+      "seconds": 0.654,
+      "http": 200,
+      "total": 57,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "4dd3fac612bba58d2f9b0ce671b251f681d93a2272546c7630c09676f5747b8b",
+      "ids": [
+        203,
+        147,
+        190,
+        170,
+        778
+      ],
+      "names": [
+        "Basic Scrambled Eggs",
+        "Microwaved Scrambled Egg",
+        "Fried Eggs (Olive Oil-basted)",
+        "Scrambled Eggs with Vegetables",
+        "Spinach Egg Bake"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "main": 385,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "component": 102,
+          "snack": 37,
+          "side": 198
+        },
+        "category_total": 57,
+        "excluded": {}
+      },
+      "response_sha256": "dad55bc413dee47dc2c4bc5acfabe86306021c6008fda047663d47097d8f9266"
+    },
+    {
+      "label": "experimental-all-0",
+      "seconds": 1.664,
+      "http": 200,
+      "total": 884,
+      "applied": "ordinary",
+      "status": "fallback",
+      "fallback": "loading",
+      "revision": "33f1dfb9adeab60ef302011eed0b93a1edd45284bfad5b49e6556b10c708eb40",
+      "ids": [
+        559,
+        335,
+        646,
+        881,
+        557
+      ],
+      "names": [
+        "Shrimp Fettuccine Alfredo",
+        "Garlic Shrimp with Lemon Butter Sauce",
+        "spanish-style shrimp stew",
+        "Haeparinaengchae",
+        "Shrimp and Chicken Jambalaya"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "component": 102,
+          "main": 385,
+          "side": 198,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "snack": 37
+        },
+        "category_total": 884,
+        "excluded": {}
+      },
+      "response_sha256": "a90994dece34d6c7e7e011ceb48b967b05a06e0cbbda396272e9afb5113ca14c"
+    },
+    {
+      "label": "experimental-all-1",
+      "seconds": 2.724,
+      "http": 200,
+      "total": 884,
+      "applied": "experimental",
+      "status": "applied",
+      "fallback": null,
+      "revision": "fcba41711b2f401d27632e933fa9c7f22518de8a97890089aa043fdaa00896e2",
+      "ids": [
+        335,
+        646,
+        881,
+        559,
+        558
+      ],
+      "names": [
+        "Garlic Shrimp with Lemon Butter Sauce",
+        "spanish-style shrimp stew",
+        "Haeparinaengchae",
+        "Shrimp Fettuccine Alfredo",
+        "Shrimp Creole"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "component": 102,
+          "main": 385,
+          "side": 198,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "snack": 37
+        },
+        "category_total": 884,
+        "excluded": {}
+      },
+      "response_sha256": "3fff6936a4296ea49be8af28b4c4122f01e0927be39dd3116f3258e347357c3d"
+    },
+    {
+      "label": "experimental-breakfast-0",
+      "seconds": 1.104,
+      "http": 200,
+      "total": 57,
+      "applied": "experimental",
+      "status": "applied",
+      "fallback": null,
+      "revision": "7eaf409e9e46792e2c1e08b08f0efbc1c47a7f248f5f9abbb571b577b7d6bdb5",
+      "ids": [
+        203,
+        147,
+        190,
+        170,
+        778
+      ],
+      "names": [
+        "Basic Scrambled Eggs",
+        "Microwaved Scrambled Egg",
+        "Fried Eggs (Olive Oil-basted)",
+        "Scrambled Eggs with Vegetables",
+        "Spinach Egg Bake"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "main": 385,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "component": 102,
+          "snack": 37,
+          "side": 198
+        },
+        "category_total": 57,
+        "excluded": {}
+      },
+      "response_sha256": "512dc8a81b6ea14f3620486a28ab713c05f52bc215d70213e79f83c90168b2c0"
+    },
+    {
+      "label": "experimental-breakfast-1",
+      "seconds": 0.965,
+      "http": 200,
+      "total": 57,
+      "applied": "experimental",
+      "status": "applied",
+      "fallback": null,
+      "revision": "7eaf409e9e46792e2c1e08b08f0efbc1c47a7f248f5f9abbb571b577b7d6bdb5",
+      "ids": [
+        203,
+        147,
+        190,
+        170,
+        778
+      ],
+      "names": [
+        "Basic Scrambled Eggs",
+        "Microwaved Scrambled Egg",
+        "Fried Eggs (Olive Oil-basted)",
+        "Scrambled Eggs with Vegetables",
+        "Spinach Egg Bake"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "main": 385,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "component": 102,
+          "snack": 37,
+          "side": 198
+        },
+        "category_total": 57,
+        "excluded": {}
+      },
+      "response_sha256": "512dc8a81b6ea14f3620486a28ab713c05f52bc215d70213e79f83c90168b2c0"
+    },
+    {
+      "label": "ingredients",
+      "seconds": 0.129,
+      "http": 200,
+      "count": 926
+    },
+    {
+      "label": "capabilities",
+      "seconds": 0.068,
+      "http": 200,
+      "data": {
+        "email_available": true,
+        "registration_verification_required": false,
+        "password_minimum": 8,
+        "fingerprint_login_available": true
+      }
+    },
+    {
+      "label": "policy",
+      "seconds": 0.07,
+      "http": 200,
+      "data": {
+        "minimum_android_build": 0,
+        "enforced": false
+      }
+    },
+    {
+      "label": "unauthenticated",
+      "seconds": 0.062,
+      "http": 401,
+      "data": {
+        "detail": "Session is invalid or expired"
+      }
+    },
+    {
+      "label": "strict-empty-pantry",
+      "seconds": 0.764,
+      "http": 200,
+      "total": 0,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ids": [],
+      "names": [],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "component": 102,
+          "main": 385,
+          "side": 198,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "snack": 37
+        },
+        "category_total": 884,
+        "excluded": {
+          "cook_now": 884
+        }
+      },
+      "response_sha256": "f4385487b3ce0b8abee85caf0861a2e64e86a051b1800e205ee83c2f6ededa00"
+    },
+    {
+      "label": "excluded-egg",
+      "seconds": 0.621,
+      "http": 200,
+      "total": 7,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "408dd83d4b3488633eee7c68e9e1307c7d6654f97a97363766cd232de05a6c73",
+      "ids": [
+        240,
+        472,
+        550,
+        711,
+        932
+      ],
+      "names": [
+        "Boxty (Irish Potato Cakes)",
+        "Granola",
+        "Risengr\u00f8d",
+        "Southwest Tofu Scramble",
+        "Patjuk"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "main": 385,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "component": 102,
+          "snack": 37,
+          "side": 198
+        },
+        "category_total": 57,
+        "excluded": {
+          "restrictions_or_exclusions": 50
+        }
+      },
+      "response_sha256": "6e672940eff564c4273abb791d1bc2bc539b5943260a445494e056a0d281a17d"
+    },
+    {
+      "label": "pagination",
+      "seconds": 1.719,
+      "http": 200,
+      "total": 884,
+      "applied": "ordinary",
+      "status": "not_requested",
+      "fallback": null,
+      "revision": "33f1dfb9adeab60ef302011eed0b93a1edd45284bfad5b49e6556b10c708eb40",
+      "ids": [
+        558,
+        548,
+        928,
+        409,
+        940
+      ],
+      "names": [
+        "Shrimp Creole",
+        "Red Sauce (Ragu all'Italiana)",
+        "Geundaedoenjangguk",
+        "Spaghetti aglio e olio",
+        "Poached Prawns"
+      ],
+      "discovery": {
+        "catalog_total": 884,
+        "categories": {
+          "component": 102,
+          "main": 385,
+          "side": 198,
+          "beverage": 18,
+          "dessert": 87,
+          "breakfast": 57,
+          "snack": 37
+        },
+        "category_total": 884,
+        "excluded": {}
+      },
+      "response_sha256": "c93f100f1593a8a4fa5a170c0e742f8d5a8b9f9eb60e16c30b0a409be50d1884"
+    }
+  ],
+  "fresh_complex_http": [
+    {
+      "query": "I want pineapple pizza but make it less cheesy",
+      "mode": "ordinary",
+      "seconds": 1.89,
+      "http": 200,
+      "applied": "ordinary",
+      "fallback": null,
+      "total": 884,
+      "top5": [
+        "Caramelized Pineapple",
+        "Pininyahang Manok",
+        "Wholemeal Pizza",
+        "Pineapple Juice",
+        "Pizza Green Beans"
+      ]
+    },
+    {
+      "query": "I want pineapple pizza but make it less cheesy",
+      "mode": "experimental",
+      "seconds": 2.805,
+      "http": 200,
+      "applied": "experimental",
+      "fallback": null,
+      "total": 884,
+      "top5": [
+        "Caramelized Pineapple",
+        "Pininyahang Manok",
+        "Wholemeal Pizza",
+        "Pineapple Juice",
+        "Pizza Green Beans"
+      ]
+    },
+    {
+      "query": "crispy chicken with creamy sauce",
+      "mode": "ordinary",
+      "seconds": 1.987,
+      "http": 200,
+      "applied": "ordinary",
+      "fallback": null,
+      "total": 884,
+      "top5": [
+        "Chicken Satay with Peanut Sauce",
+        "20-minute chicken creole",
+        "sweet-and-sour chicken",
+        "Barbecue Chicken or Turkey Salad",
+        "Chicken and Celery Stir-Fry"
+      ]
+    },
+    {
+      "query": "crispy chicken with creamy sauce",
+      "mode": "experimental",
+      "seconds": 2.725,
+      "http": 200,
+      "applied": "experimental",
+      "fallback": null,
+      "total": 884,
+      "top5": [
+        "Chicken Satay with Peanut Sauce",
+        "sweet-and-sour chicken",
+        "Chicken Paprikash",
+        "crunchy chicken fingers with tangy dipping sauce",
+        "Chicken and Celery Stir-Fry"
+      ]
+    },
+    {
+      "query": "spicy tomato soup but not too sour",
+      "mode": "ordinary",
+      "seconds": 1.837,
+      "http": 200,
+      "applied": "ordinary",
+      "fallback": null,
+      "total": 884,
+      "top5": [
+        "zesty tomato soup",
+        "Tomato Soup",
+        "Tomato Salad",
+        "Red Sauce (Ragu all'Italiana)",
+        "Akarange (Rwandan Tomato Sauce)"
+      ]
+    },
+    {
+      "query": "spicy tomato soup but not too sour",
+      "mode": "experimental",
+      "seconds": 2.841,
+      "http": 200,
+      "applied": "experimental",
+      "fallback": null,
+      "total": 884,
+      "top5": [
+        "zesty tomato soup",
+        "Tomato Soup",
+        "Tomato Salad",
+        "Red Sauce (Ragu all'Italiana)",
+        "Akarange (Rwandan Tomato Sauce)"
+      ]
+    },
+    {
+      "query": "crispy chicken with creamy sauce",
+      "mode": "ordinary",
+      "seconds": 3.84,
+      "http": 200,
+      "applied": "ordinary",
+      "fallback": null,
+      "total": 884,
+      "top5": [
+        "Chicken Satay with Peanut Sauce",
+        "20-minute chicken creole",
+        "sweet-and-sour chicken",
+        "Barbecue Chicken or Turkey Salad",
+        "Chicken and Celery Stir-Fry"
+      ],
+      "concurrent_pair": true
+    },
+    {
+      "query": "crispy chicken with creamy sauce",
+      "mode": "experimental",
+      "seconds": 2.61,
+      "http": 200,
+      "applied": "experimental",
+      "fallback": null,
+      "total": 884,
+      "top5": [
+        "Chicken Satay with Peanut Sauce",
+        "sweet-and-sour chicken",
+        "Chicken Paprikash",
+        "crunchy chicken fingers with tangy dipping sauce",
+        "Chicken and Celery Stir-Fry"
+      ],
+      "concurrent_pair": true
+    }
+  ],
+  "corresponding_responses_identical": true,
+  "old_30_second_timeout_reproduced": false,
+  "live_resource_summary": {
+    "cpu_limit_vcpu": 8,
+    "memory_limit_mb": 8192,
+    "memory_after_queries_mb": 427.12,
+    "window_peak_cpu_vcpu": 0.3593
+  },
+  "quota_billing_or_plan_changes": false,
+  "experimental_cold_model_load_visible_fallback": "loading",
+  "interpretation": "Small ordered real HTTP spot checks, not controlled production percentiles. Cold startup, repeated NLI cache and fresh-query timings are reported separately. API moved to the existing database region after code-only measurements.",
+  "ssh_cleanup": {
+    "private_path": "C:\\Users\\anton\\.ssh\\cw-readonly-profile-20261107",
+    "public_path": "C:\\Users\\anton\\.ssh\\cw-readonly-profile-20261107.pub",
+    "purpose": "owner-approved temporary profiling; revoke and delete on completion",
+    "removed_from_provider": true,
+    "private_and_public_files_deleted": true
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "initial_recommendations_probe": "30-second read timeout on Ordinary before any deployment or production edit",
+  "follow_up": [
+    {
+      "path": "/health",
+      "code": 200,
+      "data": {
+        "status": "ok"
+      },
+      "seconds": 0.609
+    },
+    {
+      "path": "/api/v1/client-policy",
+      "code": 200,
+      "data": {
+        "minimum_android_build": 0,
+        "enforced": false
+      },
+      "seconds": 0.453
+    }
+  ],
+  "new_candidate_deployed": false,
+  "resource_changes": 0,
+  "gpu_jobs_started": 0,
+  "repeat_search": [
+    {
+      "requested": "ordinary",
+      "error": "TimeoutError",
+      "seconds": 30.329
+    },
+    {
+      "requested": "experimental",
+      "error": "TimeoutError",
+      "seconds": 30.14
+    }
+  ],
+  "dependency_follow_up": [
+    {
+      "path": "/api/v1/ingredients",
+      "http": 200,
+      "seconds": 6.859,
+      "count": 926
+    },
+    {
+      "path": "/api/v1/auth/capabilities",
+      "http": 200,
+      "seconds": 0.563,
+      "count": null
+    }
+  ],
+  "bounded_logs": {
+    "application": {
+      "exit": 0,
+      "rows": [
+        {
+          "timestamp": "2026-10-28T11:13:18.896808815Z",
+          "message": "INFO:     100.64.0.4:45438 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:13:18.896813445Z",
+          "message": "INFO:     100.64.0.5:17586 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:13:26.121980932Z",
+          "message": "INFO:     100.64.0.6:43244 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:13:33.774236881Z",
+          "message": "INFO:     100.64.0.3:53790 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:13:41.573042248Z",
+          "message": "INFO:     100.64.0.6:20960 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:13:48.253854314Z",
+          "message": "INFO:     100.64.0.7:46036 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:13:57.571781053Z",
+          "message": "INFO:     100.64.0.8:52174 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:14:06.208721769Z",
+          "message": "INFO:     100.64.0.9:11376 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:14:14.529202198Z",
+          "message": "INFO:     100.64.0.10:49944 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:14:22.674586020Z",
+          "message": "INFO:     100.64.0.2:17668 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:14:30.725089864Z",
+          "message": "INFO:     100.64.0.11:51180 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:14:36.913335959Z",
+          "message": "INFO:     100.64.0.12:44870 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:14:42.051564940Z",
+          "message": "INFO:     100.64.0.13:38624 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:14:47.487387219Z",
+          "message": "INFO:     100.64.0.2:21048 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:14:54.689515289Z",
+          "message": "INFO:     100.64.0.14:44544 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:14:55.497586286Z",
+          "message": "INFO:     100.64.0.12:42948 - \"POST /api/v1/recommendations HTTP/1.1\" 422 Unprocessable Entity"
+        },
+        {
+          "timestamp": "2026-10-28T11:15:02.437682291Z",
+          "message": "INFO:     100.64.0.10:46218 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:15:57.104302849Z",
+          "message": "INFO:     100.64.0.14:51450 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        },
+        {
+          "timestamp": "2026-10-28T11:17:26.908860151Z",
+          "message": "INFO:     100.64.0.16:31564 - \"POST /api/v1/recommendations HTTP/1.1\" 200 OK"
+        }
+      ],
+      "lines_limit": 70
+    },
+    "http": {
+      "exit": 0,
+      "rows": [
+        {
+          "timestamp": "2026-10-28T14:43:21.693042562Z",
+          "method": "POST",
+          "path": "/api/v1/recommendations",
+          "httpStatus": 499,
+          "totalDuration": 29971,
+          "responseDetails": "client has closed the request before the server could send a response",
+          "upstreamErrors": "[{\"deploymentInstanceID\":\"e1f02817-6844-4778-942c-5212162f3a63\",\"error\":\"client has closed the request before the server could send a response\",\"duration\":29947}]"
+        },
+        {
+          "timestamp": "2026-10-28T14:48:37.966887344Z",
+          "method": "POST",
+          "path": "/api/v1/recommendations",
+          "httpStatus": 499,
+          "totalDuration": 29963,
+          "responseDetails": "client has closed the request before the server could send a response",
+          "upstreamErrors": "[{\"deploymentInstanceID\":\"e1f02817-6844-4778-942c-5212162f3a63\",\"error\":\"client has closed the request before the server could send a response\",\"duration\":29940}]"
+        },
+        {
+          "timestamp": "2026-10-28T14:49:08.089352497Z",
+          "method": "POST",
+          "path": "/api/v1/recommendations",
+          "httpStatus": 499,
+          "totalDuration": 29961,
+          "responseDetails": "client has closed the request before the server could send a response",
+          "upstreamErrors": "[{\"deploymentInstanceID\":\"e1f02817-6844-4778-942c-5212162f3a63\",\"error\":\"client has closed the request before the server could send a response\",\"duration\":29939}]"
+        }
+      ],
+      "lines_limit": 10
+    }
+  },
+  "validation_probe": {
+    "expected": 422,
+    "actual": 422,
+    "seconds": 0.532
+  },
+  "railway_latest": {
+    "id": "76d10b69-cd9f-4750-b340-39015d631542",
+    "status": "SUCCESS",
+    "source": "2129241daad6f7a33db25643277cd94a355d9cb0",
+    "created_at": "2026-10-28T11:07:36.857Z"
+  }
+}

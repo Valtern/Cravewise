@@ -1,0 +1,12 @@
+{
+  "analysis_reproduced": true,
+  "blind_audit_cards_reproduced": 20,
+  "complete_rankings": 73,
+  "consumed_query_metrics_reproduced": 48,
+  "controlled_queries_reproduced": 25,
+  "decision": "No promotion; the fixed quality gates fail. Stop after this one candidate.",
+  "eligible_ids_preserved": 884,
+  "frozen_files_and_inputs_verified": true,
+  "new_inference_calls": 0,
+  "targeted_implementation_corrections_used": 0
+}

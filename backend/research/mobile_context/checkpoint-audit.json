@@ -1,0 +1,142 @@
+{
+  "cards": [
+    {
+      "id": 351,
+      "key": "c7694a4e974e",
+      "primary": "M",
+      "query": "f01",
+      "reason": "Chilled yogurt lassi is a drink without chicken.",
+      "second": "M"
+    },
+    {
+      "id": 155,
+      "key": "ace6e300f952",
+      "primary": "M",
+      "query": "f01",
+      "reason": "Yogurt makes a separate herb sauce and never cooks with chicken.",
+      "second": "M"
+    },
+    {
+      "id": 671,
+      "key": "2f7cfc3087a1",
+      "primary": "M",
+      "query": "f02",
+      "reason": "The bean dish uses pink beans and plantains without taco assembly.",
+      "second": "M"
+    },
+    {
+      "id": 670,
+      "key": "d04b29dcc203",
+      "primary": "U",
+      "query": "f02",
+      "reason": "Black and pinto beans make chili that could fill tacos.",
+      "second": "U"
+    },
+    {
+      "id": 728,
+      "key": "f3c2f93064d2",
+      "primary": "U",
+      "query": "f02",
+      "reason": "Black and pinto bean chili comes with tortilla chips and cheese.",
+      "second": "U"
+    },
+    {
+      "id": 668,
+      "key": "091c17048583",
+      "primary": "U",
+      "query": "f02",
+      "reason": "Black beans fill baked burritos, a close alternative to tacos.",
+      "second": "U"
+    },
+    {
+      "id": 838,
+      "key": "151868ee53e8",
+      "primary": "M",
+      "query": "f03",
+      "reason": "Fried tofu goes into a simmered taro stew without rice.",
+      "second": "M"
+    },
+    {
+      "id": 832,
+      "key": "cd39b5589033",
+      "primary": "M",
+      "query": "f03",
+      "reason": "Fried tofu tops noodle soup without rice.",
+      "second": "M"
+    },
+    {
+      "id": 847,
+      "key": "381d4808369e",
+      "primary": "M",
+      "query": "f03",
+      "reason": "Fried tofu goes into chicken soup with rice-flour dumplings.",
+      "second": "M"
+    },
+    {
+      "id": 195,
+      "key": "aa0db213df26",
+      "primary": "U",
+      "query": "f03",
+      "reason": "Shallow-fried tofu is folded into cooked rice without frying the rice.",
+      "second": "U"
+    },
+    {
+      "id": 568,
+      "key": "c41ba7e1a3e5",
+      "primary": "U",
+      "query": "f04",
+      "reason": "Baked spinach, rice, and cheese make a savory casserole without lasagna layers.",
+      "second": "U"
+    },
+    {
+      "id": 229,
+      "key": "70dc81d1d9d4",
+      "primary": "M",
+      "query": "f04",
+      "reason": "Grated zucchini is baked into sweet bread.",
+      "second": "M"
+    },
+    {
+      "id": 847,
+      "key": "26b7f8973ad9",
+      "primary": "U",
+      "query": "f16",
+      "reason": "The rice dumplings are boiled and served in chicken and taro soup.",
+      "second": "M"
+    },
+    {
+      "id": 864,
+      "key": "573db6fbbdf1",
+      "primary": "C",
+      "query": "f16",
+      "reason": "Sweet potato dumplings are shaped and steamed.",
+      "second": "C"
+    },
+    {
+      "id": 773,
+      "key": "a3424fe7559c",
+      "primary": "U",
+      "query": "f49",
+      "reason": "The chili-style chickpea dish uses chili powder of unspecified heat.",
+      "second": "X"
+    },
+    {
+      "id": 173,
+      "key": "598fc5d8ba1a",
+      "primary": "M",
+      "query": "f49",
+      "reason": "Chile flakes flavor an oil condiment without a finished chili.",
+      "second": "M"
+    }
+  ],
+  "exact": 14,
+  "reviewer": "Codex CLI gpt-6.2-sol xhigh",
+  "selection": "All changed entries between embedding and combined for the four complete requests, plus the exchanged recipe pair on each of the two observed reranker request losses. Reviewer saw only opaque IDs, cravings and source text.",
+  "sensitivity_useful_slots_on_first_four": {
+    "combined": 17,
+    "embed": 14,
+    "rerank": 16,
+    "verifier": 14
+  },
+  "usefulness_agreement": 14
+}

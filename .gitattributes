@@ -9,3 +9,15 @@ assets/fonts/CraveWiseCatalog.otf binary
 # The Colab cleanup controller must remain executable by WSL Bash after checkout.
 backend/research/cpu_distillation/lease.sh text eol=lf
 backend/research/cpu_distillation/*.json text eol=lf
+
+# Frozen token experiment manifests cover identical source bytes across platforms.
+backend/research/token_late/*.py text eol=lf
+backend/research/token_late/*.md text eol=lf
+backend/research/token_late/*.json text eol=lf
+backend/research/token_late/*.txt text eol=lf
+backend/research/mobile_context/*.sh text eol=lf
+
+# The culinary compiler and evaluation manifests attest these exact bytes.
+backend/research/culinary_cards/*.py text eol=lf
+backend/research/culinary_cards/*.md text eol=lf
+backend/research/culinary_cards/*.json text eol=lf

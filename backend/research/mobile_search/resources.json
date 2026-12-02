@@ -1,0 +1,75 @@
+{
+  "broad_warm": {
+    "max_ms": 207.900208,
+    "median_ms": 163.195729,
+    "n": 63,
+    "p95_ms": 204.71679749999998
+  },
+  "cold": {
+    "max_ms": 736.077188,
+    "median_ms": 660.8295575,
+    "n": 20,
+    "p95_ms": 670.6852243000001
+  },
+  "concurrent_samples": 21,
+  "cpu_core_equivalents": 3.866193492211493,
+  "first_warm30": {
+    "max_ms": 206.517448,
+    "median_ms": 155.40299499999998,
+    "n": 30,
+    "p95_ms": 203.34494825
+  },
+  "gpu_global_percent": [
+    0,
+    0
+  ],
+  "last_warm30": {
+    "max_ms": 370.771406,
+    "median_ms": 209.53234400000002,
+    "n": 30,
+    "p95_ms": 290.0453101
+  },
+  "max_native_rss_kib": 1262476,
+  "max_sampled_combined_pss_kib": 1382616,
+  "max_thermal_status": 0,
+  "power": {
+    "active": {
+      "avg_device_watts": 1.1486799509763947,
+      "mah": 19.748,
+      "max_thermal_status": 0,
+      "minutes": 4.000016666666666,
+      "soc_start_end": [
+        57,
+        56
+      ],
+      "temp_c_start_end": [
+        30.2,
+        29.7
+      ]
+    },
+    "idle": {
+      "avg_device_watts": 0.28863548857524834,
+      "mah": 4.937,
+      "max_thermal_status": 0,
+      "minutes": 4.00165,
+      "soc_start_end": [
+        57,
+        57
+      ],
+      "temp_c_start_end": [
+        31.9,
+        30.2
+      ]
+    }
+  },
+  "temperature_c": [
+    28.8,
+    31.1
+  ],
+  "warm": {
+    "max_ms": 370.771406,
+    "median_ms": 203.737292,
+    "n": 303,
+    "p95_ms": 250.59131739999998
+  }
+}

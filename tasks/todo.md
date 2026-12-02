@@ -1,5 +1,20 @@
 # Milestone checkpoints
 
+## Latency recovery and bounded semantic experiment 7 November 2026
+
+- [x] Profile actual Railway limits, SQL loading, network distance and MiniLM cost.
+- [x] Implement/test confirmed JSON and round-trip fixes without ranking changes.
+- [x] Deliver only the justified fix through focused PR #45, CI and main.
+- [x] Verify single-instance Singapore deployment, auth, catalog and Phase 1 checks.
+- [x] Verify automatic Android v0.7.12/build31 and the public APK checksum.
+- [x] Use AGY Flash High for independent public research and a blind source audit.
+- [x] Freeze and run one trained token candidate; preserve complete orders and unknowns.
+- [x] Stop without promotion; retain Ordinary and opt-in Experimental behavior.
+- [x] Reproduce research diagnostics and pass 1,367 local backend tests and lint.
+- [x] Verify PR #42 CI and append/render/compare all 87 prior Word pages (now 89 pages).
+
+Earlier milestone records below are historical and remain preserved.
+
 ## CraveWise 1,000 and semantic intelligence
 
 - [x] Read user brief/Agent Skills; inspect clean branch and fast-forward experimental to main history.

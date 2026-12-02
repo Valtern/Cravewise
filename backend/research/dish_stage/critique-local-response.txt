@@ -1,0 +1,102 @@
+# ARCHITECTURAL CRITIQUE MEMO
+
+**To:** Core Engineering Team  
+**From:** Independent IR Architecture Review  
+**Subject:** Methodological Assessment of Proposed Retrieval & Diagnostic Ablations (A–D)  
+**Corpus / Constraints:** ~900 public recipes; frozen `all-MiniLM-L6-v2`; 2 CPUs / 1 GB RAM; no GPU, external query inference, or model re-training.
+
+---
+
+### 1. Executive Verdict & Core Positioning
+
+The proposed suite (A–D) is **methodologically defensible as a bounded diagnostic harness**, but **architecturally insufficient as a production IR pipeline**. Crucially, it shifts away from prior failed attempts (global unweighted BM25 and uncalibrated geometric LLM span scoring) by isolating candidate access from verification logic, adhering to the experimental decoupling argued in recent compositional IR benchmarks (*SIGIR 2026*). 
+
+However, using dense cosine similarity from a frozen sentence encoder as a proxy for condition verification in Ablation D is a fundamental category error. Dense semantic similarity is not logical entailment; cosine spaces do not reliably exhibit asymmetric directional containment or boolean exclusion (*Findings EMNLP 2026, SIGIR 2026*). The system must be evaluated as a diagnostic of ranker bottlenecks, not as an extensible semantic parser.
+
+---
+
+### 2. Critical Assessment of Ablations A through D
+
+#### Ablation A: Frozen Whole-Query Dense Ranking
+* **Methodological Role:** Essential lower-bound anchor. 
+* **Scientific Assessment:** MiniLM embeds queries into an undifferentiated semantic manifold where compositional constraints (e.g., *“gluten-free but with pasta”*) collapse into centroid averages. It provides necessary calibration on whether multi-stage complexity yields statistically defensible utility over standard single-vector retrieval.
+
+#### Ablation B: Current Source-Aware NLI Head (with Timeouts)
+* **Methodological Role:** Upper-bound capability reference under resource-constrained execution.
+* **Scientific Assessment:** Bounded strictly by the 2 CPU / 1 GB envelope. Retaining real timeouts is experimentally vital: timeouts must not be imputed as neutral or average scores, but recorded as catastrophic service degradation. If NLI latency prohibits 50-candidate reranking within acceptable user SLOs, the head is an operational dead-end regardless of its offline nDCG.
+
+#### Ablation C: Cheap Field RRF (Dense + Title BM25 + Ingredient BM25)
+* **Distinction from Prior Work:** Prior attempts applied monolithic full-text BM25. Field-specific BM25 separates high-salience entity naming (title) from material composition (ingredients). Omitting zero-evidence lexical channels naturally preserves pure dense rank for open-ended queries without hand-tuned weighting.
+* **Contrast with mFAR (*ICLR 2025*):** mFAR dynamically conditions field and scorer weights via a learned softmax over query-field dot products optimized contrastively. Ablation C is an unweighted, static reciprocal rank fusion ($k=60$). While computationally viable for 2 CPUs, RRF is monotonically dependent on ordinal rank and insensitive to absolute score margins. It acts as an ensemble voting heuristic, not an adaptive representation.
+* **Fatal Confounds:** Lexical fragmentation. Ingredient lists often contain preparation noise (*“1 tbsp olive oil, divided”*), penalizing title matches through document length normalization (BM25 $dl/avgdl$) unless field text is strictly isolated.
+
+#### Ablation D: Condition-Stage Diagnostic (Candidate-Controlled Verification)
+* **Distinction from Prior Work:** Prior work relied on generative span extraction coupled with geometric product-of-probabilities scoring ($\prod p_i$), which suffered exponential penalty decay on longer constraint sets. D replaces this with a fixed, candidate-controlled candidate pool (top-50 dense + top-8 title BM25) evaluated via worst-condition rank and sum-of-ranks tie-breaking (*SIGIR 2026*).
+* **Fatal Confound 1 — Semantic Equivalence vs. Factual Verification:** MiniLM cosine similarity against contextual windows cannot differentiate between constraint satisfaction and constraint violation (*Findings EMNLP 2026*). In vector space, *"bake at 400F for 30 minutes"* and *"do not bake; chill for 30 minutes"* have high cosine similarity due to lexical and topical colocation. Dense scores are not support/contradiction indicators.
+* **Fatal Confound 2 — Modifier/Head Inversion in Title Gating:** Scoring query identity directly against candidate titles via dense cosine fails when modifier tokens dominate the embedding. Identity gating must abstain whenever the query lacks an explicit head noun, but even when present, dense similarity conflates an entity with its topical derivatives.
+
+---
+
+### 3. Stress-Test Suite: Negative Controls & Failure Modes
+
+To prevent the evaluation from overfitting to sparse labels, the diagnostic harness must include nine specific negative control pairs:
+
+1. **Entity Masquerading (*Pizza Green Beans* vs. *Pizza*):** The recipe is green beans seasoned with tomato and oregano. Whole-query dense and title BM25 over-retrieve this for *"pizza"* queries. A true identity check must identify *beans* as the syntactic head and *pizza* as a modifier.
+2. **Substitutive Inversion (*Cauliflower Rice* vs. *Rice*):** Cauliflower rice satisfies low-carb/grain-free constraints but explicitly violates grain-based rice requirements. MiniLM embeddings place them in close proximity due to cooking contexts.
+3. **Component vs. Composite (*Dressing* vs. *Salad*):** A Caesar dressing recipe retrieved for a *"Caesar salad"* request represents an incomplete constituent item.
+4. **Condiment vs. Main (*Sauce* vs. *Main Dish*):** A bolognese sauce alone retrieved for *"spaghetti dinner"* without containing pasta or a complete meal structure.
+5. **Procedural State Tracking (*Broth Removed* vs. *Retained*):** In braised dishes, broth may be drained and discarded, whereas soups retain it. As demonstrated in *RISeC (AACL 2020)*, recipe graphs show that intermediate patients undergo irreversible state transformations. Surface matching of *"chicken broth"* in ingredients or text fails to capture removal vs. consumption.
+6. **Temporal Intermediate vs. Final Serving (*Cold Intermediate* vs. *Final Serving*):** A dough chilled for 24 hours prior to baking is a *hot* final dish, not a *cold dessert*. Matching *"refrigerate for 24 hours"* against a *"chilled dish"* condition produces false-positive condition satisfaction.
+7. **Partial Conjunction (*Pasta* vs. *Shrimp Alone*):** In a query for *"shrimp pasta"*, candidate recipes containing only shrimp or only pasta achieve high dense similarity. Reciprocal rank fusion does not compute a logical AND (*Findings EMNLP 2026*); it merely elevates items appearing moderately high in both single-attribute lists.
+8. **Broad Cravings (*"Warm cozy winter dinner"*):** Lexical channels (BM25) return zero evidence; the system falls back entirely to dense retrieval. If field RRF drops empty lexical channels, it must not distort the dense rank scale.
+9. **Multilingual / Borrowed Titles (*Boeuf Bourguignon* vs. *Beef Stew*):** Lexical title BM25 fails completely across languages. If dense retrieval is under-weighted in C, cross-lingual recall is wiped out.
+
+---
+
+### 4. Simpler Substitutions vs. Ontological Complexity
+
+Building an explicit procedural state tracker or entity-attribute ontology on 2 CPUs without training is infeasible. *RISeC* showed that even expert-annotated procedural graphs struggle to capture implicit arguments and final consumption states without bespoke semantic models. Instead of adding ontology rules, adopt two strictly simpler, deterministic mechanisms:
+
+1. **Hard Boolean Lexical Exclusion for Critical Negations:** For explicit dietary exclusions (*“no nuts”*, *“dairy-free”*), completely bypass dense similarity. A deterministic token-level exclusion scanner over the structured ingredient table is computationally negligible and guarantees zero-tolerance precision without cross-encoder overhead.
+2. **Deterministic Part-of-Speech / Rule-Based Head Extraction:** Rather than using an LLM plan or dense identity matching, parse query noun chunks with an ultra-lightweight heuristic (e.g., standard regex/POS tagger). Restrict title gating strictly to whether the candidate title’s grammatical head matches the query head, abstaining on all non-head queries.
+
+---
+
+### 5. Predeclared Promotion and Stop Criteria
+
+Given ~900 recipes, sparse human labels, and marginal statistical headroom, promotion criteria must be strictly pre-registered to prevent post-hoc rationalization:
+
+```
+[Candidate Query]
+        |
+        v
++-------------------------------------------------------------+
+| Stage 1: Retrieval Pool Generation                         |
+| - Top-50 Dense (all-MiniLM-L6-v2)                           |
+| - Top-8 Title BM25 (Length-normalized)                      |
+| - Top-8 Ingredient BM25 (Zero-evidence omitted)            |
++-------------------------------------------------------------+
+        |
+        v
++-------------------------------------------------------------+
+| Stage 2: Hard Boolean Feasibility Filter                    |
+| - Deterministic exclusion of known dietary violations       |
+| - Identity gating (head noun match; abstain if no head)     |
++-------------------------------------------------------------+
+        |
+        v
++-------------------------------------------------------------+
+| Stage 3: Ranking / Reranking                                |
+| - If Diagnostic (D): Worst-condition rank + tie-break       |
+| - If Baseline (C): Elastic-spec RRF (k=60)                  |
++-------------------------------------------------------------+
+```
+
+#### Promotion Criteria (All must hold):
+1. **Recall@10 on Negative Controls:** The pipeline must demonstrate a statistically significant drop in false-positive promotions on the 9 negative control classes (specifically *Pizza Green Beans* and *Broth Removed*) by at least **50% relative** compared to Baseline A.
+2. **Zero Runtime Violation:** P95 query latency must remain below **350ms on 2 CPUs** with zero execution timeouts or out-of-memory faults. (If B exceeds a 5% timeout rate, it is automatically disqualified).
+3. **Compositional Win Rate:** On multi-condition requests ($\ge 2$ constraints), Stage-D rank-aggregation must beat Baseline A on paired NDCG@5 with $p < 0.05$ (under Wilcoxon signed-rank test across pre-frozen query splits).
+
+#### Hard Stop Criteria:
+* If Ablation D’s rank aggregation fails to outperform Ablation C’s unweighted field RRF across the multi-condition test set, **immediately stop all condition-level decomposition efforts**. 
+* Do not build deeper ontologies, subquery parsers, or multi-field weighting heuristics. Conclude honestly that under frozen 6-layer embeddings and a 1 GB CPU footprint, dense representations lack the compositional resolution to verify logical constraints, and freeze the system on Field RRF (C) with deterministic boolean filters.

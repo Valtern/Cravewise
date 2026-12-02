@@ -95,12 +95,14 @@ class RecommendationResponse(BaseModel):
         "empty",
         "vague",
         "restriction_guidance",
+        "food_safety_guidance",
         "no_candidates",
         "weak_match",
         "source_title",
         "semantic",
         "unavailable",
     ] = "empty"
+    craving_answerability: Literal["no_confirmed_match"] | None = None
     currency: Literal["TWD"] = "TWD"
     catalog_revision: str | None = None
     total_feasible: int

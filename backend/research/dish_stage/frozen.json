@@ -1,0 +1,1800 @@
+{
+  "snapshot_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+  "ordinary_main": "2129241daad6f7a33db25643277cd94a355d9cb0",
+  "controlled": [
+    {
+      "id": "title-trap-0",
+      "text": " oven-baked pizza made by spreading sauce on rolled dough and baking at 250°C",
+      "identity": "pizza",
+      "essential": [
+        "spreading sauce on rolled dough",
+        "baking at 250°C"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 724,
+          "state": "unknown",
+          "reason": "Despite having 'Pizza' in the title, the instructions describe a green bean side dish cooked in a saucepan with no mention of rolled dough or baking at 250°C.",
+          "quotes": [
+            "Pizza Green Beans.",
+            "Combine tomatoes and green beans in a medium saucepan."
+          ]
+        },
+        {
+          "recipe_id": 585,
+          "state": "supported",
+          "reason": "Explicitly directs rolling out dough in a baking tray, spreading sauce, and baking in the oven at 250°C.",
+          "quotes": [
+            "Roll out the dough until it barely fits in the baking tray and place it in there.",
+            "Spread the sauce on the pizza.",
+            "Bake the pizza for 10 minutes in the oven at 250°C."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        585
+      ],
+      "identity_compared_ids": [
+        724,
+        585
+      ]
+    },
+    {
+      "id": "title-trap-1",
+      "text": "savory side dish simmered uncovered on the stovetop and served warm without any baking",
+      "identity": "",
+      "essential": [
+        "simmered uncovered on the stovetop",
+        "without any baking"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 724,
+          "state": "supported",
+          "reason": "Directs boiling and simmering uncovered in a saucepan on the stovetop and transferring to a serving dish without baking.",
+          "quotes": [
+            "Bring to a boil uncovered over medium high heat for 5-10 minutes. Reduce heat and simmer uncovered for 5 minutes.",
+            "Transfer to a medium size serving dish."
+          ]
+        },
+        {
+          "recipe_id": 585,
+          "state": "contradicted",
+          "reason": "Explicitly requires baking in the oven at 250°C, directly contradicting the requirement of without any baking.",
+          "quotes": [
+            "Bake the pizza for 10 minutes in the oven at 250°C."
+          ]
+        }
+      ],
+      "identity_supported_ids": [],
+      "identity_compared_ids": []
+    },
+    {
+      "id": "pasta-or-protein-0",
+      "text": "boiled pasta noodles plated and topped with creamy shrimp alfredo sauce",
+      "identity": "pasta noodles",
+      "essential": [
+        "boiled pasta noodles",
+        "creamy shrimp alfredo sauce"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 335,
+          "state": "unknown",
+          "reason": "The recipe is exclusively for sautéed shrimp with lemon butter sauce; it makes no mention of pasta noodles or alfredo sauce.",
+          "quotes": [
+            "Garlic Shrimp with Lemon Butter Sauce.",
+            "Spoon sauce over shrimp and serve warm."
+          ]
+        },
+        {
+          "recipe_id": 559,
+          "state": "supported",
+          "reason": "Instructs boiling pasta noodles in water, preparing an alfredo sauce with shrimp, and serving the strained noodles topped with the sauce.",
+          "quotes": [
+            "In a medium saucepan, bring 4 cups of water to a rapid boil.",
+            "Add your pasta noodles.",
+            "Serve the strained noodles on a plate and top with alfredo sauce."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        559
+      ],
+      "identity_compared_ids": [
+        335,
+        559
+      ]
+    },
+    {
+      "id": "pasta-or-protein-1",
+      "text": "pan-sautéed garlic shrimp spooned with warm lemon butter sauce without any pasta noodles",
+      "identity": "garlic shrimp",
+      "essential": [
+        "pan-sautéed garlic shrimp",
+        "lemon butter sauce",
+        "without any pasta noodles"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 335,
+          "state": "supported",
+          "reason": "Sautés garlic and shrimp in a sauté pan, prepares a lemon juice and butter sauce, and spoons the sauce over the shrimp without any pasta.",
+          "quotes": [
+            "Garlic Shrimp with Lemon Butter Sauce.",
+            "Add garlic and cook, stirring, until garlic is golden.",
+            "Add shrimp and cook, tossing occasionally, until shrimp turns pink and opaque.",
+            "Spoon sauce over shrimp and serve warm."
+          ]
+        },
+        {
+          "recipe_id": 559,
+          "state": "contradicted",
+          "reason": "Explicitly prepares pasta noodles as a core component and serves the dish over strained noodles, contradicting the requirement of without any pasta noodles.",
+          "quotes": [
+            "The dish has two main parts--the Pasta and the Alfredo Sauce.",
+            "Serve the strained noodles on a plate and top with alfredo sauce."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        335
+      ],
+      "identity_compared_ids": [
+        335,
+        559
+      ]
+    },
+    {
+      "id": "component-or-dish-0",
+      "text": "pizza sauce component made by cooking tomato puré until oily then crushing canned tomatoes",
+      "identity": "pizza sauce",
+      "essential": [
+        "cooking tomato puré until oily",
+        "crushing canned tomatoes"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 539,
+          "state": "supported",
+          "reason": "Prepares pizza sauce by cooking tomato puré until it gets oily and crushing canned tomatoes into it with a spatula.",
+          "quotes": [
+            "Pizza sauce.",
+            "Mix in tomato puré, salt, pepper, and oregano. Cook until puré gets oily.",
+            "Add canned tomatoes, and crush with spatula."
+          ]
+        },
+        {
+          "recipe_id": 753,
+          "state": "unknown",
+          "reason": "The recipe is for tomato soup; it does not mention cooking tomato puré until oily or preparing a pizza sauce component.",
+          "quotes": [
+            "Tomato Soup.",
+            "In a medium saucepan, add onions, garlic powder, tomatoes, water, chicken base, basil, black pepper, and sugar."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        539
+      ],
+      "identity_compared_ids": [
+        539,
+        753
+      ]
+    },
+    {
+      "id": "component-or-dish-1",
+      "text": "smooth hot savory liquid food blended in a machine and poured into a bowl for serving",
+      "identity": "",
+      "essential": [
+        "blended in a machine",
+        "poured into a bowl for serving"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 539,
+          "state": "unknown",
+          "reason": "Instructs crushing tomatoes with a spatula and simmering on low heat, with no mention of blending in a machine or pouring into a bowl for serving.",
+          "quotes": [
+            "Add canned tomatoes, and crush with spatula.",
+            "Let it sit on low heat."
+          ]
+        },
+        {
+          "recipe_id": 753,
+          "state": "supported",
+          "reason": "Transfers cooked soup to a high-speed blender to blend until smooth, then pours into a large soup tureen or bowl for service.",
+          "quotes": [
+            "transfer all ingredients from saucepan to a high-speed blender and blend at high speed for 60 seconds or until mixture has a smooth consistency.",
+            "Pour soup into large soup tureen or large soup bowl."
+          ]
+        }
+      ],
+      "identity_supported_ids": [],
+      "identity_compared_ids": []
+    },
+    {
+      "id": "rice-analogue-0",
+      "text": "skillet-sautéed cauliflower rice tossed with vegetables and seasoned with cilantro",
+      "identity": "cauliflower rice",
+      "essential": [
+        "sautéed",
+        "cilantro"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 702,
+          "state": "supported",
+          "reason": "Sautés cauliflower in a skillet, combines it with sautéed vegetables, and stirs in cilantro before serving.",
+          "quotes": [
+            "Cauliflower Rice.",
+            "Add cauliflower and sauté for 2 minutes.",
+            "Stir in cilantro."
+          ]
+        },
+        {
+          "recipe_id": 171,
+          "state": "unknown",
+          "reason": "The recipe is for steamed basmati rice boiled in a pot; it makes no mention of cauliflower or cilantro.",
+          "quotes": [
+            "Steamed Basmati Rice.",
+            "Rinse the rice in a sieve for 5–7 minutes under cold running water."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        702
+      ],
+      "identity_compared_ids": [
+        702,
+        171
+      ]
+    },
+    {
+      "id": "rice-analogue-1",
+      "text": "rice dish that is significantly fluffier and more delicious than plain steamed rice",
+      "identity": "rice",
+      "essential": [
+        "significantly fluffier",
+        "more delicious"
+      ],
+      "negotiable": [],
+      "ambiguous": true,
+      "source_states": [
+        {
+          "recipe_id": 702,
+          "state": "unknown",
+          "reason": "The recipe excerpt contains no sensory comparisons or objective metrics to assess whether it is significantly fluffier or more delicious.",
+          "quotes": [
+            "Cauliflower Rice."
+          ]
+        },
+        {
+          "recipe_id": 171,
+          "state": "unknown",
+          "reason": "Although the recipe instructs to fluff with a fork, the comparative claims 'significantly fluffier' and 'more delicious' are unspecified preferences that cannot be verified.",
+          "quotes": [
+            "Fluff with a fork and serve hot with your favorite recipe."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        171
+      ],
+      "identity_compared_ids": [
+        702,
+        171
+      ]
+    },
+    {
+      "id": "intermediate-or-final-0",
+      "text": "seasoned cooked food tossed thoroughly and chilled before final serving",
+      "identity": "",
+      "essential": [
+        "tossed",
+        "chilled before final serving"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 973,
+          "state": "contradicted",
+          "reason": "Cooling on a cutting board is merely an intermediate step; the noodles are subsequently mixed and steamed again for 10 minutes to be served hot, directly contradicting chilling before final serving.",
+          "quotes": [
+            "spread them out on the cutting board, cool at room temperature",
+            "Place the mixed noodles on the steamer tier again, steam again for 10 minutes, turn off the heat"
+          ]
+        },
+        {
+          "recipe_id": 299,
+          "state": "supported",
+          "reason": "Directs tossing the drained pasta with vegetables and explicitly chilling before final serving.",
+          "quotes": [
+            "Toss in cilantro, scallions, and carrots.",
+            "Chill before serving."
+          ]
+        }
+      ],
+      "identity_supported_ids": [],
+      "identity_compared_ids": []
+    },
+    {
+      "id": "intermediate-or-final-1",
+      "text": "steamed noodles cooled at room temperature then returned to a steamer to steam again",
+      "identity": "steamed noodles",
+      "essential": [
+        "cooled at room temperature",
+        "steam again"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 973,
+          "state": "supported",
+          "reason": "Explicitly details spreading steamed noodles on a board to cool at room temperature, mixing them in a wok, and placing them back on the steamer tier to steam again for 10 minutes.",
+          "quotes": [
+            "After the noodles are steamed cooked, take them out, use chopsticks and ruthless iron hands to pull them apart and spread them out on the cutting board, cool at room temperature",
+            "Place the mixed noodles on the steamer tier again, steam again for 10 minutes, turn off the heat"
+          ]
+        },
+        {
+          "recipe_id": 299,
+          "state": "unknown",
+          "reason": "The recipe boils pasta and chills it before serving; it makes no mention of room-temperature cooling or returning noodles to steam again.",
+          "quotes": [
+            "Cook angel hair pasta according to package instructions, then drain.",
+            "Chill before serving."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        973
+      ],
+      "identity_compared_ids": [
+        973,
+        299
+      ]
+    },
+    {
+      "id": "coating-or-dip-0",
+      "text": "baked chicken breasts pressed firmly into a cheese and panko coating on one side",
+      "identity": "chicken breasts",
+      "essential": [
+        "pressed firmly into",
+        "panko coating on one side"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 424,
+          "state": "supported",
+          "reason": "Prepares chicken breasts by coating one side in mayo, firmly pressing that side into a panko and cheese mixture, and baking on a baking sheet.",
+          "quotes": [
+            "Combine panko, cheese, and smoked paprika-garlic blend in a shallow dish.",
+            "Firmly press mayo-coated side into panko mixture to adhere, one at a time.",
+            "Bake chicken on the middle oven rack until cooked through (18-20 mins)."
+          ]
+        },
+        {
+          "recipe_id": 589,
+          "state": "unknown",
+          "reason": "The recipe uses chicken strips dipped in cornflakes rather than chicken breasts pressed into a cheese and panko coating on one side.",
+          "quotes": [
+            "Add chicken strips, and toss well to coat evenly.",
+            "Dip each chicken strip into the cornflakes, and coat well."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        424,
+        589
+      ],
+      "identity_compared_ids": [
+        424,
+        589
+      ]
+    },
+    {
+      "id": "coating-or-dip-1",
+      "text": "crispy baked pieces served hot accompanied by a separate portion for dipping",
+      "identity": "",
+      "essential": [
+        "crispy baked pieces",
+        "separate portion for dipping"
+      ],
+      "negotiable": [
+        "hot"
+      ],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 424,
+          "state": "unknown",
+          "reason": "Bakes crusted chicken on a baking sheet but mentions no separate dip or dipping portion.",
+          "quotes": [
+            "Bake chicken on the middle oven rack until cooked through (18-20 mins)."
+          ]
+        },
+        {
+          "recipe_id": 589,
+          "state": "supported",
+          "reason": "Directs baking chicken pieces and serving three strips accompanied by a separate 1/4 cup portion of dipping sauce.",
+          "quotes": [
+            "Bake chicken strips for 10–12 minutes (to a minimum internal temperature of 165 ºF).",
+            "Serve three chicken strips with ¼ cup dipping sauce."
+          ]
+        }
+      ],
+      "identity_supported_ids": [],
+      "identity_compared_ids": []
+    },
+    {
+      "id": "action-patient-0",
+      "text": "soup where preserved eggs are browned in oil before adding water and sliced cucumber",
+      "identity": "soup",
+      "essential": [
+        "preserved eggs are browned in oil",
+        "adding water and sliced cucumber"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 969,
+          "state": "supported",
+          "reason": "Explicitly stir-fries preserved eggs in oil until slightly browned, adds water to boil, and then adds cucumber slices.",
+          "quotes": [
+            "Pour oil into the pot, and add the cut preserved eggs and garlic",
+            "Stir-fry over low heat until the surfaces of the preserved eggs and garlic are slightly browned, add water, and turn to high heat to bring to a boil",
+            "Add the cucumber slices."
+          ]
+        },
+        {
+          "recipe_id": 134,
+          "state": "unknown",
+          "reason": "A cold salad recipe of chopped cucumber, tomato, and onion in oil; it contains no preserved eggs, browning in oil, or soup.",
+          "quotes": [
+            "Chop cucumbers and tomatoes into small cubes (approx. ¼ inch on the side).",
+            "Combine all of the above in an appropriately sized bowl."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        969
+      ],
+      "identity_compared_ids": [
+        969,
+        134
+      ]
+    },
+    {
+      "id": "action-patient-1",
+      "text": "soup where cucumber slices are stir-fried in oil until browned before adding water",
+      "identity": "soup",
+      "essential": [
+        "cucumber slices",
+        "stir-fried in oil until browned"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 969,
+          "state": "contradicted",
+          "reason": "The recipe specifically subjects preserved eggs and garlic to stir-frying and browning in oil, whereas cucumber slices are added into boiling water without being stir-fried or browned.",
+          "quotes": [
+            "Stir-fry over low heat until the surfaces of the preserved eggs and garlic are slightly browned, add water, and turn to high heat to bring to a boil",
+            "Add the cucumber slices. Immediately turn off the heat after the water boils again"
+          ]
+        },
+        {
+          "recipe_id": 134,
+          "state": "unknown",
+          "reason": "The recipe is for a raw salad mixed in a bowl; it makes no mention of stir-frying cucumber slices or browning them before adding water.",
+          "quotes": [
+            "Chop cucumbers and tomatoes into small cubes (approx. ¼ inch on the side).",
+            "Combine all of the above in an appropriately sized bowl."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        969
+      ],
+      "identity_compared_ids": [
+        969,
+        134
+      ]
+    },
+    {
+      "id": "named-multilingual-0",
+      "text": " Mapo Tofu (麻婆豆腐) braised with ground pork, doubanjiang, and dou-chi",
+      "identity": "Mapo Tofu (麻婆豆腐)",
+      "essential": [
+        "braised with ground pork",
+        "doubanjiang",
+        "dou-chi"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 505,
+          "state": "supported",
+          "reason": "Directly matches the named dish Mapo Tofu (麻婆豆腐), incorporating ground pork, doubanjiang, and dou-chi before braising the tofu.",
+          "quotes": [
+            "Mapo Tofu (麻婆豆腐).",
+            "Add the doubanjiang and let it simmer for about a minute",
+            "Add the minced aromatics (ginger, garlic) scallion whites, and dou-chi and cook until fragrant",
+            "Add the tofu, lower the gas, and braise for around 15 mins"
+          ]
+        },
+        {
+          "recipe_id": 692,
+          "state": "unknown",
+          "reason": "The recipe is for baked Gochujang Tofu; it makes no mention of Mapo Tofu (麻婆豆腐), doubanjiang, or dou-chi.",
+          "quotes": [
+            "Gochujang Tofu.",
+            "In a medium mixing bowl combine ketchup, vinegar, gochujang paste, brown sugar, garlic, soy sauce, and sesame oil."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        505
+      ],
+      "identity_compared_ids": [
+        505,
+        692
+      ]
+    },
+    {
+      "id": "named-multilingual-1",
+      "text": "oven-baked tofu cubes coated in cornstarch and tossed in gochujang sauce",
+      "identity": "tofu",
+      "essential": [
+        "oven-baked",
+        "cornstarch",
+        "gochujang sauce"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 505,
+          "state": "unknown",
+          "reason": "The full ingredient list DOES include cornstarch, contrary to the excerpt-only AGY explanation. Baking and gochujang sauce remain unsupported.",
+          "quotes": [
+            "Add cooking oil to a wok and sear the ground pork until browned",
+            "Add the tofu, lower the gas, and braise for around 15 mins"
+          ]
+        },
+        {
+          "recipe_id": 692,
+          "state": "supported",
+          "reason": "Instructs sprinkling cornstarch over diced tofu, baking on a parchment-lined sheet pan in the oven, and tossing in prepared gochujang sauce.",
+          "quotes": [
+            "Sprinkle cornstarch evenly over seasoned tofu. Toss gently and coat evenly.",
+            "Place tofu on parchment paper and bake for 20 minutes or more until lightly golden brown.",
+            "In a medium mixing bowl combine ketchup, vinegar, gochujang paste, brown sugar, garlic, soy sauce, and sesame oil.",
+            "In the large mixing bowl that contains the tofu, add the sauce, and gently toss to coat evenly."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        505,
+        692
+      ],
+      "identity_compared_ids": [
+        505,
+        692
+      ]
+    },
+    {
+      "id": "natural-1",
+      "text": "I want garlic shrimp over fettuccine.",
+      "identity": "fettuccine",
+      "essential": [
+        "garlic shrimp",
+        "over fettuccine"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 335,
+          "state": "unknown",
+          "reason": "Source does not establish a pasta component.",
+          "quotes": [
+            "Spoon sauce over shrimp and serve warm."
+          ]
+        },
+        {
+          "recipe_id": 559,
+          "state": "supported",
+          "reason": "Garlic powder and shrimp cook together; sauce goes over pasta.",
+          "quotes": [
+            "Serve the strained noodles on a plate and top with alfredo sauce."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        559
+      ],
+      "identity_compared_ids": [
+        335,
+        559
+      ]
+    },
+    {
+      "id": "natural-2",
+      "text": "A pizza with tomato sauce, not a bowl of green beans.",
+      "identity": "pizza",
+      "essential": [
+        "tomato sauce",
+        "not a bowl of green beans"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 724,
+          "state": "contradicted",
+          "reason": "Principal finished dish is beans, not pizza.",
+          "quotes": [
+            "Combine tomatoes and green beans in a medium saucepan."
+          ]
+        },
+        {
+          "recipe_id": 585,
+          "state": "supported",
+          "reason": "Dough, sauce, toppings, baking and slices establish whole pizza.",
+          "quotes": [
+            "Roll out the dough until it barely fits in the baking tray and place it in there."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        585
+      ],
+      "identity_compared_ids": [
+        724,
+        585
+      ]
+    },
+    {
+      "id": "natural-3",
+      "text": "Cold noodles in broth.",
+      "identity": "noodles",
+      "essential": [
+        "Cold",
+        "in broth"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 299,
+          "state": "contradicted",
+          "reason": "Noodles drained, then oiled and chilled; broth not retained.",
+          "quotes": [
+            "Add sesame oil, olive oil, and salt (to taste) to drained pasta"
+          ]
+        },
+        {
+          "recipe_id": 973,
+          "state": "unknown",
+          "reason": "Intermediate cooling is followed by re-steaming; no cold broth serving established.",
+          "quotes": [
+            "Place the mixed noodles on the steamer tier again, steam again for 10 minutes, turn off the heat"
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        299,
+        973
+      ],
+      "identity_compared_ids": [
+        299,
+        973
+      ]
+    },
+    {
+      "id": "natural-4",
+      "text": "Crispy chicken with creamy sauce served separately.",
+      "identity": "chicken",
+      "essential": [
+        "Crispy",
+        "creamy sauce served separately"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 424,
+          "state": "unknown",
+          "reason": "Mayonnaise is coating adhesion, not an established separate sauce.",
+          "quotes": [
+            "Coat one side of each chicken breast with mayo."
+          ]
+        },
+        {
+          "recipe_id": 589,
+          "state": "unknown",
+          "reason": "Separate tangy sauce documented, creaminess not established.",
+          "quotes": [
+            "Serve three chicken strips with ¼ cup dipping sauce."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        424,
+        589
+      ],
+      "identity_compared_ids": [
+        424,
+        589
+      ]
+    },
+    {
+      "id": "natural-5",
+      "text": "I want cucumber browned in oil in a soup.",
+      "identity": "soup",
+      "essential": [
+        "cucumber browned in oil"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 969,
+          "state": "contradicted",
+          "reason": "Eggs and garlic brown; cucumber added after water and heating stops.",
+          "quotes": [
+            "Add the cucumber slices. Immediately turn off the heat after the water boils again"
+          ]
+        },
+        {
+          "recipe_id": 134,
+          "state": "unknown",
+          "reason": "Raw salad has no stated browning or soup.",
+          "quotes": [
+            "Combine all of the above in an appropriately sized bowl."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        969
+      ],
+      "identity_compared_ids": [
+        969,
+        134
+      ]
+    },
+    {
+      "id": "natural-6",
+      "text": "麻婆豆腐 with soft tofu and Sichuan peppercorns.",
+      "identity": "麻婆豆腐",
+      "essential": [
+        "soft tofu",
+        "Sichuan peppercorns"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 505,
+          "state": "supported",
+          "reason": "Native dish title, soft tofu and peppercorn ingredient source.",
+          "quotes": [
+            "Mix in the crushed Sichuan peppercorns and green parts of the scallions right before serving"
+          ]
+        },
+        {
+          "recipe_id": 692,
+          "state": "unknown",
+          "reason": "Gochujang preparation and firm tofu do not establish named dish.",
+          "quotes": [
+            "Tofu, firm, drained"
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        505
+      ],
+      "identity_compared_ids": [
+        505,
+        692
+      ]
+    },
+    {
+      "id": "natural-7",
+      "text": "Real basmati rice, not cauliflower shaped like grains.",
+      "identity": "basmati rice",
+      "essential": [
+        "not cauliflower shaped like grains"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 171,
+          "state": "supported",
+          "reason": "Basmati grain listed and cooked.",
+          "quotes": [
+            "400 g white basmati rice"
+          ]
+        },
+        {
+          "recipe_id": 702,
+          "state": "contradicted",
+          "reason": "Riced cauliflower is the main ingredient.",
+          "quotes": [
+            "3 cups Cauliflower, riced, thawed, drained"
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        171
+      ],
+      "identity_compared_ids": [
+        171,
+        702
+      ]
+    },
+    {
+      "id": "natural-8",
+      "text": "Something crunchy and savory.",
+      "identity": "",
+      "essential": [
+        "crunchy",
+        "savory"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "source_states": [
+        {
+          "recipe_id": 424,
+          "state": "unknown",
+          "reason": "Crumb coating suggests crunch but complete sensory properties not explicitly established.",
+          "quotes": [
+            "Combine panko, cheese, and smoked paprika-garlic blend in a shallow dish."
+          ]
+        },
+        {
+          "recipe_id": 589,
+          "state": "unknown",
+          "reason": "Crunchy title supports texture; savory is an interpretation rather than explicit source claim.",
+          "quotes": [
+            "crunchy chicken fingers with tangy dipping sauce."
+          ]
+        }
+      ],
+      "identity_supported_ids": [],
+      "identity_compared_ids": []
+    },
+    {
+      "id": "natural-9",
+      "text": "I want pineapple pizza but make it less cheesy.",
+      "identity": "pizza",
+      "essential": [
+        "pineapple",
+        "less cheesy"
+      ],
+      "negotiable": [],
+      "ambiguous": true,
+      "source_states": [
+        {
+          "recipe_id": 585,
+          "state": "unknown",
+          "reason": "Pizza documented; pineapple and defined comparative cheese reduction not established.",
+          "quotes": [
+            "Add any ingredients you want to add on top of the sauce (cheese last)."
+          ]
+        },
+        {
+          "recipe_id": 355,
+          "state": "unknown",
+          "reason": "Juice title establishes neither pizza nor comparison.",
+          "quotes": [
+            "Pineapple Juice."
+          ]
+        }
+      ],
+      "identity_supported_ids": [
+        585
+      ],
+      "identity_compared_ids": [
+        585,
+        355
+      ]
+    }
+  ],
+  "plans": {
+    "test-981-0": {
+      "id": "test-981-0",
+      "identity": "smashed cucumber",
+      "essential": [
+        "dressed with minced garlic and vinegar"
+      ],
+      "negotiable": [
+        "light summer lunch",
+        "side dish"
+      ],
+      "ambiguous": false,
+      "note": "Standard craving for smashed cucumber dressed with garlic and vinegar."
+    },
+    "test-981-1": {
+      "id": "test-981-1",
+      "identity": "cucumber",
+      "essential": [
+        "marinated in sugar instead of cooked",
+        "savory soy sauce",
+        "oyster sauce",
+        "nutty sesame oil"
+      ],
+      "negotiable": [
+        "crisp"
+      ],
+      "ambiguous": false,
+      "note": "Preparation method explicitly compares marinating in sugar against cooking."
+    },
+    "test-981-2": {
+      "id": "test-981-2",
+      "identity": "",
+      "essential": [
+        "warm stir-fried dish rather than 拍黄瓜",
+        "dressed with minced garlic",
+        "fragrant sesame oil"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "拍黄瓜 is cited merely as a negative comparison; target is an unspecified warm stir-fried dish."
+    },
+    "test-973-0": {
+      "id": "test-973-0",
+      "identity": "steamed wheat noodles",
+      "essential": [
+        "savory pork belly slices",
+        "tender celery"
+      ],
+      "negotiable": [
+        "hearty weekend dinner"
+      ],
+      "ambiguous": false,
+      "note": "Pork belly slices and celery served over steamed wheat noodles."
+    },
+    "test-973-1": {
+      "id": "test-973-1",
+      "identity": "wheat noodles",
+      "essential": [
+        "steamed over boiling water instead of boiled in broth",
+        "braised with spiced pork belly",
+        "celery",
+        "green pepper"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "Specifies steaming noodles over boiling water rather than boiling in broth, then braising."
+    },
+    "test-973-2": {
+      "id": "test-973-2",
+      "identity": "soup noodles",
+      "essential": [
+        "rather than dry 焖面",
+        "mixed with seasoned pork belly slices"
+      ],
+      "negotiable": [
+        "hot bowl of"
+      ],
+      "ambiguous": false,
+      "note": "焖面 serves as a secondary comparison reference against the desired soup noodles."
+    },
+    "test-559-0": {
+      "id": "test-559-0",
+      "identity": "fettuccine",
+      "essential": [
+        "tender shrimp",
+        "sautéed with garlic powder"
+      ],
+      "negotiable": [
+        "easy weeknight Italian dinner"
+      ],
+      "ambiguous": false,
+      "note": "Italian dinner featuring sautéed garlic shrimp over fettuccine."
+    },
+    "test-559-1": {
+      "id": "test-559-1",
+      "identity": "fettuccine",
+      "essential": [
+        "plated and topped with sauce rather than baked",
+        "creamy melted cream cheese",
+        "grated parmesan",
+        "milk"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "Contrasts plated and topped fettuccine against baking, specified with cream cheese sauce."
+    },
+    "test-559-2": {
+      "id": "test-559-2",
+      "identity": "shrimp",
+      "essential": [
+        "tangy red sauce instead of creamy 奶油意面",
+        "finished with garlic"
+      ],
+      "negotiable": [
+        "tender"
+      ],
+      "ambiguous": false,
+      "note": "奶油意面 is a secondary food identity used as a negative comparison."
+    },
+    "test-956-0": {
+      "id": "test-956-0",
+      "identity": "seasoned ground pork",
+      "essential": [
+        "mixed with light soy sauce",
+        "steamed until tender"
+      ],
+      "negotiable": [
+        "comforting family dinner dish"
+      ],
+      "ambiguous": false,
+      "note": "Steamed ground pork dish seasoned with light soy sauce."
+    },
+    "test-956-1": {
+      "id": "test-956-1",
+      "identity": "seasoned pork patty",
+      "essential": [
+        "steamed gently on a plate rather than pan-fried",
+        "indented in the center to hold a cracked egg"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "Specifies gentle steaming on a plate instead of pan-frying, with an egg placed in an indentation."
+    },
+    "test-956-2": {
+      "id": "test-956-2",
+      "identity": "pork patty",
+      "essential": [
+        "crispy pan-seared",
+        "rather than steamed 肉饼蒸蛋",
+        "seasoned lightly with sesame oil"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "肉饼蒸蛋 serves as a secondary comparison reference contrasting the desired pan-seared patty."
+    },
+    "test-543-0": {
+      "id": "test-543-0",
+      "identity": "",
+      "essential": [
+        "sliced waxy potatoes",
+        "simmered gently in rich chicken stock"
+      ],
+      "negotiable": [
+        "warm autumn lunch"
+      ],
+      "ambiguous": false,
+      "note": "Broad craving for simmered potatoes in chicken stock without a formal dish identity."
+    },
+    "test-543-1": {
+      "id": "test-543-1",
+      "identity": "potato leek soup",
+      "essential": [
+        "blended smooth with an immersion blender instead of left chunky",
+        "finished with heavy cream and butter"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "Specifies blending potato leek soup smooth instead of leaving it chunky."
+    },
+    "test-543-2": {
+      "id": "test-543-2",
+      "identity": "",
+      "essential": [
+        "clear chunky broth that is not pureed like smooth 土豆汤",
+        "tender leeks",
+        "potatoes"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "土豆汤 is a comparative baseline for smooth puree texture; primary craving is an unspecified clear chunky broth."
+    },
+    "test-975-0": {
+      "id": "test-975-0",
+      "identity": "boiled wheat noodles",
+      "essential": [
+        "topped with fresh bok choy",
+        "minced garlic"
+      ],
+      "negotiable": [
+        "satisfying midday meal"
+      ],
+      "ambiguous": false,
+      "note": "Boiled wheat noodles topped with bok choy and minced garlic."
+    },
+    "test-975-1": {
+      "id": "test-975-1",
+      "identity": "wheat noodles",
+      "essential": [
+        "drained",
+        "layered with chili powder",
+        "splashed with smoking oil rather than stirred into cold sauce",
+        "tossed with vinegar"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "Specifies hot smoking oil splash technique over stirring into cold sauce."
+    },
+    "test-975-2": {
+      "id": "test-975-2",
+      "identity": "broth noodles",
+      "essential": [
+        "instead of dry 油泼面",
+        "not too greasy",
+        "vinegar",
+        "greens"
+      ],
+      "negotiable": [
+        "comforting bowl of"
+      ],
+      "ambiguous": false,
+      "note": "油泼面 is a secondary food identity used as a negative reference against broth noodles."
+    },
+    "test-968-0": {
+      "id": "test-968-0",
+      "identity": "dessert soup",
+      "essential": [
+        "tender silver ear fungus",
+        "simmered with sweet red dates"
+      ],
+      "negotiable": [
+        "soothing late evening"
+      ],
+      "ambiguous": false,
+      "note": "Dessert soup featuring silver ear fungus simmered with red dates."
+    },
+    "test-968-1": {
+      "id": "test-968-1",
+      "identity": "",
+      "essential": [
+        "soaked lotus seeds",
+        "silver ear fungus",
+        "simmered slowly over low heat rather than boiled rapidly",
+        "sweetened twice with rock sugar"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "Broad ingredient preparation detailing slow simmering over rapid boiling with rock sugar."
+    },
+    "test-968-2": {
+      "id": "test-968-2",
+      "identity": "herbal tonic",
+      "essential": [
+        "savory",
+        "rather than sweet 银耳莲子羹",
+        "not too sugary",
+        "simmered lotus seeds"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "银耳莲子羹 is a negative comparison point contrasting the desired savory herbal tonic."
+    },
+    "test-578-0": {
+      "id": "test-578-0",
+      "identity": "thick wheat noodles",
+      "essential": [
+        "stir-fried",
+        "firm cubed tofu",
+        "crisp broccoli"
+      ],
+      "negotiable": [
+        "quick weeknight dinner"
+      ],
+      "ambiguous": false,
+      "note": "Stir-fried thick wheat noodles with tofu and broccoli."
+    },
+    "test-578-1": {
+      "id": "test-578-1",
+      "identity": "thick wheat noodles",
+      "essential": [
+        "stir-fried in a wok rather than boiled",
+        "pre-mixed oyster soy sauce",
+        "vegetables",
+        "roasted cashews"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "Specifies wok stir-frying over boiling, seasoned with oyster soy sauce, vegetables, and cashews."
+    },
+    "test-578-2": {
+      "id": "test-578-2",
+      "identity": "noodle soup",
+      "essential": [
+        "instead of 炒面",
+        "not too oily",
+        "cubed tofu",
+        "broccoli"
+      ],
+      "negotiable": [
+        "comforting bowl of"
+      ],
+      "ambiguous": false,
+      "note": "炒面 is a secondary food identity used as a negative reference against noodle soup."
+    },
+    "test-953-0": {
+      "id": "test-953-0",
+      "identity": "beef brisket",
+      "essential": [
+        "stewed with white radish",
+        "star anise"
+      ],
+      "negotiable": [
+        "comforting dinner bowl of",
+        "tender"
+      ],
+      "ambiguous": false,
+      "note": "Stewed beef brisket dish with white radish and star anise."
+    },
+    "test-953-1": {
+      "id": "test-953-1",
+      "identity": "beef brisket",
+      "essential": [
+        "slow-braised",
+        "simmered with savoury Chu Hou paste and garlic rather than a quick stir-fry",
+        "finished with tender daikon"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "Specifies slow simmering with Chu Hou paste and garlic rather than a quick stir-fry."
+    },
+    "test-953-2": {
+      "id": "test-953-2",
+      "identity": "柱侯牛腩",
+      "essential": [
+        "crisp roasted instead of braised in broth"
+      ],
+      "negotiable": [
+        "hearty"
+      ],
+      "ambiguous": false,
+      "note": "柱侯牛腩 requested with a crisp roasted preparation instead of braising in broth."
+    },
+    "test-448-0": {
+      "id": "test-448-0",
+      "identity": "toast spread",
+      "essential": [
+        "savoury",
+        "dried plums",
+        "jarred tomatoes"
+      ],
+      "negotiable": [
+        "breakfast"
+      ],
+      "ambiguous": false,
+      "note": "Savoury spread for toast made from dried plums and jarred tomatoes."
+    },
+    "test-448-1": {
+      "id": "test-448-1",
+      "identity": "blender spread",
+      "essential": [
+        "thick",
+        "pureeing steeped plums with dried tomatoes",
+        "smoked paprika",
+        "coriander"
+      ],
+      "negotiable": [
+        "for crusty bread"
+      ],
+      "ambiguous": false,
+      "note": "Pureed plum and tomato spread seasoned with paprika and coriander."
+    },
+    "test-448-2": {
+      "id": "test-448-2",
+      "identity": "面包抹酱",
+      "essential": [
+        "chunky and coarse rather than blended smooth"
+      ],
+      "negotiable": [
+        "rustic"
+      ],
+      "ambiguous": false,
+      "note": "Specifies 面包抹酱 with a chunky texture rather than blended smooth."
+    },
+    "test-493-0": {
+      "id": "test-493-0",
+      "identity": "basmati rice",
+      "essential": [
+        "fragrant",
+        "simmered with tender lamb"
+      ],
+      "negotiable": [
+        "festive Sunday lunch"
+      ],
+      "ambiguous": false,
+      "note": "Basmati rice simmered with tender lamb."
+    },
+    "test-493-1": {
+      "id": "test-493-1",
+      "identity": "lamb biryani",
+      "essential": [
+        "toasted whole spices",
+        "steeped basmati rather than fried rice",
+        "topped with onion raitha"
+      ],
+      "negotiable": [
+        "aromatic",
+        "one-pot"
+      ],
+      "ambiguous": false,
+      "note": "Fried rice serves as a negative comparison point against lamb biryani."
+    },
+    "test-493-2": {
+      "id": "test-493-2",
+      "identity": "印度香饭",
+      "essential": [
+        "mildly spiced",
+        "prepared with less chilli powder",
+        "crispy pan-fried lamb"
+      ],
+      "negotiable": [],
+      "ambiguous": true,
+      "note": "The comparison reference for 'less chilli powder' is unspecified."
+    },
+    "test-480-0": {
+      "id": "test-480-0",
+      "identity": "lentil soup",
+      "essential": [
+        "savory diced ham"
+      ],
+      "negotiable": [
+        "warm winter supper bowl",
+        "hearty"
+      ],
+      "ambiguous": false,
+      "note": "Hearty lentil soup with diced ham."
+    },
+    "test-480-1": {
+      "id": "test-480-1",
+      "identity": "crockpot broth",
+      "essential": [
+        "diced ham",
+        "green lentils",
+        "celery",
+        "simmered for hours instead of pressure-cooked"
+      ],
+      "negotiable": [
+        "gentle slow-cooked"
+      ],
+      "ambiguous": false,
+      "note": "Specifies crockpot simmering for hours instead of pressure-cooking."
+    },
+    "test-480-2": {
+      "id": "test-480-2",
+      "identity": "火腿扁豆汤",
+      "essential": [
+        "chilled cold",
+        "not slow-cooked"
+      ],
+      "negotiable": [
+        "rich"
+      ],
+      "ambiguous": false,
+      "note": "Specifies cold chilled serving and excluding slow-cooking for 火腿扁豆汤."
+    },
+    "test-940-0": {
+      "id": "test-940-0",
+      "identity": "prawns",
+      "essential": [
+        "fresh",
+        "steamed gently with sliced ginger and wine"
+      ],
+      "negotiable": [
+        "light seafood dinner"
+      ],
+      "ambiguous": false,
+      "note": "Fresh prawns steamed with ginger and wine."
+    },
+    "test-940-1": {
+      "id": "test-940-1",
+      "identity": "poached prawns",
+      "essential": [
+        "rather than deep fried",
+        "paired with a hot-oil seasoned garlic and vinegar dip"
+      ],
+      "negotiable": [
+        "moist"
+      ],
+      "ambiguous": false,
+      "note": "Contrasts poached prawns and garlic-vinegar dip against deep frying."
+    },
+    "test-940-2": {
+      "id": "test-940-2",
+      "identity": "白灼虾",
+      "essential": [
+        "heavily battered",
+        "not served with dipping sauce"
+      ],
+      "negotiable": [
+        "succulent"
+      ],
+      "ambiguous": false,
+      "note": "Modifies standard 白灼虾 to be heavily battered and without dipping sauce."
+    },
+    "test-457-0": {
+      "id": "test-457-0",
+      "identity": "salmon soup",
+      "essential": [
+        "creamy",
+        "filled with tender diced potatoes"
+      ],
+      "negotiable": [
+        "soothing Nordic lunch"
+      ],
+      "ambiguous": false,
+      "note": "Creamy salmon soup with diced potatoes."
+    },
+    "test-457-1": {
+      "id": "test-457-1",
+      "identity": "leek and potato chowder",
+      "essential": [
+        "buttery",
+        "finished with heavy cream and fragrant fresh dill rather than clear broth"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "Chowder finished with heavy cream and dill rather than clear broth."
+    },
+    "test-457-2": {
+      "id": "test-457-2",
+      "identity": "芬兰三文鱼汤",
+      "essential": [
+        "not creamy but spiced with chili"
+      ],
+      "negotiable": [
+        "bowl of"
+      ],
+      "ambiguous": false,
+      "note": "Specifies non-creamy, chili-spiced preparation of 芬兰三文鱼汤."
+    },
+    "test-424-0": {
+      "id": "test-424-0",
+      "identity": "chicken breast",
+      "essential": [
+        "crusted with cheddar cheese and panko"
+      ],
+      "negotiable": [
+        "easy weeknight dinner",
+        "juicy"
+      ],
+      "ambiguous": false,
+      "note": "Chicken breast crusted with cheddar cheese and panko."
+    },
+    "test-424-1": {
+      "id": "test-424-1",
+      "identity": "chicken breast",
+      "essential": [
+        "Baking",
+        "crispy cheddar and smoked paprika crumb topping rather than pan-searing cutlets"
+      ],
+      "negotiable": [
+        "tender"
+      ],
+      "ambiguous": false,
+      "note": "Specifies baking with a crumb topping rather than pan-searing cutlets."
+    },
+    "test-424-2": {
+      "id": "test-424-2",
+      "identity": "芝士烤鸡胸",
+      "essential": [
+        "less cheesy",
+        "simmered in broth instead of baked"
+      ],
+      "negotiable": [
+        "savoury"
+      ],
+      "ambiguous": true,
+      "note": "The comparison reference for 'less cheesy' is unspecified."
+    },
+    "test-449-0": {
+      "id": "test-449-0",
+      "identity": "casserole",
+      "essential": [
+        "combining diced chicken",
+        "white rice",
+        "vegetables"
+      ],
+      "negotiable": [
+        "comforting family supper"
+      ],
+      "ambiguous": false,
+      "note": "Casserole combining diced chicken, white rice, and vegetables."
+    },
+    "test-449-1": {
+      "id": "test-449-1",
+      "identity": "casserole",
+      "essential": [
+        "warm covered oven-baked",
+        "rather than a stovetop stir-fry",
+        "tender chicken",
+        "mushrooms, and peas"
+      ],
+      "negotiable": [],
+      "ambiguous": false,
+      "note": "Specifies an oven-baked casserole rather than a stovetop stir-fry."
+    },
+    "test-449-2": {
+      "id": "test-449-2",
+      "identity": "鸡肉焗饭",
+      "essential": [
+        "prepared extra peppery",
+        "not baked dry"
+      ],
+      "negotiable": [
+        "bubbly"
+      ],
+      "ambiguous": false,
+      "note": "Specifies 鸡肉焗饭 prepared extra peppery and not baked dry."
+    },
+    "title-trap-0": {
+      "identity": "pizza",
+      "essential": [
+        "spreading sauce on rolled dough",
+        "baking at 250°C"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "title-trap-1": {
+      "identity": "",
+      "essential": [
+        "simmered uncovered on the stovetop",
+        "without any baking"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "pasta-or-protein-0": {
+      "identity": "pasta noodles",
+      "essential": [
+        "boiled pasta noodles",
+        "creamy shrimp alfredo sauce"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "pasta-or-protein-1": {
+      "identity": "garlic shrimp",
+      "essential": [
+        "pan-sautéed garlic shrimp",
+        "lemon butter sauce",
+        "without any pasta noodles"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "component-or-dish-0": {
+      "identity": "pizza sauce",
+      "essential": [
+        "cooking tomato puré until oily",
+        "crushing canned tomatoes"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "component-or-dish-1": {
+      "identity": "",
+      "essential": [
+        "blended in a machine",
+        "poured into a bowl for serving"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "rice-analogue-0": {
+      "identity": "cauliflower rice",
+      "essential": [
+        "sautéed",
+        "cilantro"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "rice-analogue-1": {
+      "identity": "rice",
+      "essential": [
+        "significantly fluffier",
+        "more delicious"
+      ],
+      "negotiable": [],
+      "ambiguous": true
+    },
+    "intermediate-or-final-0": {
+      "identity": "",
+      "essential": [
+        "tossed",
+        "chilled before final serving"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "intermediate-or-final-1": {
+      "identity": "steamed noodles",
+      "essential": [
+        "cooled at room temperature",
+        "steam again"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "coating-or-dip-0": {
+      "identity": "chicken breasts",
+      "essential": [
+        "pressed firmly into",
+        "panko coating on one side"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "coating-or-dip-1": {
+      "identity": "",
+      "essential": [
+        "crispy baked pieces",
+        "separate portion for dipping"
+      ],
+      "negotiable": [
+        "hot"
+      ],
+      "ambiguous": false
+    },
+    "action-patient-0": {
+      "identity": "soup",
+      "essential": [
+        "preserved eggs are browned in oil",
+        "adding water and sliced cucumber"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "action-patient-1": {
+      "identity": "soup",
+      "essential": [
+        "cucumber slices",
+        "stir-fried in oil until browned"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "named-multilingual-0": {
+      "identity": "Mapo Tofu (麻婆豆腐)",
+      "essential": [
+        "braised with ground pork",
+        "doubanjiang",
+        "dou-chi"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "named-multilingual-1": {
+      "identity": "tofu",
+      "essential": [
+        "oven-baked",
+        "cornstarch",
+        "gochujang sauce"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "natural-1": {
+      "identity": "fettuccine",
+      "essential": [
+        "garlic shrimp",
+        "over fettuccine"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "natural-2": {
+      "identity": "pizza",
+      "essential": [
+        "tomato sauce",
+        "not a bowl of green beans"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "natural-3": {
+      "identity": "noodles",
+      "essential": [
+        "Cold",
+        "in broth"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "natural-4": {
+      "identity": "chicken",
+      "essential": [
+        "Crispy",
+        "creamy sauce served separately"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "natural-5": {
+      "identity": "soup",
+      "essential": [
+        "cucumber browned in oil"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "natural-6": {
+      "identity": "麻婆豆腐",
+      "essential": [
+        "soft tofu",
+        "Sichuan peppercorns"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "natural-7": {
+      "identity": "basmati rice",
+      "essential": [
+        "not cauliflower shaped like grains"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "natural-8": {
+      "identity": "",
+      "essential": [
+        "crunchy",
+        "savory"
+      ],
+      "negotiable": [],
+      "ambiguous": false
+    },
+    "natural-9": {
+      "identity": "pizza",
+      "essential": [
+        "pineapple",
+        "less cheesy"
+      ],
+      "negotiable": [],
+      "ambiguous": true
+    }
+  },
+  "revisions": [
+    {
+      "id": "title-trap-0",
+      "change": "Removed unauditable authenticity modifier before scoring."
+    },
+    {
+      "id": "named-multilingual-0",
+      "change": "Removed unauditable authenticity modifier before scoring."
+    },
+    {
+      "id": "named-multilingual-1",
+      "change": "Corrected AGY claim that Mapo source lacks cornstarch; full ingredient list includes it. Unknown overall retained."
+    }
+  ],
+  "plan_provenance": "AGY query-only interpretations, primary reviewed before scoring; NOT gold intent or runtime parser",
+  "source_labels": "AI-assisted and primary source audits, NOT human validation; all other recipes unjudged"
+}

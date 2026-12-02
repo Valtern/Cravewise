@@ -1,0 +1,50 @@
+{
+  "evidence": "Two AI source audits, not human validation",
+  "cards": 20,
+  "verdict_agreement": 18,
+  "essential_state_agreement": 18,
+  "all_external_quotes_exact": true,
+  "disagreements": [
+    {
+      "card": "09B",
+      "primary": {
+        "card": "09B",
+        "verdict": "useful",
+        "essential_violation": "unclear",
+        "quote": "Long Grain White Rice",
+        "reason": "Chicken and vegetable casserole with white rice matches the core dish. Chopped cooked chicken does not specify a dice shape, so a strict complete verdict remains uncertain."
+      },
+      "agy": {
+        "card": "09B",
+        "verdict": "complete",
+        "essential_violation": "no",
+        "quote": "rice (2/3 cup Long Grain White Rice);",
+        "explanation": "The recipe explicitly calls for long-grain white rice, cooked chicken, and mixed vegetables (peas, carrots, celery, onion, mushrooms) baked together in a covered baking dish, satisfying all essential conditions for a chicken, white rice, and vegetable casserole."
+      }
+    },
+    {
+      "card": "10B",
+      "primary": {
+        "card": "10B",
+        "verdict": "useful",
+        "essential_violation": "unclear",
+        "quote": "cover with the pot lid, and steam for 15 minutes.",
+        "reason": "Ground pork mixed with light soy and steamed matches the core dish. Tenderness is not explicitly described; egg addition does not negate the requested pork preparation."
+      },
+      "agy": {
+        "card": "10B",
+        "verdict": "complete",
+        "essential_violation": "no",
+        "quote": "In a bowl, add minced pork, cooking wine, light soy sauce, white pepper powder, egg, and sesame oil, mix well.",
+        "explanation": "The recipe explicitly calls for ground pork (minced pork) seasoned and mixed with light soy sauce, shaped into a patty, and steamed in a pot with water for 15 minutes until cooked."
+      }
+    }
+  ],
+  "corrections": [
+    "02A/B: less cheesy is an unanchored comparison, not a proof that a positive quantity of cheese is mandatory; wrong protein/dish is the decisive failure.",
+    "07A: unspecified cooking oil does not prove non-sesame oil. Sesame oil is unsupported, rather than demonstrated absent.",
+    "09B: chopped chicken is not necessarily a geometric dice. Preserve the stricter primary useful/unclear verdict alongside AGY complete.",
+    "10B: steaming for 15 minutes supports the method but does not explicitly describe tenderness. Preserve primary useful/unclear alongside AGY complete."
+  ],
+  "interpretation": "The candidate earns three net core-usefulness wins and one additional complete upgrade in the primary paired sample, with seven versus nine explicit essential violations. It still has five mismatches in ten selected changed-query cards and loses the white-rice preference in case 09. The sample is selected from changes and heavily includes synthetic mixed-language counterfactuals; it cannot estimate overall user satisfaction."
+}

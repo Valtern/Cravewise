@@ -15,6 +15,7 @@ from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize
 from app.core.modeled_prices import EVIDENCE_PRIORITY, model_payload, usable_model
 from app.core.pricing import STALE_DAYS, purchase_cost
 from app.core.quantity_estimates import usable_quantity_estimate
+from app.core.recipe_curation import safety_review, serving_instructions, uncertain_restrictions
 from app.core.recipe_quality import in_recipe_scope, recipe_quality
 from app.models import IngredientPrice, Recipe, RecipeIngredient
 from app.repositories.recipes import catalog_distribution, list_recipe_candidates
@@ -107,18 +108,19 @@ def safety_blockers(recipe: Recipe, constraints: MealSearchConstraints) -> set[s
     if recipe.is_active is False:
         reasons.add("inactive")
     tags = {tag.name for tag in recipe.tags}
-    uncertain = (
-        set(
-            (recipe.import_record.operational_data.get("curation") or {}).get(
-                "uncertain_restrictions", []
-            )
-        )
-        if recipe.import_record
-        else set()
-    )
-    if uncertain & set(constraints.restrictions + constraints.excluded_ingredients):
-        reasons.add("uncertain_restriction")
+    uncertain = uncertain_restrictions(recipe)
     excluded = set(constraints.excluded_ingredients)
+    ingredient_names = {item.ingredient.normalized_name for item in recipe.ingredients}
+    unresolved_oil = set()
+    if "cooking oil" in ingredient_names:
+        if "peanut oil" in excluded:
+            unresolved_oil.add("peanut")
+        if excluded & {"soy oil", "soybean oil"}:
+            unresolved_oil.add("soy")
+        if "vegetable oil" in excluded:
+            excluded.add("cooking oil")
+    if uncertain & (set(constraints.restrictions) | excluded | unresolved_oil):
+        reasons.add("uncertain_restriction")
     blocked_tags = {
         f"contains-{name}" for name in [*constraints.restrictions, *excluded]
     } & RESTRICTION_TAGS
@@ -134,7 +136,7 @@ def safety_blockers(recipe: Recipe, constraints: MealSearchConstraints) -> set[s
     if not recipe.ingredients:
         reasons.add("no_ingredients")
     # Hard exclusions still apply to optional ingredients declared by the recipe.
-    if any(item.ingredient.normalized_name in excluded for item in recipe.ingredients):
+    if ingredient_names & excluded:
         reasons.add("explicit_exclusion")
     return reasons
 
@@ -168,6 +170,8 @@ def evaluate_recipe(
     total = Decimal(0)
     cost_complete = True
     approximate = False
+    review = safety_review(recipe)
+    display_measures = review.get("display_measures", {})
     for item in sorted(recipe.ingredients, key=lambda item: item.ingredient.normalized_name):
         if item.is_optional:
             continue
@@ -177,12 +181,13 @@ def evaluate_recipe(
             return reject("invalid_quantity")
         if item.quantity is None and not item.source_measure and not unlimited:
             return reject("unknown_quantity")
+        name = item.ingredient.normalized_name
         fields = {
-            "name": item.ingredient.normalized_name,
+            "name": name,
             "quantity": item.quantity,
             "unit": item.unit,
-            "source_measure": item.source_measure,
-            "related_forms": related_forms(item.ingredient.normalized_name),
+            "source_measure": display_measures.get(name, item.source_measure),
+            "related_forms": related_forms(name),
         }
         if fields["name"] in pantry:
             covered.append(IngredientRequirement(**fields))
@@ -271,7 +276,7 @@ def evaluate_recipe(
         return reject("over_budget")
     return Recommendation(
         **recipe_summary(recipe).model_dump(),
-        instructions=recipe.instructions,
+        instructions=serving_instructions(recipe, review),
         tags=sorted(tags),
         covered_ingredients=covered,
         missing_ingredients=missing,

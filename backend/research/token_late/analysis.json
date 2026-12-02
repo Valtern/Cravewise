@@ -1,0 +1,184 @@
+{
+  "audit_query_ids": [
+    "test-448-2",
+    "test-424-2",
+    "test-493-2",
+    "test-480-2",
+    "test-578-2",
+    "test-981-0",
+    "test-981-2",
+    "test-449-2",
+    "test-449-0",
+    "test-956-0"
+  ],
+  "controls": {
+    "current": {
+      "contradicted_pairs": 5,
+      "contradicted_pairs_correct": 2,
+      "contradicted_top5": 3,
+      "supported_hit5": 12,
+      "supported_top5": 12,
+      "unknown_pairs": 13,
+      "unknown_pairs_correct": 12,
+      "unknown_top5": 110
+    },
+    "ordinary": {
+      "contradicted_pairs": 5,
+      "contradicted_pairs_correct": 2,
+      "contradicted_top5": 4,
+      "supported_hit5": 12,
+      "supported_top5": 12,
+      "unknown_pairs": 13,
+      "unknown_pairs_correct": 13,
+      "unknown_top5": 109
+    },
+    "token_late": {
+      "contradicted_pairs": 5,
+      "contradicted_pairs_correct": 2,
+      "contradicted_top5": 4,
+      "supported_hit5": 14,
+      "supported_top5": 14,
+      "unknown_pairs": 13,
+      "unknown_pairs_correct": 13,
+      "unknown_top5": 107
+    }
+  },
+  "first_pairs": {
+    "current": {
+      "loss": 3,
+      "tie": 44,
+      "win": 1
+    },
+    "ordinary": {
+      "tie": 48
+    },
+    "token_late": {
+      "loss": 1,
+      "tie": 43,
+      "unknown": 2,
+      "win": 2
+    }
+  },
+  "initial_gates": {
+    "known_complete_hit_24": false,
+    "known_useful_first_34": false,
+    "known_useful_hit_37": false,
+    "local_latency": true,
+    "local_peak_memory": true,
+    "local_startup": true,
+    "no_fewer_control_hits": true,
+    "no_more_control_contradictions": true
+  },
+  "summary": {
+    "added_latency": {
+      "max": 0.062000000034458935,
+      "median": 0.031000000017229468,
+      "p95": 0.046999999962281436
+    },
+    "current": {
+      "first": {
+        "other": 19,
+        "unknown": 0,
+        "useful": 29
+      },
+      "means": {
+        "complete_p5_lower": 0.1,
+        "complete_p5_upper": 0.1375,
+        "complete_request_lower": 0.5,
+        "complete_request_upper": 0.5625,
+        "unjudged_top5": 0.1875,
+        "useful_p5_lower": 0.2,
+        "useful_p5_upper": 0.23750000000000002,
+        "useful_request_lower": 0.7708333333333334,
+        "useful_request_upper": 0.7916666666666666
+      },
+      "paired_vs_ordinary": {
+        "complete_request_lower": {
+          "losses": 0,
+          "ties": 48,
+          "wins": 0
+        },
+        "useful_p5_lower": {
+          "losses": 1,
+          "ties": 46,
+          "wins": 1
+        },
+        "useful_request_lower": {
+          "losses": 0,
+          "ties": 47,
+          "wins": 1
+        }
+      }
+    },
+    "ordinary": {
+      "first": {
+        "other": 17,
+        "unknown": 0,
+        "useful": 31
+      },
+      "means": {
+        "complete_p5_lower": 0.1,
+        "complete_p5_upper": 0.1,
+        "complete_request_lower": 0.5,
+        "complete_request_upper": 0.5,
+        "unjudged_top5": 0,
+        "useful_p5_lower": 0.2,
+        "useful_p5_upper": 0.2,
+        "useful_request_lower": 0.75,
+        "useful_request_upper": 0.75
+      },
+      "paired_vs_ordinary": {
+        "complete_request_lower": {
+          "losses": 0,
+          "ties": 48,
+          "wins": 0
+        },
+        "useful_p5_lower": {
+          "losses": 0,
+          "ties": 48,
+          "wins": 0
+        },
+        "useful_request_lower": {
+          "losses": 0,
+          "ties": 48,
+          "wins": 0
+        }
+      }
+    },
+    "token_late": {
+      "first": {
+        "other": 14,
+        "unknown": 2,
+        "useful": 32
+      },
+      "means": {
+        "complete_p5_lower": 0.09583333333333334,
+        "complete_p5_upper": 0.3416666666666667,
+        "complete_request_lower": 0.4791666666666667,
+        "complete_request_upper": 0.8541666666666666,
+        "unjudged_top5": 1.2291666666666667,
+        "useful_p5_lower": 0.21666666666666667,
+        "useful_p5_upper": 0.4625,
+        "useful_request_lower": 0.7291666666666666,
+        "useful_request_upper": 0.9583333333333334
+      },
+      "paired_vs_ordinary": {
+        "complete_request_lower": {
+          "losses": 1,
+          "ties": 47,
+          "wins": 0
+        },
+        "useful_p5_lower": {
+          "losses": 4,
+          "ties": 37,
+          "wins": 7
+        },
+        "useful_request_lower": {
+          "losses": 1,
+          "ties": 47,
+          "wins": 0
+        }
+      }
+    }
+  }
+}

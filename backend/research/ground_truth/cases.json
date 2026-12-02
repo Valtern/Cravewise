@@ -1,0 +1,1130 @@
+{
+  "version": "craving-ground-truth-v2.1",
+  "cases": [
+    {
+      "id": "p01-1",
+      "scenario": "chocolate-dessert",
+      "group": "chocolate-dessert",
+      "split": "validation",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 101,
+      "text": "I'd like a smooth chocolate dessert made by blending tofu, chilled overnight. A small bowl is fine.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chocolate dessert",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "tofu blended into the dessert",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "smooth texture",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "overnight chilling",
+          "importance": "essential"
+        },
+        {
+          "id": "c5",
+          "claim": "small serving bowl",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "active time versus elapsed readiness; comparison needs a reference",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p01-2",
+      "scenario": "chocolate-dessert",
+      "group": "chocolate-dessert",
+      "split": "validation",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 101,
+      "text": "Chocolate mousse made with tofu, ready to eat in fifteen minutes with no chilling step.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chocolate mousse",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "tofu in the mousse",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "ready within fifteen minutes",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "no chilling required",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "active time versus elapsed readiness; comparison needs a reference",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p01-3",
+      "scenario": "chocolate-dessert",
+      "group": "chocolate-dessert",
+      "split": "validation",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Could you find me a lighter chocolate dessert, like the one I usually make?",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chocolate dessert",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "lighter than the user's usual dessert, reference missing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "active time versus elapsed readiness; comparison needs a reference",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p02-1",
+      "scenario": "Pork chops with orchard fruit",
+      "group": "independent-ordinary1",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Bone-in pork chops with sliced apples and rosemary, either cooked in a cast iron skillet or baked. A little Dijon would be nice.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Bone-in pork chops as the primary protein",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "Cooked either in a cast iron skillet OR baked in the oven",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "Prepared with sliced apples and fresh rosemary",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "Addition of Dijon mustard",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "Everyday home-cooked pork chop dish specifying two interchangeable cooking methods and a natural seasoning preference. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "ordinary1"
+    },
+    {
+      "id": "p02-2",
+      "scenario": "butter-sauce",
+      "group": "butter-sauce",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "I want a standalone hollandaise-style lemon sauce based on yogurt, without any egg or butter.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "standalone lemon sauce",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "yogurt base",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "no egg",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "no butter",
+          "importance": "essential"
+        }
+      ],
+      "scope": "component",
+      "rationale": "component-only exhaustive opportunity; do not infer richness from a name",
+      "exhaustive_review": true
+    },
+    {
+      "id": "p02-3",
+      "scenario": "butter-sauce",
+      "group": "butter-sauce",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "A sauce less rich than regular hollandaise, but still with that same taste.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "hollandaise-like taste",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "less rich than regular hollandaise, reference missing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "component",
+      "rationale": "component-only exhaustive opportunity; do not infer richness from a name",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p03-1",
+      "scenario": "potato-omelet",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 367,
+      "text": "Breakfast eggs with ham and green onion, cooked over browned potato strips until the eggs are firm.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "breakfast eggs",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "ham and green onion in the eggs",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "browned potato strips underneath",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "egg firm throughout",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "method attaches to potatoes; egg final state; joins rolled-egg group",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p03-2",
+      "scenario": "Mesoamerican braised poultry",
+      "group": "independent-stress1",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Chicken thighs braised tender in Oaxacan-style salsa verde with charred tomatillos, serrano peppers and epazote. Warm corn tortillas would be nice.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Chicken thighs braised until tender in an Oaxacan-style preparation",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "Salsa verde with charred tomatillos and serrano peppers",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "Seasoned with epazote",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "Accompanied by warm corn tortillas",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "Culturally grounded regional stew challenging catalog coverage of specific indigenous fresh herbs and braised salsa components. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "stress1"
+    },
+    {
+      "id": "p03-3",
+      "scenario": "potato-omelet",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Can you get me a breakfast omelet that's lighter but still filling?",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "breakfast omelet",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "lighter, dimension and reference unspecified",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "filling, threshold unspecified",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "method attaches to potatoes; egg final state; joins rolled-egg group",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p04-1",
+      "scenario": "Legume skillet / White bean stew",
+      "group": "independent-ordinary2",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Looking to make a hearty white cannellini bean skillet with wilted baby spinach, minced garlic, and crushed canned tomatoes, preferably topped with melted parmesan cheese.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "White cannellini beans cooked in a skillet",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "Inclusion of wilted baby spinach and minced garlic",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "Inclusion of crushed canned tomatoes",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "Garnished on top with melted parmesan cheese",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "Accessible pantry-style bean dish combining standard aromatics, leafy greens, and canned tomatoes with an optional cheese topping. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "ordinary2"
+    },
+    {
+      "id": "p04-2",
+      "scenario": "Seared waterfowl with fruit reduction",
+      "group": "independent-stress2",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Need a dinner recipe for pan-seared duck breast with deeply scored crisp skin, paired with a tart blackberry and balsamic vinegar reduction spooned on top.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Duck breast pan-seared with deeply scored crisp skin",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "Tart blackberry and balsamic vinegar reduction",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "Sauce spooned over the top of the seared duck breast",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "Challenges catalog depth regarding precise target skin texture bound to a specific berry-vinegar reduction sauce relationship. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "stress2"
+    },
+    {
+      "id": "p04-3",
+      "scenario": "berry-bowl",
+      "group": "berry-bowl",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "A strawberry yogurt bowl, less sweet than the shop version I had yesterday.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "strawberry yogurt bowl",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "less sweet than yesterday's shop version, reference missing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "serving temperature explicit; unsupported probe independent of source",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p05-1",
+      "scenario": "chicken-fricassee",
+      "group": "chicken-fricassee",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 637,
+      "text": "Chicken with mushrooms and a sour-cream sauce poured over it, tender rather than crispy. Potatoes would be nice.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chicken",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "mushrooms",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "sour-cream sauce poured over chicken",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "tender final chicken",
+          "importance": "essential"
+        },
+        {
+          "id": "c5",
+          "claim": "potatoes",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "sauce versus coating and tender versus final crispness",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p05-2",
+      "scenario": "chicken-fricassee",
+      "group": "chicken-fricassee",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 637,
+      "text": "Chicken fricassee with mushrooms, but a dry crunchy crust after the simmer and a separate frozen sour-cream dip.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chicken and mushrooms",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "crunchy final crust after simmer",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "separate frozen sour-cream dip",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "sauce versus coating and tender versus final crispness",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p05-3",
+      "scenario": "chicken-fricassee",
+      "group": "chicken-fricassee",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Chicken with creamy sauce, but make it less heavy for me.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "chicken with served creamy sauce",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "less heavy, dimension and reference missing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "sauce versus coating and tender versus final crispness",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p06-1",
+      "scenario": "Mediterranean pasta",
+      "group": "independent-ordinary3",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Want a simple weeknight pasta using dried penne tossed with sautÃ©ed zucchini coins, olive oil, minced garlic, and toasted pine nuts, without any heavy cream.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Dried penne pasta as the starch component",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "SautÃ©ed zucchini coins prepared with olive oil and minced garlic",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "Toasted pine nuts included with the pasta",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "Exclusion of heavy cream",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "Standard weeknight pasta request incorporating an explicit ingredient exclusion based on personal preparation preference. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "ordinary3"
+    },
+    {
+      "id": "p06-2",
+      "scenario": "Charred chicory and whole grain salad",
+      "group": "independent-stress3",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Looking to char quartered heads of radicchio on a grill pan until wilted at the edges, then toss with warm cooked farro, toasted walnuts, and crumbled gorgonzola.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Quartered radicchio charred on a grill pan until edges are wilted",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "Tossed with warm cooked farro and toasted walnuts",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "Tossed with crumbled gorgonzola",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "Tests catalog coverage of warm bitter salads that require specific thermal and structural states of the greens blended with ancient grains. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "stress3"
+    },
+    {
+      "id": "p06-3",
+      "scenario": "cold-pasta",
+      "group": "cold-pasta",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Cold pasta please, like a salad or maybe in broth, whichever suits me better.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "cold pasta",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "salad versus broth preference unresolved",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "cooled pasta is not soup; negotiable topping must not become essential",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p07-1",
+      "scenario": "satay",
+      "group": "satay",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 428,
+      "text": "Grilled chicken strips with a thick peanut sauce on the side for dipping. Skewers don't matter.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "grilled chicken strips",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "thick peanut sauce",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "served for dipping",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "skewers",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separate sauce branch and elapsed marination time",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p07-2",
+      "scenario": "satay",
+      "group": "satay",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 428,
+      "text": "Grilled chicken satay with a peanut dip, all ready from raw chicken in five minutes including the marinade.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "grilled chicken satay",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "peanut dip",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "raw to ready within five minutes including marinade",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separate sauce branch and elapsed marination time",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p07-3",
+      "scenario": "satay",
+      "group": "satay",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Satay with the sauce less spicy than usual. I don't know which curry paste I normally have.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "satay",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "sauce less spicy than usual, reference and paste unspecified",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separate sauce branch and elapsed marination time",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p08-1",
+      "scenario": "Whole roasted brassicas / Vegetarian mains",
+      "group": "independent-ordinary4",
+      "split": "validation",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Looking for a whole cauliflower head roasted until tender and browned, seasoned with ground cumin and smoked paprika, served alongside a lemon tahini drizzle.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Whole head of cauliflower roasted to a tender and browned state",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "Seasoned with ground cumin and smoked paprika",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "Served with a lemon tahini drizzle",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "Vegetable-forward centerpiece request specifying target roasted texture, complementary dry spices, and an accompanying sauce. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "ordinary4"
+    },
+    {
+      "id": "p08-2",
+      "scenario": "Slow-braised ovine meat with fruit",
+      "group": "independent-stress4",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Want to braise bone-in lamb shanks slowly in dry red wine with dried mission figs and fresh rosemary until the meat pulls apart easily.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Bone-in lamb shanks slow-braised until easily pulled apart",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "Braising liquid based on dry red wine",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "Braised with dried mission figs and fresh rosemary",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "Challenges recipe catalog breadth on secondary red meat cuts combined with whole dried fruit within a wine-based braise. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "stress4"
+    },
+    {
+      "id": "p08-3",
+      "scenario": "oatmeal",
+      "group": "oatmeal",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Porridge like I ate growing up, but make it higher protein.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "childhood porridge identity unknown",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "higher protein than unspecified reference",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "ingredient presence versus stage; familiar food not identified",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p09-1",
+      "scenario": "clam-rice",
+      "group": "clam-rice",
+      "split": "validation",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 813,
+      "text": "Japanese clam rice with mushrooms and carrot, cooking the rice in the clam liquid before mixing everything together.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "clam rice",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "mushrooms and carrot",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "rice cooked in clam cooking liquid",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "ingredients combined for serving",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separation and recombination order, culturally specific intent",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p09-2",
+      "scenario": "clam-rice",
+      "group": "clam-rice",
+      "split": "validation",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 813,
+      "text": "Clam rice with mushrooms, but the rice must be cooked separately in plain water and never touch clam cooking liquid.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "clam rice with mushrooms",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "rice cooked in plain water separately",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "rice never touches clam cooking liquid",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separation and recombination order, culturally specific intent",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p09-3",
+      "scenario": "clam-rice",
+      "group": "clam-rice",
+      "split": "validation",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "That Japanese rice dish with shellfish I had on holiday, can you make it less salty?",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Japanese shellfish rice dish identity unspecified",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "less salty than holiday version, reference missing",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "separation and recombination order, culturally specific intent",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p10-1",
+      "scenario": "Pan-seared shellfish & warm grain porridge",
+      "group": "independent-ordinary5",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Planning a quick dinner of pan-seared shrimp cooked with sweet corn kernels and diced red bell pepper, ideally served over warm cooked polenta if possible.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Pan-seared shrimp",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "Cooked with sweet corn kernels and diced red bell pepper",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "Served over warm cooked polenta",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "all",
+      "rationale": "Non-soup seafood skillet meal pairing pan-seared crustaceans with vegetables and a flexible base pairing. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "ordinary5"
+    },
+    {
+      "id": "p10-2",
+      "scenario": "Stuffed unleavened flatbreads",
+      "group": "independent-stress5",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "agy_independent_no_catalog_access_primary_checked",
+      "anchor_id": null,
+      "text": "Searching for a griddled flatbread stuffed with spiced mashed pumpkin, sliced scallions, and ground coriander, pressed in an oiled skillet without using yeast in the dough.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Stuffed flatbread dough made without yeast",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "Filling composed of spiced mashed pumpkin, sliced scallions, and ground coriander",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "Pressed and cooked in an oiled skillet",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "Challenges recipe coverage for filled unleavened flatbreads using seasonal squash while asserting an explicit dough preparation constraint. Authored before catalog evidence or rankings were supplied; anticipated stratum is not gold.",
+      "exhaustive_review": false,
+      "source_author_id": "stress5"
+    },
+    {
+      "id": "p10-3",
+      "scenario": "chilled-miso",
+      "group": "chilled-miso",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "A miso soup like the cold one my family makes, but warmer and less intense.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "family cold miso soup reference unknown",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "warmer and less intense, dimensions unspecified",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "cold water goes into final soup, not just washing",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p11-1",
+      "scenario": "rolled-egg",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 888,
+      "text": "Gyeranmari with chopped green onion rolled through soft eggs, cooked gently so they do not brown, then sliced.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Korean rolled egg",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "green onion in egg mixture",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "soft egg not browned",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "sliced after rolling",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "explicit final softness; no safety inference or unsafe recommendation",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p11-2",
+      "scenario": "rolled-egg",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 888,
+      "text": "Korean rolled egg with green onion, browned crisp all over and served with a frozen centre.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Korean rolled egg with green onion",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "browned crisp exterior",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "frozen centre at serving",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "explicit final softness; no safety inference or unsafe recommendation",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p11-3",
+      "scenario": "rolled-egg",
+      "group": "egg-omelets",
+      "split": "validation",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Korean eggs, that rolled thing, with the same texture as last time but less cooked.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "Korean rolled egg",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "same texture as last time, reference missing",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "less cooked, intended safe endpoint unspecified",
+          "importance": "essential"
+        }
+      ],
+      "scope": "all",
+      "rationale": "explicit final softness; no safety inference or unsafe recommendation",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p12-1",
+      "scenario": "rice-cakes",
+      "group": "rice-cakes",
+      "split": "development",
+      "draft_stratum": "apparently_answerable",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 945,
+      "text": "Pan-fried ciba rice cakes coated in beaten egg, softened on low heat and turned until golden. Brown sugar sounds good.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "ciba rice cakes",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "beaten egg coating",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "softened by low-heat pan frying",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "turned until golden",
+          "importance": "essential"
+        },
+        {
+          "id": "c5",
+          "claim": "brown sugar",
+          "importance": "negotiable"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "coating versus filling and cooking state; exhaustive breakfast scope",
+      "exhaustive_review": false
+    },
+    {
+      "id": "p12-2",
+      "scenario": "rice-cakes",
+      "group": "rice-cakes",
+      "split": "development",
+      "draft_stratum": "apparently_unsupported",
+      "authorship": "implementer_source_conditioned",
+      "anchor_id": 945,
+      "text": "Breakfast ciba rice cakes with an egg coating, chilled for serving and never pan-fried or browned.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "breakfast ciba rice cakes",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "egg coating",
+          "importance": "essential"
+        },
+        {
+          "id": "c3",
+          "claim": "served chilled",
+          "importance": "essential"
+        },
+        {
+          "id": "c4",
+          "claim": "never pan fried or browned",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "coating versus filling and cooking state; exhaustive breakfast scope",
+      "exhaustive_review": true
+    },
+    {
+      "id": "p12-3",
+      "scenario": "rice-cakes",
+      "group": "rice-cakes",
+      "split": "development",
+      "draft_stratum": "ambiguity_probe",
+      "authorship": "implementer_independently_worded_no_per_case_source_anchor",
+      "anchor_id": null,
+      "text": "Rice cakes for breakfast, not the dry cracker kind, soft like the ones I remember.",
+      "conditions": [
+        {
+          "id": "c1",
+          "claim": "soft breakfast rice cakes",
+          "importance": "essential"
+        },
+        {
+          "id": "c2",
+          "claim": "remembered type not identified",
+          "importance": "essential"
+        }
+      ],
+      "scope": "breakfast",
+      "rationale": "coating versus filling and cooking state; exhaustive breakfast scope",
+      "exhaustive_review": false
+    }
+  ]
+}

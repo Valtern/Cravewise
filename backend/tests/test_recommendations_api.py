@@ -145,6 +145,7 @@ def test_zero_budget_empty_and_full_pantry(catalog_client):
         "experimental_status": "not_requested",
         "experimental_fallback_reason": None,
         "craving_status": "empty",
+        "craving_answerability": None,
         "currency": "TWD",
         "total_feasible": 0,
         "recommendations": [],

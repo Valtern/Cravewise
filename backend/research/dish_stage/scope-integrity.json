@@ -1,0 +1,34 @@
+{
+  "backend/app": {
+    "reference": "2129241daad6f7a33db25643277cd94a355d9cb0",
+    "changed_files": []
+  },
+  "lib": {
+    "reference": "2129241daad6f7a33db25643277cd94a355d9cb0",
+    "changed_files": []
+  },
+  "android": {
+    "reference": "2129241daad6f7a33db25643277cd94a355d9cb0",
+    "changed_files": []
+  },
+  "study": {
+    "reference": "2129241daad6f7a33db25643277cd94a355d9cb0",
+    "changed_files": []
+  },
+  ".github": {
+    "reference": "2129241daad6f7a33db25643277cd94a355d9cb0",
+    "changed_files": []
+  },
+  "backend/research/craving_diagnosis": {
+    "reference": "55089d16d8c7a1b890643fa46f8c712d8af7b33d",
+    "changed_files": []
+  },
+  "backend/research/ground_truth": {
+    "reference": "55089d16d8c7a1b890643fa46f8c712d8af7b33d",
+    "changed_files": []
+  },
+  "backend/research/source_aware": {
+    "reference": "2129241daad6f7a33db25643277cd94a355d9cb0",
+    "changed_files": []
+  }
+}

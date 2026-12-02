@@ -1,0 +1,35 @@
+{
+  "failed_attempts": [
+    {
+      "name": "methods",
+      "reason": "Five-minute CLI timeout, zero response; not counted as contribution."
+    },
+    {
+      "name": "adversarial",
+      "reason": "Initial file-reading invocation interrupted before response/provenance; replaced with direct public excerpts, no active process remains."
+    }
+  ],
+  "accepted": [
+    "Dense similarity is not logical verification.",
+    "Keep broad abstention and distinguish production from assisted-plan diagnostic.",
+    "Test incidental title words and final-state patient errors."
+  ],
+  "rejected": [
+    "A is not a quality lower bound and B is not a capability upper bound.",
+    "RISeC does not implement final-state tracking; explicit state tracking was out of scope.",
+    "No regex allergy guarantees; existing Phase 1 remains authoritative.",
+    "No statistical-significance gate on sparse non-independent labels or nine heterogeneous control classes.",
+    "Failure of D cannot prove all decomposition impossible or justify shipping C without its own evidence."
+  ],
+  "results_critique_accepted": [
+    "Retain Ordinary and do not ship unproven C/I/D.",
+    "Historical judgment coverage and source-conditioned controls limit generalization."
+  ],
+  "results_critique_rejected": [
+    "Complete-hit preservation is conservative but attainable: Ordinary already has24, so it is not an impossible gate.",
+    "24 counts requests with observed complete matches, not total recipes or a proven catalog deficit.",
+    "Unknown bounds are not automatic irrelevance labels.",
+    "Do not ship a blanket negated-word filter: modifiers, comparisons, component roles and safety exclusions differ.",
+    "Prior geometric mean is not an exponentially decaying product; RISeC explicit state tracking was out of scope."
+  ]
+}

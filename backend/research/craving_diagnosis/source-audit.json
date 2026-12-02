@@ -1,0 +1,76 @@
+{
+  "agreements": 17,
+  "agy_counts": {
+    "contradicted": 5,
+    "supported": 8,
+    "underspecified": 1,
+    "unknown": 4
+  },
+  "cases": 18,
+  "disagreements": [
+    {
+      "agy": "contradicted",
+      "id": "s03-2",
+      "primary": "unknown"
+    }
+  ],
+  "exact_quote_count": 13,
+  "primary_counts": {
+    "contradicted": 4,
+    "supported": 8,
+    "underspecified": 1,
+    "unknown": 5
+  },
+  "scope": "18 selected claims / 8 public recipes / 2 publishers; supporting AI agreement, not human gold accuracy",
+  "source_cases_normalized_lf_sha256": "0879620a4edf80580be2a79be22b2dc557280d6f254c5f2d843b44a725d04613",
+  "supported_claim_window_visibility": [
+    {
+      "id": "s01-1",
+      "quote_fully_inside_256_token_window": true,
+      "quote_in_semantic_text": true,
+      "tokens": 198
+    },
+    {
+      "id": "s02-1",
+      "quote_fully_inside_256_token_window": true,
+      "quote_in_semantic_text": true,
+      "tokens": 354
+    },
+    {
+      "id": "s03-1",
+      "quote_fully_inside_256_token_window": true,
+      "quote_in_semantic_text": true,
+      "tokens": 249
+    },
+    {
+      "id": "s04-1",
+      "quote_fully_inside_256_token_window": false,
+      "quote_in_semantic_text": true,
+      "tokens": 421
+    },
+    {
+      "id": "s05-1",
+      "quote_fully_inside_256_token_window": true,
+      "quote_in_semantic_text": true,
+      "tokens": 310
+    },
+    {
+      "id": "s06-1",
+      "quote_fully_inside_256_token_window": true,
+      "quote_in_semantic_text": true,
+      "tokens": 339
+    },
+    {
+      "id": "s07-1",
+      "quote_fully_inside_256_token_window": false,
+      "quote_in_semantic_text": true,
+      "tokens": 661
+    },
+    {
+      "id": "s08-1",
+      "quote_fully_inside_256_token_window": true,
+      "quote_in_semantic_text": true,
+      "tokens": 276
+    }
+  ]
+}

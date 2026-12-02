@@ -1,0 +1,16 @@
+{
+  "catalog_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+  "interpretation": "Counterfactual scope changes, not evidence a user scope was wrong; every original benchmark request used all.",
+  "known_item_origin_survival_queries": {
+    "all": 192,
+    "breakfast": 10,
+    "component": 12,
+    "meals": 98
+  },
+  "scope_counts": {
+    "all": 884,
+    "breakfast": 57,
+    "component": 102,
+    "meals": 442
+  }
+}

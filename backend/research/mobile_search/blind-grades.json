@@ -1,0 +1,896 @@
+{
+  "masked_repeats": [
+    [
+      "85dddeb81a05",
+      "C",
+      "C",
+      "Chicken curry simmered with coconut milk."
+    ],
+    [
+      "d5cf0848e1a1",
+      "U",
+      "U",
+      "Chicken and vegetable miso soup, without ramen noodles."
+    ],
+    [
+      "89a7bbfe7209",
+      "C",
+      "C",
+      "Eggs are scrambled with vegetables and suitable for breakfast."
+    ],
+    [
+      "9f770ac44bda",
+      "C",
+      "C",
+      "Mustard sauce coats salmon, which is baked until flaky."
+    ],
+    [
+      "6d5dd9b28a63",
+      "M",
+      "U",
+      "Cooked lentils feature in a warm rice dish, without parsley or lemon."
+    ],
+    [
+      "44fdb3b7fe0a",
+      "C",
+      "C",
+      "Broccoli is steamed and kept crunchy, with lemon in the finishing sauce."
+    ],
+    [
+      "ca1e07f1fff3",
+      "X",
+      "X",
+      "Chilies and spices are specified, but the resulting heat is uncertain."
+    ],
+    [
+      "aeb8662bbdcc",
+      "U",
+      "U",
+      "Crunchy snack mix has no cheese."
+    ],
+    [
+      "5f5d87f588a6",
+      "C",
+      "C",
+      "Warm pasta with tomato and greens has no specified chili."
+    ],
+    [
+      "091c17048583",
+      "U",
+      "U",
+      "Black bean burritos offer a similar filling in a different dish."
+    ],
+    [
+      "385a9e5d1e58",
+      "U",
+      "U",
+      "Beef quesadillas lack mushrooms and roasted peppers."
+    ],
+    [
+      "f0b5007cc279",
+      "U",
+      "C",
+      "Whole-wheat penne with vegetables, served hot."
+    ],
+    [
+      "6b5b8ea89aac",
+      "U",
+      "U",
+      "Oats soak in milk with banana, but aren't cooked or apple-filled."
+    ],
+    [
+      "cf65ac0243d6",
+      "M",
+      "U",
+      "Buttered potatoes are sliced and baked rather than mashed."
+    ],
+    [
+      "98332f13b9e3",
+      "U",
+      "U",
+      "A smooth yogurt smoothie bowl, but made with strawberries without ice."
+    ],
+    [
+      "84d27a1a4a72",
+      "X",
+      "X",
+      "Lentil curry is stew-like; grandma's recipe is unspecified."
+    ],
+    [
+      "e7b74f1e0020",
+      "C",
+      "C",
+      "A fruit-based dessert sweetened with raisins and a little sugar."
+    ],
+    [
+      "651d22b7fdc0",
+      "C",
+      "C",
+      "Salted sautéed sweet potatoes are sweetened with honey."
+    ],
+    [
+      "aa0db213df26",
+      "U",
+      "U",
+      "Fried tofu with rice, but the rice is boiled, not fried."
+    ],
+    [
+      "1990772994e5",
+      "U",
+      "C",
+      "Pan-cooked beef burger patties satisfy the beef option."
+    ],
+    [
+      "778cc495b826",
+      "C",
+      "C",
+      "Toasted grilled cheese sandwich."
+    ],
+    [
+      "0b5d44f8c3a4",
+      "U",
+      "U",
+      "Spinach and beaten eggs baked until set, but not folded."
+    ],
+    [
+      "9bd3df975930",
+      "U",
+      "U",
+      "Red lentils simmer with turmeric, then puréed into soup."
+    ],
+    [
+      "054edb2c795a",
+      "U",
+      "U",
+      "Black bean salad, but no avocado."
+    ],
+    [
+      "7d92441ef747",
+      "U",
+      "X",
+      "Curry sauce's usual kick and relative mildness are unspecified."
+    ],
+    [
+      "c06e3f184861",
+      "C",
+      "C",
+      "Baked lasagna includes layers of zucchini."
+    ],
+    [
+      "739d06e5d352",
+      "C",
+      "C",
+      "Quinoa combines with roasted produce and dressing in a grain salad."
+    ],
+    [
+      "2d70a045c964",
+      "U",
+      "U",
+      "Savory dumpling soup, but the dumplings are boiled."
+    ],
+    [
+      "cc652364c649",
+      "U",
+      "U",
+      "Cooked carrots are orange-glazed rather than olive-oil roasted."
+    ],
+    [
+      "171556af09d6",
+      "U",
+      "U",
+      "Grilled chicken with lemon peel, but breast and no garlic marinade."
+    ],
+    [
+      "852504a97867",
+      "X",
+      "X",
+      "Beef and vegetables simmer; the desired long-cooked taste is uncertain."
+    ],
+    [
+      "7f07aed9b766",
+      "U",
+      "U",
+      "Rice and tofu, but no vegetables."
+    ],
+    [
+      "4d988c0b3d3f",
+      "X",
+      "X",
+      "Familiarity and surprise depend on the person; neither is established."
+    ],
+    [
+      "622c5f726928",
+      "U",
+      "U",
+      "Cheddar-topped baked potato casserole, rather than topped baked potatoes."
+    ],
+    [
+      "313fe2b70db0",
+      "C",
+      "C",
+      "Baked apple and pear crumble served warm."
+    ],
+    [
+      "f5943e9a1e10",
+      "U",
+      "U",
+      "Canned-tomato soup blended smooth, using a high-speed blender."
+    ],
+    [
+      "0451b2669c6e",
+      "C",
+      "C",
+      "Spaghetti tossed in garlic-infused olive oil with red pepper flakes."
+    ],
+    [
+      "c0d5aa7ecdb7",
+      "U",
+      "U",
+      "Milk-simmered rice pudding uses long-grain rather than short-grain rice."
+    ],
+    [
+      "a0cbd65ec60f",
+      "M",
+      "M",
+      "Snack mix includes whole peanuts and other discrete pieces."
+    ],
+    [
+      "69c483c9e8a0",
+      "U",
+      "C",
+      "Seasoned quinoa is a plausible light, filling dinner."
+    ],
+    [
+      "73ee42b5d172",
+      "M",
+      "M",
+      "Green bean side dish, with no clear breakfast-food connection."
+    ],
+    [
+      "b175ad305efa",
+      "M",
+      "M",
+      "Banana-blueberry muffin squares, not pancakes."
+    ],
+    [
+      "179766847f66",
+      "C",
+      "C",
+      "Chicken soup combines broth and cream."
+    ],
+    [
+      "cbcd9a01c3fd",
+      "M",
+      "U",
+      "A chickpea dish, but no egg, patties, or crisp frying."
+    ],
+    [
+      "43ffe8d07d9c",
+      "C",
+      "C",
+      "Diced tofu is coated in cornstarch, baked crisp, and sauced."
+    ],
+    [
+      "91695726a663",
+      "X",
+      "X",
+      "Recipe does not establish safety of chicken left out two days."
+    ],
+    [
+      "8ec582197579",
+      "M",
+      "M",
+      "Une sauce piquante, pas un plat réconfortant."
+    ],
+    [
+      "0bc347bac0ff",
+      "X",
+      "X",
+      "Family's place of origin is unspecified."
+    ],
+    [
+      "385a9e5d1e58",
+      "U",
+      "U",
+      "Beef quesadillas, but neither mushrooms nor roasted peppers are included."
+    ],
+    [
+      "852504a97867",
+      "X",
+      "U",
+      "A relatively quick beef dinner; long-simmered flavor is uncertain."
+    ],
+    [
+      "4d988c0b3d3f",
+      "X",
+      "X",
+      "Whether this dish feels familiar and surprising to the user is unknown."
+    ],
+    [
+      "73ee42b5d172",
+      "M",
+      "M",
+      "Parmesan green beans are a vegetable side, not breakfast food."
+    ],
+    [
+      "91695726a663",
+      "X",
+      "X",
+      "The recipe cannot establish whether the counter-stored chicken is safe."
+    ]
+  ],
+  "novel": {
+    "00119a5c399d": [
+      "C",
+      "Toasted bread and melted cheese make a crunchy, cheesy snack."
+    ],
+    "01e0b07b9d36": [
+      "M",
+      "Pan-fried egg and potato omelette contains no chickpeas."
+    ],
+    "075952e85e9d": [
+      "U",
+      "Fruit and oats offer some balance in a sugary crumble."
+    ],
+    "07ec5d8830f9": [
+      "U",
+      "Layered vegetable lasagna alternative, without spinach or zucchini."
+    ],
+    "09aeae90b3fb": [
+      "U",
+      "Lasagna, but includes neither spinach nor zucchini."
+    ],
+    "0f7552c231bf": [
+      "X",
+      "Familiarity and surprise depend on the person; neither is established."
+    ],
+    "0ff9b9d77d84": [
+      "X",
+      "Family's place of origin is unspecified."
+    ],
+    "1191a01c9038": [
+      "X",
+      "Familiarity and surprise depend on the person; neither is established."
+    ],
+    "1400d36cfd87": [
+      "U",
+      "Baked egg dish called omelet, but lacks spinach and folding."
+    ],
+    "14a97e5ef45c": [
+      "X",
+      "Recipe does not establish safety of chicken left out two days."
+    ],
+    "151868ee53e8": [
+      "M",
+      "Tofu and taro stew, not fried rice."
+    ],
+    "17b8f3bede7d": [
+      "M",
+      "Strained oat milk is a drink, not oatmeal with apples."
+    ],
+    "189fb455ed9e": [
+      "U",
+      "Light vegetable slaw, though more a side than a filling dinner."
+    ],
+    "1adb465db8e6": [
+      "X",
+      "Recipe does not establish safety of chicken left out two days."
+    ],
+    "20ba30c354c4": [
+      "M",
+      "Sweetened brandy butter is an accompaniment, not a standalone dessert."
+    ],
+    "20f7dc333da1": [
+      "M",
+      "Baked apple pastry contains no oatmeal."
+    ],
+    "222959be444f": [
+      "U",
+      "Salmon is steamed without mustard."
+    ],
+    "2530462b24e0": [
+      "X",
+      "Family's place of origin is unspecified."
+    ],
+    "2546067a9254": [
+      "C",
+      "Riz chaud à la patate douce, sans matière grasse ajoutée."
+    ],
+    "272728979470": [
+      "X",
+      "Bananas and thickened milk contain chopped nuts; swallowing suitability is unspecified."
+    ],
+    "272a5e0bb7d1": [
+      "C",
+      "Tofu et légumes mijotés avec peu d’huile."
+    ],
+    "27885913456a": [
+      "X",
+      "Recipe does not establish safety of chicken left out two days."
+    ],
+    "279f89521067": [
+      "X",
+      "Family's place of origin is unspecified."
+    ],
+    "29280b93afff": [
+      "X",
+      "Mackerel simmers briefly; evidence cannot establish the desired long-cooked taste."
+    ],
+    "29e359da0b45": [
+      "C",
+      "Pancake option includes blueberries as a fruit topping."
+    ],
+    "2d215fc4f99d": [
+      "C",
+      "Fresh noodles simmered with sweet red beans and served."
+    ],
+    "2dcd48546ad6": [
+      "C",
+      "Tofu with konjac and carrots is a plausible light, filling dinner."
+    ],
+    "308c0dff0eb9": [
+      "U",
+      "Marinated chicken thighs, but lime replaces lemon and they are baked."
+    ],
+    "30a30c7a8b34": [
+      "U",
+      "Rice dumplings with vegetables, but boiled rather than steamed or pan-fried."
+    ],
+    "31097af1c4fe": [
+      "X",
+      "Breakfast omelet casserole; these children's preferences are unknown."
+    ],
+    "3411d64f9da2": [
+      "X",
+      "Familiarity and surprise depend on the person; neither is established."
+    ],
+    "34bd94271a38": [
+      "C",
+      "Blended potato-leek soup includes cream."
+    ],
+    "36bb0f2a2a77": [
+      "U",
+      "A rich jam-topped pastry, with limited evidence of a healthy character."
+    ],
+    "380571e831f4": [
+      "X",
+      "Family's place of origin is unspecified."
+    ],
+    "381d4808369e": [
+      "M",
+      "Chicken and tofu soup with dumplings, not fried rice."
+    ],
+    "38a033472f43": [
+      "U",
+      "Beans and avocado in a warm burrito, not a salad."
+    ],
+    "3c48cc21a1f3": [
+      "U",
+      "Buttered mashed potatoes become a baked casserole with substantial vegetables."
+    ],
+    "3f95f9439b38": [
+      "U",
+      "Buttered potatoes are cubed and fried rather than mashed."
+    ],
+    "401582fd5205": [
+      "C",
+      "Greek yogurt with cucumber and onion offers a light, substantial bowl."
+    ],
+    "42cf94ea9125": [
+      "C",
+      "Tuna salad served as an untoasted sandwich."
+    ],
+    "474169dee0be": [
+      "M",
+      "Lamb biryani, not a curry adjusted for mildness."
+    ],
+    "48885e3d12ef": [
+      "U",
+      "Baked layered potatoes, but no cheddar or feta topping."
+    ],
+    "4962c8e8c11f": [
+      "X",
+      "The recipe cannot establish whether the counter-stored chicken is safe."
+    ],
+    "4a86371460de": [
+      "X",
+      "Cooked oatmeal contains chopped or mashed nuts; swallowing suitability is unspecified."
+    ],
+    "4d24ed659710": [
+      "U",
+      "Steamed eggs could work for breakfast, but are neither scrambled nor poached."
+    ],
+    "4ed36b17c297": [
+      "X",
+      "Chili powder is included, but its resulting heat is uncertain."
+    ],
+    "5098eb498c3a": [
+      "U",
+      "Baked apples and oats, but the oats form a crumble topping."
+    ],
+    "50a535c56dbd": [
+      "U",
+      "Potatoes with cheese, but fried and topped with Parmesan."
+    ],
+    "527c50b90050": [
+      "C",
+      "Celery and walnuts provide crunch with a cream cheese topping."
+    ],
+    "568f56f89400": [
+      "U",
+      "Steamed asparagus has lemon sauce, but replaces the requested broccoli."
+    ],
+    "573aa53809c8": [
+      "M",
+      "Fruit and bran muffins have no cheese or clear crunchy element."
+    ],
+    "573db6fbbdf1": [
+      "C",
+      "Sweet potato dumplings are steamed."
+    ],
+    "5a7a1c987f9b": [
+      "C",
+      "Noodles are served warm with sweet red beans and no specified chili."
+    ],
+    "5ae59fee6643": [
+      "M",
+      "Cucumber yogurt is savory and contains no banana or ice."
+    ],
+    "5c628236f4a9": [
+      "M",
+      "Tomato pizza sauce, not soup."
+    ],
+    "61bb5504da3c": [
+      "M",
+      "Scrambled eggs with vegetables; no spinach or folded omelet."
+    ],
+    "644f1dd3c336": [
+      "C",
+      "Eggs are stirred in a skillet until done, like scrambled eggs."
+    ],
+    "683d1eb8bebf": [
+      "M",
+      "Roasted peppers appear in turkey pinwheels, not quesadillas."
+    ],
+    "6aeae09eab2c": [
+      "U",
+      "Light avocado preparation, though more a side than a filling dinner."
+    ],
+    "6c9f9aafa040": [
+      "C",
+      "Soupe de légumes et tofu dans un bouillon, sans ingrédients particulièrement lourds."
+    ],
+    "6ccb29f06e5a": [
+      "X",
+      "Lentil soup is stew-like; grandma's recipe is unspecified."
+    ],
+    "7037e1f8f8c5": [
+      "M",
+      "Spaghetti and meatballs in tomato sauce, without pepper flakes."
+    ],
+    "70dc81d1d9d4": [
+      "M",
+      "Zucchini bread, not lasagna."
+    ],
+    "70e8aa83b75f": [
+      "M",
+      "Banana oatmeal cookies, not pancakes."
+    ],
+    "71524645976f": [
+      "C",
+      "Beef burger patties cooked in foil with vegetables."
+    ],
+    "745a7416f962": [
+      "U",
+      "Breakfast egg bake, but neither scrambled nor poached."
+    ],
+    "74dd8e7fc588": [
+      "M",
+      "Chunky tomato sauce, not soup."
+    ],
+    "76a7c8a4aebf": [
+      "M",
+      "Steamed glutinous rice, without milk or pudding preparation."
+    ],
+    "772eddff35a3": [
+      "U",
+      "Light chilled soup, but little suggests a filling dinner."
+    ],
+    "7a9e77b3a688": [
+      "U",
+      "Lentils and lemon appear in a hot soup, without parsley."
+    ],
+    "7c1a6bea2c85": [
+      "X",
+      "Beef and tomatoes simmer briefly; long-cooked flavor remains uncertain."
+    ],
+    "7c43379777c0": [
+      "C",
+      "Familiar shrimp Creole gains unexpected additions of curry, almonds, and raisins."
+    ],
+    "80a0d585a6e1": [
+      "M",
+      "Requires three to four hours of simmering, so isn't quick."
+    ],
+    "8132f375df9a": [
+      "M",
+      "Lentil soup, not a burger or patty."
+    ],
+    "81d16eb54055": [
+      "U",
+      "Simmered red lentil curry, but no turmeric or specified breakdown."
+    ],
+    "8287af421742": [
+      "U",
+      "Lentils feature in soup, without parsley or lemon."
+    ],
+    "82aa3a052be1": [
+      "U",
+      "Carrots cooked with olive oil become soup rather than roasted pieces."
+    ],
+    "84563e4dcc6c": [
+      "X",
+      "Chickpea confection has chopped nuts; swallowing suitability is unspecified."
+    ],
+    "86580e2c25b7": [
+      "C",
+      "Brothy vegetable soup with optional sour cream."
+    ],
+    "88343818a7d8": [
+      "X",
+      "Galettes de riz sucrées ; le caractère peu lourd reste incertain."
+    ],
+    "8a80ecfbe2a6": [
+      "M",
+      "Contains roasted peppers, but is a layered tortilla-chip casserole."
+    ],
+    "8afbd46bc1d3": [
+      "M",
+      "Potato salad contains neither quesadillas nor the requested additions."
+    ],
+    "8c3723717339": [
+      "M",
+      "The steak cooks for at least six hours, contradicting quick dinner."
+    ],
+    "8c38f94c2364": [
+      "C",
+      "Chicken cooked in a spiced yogurt sauce."
+    ],
+    "8c8c09618996": [
+      "M",
+      "Pork rice balls use neither quinoa nor brown rice."
+    ],
+    "91a95ba28446": [
+      "X",
+      "Warm noodle soup uses seasoning packets whose heat is unspecified."
+    ],
+    "953325407919": [
+      "U",
+      "Warm apple dessert, but a strudel rather than crumble or baked apples."
+    ],
+    "968753c42ee4": [
+      "C",
+      "Ham and lentils simmer in water for soup."
+    ],
+    "98b1bf942e2f": [
+      "U",
+      "Spiced yogurt sauce, but no chicken."
+    ],
+    "996160ebc7bb": [
+      "U",
+      "Fish and tofu with aromatics, but no rice."
+    ],
+    "9b8d86fe362b": [
+      "X",
+      "Curry's usual kick and relative mildness cannot be determined."
+    ],
+    "a2c164d8aeda": [
+      "U",
+      "Baked apples and oats, but the oats form a crisp topping."
+    ],
+    "a33ca2851bb7": [
+      "U",
+      "Olive-oil roasted wedges use potatoes instead of carrots."
+    ],
+    "a3424fe7559c": [
+      "U",
+      "Spiced chickpeas and tomatoes resemble chili, but are not identified as chili."
+    ],
+    "a41c89d24c8a": [
+      "X",
+      "Rice and tofu contain chopped nuts; swallowing suitability is unspecified."
+    ],
+    "a48e9218cd4e": [
+      "M",
+      "Fried plantain and scrambled eggs contain no chickpeas or patties."
+    ],
+    "ac078e764ce6": [
+      "U",
+      "Dumplings are boiled and seared, but not steamed or pan-fried."
+    ],
+    "ad5dc208590c": [
+      "X",
+      "Family's place of origin is unspecified."
+    ],
+    "af0f50a51bcc": [
+      "X",
+      "Familiarity and surprise depend on the person; neither is established."
+    ],
+    "af7e5e5185f3": [
+      "M",
+      "Bean chili with tomatoes, not smooth tomato soup."
+    ],
+    "b0129c73b5e6": [
+      "U",
+      "Spaghetti with oil and chili, but tomato and guanciale sauce."
+    ],
+    "ba1adedc5911": [
+      "U",
+      "Cooked carrots, but glazed instead of olive-oil roasted."
+    ],
+    "bb3b6a406df7": [
+      "C",
+      "Salted sweet potato fries have natural sweetness and cinnamon."
+    ],
+    "bb53a89d77ba": [
+      "U",
+      "Tofu and vegetables, but no rice."
+    ],
+    "bbcfd4193da5": [
+      "U",
+      "Buttered potatoes are shredded and baked rather than mashed."
+    ],
+    "bcfb15c11dd7": [
+      "M",
+      "Baked cornmeal stuffing contains no tofu."
+    ],
+    "be3a1bc64bfc": [
+      "U",
+      "Carrot salad uses raw carrots and coconut oil."
+    ],
+    "befdb47a9ba2": [
+      "X",
+      "Milk-simmered rice porridge; the porridge rice's grain length is unspecified."
+    ],
+    "c05dca1999cd": [
+      "U",
+      "Savory dumpling soup, but the dumplings are boiled."
+    ],
+    "c125832005bb": [
+      "U",
+      "A sweet dessert with optional fruit, but predominantly sugar."
+    ],
+    "c3e58d15e49b": [
+      "U",
+      "Tofu is cooked with rice, but not cubed, coated, or baked crisp."
+    ],
+    "c466dfe314c2": [
+      "U",
+      "Miso broth, but no ramen noodles."
+    ],
+    "c4cea4231520": [
+      "X",
+      "Curry's usual kick and relative mildness cannot be determined."
+    ],
+    "c540eb6d2cdc": [
+      "C",
+      "Somen noodles are stir-fried and served."
+    ],
+    "c692920f5347": [
+      "M",
+      "Lentil curry, not a burger or patty."
+    ],
+    "ca06b9aada6e": [
+      "M",
+      "Baked egg and vegetable quiche contains no chickpeas."
+    ],
+    "cdbdeb1f7397": [
+      "U",
+      "Warm apple dessert, but a cobbler rather than either requested dish."
+    ],
+    "d05f25b82691": [
+      "U",
+      "Breakfast-style pancakes with vegetables; picky kids' acceptance is uncertain."
+    ],
+    "d1f08b620320": [
+      "M",
+      "Mustard-seasoned sardine cakes are broiled, not baked salmon."
+    ],
+    "d22337be013b": [
+      "U",
+      "Soy-seasoned noodle soup uses soba rather than ramen."
+    ],
+    "d223a75eaec1": [
+      "X",
+      "Lentils simmer with tomatoes; grandma's recipe is unspecified."
+    ],
+    "d4e8f0d4b370": [
+      "C",
+      "Baked sandwich with cheese, spinach, and tomato."
+    ],
+    "d50f2944ece5": [
+      "U",
+      "Bean and avocado filling with lettuce, served as a wrap."
+    ],
+    "d6cda152f88f": [
+      "X",
+      "Beef soup simmers, but its perceived long-cooked taste is uncertain."
+    ],
+    "da425f83a8d4": [
+      "X",
+      "Breakfast waffles or pancakes; these children's preferences are unknown."
+    ],
+    "da466dca7ec2": [
+      "U",
+      "Grilled chicken with coconut marinade and curry-flavored peanut sauce."
+    ],
+    "dc9a9daa755a": [
+      "C",
+      "Potatoes are mashed with butter and milk into a soft mixture."
+    ],
+    "de03765a2847": [
+      "U",
+      "Pork miso soup, but no ramen noodles."
+    ],
+    "df186a6afcc8": [
+      "X",
+      "Familiarity and surprise depend on the person; neither is established."
+    ],
+    "dfa6217fdd3f": [
+      "X",
+      "Tofu et légumes ; leur caractère réconfortant et peu lourd reste incertain."
+    ],
+    "e13102385737": [
+      "U",
+      "Seasoned quinoa offers the grain but lacks a composed bowl."
+    ],
+    "e50f8754649f": [
+      "U",
+      "Lentils with rice and pasta offer a sauced alternative to stew."
+    ],
+    "e72a37eb863c": [
+      "U",
+      "Cream cheese mints offer a cheesy snack, but no clear crunch."
+    ],
+    "e7933977d589": [
+      "M",
+      "Simmered tofu and eggs; no rice."
+    ],
+    "e98bbc5eae4c": [
+      "M",
+      "Pan-cooked rice patties, with no specified brown rice or quinoa."
+    ],
+    "eb20fbe4ffac": [
+      "C",
+      "Noodles are baked with ham and cream."
+    ],
+    "eec22b43ab5f": [
+      "C",
+      "Warm stir-fried noodles contain no specified hot pepper."
+    ],
+    "f06c958a8f81": [
+      "U",
+      "Pancakes, but neither blueberries nor bananas are included."
+    ],
+    "f3c2f93064d2": [
+      "U",
+      "Black and pinto beans in chili with chips, not tacos."
+    ],
+    "f42d76b8acfb": [
+      "X",
+      "Breakfast oatmeal; these children's preferences are unknown."
+    ],
+    "f81397b72417": [
+      "U",
+      "A cold yogurt drink, but without banana or ice."
+    ],
+    "fad4fb52a74c": [
+      "U",
+      "Rice with fried tofu and pork, but no vegetables."
+    ],
+    "fc9ac2313293": [
+      "X",
+      "Recipe does not establish safety of chicken left out two days."
+    ]
+  }
+}

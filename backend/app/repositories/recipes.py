@@ -22,6 +22,7 @@ SERVING_DATA_KEYS = (
     "revision_url",
     "revision_id",
     "semantic_metadata",
+    "phase1_safety",
 )
 
 

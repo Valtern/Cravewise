@@ -1,0 +1,52 @@
+### 1. Candidate Shipping Decision
+
+**Do not ship any candidate (B, C, I, or D). Retain Ordinary (A).**
+
+* **Method B (Current NLI Head8)** is dead on arrival. A ~4.6s p95 latency and 488 MB peak memory footprint for a net-zero or negative quality delta (29 first known useful vs. Ordinary’s 31; useful request lower bound 0.77 vs. 0.75) is an unacceptable production tradeoff.
+* **Methods I & D (Identity and Conditions)** severely degrade the primary experience. Known first-result useful hits collapse to 17 and 18 (vs. Ordinary’s 31), with paired evaluations showing overwhelming losses against Ordinary (Identity loses 16 useful-p5 comparisons and wins only 2; Conditions loses 12 and wins 2). Furthermore, relying on ungrounded AGY query plans without a production-ready parser renders them deployable in name only.
+* **Method C (Fields RRF)** is the only variant that could theoretically hit the useful-first screen under optimistic assumptions (29 known + 6 unknown = 35, beating the $\ge 34$ target). However, its verified performance shows net paired regressions on lower bounds (8 losses vs. 2 wins on useful-p5; 3 losses vs. 0 wins on complete request), and it introduces severe susceptibility to negative keyword pollution.
+
+---
+
+### 2. Did Identity or Conditions Help?
+
+**No. They actively degraded retrieval quality on natural queries.**
+
+Identity matching and clause-level MaxSim were designed to solve specific entity-matching edge cases (e.g., lifting *Mapo Tofu (麻婆豆腐)* to #1). In practice, they introduced severe title-overfitting and ranking distortion:
+
+1. **Title Hijacking on Descriptive Queries:** For *"boiled pasta noodles plated and topped with creamy shrimp alfredo sauce"*, Identity ranked *Oodles of Noodles* and *Pasta sauce* at the top, while Conditions selected *Noodles With Peanut Butter Sauce*. The query’s descriptive semantic core was overridden by superficial title tokens.
+2. **Pathology of Minimizing Worst Ordinal Rank (D):** Forcing a candidate to rank well across *every* decomposed clause heavily penalizes cohesive, multifaceted recipes whenever a single clause (e.g., an implicit preparation method or secondary garnish) does not match literally in the text window.
+3. **Marginal Entity Wins Do Not Justify Global Degradation:** The few cases where exact dish matching helped do not offset the double-digit paired losses across typical conversational and multi-attribute requests.
+
+---
+
+### 3. Protocol Critique: Fair Evaluation vs. Flawed Thresholds
+
+The protocol is methodologically disciplined in enforcing pre-frozen gates and explicit lower/upper unknown bounds, but it suffers from two major structural distortions:
+
+1. **The Impossible Promotion Ceiling:** The pre-frozen screen demanded $\ge 24$ complete hits. Yet the opportunity summary reveals `complete_dense50 = 24` and `complete_stage_pool = 24`. The gate demanded **100% recall of every complete hit physically present in the candidate pool**. In an information retrieval benchmark, demanding zero false negatives across top-ranked slots against the entire candidate pool is an unrealistic threshold that preordained failure for any re-ranking method.
+2. **Asymmetric "Unknown" Penalization:** Ordinary was the source generator for much of the historical evaluation cache, resulting in `0` unjudged top-5 items. In contrast, Fields surfaced 1.27 unjudged items per query in top-5 (6 unknown first results). Treating unknowns as non-relevant under lower-bound scoring systematically penalizes exploratory methods (C) that surface relevant recipes outside the pre-graded pool.
+3. **Synthetic/Controlled Bias:** Testing on 25 source-conditioned controls provided a useful sanity check on guards and timeouts, but synthetic clause structures do not represent real culinary query intent, obscuring how users naturally express constraints.
+
+---
+
+### 4. Catalog Sufficiency vs. Future Architectural Methods
+
+The evaluation exposes hard limits in both the catalog and architectural approaches:
+
+* **Catalog Deficit (Not a Retrieval Deficit):** In a 48-query test set, only 24 complete hits exist anywhere in the dense pool (0.5 complete recipes per request). No re-ranking algorithm, cross-encoder, or lexical fusion can extract completeness from a catalog that simply does not contain the target dish variants.
+* **Shared Negation Blindness:** Every tested method failed on explicit negative constraints:
+  * *"A pizza with tomato sauce, not a bowl of green beans"* returned *Pizza Green Beans* as #1 across Conditions, Current, Fields, and Ordinary.
+  * For *"Real basmati rice, not cauliflower..."*, Fields placed cauliflower dishes in slots 1, 2, 3, and 4 due to BM25 term matching.
+* **Architectural Saturation:** Shifting weights between whole-query MiniLM, BM25 fields, and NLI rerankers yields lateral tradeoffs at best. Dense embeddings handle semantic synthesis well but ignore negative modifiers; lexical matching catches exact titles but amplifies negative distractor words.
+
+---
+
+### 5. Verdict and Recommendation
+
+**Verdict:** The primary’s decision to retain **Ordinary (MiniLM)** and freeze retrieval architecture is **correct**. It delivers the highest verified utility (31 first known useful), runs at a tiny fraction of the resource cost (16ms p95, ~150MB lower RAM than B), and avoids the catastrophic ranking regressions introduced by complex clause decomposition.
+
+**Recommended Single Next Action:**
+> **Implement a lightweight post-retrieval lexical exclusion rule on top of Ordinary (A) that strips candidates containing explicit user-negated terms (e.g., "not [ingredient/dish]") prior to final presentation, then declare the search milestone complete.**
+
+This directly targets the primary shared failure mode visible across all models (e.g., *Pizza Green Beans*, cauliflower rice) without training models, expanding benchmarks, or perturbing core retrieval architecture.

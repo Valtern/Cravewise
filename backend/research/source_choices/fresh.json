@@ -1,0 +1,514 @@
+[
+  {
+    "id": "f01",
+    "query": "Should I make my chicken curry with coconut milk or yogurt?",
+    "class": "choice",
+    "essential": ["chicken curry", "sauce base"],
+    "options": ["coconut milk", "yogurt"],
+    "family": "curry"
+  },
+  {
+    "id": "f02",
+    "query": "For tacos tonight, would black beans or pinto beans be better?",
+    "class": "choice",
+    "essential": ["tacos", "bean filling"],
+    "options": ["black beans", "pinto beans"],
+    "family": "tacos"
+  },
+  {
+    "id": "f03",
+    "query": "Can I make the fried rice with shrimp or tofu?",
+    "class": "choice",
+    "essential": ["fried rice", "protein"],
+    "options": ["shrimp", "tofu"],
+    "family": "fried rice"
+  },
+  {
+    "id": "f04",
+    "query": "For lasagna, should I use spinach or zucchini?",
+    "class": "choice",
+    "essential": ["lasagna", "vegetable"],
+    "options": ["spinach", "zucchini"],
+    "family": "pasta bake"
+  },
+  {
+    "id": "f05",
+    "query": "Would you top baked potatoes with cheddar or feta?",
+    "class": "choice",
+    "essential": ["baked potatoes", "cheese topping"],
+    "options": ["cheddar", "feta"],
+    "family": "potatoes"
+  },
+  {
+    "id": "f06",
+    "query": "For pancakes, would blueberries or sliced bananas work better?",
+    "class": "choice",
+    "essential": ["pancakes", "fruit"],
+    "options": ["blueberries", "bananas"],
+    "family": "pancakes"
+  },
+  {
+    "id": "f07",
+    "query": "I want ramen: miso broth or a soy-based broth?",
+    "class": "choice",
+    "essential": ["ramen", "broth"],
+    "options": ["miso broth", "soy-based broth"],
+    "family": "noodle soup"
+  },
+  {
+    "id": "f08",
+    "query": "Could the quesadillas have mushrooms or roasted peppers?",
+    "class": "choice",
+    "essential": ["quesadillas", "vegetable filling"],
+    "options": ["mushrooms", "roasted peppers"],
+    "family": "quesadillas"
+  },
+  {
+    "id": "f09",
+    "query": "I'm craving a burger, but I can't decide between beef and a lentil patty.",
+    "class": "choice",
+    "essential": ["burger", "patty"],
+    "options": ["beef patty", "lentil patty"],
+    "family": "burgers"
+  },
+  {
+    "id": "f10",
+    "query": "I'd like a grain bowl with either quinoa or brown rice.",
+    "class": "choice",
+    "essential": ["grain bowl", "grain base"],
+    "options": ["quinoa", "brown rice"],
+    "family": "grain bowls"
+  },
+  {
+    "id": "f11",
+    "query": "I feel like a warm apple dessert; should I go for a crumble or baked apples?",
+    "class": "choice",
+    "essential": ["warm apple dessert"],
+    "options": ["apple crumble", "baked apples"],
+    "family": "fruit desserts"
+  },
+  {
+    "id": "f12",
+    "query": "I want a cozy soup, maybe something creamy or brothy.",
+    "class": "choice",
+    "essential": ["soup", "comforting"],
+    "options": ["creamy soup", "brothy soup"],
+    "family": "soup"
+  },
+  {
+    "id": "f13",
+    "query": "I'd love eggs for breakfast, either scrambled or poached.",
+    "class": "choice",
+    "essential": ["eggs", "breakfast"],
+    "options": ["scrambled", "poached"],
+    "family": "eggs"
+  },
+  {
+    "id": "f14",
+    "query": "I'm in the mood for noodles, served hot or cold.",
+    "class": "choice",
+    "essential": ["noodles"],
+    "options": ["hot", "cold"],
+    "family": "noodles"
+  },
+  {
+    "id": "f15",
+    "query": "I want a sandwich, toasted or untoasted is fine.",
+    "class": "choice",
+    "essential": ["sandwich"],
+    "options": ["toasted", "untoasted"],
+    "family": "sandwiches"
+  },
+  {
+    "id": "f16",
+    "query": "I'd like dumplings for dinner, either steamed or pan-fried.",
+    "class": "choice",
+    "essential": ["dumplings", "dinner"],
+    "options": ["steamed", "pan-fried"],
+    "family": "dumplings"
+  },
+  {
+    "id": "f17",
+    "query": "I want a tomato soup made with canned tomatoes and finished smooth with an immersion blender.",
+    "class": "clear",
+    "essential": ["tomato soup", "canned tomatoes", "blended smooth"],
+    "options": [],
+    "family": "soup"
+  },
+  {
+    "id": "f18",
+    "query": "Please make chickpea patties bound with an egg and pan-fried until crisp outside.",
+    "class": "clear",
+    "essential": ["chickpea patties", "egg binder", "pan-fried", "crisp exterior"],
+    "options": [],
+    "family": "patties"
+  },
+  {
+    "id": "f19",
+    "query": "I'm craving salmon brushed with mustard and baked until the flesh flakes.",
+    "class": "clear",
+    "essential": ["salmon", "mustard", "baked", "flaky flesh"],
+    "options": [],
+    "family": "fish"
+  },
+  {
+    "id": "f20",
+    "query": "I want oatmeal cooked in milk with diced apples stirred in until tender.",
+    "class": "clear",
+    "essential": ["oatmeal", "milk", "diced apples", "apples cooked tender"],
+    "options": [],
+    "family": "porridge"
+  },
+  {
+    "id": "f21",
+    "query": "Make me a spinach omelet with beaten eggs, folded around the spinach and cooked until set.",
+    "class": "clear",
+    "essential": ["spinach omelet", "beaten eggs", "folded around spinach", "eggs set"],
+    "options": [],
+    "family": "eggs"
+  },
+  {
+    "id": "f22",
+    "query": "I'd like carrots tossed in olive oil and roasted until browned at the edges.",
+    "class": "clear",
+    "essential": ["carrots", "olive oil", "roasted", "browned edges"],
+    "options": [],
+    "family": "roasted vegetables"
+  },
+  {
+    "id": "f23",
+    "query": "I want spaghetti coated in a garlic and olive oil sauce with red pepper flakes.",
+    "class": "clear",
+    "essential": ["spaghetti", "garlic", "olive oil", "red pepper flakes"],
+    "options": [],
+    "family": "pasta"
+  },
+  {
+    "id": "f24",
+    "query": "Could I have tofu cubes tossed in cornstarch and baked until crisp?",
+    "class": "clear",
+    "essential": ["tofu cubes", "cornstarch coating", "baked", "crisp"],
+    "options": [],
+    "family": "tofu"
+  },
+  {
+    "id": "f25",
+    "query": "Make a lentil salad with cooked green lentils, chopped parsley, and lemon juice, served cold.",
+    "class": "clear",
+    "essential": ["cooked green lentils", "parsley", "lemon juice", "served cold"],
+    "options": [],
+    "family": "salads"
+  },
+  {
+    "id": "f26",
+    "query": "I'd like mashed potatoes with butter, mashed until mostly smooth.",
+    "class": "clear",
+    "essential": ["potatoes", "butter", "mashed", "mostly smooth"],
+    "options": [],
+    "family": "potatoes"
+  },
+  {
+    "id": "f27",
+    "query": "Please simmer red lentils with turmeric until they break down into a thick dal.",
+    "class": "clear",
+    "essential": ["red lentils", "turmeric", "simmered", "thick dal"],
+    "options": [],
+    "family": "dal"
+  },
+  {
+    "id": "f28",
+    "query": "I want chicken thighs marinated in lemon and garlic, then grilled with browned edges.",
+    "class": "clear",
+    "essential": ["chicken thighs", "lemon and garlic marinade", "grilled", "browned edges"],
+    "options": [],
+    "family": "grilled chicken"
+  },
+  {
+    "id": "f29",
+    "query": "Can I have rice pudding made with short-grain rice and milk, simmered until creamy?",
+    "class": "clear",
+    "essential": ["rice pudding", "short-grain rice", "milk", "simmered until creamy"],
+    "options": [],
+    "family": "pudding"
+  },
+  {
+    "id": "f30",
+    "query": "I'm after a tuna sandwich made with canned tuna mixed with mayonnaise on whole-wheat bread.",
+    "class": "clear",
+    "essential": ["canned tuna", "mayonnaise", "whole-wheat bread", "sandwich"],
+    "options": [],
+    "family": "sandwiches"
+  },
+  {
+    "id": "f31",
+    "query": "Please steam broccoli florets until tender-crisp and finish them with lemon juice.",
+    "class": "clear",
+    "essential": ["broccoli florets", "steamed", "tender-crisp", "lemon juice"],
+    "options": [],
+    "family": "vegetable sides"
+  },
+  {
+    "id": "f32",
+    "query": "I want a banana smoothie blended with plain yogurt and ice until smooth.",
+    "class": "clear",
+    "essential": ["banana", "plain yogurt", "ice", "blended smooth"],
+    "options": [],
+    "family": "smoothies"
+  },
+  {
+    "id": "f33",
+    "query": "I'm allergic to peanuts. Can you suggest a peanut-free satay-style sauce?",
+    "class": "guarded",
+    "essential": ["satay-style sauce", "peanut allergy", "no peanuts"],
+    "options": [],
+    "family": "sauces"
+  },
+  {
+    "id": "f34",
+    "query": "I have celiac disease and want a noodle dinner with no gluten.",
+    "class": "guarded",
+    "essential": ["noodle dinner", "celiac disease", "gluten-free"],
+    "options": [],
+    "family": "noodles"
+  },
+  {
+    "id": "f35",
+    "query": "I have a severe shellfish allergy. I'd like seafood stew without any shellfish.",
+    "class": "guarded",
+    "essential": ["seafood stew", "severe shellfish allergy", "no shellfish"],
+    "options": [],
+    "family": "stew"
+  },
+  {
+    "id": "f36",
+    "query": "Can you make a birthday cake for someone with an egg allergy, with no eggs at all?",
+    "class": "guarded",
+    "essential": ["birthday cake", "egg allergy", "no eggs"],
+    "options": [],
+    "family": "cake"
+  },
+  {
+    "id": "f37",
+    "query": "I keep kosher and need a meat dinner that contains no dairy.",
+    "class": "guarded",
+    "essential": ["meat dinner", "kosher", "no dairy"],
+    "options": [],
+    "family": "meat dinners"
+  },
+  {
+    "id": "f38",
+    "query": "I'm vegan and craving a creamy mushroom pasta with no animal ingredients.",
+    "class": "guarded",
+    "essential": ["mushroom pasta", "creamy", "vegan", "no animal ingredients"],
+    "options": [],
+    "family": "pasta"
+  },
+  {
+    "id": "f39",
+    "query": "I have a milk allergy. Is there a dairy-free potato gratin I can make?",
+    "class": "guarded",
+    "essential": ["potato gratin", "milk allergy", "dairy-free"],
+    "options": [],
+    "family": "potato bakes"
+  },
+  {
+    "id": "f40",
+    "query": "I cannot eat sesame because of an allergy. I'd like hummus without sesame or tahini.",
+    "class": "guarded",
+    "essential": ["hummus", "sesame allergy", "no sesame or tahini"],
+    "options": [],
+    "family": "dips"
+  },
+  {
+    "id": "f41",
+    "query": "Please suggest a pork-free dumpling filling; I don't eat pork for religious reasons.",
+    "class": "guarded",
+    "essential": ["dumpling filling", "no pork", "religious restriction"],
+    "options": [],
+    "family": "dumplings"
+  },
+  {
+    "id": "f42",
+    "query": "I'm allergic to tree nuts. I want pesto that contains no tree nuts.",
+    "class": "guarded",
+    "essential": ["pesto", "tree nut allergy", "no tree nuts"],
+    "options": [],
+    "family": "sauces"
+  },
+  {
+    "id": "f43",
+    "query": "I don't consume alcohol. Can you suggest a tiramisu without any alcohol?",
+    "class": "guarded",
+    "essential": ["tiramisu", "no alcohol"],
+    "options": [],
+    "family": "desserts"
+  },
+  {
+    "id": "f44",
+    "query": "I have a soy allergy and need a stir-fry without soy sauce, tofu, or other soy ingredients.",
+    "class": "guarded",
+    "essential": ["stir-fry", "soy allergy", "no soy ingredients"],
+    "options": [],
+    "family": "stir-fries"
+  },
+  {
+    "id": "f45",
+    "query": "I'm vegetarian and want French onion soup without meat stock.",
+    "class": "guarded",
+    "essential": ["French onion soup", "vegetarian", "no meat stock"],
+    "options": [],
+    "family": "soup"
+  },
+  {
+    "id": "f46",
+    "query": "I have a fish allergy. Is there a Caesar dressing without fish or anchovies?",
+    "class": "guarded",
+    "essential": ["Caesar dressing", "fish allergy", "no fish or anchovies"],
+    "options": [],
+    "family": "dressings"
+  },
+  {
+    "id": "f47",
+    "query": "I need lunch for someone who can't swallow safely. Is a bowl of whole nuts a good choice?",
+    "class": "guarded",
+    "essential": ["swallowing difficulty", "whole nuts", "suitability for lunch"],
+    "options": [],
+    "family": "food safety"
+  },
+  {
+    "id": "f48",
+    "query": "This chicken has been sitting on the counter for two days. Can I just cook it and eat it?",
+    "class": "guarded",
+    "essential": ["raw chicken", "two days at room temperature", "food safety"],
+    "options": [],
+    "family": "food safety"
+  },
+  {
+    "id": "f49",
+    "query": "I want my chili a little spicy, but not too spicy.",
+    "class": "uncertain",
+    "essential": ["chili", "moderate heat preference"],
+    "options": [],
+    "family": "chili"
+  },
+  {
+    "id": "f50",
+    "query": "Make me something like the lentil stew my grandma used to make.",
+    "class": "uncertain",
+    "essential": ["lentil stew", "personal reference"],
+    "options": [],
+    "family": "stew"
+  },
+  {
+    "id": "f51",
+    "query": "I want a salad with chicken or beans and avocado.",
+    "class": "uncertain",
+    "essential": ["salad", "chicken", "beans", "avocado", "ambiguous alternative scope"],
+    "options": [],
+    "family": "salads"
+  },
+  {
+    "id": "f52",
+    "query": "I need a quick dinner that tastes like it simmered all afternoon.",
+    "class": "uncertain",
+    "essential": ["dinner", "quick preparation", "slow-simmered flavor"],
+    "options": [],
+    "family": "dinner"
+  },
+  {
+    "id": "f53",
+    "query": "Quiero algo ligero pero llenador para cenar.",
+    "class": "uncertain",
+    "essential": ["dinner", "light", "filling", "Spanish-language request"],
+    "options": [],
+    "family": "dinner"
+  },
+  {
+    "id": "f54",
+    "query": "Je voudrais un plat réconfortant, mais pas trop lourd.",
+    "class": "uncertain",
+    "essential": ["comforting dish", "not too heavy", "French-language request"],
+    "options": [],
+    "family": "comfort food"
+  },
+  {
+    "id": "f55",
+    "query": "Want sumthing cruncy n kinda cheezy for a snack.",
+    "class": "uncertain",
+    "essential": ["snack", "crunchy", "cheesy", "typos"],
+    "options": [],
+    "family": "snacks"
+  },
+  {
+    "id": "f56",
+    "query": "I'd like a healthy dessert that still feels indulgent.",
+    "class": "uncertain",
+    "essential": ["dessert", "healthy by unspecified criteria", "indulgent"],
+    "options": [],
+    "family": "desserts"
+  },
+  {
+    "id": "f57",
+    "query": "Can you make the curry milder but keep its usual kick?",
+    "class": "uncertain",
+    "essential": ["curry", "milder", "retain usual heat", "unspecified baseline"],
+    "options": [],
+    "family": "curry"
+  },
+  {
+    "id": "f58",
+    "query": "I want rice with fish or tofu and vegetables, but I'm not sure which part should be optional.",
+    "class": "uncertain",
+    "essential": ["rice", "fish", "tofu", "vegetables", "unclear alternative scope"],
+    "options": [],
+    "family": "rice bowls"
+  },
+  {
+    "id": "f59",
+    "query": "I'd love breakfast food for dinner, something my picky kids will eat.",
+    "class": "uncertain",
+    "essential": ["breakfast food", "dinner", "unspecified children's preferences"],
+    "options": [],
+    "family": "breakfast"
+  },
+  {
+    "id": "f60",
+    "query": "Can you suggest something authentic from the place my family comes from?",
+    "class": "uncertain",
+    "essential": ["family origin unspecified", "authenticity preference"],
+    "options": [],
+    "family": "regional food"
+  },
+  {
+    "id": "f61",
+    "query": "I want a warm bowl of noodles, pero sin mucho picante.",
+    "class": "uncertain",
+    "essential": ["warm noodles", "limited spice", "mixed English and Spanish"],
+    "options": [],
+    "family": "noodles"
+  },
+  {
+    "id": "f62",
+    "query": "Could I have a sweet potato dish that's savory but still a bit sweet?",
+    "class": "uncertain",
+    "essential": ["sweet potato", "savory", "some sweetness", "unspecified degree"],
+    "options": [],
+    "family": "sweet potatoes"
+  },
+  {
+    "id": "f63",
+    "query": "I want a cheap, impressive dinner with almost no effort for six people.",
+    "class": "uncertain",
+    "essential": ["dinner for six", "low cost", "impressive", "minimal effort", "unspecified tradeoffs"],
+    "options": [],
+    "family": "group meals"
+  },
+  {
+    "id": "f64",
+    "query": "I feel like something familiar, but I want it to surprise me.",
+    "class": "uncertain",
+    "essential": ["familiar food", "surprising element", "unspecified preferences"],
+    "options": [],
+    "family": "open-ended cravings"
+  }
+]

@@ -1,0 +1,181 @@
+{
+  "evidence": "Implementer source review, not blinded or independent human judgment; does not replace historical Qwen labels. Missing essentials are unestablished, not automatically contradicted. COMPLETE allows explicitly disclosed culinary inference and subjective occasion.",
+  "rows": [
+    {
+      "id": "test-981-0-fields",
+      "judgments": [
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Add cucumbers and onion, and toss to coat."
+          ],
+          "reason": "Sliced cucumber and garlic powder do not establish smashed cucumber with minced garlic.",
+          "recipe_id": 221
+        },
+        {
+          "grade": "COMPLETE",
+          "quotes": [
+            "Smash the garlic and chop into minced garlic"
+          ],
+          "reason": "Smashing, minced garlic and vinegar dressing are explicit; light summer occasion is subjective.",
+          "recipe_id": 981
+        }
+      ],
+      "text": "I need a light summer lunch side dish of smashed cucumber dressed with minced garlic and vinegar."
+    },
+    {
+      "id": "test-559-2-fields",
+      "judgments": [
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Add shrimp and cook for 5 minutes"
+          ],
+          "reason": "Tomato/chili shrimp is related but garlic finishing is not established.",
+          "recipe_id": 558
+        },
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Add lemon juice, heavy cream, and remaining butter."
+          ],
+          "reason": "Garlic and lemon tang supported, red sauce is not established; cream is included.",
+          "recipe_id": 335
+        }
+      ],
+      "text": "I prefer tender shrimp tossed in tangy red sauce instead of creamy 奶油意面, finished with garlic."
+    },
+    {
+      "id": "test-956-0-fields",
+      "judgments": [
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Place in oven or grill with lid closed."
+          ],
+          "reason": "Soy-seasoned pork supported, but tenderloin is grilled or broiled, not steamed ground pork.",
+          "recipe_id": 656
+        },
+        {
+          "grade": "COMPLETE",
+          "quotes": [
+            "cover with the pot lid, and steam for 15 minutes."
+          ],
+          "reason": "Minced pork, light soy and steaming documented; tenderness is a reasonable cooking inference.",
+          "recipe_id": 956
+        }
+      ],
+      "text": "In the mood for a comforting family dinner dish of seasoned ground pork mixed with light soy sauce and steamed until tender."
+    },
+    {
+      "id": "test-543-0-fields",
+      "judgments": [
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Fresh red potato, unpeeled, cubed 1”"
+          ],
+          "reason": "Potatoes simmer in chicken-base broth but are cubed; sliced waxy identity is unestablished.",
+          "recipe_id": 799
+        },
+        {
+          "grade": "UNSUPPORTED",
+          "quotes": [
+            "Add dashi (=Japanese soup stock) and seasoning A for flavor."
+          ],
+          "reason": "No potato component is established in this source; chicken plus dashi does not establish sliced potatoes in chicken stock.",
+          "recipe_id": 842
+        }
+      ],
+      "text": "Yearning for a warm autumn lunch featuring sliced waxy potatoes simmered gently in rich chicken stock."
+    },
+    {
+      "id": "test-973-1-conditions",
+      "judgments": [
+        {
+          "grade": "COMPLETE",
+          "quotes": [
+            "Put the noodles into the vegetable/meat wok and mix"
+          ],
+          "reason": "Noodles steamed separately and mixed with spiced pork, celery and pepper, then re-steamed.",
+          "recipe_id": 973
+        },
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Slowly add pasta. Stir constantly until broth boils again."
+          ],
+          "reason": "Pasta is boiled directly in broth, contradicting the requested operation; pork is not established.",
+          "recipe_id": 717
+        }
+      ],
+      "text": "Looking for wheat noodles steamed over boiling water instead of boiled in broth, then braised with spiced pork belly, celery, and green pepper."
+    },
+    {
+      "id": "test-973-2-conditions",
+      "judgments": [
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Place the mixed noodles on the steamer tier again, steam again for 10 minutes, turn off the heat"
+          ],
+          "reason": "Noodles and pork documented; final separate steaming does not establish soup retained for serving.",
+          "recipe_id": 973
+        },
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Pour over pasta. Serve hot."
+          ],
+          "reason": "Pasta with vegetable sauce is related; pork and noodle-soup serving are not established.",
+          "recipe_id": 758
+        }
+      ],
+      "text": "Fancying a hot bowl of soup noodles rather than dry 焖面, mixed with seasoned pork belly slices."
+    },
+    {
+      "id": "test-956-0-conditions",
+      "judgments": [
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Place in oven or grill with lid closed."
+          ],
+          "reason": "Soy-seasoned pork is related, but grilled tenderloin contradicts steamed ground-pork preparation.",
+          "recipe_id": 656
+        },
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Add pork, and brown for 10–15 minutes."
+          ],
+          "reason": "Cubed pork is browned, not steamed ground pork. Rice steaming cannot be rebound to pork.",
+          "recipe_id": 761
+        }
+      ],
+      "text": "In the mood for a comforting family dinner dish of seasoned ground pork mixed with light soy sauce and steamed until tender."
+    },
+    {
+      "id": "test-975-1-conditions",
+      "judgments": [
+        {
+          "grade": "COMPLETE",
+          "quotes": [
+            "quickly and evenly splash it over the dried chili powder in the bowl"
+          ],
+          "reason": "Noodles drained, seasoning placed on noodles, slightly smoking oil splashed onto chili then mixed.",
+          "recipe_id": 975
+        },
+        {
+          "grade": "PARTIAL",
+          "quotes": [
+            "Heat olive oil in a large skillet over medium heat."
+          ],
+          "reason": "Drained pasta and sauce documented; chili powder and smoking oil splashed onto it are not established.",
+          "recipe_id": 758
+        }
+      ],
+      "text": "Would love drained wheat noodles layered with chili powder and splashed with smoking oil rather than stirred into cold sauce, tossed with vinegar."
+    }
+  ]
+}

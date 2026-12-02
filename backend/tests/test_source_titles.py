@@ -22,7 +22,7 @@ def test_exact_native_lookup_preserves_filters_pages_and_rollback(monkeypatch):
         data={"license": {}},
     )
     rows = [meal([requirement()], name="A meal"), preferred]
-    settings = SimpleNamespace(experimental_search_enabled=True)
+    settings = SimpleNamespace(experimental_search_enabled=True, culinary_hybrid_enabled=False)
     monkeypatch.setattr(search, "get_settings", lambda: settings)
 
     def request(query=title, mode="experimental", **changes):
@@ -45,8 +45,9 @@ def test_exact_native_lookup_preserves_filters_pages_and_rollback(monkeypatch):
     assert blocked.experimental_status == "not_applicable"
     assert [item.id for item in blocked.recommendations] == [1]
     assert request(cook_now=True).total_feasible == 0
-    for extended in (title + " 빼고", title[:-1], "不要" + title):
-        assert request(extended).craving_status == "vague"
+    assert request(title[:-1]).craving_status == "vague"
+    for excluded in (title + " 빼고", "不要" + title):
+        assert request(excluded).craving_status == "restriction_guidance"
     assert request(title + " without salt").craving_status == "restriction_guidance"
     preferred.import_record.content_hash = "0" * 64
     assert request().craving_status == "vague"
@@ -59,7 +60,9 @@ def test_exact_native_lookup_preserves_filters_pages_and_rollback(monkeypatch):
 def test_unavailable_manifest_returns_ordinary_page(tmp_path, monkeypatch, caplog, manifest):
     monkeypatch.setattr(source_titles, "BACKEND_DIR", tmp_path)
     monkeypatch.setattr(
-        search, "get_settings", lambda: SimpleNamespace(experimental_search_enabled=True)
+        search,
+        "get_settings",
+        lambda: SimpleNamespace(experimental_search_enabled=True, culinary_hybrid_enabled=False),
     )
     if manifest is not None:
         path = tmp_path / "app/data/source_titles.json"

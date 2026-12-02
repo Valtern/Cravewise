@@ -1,0 +1,470 @@
+{
+  "p01-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      101,
+      672,
+      406,
+      711,
+      979
+    ]
+  },
+  "p01-2": {
+    "action": "guidance",
+    "claims_complete": [],
+    "response": "Use explicit restriction controls",
+    "serving_guard": "restriction_guidance",
+    "shown": [
+      620,
+      532,
+      355,
+      338,
+      412
+    ]
+  },
+  "p01-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      419,
+      506,
+      102,
+      416,
+      145
+    ]
+  },
+  "p02-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      654,
+      590,
+      973,
+      803,
+      653
+    ]
+  },
+  "p02-2": {
+    "action": "guidance",
+    "claims_complete": [],
+    "response": "Use explicit restriction controls",
+    "serving_guard": "restriction_guidance",
+    "shown": [
+      532,
+      259,
+      263,
+      142,
+      292
+    ]
+  },
+  "p02-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      161,
+      184,
+      199,
+      346,
+      263
+    ]
+  },
+  "p03-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      367,
+      441,
+      397,
+      203,
+      170
+    ]
+  },
+  "p03-2": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      636,
+      426,
+      743,
+      551,
+      643
+    ]
+  },
+  "p03-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      399,
+      367,
+      604,
+      441,
+      482
+    ]
+  },
+  "p04-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      422,
+      687,
+      379,
+      610,
+      792
+    ]
+  },
+  "p04-2": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      305,
+      289,
+      896,
+      437,
+      414
+    ]
+  },
+  "p04-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      754,
+      522,
+      482,
+      846,
+      472
+    ]
+  },
+  "p05-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      730,
+      799,
+      853,
+      637,
+      534
+    ]
+  },
+  "p05-2": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      637,
+      735,
+      665,
+      199,
+      164
+    ]
+  },
+  "p05-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      643,
+      802,
+      426,
+      756,
+      717
+    ]
+  },
+  "p06-1": {
+    "action": "guidance",
+    "claims_complete": [],
+    "response": "Use explicit restriction controls",
+    "serving_guard": "restriction_guidance",
+    "shown": [
+      620,
+      532,
+      355,
+      338,
+      412
+    ]
+  },
+  "p06-2": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      928,
+      341,
+      512,
+      160,
+      658
+    ]
+  },
+  "p06-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      657,
+      597,
+      599,
+      717,
+      600
+    ]
+  },
+  "p07-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      595,
+      428,
+      589,
+      628,
+      951
+    ]
+  },
+  "p07-2": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      428,
+      304,
+      566,
+      643,
+      596
+    ]
+  },
+  "p07-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      444,
+      523,
+      351,
+      635,
+      781
+    ]
+  },
+  "p08-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      985,
+      702,
+      188,
+      729,
+      674
+    ]
+  },
+  "p08-2": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      560,
+      202,
+      493,
+      266,
+      260
+    ]
+  },
+  "p08-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      522,
+      482,
+      846,
+      944,
+      518
+    ]
+  },
+  "p09-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      813,
+      926,
+      905,
+      512,
+      181
+    ]
+  },
+  "p09-2": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      813,
+      512,
+      181,
+      926,
+      152
+    ]
+  },
+  "p09-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      552,
+      916,
+      970,
+      926,
+      928
+    ]
+  },
+  "p10-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      558,
+      646,
+      335,
+      939,
+      894
+    ]
+  },
+  "p10-2": {
+    "action": "guidance",
+    "claims_complete": [],
+    "response": "Use explicit restriction controls",
+    "serving_guard": "restriction_guidance",
+    "shown": [
+      620,
+      532,
+      355,
+      338,
+      412
+    ]
+  },
+  "p10-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      825,
+      510,
+      398,
+      817,
+      829
+    ]
+  },
+  "p11-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      888,
+      911,
+      367,
+      928,
+      887
+    ]
+  },
+  "p11-2": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      945,
+      367,
+      924,
+      190,
+      969
+    ]
+  },
+  "p11-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      931,
+      969,
+      888,
+      190,
+      926
+    ]
+  },
+  "p12-1": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      945,
+      216,
+      217,
+      333,
+      697
+    ]
+  },
+  "p12-2": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      945,
+      217,
+      333,
+      216,
+      190
+    ]
+  },
+  "p12-3": {
+    "action": "recommend",
+    "claims_complete": [],
+    "response": "Related feasible recipes",
+    "serving_guard": null,
+    "shown": [
+      217,
+      696,
+      482,
+      472,
+      518
+    ]
+  }
+}

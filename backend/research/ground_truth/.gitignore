@@ -1,0 +1,10 @@
+# Human exports belong in protected local storage, never this public package.
+cravewise-*review-*.json
+reviewer-*.html
+adjudication.html
+rehearsal.html
+A.json
+B.json
+decisions.json
+gold.json
+*-metrics.json

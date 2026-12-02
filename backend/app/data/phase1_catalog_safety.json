@@ -1,0 +1,233 @@
+{
+  "policy": "phase1-catalog-safety-v1",
+  "recipes": [
+    {
+      "source": "manual",
+      "external_id": "everyday-01",
+      "content_hash": "02caada737f9c600ac9d6cc61b7f45cb6ea3ed19fb95e17ff59a15d1b7d9c3e8",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ]
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-02",
+      "content_hash": "5596cd34ceb954360e6b86b2890ada87aa418c7a39634d68f8c853dd1a0cfa9e",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ]
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-03",
+      "content_hash": "966b76eb56c5118a222aa591e1cb7cbe788f0b9ee706c9204437498aee180338",
+      "required_water": {
+        "quantity": null,
+        "source_measure": "Water as needed for boiling the eggs and cooking the noodles"
+      }
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-04",
+      "content_hash": "e68f2d45b02e4cd672ae98e2c70f41af07789db38f68d41ff6e48da9e86766d7",
+      "required_water": {
+        "quantity": null,
+        "source_measure": "Water as needed for cooking the noodles"
+      }
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-05",
+      "content_hash": "54bb4f17be03e6a41f6120c89798a58b3c4b7861dca5b8488839332db93cf85f",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ],
+      "display_measures": {
+        "water": "400 ml for the broth, plus water to cook the noodles"
+      }
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-06",
+      "content_hash": "24d82b5d0ac02d5ca1e72478819fda4ce19aa1c6ae4e9ad260733d97fc9b99fd",
+      "required_water": {
+        "quantity": null,
+        "source_measure": "Water as needed for cooking the pasta and finishing the sauce"
+      }
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-07",
+      "content_hash": "32377d11b71fd17083d5125712de8f306347750ab49ad5f98b9d7b9e77aef0d4",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ]
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-09",
+      "content_hash": "a04ead874553ddfd7cf741e35c9f0c1a5b378e20adc5fada61f5258f3a31d1f9",
+      "required_water": {
+        "quantity": null,
+        "source_measure": "Water as needed for cooking and rinsing the noodles"
+      }
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-10",
+      "content_hash": "4a90531ee56d097653c70bf151ddab04a26206f2cd1673ce61a8882a1f8b7f4a",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ],
+      "required_water": {
+        "quantity": null,
+        "source_measure": "Water as needed for soaking or cooking the noodles"
+      }
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-11",
+      "content_hash": "c6066ef227a9ab36850c922a2751d422966a3b2fd5346245d4cd1f561296f33b",
+      "method_replacement": [
+        "Separately cook the spinach until wilted and the shredded carrot until tender. Fry the eggs until whites and yolks are firm.",
+        "In a dry nonstick pan, separately cook the spinach until wilted and the shredded carrot until tender. Fry the eggs in the dry pan until whites and yolks are firm."
+      ]
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-14",
+      "content_hash": "853d4d1acc495caedf479842b3274e467e3105fbfc27b5bb4114cf81ee49518d",
+      "required_water": {
+        "quantity": null,
+        "source_measure": "Water as needed for simmering the lentils"
+      }
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-16",
+      "content_hash": "f9651fe6c223a6590009233282dc8c9283900da7e551375091e455609eab17e0",
+      "required_water": {
+        "quantity": null,
+        "source_measure": "Water as needed for cooking the pasta and finishing the sauce"
+      }
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-18",
+      "content_hash": "137e6ec987d9fa75e40905766e1201cb2bb91b41cd1c7b94414b9c5c371d1942",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ]
+    },
+    {
+      "source": "manual",
+      "external_id": "everyday-20",
+      "content_hash": "5d46fa4dd38fc549351ecfcf6a183ef1f0c56980f15cd204890009d372c9538a",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-d1ede91e3649f27a",
+      "content_hash": "2b1c93262f4c99d407d21c80100bdcd928d74143191f46210d3fb77a3263d7ee",
+      "required_water": {
+        "quantity": "1000",
+        "source_measure": "饮用水 1000 ml （用于蒸锅）"
+      },
+      "display_measures": {
+        "water": "1,000 ml water for the steamer"
+      }
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-d051be3bc11e466c",
+      "content_hash": "38fdf488ed59b7cc09479da98ad91d9a0ef0ba8051a0f069fb7a20eb46bbb70b",
+      "required_water": {
+        "quantity": null,
+        "source_measure": "Boiling water as needed to loosen the tomato skins"
+      }
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-20f6144a04ec886a",
+      "content_hash": "59347be1f5890becd613685578aa6f0b601e96f667eff0264387666b7d725f86",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ],
+      "display_measures": {
+        "water": "100 ml for the stir-fry, plus water for blanching the spinach"
+      }
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "17844",
+      "content_hash": "802d64622bb3ba861921883503e6e7b72704b0f3ea71dd184c9de67a643b21ac",
+      "display_measures": {
+        "rolled oats": "½ cup (45 g) rolled oats"
+      },
+      "attribution_note": "The source offers rolled oats or another grain. This preparation uses the rolled oats and milk listed in the source."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "96684",
+      "content_hash": "1084615d09b08f22118399e4ec741057c9c428f90af625616f53597961b8543b",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ],
+      "display_measures": {
+        "cooking oil": "½ cup (120 ml) vegetable oil"
+      },
+      "method_replacement": [
+        "Heat the oil in a 23 × 33 cm pan.",
+        "Heat the vegetable oil in a 23 × 33 cm pan."
+      ],
+      "attribution_note": "The source lists ½ cup (120 ml) melted schmaltz or vegetable oil. This preparation uses vegetable oil."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-40b2e9e9786833ec",
+      "content_hash": "0d4359b3c6ce9a5cec23d20aece7a9618b0e657387e88007a47252a258d592a8",
+      "required_water": {
+        "quantity": null,
+        "source_measure": "Water as needed for boiling the egg"
+      }
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-2130948c0fd24404",
+      "content_hash": "76dfc893e17f5798ded041e232a1b6439a73ddfb388924673169efd741200def",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-6573f2eb3d7f337c",
+      "content_hash": "acc947ca0604f7f96109dfa6edca20164ebe1a64bd552c189c13707b9f813269",
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-ecae5220671c39af",
+      "content_hash": "6a17a7f5fc78bde61ace5926cb2785f211e3253367dce610fddde0a6525476ff",
+      "display_measures": {
+        "sesame oil": "1 ml sesame oil"
+      },
+      "attribution_note": "This version uses the source’s optional sesame oil. It omits the optional dried shrimp, scallion and soy sauce."
+    }
+  ]
+}

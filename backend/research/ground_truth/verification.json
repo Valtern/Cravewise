@@ -1,0 +1,65 @@
+{
+  "date_local": "2026-10-28",
+  "baseline_experimental": "a3b9ce8465f5611dec6065282895facd85f05ff2",
+  "baseline_main": "3c6ae86304bdb31a883943bff53a334df77f53e3",
+  "original_protocol_freeze": "a734bc3",
+  "independent_authorship_freeze": "d710dd7",
+  "local_backend": {
+    "passed": 1316,
+    "skipped": 26,
+    "seconds": 123.35
+  },
+  "new_tests": 15,
+  "ruff": {
+    "check": "passed repository-wide",
+    "formatted_files": 276
+  },
+  "new_reproduction": {
+    "artifacts": 28,
+    "cpu_models_recomputed": true,
+    "network_used": false,
+    "gpu_used": false
+  },
+  "historical_reproduction": {
+    "artifacts": 18,
+    "cpu_models_recomputed": true,
+    "unchanged": true
+  },
+  "browser": {
+    "interpretation_before_evidence": "passed",
+    "locked_intent": "passed",
+    "incomplete_card_rejection": "passed",
+    "false_unsupported_rejection": "passed",
+    "synthetic_progress_export": "passed; kind=synthetic_fixture, human_attested=false",
+    "final_page_errors_or_warnings": 0,
+    "javascript_syntax": "passed",
+    "note": "Synthetic browser rehearsal is not a human assessment. Export completion was unusually slow; no human data was created.",
+    "direct_file_opening": "Not automated: browser URL policy permits only http/https. Local HTTP was verified; no bypass attempted."
+  },
+  "review": "Primary review of code, measurement bounds, independence attestations, source/unknown policies, UI content handling and scope isolation; AGY did not receive private code.",
+  "human_judgments": 0,
+  "human_metrics": null,
+  "boundaries": {
+    "production_code_or_vectors_changed": false,
+    "phase1_rules_changed": false,
+    "historical_research_artifacts_changed": false,
+    "live_database_accessed": false,
+    "protected_study_export_accessed": false,
+    "study_or_consent_changed": false,
+    "private_code_or_customer_data_sent_to_agy": false,
+    "training_or_gpu_used": false,
+    "deployment_or_release_initiated": false
+  },
+  "ci": {
+    "verified_implementation_head": "bd7d022b2e4c91c143998e4ba965760b610b4ec3",
+    "push": 40652474909,
+    "pull_request": 40652480754,
+    "android_safety": 40652532641,
+    "all_success": true,
+    "signed_publication": "skipped",
+    "backend_passed": 1338,
+    "backend_skipped": 4
+  },
+  "word": "83 pages installed; all 82 earlier pages text- and pixel-identical; 887 prior paragraphs and 16 other ZIP members unchanged. See word-history-verification.json.",
+  "final_head_ci_note": "The final documentation-only commit CI is verified on PR #42; implementation CI above is observed, not an assertion about a future commit."
+}

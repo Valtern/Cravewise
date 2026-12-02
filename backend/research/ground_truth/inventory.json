@@ -1,0 +1,72 @@
+{
+  "adjudicated_queries": 0,
+  "anchor_publishers": {
+    "basedcooking": 1,
+    "hansik": 1,
+    "howtocook": 1,
+    "maff": 1,
+    "nhlbi": 1,
+    "usda": 1,
+    "wikibooks": 1
+  },
+  "authorship": {
+    "agy_independent_no_catalog_access_primary_checked": 10,
+    "implementer_independently_worded_no_per_case_source_anchor": 13,
+    "implementer_source_conditioned": 13
+  },
+  "bundle_id": "7d29809a744ac0a47b733b46df143e349c03b947a7143cb5103f512ef4bc06ae",
+  "burden_note": "Planning assumption, not measured. Intent, source verification and adjudication add time; allow breaks and partial exports.",
+  "cases": 36,
+  "consumed_distillation_anchor_overlap": [],
+  "consumed_distillation_exact_text_matches": [],
+  "consumed_known_item_anchor_overlap": [
+    "p05-1",
+    "p05-2"
+  ],
+  "consumed_known_item_or_semantic_development_exact_matches": [],
+  "eligible_pairs": 24471,
+  "exhaustive_packages": {
+    "p02-2": 102,
+    "p12-2": 57
+  },
+  "future_confirmation": "Not authored or claimed sealed. Validation is inspectable and shares publishers/conditions.",
+  "groups": {
+    "development": 17,
+    "validation": 4
+  },
+  "human_judgments": 0,
+  "human_metrics": null,
+  "hypothesis_strata": {
+    "ambiguity_probe": 12,
+    "apparently_answerable": 12,
+    "apparently_unsupported": 12
+  },
+  "pooled_pairs": 1047,
+  "review_burden_at_90_seconds_per_pair_hours_per_assessor": 26.18,
+  "scope_replay": {
+    "catalog_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+    "interpretation": "Counterfactual scope changes, not evidence a user scope was wrong; every original benchmark request used all.",
+    "known_item_origin_survival_queries": {
+      "all": 192,
+      "breakfast": 10,
+      "component": 12,
+      "meals": 98
+    },
+    "scope_counts": {
+      "all": 884,
+      "breakfast": 57,
+      "component": 102,
+      "meals": 442
+    }
+  },
+  "serving_guard_cases": {
+    "p01-2": "restriction_guidance",
+    "p02-2": "restriction_guidance",
+    "p06-1": "restriction_guidance",
+    "p10-2": "restriction_guidance"
+  },
+  "splits": {
+    "development": 24,
+    "validation": 12
+  }
+}

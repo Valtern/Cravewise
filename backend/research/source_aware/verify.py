@@ -15,7 +15,9 @@ ROOT = Path(__file__).parent
 def verify():
     manifest = read(ROOT / "manifest.json")
     for name, expected in manifest["files"].items():
-        path = ROOT / name
+        # The sealed experiment also pinned its own verifier. Preserve its exact
+        # bytes while this entry point checks both historical and serving indexes.
+        path = ROOT / ("verify-v2.py.txt" if name == "verify.py" else name)
         assert path.resolve().parent == ROOT.resolve()
         raw = (
             path.read_text(encoding="utf-8").encode()
@@ -24,9 +26,10 @@ def verify():
         )
         assert hashlib.sha256(raw).hexdigest() == expected["sha256"], name
     assert hashlib.sha256(INDEX_PATH.read_bytes()).hexdigest() == INDEX_SHA256
+    historical_index_sha = hashlib.sha256((ROOT / "index-v2.json.gz").read_bytes()).hexdigest()
     result = read(ROOT / "ranking-head8-v2.json.gz")
     previous = read(ROOT.parent / "cpu_distillation/evaluation.json.gz")["results"]
-    assert result["policy"] == POLICY and result["index_sha256"] == INDEX_SHA256
+    assert result["policy"] == POLICY and result["index_sha256"] == historical_index_sha
     assert result["queries"] == len(result["rows"]) == 48
     assert (
         result["input_sha256"]
@@ -67,7 +70,7 @@ def verify():
     live = read(ROOT / "live-source-preflight-v2.json")
     assert live["active_records"] == 888 and not live["mismatches"] and live["writes"] == 0
     rebuilt = read(ROOT / "index-rebuild-v2.json")
-    assert rebuilt["sha256"] == INDEX_SHA256 and rebuilt["independent_rebuild_identical"]
+    assert rebuilt["sha256"] == historical_index_sha and rebuilt["independent_rebuild_identical"]
     print(
         json.dumps(
             {

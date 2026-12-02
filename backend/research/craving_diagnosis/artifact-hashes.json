@@ -1,0 +1,20 @@
+{
+  "agy/independent-brief.txt": "af5ce83ec3bff86d1c935636ffec297575cbb830cd00cfa765854082dc9a7614",
+  "agy/independent-provenance.json": "acba2998274c66f35a03100dc0099dda7f28beaba21a2d4158d2b3f958d822b8",
+  "agy/independent-response.txt.gz": "78cd8334bb7f6980f6c8f8b1ec268905b74089cf34ad8c107e4f586dc2655199",
+  "agy/source-audit-brief.txt": "831a68197b43dcb4bd1fac8841e75e871ed34e4fb41c6eb190ae5be1647369de",
+  "agy/source-audit-provenance.json": "89d011657d02acd63b3eb5b73e2ae6f655edc811ac13bd6dc1ae276628a1e5e7",
+  "agy/source-audit-response.txt": "9d275cba7c998951de7a93208817910daf85d20dfeb25e46710efe8d8fdac8fa",
+  "diagnose.py": "862e1a506a1dd77086109d3f83967089298b25a7b262dcea13ef948cee290008",
+  "opportunity.json.gz": "72aca36a220ca5f8ecf335de8f6783a78066580a559b563e52b64f48b4b37634",
+  "probe-results.json": "f277571d83d51dd5b9bdeb8fca9e8229d5e688100dc2880d2dc4f581d07bc2da",
+  "probe.py": "9dd6da42eee2778b755f685a3b8b2332a3842a0615360628babcec6799d3c15b",
+  "probes.json": "8bfafdacce82fe60d707629e3b26bb6666c9aeddf3b9011bd732cfa12a5ea01c",
+  "reproduce.py": "f636c92b9065efd1ce8cdc2b32aa463321c756520abe5b9ef7838c1adf451a3a",
+  "scope-diagnostic.json": "1d1f6f961bdbb1479b4a6c8423968158e05893fc347cd12ebe81c5b1ce0bbc54",
+  "scope.py": "906fb13f85f572a610fba7bbdf3521ca59953365d8cab1fa59e5958ca1ff134b",
+  "source-audit.json": "a1075a0b7c70893931242b73325e21d7892d3eca8cfef74a9254d56cf21bfe89",
+  "source-cases.json": "0879620a4edf80580be2a79be22b2dc557280d6f254c5f2d843b44a725d04613",
+  "source-review.json": "0c0a2d9200c724f0ec0c9d200f4ec1532e8bb273c30543fa02a4be7c0b94bab4",
+  "source_audit.py": "0dc88fc11747de873da65361a0d3f203f6811996a1cb18d5b7095a71f033abcb"
+}
