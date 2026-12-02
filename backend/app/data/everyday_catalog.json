@@ -1,0 +1,2817 @@
+{
+  "policy": "everyday-project-recipes-v1",
+  "recipes": [
+    {
+      "data": {
+        "content_hash": "02caada737f9c600ac9d6cc61b7f45cb6ea3ed19fb95e17ff59a15d1b7d9c3e8",
+        "external_id": "everyday-01",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "rice",
+            "is_optional": false,
+            "original": "160 g rice",
+            "quantity": "160",
+            "source_measure": "160 g rice",
+            "unit": "g"
+          },
+          {
+            "canonical": "water",
+            "is_optional": false,
+            "original": "350 ml water",
+            "quantity": "350",
+            "source_measure": "350 ml water",
+            "unit": "ml"
+          },
+          {
+            "canonical": "egg",
+            "is_optional": false,
+            "original": "2 piece egg",
+            "quantity": "2",
+            "source_measure": "2 piece egg",
+            "unit": "piece"
+          },
+          {
+            "canonical": "carrot",
+            "is_optional": false,
+            "original": "100 g carrot",
+            "quantity": "100",
+            "source_measure": "100 g carrot",
+            "unit": "g"
+          },
+          {
+            "canonical": "green onion",
+            "is_optional": false,
+            "original": "25 g green onion",
+            "quantity": "25",
+            "source_measure": "25 g green onion",
+            "unit": "g"
+          },
+          {
+            "canonical": "cooking oil",
+            "is_optional": false,
+            "original": "15 ml cooking oil",
+            "quantity": "15",
+            "source_measure": "15 ml cooking oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "soy sauce",
+            "is_optional": false,
+            "original": "20 ml soy sauce",
+            "quantity": "20",
+            "source_measure": "20 ml soy sauce",
+            "unit": "ml"
+          }
+        ],
+        "instructions": "Cook the rice in the water, spread it out and refrigerate until cold. Dice the carrot and slice the green onion. Heat the oil in a pan, cook the carrot until tender, then scramble the eggs. Add the cold rice and soy sauce; stir-fry until piping hot throughout. Finish with green onion and serve immediately.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Egg fried rice",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "rice",
+              "is_optional": false,
+              "original": "160 g rice",
+              "quantity": "160",
+              "source_measure": "160 g rice",
+              "unit": "g"
+            },
+            {
+              "canonical": "water",
+              "is_optional": false,
+              "original": "350 ml water",
+              "quantity": "350",
+              "source_measure": "350 ml water",
+              "unit": "ml"
+            },
+            {
+              "canonical": "egg",
+              "is_optional": false,
+              "original": "2 piece egg",
+              "quantity": "2",
+              "source_measure": "2 piece egg",
+              "unit": "piece"
+            },
+            {
+              "canonical": "carrot",
+              "is_optional": false,
+              "original": "100 g carrot",
+              "quantity": "100",
+              "source_measure": "100 g carrot",
+              "unit": "g"
+            },
+            {
+              "canonical": "green onion",
+              "is_optional": false,
+              "original": "25 g green onion",
+              "quantity": "25",
+              "source_measure": "25 g green onion",
+              "unit": "g"
+            },
+            {
+              "canonical": "cooking oil",
+              "is_optional": false,
+              "original": "15 ml cooking oil",
+              "quantity": "15",
+              "source_measure": "15 ml cooking oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "soy sauce",
+              "is_optional": false,
+              "original": "20 ml soy sauce",
+              "quantity": "20",
+              "source_measure": "20 ml soy sauce",
+              "unit": "ml"
+            }
+          ],
+          "instructions": "Cook the rice in the water, spread it out and refrigerate until cold. Dice the carrot and slice the green onion. Heat the oil in a pan, cook the carrot until tender, then scramble the eggs. Add the cold rice and soy sauce; stir-fry until piping hot throughout. Finish with green onion and serve immediately."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "02caada737f9c600ac9d6cc61b7f45cb6ea3ed19fb95e17ff59a15d1b7d9c3e8",
+        "external_id": "everyday-01",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-egg",
+          "contains-gluten",
+          "contains-soy"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "5596cd34ceb954360e6b86b2890ada87aa418c7a39634d68f8c853dd1a0cfa9e",
+        "external_id": "everyday-02",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "rice",
+            "is_optional": false,
+            "original": "160 g rice",
+            "quantity": "160",
+            "source_measure": "160 g rice",
+            "unit": "g"
+          },
+          {
+            "canonical": "water",
+            "is_optional": false,
+            "original": "350 ml water",
+            "quantity": "350",
+            "source_measure": "350 ml water",
+            "unit": "ml"
+          },
+          {
+            "canonical": "shrimp",
+            "is_optional": false,
+            "original": "180 g shrimp",
+            "quantity": "180",
+            "source_measure": "180 g shrimp",
+            "unit": "g"
+          },
+          {
+            "canonical": "egg",
+            "is_optional": false,
+            "original": "2 piece egg",
+            "quantity": "2",
+            "source_measure": "2 piece egg",
+            "unit": "piece"
+          },
+          {
+            "canonical": "green onion",
+            "is_optional": false,
+            "original": "25 g green onion",
+            "quantity": "25",
+            "source_measure": "25 g green onion",
+            "unit": "g"
+          },
+          {
+            "canonical": "cooking oil",
+            "is_optional": false,
+            "original": "15 ml cooking oil",
+            "quantity": "15",
+            "source_measure": "15 ml cooking oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "soy sauce",
+            "is_optional": false,
+            "original": "20 ml soy sauce",
+            "quantity": "20",
+            "source_measure": "20 ml soy sauce",
+            "unit": "ml"
+          }
+        ],
+        "instructions": "Cook the rice in the water, spread out and refrigerate until cold. Heat oil in a pan, cook the shrimp until opaque and fully cooked, then scramble the eggs. Add the cold rice and soy sauce; stir-fry until piping hot throughout. Add sliced green onion and serve.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Shrimp fried rice",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "rice",
+              "is_optional": false,
+              "original": "160 g rice",
+              "quantity": "160",
+              "source_measure": "160 g rice",
+              "unit": "g"
+            },
+            {
+              "canonical": "water",
+              "is_optional": false,
+              "original": "350 ml water",
+              "quantity": "350",
+              "source_measure": "350 ml water",
+              "unit": "ml"
+            },
+            {
+              "canonical": "shrimp",
+              "is_optional": false,
+              "original": "180 g shrimp",
+              "quantity": "180",
+              "source_measure": "180 g shrimp",
+              "unit": "g"
+            },
+            {
+              "canonical": "egg",
+              "is_optional": false,
+              "original": "2 piece egg",
+              "quantity": "2",
+              "source_measure": "2 piece egg",
+              "unit": "piece"
+            },
+            {
+              "canonical": "green onion",
+              "is_optional": false,
+              "original": "25 g green onion",
+              "quantity": "25",
+              "source_measure": "25 g green onion",
+              "unit": "g"
+            },
+            {
+              "canonical": "cooking oil",
+              "is_optional": false,
+              "original": "15 ml cooking oil",
+              "quantity": "15",
+              "source_measure": "15 ml cooking oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "soy sauce",
+              "is_optional": false,
+              "original": "20 ml soy sauce",
+              "quantity": "20",
+              "source_measure": "20 ml soy sauce",
+              "unit": "ml"
+            }
+          ],
+          "instructions": "Cook the rice in the water, spread out and refrigerate until cold. Heat oil in a pan, cook the shrimp until opaque and fully cooked, then scramble the eggs. Add the cold rice and soy sauce; stir-fry until piping hot throughout. Add sliced green onion and serve."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "5596cd34ceb954360e6b86b2890ada87aa418c7a39634d68f8c853dd1a0cfa9e",
+        "external_id": "everyday-02",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-egg",
+          "contains-gluten",
+          "contains-seafood",
+          "contains-soy"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "966b76eb56c5118a222aa591e1cb7cbe788f0b9ee706c9204437498aee180338",
+        "external_id": "everyday-03",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "wheat noodles",
+            "is_optional": false,
+            "original": "160 g wheat noodles",
+            "quantity": "160",
+            "source_measure": "160 g wheat noodles",
+            "unit": "g"
+          },
+          {
+            "canonical": "chicken breast",
+            "is_optional": false,
+            "original": "200 g chicken breast",
+            "quantity": "200",
+            "source_measure": "200 g chicken breast",
+            "unit": "g"
+          },
+          {
+            "canonical": "chicken stock",
+            "is_optional": false,
+            "original": "700 ml chicken stock",
+            "quantity": "700",
+            "source_measure": "700 ml chicken stock",
+            "unit": "ml"
+          },
+          {
+            "canonical": "mushroom",
+            "is_optional": false,
+            "original": "100 g mushroom",
+            "quantity": "100",
+            "source_measure": "100 g mushroom",
+            "unit": "g"
+          },
+          {
+            "canonical": "spinach",
+            "is_optional": false,
+            "original": "80 g spinach",
+            "quantity": "80",
+            "source_measure": "80 g spinach",
+            "unit": "g"
+          },
+          {
+            "canonical": "soy sauce",
+            "is_optional": false,
+            "original": "20 ml soy sauce",
+            "quantity": "20",
+            "source_measure": "20 ml soy sauce",
+            "unit": "ml"
+          },
+          {
+            "canonical": "egg",
+            "is_optional": false,
+            "original": "2 piece egg",
+            "quantity": "2",
+            "source_measure": "2 piece egg",
+            "unit": "piece"
+          }
+        ],
+        "instructions": "Simmer the chicken in the stock until fully cooked, then slice. Cook the eggs until both whites and yolks are firm, peel and halve. Simmer sliced mushrooms in the stock until tender; add soy sauce and spinach. Cook the noodles separately according to the package, drain and divide between bowls. Pour over the hot broth and arrange the chicken and eggs on top.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Chicken ramen noodle soup",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "wheat noodles",
+              "is_optional": false,
+              "original": "160 g wheat noodles",
+              "quantity": "160",
+              "source_measure": "160 g wheat noodles",
+              "unit": "g"
+            },
+            {
+              "canonical": "chicken breast",
+              "is_optional": false,
+              "original": "200 g chicken breast",
+              "quantity": "200",
+              "source_measure": "200 g chicken breast",
+              "unit": "g"
+            },
+            {
+              "canonical": "chicken stock",
+              "is_optional": false,
+              "original": "700 ml chicken stock",
+              "quantity": "700",
+              "source_measure": "700 ml chicken stock",
+              "unit": "ml"
+            },
+            {
+              "canonical": "mushroom",
+              "is_optional": false,
+              "original": "100 g mushroom",
+              "quantity": "100",
+              "source_measure": "100 g mushroom",
+              "unit": "g"
+            },
+            {
+              "canonical": "spinach",
+              "is_optional": false,
+              "original": "80 g spinach",
+              "quantity": "80",
+              "source_measure": "80 g spinach",
+              "unit": "g"
+            },
+            {
+              "canonical": "soy sauce",
+              "is_optional": false,
+              "original": "20 ml soy sauce",
+              "quantity": "20",
+              "source_measure": "20 ml soy sauce",
+              "unit": "ml"
+            },
+            {
+              "canonical": "egg",
+              "is_optional": false,
+              "original": "2 piece egg",
+              "quantity": "2",
+              "source_measure": "2 piece egg",
+              "unit": "piece"
+            }
+          ],
+          "instructions": "Simmer the chicken in the stock until fully cooked, then slice. Cook the eggs until both whites and yolks are firm, peel and halve. Simmer sliced mushrooms in the stock until tender; add soy sauce and spinach. Cook the noodles separately according to the package, drain and divide between bowls. Pour over the hot broth and arrange the chicken and eggs on top."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "966b76eb56c5118a222aa591e1cb7cbe788f0b9ee706c9204437498aee180338",
+        "external_id": "everyday-03",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-chicken",
+          "contains-egg",
+          "contains-gluten",
+          "contains-soy"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "e68f2d45b02e4cd672ae98e2c70f41af07789db38f68d41ff6e48da9e86766d7",
+        "external_id": "everyday-04",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "wheat noodles",
+            "is_optional": false,
+            "original": "160 g wheat noodles",
+            "quantity": "160",
+            "source_measure": "160 g wheat noodles",
+            "unit": "g"
+          },
+          {
+            "canonical": "beef strips",
+            "is_optional": false,
+            "original": "200 g beef strips",
+            "quantity": "200",
+            "source_measure": "200 g beef strips",
+            "unit": "g"
+          },
+          {
+            "canonical": "beef stock",
+            "is_optional": false,
+            "original": "700 ml beef stock",
+            "quantity": "700",
+            "source_measure": "700 ml beef stock",
+            "unit": "ml"
+          },
+          {
+            "canonical": "ginger",
+            "is_optional": false,
+            "original": "15 g ginger",
+            "quantity": "15",
+            "source_measure": "15 g ginger",
+            "unit": "g"
+          },
+          {
+            "canonical": "soy sauce",
+            "is_optional": false,
+            "original": "25 ml soy sauce",
+            "quantity": "25",
+            "source_measure": "25 ml soy sauce",
+            "unit": "ml"
+          },
+          {
+            "canonical": "green onion",
+            "is_optional": false,
+            "original": "25 g green onion",
+            "quantity": "25",
+            "source_measure": "25 g green onion",
+            "unit": "g"
+          },
+          {
+            "canonical": "spinach",
+            "is_optional": false,
+            "original": "100 g spinach",
+            "quantity": "100",
+            "source_measure": "100 g spinach",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Simmer the beef stock with sliced ginger and soy sauce for 10 minutes. Add the beef and simmer until fully cooked. Cook the noodles separately according to the package; drain into bowls. Add spinach to the broth until wilted, then ladle broth and beef over the noodles. Top with sliced green onion.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Chinese-style beef noodle soup",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "wheat noodles",
+              "is_optional": false,
+              "original": "160 g wheat noodles",
+              "quantity": "160",
+              "source_measure": "160 g wheat noodles",
+              "unit": "g"
+            },
+            {
+              "canonical": "beef strips",
+              "is_optional": false,
+              "original": "200 g beef strips",
+              "quantity": "200",
+              "source_measure": "200 g beef strips",
+              "unit": "g"
+            },
+            {
+              "canonical": "beef stock",
+              "is_optional": false,
+              "original": "700 ml beef stock",
+              "quantity": "700",
+              "source_measure": "700 ml beef stock",
+              "unit": "ml"
+            },
+            {
+              "canonical": "ginger",
+              "is_optional": false,
+              "original": "15 g ginger",
+              "quantity": "15",
+              "source_measure": "15 g ginger",
+              "unit": "g"
+            },
+            {
+              "canonical": "soy sauce",
+              "is_optional": false,
+              "original": "25 ml soy sauce",
+              "quantity": "25",
+              "source_measure": "25 ml soy sauce",
+              "unit": "ml"
+            },
+            {
+              "canonical": "green onion",
+              "is_optional": false,
+              "original": "25 g green onion",
+              "quantity": "25",
+              "source_measure": "25 g green onion",
+              "unit": "g"
+            },
+            {
+              "canonical": "spinach",
+              "is_optional": false,
+              "original": "100 g spinach",
+              "quantity": "100",
+              "source_measure": "100 g spinach",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Simmer the beef stock with sliced ginger and soy sauce for 10 minutes. Add the beef and simmer until fully cooked. Cook the noodles separately according to the package; drain into bowls. Add spinach to the broth until wilted, then ladle broth and beef over the noodles. Top with sliced green onion."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "e68f2d45b02e4cd672ae98e2c70f41af07789db38f68d41ff6e48da9e86766d7",
+        "external_id": "everyday-04",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-beef",
+          "contains-gluten",
+          "contains-soy"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "54bb4f17be03e6a41f6120c89798a58b3c4b7861dca5b8488839332db93cf85f",
+        "external_id": "everyday-05",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "rice noodles",
+            "is_optional": false,
+            "original": "160 g rice noodles",
+            "quantity": "160",
+            "source_measure": "160 g rice noodles",
+            "unit": "g"
+          },
+          {
+            "canonical": "coconut milk",
+            "is_optional": false,
+            "original": "250 ml coconut milk",
+            "quantity": "250",
+            "source_measure": "250 ml coconut milk",
+            "unit": "ml"
+          },
+          {
+            "canonical": "water",
+            "is_optional": false,
+            "original": "400 ml water",
+            "quantity": "400",
+            "source_measure": "400 ml water",
+            "unit": "ml"
+          },
+          {
+            "canonical": "curry powder",
+            "is_optional": false,
+            "original": "10 g curry powder",
+            "quantity": "10",
+            "source_measure": "10 g curry powder",
+            "unit": "g"
+          },
+          {
+            "canonical": "tofu",
+            "is_optional": false,
+            "original": "200 g tofu",
+            "quantity": "200",
+            "source_measure": "200 g tofu",
+            "unit": "g"
+          },
+          {
+            "canonical": "carrot",
+            "is_optional": false,
+            "original": "100 g carrot",
+            "quantity": "100",
+            "source_measure": "100 g carrot",
+            "unit": "g"
+          },
+          {
+            "canonical": "cooking oil",
+            "is_optional": false,
+            "original": "10 ml cooking oil",
+            "quantity": "10",
+            "source_measure": "10 ml cooking oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "lime",
+            "is_optional": false,
+            "original": "40 g lime",
+            "quantity": "40",
+            "source_measure": "40 g lime",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Heat oil in a saucepan and briefly stir in curry powder. Add coconut milk, water and thinly sliced carrot; simmer until the carrot is tender. Add cubed tofu and heat through. Cook the rice noodles separately according to the package and divide between bowls. Ladle the curry soup over the noodles and squeeze lime over each bowl.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Coconut curry noodle soup",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "rice noodles",
+              "is_optional": false,
+              "original": "160 g rice noodles",
+              "quantity": "160",
+              "source_measure": "160 g rice noodles",
+              "unit": "g"
+            },
+            {
+              "canonical": "coconut milk",
+              "is_optional": false,
+              "original": "250 ml coconut milk",
+              "quantity": "250",
+              "source_measure": "250 ml coconut milk",
+              "unit": "ml"
+            },
+            {
+              "canonical": "water",
+              "is_optional": false,
+              "original": "400 ml water",
+              "quantity": "400",
+              "source_measure": "400 ml water",
+              "unit": "ml"
+            },
+            {
+              "canonical": "curry powder",
+              "is_optional": false,
+              "original": "10 g curry powder",
+              "quantity": "10",
+              "source_measure": "10 g curry powder",
+              "unit": "g"
+            },
+            {
+              "canonical": "tofu",
+              "is_optional": false,
+              "original": "200 g tofu",
+              "quantity": "200",
+              "source_measure": "200 g tofu",
+              "unit": "g"
+            },
+            {
+              "canonical": "carrot",
+              "is_optional": false,
+              "original": "100 g carrot",
+              "quantity": "100",
+              "source_measure": "100 g carrot",
+              "unit": "g"
+            },
+            {
+              "canonical": "cooking oil",
+              "is_optional": false,
+              "original": "10 ml cooking oil",
+              "quantity": "10",
+              "source_measure": "10 ml cooking oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "lime",
+              "is_optional": false,
+              "original": "40 g lime",
+              "quantity": "40",
+              "source_measure": "40 g lime",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Heat oil in a saucepan and briefly stir in curry powder. Add coconut milk, water and thinly sliced carrot; simmer until the carrot is tender. Add cubed tofu and heat through. Cook the rice noodles separately according to the package and divide between bowls. Ladle the curry soup over the noodles and squeeze lime over each bowl."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "54bb4f17be03e6a41f6120c89798a58b3c4b7861dca5b8488839332db93cf85f",
+        "external_id": "everyday-05",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-soy"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "24d82b5d0ac02d5ca1e72478819fda4ce19aa1c6ae4e9ad260733d97fc9b99fd",
+        "external_id": "everyday-06",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "pasta",
+            "is_optional": false,
+            "original": "180 g pasta",
+            "quantity": "180",
+            "source_measure": "180 g pasta",
+            "unit": "g"
+          },
+          {
+            "canonical": "shrimp",
+            "is_optional": false,
+            "original": "220 g shrimp",
+            "quantity": "220",
+            "source_measure": "220 g shrimp",
+            "unit": "g"
+          },
+          {
+            "canonical": "garlic",
+            "is_optional": false,
+            "original": "10 g garlic",
+            "quantity": "10",
+            "source_measure": "10 g garlic",
+            "unit": "g"
+          },
+          {
+            "canonical": "butter",
+            "is_optional": false,
+            "original": "25 g butter",
+            "quantity": "25",
+            "source_measure": "25 g butter",
+            "unit": "g"
+          },
+          {
+            "canonical": "olive oil",
+            "is_optional": false,
+            "original": "10 ml olive oil",
+            "quantity": "10",
+            "source_measure": "10 ml olive oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "lemon",
+            "is_optional": false,
+            "original": "50 g lemon",
+            "quantity": "50",
+            "source_measure": "50 g lemon",
+            "unit": "g"
+          },
+          {
+            "canonical": "parsley",
+            "is_optional": false,
+            "original": "10 g parsley",
+            "quantity": "10",
+            "source_measure": "10 g parsley",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Cook pasta in boiling water until tender and reserve a little cooking water. Warm butter and olive oil in a pan; gently cook minced garlic without browning. Add shrimp and cook until opaque and fully cooked. Toss with drained pasta, lemon juice, chopped parsley and enough reserved water to coat. Serve hot.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Shrimp scampi pasta",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "pasta",
+              "is_optional": false,
+              "original": "180 g pasta",
+              "quantity": "180",
+              "source_measure": "180 g pasta",
+              "unit": "g"
+            },
+            {
+              "canonical": "shrimp",
+              "is_optional": false,
+              "original": "220 g shrimp",
+              "quantity": "220",
+              "source_measure": "220 g shrimp",
+              "unit": "g"
+            },
+            {
+              "canonical": "garlic",
+              "is_optional": false,
+              "original": "10 g garlic",
+              "quantity": "10",
+              "source_measure": "10 g garlic",
+              "unit": "g"
+            },
+            {
+              "canonical": "butter",
+              "is_optional": false,
+              "original": "25 g butter",
+              "quantity": "25",
+              "source_measure": "25 g butter",
+              "unit": "g"
+            },
+            {
+              "canonical": "olive oil",
+              "is_optional": false,
+              "original": "10 ml olive oil",
+              "quantity": "10",
+              "source_measure": "10 ml olive oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "lemon",
+              "is_optional": false,
+              "original": "50 g lemon",
+              "quantity": "50",
+              "source_measure": "50 g lemon",
+              "unit": "g"
+            },
+            {
+              "canonical": "parsley",
+              "is_optional": false,
+              "original": "10 g parsley",
+              "quantity": "10",
+              "source_measure": "10 g parsley",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Cook pasta in boiling water until tender and reserve a little cooking water. Warm butter and olive oil in a pan; gently cook minced garlic without browning. Add shrimp and cook until opaque and fully cooked. Toss with drained pasta, lemon juice, chopped parsley and enough reserved water to coat. Serve hot."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "24d82b5d0ac02d5ca1e72478819fda4ce19aa1c6ae4e9ad260733d97fc9b99fd",
+        "external_id": "everyday-06",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-dairy",
+          "contains-gluten",
+          "contains-seafood"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "32377d11b71fd17083d5125712de8f306347750ab49ad5f98b9d7b9e77aef0d4",
+        "external_id": "everyday-07",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "white fish",
+            "is_optional": false,
+            "original": "300 g white fish",
+            "quantity": "300",
+            "source_measure": "300 g white fish",
+            "unit": "g"
+          },
+          {
+            "canonical": "butter",
+            "is_optional": false,
+            "original": "25 g butter",
+            "quantity": "25",
+            "source_measure": "25 g butter",
+            "unit": "g"
+          },
+          {
+            "canonical": "lemon",
+            "is_optional": false,
+            "original": "60 g lemon",
+            "quantity": "60",
+            "source_measure": "60 g lemon",
+            "unit": "g"
+          },
+          {
+            "canonical": "salt",
+            "is_optional": false,
+            "original": "2 g salt",
+            "quantity": "2",
+            "source_measure": "2 g salt",
+            "unit": "g"
+          },
+          {
+            "canonical": "cooking oil",
+            "is_optional": false,
+            "original": "10 ml cooking oil",
+            "quantity": "10",
+            "source_measure": "10 ml cooking oil",
+            "unit": "ml"
+          }
+        ],
+        "instructions": "Pat the fish dry and season with salt. Heat oil in a skillet and cook the fish on both sides until opaque and it flakes easily. Transfer to plates. Melt butter in the pan, add lemon juice and spoon the sauce over the fish.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Pan-seared fish with lemon butter",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "white fish",
+              "is_optional": false,
+              "original": "300 g white fish",
+              "quantity": "300",
+              "source_measure": "300 g white fish",
+              "unit": "g"
+            },
+            {
+              "canonical": "butter",
+              "is_optional": false,
+              "original": "25 g butter",
+              "quantity": "25",
+              "source_measure": "25 g butter",
+              "unit": "g"
+            },
+            {
+              "canonical": "lemon",
+              "is_optional": false,
+              "original": "60 g lemon",
+              "quantity": "60",
+              "source_measure": "60 g lemon",
+              "unit": "g"
+            },
+            {
+              "canonical": "salt",
+              "is_optional": false,
+              "original": "2 g salt",
+              "quantity": "2",
+              "source_measure": "2 g salt",
+              "unit": "g"
+            },
+            {
+              "canonical": "cooking oil",
+              "is_optional": false,
+              "original": "10 ml cooking oil",
+              "quantity": "10",
+              "source_measure": "10 ml cooking oil",
+              "unit": "ml"
+            }
+          ],
+          "instructions": "Pat the fish dry and season with salt. Heat oil in a skillet and cook the fish on both sides until opaque and it flakes easily. Transfer to plates. Melt butter in the pan, add lemon juice and spoon the sauce over the fish."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "32377d11b71fd17083d5125712de8f306347750ab49ad5f98b9d7b9e77aef0d4",
+        "external_id": "everyday-07",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-dairy",
+          "contains-seafood"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "2cd889709895cdc43868f03a2b6bca1ec4188db9adba9aae24f6a6ea5f403a09",
+        "external_id": "everyday-08",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "plain flour",
+            "is_optional": false,
+            "original": "250 g plain flour",
+            "quantity": "250",
+            "source_measure": "250 g plain flour",
+            "unit": "g"
+          },
+          {
+            "canonical": "yeast",
+            "is_optional": false,
+            "original": "4 g yeast",
+            "quantity": "4",
+            "source_measure": "4 g yeast",
+            "unit": "g"
+          },
+          {
+            "canonical": "water",
+            "is_optional": false,
+            "original": "160 ml water",
+            "quantity": "160",
+            "source_measure": "160 ml water",
+            "unit": "ml"
+          },
+          {
+            "canonical": "salt",
+            "is_optional": false,
+            "original": "3 g salt",
+            "quantity": "3",
+            "source_measure": "3 g salt",
+            "unit": "g"
+          },
+          {
+            "canonical": "olive oil",
+            "is_optional": false,
+            "original": "10 ml olive oil",
+            "quantity": "10",
+            "source_measure": "10 ml olive oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "tomato puree",
+            "is_optional": false,
+            "original": "80 g tomato puree",
+            "quantity": "80",
+            "source_measure": "80 g tomato puree",
+            "unit": "g"
+          },
+          {
+            "canonical": "mozzarella cheese",
+            "is_optional": false,
+            "original": "120 g mozzarella cheese",
+            "quantity": "120",
+            "source_measure": "120 g mozzarella cheese",
+            "unit": "g"
+          },
+          {
+            "canonical": "ham",
+            "is_optional": false,
+            "original": "100 g ham",
+            "quantity": "100",
+            "source_measure": "100 g ham",
+            "unit": "g"
+          },
+          {
+            "canonical": "pineapple",
+            "is_optional": false,
+            "original": "100 g pineapple",
+            "quantity": "100",
+            "source_measure": "100 g pineapple",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Mix flour, yeast, water, salt and olive oil into a dough. Knead until smooth, cover and leave to rise until puffy. Heat the oven to 230 C. Stretch the dough on a baking tray, spread with tomato puree and top with mozzarella, ham and drained pineapple. Bake until the crust is browned and the cheese bubbles, about 12 to 18 minutes.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Ham and pineapple pizza",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "plain flour",
+              "is_optional": false,
+              "original": "250 g plain flour",
+              "quantity": "250",
+              "source_measure": "250 g plain flour",
+              "unit": "g"
+            },
+            {
+              "canonical": "yeast",
+              "is_optional": false,
+              "original": "4 g yeast",
+              "quantity": "4",
+              "source_measure": "4 g yeast",
+              "unit": "g"
+            },
+            {
+              "canonical": "water",
+              "is_optional": false,
+              "original": "160 ml water",
+              "quantity": "160",
+              "source_measure": "160 ml water",
+              "unit": "ml"
+            },
+            {
+              "canonical": "salt",
+              "is_optional": false,
+              "original": "3 g salt",
+              "quantity": "3",
+              "source_measure": "3 g salt",
+              "unit": "g"
+            },
+            {
+              "canonical": "olive oil",
+              "is_optional": false,
+              "original": "10 ml olive oil",
+              "quantity": "10",
+              "source_measure": "10 ml olive oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "tomato puree",
+              "is_optional": false,
+              "original": "80 g tomato puree",
+              "quantity": "80",
+              "source_measure": "80 g tomato puree",
+              "unit": "g"
+            },
+            {
+              "canonical": "mozzarella cheese",
+              "is_optional": false,
+              "original": "120 g mozzarella cheese",
+              "quantity": "120",
+              "source_measure": "120 g mozzarella cheese",
+              "unit": "g"
+            },
+            {
+              "canonical": "ham",
+              "is_optional": false,
+              "original": "100 g ham",
+              "quantity": "100",
+              "source_measure": "100 g ham",
+              "unit": "g"
+            },
+            {
+              "canonical": "pineapple",
+              "is_optional": false,
+              "original": "100 g pineapple",
+              "quantity": "100",
+              "source_measure": "100 g pineapple",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Mix flour, yeast, water, salt and olive oil into a dough. Knead until smooth, cover and leave to rise until puffy. Heat the oven to 230 C. Stretch the dough on a baking tray, spread with tomato puree and top with mozzarella, ham and drained pineapple. Bake until the crust is browned and the cheese bubbles, about 12 to 18 minutes."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "2cd889709895cdc43868f03a2b6bca1ec4188db9adba9aae24f6a6ea5f403a09",
+        "external_id": "everyday-08",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-dairy",
+          "contains-gluten",
+          "contains-pork"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "a04ead874553ddfd7cf741e35c9f0c1a5b378e20adc5fada61f5258f3a31d1f9",
+        "external_id": "everyday-09",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "somen noodles",
+            "is_optional": false,
+            "original": "180 g somen noodles",
+            "quantity": "180",
+            "source_measure": "180 g somen noodles",
+            "unit": "g"
+          },
+          {
+            "canonical": "soy sauce",
+            "is_optional": false,
+            "original": "30 ml soy sauce",
+            "quantity": "30",
+            "source_measure": "30 ml soy sauce",
+            "unit": "ml"
+          },
+          {
+            "canonical": "dashi stock",
+            "is_optional": false,
+            "original": "120 ml dashi stock",
+            "quantity": "120",
+            "source_measure": "120 ml dashi stock",
+            "unit": "ml"
+          },
+          {
+            "canonical": "mirin",
+            "is_optional": false,
+            "original": "20 ml mirin",
+            "quantity": "20",
+            "source_measure": "20 ml mirin",
+            "unit": "ml"
+          },
+          {
+            "canonical": "sugar",
+            "is_optional": false,
+            "original": "5 g sugar",
+            "quantity": "5",
+            "source_measure": "5 g sugar",
+            "unit": "g"
+          },
+          {
+            "canonical": "green onion",
+            "is_optional": false,
+            "original": "20 g green onion",
+            "quantity": "20",
+            "source_measure": "20 g green onion",
+            "unit": "g"
+          },
+          {
+            "canonical": "ginger",
+            "is_optional": false,
+            "original": "10 g ginger",
+            "quantity": "10",
+            "source_measure": "10 g ginger",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Simmer the dashi, mirin, sugar and soy sauce briefly, then chill the dipping sauce. Cook somen according to the package, drain and rinse thoroughly under cold running water until cool. Serve the cold noodles separately from the chilled sauce, with sliced green onion and grated ginger to stir into the sauce.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Cold Japanese dipping noodles",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "somen noodles",
+              "is_optional": false,
+              "original": "180 g somen noodles",
+              "quantity": "180",
+              "source_measure": "180 g somen noodles",
+              "unit": "g"
+            },
+            {
+              "canonical": "soy sauce",
+              "is_optional": false,
+              "original": "30 ml soy sauce",
+              "quantity": "30",
+              "source_measure": "30 ml soy sauce",
+              "unit": "ml"
+            },
+            {
+              "canonical": "dashi stock",
+              "is_optional": false,
+              "original": "120 ml dashi stock",
+              "quantity": "120",
+              "source_measure": "120 ml dashi stock",
+              "unit": "ml"
+            },
+            {
+              "canonical": "mirin",
+              "is_optional": false,
+              "original": "20 ml mirin",
+              "quantity": "20",
+              "source_measure": "20 ml mirin",
+              "unit": "ml"
+            },
+            {
+              "canonical": "sugar",
+              "is_optional": false,
+              "original": "5 g sugar",
+              "quantity": "5",
+              "source_measure": "5 g sugar",
+              "unit": "g"
+            },
+            {
+              "canonical": "green onion",
+              "is_optional": false,
+              "original": "20 g green onion",
+              "quantity": "20",
+              "source_measure": "20 g green onion",
+              "unit": "g"
+            },
+            {
+              "canonical": "ginger",
+              "is_optional": false,
+              "original": "10 g ginger",
+              "quantity": "10",
+              "source_measure": "10 g ginger",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Simmer the dashi, mirin, sugar and soy sauce briefly, then chill the dipping sauce. Cook somen according to the package, drain and rinse thoroughly under cold running water until cool. Serve the cold noodles separately from the chilled sauce, with sliced green onion and grated ginger to stir into the sauce."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "a04ead874553ddfd7cf741e35c9f0c1a5b378e20adc5fada61f5258f3a31d1f9",
+        "external_id": "everyday-09",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-gluten",
+          "contains-soy"
+        ],
+        "uncertain_restrictions": [
+          "beef",
+          "chicken",
+          "dairy",
+          "egg",
+          "gluten",
+          "peanut",
+          "pork",
+          "seafood",
+          "soy"
+        ]
+      }
+    },
+    {
+      "data": {
+        "content_hash": "4a90531ee56d097653c70bf151ddab04a26206f2cd1673ce61a8882a1f8b7f4a",
+        "external_id": "everyday-10",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "rice noodles",
+            "is_optional": false,
+            "original": "160 g rice noodles",
+            "quantity": "160",
+            "source_measure": "160 g rice noodles",
+            "unit": "g"
+          },
+          {
+            "canonical": "shrimp",
+            "is_optional": false,
+            "original": "180 g shrimp",
+            "quantity": "180",
+            "source_measure": "180 g shrimp",
+            "unit": "g"
+          },
+          {
+            "canonical": "egg",
+            "is_optional": false,
+            "original": "2 piece egg",
+            "quantity": "2",
+            "source_measure": "2 piece egg",
+            "unit": "piece"
+          },
+          {
+            "canonical": "bean sprouts",
+            "is_optional": false,
+            "original": "100 g bean sprouts",
+            "quantity": "100",
+            "source_measure": "100 g bean sprouts",
+            "unit": "g"
+          },
+          {
+            "canonical": "green onion",
+            "is_optional": false,
+            "original": "25 g green onion",
+            "quantity": "25",
+            "source_measure": "25 g green onion",
+            "unit": "g"
+          },
+          {
+            "canonical": "fish sauce",
+            "is_optional": false,
+            "original": "20 ml fish sauce",
+            "quantity": "20",
+            "source_measure": "20 ml fish sauce",
+            "unit": "ml"
+          },
+          {
+            "canonical": "tamarind paste",
+            "is_optional": false,
+            "original": "20 g tamarind paste",
+            "quantity": "20",
+            "source_measure": "20 g tamarind paste",
+            "unit": "g"
+          },
+          {
+            "canonical": "lime",
+            "is_optional": false,
+            "original": "50 g lime",
+            "quantity": "50",
+            "source_measure": "50 g lime",
+            "unit": "g"
+          },
+          {
+            "canonical": "sugar",
+            "is_optional": false,
+            "original": "10 g sugar",
+            "quantity": "10",
+            "source_measure": "10 g sugar",
+            "unit": "g"
+          },
+          {
+            "canonical": "cooking oil",
+            "is_optional": false,
+            "original": "15 ml cooking oil",
+            "quantity": "15",
+            "source_measure": "15 ml cooking oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "peanut",
+            "is_optional": false,
+            "original": "20 g peanut",
+            "quantity": "20",
+            "source_measure": "20 g peanut",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Soak or cook rice noodles according to the package and drain. Mix fish sauce, tamarind paste, lime juice and sugar. Heat oil in a pan, cook shrimp until opaque, then scramble the eggs. Toss in noodles and sauce until hot; fold in bean sprouts and sliced green onion. Serve with chopped peanuts.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Shrimp pad thai",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "rice noodles",
+              "is_optional": false,
+              "original": "160 g rice noodles",
+              "quantity": "160",
+              "source_measure": "160 g rice noodles",
+              "unit": "g"
+            },
+            {
+              "canonical": "shrimp",
+              "is_optional": false,
+              "original": "180 g shrimp",
+              "quantity": "180",
+              "source_measure": "180 g shrimp",
+              "unit": "g"
+            },
+            {
+              "canonical": "egg",
+              "is_optional": false,
+              "original": "2 piece egg",
+              "quantity": "2",
+              "source_measure": "2 piece egg",
+              "unit": "piece"
+            },
+            {
+              "canonical": "bean sprouts",
+              "is_optional": false,
+              "original": "100 g bean sprouts",
+              "quantity": "100",
+              "source_measure": "100 g bean sprouts",
+              "unit": "g"
+            },
+            {
+              "canonical": "green onion",
+              "is_optional": false,
+              "original": "25 g green onion",
+              "quantity": "25",
+              "source_measure": "25 g green onion",
+              "unit": "g"
+            },
+            {
+              "canonical": "fish sauce",
+              "is_optional": false,
+              "original": "20 ml fish sauce",
+              "quantity": "20",
+              "source_measure": "20 ml fish sauce",
+              "unit": "ml"
+            },
+            {
+              "canonical": "tamarind paste",
+              "is_optional": false,
+              "original": "20 g tamarind paste",
+              "quantity": "20",
+              "source_measure": "20 g tamarind paste",
+              "unit": "g"
+            },
+            {
+              "canonical": "lime",
+              "is_optional": false,
+              "original": "50 g lime",
+              "quantity": "50",
+              "source_measure": "50 g lime",
+              "unit": "g"
+            },
+            {
+              "canonical": "sugar",
+              "is_optional": false,
+              "original": "10 g sugar",
+              "quantity": "10",
+              "source_measure": "10 g sugar",
+              "unit": "g"
+            },
+            {
+              "canonical": "cooking oil",
+              "is_optional": false,
+              "original": "15 ml cooking oil",
+              "quantity": "15",
+              "source_measure": "15 ml cooking oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "peanut",
+              "is_optional": false,
+              "original": "20 g peanut",
+              "quantity": "20",
+              "source_measure": "20 g peanut",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Soak or cook rice noodles according to the package and drain. Mix fish sauce, tamarind paste, lime juice and sugar. Heat oil in a pan, cook shrimp until opaque, then scramble the eggs. Toss in noodles and sauce until hot; fold in bean sprouts and sliced green onion. Serve with chopped peanuts."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "4a90531ee56d097653c70bf151ddab04a26206f2cd1673ce61a8882a1f8b7f4a",
+        "external_id": "everyday-10",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-egg",
+          "contains-peanut",
+          "contains-seafood"
+        ],
+        "uncertain_restrictions": [
+          "beef",
+          "chicken",
+          "dairy",
+          "egg",
+          "gluten",
+          "peanut",
+          "pork",
+          "seafood",
+          "soy"
+        ]
+      }
+    },
+    {
+      "data": {
+        "content_hash": "c6066ef227a9ab36850c922a2751d422966a3b2fd5346245d4cd1f561296f33b",
+        "external_id": "everyday-11",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "rice",
+            "is_optional": false,
+            "original": "160 g rice",
+            "quantity": "160",
+            "source_measure": "160 g rice",
+            "unit": "g"
+          },
+          {
+            "canonical": "water",
+            "is_optional": false,
+            "original": "350 ml water",
+            "quantity": "350",
+            "source_measure": "350 ml water",
+            "unit": "ml"
+          },
+          {
+            "canonical": "ground beef",
+            "is_optional": false,
+            "original": "180 g ground beef",
+            "quantity": "180",
+            "source_measure": "180 g ground beef",
+            "unit": "g"
+          },
+          {
+            "canonical": "spinach",
+            "is_optional": false,
+            "original": "100 g spinach",
+            "quantity": "100",
+            "source_measure": "100 g spinach",
+            "unit": "g"
+          },
+          {
+            "canonical": "carrot",
+            "is_optional": false,
+            "original": "100 g carrot",
+            "quantity": "100",
+            "source_measure": "100 g carrot",
+            "unit": "g"
+          },
+          {
+            "canonical": "egg",
+            "is_optional": false,
+            "original": "2 piece egg",
+            "quantity": "2",
+            "source_measure": "2 piece egg",
+            "unit": "piece"
+          },
+          {
+            "canonical": "soy sauce",
+            "is_optional": false,
+            "original": "20 ml soy sauce",
+            "quantity": "20",
+            "source_measure": "20 ml soy sauce",
+            "unit": "ml"
+          },
+          {
+            "canonical": "sesame oil",
+            "is_optional": false,
+            "original": "10 ml sesame oil",
+            "quantity": "10",
+            "source_measure": "10 ml sesame oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "gochujang paste",
+            "is_optional": false,
+            "original": "20 g gochujang paste",
+            "quantity": "20",
+            "source_measure": "20 g gochujang paste",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Cook rice in the water. Cook ground beef thoroughly in a pan and season with soy sauce. Separately cook the spinach until wilted and the shredded carrot until tender. Fry the eggs until whites and yolks are firm. Divide rice into bowls, arrange beef and vegetables on top, add an egg, sesame oil and gochujang, and mix before eating.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Beef and vegetable bibimbap",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "rice",
+              "is_optional": false,
+              "original": "160 g rice",
+              "quantity": "160",
+              "source_measure": "160 g rice",
+              "unit": "g"
+            },
+            {
+              "canonical": "water",
+              "is_optional": false,
+              "original": "350 ml water",
+              "quantity": "350",
+              "source_measure": "350 ml water",
+              "unit": "ml"
+            },
+            {
+              "canonical": "ground beef",
+              "is_optional": false,
+              "original": "180 g ground beef",
+              "quantity": "180",
+              "source_measure": "180 g ground beef",
+              "unit": "g"
+            },
+            {
+              "canonical": "spinach",
+              "is_optional": false,
+              "original": "100 g spinach",
+              "quantity": "100",
+              "source_measure": "100 g spinach",
+              "unit": "g"
+            },
+            {
+              "canonical": "carrot",
+              "is_optional": false,
+              "original": "100 g carrot",
+              "quantity": "100",
+              "source_measure": "100 g carrot",
+              "unit": "g"
+            },
+            {
+              "canonical": "egg",
+              "is_optional": false,
+              "original": "2 piece egg",
+              "quantity": "2",
+              "source_measure": "2 piece egg",
+              "unit": "piece"
+            },
+            {
+              "canonical": "soy sauce",
+              "is_optional": false,
+              "original": "20 ml soy sauce",
+              "quantity": "20",
+              "source_measure": "20 ml soy sauce",
+              "unit": "ml"
+            },
+            {
+              "canonical": "sesame oil",
+              "is_optional": false,
+              "original": "10 ml sesame oil",
+              "quantity": "10",
+              "source_measure": "10 ml sesame oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "gochujang paste",
+              "is_optional": false,
+              "original": "20 g gochujang paste",
+              "quantity": "20",
+              "source_measure": "20 g gochujang paste",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Cook rice in the water. Cook ground beef thoroughly in a pan and season with soy sauce. Separately cook the spinach until wilted and the shredded carrot until tender. Fry the eggs until whites and yolks are firm. Divide rice into bowls, arrange beef and vegetables on top, add an egg, sesame oil and gochujang, and mix before eating."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "c6066ef227a9ab36850c922a2751d422966a3b2fd5346245d4cd1f561296f33b",
+        "external_id": "everyday-11",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-beef",
+          "contains-egg",
+          "contains-gluten",
+          "contains-soy"
+        ],
+        "uncertain_restrictions": [
+          "beef",
+          "chicken",
+          "dairy",
+          "egg",
+          "gluten",
+          "peanut",
+          "pork",
+          "seafood",
+          "soy"
+        ]
+      }
+    },
+    {
+      "data": {
+        "content_hash": "40ce034d5632abe5bf28810fbbf015ddd5af5ce46208d1363e5200f8c2fa61b6",
+        "external_id": "everyday-12",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "banana",
+            "is_optional": false,
+            "original": "200 g banana",
+            "quantity": "200",
+            "source_measure": "200 g banana",
+            "unit": "g"
+          },
+          {
+            "canonical": "milk",
+            "is_optional": false,
+            "original": "250 ml milk",
+            "quantity": "250",
+            "source_measure": "250 ml milk",
+            "unit": "ml"
+          },
+          {
+            "canonical": "oats",
+            "is_optional": false,
+            "original": "20 g oats",
+            "quantity": "20",
+            "source_measure": "20 g oats",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Peel and slice the banana. Blend the banana, milk and oats until smooth. Serve cold immediately.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Banana milk smoothie",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "banana",
+              "is_optional": false,
+              "original": "200 g banana",
+              "quantity": "200",
+              "source_measure": "200 g banana",
+              "unit": "g"
+            },
+            {
+              "canonical": "milk",
+              "is_optional": false,
+              "original": "250 ml milk",
+              "quantity": "250",
+              "source_measure": "250 ml milk",
+              "unit": "ml"
+            },
+            {
+              "canonical": "oats",
+              "is_optional": false,
+              "original": "20 g oats",
+              "quantity": "20",
+              "source_measure": "20 g oats",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Peel and slice the banana. Blend the banana, milk and oats until smooth. Serve cold immediately."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "40ce034d5632abe5bf28810fbbf015ddd5af5ce46208d1363e5200f8c2fa61b6",
+        "external_id": "everyday-12",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-dairy"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "ddb542efb053282573f9f31dcef6667ffeb52a1a9dfa0c511c3fb7f1a4e6ac52",
+        "external_id": "everyday-13",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "oats",
+            "is_optional": false,
+            "original": "100 g oats",
+            "quantity": "100",
+            "source_measure": "100 g oats",
+            "unit": "g"
+          },
+          {
+            "canonical": "milk",
+            "is_optional": false,
+            "original": "350 ml milk",
+            "quantity": "350",
+            "source_measure": "350 ml milk",
+            "unit": "ml"
+          },
+          {
+            "canonical": "apple",
+            "is_optional": false,
+            "original": "150 g apple",
+            "quantity": "150",
+            "source_measure": "150 g apple",
+            "unit": "g"
+          },
+          {
+            "canonical": "cinnamon",
+            "is_optional": false,
+            "original": "2 g cinnamon",
+            "quantity": "2",
+            "source_measure": "2 g cinnamon",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Dice the apple. Simmer oats and milk in a saucepan, stirring, until the oats are tender. Stir in the apple and cinnamon and cook until the apple softens. Divide between bowls and serve warm.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Apple cinnamon oatmeal",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "oats",
+              "is_optional": false,
+              "original": "100 g oats",
+              "quantity": "100",
+              "source_measure": "100 g oats",
+              "unit": "g"
+            },
+            {
+              "canonical": "milk",
+              "is_optional": false,
+              "original": "350 ml milk",
+              "quantity": "350",
+              "source_measure": "350 ml milk",
+              "unit": "ml"
+            },
+            {
+              "canonical": "apple",
+              "is_optional": false,
+              "original": "150 g apple",
+              "quantity": "150",
+              "source_measure": "150 g apple",
+              "unit": "g"
+            },
+            {
+              "canonical": "cinnamon",
+              "is_optional": false,
+              "original": "2 g cinnamon",
+              "quantity": "2",
+              "source_measure": "2 g cinnamon",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Dice the apple. Simmer oats and milk in a saucepan, stirring, until the oats are tender. Stir in the apple and cinnamon and cook until the apple softens. Divide between bowls and serve warm."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "ddb542efb053282573f9f31dcef6667ffeb52a1a9dfa0c511c3fb7f1a4e6ac52",
+        "external_id": "everyday-13",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-dairy"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "853d4d1acc495caedf479842b3274e467e3105fbfc27b5bb4114cf81ee49518d",
+        "external_id": "everyday-14",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "lentil",
+            "is_optional": false,
+            "original": "160 g lentil",
+            "quantity": "160",
+            "source_measure": "160 g lentil",
+            "unit": "g"
+          },
+          {
+            "canonical": "cucumber",
+            "is_optional": false,
+            "original": "150 g cucumber",
+            "quantity": "150",
+            "source_measure": "150 g cucumber",
+            "unit": "g"
+          },
+          {
+            "canonical": "tomato",
+            "is_optional": false,
+            "original": "150 g tomato",
+            "quantity": "150",
+            "source_measure": "150 g tomato",
+            "unit": "g"
+          },
+          {
+            "canonical": "lemon",
+            "is_optional": false,
+            "original": "50 g lemon",
+            "quantity": "50",
+            "source_measure": "50 g lemon",
+            "unit": "g"
+          },
+          {
+            "canonical": "olive oil",
+            "is_optional": false,
+            "original": "15 ml olive oil",
+            "quantity": "15",
+            "source_measure": "15 ml olive oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "salt",
+            "is_optional": false,
+            "original": "2 g salt",
+            "quantity": "2",
+            "source_measure": "2 g salt",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Simmer the lentils in plenty of water until tender, drain and chill. Dice cucumber and tomato. Toss the cold lentils and vegetables with lemon juice, olive oil and salt. Serve chilled.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Cold lentil cucumber salad",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "lentil",
+              "is_optional": false,
+              "original": "160 g lentil",
+              "quantity": "160",
+              "source_measure": "160 g lentil",
+              "unit": "g"
+            },
+            {
+              "canonical": "cucumber",
+              "is_optional": false,
+              "original": "150 g cucumber",
+              "quantity": "150",
+              "source_measure": "150 g cucumber",
+              "unit": "g"
+            },
+            {
+              "canonical": "tomato",
+              "is_optional": false,
+              "original": "150 g tomato",
+              "quantity": "150",
+              "source_measure": "150 g tomato",
+              "unit": "g"
+            },
+            {
+              "canonical": "lemon",
+              "is_optional": false,
+              "original": "50 g lemon",
+              "quantity": "50",
+              "source_measure": "50 g lemon",
+              "unit": "g"
+            },
+            {
+              "canonical": "olive oil",
+              "is_optional": false,
+              "original": "15 ml olive oil",
+              "quantity": "15",
+              "source_measure": "15 ml olive oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "salt",
+              "is_optional": false,
+              "original": "2 g salt",
+              "quantity": "2",
+              "source_measure": "2 g salt",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Simmer the lentils in plenty of water until tender, drain and chill. Dice cucumber and tomato. Toss the cold lentils and vegetables with lemon juice, olive oil and salt. Serve chilled."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "853d4d1acc495caedf479842b3274e467e3105fbfc27b5bb4114cf81ee49518d",
+        "external_id": "everyday-14",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "fc7324ebe8867efd436c1f51b9ebad9c50b24bc9ae42e9379ac343b907432749",
+        "external_id": "everyday-15",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "carrot",
+            "is_optional": false,
+            "original": "400 g carrot",
+            "quantity": "400",
+            "source_measure": "400 g carrot",
+            "unit": "g"
+          },
+          {
+            "canonical": "olive oil",
+            "is_optional": false,
+            "original": "15 ml olive oil",
+            "quantity": "15",
+            "source_measure": "15 ml olive oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "salt",
+            "is_optional": false,
+            "original": "2 g salt",
+            "quantity": "2",
+            "source_measure": "2 g salt",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Heat the oven to 220 C. Cut carrots into even sticks and toss with olive oil and salt. Spread on a baking tray and roast, turning once, until tender and browned, about 25 to 35 minutes.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Oven-roasted carrots",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "carrot",
+              "is_optional": false,
+              "original": "400 g carrot",
+              "quantity": "400",
+              "source_measure": "400 g carrot",
+              "unit": "g"
+            },
+            {
+              "canonical": "olive oil",
+              "is_optional": false,
+              "original": "15 ml olive oil",
+              "quantity": "15",
+              "source_measure": "15 ml olive oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "salt",
+              "is_optional": false,
+              "original": "2 g salt",
+              "quantity": "2",
+              "source_measure": "2 g salt",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Heat the oven to 220 C. Cut carrots into even sticks and toss with olive oil and salt. Spread on a baking tray and roast, turning once, until tender and browned, about 25 to 35 minutes."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "fc7324ebe8867efd436c1f51b9ebad9c50b24bc9ae42e9379ac343b907432749",
+        "external_id": "everyday-15",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "f9651fe6c223a6590009233282dc8c9283900da7e551375091e455609eab17e0",
+        "external_id": "everyday-16",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "pasta",
+            "is_optional": false,
+            "original": "180 g pasta",
+            "quantity": "180",
+            "source_measure": "180 g pasta",
+            "unit": "g"
+          },
+          {
+            "canonical": "bacon",
+            "is_optional": false,
+            "original": "100 g bacon",
+            "quantity": "100",
+            "source_measure": "100 g bacon",
+            "unit": "g"
+          },
+          {
+            "canonical": "egg",
+            "is_optional": false,
+            "original": "2 piece egg",
+            "quantity": "2",
+            "source_measure": "2 piece egg",
+            "unit": "piece"
+          },
+          {
+            "canonical": "parmesan cheese",
+            "is_optional": false,
+            "original": "40 g parmesan cheese",
+            "quantity": "40",
+            "source_measure": "40 g parmesan cheese",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Cook pasta in boiling water until tender and reserve some cooking water. Cook diced bacon until browned. Beat eggs with finely grated Parmesan. Take the pan off the heat, add drained pasta and a splash of cooking water, then toss in the egg mixture until creamy. Return to very gentle heat and stir until the sauce is fully cooked without scrambling; serve immediately.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Spaghetti carbonara",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "pasta",
+              "is_optional": false,
+              "original": "180 g pasta",
+              "quantity": "180",
+              "source_measure": "180 g pasta",
+              "unit": "g"
+            },
+            {
+              "canonical": "bacon",
+              "is_optional": false,
+              "original": "100 g bacon",
+              "quantity": "100",
+              "source_measure": "100 g bacon",
+              "unit": "g"
+            },
+            {
+              "canonical": "egg",
+              "is_optional": false,
+              "original": "2 piece egg",
+              "quantity": "2",
+              "source_measure": "2 piece egg",
+              "unit": "piece"
+            },
+            {
+              "canonical": "parmesan cheese",
+              "is_optional": false,
+              "original": "40 g parmesan cheese",
+              "quantity": "40",
+              "source_measure": "40 g parmesan cheese",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Cook pasta in boiling water until tender and reserve some cooking water. Cook diced bacon until browned. Beat eggs with finely grated Parmesan. Take the pan off the heat, add drained pasta and a splash of cooking water, then toss in the egg mixture until creamy. Return to very gentle heat and stir until the sauce is fully cooked without scrambling; serve immediately."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "f9651fe6c223a6590009233282dc8c9283900da7e551375091e455609eab17e0",
+        "external_id": "everyday-16",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-dairy",
+          "contains-egg",
+          "contains-gluten",
+          "contains-pork"
+        ],
+        "uncertain_restrictions": [
+          "beef",
+          "chicken",
+          "dairy",
+          "egg",
+          "gluten",
+          "peanut",
+          "pork",
+          "seafood",
+          "soy"
+        ]
+      }
+    },
+    {
+      "data": {
+        "content_hash": "a30eb9fdaa9d79318f650193e97cdc46845a3cf052d422c27bfae0ab7cb73567",
+        "external_id": "everyday-17",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "beef strips",
+            "is_optional": false,
+            "original": "220 g beef strips",
+            "quantity": "220",
+            "source_measure": "220 g beef strips",
+            "unit": "g"
+          },
+          {
+            "canonical": "rice",
+            "is_optional": false,
+            "original": "160 g rice",
+            "quantity": "160",
+            "source_measure": "160 g rice",
+            "unit": "g"
+          },
+          {
+            "canonical": "water",
+            "is_optional": false,
+            "original": "350 ml water",
+            "quantity": "350",
+            "source_measure": "350 ml water",
+            "unit": "ml"
+          },
+          {
+            "canonical": "soy sauce",
+            "is_optional": false,
+            "original": "25 ml soy sauce",
+            "quantity": "25",
+            "source_measure": "25 ml soy sauce",
+            "unit": "ml"
+          },
+          {
+            "canonical": "sugar",
+            "is_optional": false,
+            "original": "8 g sugar",
+            "quantity": "8",
+            "source_measure": "8 g sugar",
+            "unit": "g"
+          },
+          {
+            "canonical": "garlic",
+            "is_optional": false,
+            "original": "10 g garlic",
+            "quantity": "10",
+            "source_measure": "10 g garlic",
+            "unit": "g"
+          },
+          {
+            "canonical": "sesame oil",
+            "is_optional": false,
+            "original": "10 ml sesame oil",
+            "quantity": "10",
+            "source_measure": "10 ml sesame oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "green onion",
+            "is_optional": false,
+            "original": "25 g green onion",
+            "quantity": "25",
+            "source_measure": "25 g green onion",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Cook rice in the water. Mix soy sauce, sugar, minced garlic and sesame oil; coat the beef. Cook the beef in a hot skillet until fully cooked, then add sliced green onion. Serve over the rice.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Bulgogi-style beef rice bowl",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "beef strips",
+              "is_optional": false,
+              "original": "220 g beef strips",
+              "quantity": "220",
+              "source_measure": "220 g beef strips",
+              "unit": "g"
+            },
+            {
+              "canonical": "rice",
+              "is_optional": false,
+              "original": "160 g rice",
+              "quantity": "160",
+              "source_measure": "160 g rice",
+              "unit": "g"
+            },
+            {
+              "canonical": "water",
+              "is_optional": false,
+              "original": "350 ml water",
+              "quantity": "350",
+              "source_measure": "350 ml water",
+              "unit": "ml"
+            },
+            {
+              "canonical": "soy sauce",
+              "is_optional": false,
+              "original": "25 ml soy sauce",
+              "quantity": "25",
+              "source_measure": "25 ml soy sauce",
+              "unit": "ml"
+            },
+            {
+              "canonical": "sugar",
+              "is_optional": false,
+              "original": "8 g sugar",
+              "quantity": "8",
+              "source_measure": "8 g sugar",
+              "unit": "g"
+            },
+            {
+              "canonical": "garlic",
+              "is_optional": false,
+              "original": "10 g garlic",
+              "quantity": "10",
+              "source_measure": "10 g garlic",
+              "unit": "g"
+            },
+            {
+              "canonical": "sesame oil",
+              "is_optional": false,
+              "original": "10 ml sesame oil",
+              "quantity": "10",
+              "source_measure": "10 ml sesame oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "green onion",
+              "is_optional": false,
+              "original": "25 g green onion",
+              "quantity": "25",
+              "source_measure": "25 g green onion",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Cook rice in the water. Mix soy sauce, sugar, minced garlic and sesame oil; coat the beef. Cook the beef in a hot skillet until fully cooked, then add sliced green onion. Serve over the rice."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "a30eb9fdaa9d79318f650193e97cdc46845a3cf052d422c27bfae0ab7cb73567",
+        "external_id": "everyday-17",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-beef",
+          "contains-gluten",
+          "contains-soy"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "137e6ec987d9fa75e40905766e1201cb2bb91b41cd1c7b94414b9c5c371d1942",
+        "external_id": "everyday-18",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "rice",
+            "is_optional": false,
+            "original": "160 g rice",
+            "quantity": "160",
+            "source_measure": "160 g rice",
+            "unit": "g"
+          },
+          {
+            "canonical": "water",
+            "is_optional": false,
+            "original": "350 ml water",
+            "quantity": "350",
+            "source_measure": "350 ml water",
+            "unit": "ml"
+          },
+          {
+            "canonical": "tofu",
+            "is_optional": false,
+            "original": "250 g tofu",
+            "quantity": "250",
+            "source_measure": "250 g tofu",
+            "unit": "g"
+          },
+          {
+            "canonical": "ginger",
+            "is_optional": false,
+            "original": "15 g ginger",
+            "quantity": "15",
+            "source_measure": "15 g ginger",
+            "unit": "g"
+          },
+          {
+            "canonical": "soy sauce",
+            "is_optional": false,
+            "original": "20 ml soy sauce",
+            "quantity": "20",
+            "source_measure": "20 ml soy sauce",
+            "unit": "ml"
+          },
+          {
+            "canonical": "cooking oil",
+            "is_optional": false,
+            "original": "10 ml cooking oil",
+            "quantity": "10",
+            "source_measure": "10 ml cooking oil",
+            "unit": "ml"
+          },
+          {
+            "canonical": "spinach",
+            "is_optional": false,
+            "original": "100 g spinach",
+            "quantity": "100",
+            "source_measure": "100 g spinach",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Cook rice in the water. Pat the tofu dry and cut into cubes. Heat oil in a pan, brown the tofu, then add grated ginger and soy sauce and heat through. Wilt spinach in the pan and serve the tofu and spinach over rice.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Ginger tofu rice bowl",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "rice",
+              "is_optional": false,
+              "original": "160 g rice",
+              "quantity": "160",
+              "source_measure": "160 g rice",
+              "unit": "g"
+            },
+            {
+              "canonical": "water",
+              "is_optional": false,
+              "original": "350 ml water",
+              "quantity": "350",
+              "source_measure": "350 ml water",
+              "unit": "ml"
+            },
+            {
+              "canonical": "tofu",
+              "is_optional": false,
+              "original": "250 g tofu",
+              "quantity": "250",
+              "source_measure": "250 g tofu",
+              "unit": "g"
+            },
+            {
+              "canonical": "ginger",
+              "is_optional": false,
+              "original": "15 g ginger",
+              "quantity": "15",
+              "source_measure": "15 g ginger",
+              "unit": "g"
+            },
+            {
+              "canonical": "soy sauce",
+              "is_optional": false,
+              "original": "20 ml soy sauce",
+              "quantity": "20",
+              "source_measure": "20 ml soy sauce",
+              "unit": "ml"
+            },
+            {
+              "canonical": "cooking oil",
+              "is_optional": false,
+              "original": "10 ml cooking oil",
+              "quantity": "10",
+              "source_measure": "10 ml cooking oil",
+              "unit": "ml"
+            },
+            {
+              "canonical": "spinach",
+              "is_optional": false,
+              "original": "100 g spinach",
+              "quantity": "100",
+              "source_measure": "100 g spinach",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Cook rice in the water. Pat the tofu dry and cut into cubes. Heat oil in a pan, brown the tofu, then add grated ginger and soy sauce and heat through. Wilt spinach in the pan and serve the tofu and spinach over rice."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "137e6ec987d9fa75e40905766e1201cb2bb91b41cd1c7b94414b9c5c371d1942",
+        "external_id": "everyday-18",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-gluten",
+          "contains-soy"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "ec1df3b2a26295f4601177cf29cc962d337f61ca31e347724fbb88d1dc8f8e2f",
+        "external_id": "everyday-19",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "chicken breast",
+            "is_optional": false,
+            "original": "220 g chicken breast",
+            "quantity": "220",
+            "source_measure": "220 g chicken breast",
+            "unit": "g"
+          },
+          {
+            "canonical": "chicken stock",
+            "is_optional": false,
+            "original": "700 ml chicken stock",
+            "quantity": "700",
+            "source_measure": "700 ml chicken stock",
+            "unit": "ml"
+          },
+          {
+            "canonical": "carrot",
+            "is_optional": false,
+            "original": "120 g carrot",
+            "quantity": "120",
+            "source_measure": "120 g carrot",
+            "unit": "g"
+          },
+          {
+            "canonical": "potato",
+            "is_optional": false,
+            "original": "200 g potato",
+            "quantity": "200",
+            "source_measure": "200 g potato",
+            "unit": "g"
+          },
+          {
+            "canonical": "onion",
+            "is_optional": false,
+            "original": "100 g onion",
+            "quantity": "100",
+            "source_measure": "100 g onion",
+            "unit": "g"
+          }
+        ],
+        "instructions": "Dice the carrot, potato and onion and simmer them in chicken stock until nearly tender. Add diced chicken and simmer until fully cooked and the vegetables are tender. Serve hot.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Chicken and vegetable soup",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "chicken breast",
+              "is_optional": false,
+              "original": "220 g chicken breast",
+              "quantity": "220",
+              "source_measure": "220 g chicken breast",
+              "unit": "g"
+            },
+            {
+              "canonical": "chicken stock",
+              "is_optional": false,
+              "original": "700 ml chicken stock",
+              "quantity": "700",
+              "source_measure": "700 ml chicken stock",
+              "unit": "ml"
+            },
+            {
+              "canonical": "carrot",
+              "is_optional": false,
+              "original": "120 g carrot",
+              "quantity": "120",
+              "source_measure": "120 g carrot",
+              "unit": "g"
+            },
+            {
+              "canonical": "potato",
+              "is_optional": false,
+              "original": "200 g potato",
+              "quantity": "200",
+              "source_measure": "200 g potato",
+              "unit": "g"
+            },
+            {
+              "canonical": "onion",
+              "is_optional": false,
+              "original": "100 g onion",
+              "quantity": "100",
+              "source_measure": "100 g onion",
+              "unit": "g"
+            }
+          ],
+          "instructions": "Dice the carrot, potato and onion and simmer them in chicken stock until nearly tender. Add diced chicken and simmer until fully cooked and the vegetables are tender. Serve hot."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "ec1df3b2a26295f4601177cf29cc962d337f61ca31e347724fbb88d1dc8f8e2f",
+        "external_id": "everyday-19",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-chicken"
+        ],
+        "uncertain_restrictions": []
+      }
+    },
+    {
+      "data": {
+        "content_hash": "5d46fa4dd38fc549351ecfcf6a183ef1f0c56980f15cd204890009d372c9538a",
+        "external_id": "everyday-20",
+        "fetched_at": "2026-12-02T00:00:00+00:00",
+        "ingredients": [
+          {
+            "canonical": "bread",
+            "is_optional": false,
+            "original": "160 g bread",
+            "quantity": "160",
+            "source_measure": "160 g bread",
+            "unit": "g"
+          },
+          {
+            "canonical": "egg",
+            "is_optional": false,
+            "original": "2 piece egg",
+            "quantity": "2",
+            "source_measure": "2 piece egg",
+            "unit": "piece"
+          },
+          {
+            "canonical": "tomato",
+            "is_optional": false,
+            "original": "150 g tomato",
+            "quantity": "150",
+            "source_measure": "150 g tomato",
+            "unit": "g"
+          },
+          {
+            "canonical": "cooking oil",
+            "is_optional": false,
+            "original": "10 ml cooking oil",
+            "quantity": "10",
+            "source_measure": "10 ml cooking oil",
+            "unit": "ml"
+          }
+        ],
+        "instructions": "Toast the bread. Slice the tomato. Heat oil in a pan and fry the eggs until whites and yolks are firm. Put tomato and an egg on each slice of toast and serve immediately.\n\nCraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+        "issues": [],
+        "name": "Egg and tomato toast",
+        "original_source": {
+          "attribution": "CraveWise project recipe, AI-assisted draft; not kitchen-tested.",
+          "ingredients": [
+            {
+              "canonical": "bread",
+              "is_optional": false,
+              "original": "160 g bread",
+              "quantity": "160",
+              "source_measure": "160 g bread",
+              "unit": "g"
+            },
+            {
+              "canonical": "egg",
+              "is_optional": false,
+              "original": "2 piece egg",
+              "quantity": "2",
+              "source_measure": "2 piece egg",
+              "unit": "piece"
+            },
+            {
+              "canonical": "tomato",
+              "is_optional": false,
+              "original": "150 g tomato",
+              "quantity": "150",
+              "source_measure": "150 g tomato",
+              "unit": "g"
+            },
+            {
+              "canonical": "cooking oil",
+              "is_optional": false,
+              "original": "10 ml cooking oil",
+              "quantity": "10",
+              "source_measure": "10 ml cooking oil",
+              "unit": "ml"
+            }
+          ],
+          "instructions": "Toast the bread. Slice the tomato. Heat oil in a pan and fry the eggs until whites and yolks are firm. Put tomato and an egg on each slice of toast and serve immediately."
+        },
+        "preparation_note": "Recipe quantities serve two. AI-assisted project draft; not kitchen-tested.",
+        "source": "manual",
+        "source_url": "https://github.com/Valtern/Cravewise"
+      },
+      "review": {
+        "content_hash": "5d46fa4dd38fc549351ecfcf6a183ef1f0c56980f15cd204890009d372c9538a",
+        "external_id": "everyday-20",
+        "prep_minutes": null,
+        "restrictions_reviewed": true,
+        "rights_review_note": "AI-assisted CraveWise project recipe; no external source claimed.",
+        "rights_reviewed": true,
+        "servings": 2,
+        "source": "manual",
+        "tags": [
+          "contains-egg",
+          "contains-gluten"
+        ],
+        "uncertain_restrictions": []
+      }
+    }
+  ]
+}

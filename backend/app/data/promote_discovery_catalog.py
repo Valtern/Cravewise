@@ -35,8 +35,13 @@ def load_bundle(name: str) -> dict:
         if name == "asian" and any(review_for(row["data"]) is None for row in bundle["recipes"]):
             raise ValueError("Asian activation requires a pinned quality review for every recipe")
         return bundle
-    if name == "professional":
-        return json.loads(Path(__file__).with_name("professional_catalog.json").read_text("utf-8"))
+    if name in {"professional", "everyday"}:
+        bundle = json.loads(Path(__file__).with_name(f"{name}_catalog.json").read_text("utf-8"))
+        if name == "everyday" and any(review_for(row["data"]) is None for row in bundle["recipes"]):
+            raise ValueError(
+                "Everyday activation requires a pinned quality review for every recipe"
+            )
+        return bundle
     return {"discovery": DISCOVERY_CATALOG, "practical": PRACTICAL_CATALOG}[name]
 
 
@@ -85,7 +90,7 @@ def main() -> None:
     parser.add_argument("--report", type=Path)
     parser.add_argument(
         "--bundle",
-        choices=["discovery", "practical", "professional", "expansion", "asian"],
+        choices=["discovery", "practical", "professional", "expansion", "asian", "everyday"],
         default="discovery",
     )
     args = parser.parse_args()

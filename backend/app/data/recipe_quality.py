@@ -23,9 +23,13 @@ def reviewed_catalog() -> dict:
         "recipe_quality_reviews.json",
         "expansion_quality_reviews.json",
         "asian_quality_reviews.json",
+        "everyday_quality_reviews.json",
     ):
         path = Path(__file__).with_name(filename)
-        if filename == "asian_quality_reviews.json" and not path.exists():
+        if (
+            filename in {"asian_quality_reviews.json", "everyday_quality_reviews.json"}
+            and not path.exists()
+        ):
             continue
         manifest = json.loads(path.read_text("utf-8"))
         if manifest["policy"] != POLICY:
