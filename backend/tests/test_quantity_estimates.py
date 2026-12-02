@@ -6,10 +6,12 @@ from decimal import Decimal
 
 import pytest
 
+from app.core import quantity_estimates
 from app.core.quantity_estimates import checksum, usable_quantity_estimate
 from app.data.quantity_model import build_quantity_estimate
 from app.models import ImportedRecipe, Ingredient, IngredientPrice, Recipe, RecipeIngredient
 from app.schemas.constraints import MealSearchConstraints
+from app.services.incomplete_costs import incomplete_costs_from_candidates
 from app.services.recommendations import evaluate_recipe, recommend_from_candidates
 
 
@@ -168,6 +170,57 @@ def test_recomputed_checksum_cannot_hide_broken_arithmetic():
     payload["quantity"] = "1"
     payload["checksum"] = checksum({k: v for k, v in payload.items() if k != "checksum"})
     assert usable_quantity_estimate(item) is None
+
+
+def test_recipe_binding_is_shared_within_evaluation_and_rebuilt_after_edit(monkeypatch):
+    first = modeled_item()
+    second = modeled_item("canned corn", "2 cans (about 30 ounces) corn")
+    recipe = first.recipe
+    recipe.import_record.data["ingredients"] += second.recipe.import_record.data["ingredients"]
+    recipe.ingredients.append(second)
+    recipe.import_record.data["quantity_estimates"] = {
+        item.ingredient.normalized_name: build_quantity_estimate(item) for item in (first, second)
+    }
+    recipe_hashes = []
+
+    def record(payload):
+        if "instructions" in payload:
+            recipe_hashes.append(payload["instructions"])
+        return checksum(payload)
+
+    monkeypatch.setattr(quantity_estimates, "checksum", record)
+    request = MealSearchConstraints(budget=1000, recipe_scope="all")
+    before = recommend_from_candidates([recipe], request)
+    assert before.recommendations[0].estimated_additional_cost == 86
+    assert recipe_hashes == [recipe.instructions]
+    recipe.instructions += " Serve warm."
+    after = recommend_from_candidates([recipe], request)
+    assert after.total_feasible == 0
+    assert after.confirmed_price_revision != before.confirmed_price_revision
+
+
+def test_incomplete_costs_reuses_validated_estimate_within_one_request(monkeypatch):
+    priced = modeled_item("canned corn", "2 cans (about 30 ounces) corn")
+    payload = freeze(priced)
+    gap = modeled_item("zucchini", "Some zucchini")
+    priced.recipe.ingredients.append(gap)
+    checked = []
+
+    def record(body):
+        if body.get("policy") == quantity_estimates.POLICY:
+            checked.append(body)
+        return checksum(body)
+
+    monkeypatch.setattr(quantity_estimates, "checksum", record)
+    request = MealSearchConstraints(budget=1000, recipe_scope="all")
+    before = incomplete_costs_from_candidates([priced.recipe], request)
+    assert before.recipes[0].known_subtotal == 74
+    assert len(checked) == 1
+
+    payload["checksum"] = "bad"
+    after = incomplete_costs_from_candidates([priced.recipe], request)
+    assert after.recipes[0].known_subtotal is None
+    assert len(checked) == 2
 
 
 @pytest.mark.parametrize(

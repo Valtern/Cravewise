@@ -11,3 +11,13 @@ Each of the 100 blank CSV rows is a slot, not an observation. Fill only after ap
 - `slices` records predeclared membership as semicolon-separated labels such as `en`, `cjk`, `constrained` or `new_catalog`; a request may belong to multiple analysis slices even though collection slots are exclusive. Define membership before ranking. New catalog membership must be established independently; never infer it from the returned rankings.
 
 Before any evaluation, validate the 100 filled entries, unique IDs, genuine and independent origins, permission, language, constraints, and cluster grouping. Freeze the cohort, eligibility, catalog, evidence, rankings and other inputs according to `backend/research/culinary_cards/evaluation-protocol.md`. Convert deliberately into that runner's `rows` structure (`id`, `cluster`, `text`, `constraints`, `slices`); this CSV is an intake template, not a ready-to-run input. Keep provenance and permissions separately in an access-controlled local record. Existing development requests are never counted as human data.
+
+### Freezing a completed intake
+
+The study coordinator verifies independent authorship and permission before entering `yes` in `reuse_authorized`. From the backend directory, run the following command with private local paths.
+
+```text
+python -m research.culinary_review_tool.freeze_intake --intake completed.csv --output frozen-cohort.json
+```
+
+The converter preserves participant clusters and wording, validates requests with the app's Phase 1 schema, and checks for duplicate requests and exact normalized matches against the development cohort. The output carries a digest of the intake. Origin references and permission records stay in the coordinator's CSV. Pass the same frozen file to `run_ablation` as `--cohort` for baseline, CPU and GPU evaluation. The baseline also takes `--sensitivity` for a separately frozen cohort. Use a new results directory for each study.

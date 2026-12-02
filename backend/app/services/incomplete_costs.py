@@ -5,11 +5,13 @@ from collections.abc import Iterable
 from datetime import UTC, datetime
 from decimal import Decimal
 from fractions import Fraction
+from functools import cache
 from hashlib import sha256
 
 from sqlalchemy.orm import Session
 
 from app.core.ingredients import UNITS, normalize_name
+from app.core.quantity_estimates import quantity_estimate_lookup
 from app.core.recipe_quality import in_recipe_scope
 from app.models import Recipe
 from app.repositories.recipes import list_recipe_candidates
@@ -45,11 +47,16 @@ def incomplete_costs_from_candidates(
             continue
         if any(item.unit not in UNITS for item in recipe.ingredients if not item.is_optional):
             continue
-        complete = evaluate_recipe(recipe, constraints, price_lookup=price_lookup)
+        estimate_lookup = cache(quantity_estimate_lookup(recipe))
+        complete = evaluate_recipe(
+            recipe, constraints, price_lookup=price_lookup, estimate_lookup=estimate_lookup
+        )
         if complete is not None:
             confirmed.append(complete)
             continue
-        result = evaluate_recipe(recipe, evaluation, price_lookup=price_lookup)
+        result = evaluate_recipe(
+            recipe, evaluation, price_lookup=price_lookup, estimate_lookup=estimate_lookup
+        )
         if result is None or result.estimated_additional_cost is not None:
             continue
         priced_lines = [

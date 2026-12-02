@@ -1,0 +1,21 @@
+{
+  "manifest": {
+    "version": "0.7.16",
+    "versionCode": 35,
+    "apkUrl": "https://github.com/Valtern/Cravewise-Releases/releases/download/v0.7.16/cravewise-v0.7.16.apk",
+    "sha256": "7282badc67e7347d17791db5eb7e9d1b3200e74914e38bcc78b3a22cbf948839",
+    "releaseNotes": [
+      "CraveWise update: Show incomplete meal prices separately and preserve strict budget results"
+    ],
+    "sourceCommit": "4c67d1bafc2e810dd92b91497b2adb42c7e230f4",
+    "sourcePr": 48
+  },
+  "apk_bytes": 55822171,
+  "verified_apk_signature_v2": true,
+  "signer_certificate_sha256": "5ef00fdc584af963683125b4b417deff2fcc3675225968b56f3b76810c316657",
+  "ci_run": 46875479104,
+  "android_run": 46876492383,
+  "railway_deployment_id": "6b14d385-9f60-4b63-afa7-575a29fe909e",
+  "railway_post_smoke_state": "SLEEPING",
+  "recorded_utc": "2026-12-02T15:21:54.2409170Z"
+}

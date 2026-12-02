@@ -1,0 +1,878 @@
+{
+  "declaration_rows": 24,
+  "eligible": 6,
+  "held": 18,
+  "chinese_broad_false_positive_lines": 29,
+  "changes": [
+    {
+      "source": "wikibooks",
+      "external_id": "173704",
+      "original_sha256": "6982526b0eceb7a1af0af7f431d5f1eaf9bdc99328d881ae7280f6ca62851660",
+      "added_tags": [
+        "vegetarian"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "30168",
+      "original_sha256": "7706d769706dad23dd91b5a6e1e98c17f63b6d3ab55fce3a4dd8783be3ba880c",
+      "added_tags": [
+        "vegetarian",
+        "vegan"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "103038",
+      "original_sha256": "0176278b4a1a649fbbe620a844c920bcb528435c82978f0f5b7c125060b05ced",
+      "added_tags": [
+        "vegetarian"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "108458",
+      "original_sha256": "943a5eab0907dac74d1482896dcf4c2668711dd453cf9f9468ace116ef469f14",
+      "added_tags": [
+        "vegetarian"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "18247",
+      "original_sha256": "5bc3cff5259d7d28e3ca4ce3bbd1075ae72dc75048ee6a5d92a8ab45b5824f0c",
+      "added_tags": [
+        "vegetarian",
+        "vegan"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "166836",
+      "original_sha256": "687546f6f9d23baf662c303f8169ba42d7c93d8a9c16e0f4784722d5aee2facd",
+      "added_tags": [
+        "vegetarian"
+      ]
+    }
+  ],
+  "meal_counts": {
+    "vegetarian": {
+      "before": 20,
+      "after": 25,
+      "gain": 5,
+      "recipes": [
+        {
+          "recipe_id": 1071,
+          "source": "wikibooks",
+          "external_id": "173704"
+        },
+        {
+          "recipe_id": 1083,
+          "source": "wikibooks",
+          "external_id": "103038"
+        },
+        {
+          "recipe_id": 1113,
+          "source": "wikibooks",
+          "external_id": "108458"
+        },
+        {
+          "recipe_id": 1121,
+          "source": "wikibooks",
+          "external_id": "18247"
+        },
+        {
+          "recipe_id": 1180,
+          "source": "wikibooks",
+          "external_id": "166836"
+        }
+      ]
+    },
+    "vegan": {
+      "before": 8,
+      "after": 9,
+      "gain": 1,
+      "recipes": [
+        {
+          "recipe_id": 1121,
+          "source": "wikibooks",
+          "external_id": "18247"
+        }
+      ]
+    }
+  },
+  "evaluated_negative_cases": [
+    {
+      "source": "wikibooks",
+      "external_id": "370553",
+      "restriction": "vegan",
+      "reason": "selected honey; agave is an alternative",
+      "blockers": [
+        "diet_not_declared"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "166836",
+      "restriction": "vegan",
+      "reason": "butter",
+      "blockers": [
+        "diet_not_declared",
+        "restriction"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "103038",
+      "restriction": "vegan",
+      "reason": "optional sour cream",
+      "blockers": [
+        "diet_not_declared",
+        "restriction"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "8329",
+      "restriction": "vegetarian",
+      "reason": "unspecified refried beans and cheese",
+      "blockers": [
+        "diet_not_declared"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-afde2c6a34186f7e",
+      "restriction": "vegetarian",
+      "reason": "oyster sauce and stock",
+      "blockers": [
+        "diet_not_declared",
+        "restriction"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-92f286f58f84ff0a",
+      "restriction": "vegetarian",
+      "reason": "oyster sauce",
+      "blockers": [
+        "diet_not_declared",
+        "restriction"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "127011",
+      "restriction": "vegetarian",
+      "reason": "tuna",
+      "blockers": [
+        "diet_not_declared",
+        "restriction"
+      ]
+    }
+  ],
+  "baseline_recipes_and_prices_unchanged": true,
+  "held_claims": [
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-02e515d6befb2d79",
+      "name": "Dry aloo gobi with potatoes and cauliflower",
+      "original_sha256": "7109d333174227b1b06b1fc70acc2c838bd00422c219e26c733ec5b4ca8c8f7f",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E5%8D%B0%E5%BA%A6%E5%9C%9F%E8%B1%86%E8%8A%B1%E8%8F%9C.md",
+      "quotes": [
+        "这道印度家常素菜以干香金黄、香料浓郁为特点，土豆绵软、花菜略带焦边，属于北印度风味。土豆和花菜富含膳食纤维与维生素 C，营养均衡。做法简单，对新手友好，从准备到出锅约需 25 分钟。"
+      ],
+      "supporting_quotes": [
+        "- 印度综合香料粉(Garam Masala)",
+        "- 印度综合香料粉 3g",
+        "13. 当*土豆用筷子可轻松戳透、花菜略有焦边*时，撒入印度综合香料粉 3g"
+      ],
+      "reason": "素菜 describes a vegetable dish, but garam masala composition and broad animal uncertainties remain; the other Chinese examples show this wording alone is unreliable.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-afde2c6a34186f7e",
+      "name": "Soy-braised winter melon",
+      "original_sha256": "7cbc1b2c95167592c2bc80307fb106f24e51b109bdbd7744fc06b219015dff77",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C.md",
+      "quotes": [
+        "红烧冬瓜是一道色泽红亮、香鲜味美的家常素菜，口感软糯入味，属于大众喜爱的中式烧菜。冬瓜本身富含水分、膳食纤维和维生素 C，具有清热解暑、利尿消肿的作用，搭配简单的调味料，营养又好消化。这道菜对初学者比较友好，操作步骤清晰，只需掌握好火候和调味，预计制作时长约 25 分钟。"
+      ],
+      "supporting_quotes": [
+        "* 鸡精",
+        "* 蚝油",
+        "* 鸡精 3 g",
+        "* 蚝油 15 ml",
+        "4. 利用锅中的剩余油，依次放入姜末、生抽、蚝油，翻炒 15 S",
+        "7. 加入鸡精、料酒、香葱翻炒后 30 S， 取出冬瓜到大碗中"
+      ],
+      "reason": "Oyster sauce and stock seasoning are required in the method; the stock composition is unspecified.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-92f286f58f84ff0a",
+      "name": "Blanched broccoli with garlic oyster sauce",
+      "original_sha256": "59a8c2a875182a8a59dd253e58a7c26c66fb03448891bb025ec0189e4baab940",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E8%A5%BF%E5%85%B0%E8%8A%B1.md",
+      "quotes": [
+        "这道家常蔬菜以蒜香浓郁、调味简单见长，西兰花焯水后软嫩或微脆，清淡鲜美。富含维生素 C、膳食纤维和多种抗氧化物质，是营养均衡的快手素菜。制作过程不难，新手也能轻松掌握，从备料到出锅一般约 15 分钟即可完成。"
+      ],
+      "supporting_quotes": [
+        "- 蚝油",
+        "- 蚝油 5 ml",
+        "7. 加入 10 ml 生抽，5 ml 蚝油，2 g 白糖，加入 30 ml 饮用水。"
+      ],
+      "reason": "Required oyster sauce is cooked and served with broccoli.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9aafc1145d54a0f4",
+      "name": "Blanched lettuce with oyster sauce",
+      "original_sha256": "57b98c706328b39991f03f7694baff06d8ca0b5bbd2fd5921a99cec9c3493ab6",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E8%9A%9D%E6%B2%B9%E7%94%9F%E8%8F%9C.md",
+      "quotes": [
+        "蚝油生菜是一道爽口鲜香的家常菜，脆嫩的生菜淋上蒜香蚝油汁，咸中带甜，属于粤菜和川菜馆都很常见的快手素菜。富含维生素和膳食纤维，有助于促进消化。做法对新手非常友好，从洗菜到出锅大约只需 15 分钟即可完成。"
+      ],
+      "supporting_quotes": [
+        "# 蚝油生菜的做法",
+        "蚝油生菜是一道爽口鲜香的家常菜，脆嫩的生菜淋上蒜香蚝油汁，咸中带甜，属于粤菜和川菜馆都很常见的快手素菜。富含维生素和膳食纤维，有助于促进消化。做法对新手非常友好，从洗菜到出锅大约只需 15 分钟即可完成。",
+        "- 蚝油",
+        "- 蚝油 6-8 ml",
+        "5. 调汁：将生抽 10 ml 、蚝油 6-8 ml 、盐 0.5 g 、 白糖 1 g 放入碗中调匀，并加入 10-15 ml 清水（凉）搅拌均匀。"
+      ],
+      "reason": "Required oyster sauce is poured over the lettuce.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "370553",
+      "name": "Peanut butter and banana smoothie",
+      "original_sha256": "01a012473be684f0e10bb6dda4ea0a8f78bc65c24ff18924fa210861850c45dd",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4682026",
+      "quotes": [
+        "* 2 [[Cookbook:Tablespoon|tbsp]] [[Cookbook:Honey|honey]] (or [[Cookbook:Agave Syrup|agave nectar]] to make it vegan)",
+        "[[Category:Vegan recipes]]"
+      ],
+      "supporting_quotes": [
+        "* 2 [[Cookbook:Tablespoon|tbsp]] [[Cookbook:Honey|honey]] (or [[Cookbook:Agave Syrup|agave nectar]] to make it vegan)",
+        "[[Category:Recipes using agave]]",
+        "[[Category:Recipes using honey]]"
+      ],
+      "reason": "The selected honey is not vegan; the explicit vegan claim requires the unselected agave alternative. No vegetarian declaration.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "202116",
+      "name": "Southwestern black beans and rice with green chiles",
+      "original_sha256": "d9b5b2d54b569116b740e956ce10cd97ace57d945354779d7eba06dc83374a6c",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4525238",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:North American cuisines|North America]] | [[Cookbook:Southwestern cuisine|Southwestern cuisine]] | [[Cookbook:Vegetarian cuisine|Vegetarian cuisine]] | [[Cookbook:Beans|Beans]] | [[Cookbook:Rice|Rice]]",
+        "[[Category:Vegan recipes|{{PAGENAME}}]]"
+      ],
+      "supporting_quotes": [
+        "* 15 [[Cookbook:Ounce|ounce]] can [[Cookbook:Black Beans|black beans]], drained",
+        "* 10 ounce can [[Cookbook:Tomato|tomatoes]] and [[Cookbook:Jalapeño|green chiles]]",
+        "* Ro-Tel makes canned tomatoes and green chiles."
+      ],
+      "reason": "Packaged canned beans and tomato/chile mix have unspecified formulations; existing animal and allergen uncertainties prohibit promotion.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "8329",
+      "name": "Soft tacos with refried beans and plant-based crumbles",
+      "original_sha256": "4b82a303a1ffe77c0cd2e54daf32c475439a8971227140f6c8778dde485cbf7c",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518777",
+      "quotes": [
+        "Cookbook:Vegetarian Soft Tacos",
+        "#Put vegetarian taco meat and refried beans in bowls and place on table.",
+        "[[Category:Vegetarian recipes]]"
+      ],
+      "supporting_quotes": [
+        "*1 [[Cookbook:Pound|pound]] [[Cookbook:Ground Beef|ground beef substitute]] (e.g. MorningStar Farms Grillers Recipe Crumbles)",
+        "*1 can [[Cookbook:Refried Beans|refried beans]]",
+        "*1 cup shredded Colby-Jack [[Cookbook:Cheese|cheese]] (or [[Cookbook:Cheddar Cheese|cheddar]])",
+        "#Add beef substitute and water. Cook for 10–15 minutes until most of the water is gone.",
+        "#Start to warm refried beans in a small pot.",
+        "#Put vegetarian taco meat and refried beans in bowls and place on table.",
+        "* The filling and refried beans keep well in the refrigerator."
+      ],
+      "reason": "Refried beans, ground-beef substitute and cheese have unspecified formulations; refried beans may contain lard and cheese may use animal rennet.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "446699",
+      "name": "Tofu saltado over pan-fried potatoes",
+      "original_sha256": "7d1492426d6104ced3d6ffef26265c690639fcbcf46ef495ee0c45b85e29fb08",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4531780",
+      "quotes": [
+        "[[Category:Vegan recipes]]"
+      ],
+      "supporting_quotes": [
+        "* 3 [[Cookbook:Teaspoon|tsp]] crispy chilli in oil",
+        "# In a storage container, mix together 2 tbsp soy sauce with 2 tsp crispy chilli. Cube the tofu and add to the mixture in the container, mixing thoroughly to marinate.",
+        "# Add the tomatoes, garlic, spices, vinegar, remaining soy sauce and crispy chilli, and 5 tbsp of water, and cook for 5 minutes."
+      ],
+      "reason": "Required chili crisp has unspecified composition; existing animal and allergen uncertainty remains.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "109334",
+      "name": "Black bean soup with fresh tomatillo salsa",
+      "original_sha256": "0e3a6b5fb6479df9547a9bb1a6056857a1c9f920c921b9b0ce4396ccc3cd7d2e",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518352",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:Cuisine of the United States|American cuisine]] | [[Cookbook:Cuisine of Mexico|Mexican cuisine]] | [[Cookbook:Vegetarian cuisine|Vegetarian Cuisine]] | [[Cookbook:beans|Beans]] | [[Cookbook:Soups|Soups]]",
+        "[[Category:Vegetarian recipes|{{PAGENAME}}]]"
+      ],
+      "supporting_quotes": [
+        "* 1 tablespoon finely-chopped canned [[Cookbook:Chipotle Pepper|chipotle chile]] (or ¼ teaspoon [[Cookbook:Cayenne Pepper|cayenne pepper]] or to taste)",
+        "* [[Cookbook:Crème Fraiche|Crème fraîche]] or [[Cookbook:Sour Cream|sour cream]], for [[Cookbook:Garnish|garnish]]",
+        "# Garnish each with a spoonful of crème fraîche and salsa.",
+        "* Crème fraîche is similar to sour cream, but richer. Look for it in the fancy cheese section.",
+        "[[Category:Recipes using crème fraîche]]"
+      ],
+      "reason": "Canned chipotle composition is unspecified and existing animal uncertainty remains; crème fraîche is dairy and permissible for vegetarian but not vegan.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "5710",
+      "name": "Coconut brown rice with kidney beans",
+      "original_sha256": "9af3d5af6707b982d5a8e391d4451d62cbb45e7860b46efe3894319e21e74dba",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4533870",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:Vegan cuisine|Vegan Cuisine]] | [[Cookbook:Caribbean cuisines|Caribbean cuisines]] | [[Cookbook:Rice|Rice]]",
+        "'''Rice an' peas''' is a traditional [[Cookbook:Caribbean cuisines|Caribbean]] dish, done easy in a [[Cookbook:Rice Cooker|rice cooker]], great for your ital-eating Rastafarian or vegan friends. There's lots of ways to cook rice an' peas, but this one is easy and hassle free.   ",
+        "[[Category:Vegan recipes]]"
+      ],
+      "supporting_quotes": [
+        "*1 [[Cookbook:Cup|cup]] [[Cookbook:Bean|bean]]s ([[Cookbook:Kidney Bean|kidney beans]], [[Cookbook:Black Bean|black beans]], [[Cookbook:Pinto Bean|pinto beans]]) (also known as \"peas\"), dried or canned",
+        "*1 cup [[Cookbook:Coconut|coconut milk]]",
+        "#Drain and rinse the beans (even canned beans) prior to use.",
+        "#Add rice, beans, water, and coconut milk to a [[Cookbook:Rice Cooker|rice cooker]]. If using a programmable cooker, set to cook for brown rice. For an on/off cooker, turn it on.",
+        "[[Category:Recipes using coconut milk]]"
+      ],
+      "reason": "Canned kidney beans and coconut milk are packaged with no full composition on source; retain hold despite vegan label.",
+      "uncertain_restrictions": []
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "4989",
+      "name": "Masaledaar chole with chapatti",
+      "original_sha256": "b20e601ea992e0a7bb827fda38ff6540862be1651f9664d5b7ad532f98511742",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518589",
+      "quotes": [
+        "[[Category:Vegan recipes|{{PAGENAME}}]]"
+      ],
+      "supporting_quotes": [
+        "*1 teaspoon [[Cookbook:Garlic|garlic]] paste",
+        "*1 teaspoon [[Cookbook:Ginger|ginger]] paste",
+        "# Add the tomatoes, ginger, and garlic paste and stir for about 1 minute.",
+        "# [[Cookbook:Garnish|Garnish]] with cilantro and serve with chapattis or paratha.",
+        "[[Category:Recipes using garlic paste]]",
+        "[[Category:Recipes using ginger paste]]"
+      ],
+      "reason": "Selected chapatti and prepared pastes have unspecified formulations; existing animal uncertainties prohibit a diet tag.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "188298",
+      "name": "Peanut and chickpea stew with zucchini over rice",
+      "original_sha256": "6a06cd17c22d58b3c860d4bbe3cc4c157071864ef41eee0e9b5198a09efe0348",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518592",
+      "quotes": [
+        "[[Category:Vegan recipes]]"
+      ],
+      "supporting_quotes": [
+        "* 2 cups of vegetable [[Cookbook:Broth|broth]]",
+        "* 4 [[Cookbook:Tablespoon|Tbsp]] crunchy, unsweetened [[Cookbook:Peanut Butter|peanut butter]]",
+        "# Cook onions in the broth until softened.",
+        "# Add chickpeas, peanut butter, spices, and soy sauce. Keep [[Cookbook:Simmering|simmering]] for 5–10 more minutes.",
+        "* If you used dry chickpeas, use the cooking water and broth half and half, instead of pure broth.",
+        "[[Category:Recipes using vegetable broth and stock]]"
+      ],
+      "reason": "Vegetable stock and prepared peanut butter have unspecified formulations; existing animal uncertainties prohibit a diet tag.",
+      "uncertain_restrictions": []
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "3484",
+      "name": "Eggplant and chickpea skillet with broccoli over rice",
+      "original_sha256": "384f9c464d410201102826ff7868dbc9dd03155298d8bc49617a8a93b8c410cf",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4610541",
+      "quotes": [
+        "}}{{recipe}} | [[Cookbook:Vegan cuisine|Vegan cuisine]]",
+        "'''Eggplant and chickpea skillet''' is a colorful and tasty dish suitable for vegans. It is important to use fresh basil in this recipe.",
+        "[[Category:Vegan recipes]]"
+      ],
+      "supporting_quotes": [
+        "*1 can (15 oz / 400 [[Cookbook:Gram|g]]) diced [[Cookbook:Tomato|tomatoes]]",
+        "*1 can (15 oz / 400 g) [[Cookbook:Chickpea|chickpeas]], drained"
+      ],
+      "reason": "Canned tomatoes and chickpeas have no full package composition; hold the vegan claim conservatively.",
+      "uncertain_restrictions": []
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "127011",
+      "name": "Tuna and sweet corn pasta with cream cheese and pesto",
+      "original_sha256": "9f6672143cd612297030ef0f2f488d492c9427b1e8e52a3b54a0cb49a76d2f7f",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4514764",
+      "quotes": [
+        "From the contributing author:<blockquote>\"I invented this recipe for children and vegetarians as it combines ingredients that they seem to love. It is also excruciatingly easy to make, and it's very tasty. The ingredients, all \"good\" ingredients, can normally be obtained in any food outlet—not necessarily a supermarket—so it is good for \"last minute\" and, lastly, it needs only one pan to cook.\"</blockquote>"
+      ],
+      "supporting_quotes": [
+        "* 1 tin of [[Cookbook:Tuna|tuna]] of equal size to the sweet corn",
+        "* 3 [[Cookbook:Teaspoon|tsp]] of [[Cookbook:Pesto|pesto]]",
+        "[[Category:Recipes using tuna]]"
+      ],
+      "reason": "Contributor mentions vegetarians but the selected recipe explicitly contains canned tuna; pesto composition is also unspecified.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457197",
+      "name": "Ethiopian mesir wat red lentil stew with berbere",
+      "original_sha256": "7bfbdc5b2447f58cf147d5606888bb57e1f7f7d87519439e8821ad6897c5f389",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518654",
+      "quotes": [
+        "'''Mesir wat''' is a delicious and spicy Ethiopian lentil [[Cookbook:Stew|stew]] that is packed with flavor. It is a popular vegetarian dish that is enjoyed as a main course or as a side dish in Ethiopian cuisine. Mesir wat is made with red lentils, aromatic spices, and a rich tomato-based sauce. It is traditionally served with injera, the traditional Ethiopian flatbread."
+      ],
+      "supporting_quotes": [
+        "'''Mesir wat''' is a delicious and spicy Ethiopian lentil [[Cookbook:Stew|stew]] that is packed with flavor. It is a popular vegetarian dish that is enjoyed as a main course or as a side dish in Ethiopian cuisine. Mesir wat is made with red lentils, aromatic spices, and a rich tomato-based sauce. It is traditionally served with injera, the traditional Ethiopian flatbread.",
+        "* 2 tablespoons [[Cookbook:berbere|berbere spice blend]]",
+        "# Stir in the berbere spice blend, tomato paste, ground cumin, ground turmeric, salt, and black pepper. Mix well to combine the spices with the onions and garlic.",
+        "# Garnish with fresh chopped parsley or cilantro. Enjoy hot with injera or bread.",
+        "* Adjust the spiciness of the stew by adding more or less berbere spice blend according to your taste preferences.",
+        "* For extra richness, you can add a tablespoon of butter or olive oil to the stew towards the end of cooking."
+      ],
+      "reason": "Berbere blend and injera have unspecified formulations, and the source offers butter as an optional variation; existing animal uncertainties remain.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456865",
+      "name": "Egyptian koshari with lentils and crispy onions",
+      "original_sha256": "c5548b4d7c41b89a1b1516dd4e6297977957c14fd306c8ddb694632548ac738d",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4515104",
+      "quotes": [
+        "'''Koshari''' is a beloved Egyptian street food that brings together a delightful combination of flavors and textures. It is a hearty and satisfying vegetarian dish made with a mixture of rice, lentils, pasta, and a flavorful tomato sauce, topped with crispy fried onions. Koshari is a true culinary gem of Egypt and is enjoyed by locals and visitors alike."
+      ],
+      "supporting_quotes": [
+        "'''Koshari''' is a beloved Egyptian street food that brings together a delightful combination of flavors and textures. It is a hearty and satisfying vegetarian dish made with a mixture of rice, lentils, pasta, and a flavorful tomato sauce, topped with crispy fried onions. Koshari is a true culinary gem of Egypt and is enjoyed by locals and visitors alike.",
+        "* 1 cup small macaroni or short [[Cookbook:Pasta|pasta]]",
+        "* 1 can (400 [[Cookbook:Gram|grams]]) chopped [[Cookbook:Tomato|tomatoes]]",
+        "# Cook the small macaroni or short pasta in a pot of salted boiling water until it is al dente. Drain the pasta in a colander and set it aside.",
+        "# To serve, layer the cooked rice, lentils, and pasta in a serving dish. Drizzle the tomato sauce generously over the top.",
+        "[[Category:Recipes using pasta and noodles]]"
+      ],
+      "reason": "Packaged macaroni and canned tomatoes have unspecified composition, and existing animal uncertainties remain.",
+      "uncertain_restrictions": [
+        "egg",
+        "peanut",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "10428",
+      "name": "Bulgur and tahini patties with carrot and scallions",
+      "original_sha256": "df7658a43d045a4c771de82ee33760cf355948a4661d2a9e8032bd9cde7daa9c",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4613390",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:Vegetarian cuisine|Vegetarian cuisine]] | [[Cookbook:Sandwiches|Sandwiches]] ",
+        "A '''bulgur burger''' is a tasty [[Cookbook:Vegetarian cuisine|vegetarian]] patty for use in [[Cookbook:Sandwiches|sandwiches]].",
+        "[[Category:Vegan recipes]]",
+        "[[Category:Vegetarian recipes]]"
+      ],
+      "supporting_quotes": [
+        "*1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Dijon Mustard|Dijon mustard]] ",
+        "#When the bulghur is ready, stir in the scallions, carrots, parsley, tahini, tomato paste, soy sauce, mustard, and pepper. With moistened hands, form the bulghur mixture into 6 to 8 burgers.",
+        "[[Category:Recipes using Dijon mustard]]"
+      ],
+      "reason": "Dijon mustard and other packaged components have unspecified formulations, with existing animal uncertainties; neither category clears the ingestion gate.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457281",
+      "name": "Ethiopian mushroom tibs with berbere and rice",
+      "original_sha256": "288a3e9c769b07f0de9e6fa2d8f7f00819f43f27e268a1a7b03908b9720ca4b5",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4510143",
+      "quotes": [
+        "'''Inguday tibs''' is a flavorful and aromatic dish made with sautéed mushrooms, onions, and a blend of spices. This vegetarian stir-fry is a popular dish in Ethiopian cuisine and is enjoyed as a main course or a side dish."
+      ],
+      "supporting_quotes": [
+        "* 1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:berbere|berbere spice blend]]",
+        "* 2 tablespoons [[Cookbook:soy sauce|soy sauce]]",
+        "# Add the berbere spice blend, paprika, cumin, turmeric, cayenne pepper, salt, and pepper. Mix well to coat the onions, garlic, and ginger with the spices.",
+        "# Drizzle the soy sauce and lemon juice over the mushrooms, and stir to evenly coat the mushrooms with the flavors."
+      ],
+      "reason": "Berbere blend and soy sauce have unspecified packaged composition; existing animal uncertainties remain.",
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ]
+    }
+  ],
+  "false_positive_evidence": [
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-4a879c3b12a8a4ef",
+      "quote": "这道广东传统名菜以鲜香嫩滑著称，虾肉清甜弹牙，蒜香浓郁扑鼻。海虾富含优质蛋白和钙、硒等微量元素，搭配蒜蓉有助杀菌开胃。做法十分简单，处理虾、铺酱、蒸制、淋油几步即成，新手也能轻松驾驭，全程约需 15 分钟。",
+      "reason": "The character is part of a nutrient or unrelated term, not a diet declaration.",
+      "original_sha256": "d8965d8b868bdba8892843fabf5c58fcad6a46fe1b92da25eaec07895e471881"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-515e68668fde3909",
+      "quote": "一份上述早餐的预估营养价值（三大营养素）如下，供热爱健身人群参考*。",
+      "reason": "营养素/營養素 means nutrient",
+      "original_sha256": "d006d502a2ee2da36da4a6a9252180b7bb4a5fced5bbb8efc5cce42439ae70d6"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-1a65efb5c3b641c0",
+      "quote": "包菜炒鸡蛋粉丝是一道咸鲜可口的家常快手菜，脆甜的包菜丝与软韧的粉丝、嫩滑的鸡蛋相互融合，口感层次丰富。包菜富含维生素和膳食纤维，鸡蛋提供优质蛋白质，胡萝卜增添营养，荤素搭配均衡。制作时需要提前浸泡粉丝，整体流程稍多但操作并不复杂，对新手有一定挑战性。从备料到出锅，大约需要 1 小时 20 分钟。",
+      "reason": "维生素/維生素 means vitamin; 荤素/葷素 describes mixed animal and vegetable foods, not a vegetarian declaration",
+      "original_sha256": "fb541726293a9f75400f609ae5731dc3fc9dd4b67818ed40a37f22c1c9005361"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-0250e6ee464f70c8",
+      "quote": "地三鲜是东北经典家常菜，茄子软糯、土豆绵香、尖椒清脆，酱香咸鲜十分下饭。食材搭配可提供丰富的维生素与膳食纤维，土豆还带来满足的碳水能量。这道菜需要油炸和快速翻炒，有一定技巧要求，新手需稍加练习，制作全程约需 40 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "0db707103ad5e9a63677f47628e8719ee46b350a3f820da08cbbfdceda1dd010"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-b9ce9dd134001c23",
+      "quote": "松仁玉米是一道口感清甜脆嫩的家常快手菜，松仁香酥、玉米甜润，属于广受欢迎的北方家常风味。玉米和松仁搭配，能提供丰富的膳食纤维、不饱和脂肪酸和多种维生素，营养均衡。做法简单，新手也能轻松驾驭，从备料到出锅一般只需大约十五 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "b99130478840b83495f3e20014a3feabbcf13844eaf4d2df16e774f809b9fa6c"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "quote": "这道经典粤菜采用白灼技法，沸水快焯保留菜心的清甜与脆嫩，根茎尤为爽口，味道清淡鲜美。富含维生素 C 和膳食纤维，低脂低热量，适合追求健康饮食的人群。做法非常简单，预估难度仅两星，一般初学者只需 15 分钟即可完成，是快速补充绿叶蔬菜的理想选择。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "803779ff7a569d6209f29fc6cf63f5167f15d32c198cd4cd268460f03cadc32f"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-a1b0c1fdfc06567c",
+      "quote": "蒜蓉空心菜是一道清脆爽口、蒜香浓郁的家常快手菜，属于典型的川式小炒风味。空心菜富含膳食纤维、维生素和钙质，有助于促进肠道蠕动。做法非常简单，对新手十分友好，从备料到出锅大约只需 15 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "74716bf9bba5c7ac89ef9a71b3f5d40902d471d014563bf6025a14a64a63e4cf"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-322c053e9c0d5664",
+      "quote": "虎皮青椒是一道家常小菜，外皮微焦起皱，口感软嫩带脆，咸鲜中透着酸甜，十分开胃下饭。青椒富含维生素 C 和膳食纤维，有助于增强免疫力、促进消化。制作过程简单明了，只需掌握按压和火候，对新手也比较友好，一般约 15 分钟就能完成。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "b49f516f967eb74688024ba32c332ee3893ad85ab0706de61ed87d6cd33e71da"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9aafc1145d54a0f4",
+      "quote": "这道菜富含维生素，做法简单，尝起来爽口又不上火。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "57b98c706328b39991f03f7694baff06d8ca0b5bbd2fd5921a99cec9c3493ab6"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-2a19546cdca86a1a",
+      "quote": "一道清淡鲜美的家常汤羹，酸甜开胃，口感嫩滑。西红柿富含维生素 C 和番茄红素，搭配鸡蛋与豆腐，能补充优质蛋白，营养均衡易吸收。做法简单，只需切配翻炒和煮制，新手也能轻松掌握，从准备到出锅大约 15 分钟即可完成。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "d4d41279075a56094a4e3ef1dcf5db1db68c04f80a9871a25fbf58af6e54c88d"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-4d2ca8f35f3b92a5",
+      "quote": "西葫芦炒鸡蛋是一道清爽可口的家常快手菜，西葫芦软嫩多汁、鸡蛋鲜香松软，加入西红柿后更添酸甜风味，十分下饭。鸡蛋提供优质蛋白质和卵磷脂，西葫芦含有丰富的维生素 C 和膳食纤维，搭配食用营养均衡。制作过程简单，对新手非常友好，从备料到出锅一般初学者只需 15 分钟即可完成。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "84c063778e12767e012fe968536af526e75645750b33e20df7aa9f05246c5302"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9190d44233e72745",
+      "quote": "酸辣开胃的经典家常菜，口感脆爽，色泽鲜亮，属于大众喜爱的快手小炒。土豆提供碳水化合物和钾元素，辣椒富含维生素 C，有助于增进食欲。操作步骤简单明了，对新手十分友好，从备料到出锅大约只需 20 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "c6bf903ae1c79e1089f32bffb79a14dd4d2bea58d1a2f90330f164b0b4f3f3cb"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-598880791fadadb7",
+      "quote": "雷椒皮蛋是一道卖相朴实但风味十足的家常凉菜，青椒的焦香与皮蛋的醇滑交融，酸辣开胃，尤其适合夏日佐餐。皮蛋富含蛋白质和矿物质，青椒提供丰富的维生素 C，大蒜则有助增进食欲。整道菜操作简单，新手也能轻松驾驭，从备料到完成大约只需 15 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "34c016bbcefff7f48cfe41ac35173271b70c848e0c1f04ebd349e939c473f2e3"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-cf76d9b00d1d4cfd",
+      "quote": "韭菜炒蛋是一道经典的家常菜，韭菜香气浓郁，鸡蛋嫩滑鲜美，简单易做，营养丰富。韭菜含有丰富的维生素和纤维素，鸡蛋提供优质蛋白质。这道菜制作简单，原材料易得，特别适合厨房新手入门，从头备菜到盛盘出锅大约只需 10 分钟。",
+      "reason": "维生素/維生素 means vitamin; 纤维素/纖維素 means cellulose",
+      "original_sha256": "b6adaa156b2a5d821069e12fd84544e323e02f7fe305c65645dc93fb03669561"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-708eac43f7297750",
+      "quote": "这是一道清爽快手的家常小炒，咸鲜适口，黄瓜脆嫩、鸡蛋软滑、火腿增香，属于大众化的中式家常菜。鸡蛋提供优质蛋白，黄瓜富含维生素和水分，火腿补充风味，整体营养均衡。烹饪步骤简单明了，难度很低，对厨房新手非常友好。从备菜到出锅，全程只需约 10 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "aed1ca323c2ef072dfb82bd7bffd4e3289d69222bbeb416f636c59b62924dd7e"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-e21f5bfb5fe6ef44",
+      "quote": "咖喱肥牛是一道浓郁下饭的家常菜，咖喱的辛香与肥牛的脂香融合，搭配土豆、胡萝卜等蔬菜，口感绵软醇厚。富含蛋白质、维生素和钙质，荤素搭配均衡。做法简单，对新手友好，一般只需 40 分钟就能端上餐桌，很适合作为便当菜。",
+      "reason": "维生素/維生素 means vitamin; 荤素/葷素 describes mixed animal and vegetable foods, not a vegetarian declaration",
+      "original_sha256": "2caf8f28aab2078702e3e6a6620fff325524dd77a03ff2bb998948e9b17beb73"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-aa59c235ffc20cda",
+      "quote": "一道家常小炒，咸香微辣，牛肉滑嫩入味，尖椒清脆爽口。牛肉提供优质蛋白和铁，尖椒富含维生素 C，搭配起来营养均衡。虽然腌制需要一些耐心，但操作步骤明确，新手也能上手，难度适中。从备料到出锅大约需要 1 小时。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "2eb23c0b34b5e368a7e7fea6f18a42a51968eccd59f43d143ad0ad75b56e30b3"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c52f0bf257da0b3c",
+      "quote": "手工水饺是一道中式经典主食，皮薄馅大、鲜美多汁，饱腹又可以根据个人口味随意调味。猪肉馅提供优质蛋白质和脂肪，搭配韭菜还能补充维生素与膳食纤维。这道菜品对新手来说难度较高，需要掌握和面、擀皮、调馅和煮饺的火候，预计制作时间约 3 小时。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "7f8d99109472b07cb8459259fbfde9c97d8294e811c6a8f3b539e44110268adc"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-e9ddad293a47544b",
+      "quote": "这道家常煎饼融合了腊肉的咸香与茄子的软糯，外皮酥脆、内里绵润，是一道充满乡土风味的米粉主食。它富含碳水化合物和优质蛋白质，茄子还能提供膳食纤维和维生素，荤素搭配营养均衡。制作难度中等，需要掌握面糊稠度和煎制火候，但初学者跟着步骤操作也能成功。从备料到出锅大约需要 30 分钟。",
+      "reason": "维生素/維生素 means vitamin; 荤素/葷素 describes mixed animal and vegetable foods, not a vegetarian declaration",
+      "original_sha256": "b791429b6e60e7154cf5465fe6b415e6cde3844bd0cc00442dc7d41a0de6e5b7"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c638d9f85df8f09c",
+      "quote": "酱拌荞麦面酸甜可口、清凉爽滑，是一道简单快手的家常凉拌面。荞麦面富含膳食纤维和蛋白质，搭配黄瓜、胡萝卜增添清爽口感与维生素，营养均衡。只需煮面、切菜、拌入老干妈，几步搞定，对新手非常友好，一般约 20 分钟便可完成。冷藏后食用风味更佳。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "ee253318dee83882497b63fa08ec1c6663de135c2e69da5fd0eddd24471f4b72"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-93eb7c2440893496",
+      "quote": "这道菜以黄油与芥末的奇妙搭配为亮点，虾肉紧实弹嫩，酱汁浓郁辛香，是一道新派海鲜菜肴。虾肉富含优质蛋白和多种微量元素，营养均衡。制作难度适中，只要提前备好料、控制火候，新手也能成功。从处理活虾到出锅，大约需要 30 分钟。",
+      "reason": "The character is part of a nutrient or unrelated term, not a diet declaration.",
+      "original_sha256": "d970f49cc663ea364df5607c890bf0ae5b7808c1df05e8d174c4afe5d786c530"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-288b3f0b016a90e1",
+      "quote": "咕噜肉是一道经典粤式家常菜，酸甜开胃、外酥里嫩，菠萝的果香让肉块吃起来格外清爽解腻。猪肉提供优质蛋白质，青椒和菠萝则补充维生素与膳食纤维。这道菜的难点在于掌握炸肉的火候，对新手略有挑战，但只要按步骤操作便能成功。从腌制到出锅，全程大约需要 40 分钟，很适合为家人做一道下饭快菜。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "feab7e9b1e056c2ec52a471604e08d5884d536c0a4d5b7352b0bcf1ab3508972"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-3a4b1f2e6d2d06c0",
+      "quote": "猪肉白菜炖粉条是东北地区经典的家常炖菜，汤汁浓郁咸鲜，五花肉软烂、粉条吸饱肉香后滑韧入味，白菜清甜解腻。整道菜荤素搭配均衡，能提供蛋白质、维生素和碳水化合物，营养饱腹。制作过程需要一些耐心，特别是粉条处理和炖煮火候，对新手有一定挑战，但按步骤操作不易失败，从头到尾大约需要 45 分钟即可上桌。",
+      "reason": "维生素/維生素 means vitamin; 荤素/葷素 describes mixed animal and vegetable foods, not a vegetarian declaration",
+      "original_sha256": "ff930ac08e956ace8584c99e0b30de2f45879a39e5d0ceab9db864aa7e7a1508"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-6f41690d80c8a8b2",
+      "quote": "豆豉鲮鱼油麦菜是一道咸香下饭的快手家常小炒，源于粤式罐头菜肴，油麦菜清脆、鲮鱼酥香。荤素搭配，富含蛋白质和膳食纤维。做法简单，对新手十分友好，一般十五分钟即可完成。",
+      "reason": "荤素/葷素 describes mixed animal and vegetable foods, not a vegetarian declaration",
+      "original_sha256": "c681e57c88a55666cbbadd2e29b7d5e0e016bea5070ab642bcd7b6898212d2cb"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-41754f839cbffa65",
+      "quote": "辣椒炒肉是一道湘味浓郁的家常菜，辣椒干香微焦，肉片滑嫩入味，咸鲜微辣十分下饭。猪肉富含优质蛋白质和 B 族维生素，青椒则提供丰富的维生素 C。这道菜需要掌握干煸和快炒的火候，适合有一定烹饪基础的朋友尝试。从备料到出锅，大约需要 30 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "8f5e1bc1aa149abf2a9e0b5b7a9a9a636d9dd5d8afa15464d9af7b7cdc277d4d"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-636808171f3d3a8b",
+      "quote": "这是一道源自印度的经典咖喱菜肴，以烤制后再炖煮的鸡腿肉搭配番茄、黄油和奶油制成的酱汁，口感醇厚丝滑，酸甜微辣，带有独特的香料复合香气。鸡肉、酸奶和腰果提供了丰富的蛋白质与健康脂肪，番茄和香料也带来一定的维生素与抗氧化物。制作有一定挑战，需要掌握火候和香料的平衡，加上腌制时间共约 1 小时 45 分钟方可完成。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "a53278ad66dc72372dd5b13be89fdfb9cb84ee24da19415da51217149979a8c0"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-a4b59bbb98523c61",
+      "quote": "蚝油三鲜菇是一道鲜美滑嫩的家常快手菜，菌菇吸饱蚝油酱汁，口感软滑有嚼劲，带着微微辣意，清爽不腻。富含植物蛋白、膳食纤维和多种维生素，搭配西蓝花营养均衡。制作简单，新手也能轻松掌握，从备料到出锅仅需 大约 15 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "c2581b940bc3682d53fe0d1911f225195829e153d25fc059c1f3deadaedd43e5"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-a294a849e9a5f7fe",
+      "quote": "莴笋叶煎饼是一道简单快手的家常小吃，口感外酥里嫩，带有莴笋叶的清香味。莴笋叶富含维生素和膳食纤维，搭配鸡蛋补充优质蛋白，营养均衡。制作过程无需复杂技巧，只需搅拌并煎制两面，新手也很容易上手，预计从备料到出锅仅需 大约 10 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "ad9ef92dab5e2ab6dcf569714053276dfe163464669c7f4f504483b8d7ee99b5"
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "298548",
+      "quote": "*Some people use Sazón Completo for the seasoning. Although it is not authentic, you can also add 1 tsp ajinomoto (味の素), which is similar.",
+      "reason": "味の素 is a seasoning name",
+      "original_sha256": "6fb47d59325ec3b1747ea9386517e06878789f1befb7ffed6f4e368496aa096e"
+    }
+  ],
+  "original_evidence_file_sha256": "e6ac0ff8c00afc23d9ddb141b9605692c71fb0d53be46d9cceb3e24aa47c30cf",
+  "declaration_rows_by_source": {
+    "howtocook": 4,
+    "wikibooks": 20
+  },
+  "chinese_broad_false_positive_rows": 29,
+  "note": "Wikibooks 30168 is tagged vegetarian and vegan but classified as a side, so it is excluded from default meal counts.",
+  "reproduction": "From backend: .venv\\Scripts\\python.exe -m research.everyday_sources.declared_diets --report research/everyday_sources/declared-diets-report.json",
+  "ledger": "research/everyday_sources/declared-diets.json"
+}

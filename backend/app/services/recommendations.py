@@ -14,7 +14,7 @@ from app.core.ingredient_relationships import related_forms
 from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize_name
 from app.core.modeled_prices import EVIDENCE_PRIORITY, model_payload, usable_model
 from app.core.pricing import STALE_DAYS, purchase_cost
-from app.core.quantity_estimates import usable_quantity_estimate
+from app.core.quantity_estimates import quantity_estimate_lookup
 from app.core.recipe_curation import safety_review, serving_instructions, uncertain_restrictions
 from app.core.recipe_quality import in_recipe_scope, recipe_quality
 from app.models import IngredientPrice, Recipe, RecipeIngredient
@@ -149,6 +149,7 @@ def evaluate_recipe(
     *,
     excluded: Counter | None = None,
     price_lookup: Callable[..., IngredientPrice | None] | None = None,
+    estimate_lookup: Callable[[RecipeIngredient], dict | None] | None = None,
 ) -> Recommendation | None:
     lookup = price_lookup or reference_price
 
@@ -174,6 +175,7 @@ def evaluate_recipe(
     approximate = False
     review = safety_review(recipe)
     display_measures = review.get("display_measures", {})
+    estimate_lookup = estimate_lookup or quantity_estimate_lookup(recipe)
     for item in sorted(recipe.ingredients, key=lambda item: item.ingredient.normalized_name):
         if item.is_optional:
             continue
@@ -207,7 +209,7 @@ def evaluate_recipe(
         quantity = item.quantity
         estimate = None
         if reason in {"unknown_quantity", "unpriced"}:
-            estimate = usable_quantity_estimate(item)
+            estimate = estimate_lookup(item)
             if estimate:
                 quantity = Decimal(estimate["quantity"])
                 price = lookup(item, constraints.currency, unit=estimate["unit"])
@@ -322,10 +324,10 @@ def recommend_from_candidates(
     constraints: MealSearchConstraints,
     *,
     categories: dict[str, int] | None = None,
+    ranker: Callable[[list[Recommendation]], tuple[list[Recommendation], str]] | None = None,
 ) -> RecommendationResponse:
     feasible = []
-    documents = {}
-    rerank_documents = {}
+    eligible_recipes = []
     distribution, excluded = Counter(), Counter()
     category_total = 0
     price_lookup = request_price_lookup(datetime.now(UTC))
@@ -345,12 +347,8 @@ def recommend_from_candidates(
         result = evaluate_recipe(recipe, constraints, excluded=excluded, price_lookup=price_lookup)
         if result is not None:
             feasible.append(result)
-            if constraints.craving:
-                documents[result.id] = recipe_text(recipe)
-                if verifier_enabled():
-                    from app.services.craving_reranker import recipe_evidence
-
-                    rerank_documents[result.id] = recipe_evidence(recipe)
+            if ranker is None and constraints.craving:
+                eligible_recipes.append(recipe)
     price_revision = (
         confirmed_price_revision(feasible)
         if constraints.budget is not None and constraints.budget > 0 and not constraints.cook_now
@@ -371,11 +369,10 @@ def recommend_from_candidates(
             result.id,
         )
     )
-    feasible, craving_status = rank_feasible(
-        feasible,
-        documents,
-        constraints.craving,
-        rerank_documents=rerank_documents,
+    feasible, craving_status = (
+        rank_craving(feasible, eligible_recipes, constraints.craving)
+        if ranker is None
+        else ranker(feasible)
     )
     categories = distribution if categories is None else categories
     categories = {kind: count for kind, count in categories.items() if kind != "incomplete"}
@@ -398,6 +395,21 @@ def recommend_from_candidates(
         total_feasible=len(feasible),
         recommendations=feasible[constraints.offset : constraints.offset + constraints.limit],
     )
+
+
+def rank_craving(feasible, recipes, craving):
+    documents, rerank_documents = {}, {}
+    if craving:
+        eligible = {row.id for row in feasible}
+        verify = verifier_enabled()
+        for recipe in recipes:
+            if recipe.id in eligible:
+                documents[recipe.id] = recipe_text(recipe)
+                if verify:
+                    from app.services.craving_reranker import recipe_evidence
+
+                    rerank_documents[recipe.id] = recipe_evidence(recipe)
+    return rank_feasible(feasible, documents, craving, rerank_documents=rerank_documents)
 
 
 def recommend_meals(session: Session, constraints: MealSearchConstraints) -> RecommendationResponse:

@@ -1,0 +1,121 @@
+{
+  "baseline_recipes": 927,
+  "replay_recipes": 1085,
+  "dry_run_additions": 158,
+  "additions": 158,
+  "retry_additions": 0,
+  "prices_added": 0,
+  "existing_prices_preserved": true,
+  "existing_recipes_preserved": true,
+  "measured_ingredient_rows": 606,
+  "nullable_ingredient_rows": 941,
+  "by_source": {
+    "howtocook": 54,
+    "wikibooks": 95,
+    "basedcooking": 9
+  },
+  "categories": {
+    "main": 115,
+    "breakfast": 9,
+    "snack": 4,
+    "side": 27,
+    "beverage": 3
+  },
+  "correction_version": "everyday-source-coverage-second-reviewed",
+  "payload_sha256": "76685e661147d5c1cee3573fb0919250a12250c8756ea5818559e52cf8c6d3eb",
+  "snapshot_file_sha256": "7e6f0e9afe261de0a669b1c578fe65e4a4a6f9e7342b0eebaede2a9f2000a5ae",
+  "v4_snapshot_file_sha256": "2f0b3e859aefbcbc3f501032ad04154747fc137b018965072238aa64585e61ca",
+  "v4_report_file_sha256": "9d630ab8016d96e520c1c3e75ca68eff36c6f2fda02cc5b46e8ba0c12abaefac",
+  "v4_payload_sha256": "3f87bbfd3aa61b875e1908ee27fc94ed2e9235302f517636fb6ec21d2678998e",
+  "baseline_payload_sha256": "64f9f66858448f82e75ef4f0af2b8edbaefe2cf9e390664cde8c01cbdc82e462",
+  "exact_v4_delta": [
+    {
+      "recipe_id": 1071,
+      "source": "wikibooks",
+      "external_id": "173704",
+      "original_sha256": "6982526b0eceb7a1af0af7f431d5f1eaf9bdc99328d881ae7280f6ca62851660",
+      "added_tags": [
+        "vegetarian"
+      ]
+    },
+    {
+      "recipe_id": 1076,
+      "source": "wikibooks",
+      "external_id": "30168",
+      "original_sha256": "7706d769706dad23dd91b5a6e1e98c17f63b6d3ab55fce3a4dd8783be3ba880c",
+      "added_tags": [
+        "vegetarian",
+        "vegan"
+      ]
+    },
+    {
+      "recipe_id": 1083,
+      "source": "wikibooks",
+      "external_id": "103038",
+      "original_sha256": "0176278b4a1a649fbbe620a844c920bcb528435c82978f0f5b7c125060b05ced",
+      "added_tags": [
+        "vegetarian"
+      ]
+    },
+    {
+      "recipe_id": 1113,
+      "source": "wikibooks",
+      "external_id": "108458",
+      "original_sha256": "943a5eab0907dac74d1482896dcf4c2668711dd453cf9f9468ace116ef469f14",
+      "added_tags": [
+        "vegetarian"
+      ]
+    },
+    {
+      "recipe_id": 1121,
+      "source": "wikibooks",
+      "external_id": "18247",
+      "original_sha256": "5bc3cff5259d7d28e3ca4ce3bbd1075ae72dc75048ee6a5d92a8ab45b5824f0c",
+      "added_tags": [
+        "vegetarian",
+        "vegan"
+      ]
+    },
+    {
+      "recipe_id": 1180,
+      "source": "wikibooks",
+      "external_id": "166836",
+      "original_sha256": "687546f6f9d23baf662c303f8169ba42d7c93d8a9c16e0f4784722d5aee2facd",
+      "added_tags": [
+        "vegetarian"
+      ]
+    }
+  ],
+  "changed_index_documents": {
+    "ordinary": [],
+    "source_aware": []
+  },
+  "operator_input": {
+    "derivation": "research.everyday_sources.second_replay_adjudicated.load_correction(baseline)",
+    "canonical_hash_encoding": "UTF-8 JSON, sorted keys, ensure_ascii=false, compact",
+    "bundle_sha256": "ee96f10bc1269f74e58fa50711094a53f7ec15ba1d4889ce8ff55faaaa6986ac",
+    "evidence_sha256": "28ca0eaa1f75a83f3bb8f1f8f2127abb6677322001fbfa5202cda168fb737124",
+    "ledger_sha256": "cb54eadb506a24d6f12328e0816d5a62aaf97064e0461ca00baa4fba50338f1c",
+    "pinned_input_file_sha256": {
+      "backend/research/culinary_cards/catalog-safety-927.json.gz": "d33c8f75e4c1d221635404ef76acc66ff60da5ffc5c8224a39436ef727770406",
+      "backend/research/everyday_sources/second-candidates-v2.json.gz": "7c01e4acd63f1b8e43d8620fbe60276912eae5b87eb98ae6678a80d58432a0a4",
+      "backend/research/everyday_sources/second-source-evidence-v2.json.gz": "6b1b73803568fa391547382ef7840127a1d8efba6b150d9772504e3b3d6069ae",
+      "backend/research/everyday_sources/second-v2-exact-change-ledger.json": "faa537fd301ecba0c4253789c90090805ad7444dbf3789cdd242db3dc3819a38",
+      "backend/research/everyday_sources/second-candidates.json.gz": "eb3d466f6c0af895a88ef9fc80f1cd373105de05df3751f4c02abcb67aebebdb",
+      "backend/research/everyday_sources/second-source-evidence.json.gz": "e6ac0ff8c00afc23d9ddb141b9605692c71fb0d53be46d9cceb3e24aa47c30cf",
+      "backend/research/everyday_sources/final-1085-catalog.json.gz": "7cc8f8316c5c7266c678681dd08edf08a0f841e472287571e18d0aa98721a130",
+      "backend/research/everyday_sources/final-1085-feasibility.json": "6f37f40949fcf10f633e9a52e3f9b0c4e6141f787654ea268d945587a9bc6578",
+      "backend/research/everyday_sources/second_replay_v3.py": "8db0f6b4640c456fe28d7ed17225ff46a90ed426980a6cbacc18283f1684771b",
+      "backend/research/everyday_sources/second-adjudication-overlay.json": "a8697434824d734ae78ff43187d0524b4c069f1d454c385866e109a7ae513109",
+      "backend/research/everyday_sources/second_replay_adjudicated.py": "8f306709132bb046b64951299bfb3fae9529fe76845f08cbb59a95ff507bc61e",
+      "backend/research/everyday_sources/declared-diets.json": "151848d8536be6c2695540162b2d846b419ca413fd763c2540a2f4b9e5f2b136",
+      "backend/research/everyday_sources/declared_diets.py": "7c6fc7aacae999c7950a516af7cf17e96223466c42a34765ba89affe52f2384e"
+    },
+    "baseline_recipes": 927,
+    "admitted": 158,
+    "held": 8,
+    "total": 1085,
+    "publisher_rows": 166,
+    "reviewed_bundle_sha256": "abc1ef17c0c07eb1779b104b713e59a95b1b67ebf7f30d8ecf6bef8290efcd9b"
+  }
+}

@@ -18,7 +18,10 @@ from app.models import Customer, CustomerPreference, CustomerSession, Ingredient
 from app.repositories.recipes import list_recipe_candidates
 from app.services import semantic, source_evidence
 from ops import promote_culinary_expansion as expansion
-from research.culinary_cards.catalog_replay import seed_public
+from ops import verify_culinary_expansion_indexes as indexes
+from research.culinary_cards.catalog_replay import meal_counts, seed_public
+from research.everyday_sources import ordinary_release, reviewed_release
+from research.everyday_sources import second_replay_v3 as v3
 from research.everyday_sources.second_replay_v2 import verify_serving
 from research.phase1.snapshot import candidates
 
@@ -30,18 +33,45 @@ def release():
     return expansion.load_release(EVIDENCE)
 
 
-def test_release_is_pinned_to_corrected_replay_and_excludes_all_holds(release):
+def test_release_is_pinned_to_reviewed_replay_and_excludes_all_holds(release):
     assert len(release.baseline["recipes"]) == 927
-    assert len(release.final["recipes"]) == 1085
-    assert len(release.bundle["recipes"]) == 158
-    assert len(release.held) == 8
+    assert len(release.final["recipes"]) == 1067
+    assert len(release.bundle["recipes"]) == 140
+    assert len(release.held) == 26
     assert not release.held & release.quality.keys()
-    assert release.bundle["correction_version"] == "everyday-source-coverage-second-v3"
+    assert release.bundle["correction_version"] == ordinary_release.VERSION
+    assert release.final["recipes"][:927] == release.baseline["recipes"]
+    assert (
+        release.final["ingredients"][: len(release.baseline["ingredients"])]
+        == (release.baseline["ingredients"])
+    )
+    assert all(
+        not row["prices"]
+        for row in release.final["ingredients"][len(release.baseline["ingredients"]) :]
+    )
 
 
 def test_tampered_ledger_refuses_to_load(tmp_path):
     (tmp_path / "second-v2-exact-change-ledger.json").write_text("{}", encoding="utf-8")
     with pytest.raises(ValueError, match="Frozen expansion input changed"):
+        expansion.load_release(tmp_path)
+
+
+@pytest.mark.parametrize("name", [ordinary_release.SNAPSHOT, ordinary_release.REPORT])
+def test_legacy_release_files_cannot_replace_reviewed_freeze(tmp_path, name):
+    ledger = v3.V2_LEDGER
+    (tmp_path / ledger.name).write_bytes(ledger.read_bytes())
+    for artifact in (ordinary_release.SNAPSHOT, ordinary_release.REPORT):
+        source = (
+            {
+                ordinary_release.SNAPSHOT: reviewed_release.SNAPSHOT,
+                ordinary_release.REPORT: reviewed_release.REPORT,
+            }[artifact]
+            if artifact == name
+            else artifact
+        )
+        (tmp_path / artifact).write_bytes((EVIDENCE / source).read_bytes())
+    with pytest.raises(ValueError, match=f"Frozen expansion input changed: {name}"):
         expansion.load_release(tmp_path)
 
 
@@ -54,7 +84,8 @@ def test_original_166_cannot_be_loaded_as_the_corrected_release(tmp_path, monkey
         expansion.load_release(EVIDENCE)
 
 
-def test_write_is_held_before_the_database_is_opened():
+def test_write_is_held_before_the_database_is_opened(monkeypatch):
+    monkeypatch.setattr(expansion, "RELEASE_READY", False)
     engine = create_engine("sqlite://")
     try:
         with pytest.raises(ValueError, match="pending independent review"):
@@ -90,6 +121,19 @@ def test_source_window_splits_preserve_full_text_without_truncation():
     assert windows[0][0] == 0 and windows[-1][1] == len(text)
     assert all(left[1] > right[0] for left, right in pairwise(windows))
     assert all(len(tokenizer.encode(f"Title. {text[a:b]}").ids) <= 256 for a, b in windows)
+
+
+@pytest.mark.parametrize(
+    ("verify", "base", "message"),
+    [
+        (indexes._verify_ordinary, semantic.INDEX_PATH, "Ordinary coverage, lineage"),
+        (indexes._verify_source, indexes.SOURCE_PATH, "Source-Aware representation, lineage"),
+    ],
+)
+def test_serving_index_cannot_pass_as_reviewed(verify, base, message, release):
+    baseline, full = candidates(release.baseline), candidates(release.final)
+    with pytest.raises(ValueError, match=f"{message}|Frozen serving index differs"):
+        verify(base, base, baseline, full, release.snapshot_sha256)
 
 
 @pytest.fixture
@@ -166,18 +210,18 @@ def test_full_normal_replay_uses_read_only_preview_preserves_rows_and_retries(
     finally:
         event.remove(target, "before_cursor_execute", record_sql)
     assert (preview["recipes"], preview["recipes_added"], preview["ingredients_added"]) == (
-        1085,
-        158,
-        143,
+        1067,
+        140,
+        126,
     )
-    assert preview["dry_run"] and not preview["release_ready"]
+    assert preview["dry_run"] and preview["release_ready"] == expansion.RELEASE_READY
     assert all(sql.split()[0].upper() in {"PRAGMA", "SELECT", "BEGIN"} for sql in preview_sql)
     assert "PRAGMA query_only = ON" in preview_sql
     assert _all_rows(target) == before
 
     monkeypatch.setattr(expansion, "RELEASE_READY", True)
     applied = expansion.activate(target, EVIDENCE, dry_run=False)
-    assert (applied["recipes"], applied["recipes_added"], applied["prices_added"]) == (1085, 158, 0)
+    assert (applied["recipes"], applied["recipes_added"], applied["prices_added"]) == (1067, 140, 0)
     committed = _all_rows(target)
     assert all(
         committed[table] == rows for table, rows in before.items() if table not in expansion.CATALOG
@@ -188,21 +232,26 @@ def test_full_normal_replay_uses_read_only_preview_preserves_rows_and_retries(
     assert CANONICAL == declared_before
     with Session(target) as session:
         recipes = list_recipe_candidates(session, serving=True)
-        assert len(recipes) == 1085
-        assert sum(recipe.id > 8000 for recipe in recipes) == 158
+        assert len(recipes) == 1067
+        assert sum(recipe.id > 8000 for recipe in recipes) == 140
         assert _documents(recipes) == _documents(candidates(release.final))
     with Session(target) as session:
-        _, _, ledger = expansion.second_replay_v3.load_correction(release.baseline)
+        _, _, ledger = v3.load_correction(release.baseline)
         ledger["changes"] = [
             row
             for row in ledger["changes"]
             if expansion.second_replay_v2.record_key(row) not in release.held
         ]
-        assert verify_serving(session, release.bundle, ledger)["held_recipes_absent"] == 8
+        ledger["held"] = [
+            {"source": source, "external_id": external} for source, external in release.held
+        ]
+        assert verify_serving(session, release.bundle, ledger)["held_recipes_absent"] == 26
+        counts = meal_counts(session, datetime.fromisoformat(release.final["captured_at"]))
+        assert (counts["vegetarian"]["count"], counts["vegan"]["count"]) == (24, 9)
 
     for dry_run in (True, False):
         retry = expansion.activate(target, EVIDENCE, dry_run=dry_run)
-        assert retry["recipes"] == 1085 and retry["recipes_added"] == 0
+        assert retry["recipes"] == 1067 and retry["recipes_added"] == 0
         assert _all_rows(target) == committed
 
 
@@ -221,7 +270,7 @@ def test_writer_lock_and_full_rollback_on_post_promotion_failure(target, monkeyp
     def fail_after_insert(session, selected, snapshot, catalog):
         verify(session, selected, snapshot, catalog)
         if snapshot is selected.final:
-            assert len(catalog[Recipe.__table__]) - len(before[Recipe.__table__]) == 158
+            assert len(catalog[Recipe.__table__]) - len(before[Recipe.__table__]) == 140
             raise ValueError("Injected verification failure after flush")
 
     monkeypatch.setattr(expansion, "_verify", fail_after_insert)

@@ -1,0 +1,23 @@
+{
+  "measured_utc": "2026-12-02T12:04:02.566927+00:00",
+  "budget_twd": 300,
+  "recipe_scope": "meals",
+  "empty_pantry": true,
+  "git_commit": "4c67d1bafc2e810dd92b91497b2adb42c7e230f4",
+  "deployment_id": "6b14d385-9f60-4b63-afa7-575a29fe909e",
+  "confirmed": 33,
+  "incomplete": 404,
+  "known_subtotal": 394,
+  "price_unavailable": 10,
+  "overlapping_ids": 0,
+  "verified_line_subtotals": 404,
+  "confirmed_price_revision": "684c6f24b167930d79b1e33ac2efe8bd8cfd5b3675cf5bc8ba346340c1fecc6a",
+  "page_roundtrip_seconds": [
+    6.367,
+    3.939,
+    4.086,
+    4.289,
+    8.399,
+    3.417
+  ]
+}

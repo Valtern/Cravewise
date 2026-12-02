@@ -54,6 +54,12 @@ def test_paired_metrics_exclude_unknown_answerability_and_report_slices():
     assert result["answerability"] == {"answerable": 1, "unanswerable": 0, "unknown": 1}
     assert result["primary"]["arm2"]["useful_at_1"] == 1
     assert result["differences"]["arm2"]["useful_at_1"]["bootstrap_95"] == [1, 1]
+    criteria = result["numerical_criteria"]
+    assert criteria["useful_at_1"]["gain_met"] is True
+    assert criteria["useful_at_1"]["paired_ci_above_zero"] is None
+    assert criteria["complete_at_5"]["gain_met"] is False
+    assert criteria["en_no_net_loss"] and criteria["constrained_no_net_loss"]
+    assert criteria["gpu_ceiling_85_percent_met"] and criteria["gpu_ceiling_share"] == 1.0
     assert result["slices"]["constrained"]["arm0"]["useful_at_1"] == 0
 
 
@@ -82,6 +88,17 @@ def test_scope_review_uses_original_grades_without_rewriting_frozen_run():
     reviewed["answerability_reviews"][0]["answerability"] = "unanswerable"
     with pytest.raises(ValueError, match="fully judged"):
         evaluate(run, reviewed, samples=10)
+
+
+def test_frozen_answerability_also_requires_eligible_source_judgments():
+    grades = labels()
+    grades["judgments"][1]["grade"] = 1
+    with pytest.raises(ValueError, match="reviewed complete match"):
+        evaluate(example(), grades)
+    run = example()
+    run["results"][0]["answerability"] = "unanswerable"
+    with pytest.raises(ValueError, match="fully judged eligible set"):
+        evaluate(run, labels())
 
 
 def test_blinded_packet_hides_ids_systems_and_ranking_order():
