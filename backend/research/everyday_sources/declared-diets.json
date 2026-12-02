@@ -1,0 +1,2845 @@
+{
+  "policy": "declared-diets-v1",
+  "original_evidence_file_sha256": "e6ac0ff8c00afc23d9ddb141b9605692c71fb0d53be46d9cceb3e24aa47c30cf",
+  "scanned_retained_rows": 158,
+  "screen": "vegan|vegetarian|素食|素菜|全素|纯素|純素|斋菜|齋菜|斋食|齋食|素主义|素主義",
+  "claims": [
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-02e515d6befb2d79",
+      "name": "Dry aloo gobi with potatoes and cauliflower",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E5%8D%B0%E5%BA%A6%E5%9C%9F%E8%B1%86%E8%8A%B1%E8%8F%9C.md",
+      "original_sha256": "7109d333174227b1b06b1fc70acc2c838bd00422c219e26c733ec5b4ca8c8f7f",
+      "quotes": [
+        "这道印度家常素菜以干香金黄、香料浓郁为特点，土豆绵软、花菜略带焦边，属于北印度风味。土豆和花菜富含膳食纤维与维生素 C，营养均衡。做法简单，对新手友好，从准备到出锅约需 25 分钟。"
+      ],
+      "add_tags": [],
+      "reason": "素菜 describes a vegetable dish, but garam masala composition and broad animal uncertainties remain; the other Chinese examples show this wording alone is unreliable.",
+      "existing_tags": [],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "potato",
+            "original": "土豆 2 个（约 250g），去皮切块（约 2cm 大小）",
+            "source_locator": "q1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cauliflower",
+            "original": "花菜 1 个（约 300g），掰成小朵",
+            "source_locator": "q2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "洋葱 1 个（约 100g），切碎",
+            "source_locator": "q3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato",
+            "original": "番茄 1 个（约 100g），切碎",
+            "source_locator": "q4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ginger",
+            "original": "生姜 8g，磨碎",
+            "source_locator": "q5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "大蒜 3 瓣（约 9g），切碎",
+            "source_locator": "q6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "chili",
+            "original": "青辣椒 1 根，切碎",
+            "source_locator": "q7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking oil",
+            "original": "食用油 30ml",
+            "source_locator": "q8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cumin seed",
+            "original": "孜然籽 3g",
+            "source_locator": "q9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "turmeric",
+            "original": "姜黄粉 3g",
+            "source_locator": "q10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ground red chili pepper",
+            "original": "红辣椒粉 3g",
+            "source_locator": "q11",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "coriander seed",
+            "original": "香菜粉 5g",
+            "source_locator": "q12",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garam masala",
+            "original": "印度综合香料粉 3g",
+            "source_locator": "q13",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "盐 5g",
+            "source_locator": "q14",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "coriander leaf",
+            "original": "香菜叶 15g（装饰用）",
+            "source_locator": "q15",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "1. 将土豆去皮切成约 2cm 的块状\n2. 将花菜掰成均匀的小朵，大朵可用刀切小\n3. 在炒锅中倒入 30ml 食用油，中火加热\n4. 油热后放入孜然籽 3g，炸至*孜然籽变深色且散发香味*（约 10 秒，注意不要炸糊）\n5. 放入切碎的洋葱，翻炒至*洋葱变透明微黄*（约 3-4 分钟）\n6. 加入生姜、大蒜和青辣椒，翻炒 1 分钟\n7. 加入切碎的番茄，翻炒至*番茄软烂*（约 2-3 分钟）\n8. 加入姜黄粉 3g、红辣椒粉 3g、香菜粉 5g、盐 5g\n9. 翻炒 1 分钟，使香料与蔬菜融合\n10. 放入土豆块，翻炒 2 分钟使土豆表面裹上香料\n11. 放入花菜朵，轻轻翻拌均匀\n12. 盖上锅盖，转中小火，**焖 12-15 分钟**，期间每 3-4 分钟打开翻炒一次防止粘锅\n13. 当*土豆用筷子可轻松戳透、花菜略有焦边*时，撒入印度综合香料粉 3g\n14. 翻炒 1 分钟\n15. 关火，撒上香菜叶，盛盘"
+      },
+      "supporting_quotes": [
+        "- 印度综合香料粉(Garam Masala)",
+        "- 印度综合香料粉 3g",
+        "13. 当*土豆用筷子可轻松戳透、花菜略有焦边*时，撒入印度综合香料粉 3g"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-afde2c6a34186f7e",
+      "name": "Soy-braised winter melon",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C.md",
+      "original_sha256": "7cbc1b2c95167592c2bc80307fb106f24e51b109bdbd7744fc06b219015dff77",
+      "quotes": [
+        "红烧冬瓜是一道色泽红亮、香鲜味美的家常素菜，口感软糯入味，属于大众喜爱的中式烧菜。冬瓜本身富含水分、膳食纤维和维生素 C，具有清热解暑、利尿消肿的作用，搭配简单的调味料，营养又好消化。这道菜对初学者比较友好，操作步骤清晰，只需掌握好火候和调味，预计制作时长约 25 分钟。"
+      ],
+      "add_tags": [],
+      "reason": "Oyster sauce and stock seasoning are required in the method; the stock composition is unspecified.",
+      "existing_tags": [
+        "contains-gluten",
+        "contains-seafood",
+        "contains-soy"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "winter melon",
+            "original": "冬瓜 300 g",
+            "source_locator": "q1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking oil",
+            "original": "食用油 50 ml",
+            "source_locator": "q2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking wine",
+            "original": "料酒 2 ml",
+            "source_locator": "q3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "culinary starch (botanical source unspecified)",
+            "original": "淀粉 10 g",
+            "source_locator": "q4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "light soy sauce",
+            "original": "生抽 10 ml",
+            "source_locator": "q5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "dark soy sauce",
+            "original": "老抽 15 ml",
+            "source_locator": "q6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "stock seasoning (composition unspecified)",
+            "original": "鸡精 3 g",
+            "source_locator": "q7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "green onion",
+            "original": "香葱 0.5 根",
+            "source_locator": "q8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ginger",
+            "original": "姜末 1 粒",
+            "source_locator": "q9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "oyster sauce",
+            "original": "蚝油 15 ml",
+            "source_locator": "q10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "5. 重新倒入冬瓜，翻炒 30 S 后，加入开水，水要没过冬瓜表面，大火煮 10 分钟\n8. 锅中剩余汤汁保留，倒入水淀粉，煮开后汤汁浇灌在冬瓜表面\n\n![红烧冬瓜-预览图-1](./1.jpeg)\n![红烧冬瓜-预览图-2](./2.jpeg)",
+            "source_locator": "s5,s8",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "1. 冬瓜去皮，切 边长不超过 2cm 小块\n2. 起锅烧油，放入冬瓜，缓缓翻滚煎炸 2 分钟 ，直至冬瓜表面泛金黄色\n3. 取出冬瓜，放入大碗备用\n4. 利用锅中的剩余油，依次放入姜末、生抽、蚝油，翻炒 15 S\n5. 重新倒入冬瓜，翻炒 30 S 后，加入开水，水要没过冬瓜表面，大火煮 10 分钟\n6. 加入老抽上色，继续煮，直至冬瓜软糯（筷子可以轻松插近冬瓜）\n7. 加入鸡精、料酒、香葱翻炒后 30 S， 取出冬瓜到大碗中\n8. 锅中剩余汤汁保留，倒入水淀粉，煮开后汤汁浇灌在冬瓜表面"
+      },
+      "supporting_quotes": [
+        "* 鸡精",
+        "* 蚝油",
+        "* 鸡精 3 g",
+        "* 蚝油 15 ml",
+        "4. 利用锅中的剩余油，依次放入姜末、生抽、蚝油，翻炒 15 S",
+        "7. 加入鸡精、料酒、香葱翻炒后 30 S， 取出冬瓜到大碗中"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-92f286f58f84ff0a",
+      "name": "Blanched broccoli with garlic oyster sauce",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E8%A5%BF%E5%85%B0%E8%8A%B1.md",
+      "original_sha256": "59a8c2a875182a8a59dd253e58a7c26c66fb03448891bb025ec0189e4baab940",
+      "quotes": [
+        "这道家常蔬菜以蒜香浓郁、调味简单见长，西兰花焯水后软嫩或微脆，清淡鲜美。富含维生素 C、膳食纤维和多种抗氧化物质，是营养均衡的快手素菜。制作过程不难，新手也能轻松掌握，从备料到出锅一般约 15 分钟即可完成。"
+      ],
+      "add_tags": [],
+      "reason": "Required oyster sauce is cooked and served with broccoli.",
+      "existing_tags": [
+        "contains-gluten",
+        "contains-seafood",
+        "contains-soy"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "broccoli",
+            "original": "西兰花 约 200 g （约 1/2 中等大小的西兰花）\n西兰花 1 个",
+            "source_locator": "q1,i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "大蒜 3-4 瓣",
+            "source_locator": "q2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "light soy sauce",
+            "original": "生抽 10 ml",
+            "source_locator": "q3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "oyster sauce",
+            "original": "蚝油 5 ml",
+            "source_locator": "q4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "sugar",
+            "original": "白糖 2 g",
+            "source_locator": "q5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "3. 锅中加入 1000 ml 饮用水，大火烧开。\n7. 加入 10 ml 生抽，5 ml 蚝油，2 g 白糖，加入 30 ml 饮用水。",
+            "source_locator": "s3,s7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking oil",
+            "original": "6. 热锅，加入 10 ml 食用油。油温升高后，放入 大蒜末，小火煸炒出香味。",
+            "source_locator": "s6",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "1. 将 西兰花 切成小朵，清洗干净。\n2. 将 大蒜 去皮，切成蒜末，备用。\n3. 锅中加入 1000 ml 饮用水，大火烧开。\n4. 放入 西兰花，保持大火 **煮 2-3 分钟**，至 西兰花 颜色变翠绿，口感变软。\n5. 将 煮好的 西兰花 捞出，沥干水分，摆入盘中，备用。\n6. 热锅，加入 10 ml 食用油。油温升高后，放入 大蒜末，小火煸炒出香味。\n7. 加入 10 ml 生抽，5 ml 蚝油，2 g 白糖，加入 30 ml 饮用水。\n8. 将锅中汤汁烧开。\n9. 将烧好的蒜蓉汁 均匀淋在盘中的 西兰花 上。"
+      },
+      "supporting_quotes": [
+        "- 蚝油",
+        "- 蚝油 5 ml",
+        "7. 加入 10 ml 生抽，5 ml 蚝油，2 g 白糖，加入 30 ml 饮用水。"
+      ]
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9aafc1145d54a0f4",
+      "name": "Blanched lettuce with oyster sauce",
+      "revision_url": "https://github.com/Anduin2017/HowToCook/blob/3dfa950f6daf0a5b311fc46619f1b559bac980c4/dishes/vegetable_dish/%E8%9A%9D%E6%B2%B9%E7%94%9F%E8%8F%9C.md",
+      "original_sha256": "57b98c706328b39991f03f7694baff06d8ca0b5bbd2fd5921a99cec9c3493ab6",
+      "quotes": [
+        "蚝油生菜是一道爽口鲜香的家常菜，脆嫩的生菜淋上蒜香蚝油汁，咸中带甜，属于粤菜和川菜馆都很常见的快手素菜。富含维生素和膳食纤维，有助于促进消化。做法对新手非常友好，从洗菜到出锅大约只需 15 分钟即可完成。"
+      ],
+      "add_tags": [],
+      "reason": "Required oyster sauce is poured over the lettuce.",
+      "existing_tags": [
+        "contains-gluten",
+        "contains-seafood",
+        "contains-soy"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "lettuce",
+            "original": "生菜 1 棵( 200 g ± 50 )",
+            "source_locator": "q1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "oyster sauce",
+            "original": "蚝油 6-8 ml",
+            "source_locator": "q2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "大蒜 4-5 瓣（做成蒜泥或切碎）",
+            "source_locator": "q3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "light soy sauce",
+            "original": "生抽 6 ml\n5. 调汁：将生抽 10 ml 、蚝油 6-8 ml 、盐 0.5 g 、 白糖 1 g 放入碗中调匀，并加入 10-15 ml 清水（凉）搅拌均匀。",
+            "source_locator": "q4,s5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "盐 0.5 g\n2. 热锅，先放 1 L 清水（凉），然后在锅内放入 2 ml - 3 ml 食用油和 0.5 g 盐，等待锅中的水煮沸。\n5. 调汁：将生抽 10 ml 、蚝油 6-8 ml 、盐 0.5 g 、 白糖 1 g 放入碗中调匀，并加入 10-15 ml 清水（凉）搅拌均匀。",
+            "source_locator": "q5,s2,s5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "sugar",
+            "original": "白糖 1 g",
+            "source_locator": "q6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking oil",
+            "original": "食用油 5-8 ml\n2. 热锅，先放 1 L 清水（凉），然后在锅内放入 2 ml - 3 ml 食用油和 0.5 g 盐，等待锅中的水煮沸。\n6. 再开火，热锅，放入食用油 5-8 ml，油热放入蒜泥。",
+            "source_locator": "q7,s2,s6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "2. 热锅，先放 1 L 清水（凉），然后在锅内放入 2 ml - 3 ml 食用油和 0.5 g 盐，等待锅中的水煮沸。\n5. 调汁：将生抽 10 ml 、蚝油 6-8 ml 、盐 0.5 g 、 白糖 1 g 放入碗中调匀，并加入 10-15 ml 清水（凉）搅拌均匀。",
+            "source_locator": "s2,s5",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "1. 生菜洗净并去掉烂菜叶。\n2. 热锅，先放 1 L 清水（凉），然后在锅内放入 2 ml - 3 ml 食用油和 0.5 g 盐，等待锅中的水煮沸。\n3. 水沸后，放入生菜，将**每一片**生菜叶都焯水 10 s。\n4. 捞出生菜，控干水份，摆盘 。\n5. 调汁：将生抽 10 ml 、蚝油 6-8 ml 、盐 0.5 g 、 白糖 1 g 放入碗中调匀，并加入 10-15 ml 清水（凉）搅拌均匀。\n6. 再开火，热锅，放入食用油 5-8 ml，油热放入蒜泥。\n7. 等待有蒜香飘出，倒入调好的汁，煮沸即可，立马关火。\n8. 将锅中的汤汁均匀地**浇**在生菜上。"
+      },
+      "supporting_quotes": [
+        "# 蚝油生菜的做法",
+        "蚝油生菜是一道爽口鲜香的家常菜，脆嫩的生菜淋上蒜香蚝油汁，咸中带甜，属于粤菜和川菜馆都很常见的快手素菜。富含维生素和膳食纤维，有助于促进消化。做法对新手非常友好，从洗菜到出锅大约只需 15 分钟即可完成。",
+        "- 蚝油",
+        "- 蚝油 6-8 ml",
+        "5. 调汁：将生抽 10 ml 、蚝油 6-8 ml 、盐 0.5 g 、 白糖 1 g 放入碗中调匀，并加入 10-15 ml 清水（凉）搅拌均匀。"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "370553",
+      "name": "Peanut butter and banana smoothie",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4682026",
+      "original_sha256": "01a012473be684f0e10bb6dda4ea0a8f78bc65c24ff18924fa210861850c45dd",
+      "quotes": [
+        "* 2 [[Cookbook:Tablespoon|tbsp]] [[Cookbook:Honey|honey]] (or [[Cookbook:Agave Syrup|agave nectar]] to make it vegan)",
+        "[[Category:Vegan recipes]]"
+      ],
+      "add_tags": [],
+      "reason": "The selected honey is not vegan; the explicit vegan claim requires the unselected agave alternative. No vegetarian declaration.",
+      "existing_tags": [
+        "contains-peanut"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "almond milk",
+            "original": "* 1 [[Cookbook:Cup|cup]] unsweetened [[Cookbook:Almond Milk|almond milk]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "banana",
+            "original": "* 1 [[Cookbook:Banana|banana]], peeled",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "honey",
+            "original": "* 2 [[Cookbook:Tablespoon|tbsp]] [[Cookbook:Honey|honey]] (or [[Cookbook:Agave Syrup|agave nectar]] to make it vegan)",
+            "source_locator": "i3",
+            "selected_source_text": "2 tbsp honey",
+            "is_optional": false
+          },
+          {
+            "canonical": "peanut butter",
+            "original": "* 2 tbsp [[Cookbook:Peanut Butter|peanut butter]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ice",
+            "original": "* About 2 cups ice",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Blend the unsweetened almond milk, peeled banana, honey, peanut butter and ice until smooth. Serve immediately."
+      },
+      "supporting_quotes": [
+        "* 2 [[Cookbook:Tablespoon|tbsp]] [[Cookbook:Honey|honey]] (or [[Cookbook:Agave Syrup|agave nectar]] to make it vegan)",
+        "[[Category:Recipes using agave]]",
+        "[[Category:Recipes using honey]]"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "173704",
+      "name": "Swiss rösti potato patties",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4503543",
+      "original_sha256": "6982526b0eceb7a1af0af7f431d5f1eaf9bdc99328d881ae7280f6ca62851660",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:Vegetarian cuisine|Vegetarian]] | [[Cookbook:European cuisines|European cuisines]]",
+        "[[Category:Vegetarian recipes]]"
+      ],
+      "add_tags": [
+        "vegetarian"
+      ],
+      "reason": "Vegetarian category and selected potato, vegetable oil, salt and pepper agree; retain oil-related peanut and soy holds.",
+      "existing_tags": [],
+      "uncertain_restrictions": [
+        "peanut",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "potato",
+            "original": "* 1 [[Cookbook:Potato|potato]] (either washed or peeled)",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking oil",
+            "original": "* 1 [[Cookbook:Tablespoon|tbsp]] [[Cookbook:Vegetable oil|vegetable oil]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "Add salt and pepper to taste, and serve.",
+            "source_locator": "s6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "pepper (color unspecified)",
+            "original": "Add salt and pepper to taste, and serve.",
+            "source_locator": "s6",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Grate the potato into a dish, and squeeze out the excess moisture, discarding the liquid.\nSplit the mixture into two even piles.\nPour the oil into a frying pan and heat moderately.\nPlace the two piles separately onto the pan, pushing down on top of them with a spatula in order to ensure that the piles stay intact.\nFry until the underside is golden brown, then carefully flip and cook the other side.\nAdd salt and pepper to taste, and serve."
+      },
+      "supporting_quotes": []
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "30168",
+      "name": "Kinpira-style carrots with sesame and shoyu",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4629803",
+      "original_sha256": "7706d769706dad23dd91b5a6e1e98c17f63b6d3ab55fce3a4dd8783be3ba880c",
+      "quotes": [
+        "[[Category:Vegan recipes]]",
+        "[[Category:Vegetarian recipes]]"
+      ],
+      "add_tags": [
+        "vegetarian",
+        "vegan"
+      ],
+      "reason": "Both categories match selected carrots, sesame oil, water and shoyu. Shoyu and gluten/soy tags remain.",
+      "existing_tags": [
+        "contains-gluten",
+        "contains-soy"
+      ],
+      "uncertain_restrictions": [],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "carrot",
+            "original": "*250 g (½ lb) [[Cookbook:Carrot|carrot]]s, [[Cookbook:Julienne|julienned]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "sesame oil",
+            "original": "*1 Tbsp [[cookbook:Vegetable oil|vegetable oil]], preferably [[Cookbook:Sesame Oil|sesame oil]]",
+            "source_locator": "i2",
+            "selected_source_text": "sesame oil",
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "*[[Cookbook:Water|Water]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "soy sauce",
+            "original": "*Tamari or shoyu [[Cookbook:Soy Sauce|soy sauce]], to taste",
+            "source_locator": "i4",
+            "selected_source_text": "shoyu soy sauce",
+            "is_optional": false
+          }
+        ],
+        "instructions": "Julienne the carrots. Briefly sauté them in sesame oil. Add water to reach halfway up the carrots. Cover and simmer briefly over medium-low heat. Season with shoyu and serve."
+      },
+      "supporting_quotes": []
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "202116",
+      "name": "Southwestern black beans and rice with green chiles",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4525238",
+      "original_sha256": "d9b5b2d54b569116b740e956ce10cd97ace57d945354779d7eba06dc83374a6c",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:North American cuisines|North America]] | [[Cookbook:Southwestern cuisine|Southwestern cuisine]] | [[Cookbook:Vegetarian cuisine|Vegetarian cuisine]] | [[Cookbook:Beans|Beans]] | [[Cookbook:Rice|Rice]]",
+        "[[Category:Vegan recipes|{{PAGENAME}}]]"
+      ],
+      "add_tags": [],
+      "reason": "Packaged canned beans and tomato/chile mix have unspecified formulations; existing animal and allergen uncertainties prohibit promotion.",
+      "existing_tags": [],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "cooked rice",
+            "original": "* 2 [[Cookbook:Cup|cups]] cooked [[Cookbook:Rice|rice]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "canned black bean",
+            "original": "* 15 [[Cookbook:Ounce|ounce]] can [[Cookbook:Black Beans|black beans]], drained",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "canned tomatoes and green chilies",
+            "original": "* 10 ounce can [[Cookbook:Tomato|tomatoes]] and [[Cookbook:Jalapeño|green chiles]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cumin",
+            "original": "* ½ [[Cookbook:Teaspoon|tsp]] [[Cookbook:Cumin|cumin]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "In medium saucepan, combine beans, tomatoes and green chiles mix, and cumin.\nHeat through.\nServe over hot rice."
+      },
+      "supporting_quotes": [
+        "* 15 [[Cookbook:Ounce|ounce]] can [[Cookbook:Black Beans|black beans]], drained",
+        "* 10 ounce can [[Cookbook:Tomato|tomatoes]] and [[Cookbook:Jalapeño|green chiles]]",
+        "* Ro-Tel makes canned tomatoes and green chiles."
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "103038",
+      "name": "Black bean chili with chipotle and ancho",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4523913",
+      "original_sha256": "0176278b4a1a649fbbe620a844c920bcb528435c82978f0f5b7c125060b05ced",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:Cuisine of the United States|American Cuisine]] | [[Cookbook:Vegetarian cuisine|Vegetarian Cuisine]] | [[Cookbook:beans|Beans]] | [[Cookbook:Chili|Chili]]",
+        "[[Category:Vegetarian recipes|Black Bean Chili]]"
+      ],
+      "add_tags": [
+        "vegetarian"
+      ],
+      "reason": "Vegetarian category matches selected beans, corn oil, vegetables and spices; optional sour cream is dairy and permitted under historical vegetarian policy.",
+      "existing_tags": [
+        "contains-dairy"
+      ],
+      "uncertain_restrictions": [],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "dried black bean",
+            "original": "* 3½ [[Cookbook:cup|cup]]s (8 [[Cookbook:Deciliter|dL]]) dried [[Cookbook:Black Bean|black beans]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "corn oil",
+            "original": "* 2 [[Cookbook:tablespoon|tablespoon]]s (30 [[Cookbook:Milliliter|mL]]) [[Cookbook:Corn Oil|corn oil]] or other [[Cookbook:Vegetable Oil|vegetable oil]]",
+            "source_locator": "i2",
+            "selected_source_text": "corn oil",
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "* 1 medium [[Cookbook:Onion|onion]], [[Cookbook:Dice|diced]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "* 2 [[Cookbook:clove|cloves]] [[Cookbook:garlic|garlic]], [[Cookbook:Mincing|minced]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "chipotle pepper",
+            "original": "* 1 [[Cookbook:Chipotle Pepper|chipotle]] chile",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ancho pepper",
+            "original": "* ¼ ancho [[Cookbook:Chiles|chile]]",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cumin",
+            "original": "* 1 tablespoon (15 mL) [[Cookbook:cumin|cumin]]",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "paprika",
+            "original": "* 1 tablespoon (15 mL) [[Cookbook:paprika|paprika]]",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "oregano",
+            "original": "* 1 tablespoon (15 mL) dried [[Cookbook:oregano|oregano]]",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "* ¾ tablespoon (11 mL) sea [[Cookbook:salt|salt]]",
+            "source_locator": "i10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cayenne pepper",
+            "original": "* ⅛ [[Cookbook:teaspoon|teaspoon]] (1 mL) [[Cookbook:Cayenne Pepper|cayenne pepper]]",
+            "source_locator": "i11",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "red wine vinegar",
+            "original": "* 2 tablespoons (30 mL) wine [[Cookbook:vinegar|vinegar]] (red or white)",
+            "source_locator": "i12",
+            "selected_source_text": "red",
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato",
+            "original": "* 1½ cups (350 mL) diced [[Cookbook:tomato|tomato]]es",
+            "source_locator": "i13",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato puree",
+            "original": "* 1½ cups (350 mL) [[Cookbook:tomato|tomato]] puree",
+            "source_locator": "i14",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "* 4 cups (1 [[Cookbook:Liter|L]]) [[Cookbook:water|water]]\nPlace beans in a large pot, add with enough water to cover by 2 inches (2.5 cm), and allow to soak overnight. Drain beans and cover again with fresh water. Bring to boil, reduce heat, and simmer for 2 hours.",
+            "source_locator": "i15,s1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "sour cream",
+            "original": "* [[Cookbook:sour cream|Sour cream]] for [[Cookbook:garnish|garnish]]",
+            "source_locator": "i16",
+            "selected_source_text": null,
+            "is_optional": true
+          }
+        ],
+        "instructions": "Cover the black beans with water and soak overnight. Drain, cover them with fresh water, bring to a boil and simmer for two hours.\nHeat the corn oil over medium-high heat. Sauté onion until tender. Stir in garlic, chipotle, ancho, cumin, paprika, oregano, salt, cayenne and red wine vinegar and cook for 5–10 minutes.\nAdd diced tomatoes, tomato purée and the listed water. Bring to a boil, lower the heat and simmer for 10 minutes. Stir in the cooked beans and their liquid. Simmer for another hour. Serve with sour cream if desired."
+      },
+      "supporting_quotes": []
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "8329",
+      "name": "Soft tacos with refried beans and plant-based crumbles",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518777",
+      "original_sha256": "4b82a303a1ffe77c0cd2e54daf32c475439a8971227140f6c8778dde485cbf7c",
+      "quotes": [
+        "Cookbook:Vegetarian Soft Tacos",
+        "#Put vegetarian taco meat and refried beans in bowls and place on table.",
+        "[[Category:Vegetarian recipes]]"
+      ],
+      "add_tags": [],
+      "reason": "Refried beans, ground-beef substitute and cheese have unspecified formulations; refried beans may contain lard and cheese may use animal rennet.",
+      "existing_tags": [
+        "contains-dairy",
+        "contains-gluten"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "chili powder",
+            "original": "*2 [[Cookbook:Tablespoon|tablespoons]] [[Cookbook:Chilli Powder|chilli powder]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "paprika",
+            "original": "*1½ tablespoons [[Cookbook:Paprika|paprika]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "*1 [[Cookbook:Cup|cup]] [[Cookbook:Dice|diced]] [[Cookbook:Onion|onions]]\n*1 cup chopped [[Cookbook:Onion|onion]]",
+            "source_locator": "i3,i12",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "*½ tablespoon [[Cookbook:Salt|salt]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "*2 cloves [[Cookbook:Mince|minced]] [[Cookbook:Garlic|garlic]]",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ground red chili pepper",
+            "original": "*1 dash [[Cookbook:Red Pepper|red pepper]]",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ground-beef substitute (composition unspecified)",
+            "original": "*1 [[Cookbook:Pound|pound]] [[Cookbook:Ground Beef|ground beef substitute]] (e.g. MorningStar Farms Grillers Recipe Crumbles)",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "*1 cup [[Cookbook:Water|water]]",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "flour tortilla",
+            "original": "*8 [[Cookbook:Tortilla|flour tortillas]]",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "canned refried beans",
+            "original": "*1 can [[Cookbook:Refried Beans|refried beans]]",
+            "source_locator": "i10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato",
+            "original": "*1 [[Cookbook:Tomato|tomato]], chopped",
+            "source_locator": "i11",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "lettuce",
+            "original": "*2 cups shredded [[Cookbook:Lettuce|lettuce]]",
+            "source_locator": "i13",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cheddar cheese",
+            "original": "*1 cup shredded Colby-Jack [[Cookbook:Cheese|cheese]] (or [[Cookbook:Cheddar Cheese|cheddar]])",
+            "source_locator": "i14",
+            "selected_source_text": "cheddar",
+            "is_optional": false
+          },
+          {
+            "canonical": "sour cream",
+            "original": "*[[Cookbook:Sour Cream|sour cream]]",
+            "source_locator": "i15",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Brown the first onion portion over medium-low heat. Add garlic, chilli powder, paprika, salt and red pepper and cook for 1 minute.\nAdd the plant-based crumbles and water. Cook for 10–15 minutes until most of the water evaporates.\nWarm the refried beans in a small pot. Chop or shred tomato, the remaining onion, lettuce and cheddar.\nIn a separate pan over medium-low heat, lightly brown the tortillas on both sides. Serve with the beans, cooked crumbles and the toppings including sour cream."
+      },
+      "supporting_quotes": [
+        "*1 [[Cookbook:Pound|pound]] [[Cookbook:Ground Beef|ground beef substitute]] (e.g. MorningStar Farms Grillers Recipe Crumbles)",
+        "*1 can [[Cookbook:Refried Beans|refried beans]]",
+        "*1 cup shredded Colby-Jack [[Cookbook:Cheese|cheese]] (or [[Cookbook:Cheddar Cheese|cheddar]])",
+        "#Add beef substitute and water. Cook for 10–15 minutes until most of the water is gone.",
+        "#Start to warm refried beans in a small pot.",
+        "#Put vegetarian taco meat and refried beans in bowls and place on table.",
+        "* The filling and refried beans keep well in the refrigerator."
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "108458",
+      "name": "Creamy cayenne tomato soup",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4525247",
+      "original_sha256": "943a5eab0907dac74d1482896dcf4c2668711dd453cf9f9468ace116ef469f14",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:Cuisine of the United States|American cuisine]] | [[Cookbook:Vegetarian cuisine|Vegetarian Cuisine]] | [[Cookbook:Soups|Soups]]",
+        "[[Category:Vegetarian recipes]]"
+      ],
+      "add_tags": [
+        "vegetarian"
+      ],
+      "reason": "Vegetarian category matches tomatoes, cream and seasonings; dairy is permitted under historical vegetarian policy.",
+      "existing_tags": [
+        "contains-dairy"
+      ],
+      "uncertain_restrictions": [],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "tomato",
+            "original": "* 4 [[Cookbook:Cup|cups]] [[Cookbook:Dice|diced]] [[Cookbook:Tomato|tomatoes]] (canned is fine)",
+            "source_locator": "i1",
+            "selected_source_text": "diced tomatoes",
+            "is_optional": false
+          },
+          {
+            "canonical": "cream",
+            "original": "* 4 cups [[cookbook:Cream|heavy cream]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "sugar",
+            "original": "* 1 [[Cookbook:Teaspoon|tsp]] [[Cookbook:Sugar|sugar]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "white pepper",
+            "original": "* ½ tsp [[Cookbook:Pepper|ground white pepper]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "* ¼ tsp [[Cookbook:Salt|salt]]",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "granulated garlic",
+            "original": "* ¼ tsp [[Cookbook:Garlic Powder|granulated garlic]]",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cayenne pepper",
+            "original": "* ⅛ tsp [[Cookbook:Cayenne Pepper|cayenne]]",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "In a blender or food processor, working in batches if necessary, puree tomatoes, cream, sugar, pepper, salt, garlic and cayenne.\nTransfer soup to a saucepan and bring to a boil over high heat.\nReduce heat and simmer, stirring occasionally, until soup thickens, 20–30 minutes.\nServe hot."
+      },
+      "supporting_quotes": []
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "446699",
+      "name": "Tofu saltado over pan-fried potatoes",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4531780",
+      "original_sha256": "7d1492426d6104ced3d6ffef26265c690639fcbcf46ef495ee0c45b85e29fb08",
+      "quotes": [
+        "[[Category:Vegan recipes]]"
+      ],
+      "add_tags": [],
+      "reason": "Required chili crisp has unspecified composition; existing animal and allergen uncertainty remains.",
+      "existing_tags": [
+        "contains-gluten",
+        "contains-soy"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "firm tofu",
+            "original": "* 400 [[Cookbook:Gram|g]] firm [[Cookbook:Tofu|tofu]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "chili crisp (composition unspecified)",
+            "original": "* 3 [[Cookbook:Teaspoon|tsp]] crispy chilli in oil",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking oil",
+            "original": "* 6 [[Cookbook:Tablespoon|tbsp]] [[Cookbook:Vegetable oil|vegetable oil]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "soy sauce",
+            "original": "* 6 tbsp [[Cookbook:Soy Sauce|soy sauce]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "red onion",
+            "original": "* 2 [[Cookbook:Onion|red onions]]",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "bell pepper",
+            "original": "* 2 red [[Cookbook:Bell Pepper|bell peppers]]",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "* 4 [[Cookbook:Garlic|garlic]] cloves, [[Cookbook:Mincing|minced]] or crushed",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "coriander seed",
+            "original": "* 2 tsp ground [[Cookbook:Coriander|coriander]]",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cumin",
+            "original": "* 2 tsp ground [[Cookbook:Cumin|cumin]]",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "white wine vinegar",
+            "original": "* 1 tbsp rice [[Cookbook:Vinegar|wine vinegar]] or white wine vinegar",
+            "source_locator": "i10",
+            "selected_source_text": "white wine vinegar",
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato",
+            "original": "* 500 g [[Cookbook:Tomato|tomatoes]]",
+            "source_locator": "i11",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "potato",
+            "original": "* 500 g [[Cookbook:Potato|potatoes]]",
+            "source_locator": "i12",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "mint",
+            "original": "* 30 g fresh [[Cookbook:Mint|mint]]",
+            "source_locator": "i13",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "coriander leaf",
+            "original": "* 30 g [[Cookbook:Cilantro|fresh coriander]] (cilantro)",
+            "source_locator": "i14",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "Add the tomatoes, garlic, spices, vinegar, remaining soy sauce and crispy chilli, and 5 tbsp of water, and cook for 5 minutes.",
+            "source_locator": "s7",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Mix two tablespoons of the soy sauce with two teaspoons of chili crisp. Toss with the cubed tofu to marinate.\nDice potatoes in one-centimeter cubes. Fry in the vegetable oil 15–20 minutes and drain.\nSlice the onions and bell peppers. Fry the tofu in the same pan for 10 minutes and drain. Cut the tomatoes into eighths and deseed them.\nFry onions 5 minutes, then peppers another 3 minutes. Add tomatoes, garlic, coriander, cumin, white wine vinegar, the remaining soy sauce and chili crisp, and 5 tablespoons water. Cook for 5 minutes.\nChop mint and cilantro. Add tofu with about 40 g of the mixed herbs and toss. Serve over the potatoes and top with the remaining herbs."
+      },
+      "supporting_quotes": [
+        "* 3 [[Cookbook:Teaspoon|tsp]] crispy chilli in oil",
+        "# In a storage container, mix together 2 tbsp soy sauce with 2 tsp crispy chilli. Cube the tofu and add to the mixture in the container, mixing thoroughly to marinate.",
+        "# Add the tomatoes, garlic, spices, vinegar, remaining soy sauce and crispy chilli, and 5 tbsp of water, and cook for 5 minutes."
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "109334",
+      "name": "Black bean soup with fresh tomatillo salsa",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518352",
+      "original_sha256": "0e3a6b5fb6479df9547a9bb1a6056857a1c9f920c921b9b0ce4396ccc3cd7d2e",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:Cuisine of the United States|American cuisine]] | [[Cookbook:Cuisine of Mexico|Mexican cuisine]] | [[Cookbook:Vegetarian cuisine|Vegetarian Cuisine]] | [[Cookbook:beans|Beans]] | [[Cookbook:Soups|Soups]]",
+        "[[Category:Vegetarian recipes|{{PAGENAME}}]]"
+      ],
+      "add_tags": [],
+      "reason": "Canned chipotle composition is unspecified and existing animal uncertainty remains; crème fraîche is dairy and permissible for vegetarian but not vegan.",
+      "existing_tags": [
+        "contains-dairy"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "dried black bean",
+            "original": "* 1 [[Cookbook:Pound|pound]] dried [[Cookbook:Black Bean|black beans]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking oil",
+            "original": "* 2 [[Cookbook:Tablespoon|tablespoons]] [[Cookbook:Vegetable Oil|vegetable oil]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "* 2 [[Cookbook:Onion|large onions]], [[Cookbook:Dice|finely diced]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "* 4–6 [[Cookbook:Garlic|cloves garlic]], [[Cookbook:Mince|minced]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "* 6 [[Cookbook:Cup|cups]] [[Cookbook:Water|cold water]]\nPick over the beans to remove any debris. Soak if desired and drain.",
+            "source_locator": "i5,s1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato",
+            "original": "* 1 cup peeled, seeded, and [[Cookbook:Chopping|chopped]] [[Cookbook:Tomato|tomato]] (fresh or canned)\n* 1 large tomato, finely diced",
+            "source_locator": "i6,i12",
+            "selected_source_text": "tomato",
+            "is_optional": false
+          },
+          {
+            "canonical": "epazote",
+            "original": "* 1 small sprig fresh or dried [[Cookbook:Epazote|epazote]] (optional)",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": true
+          },
+          {
+            "canonical": "canned chipotle pepper",
+            "original": "* 1 tablespoon finely-chopped canned [[Cookbook:Chipotle Pepper|chipotle chile]] (or ¼ teaspoon [[Cookbook:Cayenne Pepper|cayenne pepper]] or to taste)",
+            "source_locator": "i8",
+            "selected_source_text": "finely-chopped canned chipotle chile",
+            "is_optional": false
+          },
+          {
+            "canonical": "cumin",
+            "original": "* 1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Cumin|ground cumin seed]]",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "coriander seed",
+            "original": "* 1 teaspoon [[Cookbook:Coriander|ground coriander]]",
+            "source_locator": "i10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "* 2 teaspoons [[Cookbook:Salt|salt]]\n* [[Cookbook:Salt|Salt]], to taste",
+            "source_locator": "i11,i17",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomatillo",
+            "original": "* 3 medium [[Cookbook:Tomatillo|tomatillos]], husks removed and finely diced",
+            "source_locator": "i13",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "red onion",
+            "original": "* 1 small red onion, very finely diced",
+            "source_locator": "i14",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "jalapeno pepper",
+            "original": "* 1 serrano or [[Cookbook:Jalapeño|jalapeño]] [[Cookbook:Chiles|chile]], very finely diced",
+            "source_locator": "i15",
+            "selected_source_text": "jalapeño",
+            "is_optional": false
+          },
+          {
+            "canonical": "coriander leaf",
+            "original": "* ¼ cup roughly-[[Cookbook:Chopping|chopped]] fresh [[Cookbook:Cilantro|cilantro leaves]]",
+            "source_locator": "i16",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "creme fraiche",
+            "original": "* [[Cookbook:Crème Fraiche|Crème fraîche]] or [[Cookbook:Sour Cream|sour cream]], for [[Cookbook:Garnish|garnish]]",
+            "source_locator": "i18",
+            "selected_source_text": "Crème fraîche",
+            "is_optional": false
+          },
+          {
+            "canonical": "pepper (color unspecified)",
+            "original": "Taste for seasoning; add salt and pepper if needed.",
+            "source_locator": "s8",
+            "selected_source_text": null,
+            "is_optional": true
+          }
+        ],
+        "instructions": "Pick over the beans. Soak if desired and drain.\nHeat oil over medium heat and cook the onions about 5 minutes, until translucent. Add beans, garlic and water. Bring to a boil and skim any foam.\nSimmer about an hour or until beans soften. Add fresh chopped tomato, optional epazote, canned chipotle, ground cumin, ground coriander and salt. Cook until the soup begins to thicken. Adjust salt and pepper as needed.\nMix diced tomato, tomatillos, red onion, jalapeño and cilantro for the salsa. Salt to taste.\nLadle the soup into bowls and top with crème fraîche and fresh salsa."
+      },
+      "supporting_quotes": [
+        "* 1 tablespoon finely-chopped canned [[Cookbook:Chipotle Pepper|chipotle chile]] (or ¼ teaspoon [[Cookbook:Cayenne Pepper|cayenne pepper]] or to taste)",
+        "* [[Cookbook:Crème Fraiche|Crème fraîche]] or [[Cookbook:Sour Cream|sour cream]], for [[Cookbook:Garnish|garnish]]",
+        "# Garnish each with a spoonful of crème fraîche and salsa.",
+        "* Crème fraîche is similar to sour cream, but richer. Look for it in the fancy cheese section.",
+        "[[Category:Recipes using crème fraîche]]"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "18247",
+      "name": "Bulgarian white bean soup with mint and peppers",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4531772",
+      "original_sha256": "5bc3cff5259d7d28e3ca4ce3bbd1075ae72dc75048ee6a5d92a8ab45b5824f0c",
+      "quotes": [
+        "[[Category:Vegan recipes]]"
+      ],
+      "add_tags": [
+        "vegetarian",
+        "vegan"
+      ],
+      "reason": "Vegan category matches the selected white beans, vegetables, herbs, sunflower oil, salt and water; optional source herbs/oil introduce no animal ingredient.",
+      "existing_tags": [],
+      "uncertain_restrictions": [],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "dried white bean",
+            "original": "* 200 g [[cookbook:Beans|white beans]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "carrot",
+            "original": "* 2–3 [[cookbook:carrot|carrot]]s",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "celery",
+            "original": "* ½ a [[cookbook:celery|celery]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "* 1 [[cookbook:onion|onion]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato",
+            "original": "* 1–2 [[cookbook:tomato|tomato]]es",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "bell pepper",
+            "original": "* 1–2 [[cookbook:Bell Pepper|bell pepper]]s",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "chili",
+            "original": "* 1–2 [[Cookbook:Chiles|chiles]]",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "parsley",
+            "original": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]\nServe sprinkled with finely-chopped parsley.",
+            "source_locator": "i8,s5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "mint",
+            "original": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]\nAdd sliced peppers, grated tomatoes, and mint.",
+            "source_locator": "i8,s3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "sunflower oil",
+            "original": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]\nBoil beans in an earthenware pot together with the oil, finely chopped carrots, onion, and celery. Cook until beans are tender.",
+            "source_locator": "i8,s2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "* Optional: [[cookbook:parsley|parsley]], [[cookbook:mint|mint]], [[cookbook:Sunflower Oil|sunflower oil]], [[cookbook:salt|salt]]\nSeason with salt and boil for another 15–20 minutes.",
+            "source_locator": "i8,s4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "Soak the beans in cold water for 3–4 hours. Drain and cover with fresh water.",
+            "source_locator": "s1",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Soak the beans in cold water for 3–4 hours. Drain and cover with fresh water.\nBoil beans in an earthenware pot together with the oil, finely chopped carrots, onion, and celery. Cook until beans are tender.\nAdd the sliced bell peppers and chiles, grated tomatoes, and mint.\nSeason with salt and boil for another 15–20 minutes.\nServe sprinkled with finely-chopped parsley."
+      },
+      "supporting_quotes": []
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "5710",
+      "name": "Coconut brown rice with kidney beans",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4533870",
+      "original_sha256": "9af3d5af6707b982d5a8e391d4451d62cbb45e7860b46efe3894319e21e74dba",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:Vegan cuisine|Vegan Cuisine]] | [[Cookbook:Caribbean cuisines|Caribbean cuisines]] | [[Cookbook:Rice|Rice]]",
+        "'''Rice an' peas''' is a traditional [[Cookbook:Caribbean cuisines|Caribbean]] dish, done easy in a [[Cookbook:Rice Cooker|rice cooker]], great for your ital-eating Rastafarian or vegan friends. There's lots of ways to cook rice an' peas, but this one is easy and hassle free.   ",
+        "[[Category:Vegan recipes]]"
+      ],
+      "add_tags": [],
+      "reason": "Canned kidney beans and coconut milk are packaged with no full composition on source; retain hold despite vegan label.",
+      "existing_tags": [],
+      "uncertain_restrictions": [],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "canned kidney bean",
+            "original": "*1 [[Cookbook:Cup|cup]] [[Cookbook:Bean|bean]]s ([[Cookbook:Kidney Bean|kidney beans]], [[Cookbook:Black Bean|black beans]], [[Cookbook:Pinto Bean|pinto beans]]) (also known as \"peas\"), dried or canned\nDrain and rinse the beans (even canned beans) prior to use.",
+            "source_locator": "i1,s2",
+            "selected_source_text": "canned beans",
+            "is_optional": false
+          },
+          {
+            "canonical": "brown rice",
+            "original": "*1 cup [[Cookbook:Rice|brown rice]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "coconut milk",
+            "original": "*1 cup [[Cookbook:Coconut|coconut milk]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "*1 cup water\nDrain and rinse the beans (even canned beans) prior to use.",
+            "source_locator": "i4,s2",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Drain and rinse the canned kidney beans. Put the brown rice, beans, measured water and coconut milk into a rice cooker. Use the brown-rice setting if the cooker has one. When the rice cooker finishes, stir and serve."
+      },
+      "supporting_quotes": [
+        "*1 [[Cookbook:Cup|cup]] [[Cookbook:Bean|bean]]s ([[Cookbook:Kidney Bean|kidney beans]], [[Cookbook:Black Bean|black beans]], [[Cookbook:Pinto Bean|pinto beans]]) (also known as \"peas\"), dried or canned",
+        "*1 cup [[Cookbook:Coconut|coconut milk]]",
+        "#Drain and rinse the beans (even canned beans) prior to use.",
+        "#Add rice, beans, water, and coconut milk to a [[Cookbook:Rice Cooker|rice cooker]]. If using a programmable cooker, set to cook for brown rice. For an on/off cooker, turn it on.",
+        "[[Category:Recipes using coconut milk]]"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "4989",
+      "name": "Masaledaar chole with chapatti",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518589",
+      "original_sha256": "b20e601ea992e0a7bb827fda38ff6540862be1651f9664d5b7ad532f98511742",
+      "quotes": [
+        "[[Category:Vegan recipes|{{PAGENAME}}]]"
+      ],
+      "add_tags": [],
+      "reason": "Selected chapatti and prepared pastes have unspecified formulations; existing animal uncertainties prohibit a diet tag.",
+      "existing_tags": [
+        "contains-gluten"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "dried chickpea",
+            "original": "*1 [[Cookbook:Cup|cup]] dried [[Cookbook:Chickpea|chickpeas]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking oil",
+            "original": "*2 [[Cookbook:Tablespoon|tbsp]] cooking [[Cookbook:Oil|oil]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "*1 [[Cookbook:Onion|onion]], finely [[Cookbook:Chopping|chopped]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato",
+            "original": "*1 [[Cookbook:Tomato|tomato]], medium chopped",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ground red chili pepper",
+            "original": "*1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Chili Powder|chilli powder]]",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "curry powder",
+            "original": "*1½ teaspoon Madras [[Cookbook:Curry Powder|curry powder]]",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garam masala",
+            "original": "*¼ teaspoon [[Cookbook:Garam Masala|garam masala]]",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "turmeric",
+            "original": "*¼ teaspoon [[Cookbook:Turmeric|turmeric]] powder",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic paste",
+            "original": "*1 teaspoon [[Cookbook:Garlic|garlic]] paste",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ginger paste",
+            "original": "*1 teaspoon [[Cookbook:Ginger|ginger]] paste",
+            "source_locator": "i10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "*[[Cookbook:Salt|Salt]] to taste",
+            "source_locator": "i11",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "coriander leaf",
+            "original": "*[[Cookbook:Cilantro|Cilantro]], for garnishing",
+            "source_locator": "i12",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "Soak the chickpeas overnight in water.\nPressure cook the chickpeas until done (3 whistles).\nAdd the boiled chickpeas and some water.",
+            "source_locator": "s1,s2,s6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "chapatti",
+            "original": "Garnish with cilantro and serve with chapattis or paratha.",
+            "source_locator": "s8",
+            "selected_source_text": "chapattis",
+            "is_optional": false
+          }
+        ],
+        "instructions": "Soak the dried chickpeas overnight. Pressure cook until done, about three whistles.\nSauté onion in cooking oil until golden. Stir in turmeric, chili powder, garam masala and Madras curry powder. Add tomato, ginger paste and garlic paste and stir for about a minute.\nAdd the cooked chickpeas and some water, salt to taste and cook about ten minutes over medium heat. Garnish with cilantro and serve with chapatti."
+      },
+      "supporting_quotes": [
+        "*1 teaspoon [[Cookbook:Garlic|garlic]] paste",
+        "*1 teaspoon [[Cookbook:Ginger|ginger]] paste",
+        "# Add the tomatoes, ginger, and garlic paste and stir for about 1 minute.",
+        "# [[Cookbook:Garnish|Garnish]] with cilantro and serve with chapattis or paratha.",
+        "[[Category:Recipes using garlic paste]]",
+        "[[Category:Recipes using ginger paste]]"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "188298",
+      "name": "Peanut and chickpea stew with zucchini over rice",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518592",
+      "original_sha256": "6a06cd17c22d58b3c860d4bbe3cc4c157071864ef41eee0e9b5198a09efe0348",
+      "quotes": [
+        "[[Category:Vegan recipes]]"
+      ],
+      "add_tags": [],
+      "reason": "Vegetable stock and prepared peanut butter have unspecified formulations; existing animal uncertainties prohibit a diet tag.",
+      "existing_tags": [
+        "contains-gluten",
+        "contains-peanut",
+        "contains-soy"
+      ],
+      "uncertain_restrictions": [],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "cooked chickpea",
+            "original": "* 150 [[Cookbook:Gram|g]] of dry or 500 g of cooked [[Cookbook:Chickpea|chickpeas]]",
+            "source_locator": "i1",
+            "selected_source_text": "500 g of cooked chickpeas",
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "* 2–3 [[Cookbook:Each|ea]]. (2–3 [[Cookbook:Cup|cups]]) [[Cookbook:Chopping|chopped]] medium [[Cookbook:Onion|onions]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "vegetable stock",
+            "original": "* 2 cups of vegetable [[Cookbook:Broth|broth]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "zucchini",
+            "original": "* 2–3 cups chopped [[Cookbook:Zucchini|zucchini]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato",
+            "original": "* 6–8 medium [[Cookbook:Tomato|tomatoes]], chopped, or 2–3 cups of canned tomatoes",
+            "source_locator": "i5",
+            "selected_source_text": "medium tomatoes, chopped",
+            "is_optional": false
+          },
+          {
+            "canonical": "bell pepper",
+            "original": "* 1 green [[Cookbook:Bell Pepper|bell pepper]], chopped",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "chili",
+            "original": "* 1 [[Cookbook:Chiles|chile pepper]], finely chopped",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "* 4–6 cloves [[Cookbook:Garlic|garlic]], [[Cookbook:Mince|minced]]",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "peanut butter",
+            "original": "* 4 [[Cookbook:Tablespoon|Tbsp]] crunchy, unsweetened [[Cookbook:Peanut Butter|peanut butter]]",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "coriander seed",
+            "original": "* 1 [[Cookbook:Teaspoon|tsp]] [[Cookbook:Coriander|coriander]]",
+            "source_locator": "i10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "turmeric",
+            "original": "* 1 tsp [[Cookbook:Turmeric|turmeric]]",
+            "source_locator": "i11",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cumin",
+            "original": "* 1 tsp [[Cookbook:Cumin|cumin]]",
+            "source_locator": "i12",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "* ½ tsp [[Cookbook:Salt|salt]]",
+            "source_locator": "i13",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "black pepper",
+            "original": "* ½ tsp [[Cookbook:Pepper|black pepper]]",
+            "source_locator": "i14",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "soy sauce",
+            "original": "* 1 tsp [[Cookbook:Soy Sauce|soy sauce]] (optional, can use salt)",
+            "source_locator": "i15",
+            "selected_source_text": null,
+            "is_optional": true
+          },
+          {
+            "canonical": "coriander leaf",
+            "original": "* 2 Tbsp [[Cookbook:Cilantro|cilantro]] sprig, finely chopped (optional, for garnish)",
+            "source_locator": "i16",
+            "selected_source_text": null,
+            "is_optional": true
+          },
+          {
+            "canonical": "rice",
+            "original": "Start boiling the rice.",
+            "source_locator": "s4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "Start boiling the rice.",
+            "source_locator": "s4",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Cook the onions in vegetable stock until softened. Add zucchini, chopped fresh tomatoes, bell pepper, chili and garlic. Cook 10–15 minutes or until the pepper and zucchini are soft. Meanwhile start boiling rice.\nStir in the cooked chickpeas, crunchy peanut butter, coriander, turmeric, cumin, salt, black pepper and optional soy sauce. Simmer 5–10 minutes. Finish with optional cilantro and serve over rice."
+      },
+      "supporting_quotes": [
+        "* 2 cups of vegetable [[Cookbook:Broth|broth]]",
+        "* 4 [[Cookbook:Tablespoon|Tbsp]] crunchy, unsweetened [[Cookbook:Peanut Butter|peanut butter]]",
+        "# Cook onions in the broth until softened.",
+        "# Add chickpeas, peanut butter, spices, and soy sauce. Keep [[Cookbook:Simmering|simmering]] for 5–10 more minutes.",
+        "* If you used dry chickpeas, use the cooking water and broth half and half, instead of pure broth.",
+        "[[Category:Recipes using vegetable broth and stock]]"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "3484",
+      "name": "Eggplant and chickpea skillet with broccoli over rice",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4610541",
+      "original_sha256": "384f9c464d410201102826ff7868dbc9dd03155298d8bc49617a8a93b8c410cf",
+      "quotes": [
+        "}}{{recipe}} | [[Cookbook:Vegan cuisine|Vegan cuisine]]",
+        "'''Eggplant and chickpea skillet''' is a colorful and tasty dish suitable for vegans. It is important to use fresh basil in this recipe.",
+        "[[Category:Vegan recipes]]"
+      ],
+      "add_tags": [],
+      "reason": "Canned tomatoes and chickpeas have no full package composition; hold the vegan claim conservatively.",
+      "existing_tags": [],
+      "uncertain_restrictions": [],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "olive oil",
+            "original": "*1 [[Cookbook:Tablespoon|tbsp]] [[Cookbook:Olive oil|olive oil]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "bell pepper",
+            "original": "*1 green [[Cookbook:Capsicum|bell pepper]], [[Cookbook:Dice|diced]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "*2 cloves [[Cookbook:Garlic|garlic]], [[Cookbook:Chop|chopped]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "eggplant",
+            "original": "*1 small [[Cookbook:Eggplant|eggplant]] (aubergine) or 2 Italian eggplants, quartered and [[Cookbook:Slicing|sliced]]",
+            "source_locator": "i4",
+            "selected_source_text": "1 small eggplant",
+            "is_optional": false
+          },
+          {
+            "canonical": "mushroom (species unspecified)",
+            "original": "*6–8 [[Cookbook:Mushroom|mushrooms]], sliced",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "canned tomato",
+            "original": "*1 can (15 oz / 400 [[Cookbook:Gram|g]]) diced [[Cookbook:Tomato|tomatoes]]",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "canned chickpea",
+            "original": "*1 can (15 oz / 400 g) [[Cookbook:Chickpea|chickpeas]], drained",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tarragon",
+            "original": "*½ tsp [[Cookbook:Tarragon|tarragon]]",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "broccoli",
+            "original": "*2–3 [[Cookbook:Cup|cups]] (200–250 g) [[Cookbook:Broccoli|broccoli]], cut into small florets",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "thai basil",
+            "original": "*8–12 fresh [[Cookbook:Basil|basil]] leaves (preferably Thai basil)",
+            "source_locator": "i10",
+            "selected_source_text": "Thai basil",
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "Season to taste with salt and freshly ground black pepper.",
+            "source_locator": "s4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "black pepper",
+            "original": "Season to taste with salt and freshly ground black pepper.",
+            "source_locator": "s4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooked rice",
+            "original": "Serve over rice or couscous.",
+            "source_locator": "s5",
+            "selected_source_text": "rice",
+            "is_optional": false
+          }
+        ],
+        "instructions": "Sauté the green bell pepper and garlic in oil over medium heat for several minutes. Stir in mushrooms and the sliced eggplant and cook 5 minutes. Add canned tomatoes with their juices, chickpeas and tarragon. Cover and simmer 10–12 minutes. Add Thai basil and broccoli and simmer partially covered 8–10 minutes until the broccoli is bright green. Season with salt and black pepper and serve over rice."
+      },
+      "supporting_quotes": [
+        "*1 can (15 oz / 400 [[Cookbook:Gram|g]]) diced [[Cookbook:Tomato|tomatoes]]",
+        "*1 can (15 oz / 400 g) [[Cookbook:Chickpea|chickpeas]], drained"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "127011",
+      "name": "Tuna and sweet corn pasta with cream cheese and pesto",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4514764",
+      "original_sha256": "9f6672143cd612297030ef0f2f488d492c9427b1e8e52a3b54a0cb49a76d2f7f",
+      "quotes": [
+        "From the contributing author:<blockquote>\"I invented this recipe for children and vegetarians as it combines ingredients that they seem to love. It is also excruciatingly easy to make, and it's very tasty. The ingredients, all \"good\" ingredients, can normally be obtained in any food outlet—not necessarily a supermarket—so it is good for \"last minute\" and, lastly, it needs only one pan to cook.\"</blockquote>"
+      ],
+      "add_tags": [],
+      "reason": "Contributor mentions vegetarians but the selected recipe explicitly contains canned tuna; pesto composition is also unspecified.",
+      "existing_tags": [
+        "contains-dairy",
+        "contains-gluten",
+        "contains-seafood"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "dried pasta (shape unspecified)",
+            "original": "* 4 mugfuls of your favourite dried [[Cookbook:Pasta|pasta]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cream cheese",
+            "original": "* 400 [[Cookbook:Gram|g]] plain Philadelphia-brand [[Cookbook:Cream Cheese|cream cheese]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "canned corn",
+            "original": "* 410 g tinned [[Cookbook:Corn|sweetcorn]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "canned tuna",
+            "original": "* 1 tin of [[Cookbook:Tuna|tuna]] of equal size to the sweet corn",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "pesto sauce",
+            "original": "* 3 [[Cookbook:Teaspoon|tsp]] of [[Cookbook:Pesto|pesto]]",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "pepper (color unspecified)",
+            "original": "* A little ground [[Cookbook:Pepper|pepper]]",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "olive oil",
+            "original": "* [[Cookbook:Olive Oil|Olive oil]]",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "Put the pasta on to boil in copious amounts of water with a little salt and a drop of olive oil added.",
+            "source_locator": "s1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "Put the pasta on to boil in copious amounts of water with a little salt and a drop of olive oil added.",
+            "source_locator": "s1",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Put the pasta on to boil in copious amounts of water with a little salt and a drop of olive oil added.\nIn a mixing bowl combine all the rest of the ingredients.\nWhen the pasta is cooked, drain through a colander and add to the bowl.\nStir through, so that everything becomes well coated.\nServe immediately."
+      },
+      "supporting_quotes": [
+        "* 1 tin of [[Cookbook:Tuna|tuna]] of equal size to the sweet corn",
+        "* 3 [[Cookbook:Teaspoon|tsp]] of [[Cookbook:Pesto|pesto]]",
+        "[[Category:Recipes using tuna]]"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457197",
+      "name": "Ethiopian mesir wat red lentil stew with berbere",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518654",
+      "original_sha256": "7bfbdc5b2447f58cf147d5606888bb57e1f7f7d87519439e8821ad6897c5f389",
+      "quotes": [
+        "'''Mesir wat''' is a delicious and spicy Ethiopian lentil [[Cookbook:Stew|stew]] that is packed with flavor. It is a popular vegetarian dish that is enjoyed as a main course or as a side dish in Ethiopian cuisine. Mesir wat is made with red lentils, aromatic spices, and a rich tomato-based sauce. It is traditionally served with injera, the traditional Ethiopian flatbread."
+      ],
+      "add_tags": [],
+      "reason": "Berbere blend and injera have unspecified formulations, and the source offers butter as an optional variation; existing animal uncertainties remain.",
+      "existing_tags": [],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "red lentil",
+            "original": "* 2 [[Cookbook:Cup|cups]] red [[Cookbook:Lentil|lentils]], rinsed",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "* 4 cups water\nPlace the rinsed red lentils in a large pot and add the water. Bring to a boil over medium-high heat.",
+            "source_locator": "i2,s1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "* 1 large [[Cookbook:onion|onion]], finely [[Cookbook:Chopping|chopped]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "* 4 cloves of [[Cookbook:garlic|garlic]], [[Cookbook:Mince|minced]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "olive oil",
+            "original": "* 2 [[Cookbook:Tablespoon|tablespoons]] [[Cookbook:olive oil|olive oil]]",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "berbere spice blend",
+            "original": "* 2 tablespoons [[Cookbook:berbere|berbere spice blend]]",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato paste",
+            "original": "* 1 tablespoon [[Cookbook:tomato|tomato paste]]",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cumin",
+            "original": "* 1 [[Cookbook:Teaspoon|teaspoon]] ground [[Cookbook:cumin|cumin]]",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "turmeric",
+            "original": "* ½ teaspoon ground [[Cookbook:turmeric|turmeric]]",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "* ½ teaspoon [[Cookbook:salt|salt]], or to taste",
+            "source_locator": "i10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "black pepper",
+            "original": "* ¼ teaspoon [[Cookbook:black pepper|black pepper]]",
+            "source_locator": "i11",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "parsley",
+            "original": "* Fresh [[Cookbook:parsley|parsley]] or [[Cookbook:cilantro|cilantro]], chopped, for [[Cookbook:Garnish|garnish]]",
+            "source_locator": "i12",
+            "selected_source_text": "parsley",
+            "is_optional": false
+          },
+          {
+            "canonical": "injera",
+            "original": "Garnish with fresh chopped parsley or cilantro. Enjoy hot with injera or bread.",
+            "source_locator": "s11",
+            "selected_source_text": "injera",
+            "is_optional": false
+          }
+        ],
+        "instructions": "Rinse the red lentils, bring to a boil with the water, then simmer 15–20 minutes until soft.\nIn another pot, sauté onion in olive oil until translucent and slightly brown, then add garlic for a further minute. Stir in berbere, tomato paste, cumin, turmeric, salt and black pepper.\nAdd the cooked lentils and their remaining liquid. Simmer another 20 minutes, stirring occasionally. Adjust salt and pepper, remove from the heat, let stand a few minutes and top with parsley. Serve with injera."
+      },
+      "supporting_quotes": [
+        "'''Mesir wat''' is a delicious and spicy Ethiopian lentil [[Cookbook:Stew|stew]] that is packed with flavor. It is a popular vegetarian dish that is enjoyed as a main course or as a side dish in Ethiopian cuisine. Mesir wat is made with red lentils, aromatic spices, and a rich tomato-based sauce. It is traditionally served with injera, the traditional Ethiopian flatbread.",
+        "* 2 tablespoons [[Cookbook:berbere|berbere spice blend]]",
+        "# Stir in the berbere spice blend, tomato paste, ground cumin, ground turmeric, salt, and black pepper. Mix well to combine the spices with the onions and garlic.",
+        "# Garnish with fresh chopped parsley or cilantro. Enjoy hot with injera or bread.",
+        "* Adjust the spiciness of the stew by adding more or less berbere spice blend according to your taste preferences.",
+        "* For extra richness, you can add a tablespoon of butter or olive oil to the stew towards the end of cooking."
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456865",
+      "name": "Egyptian koshari with lentils and crispy onions",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4515104",
+      "original_sha256": "c5548b4d7c41b89a1b1516dd4e6297977957c14fd306c8ddb694632548ac738d",
+      "quotes": [
+        "'''Koshari''' is a beloved Egyptian street food that brings together a delightful combination of flavors and textures. It is a hearty and satisfying vegetarian dish made with a mixture of rice, lentils, pasta, and a flavorful tomato sauce, topped with crispy fried onions. Koshari is a true culinary gem of Egypt and is enjoyed by locals and visitors alike."
+      ],
+      "add_tags": [],
+      "reason": "Packaged macaroni and canned tomatoes have unspecified composition, and existing animal uncertainties remain.",
+      "existing_tags": [
+        "contains-gluten"
+      ],
+      "uncertain_restrictions": [
+        "egg",
+        "peanut",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "rice",
+            "original": "* 1 [[Cookbook:Cup|cup]] uncooked [[Cookbook:Rice|rice]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "lentil",
+            "original": "* 1 cup dried [[Cookbook:Lentil|lentils]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "dried macaroni",
+            "original": "* 1 cup small macaroni or short [[Cookbook:Pasta|pasta]]",
+            "source_locator": "i3",
+            "selected_source_text": "small macaroni",
+            "is_optional": false
+          },
+          {
+            "canonical": "canned tomato",
+            "original": "* 1 can (400 [[Cookbook:Gram|grams]]) chopped [[Cookbook:Tomato|tomatoes]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato paste",
+            "original": "* 3 [[Cookbook:Tablespoon|tablespoons]] [[Cookbook:Tomato Paste|tomato paste]]",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking oil",
+            "original": "* 2 tablespoons [[Cookbook:vegetable oil|vegetable oil]]",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "* 1 large [[Cookbook:onion|onion]], thinly [[Cookbook:Slicing|sliced]]",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "* 4 cloves [[Cookbook:garlic|garlic]], [[Cookbook:Mince|minced]]",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cumin",
+            "original": "* 1 [[Cookbook:Teaspoon|teaspoon]] ground [[Cookbook:cumin|cumin]]",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cinnamon",
+            "original": "* 1 teaspoon ground [[Cookbook:cinnamon|cinnamon]]",
+            "source_locator": "i10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "* [[Cookbook:salt|Salt]] to taste",
+            "source_locator": "i11",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "black pepper",
+            "original": "* [[Cookbook:black pepper|Black pepper]] to taste",
+            "source_locator": "i12",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ground red chili pepper",
+            "original": "* [[Cookbook:Chiles|Chile]] powder (optional, for added spice)",
+            "source_locator": "i13",
+            "selected_source_text": null,
+            "is_optional": true
+          },
+          {
+            "canonical": "parsley",
+            "original": "* Fresh [[Cookbook:parsley|parsley]] or [[Cookbook:cilantro|cilantro]], chopped (for garnish)",
+            "source_locator": "i14",
+            "selected_source_text": "parsley",
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "In a saucepan, cook the rice according to the package instructions until it is tender and fluffy. Once cooked, set the rice aside.\nIn a separate pot, cook the lentils in boiling water until they are tender but not mushy. Drain the lentils in a colander and set them aside.\nCook the small macaroni or short pasta in a pot of salted boiling water until it is al dente. Drain the pasta in a colander and set it aside.",
+            "source_locator": "s1,s2,s3",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Cook rice according to its package. Boil the lentils separately until tender and drain. In another pot cook the macaroni in salted water until al dente and drain.\nHeat vegetable oil and fry the sliced onion until crisp and golden. Set it aside to drain. Sauté garlic for one minute in the same pan. Add tomatoes, tomato paste, cumin, cinnamon, salt, black pepper and optional chili powder. Simmer 10–15 minutes.\nAssemble rice, lentils and macaroni with the tomato sauce, fried onions and chopped parsley."
+      },
+      "supporting_quotes": [
+        "'''Koshari''' is a beloved Egyptian street food that brings together a delightful combination of flavors and textures. It is a hearty and satisfying vegetarian dish made with a mixture of rice, lentils, pasta, and a flavorful tomato sauce, topped with crispy fried onions. Koshari is a true culinary gem of Egypt and is enjoyed by locals and visitors alike.",
+        "* 1 cup small macaroni or short [[Cookbook:Pasta|pasta]]",
+        "* 1 can (400 [[Cookbook:Gram|grams]]) chopped [[Cookbook:Tomato|tomatoes]]",
+        "# Cook the small macaroni or short pasta in a pot of salted boiling water until it is al dente. Drain the pasta in a colander and set it aside.",
+        "# To serve, layer the cooked rice, lentils, and pasta in a serving dish. Drizzle the tomato sauce generously over the top.",
+        "[[Category:Recipes using pasta and noodles]]"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "166836",
+      "name": "Purée of lentil, barley and tomato soup",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4518430",
+      "original_sha256": "687546f6f9d23baf662c303f8169ba42d7c93d8a9c16e0f4784722d5aee2facd",
+      "quotes": [
+        "[[Category:Vegetarian recipes]]"
+      ],
+      "add_tags": [
+        "vegetarian"
+      ],
+      "reason": "Vegetarian category matches lentils, barley, butter, onion, tomato, water and seasoning; dairy remains a known restriction.",
+      "existing_tags": [
+        "contains-dairy",
+        "contains-gluten"
+      ],
+      "uncertain_restrictions": [],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "lentil",
+            "original": "*1 [[Cookbook:Cup|cup]] (240 [[Cookbook:mL|ml]]) [[Cookbook:Lentil|lentils]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "barley",
+            "original": "*2 heaped [[Cookbook:Tablespoon|tablespoons]] (30 ml) [[Cookbook:Barley|barley]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "butter",
+            "original": "*1 tablespoon (15 ml) [[Cookbook:Butter|butter]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "*1 [[Cookbook:Onion|onion]], [[Cookbook:Dice|diced]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "water",
+            "original": "*3 cups (720 ml) [[Cookbook:Water|water]]",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato",
+            "original": "*2 [[Cookbook:Tomato|tomatoes]], peeled, seeded, and diced",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "*[[Cookbook:Salt|Salt]] to taste",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "pepper (color unspecified)",
+            "original": "*[[Cookbook:Pepper|Pepper]], to taste",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Fry diced onion in butter until soft. Add lentils, barley and water and cook until the lentils are tender. Add peeled, seeded and diced tomatoes near the end. Purée, reheat and adjust salt and pepper."
+      },
+      "supporting_quotes": []
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "10428",
+      "name": "Bulgur and tahini patties with carrot and scallions",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4613390",
+      "original_sha256": "df7658a43d045a4c771de82ee33760cf355948a4661d2a9e8032bd9cde7daa9c",
+      "quotes": [
+        "{{recipe}} | [[Cookbook:Vegetarian cuisine|Vegetarian cuisine]] | [[Cookbook:Sandwiches|Sandwiches]] ",
+        "A '''bulgur burger''' is a tasty [[Cookbook:Vegetarian cuisine|vegetarian]] patty for use in [[Cookbook:Sandwiches|sandwiches]].",
+        "[[Category:Vegan recipes]]",
+        "[[Category:Vegetarian recipes]]"
+      ],
+      "add_tags": [],
+      "reason": "Dijon mustard and other packaged components have unspecified formulations, with existing animal uncertainties; neither category clears the ingestion gate.",
+      "existing_tags": [
+        "contains-gluten",
+        "contains-soy"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "water",
+            "original": "*3 [[Cookbook:Cup|cups]] [[Cookbook:Water|water]]\nWhen the bulghur is ready, stir in the scallions, carrots, parsley, tahini, tomato paste, soy sauce, mustard, and pepper. With moistened hands, form the bulghur mixture into 6 to 8 burgers.",
+            "source_locator": "i1,s5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "*2 cloves [[Cookbook:Garlic|garlic]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "bulgur",
+            "original": "*1 ½ [[Cookbook:Cup|cups]] [[Cookbook:Bulgur|bulghur]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cooking oil",
+            "original": "*2 [[Cookbook:Tablespoon|tablespoons]] [[Cookbook:Vegetable oil|vegetable oil]]\nCook the patties in a lightly-oiled heavy skillet on medium-low heat for about 10 minutes, flipping the burgers once when the outside is crunchy, or bake on an oiled baking sheet for 20 minutes at 375 °F (190 °C).",
+            "source_locator": "i4,s6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "green onion",
+            "original": "*½ cup [[Cookbook:Green onion|scallions]], [[Cookbook:Chopping|chopped]]",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "carrot",
+            "original": "*½ cup [[Cookbook:Carrot|carrots]], grated",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "parsley",
+            "original": "*¼ cup fresh [[Cookbook:Parsley|parsley]], chopped",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "sesame paste",
+            "original": "*¼ cup [[Cookbook:Tahini|tahini]]",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "tomato paste",
+            "original": "*2 tablespoons [[Cookbook:Tomato Paste|tomato paste]]",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "soy sauce",
+            "original": "*2 tablespoons [[Cookbook:Soy Sauce|soy sauce]]",
+            "source_locator": "i10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "dijon mustard",
+            "original": "*1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Dijon Mustard|Dijon mustard]]",
+            "source_locator": "i11",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "black pepper",
+            "original": "*1 dash ground [[Cookbook:Pepper|black pepper]]",
+            "source_locator": "i12",
+            "selected_source_text": null,
+            "is_optional": false
+          }
+        ],
+        "instructions": "Boil the water. Meanwhile sauté garlic and bulgur in vegetable oil on medium-high for two minutes, stirring frequently. Pour in boiling water, return to a boil, cover and simmer on low 15–20 minutes, until absorbed and bulgur is soft but chewy.\nStir in scallions, carrot, parsley, tahini, tomato paste, soy sauce, Dijon and black pepper. With wet hands form six to eight patties. Cook in a lightly oiled skillet on medium-low about ten minutes, flipping once the outside is crunchy."
+      },
+      "supporting_quotes": [
+        "*1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:Dijon Mustard|Dijon mustard]] ",
+        "#When the bulghur is ready, stir in the scallions, carrots, parsley, tahini, tomato paste, soy sauce, mustard, and pepper. With moistened hands, form the bulghur mixture into 6 to 8 burgers.",
+        "[[Category:Recipes using Dijon mustard]]"
+      ]
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "457281",
+      "name": "Ethiopian mushroom tibs with berbere and rice",
+      "revision_url": "https://en.wikibooks.org/w/index.php?oldid=4510143",
+      "original_sha256": "288a3e9c769b07f0de9e6fa2d8f7f00819f43f27e268a1a7b03908b9720ca4b5",
+      "quotes": [
+        "'''Inguday tibs''' is a flavorful and aromatic dish made with sautéed mushrooms, onions, and a blend of spices. This vegetarian stir-fry is a popular dish in Ethiopian cuisine and is enjoyed as a main course or a side dish."
+      ],
+      "add_tags": [],
+      "reason": "Berbere blend and soy sauce have unspecified packaged composition; existing animal uncertainties remain.",
+      "existing_tags": [
+        "contains-gluten",
+        "contains-soy"
+      ],
+      "uncertain_restrictions": [
+        "beef",
+        "chicken",
+        "dairy",
+        "egg",
+        "gluten",
+        "peanut",
+        "pork",
+        "seafood",
+        "soy"
+      ],
+      "binding": {
+        "ingredients": [
+          {
+            "canonical": "olive oil",
+            "original": "* 2 [[Cookbook:Tablespoon|tablespoons]] [[Cookbook:olive oil|olive oil]]",
+            "source_locator": "i1",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "onion",
+            "original": "* 1 large [[Cookbook:onion|onion]], thinly [[Cookbook:Slicing|sliced]]",
+            "source_locator": "i2",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "garlic",
+            "original": "* 3 cloves of [[Cookbook:garlic|garlic]], [[Cookbook:Mince|minced]]",
+            "source_locator": "i3",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "ginger",
+            "original": "* 1 tablespoon [[Cookbook:Grating|grated]] [[Cookbook:ginger|ginger]]",
+            "source_locator": "i4",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "berbere spice blend",
+            "original": "* 1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:berbere|berbere spice blend]]",
+            "source_locator": "i5",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "paprika",
+            "original": "* ½ teaspoon [[Cookbook:paprika|paprika]]",
+            "source_locator": "i6",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cumin",
+            "original": "* ½ teaspoon [[Cookbook:cumin|cumin]]",
+            "source_locator": "i7",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "turmeric",
+            "original": "* ¼ teaspoon [[Cookbook:turmeric|turmeric]]",
+            "source_locator": "i8",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "cayenne pepper",
+            "original": "* ¼ teaspoon [[Cookbook:cayenne pepper|cayenne pepper]], or to taste",
+            "source_locator": "i9",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "salt",
+            "original": "* Salt to taste",
+            "source_locator": "i10",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "pepper (color unspecified)",
+            "original": "* Pepper, to taste",
+            "source_locator": "i11",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "mushroom (species unspecified)",
+            "original": "* 1 [[Cookbook:Pound|pound]] fresh [[Cookbook:mushroom|mushrooms]], sliced",
+            "source_locator": "i12",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "soy sauce",
+            "original": "* 2 tablespoons [[Cookbook:soy sauce|soy sauce]]",
+            "source_locator": "i13",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "lemon juice",
+            "original": "* 2 tablespoons [[Cookbook:lemon juice|lemon juice]]",
+            "source_locator": "i14",
+            "selected_source_text": null,
+            "is_optional": false
+          },
+          {
+            "canonical": "parsley",
+            "original": "* Fresh [[Cookbook:parsley|parsley]] or [[Cookbook:cilantro|cilantro]], chopped, for [[Cookbook:Garnish|garnish]]",
+            "source_locator": "i15",
+            "selected_source_text": "parsley",
+            "is_optional": false
+          },
+          {
+            "canonical": "cooked rice",
+            "original": "Serve hot as a main course or a side dish, accompanied by injera or rice.",
+            "source_locator": "s8",
+            "selected_source_text": "rice",
+            "is_optional": false
+          }
+        ],
+        "instructions": "Sauté sliced onions in olive oil over medium heat until translucent. Add garlic and ginger and cook for a minute. Stir in berbere, paprika, cumin, turmeric, cayenne, salt and pepper. Add mushrooms and toss with the spices. Cook 5–7 minutes, until tender and slightly browned.\nStir in soy sauce and lemon juice. Adjust the seasoning, turn off the heat, garnish with parsley and serve hot with rice."
+      },
+      "supporting_quotes": [
+        "* 1 [[Cookbook:Teaspoon|teaspoon]] [[Cookbook:berbere|berbere spice blend]]",
+        "* 2 tablespoons [[Cookbook:soy sauce|soy sauce]]",
+        "# Add the berbere spice blend, paprika, cumin, turmeric, cayenne pepper, salt, and pepper. Mix well to coat the onions, garlic, and ginger with the spices.",
+        "# Drizzle the soy sauce and lemon juice over the mushrooms, and stir to evenly coat the mushrooms with the flavors."
+      ]
+    }
+  ],
+  "broad_chinese_false_positives": [
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-4a879c3b12a8a4ef",
+      "quote": "这道广东传统名菜以鲜香嫩滑著称，虾肉清甜弹牙，蒜香浓郁扑鼻。海虾富含优质蛋白和钙、硒等微量元素，搭配蒜蓉有助杀菌开胃。做法十分简单，处理虾、铺酱、蒸制、淋油几步即成，新手也能轻松驾驭，全程约需 15 分钟。",
+      "reason": "The character is part of a nutrient or unrelated term, not a diet declaration.",
+      "original_sha256": "d8965d8b868bdba8892843fabf5c58fcad6a46fe1b92da25eaec07895e471881"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-515e68668fde3909",
+      "quote": "一份上述早餐的预估营养价值（三大营养素）如下，供热爱健身人群参考*。",
+      "reason": "营养素/營養素 means nutrient",
+      "original_sha256": "d006d502a2ee2da36da4a6a9252180b7bb4a5fced5bbb8efc5cce42439ae70d6"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-1a65efb5c3b641c0",
+      "quote": "包菜炒鸡蛋粉丝是一道咸鲜可口的家常快手菜，脆甜的包菜丝与软韧的粉丝、嫩滑的鸡蛋相互融合，口感层次丰富。包菜富含维生素和膳食纤维，鸡蛋提供优质蛋白质，胡萝卜增添营养，荤素搭配均衡。制作时需要提前浸泡粉丝，整体流程稍多但操作并不复杂，对新手有一定挑战性。从备料到出锅，大约需要 1 小时 20 分钟。",
+      "reason": "维生素/維生素 means vitamin; 荤素/葷素 describes mixed animal and vegetable foods, not a vegetarian declaration",
+      "original_sha256": "fb541726293a9f75400f609ae5731dc3fc9dd4b67818ed40a37f22c1c9005361"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-0250e6ee464f70c8",
+      "quote": "地三鲜是东北经典家常菜，茄子软糯、土豆绵香、尖椒清脆，酱香咸鲜十分下饭。食材搭配可提供丰富的维生素与膳食纤维，土豆还带来满足的碳水能量。这道菜需要油炸和快速翻炒，有一定技巧要求，新手需稍加练习，制作全程约需 40 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "0db707103ad5e9a63677f47628e8719ee46b350a3f820da08cbbfdceda1dd010"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-b9ce9dd134001c23",
+      "quote": "松仁玉米是一道口感清甜脆嫩的家常快手菜，松仁香酥、玉米甜润，属于广受欢迎的北方家常风味。玉米和松仁搭配，能提供丰富的膳食纤维、不饱和脂肪酸和多种维生素，营养均衡。做法简单，新手也能轻松驾驭，从备料到出锅一般只需大约十五 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "b99130478840b83495f3e20014a3feabbcf13844eaf4d2df16e774f809b9fa6c"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "quote": "这道经典粤菜采用白灼技法，沸水快焯保留菜心的清甜与脆嫩，根茎尤为爽口，味道清淡鲜美。富含维生素 C 和膳食纤维，低脂低热量，适合追求健康饮食的人群。做法非常简单，预估难度仅两星，一般初学者只需 15 分钟即可完成，是快速补充绿叶蔬菜的理想选择。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "803779ff7a569d6209f29fc6cf63f5167f15d32c198cd4cd268460f03cadc32f"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-a1b0c1fdfc06567c",
+      "quote": "蒜蓉空心菜是一道清脆爽口、蒜香浓郁的家常快手菜，属于典型的川式小炒风味。空心菜富含膳食纤维、维生素和钙质，有助于促进肠道蠕动。做法非常简单，对新手十分友好，从备料到出锅大约只需 15 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "74716bf9bba5c7ac89ef9a71b3f5d40902d471d014563bf6025a14a64a63e4cf"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-322c053e9c0d5664",
+      "quote": "虎皮青椒是一道家常小菜，外皮微焦起皱，口感软嫩带脆，咸鲜中透着酸甜，十分开胃下饭。青椒富含维生素 C 和膳食纤维，有助于增强免疫力、促进消化。制作过程简单明了，只需掌握按压和火候，对新手也比较友好，一般约 15 分钟就能完成。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "b49f516f967eb74688024ba32c332ee3893ad85ab0706de61ed87d6cd33e71da"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9aafc1145d54a0f4",
+      "quote": "这道菜富含维生素，做法简单，尝起来爽口又不上火。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "57b98c706328b39991f03f7694baff06d8ca0b5bbd2fd5921a99cec9c3493ab6"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-2a19546cdca86a1a",
+      "quote": "一道清淡鲜美的家常汤羹，酸甜开胃，口感嫩滑。西红柿富含维生素 C 和番茄红素，搭配鸡蛋与豆腐，能补充优质蛋白，营养均衡易吸收。做法简单，只需切配翻炒和煮制，新手也能轻松掌握，从准备到出锅大约 15 分钟即可完成。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "d4d41279075a56094a4e3ef1dcf5db1db68c04f80a9871a25fbf58af6e54c88d"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-4d2ca8f35f3b92a5",
+      "quote": "西葫芦炒鸡蛋是一道清爽可口的家常快手菜，西葫芦软嫩多汁、鸡蛋鲜香松软，加入西红柿后更添酸甜风味，十分下饭。鸡蛋提供优质蛋白质和卵磷脂，西葫芦含有丰富的维生素 C 和膳食纤维，搭配食用营养均衡。制作过程简单，对新手非常友好，从备料到出锅一般初学者只需 15 分钟即可完成。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "84c063778e12767e012fe968536af526e75645750b33e20df7aa9f05246c5302"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9190d44233e72745",
+      "quote": "酸辣开胃的经典家常菜，口感脆爽，色泽鲜亮，属于大众喜爱的快手小炒。土豆提供碳水化合物和钾元素，辣椒富含维生素 C，有助于增进食欲。操作步骤简单明了，对新手十分友好，从备料到出锅大约只需 20 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "c6bf903ae1c79e1089f32bffb79a14dd4d2bea58d1a2f90330f164b0b4f3f3cb"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-598880791fadadb7",
+      "quote": "雷椒皮蛋是一道卖相朴实但风味十足的家常凉菜，青椒的焦香与皮蛋的醇滑交融，酸辣开胃，尤其适合夏日佐餐。皮蛋富含蛋白质和矿物质，青椒提供丰富的维生素 C，大蒜则有助增进食欲。整道菜操作简单，新手也能轻松驾驭，从备料到完成大约只需 15 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "34c016bbcefff7f48cfe41ac35173271b70c848e0c1f04ebd349e939c473f2e3"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-cf76d9b00d1d4cfd",
+      "quote": "韭菜炒蛋是一道经典的家常菜，韭菜香气浓郁，鸡蛋嫩滑鲜美，简单易做，营养丰富。韭菜含有丰富的维生素和纤维素，鸡蛋提供优质蛋白质。这道菜制作简单，原材料易得，特别适合厨房新手入门，从头备菜到盛盘出锅大约只需 10 分钟。",
+      "reason": "维生素/維生素 means vitamin; 纤维素/纖維素 means cellulose",
+      "original_sha256": "b6adaa156b2a5d821069e12fd84544e323e02f7fe305c65645dc93fb03669561"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-708eac43f7297750",
+      "quote": "这是一道清爽快手的家常小炒，咸鲜适口，黄瓜脆嫩、鸡蛋软滑、火腿增香，属于大众化的中式家常菜。鸡蛋提供优质蛋白，黄瓜富含维生素和水分，火腿补充风味，整体营养均衡。烹饪步骤简单明了，难度很低，对厨房新手非常友好。从备菜到出锅，全程只需约 10 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "aed1ca323c2ef072dfb82bd7bffd4e3289d69222bbeb416f636c59b62924dd7e"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-e21f5bfb5fe6ef44",
+      "quote": "咖喱肥牛是一道浓郁下饭的家常菜，咖喱的辛香与肥牛的脂香融合，搭配土豆、胡萝卜等蔬菜，口感绵软醇厚。富含蛋白质、维生素和钙质，荤素搭配均衡。做法简单，对新手友好，一般只需 40 分钟就能端上餐桌，很适合作为便当菜。",
+      "reason": "维生素/維生素 means vitamin; 荤素/葷素 describes mixed animal and vegetable foods, not a vegetarian declaration",
+      "original_sha256": "2caf8f28aab2078702e3e6a6620fff325524dd77a03ff2bb998948e9b17beb73"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-aa59c235ffc20cda",
+      "quote": "一道家常小炒，咸香微辣，牛肉滑嫩入味，尖椒清脆爽口。牛肉提供优质蛋白和铁，尖椒富含维生素 C，搭配起来营养均衡。虽然腌制需要一些耐心，但操作步骤明确，新手也能上手，难度适中。从备料到出锅大约需要 1 小时。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "2eb23c0b34b5e368a7e7fea6f18a42a51968eccd59f43d143ad0ad75b56e30b3"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c52f0bf257da0b3c",
+      "quote": "手工水饺是一道中式经典主食，皮薄馅大、鲜美多汁，饱腹又可以根据个人口味随意调味。猪肉馅提供优质蛋白质和脂肪，搭配韭菜还能补充维生素与膳食纤维。这道菜品对新手来说难度较高，需要掌握和面、擀皮、调馅和煮饺的火候，预计制作时间约 3 小时。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "7f8d99109472b07cb8459259fbfde9c97d8294e811c6a8f3b539e44110268adc"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-e9ddad293a47544b",
+      "quote": "这道家常煎饼融合了腊肉的咸香与茄子的软糯，外皮酥脆、内里绵润，是一道充满乡土风味的米粉主食。它富含碳水化合物和优质蛋白质，茄子还能提供膳食纤维和维生素，荤素搭配营养均衡。制作难度中等，需要掌握面糊稠度和煎制火候，但初学者跟着步骤操作也能成功。从备料到出锅大约需要 30 分钟。",
+      "reason": "维生素/維生素 means vitamin; 荤素/葷素 describes mixed animal and vegetable foods, not a vegetarian declaration",
+      "original_sha256": "b791429b6e60e7154cf5465fe6b415e6cde3844bd0cc00442dc7d41a0de6e5b7"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c638d9f85df8f09c",
+      "quote": "酱拌荞麦面酸甜可口、清凉爽滑，是一道简单快手的家常凉拌面。荞麦面富含膳食纤维和蛋白质，搭配黄瓜、胡萝卜增添清爽口感与维生素，营养均衡。只需煮面、切菜、拌入老干妈，几步搞定，对新手非常友好，一般约 20 分钟便可完成。冷藏后食用风味更佳。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "ee253318dee83882497b63fa08ec1c6663de135c2e69da5fd0eddd24471f4b72"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-93eb7c2440893496",
+      "quote": "这道菜以黄油与芥末的奇妙搭配为亮点，虾肉紧实弹嫩，酱汁浓郁辛香，是一道新派海鲜菜肴。虾肉富含优质蛋白和多种微量元素，营养均衡。制作难度适中，只要提前备好料、控制火候，新手也能成功。从处理活虾到出锅，大约需要 30 分钟。",
+      "reason": "The character is part of a nutrient or unrelated term, not a diet declaration.",
+      "original_sha256": "d970f49cc663ea364df5607c890bf0ae5b7808c1df05e8d174c4afe5d786c530"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-288b3f0b016a90e1",
+      "quote": "咕噜肉是一道经典粤式家常菜，酸甜开胃、外酥里嫩，菠萝的果香让肉块吃起来格外清爽解腻。猪肉提供优质蛋白质，青椒和菠萝则补充维生素与膳食纤维。这道菜的难点在于掌握炸肉的火候，对新手略有挑战，但只要按步骤操作便能成功。从腌制到出锅，全程大约需要 40 分钟，很适合为家人做一道下饭快菜。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "feab7e9b1e056c2ec52a471604e08d5884d536c0a4d5b7352b0bcf1ab3508972"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-3a4b1f2e6d2d06c0",
+      "quote": "猪肉白菜炖粉条是东北地区经典的家常炖菜，汤汁浓郁咸鲜，五花肉软烂、粉条吸饱肉香后滑韧入味，白菜清甜解腻。整道菜荤素搭配均衡，能提供蛋白质、维生素和碳水化合物，营养饱腹。制作过程需要一些耐心，特别是粉条处理和炖煮火候，对新手有一定挑战，但按步骤操作不易失败，从头到尾大约需要 45 分钟即可上桌。",
+      "reason": "维生素/維生素 means vitamin; 荤素/葷素 describes mixed animal and vegetable foods, not a vegetarian declaration",
+      "original_sha256": "ff930ac08e956ace8584c99e0b30de2f45879a39e5d0ceab9db864aa7e7a1508"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-6f41690d80c8a8b2",
+      "quote": "豆豉鲮鱼油麦菜是一道咸香下饭的快手家常小炒，源于粤式罐头菜肴，油麦菜清脆、鲮鱼酥香。荤素搭配，富含蛋白质和膳食纤维。做法简单，对新手十分友好，一般十五分钟即可完成。",
+      "reason": "荤素/葷素 describes mixed animal and vegetable foods, not a vegetarian declaration",
+      "original_sha256": "c681e57c88a55666cbbadd2e29b7d5e0e016bea5070ab642bcd7b6898212d2cb"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-41754f839cbffa65",
+      "quote": "辣椒炒肉是一道湘味浓郁的家常菜，辣椒干香微焦，肉片滑嫩入味，咸鲜微辣十分下饭。猪肉富含优质蛋白质和 B 族维生素，青椒则提供丰富的维生素 C。这道菜需要掌握干煸和快炒的火候，适合有一定烹饪基础的朋友尝试。从备料到出锅，大约需要 30 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "8f5e1bc1aa149abf2a9e0b5b7a9a9a636d9dd5d8afa15464d9af7b7cdc277d4d"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-636808171f3d3a8b",
+      "quote": "这是一道源自印度的经典咖喱菜肴，以烤制后再炖煮的鸡腿肉搭配番茄、黄油和奶油制成的酱汁，口感醇厚丝滑，酸甜微辣，带有独特的香料复合香气。鸡肉、酸奶和腰果提供了丰富的蛋白质与健康脂肪，番茄和香料也带来一定的维生素与抗氧化物。制作有一定挑战，需要掌握火候和香料的平衡，加上腌制时间共约 1 小时 45 分钟方可完成。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "a53278ad66dc72372dd5b13be89fdfb9cb84ee24da19415da51217149979a8c0"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-a4b59bbb98523c61",
+      "quote": "蚝油三鲜菇是一道鲜美滑嫩的家常快手菜，菌菇吸饱蚝油酱汁，口感软滑有嚼劲，带着微微辣意，清爽不腻。富含植物蛋白、膳食纤维和多种维生素，搭配西蓝花营养均衡。制作简单，新手也能轻松掌握，从备料到出锅仅需 大约 15 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "c2581b940bc3682d53fe0d1911f225195829e153d25fc059c1f3deadaedd43e5"
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-a294a849e9a5f7fe",
+      "quote": "莴笋叶煎饼是一道简单快手的家常小吃，口感外酥里嫩，带有莴笋叶的清香味。莴笋叶富含维生素和膳食纤维，搭配鸡蛋补充优质蛋白，营养均衡。制作过程无需复杂技巧，只需搅拌并煎制两面，新手也很容易上手，预计从备料到出锅仅需 大约 10 分钟。",
+      "reason": "维生素/維生素 means vitamin",
+      "original_sha256": "ad9ef92dab5e2ab6dcf569714053276dfe163464669c7f4f504483b8d7ee99b5"
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "298548",
+      "quote": "*Some people use Sazón Completo for the seasoning. Although it is not authentic, you can also add 1 tsp ajinomoto (味の素), which is similar.",
+      "reason": "味の素 is a seasoning name",
+      "original_sha256": "6fb47d59325ec3b1747ea9386517e06878789f1befb7ffed6f4e368496aa096e"
+    }
+  ],
+  "historical_policy": "research/culinary_cards/evidence_repairs_build.py RESTRICTIONS: vegetarian source category supports egg/dairy, with all existing allergen and ingredient uncertainty retained; no absence inferred."
+}

@@ -1,4 +1,4 @@
-"""Verify or preview the fixed 158-recipe expansion from a full offline checkout."""
+"""Verify or apply the pinned Ordinary catalog expansion from a full offline checkout."""
 
 import argparse
 import gzip
@@ -21,7 +21,8 @@ from app.data.promote_culinary_catalog import release_inputs, verify_catalog
 from app.data.promote_reviewed_catalog import reviewed_selection
 from app.data.seed_catalog import check_development_target
 from app.models import ImportedRecipe, Ingredient, Recipe, RecipeIngredient, RecipeTag
-from research.everyday_sources import second_replay_v2, second_replay_v3
+from research.everyday_sources import ordinary_release, reviewed_release, second_replay_v2
+from research.everyday_sources import second_replay_v3 as v3
 
 RELEASE_READY = False
 HOLD = "Expansion activation is on hold pending independent review and release"
@@ -45,12 +46,8 @@ EVIDENCE_PINS = {
     "second-v2-exact-change-ledger.json": (
         "faa537fd301ecba0c4253789c90090805ad7444dbf3789cdd242db3dc3819a38"
     ),
-    "final-1085-catalog.json.gz": (
-        "7cc8f8316c5c7266c678681dd08edf08a0f841e472287571e18d0aa98721a130"
-    ),
-    "final-1085-feasibility.json": (
-        "6f37f40949fcf10f633e9a52e3f9b0c4e6141f787654ea268d945587a9bc6578"
-    ),
+    ordinary_release.SNAPSHOT: "21bfda03af0f8df237f5863ebe1de8c15caf26d11b7d84ab66d2648267bcc441",
+    ordinary_release.REPORT: "a4dda109d3659fad5ac2ea10af39909957746b736c8db7981252cff065118c49",
 }
 CATALOG = tuple(
     model.__table__ for model in (Ingredient, Recipe, ImportedRecipe, RecipeIngredient, RecipeTag)
@@ -87,22 +84,23 @@ def load_release(evidence_dir: Path) -> Release:
     _pinned(second_replay_v2.CANDIDATES)
     _pinned(second_replay_v2.EVIDENCE)
     _pinned(evidence_dir / "second-v2-exact-change-ledger.json")
-    payload = _pinned(evidence_dir / "final-1085-catalog.json.gz")
+    payload = _pinned(evidence_dir / ordinary_release.SNAPSHOT)
     final = json.loads(payload)
-    report = json.loads(_pinned(evidence_dir / "final-1085-feasibility.json"))
+    report = json.loads(_pinned(evidence_dir / ordinary_release.REPORT))
+    inputs = report["operator_input"]
+    reviewed_release.verify_input_files(inputs)
     try:
-        bundle, sources, ledger = second_replay_v3.load_correction(baseline)
+        bundle, sources, held = ordinary_release.load_bundle(baseline)
     except AssertionError as error:
         raise ValueError(
             "Original source locators or reviewed correction evidence differ"
         ) from error
-    inputs = report["operator_v3_input"]
     if any(
-        second_replay_v3.hash_value(value) != inputs[key]
+        v3.hash_value(value) != inputs[key]
         for value, key in (
             (bundle, "bundle_sha256"),
             (sources, "evidence_sha256"),
-            (ledger, "ledger_sha256"),
+            (sorted(held), "held_source_keys_sha256"),
         )
     ):
         raise ValueError("Expansion source evidence changed during verification")
@@ -116,23 +114,28 @@ def load_release(evidence_dir: Path) -> Release:
                 raise ValueError("Recipe source candidate content hash differs")
     snapshot_sha256 = hashlib.sha256(payload).hexdigest()
     if (
-        len(final["recipes"]) != 1085
+        len(final["recipes"]) != 1067
         or any(final[k][: len(baseline[k])] != baseline[k] for k in ("recipes", "ingredients"))
+        or final["environment"] != ordinary_release.VERSION
+        or report["correction_version"] != ordinary_release.VERSION
         or report["payload_sha256"] != snapshot_sha256
+        or report["snapshot_file_sha256"] != EVIDENCE_PINS[ordinary_release.SNAPSHOT]
+        or report["prices_added"] != 0
         or (report["baseline_recipes"], report["additions"], report["replay_recipes"])
-        != (927, 158, 1085)
+        != (927, 140, 1067)
     ):
-        raise ValueError("Corrected replay differs from the frozen release")
+        raise ValueError("Reviewed replay differs from the frozen release")
 
     key = second_replay_v2.record_key
     quality = {key(row["data"]): row["quality"] for row in bundle["recipes"]}
-    held = frozenset(key(row) for row in ledger["held"])
     added = final["recipes"][927:]
+    added_by_key = {key(row["import"]): row for row in added}
     if (
-        len(quality) != 158
-        or len(held) != 8
+        len(quality) != 140
+        or len(held) != 26
         or held & quality.keys()
-        or quality.keys() != {key(row["import"]) for row in added}
+        or quality.keys() != added_by_key.keys()
+        or quality.keys() | held != {key(row["data"]) for row in original["recipes"]}
     ):
         raise ValueError("Expansion additions or held source identities differ")
     canonical = {row["name"]: row for row in bundle["reviewed_identities"]}
@@ -207,7 +210,11 @@ def _apply(session, release, before):
         raise ValueError("Target contains an import for a held recipe")
     if present == release.quality.keys():
         _verify(session, release, release.final, before)
-        return {"recipes": 1085, "recipes_added": 0, "ingredients_added": 0}
+        return {
+            "recipes": len(release.final["recipes"]),
+            "recipes_added": 0,
+            "ingredients_added": 0,
+        }
     if present:
         raise ValueError("Target contains a partial expansion or staged expansion imports")
     _verify(session, release, release.baseline, before)
@@ -227,7 +234,7 @@ def _apply(session, release, before):
     session.expire_all()
     after = _catalog(session)
     _verify(session, release, release.final, after)
-    added = release.final["recipes"][927:]
+    added = release.final["recipes"][len(release.baseline["recipes"]) :]
     existing_names = {row["normalized_name"] for row in before[Ingredient.__table__].values()}
     new_ingredients = len(release.canonical.keys() - existing_names)
     deltas = (
@@ -242,9 +249,13 @@ def _apply(session, release, before):
             after[table].get(key) != row for key, row in before[table].items()
         ):
             raise ValueError(f"Expansion changed the existing or unexpected rows of {table.name}")
-    if result != {"recipes_added": 158, "prices_added": 0}:
+    if result != {"recipes_added": len(added), "prices_added": 0}:
         raise ValueError("Unexpected reviewed promotion result")
-    return {"recipes": 1085, "recipes_added": 158, "ingredients_added": new_ingredients}
+    return {
+        "recipes": len(release.final["recipes"]),
+        "recipes_added": len(added),
+        "ingredients_added": new_ingredients,
+    }
 
 
 def _preview(release, catalog):
@@ -313,9 +324,9 @@ def main():
         if args.verify_only:
             release = load_release(args.evidence_dir)
             result = {
-                "baseline_recipes": 927,
-                "recipes": 1085,
-                "additions": 158,
+                "baseline_recipes": len(release.baseline["recipes"]),
+                "recipes": len(release.final["recipes"]),
+                "additions": len(release.quality),
                 "held": len(release.held),
                 "snapshot_payload_sha256": release.snapshot_sha256,
                 "release_ready": RELEASE_READY,

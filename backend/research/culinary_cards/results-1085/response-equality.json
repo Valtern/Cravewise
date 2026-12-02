@@ -1,0 +1,460 @@
+{
+  "baseline_commit": "abd802af08fbf1c696e54c94da1965a1001a1f61",
+  "snapshot_sha256": "76685e661147d5c1cee3573fb0919250a12250c8756ea5818559e52cf8c6d3eb",
+  "price_clock": "2026-12-02T15:29:01.602741+00:00",
+  "cases": {
+    "ordinary-1": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "冷たい麺をつゆにつけて食べたい",
+        "search_mode": "ordinary"
+      },
+      "identical_bytes": 588623,
+      "response_sha256": "7e2836cd688d1c0e3550e7ff6f184a1b629a107bcbdfac82768cdc0058d9a0a7",
+      "catalog_revision": "00f99e115eeed5e5b2d1691a1077be9887a7eb3255cdae81c20f038bb3f270a0",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "ordinary-2": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "soft tofu in a spicy broth",
+        "search_mode": "ordinary"
+      },
+      "identical_bytes": 1592863,
+      "response_sha256": "3cc0bf266872b956fcefc0db19d2042e1006d195006bf532428f3e445fb0b024",
+      "catalog_revision": "e848e7f96bb7b50c950d5b03198fb0a759af7a42febe7f50a2fe263f1a3d6d9d",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "ordinary-3": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "麻婆豆腐加辣",
+        "search_mode": "ordinary"
+      },
+      "identical_bytes": 588623,
+      "response_sha256": "7e2836cd688d1c0e3550e7ff6f184a1b629a107bcbdfac82768cdc0058d9a0a7",
+      "catalog_revision": "00f99e115eeed5e5b2d1691a1077be9887a7eb3255cdae81c20f038bb3f270a0",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "ordinary-4": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "meals",
+        "budget": 300,
+        "limit": 100,
+        "craving": "no oven for dinner",
+        "search_mode": "ordinary"
+      },
+      "identical_bytes": 660549,
+      "response_sha256": "70de317d58f691d1d22cd8877bc1a975bf017e1b93d74ab4d68957792f93cb72",
+      "catalog_revision": "c70da2f30849b0d2f70cf8d895c44c3ba0a90bfe91eadf0f886aaf68241202c7",
+      "confirmed_price_revision": "b6db0d1ac97acd080ceb44425743ae1283e7ee7c0f781e2494bceb8588eb3a36",
+      "count": 30,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "ordinary-5": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "meals",
+        "budget": null,
+        "limit": 100,
+        "craving": "pan-fried rice with egg",
+        "search_mode": "ordinary",
+        "restrictions": [
+          "pork"
+        ]
+      },
+      "identical_bytes": 1421136,
+      "response_sha256": "1d7f8b782f62da1a321456f34830dbe0e06f17dad030ad6d18fdfb2cc2e8341e",
+      "catalog_revision": "6ae7c88dac401cb830127c915503c429eaac58aeb2c1f37bd777d9f507bbedb0",
+      "confirmed_price_revision": null,
+      "count": 260,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "ordinary-6": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "roasted carrots with crisp edges",
+        "search_mode": "ordinary"
+      },
+      "identical_bytes": 1853146,
+      "response_sha256": "a705652168e89098fd476281a83905a951bb7127f4867397492d58b054946ad0",
+      "catalog_revision": "f1ed4444c6073ac43d8622a1dc809a61412487b89d752cb14d5bb4b7d5030f7f",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "ordinary-7": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "my potato dumplings in browned butter",
+        "search_mode": "ordinary"
+      },
+      "identical_bytes": 1787971,
+      "response_sha256": "f71e8eaba6b7095d19b384764cf41d0b4c4c491fbd98294da277d42cee2656cd",
+      "catalog_revision": "3ed70d90266743e02bc1308b3790fc1e8edb733f9c3420593e89bff606c0603b",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "ordinary-8": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "冰涼的蕎麥麵",
+        "search_mode": "ordinary"
+      },
+      "identical_bytes": 588623,
+      "response_sha256": "7e2836cd688d1c0e3550e7ff6f184a1b629a107bcbdfac82768cdc0058d9a0a7",
+      "catalog_revision": "00f99e115eeed5e5b2d1691a1077be9887a7eb3255cdae81c20f038bb3f270a0",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "experimental-1": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "冷たい麺をつゆにつけて食べたい",
+        "search_mode": "experimental"
+      },
+      "identical_bytes": 1260903,
+      "response_sha256": "f46965aaac099fe4b45d79625c30cdf38c4b95edd94d87d76cb827ea6752c782",
+      "catalog_revision": "1a6c3d0a3548b30871153cbb6faed7b2115a39857bab65b6f7328e48ded212ca",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "applied",
+      "fallback_reason": null
+    },
+    "experimental-2": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "soft tofu in a spicy broth",
+        "search_mode": "experimental"
+      },
+      "identical_bytes": 1352525,
+      "response_sha256": "7cd7467025aa1ce588876adabb318480559de3e05e62a28f2de40425ec756921",
+      "catalog_revision": "391239e7b4b259195a5b796bc0e9b75ea646192f7910ba7bb3b458890a3fcf85",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "applied",
+      "fallback_reason": null
+    },
+    "experimental-3": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "麻婆豆腐加辣",
+        "search_mode": "experimental"
+      },
+      "identical_bytes": 1129419,
+      "response_sha256": "d93ca6581a2e11e7020eb540ac9bbc6ee76dd6e662eaa42ab13be0a785d88645",
+      "catalog_revision": "f8cf07e00071c5e69e974c54f43f49cf90de04a4fc990fb207aea781eb541bd4",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "applied",
+      "fallback_reason": null
+    },
+    "experimental-4": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "meals",
+        "budget": 300,
+        "limit": 100,
+        "craving": "no oven for dinner",
+        "search_mode": "experimental"
+      },
+      "identical_bytes": 660956,
+      "response_sha256": "c52f19e5bf02a789ea06df0990d00c449e68bf162ecc4dde208df6000bb08bad",
+      "catalog_revision": "08966d9cf33740785321241ec29e3a30b2fc5be1062ea5363b4302d015c06d92",
+      "confirmed_price_revision": "b6db0d1ac97acd080ceb44425743ae1283e7ee7c0f781e2494bceb8588eb3a36",
+      "count": 30,
+      "status": "applied",
+      "fallback_reason": null
+    },
+    "experimental-5": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "meals",
+        "budget": null,
+        "limit": 100,
+        "craving": "pan-fried rice with egg",
+        "search_mode": "experimental",
+        "restrictions": [
+          "pork"
+        ]
+      },
+      "identical_bytes": 1386425,
+      "response_sha256": "1596c1cb4aec7f924fb749ea1eaf25b15171468ca08bd00291d0ce65d598d754",
+      "catalog_revision": "74f902b3c9c93f993a259923724886f617eb0ac8073a395b32fa32a2355c9160",
+      "confirmed_price_revision": null,
+      "count": 260,
+      "status": "applied",
+      "fallback_reason": null
+    },
+    "experimental-6": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "roasted carrots with crisp edges",
+        "search_mode": "experimental"
+      },
+      "identical_bytes": 1697315,
+      "response_sha256": "a309bbcae91636287ea513f070c8df26e9d6d87223be324e995479affd67ef0d",
+      "catalog_revision": "6901fa366d4d2c1441bf0543b4a1d6aa69e208d719fe0c15557267835f3173fe",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "applied",
+      "fallback_reason": null
+    },
+    "experimental-7": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "my potato dumplings in browned butter",
+        "search_mode": "experimental"
+      },
+      "identical_bytes": 1708810,
+      "response_sha256": "f1ba6be30d524dee41224e9e5096f73eecc37bfeb6a468497f3b5159905f36e1",
+      "catalog_revision": "1a409ce085f97a4c61a3eb1e5e95d525e5f13ae60112a7874595bfdd83ac73b1",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "applied",
+      "fallback_reason": null
+    },
+    "experimental-8": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "冰涼的蕎麥麵",
+        "search_mode": "experimental"
+      },
+      "identical_bytes": 1277300,
+      "response_sha256": "7041f401dc4e73e33854305b7bcf877a7fa0f43be3fe71f702312ccdfd6864a0",
+      "catalog_revision": "e1ce858696ca6fad037dcdae648829d6732d2f7dac578751ab815b481377aa70",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "applied",
+      "fallback_reason": null
+    },
+    "experimental-page-two": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "soft tofu in a spicy broth",
+        "search_mode": "experimental",
+        "offset": 100
+      },
+      "identical_bytes": 1969747,
+      "response_sha256": "bd008759b05fa3ab8954669e8a5fd56acb3c22c8ccb8af19748125ec3f86cd96",
+      "catalog_revision": "391239e7b4b259195a5b796bc0e9b75ea646192f7910ba7bb3b458890a3fcf85",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "applied",
+      "fallback_reason": null
+    },
+    "guarded": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "craving": "I am allergic to peanuts",
+        "search_mode": "experimental",
+        "restrictions": [
+          "peanut"
+        ]
+      },
+      "identical_bytes": 671346,
+      "response_sha256": "2ce2014ee0332371c860ec813a41bea0e3fe818982f3aea363bef86a2308fee7",
+      "catalog_revision": "2e87a4cdef7e7c41d161370f5c4da15af1c7358a3370071904df68bbec9ca975",
+      "confirmed_price_revision": null,
+      "count": 528,
+      "status": "not_applicable",
+      "fallback_reason": null
+    },
+    "cook-now": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": 0,
+        "limit": 100,
+        "cook_now": true,
+        "available_ingredients": [
+          "water",
+          "salt",
+          "rice",
+          "egg"
+        ]
+      },
+      "identical_bytes": 7754,
+      "response_sha256": "de0e6830c2e03c8ab490bc9224e438ba994662a7efcea4324ca04072e450c246",
+      "catalog_revision": "f05ccbe8ad09e9357644890cd18ab241382d23de5017910e02b42c56475cdb01",
+      "confirmed_price_revision": null,
+      "count": 3,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "diet-and-exclusions": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "restrictions": [
+          "vegan",
+          "soy"
+        ],
+        "excluded_ingredients": [
+          "peanut oil"
+        ]
+      },
+      "identical_bytes": 796991,
+      "response_sha256": "c6d0955647ead5b824e67da24b987dfd1bd38fa229de86213309835dfe7ceac3",
+      "catalog_revision": "a42f70752ffe0c6e86c7b2d89988991ebef21af18ccee54106ec8c1b5eb5b634",
+      "confirmed_price_revision": null,
+      "count": 63,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "incomplete-cost": {
+      "endpoint": "/api/v1/recommendations/incomplete-costs",
+      "request": {
+        "recipe_scope": "all",
+        "budget": 300,
+        "limit": 100
+      },
+      "identical_bytes": 553548,
+      "response_sha256": "2613d29b995689eb74e00fcece6754f51b04715a5e527d25fc015b24748bbd6c",
+      "catalog_revision": "7a5a44d234436e91dc12f0582b86f67efb1510d08d251866455db46acdb52171",
+      "confirmed_price_revision": "617a6f641d07cb7566647f266a304f43a78c21e0a9d44eae747c8fbfac20ce6a",
+      "count": 920,
+      "status": null,
+      "fallback_reason": null
+    },
+    "missing-index-fallback": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": null,
+        "limit": 100,
+        "search_mode": "experimental",
+        "craving": "soft tofu in a spicy broth",
+        "offset": 5
+      },
+      "identical_bytes": 1653273,
+      "response_sha256": "392eacce1db949a7cf27c0d1e7eb02d6f6f13cdf7e01709da442af6f05f2d6dd",
+      "catalog_revision": "e848e7f96bb7b50c950d5b03198fb0a759af7a42febe7f50a2fe263f1a3d6d9d",
+      "confirmed_price_revision": null,
+      "count": 1081,
+      "status": "fallback",
+      "fallback_reason": "unavailable"
+    },
+    "before-revisions": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": 10000,
+        "limit": 100
+      },
+      "identical_bytes": 1659264,
+      "response_sha256": "76c59d9081f8f3de5faf14ef8caf6b0b7febaeabc2291431f614dcac61eeca34",
+      "catalog_revision": "698ebeeb051fbbca99d133f91b18c5905c9968b5fde3124147e94507c2f67731",
+      "confirmed_price_revision": "bdb0fafb83faa08bd77a43cc8c7e2712ed5455cd3fd45ed9add7b677f4751617",
+      "count": 123,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "fresh-price-revision": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": 10000,
+        "limit": 100
+      },
+      "identical_bytes": 1659290,
+      "response_sha256": "de205488700fa4f0a49bd11460dd671dd98a6609af2b0c602b14479372830658",
+      "catalog_revision": "8f380de3fc03fa94293e3257bedddde2c578882df0db9fbab01b718c2b8907a1",
+      "confirmed_price_revision": "48706112024233faf0695df241589dd8ee3546e3fab597e0afd7eace84a51fff",
+      "count": 123,
+      "status": "not_requested",
+      "fallback_reason": null
+    },
+    "incomplete-cost-price-revision": {
+      "endpoint": "/api/v1/recommendations/incomplete-costs",
+      "request": {
+        "recipe_scope": "all",
+        "budget": 10000,
+        "limit": 100
+      },
+      "identical_bytes": 553548,
+      "response_sha256": "9644a5c449c7df794c89cbd3199365f907f689d0c8f1ca75b0e392b35cb631a0",
+      "catalog_revision": "2028b339caadae72747cd483be4da30cc7e7e4b21c82f5d9253abb1a1a4fa8ed",
+      "confirmed_price_revision": "48706112024233faf0695df241589dd8ee3546e3fab597e0afd7eace84a51fff",
+      "count": 958,
+      "status": null,
+      "fallback_reason": null
+    },
+    "fresh-serving-revision": {
+      "endpoint": "/api/v1/recommendations",
+      "request": {
+        "recipe_scope": "all",
+        "budget": 10000,
+        "limit": 100
+      },
+      "identical_bytes": 1659309,
+      "response_sha256": "45dfb572f81f696aca671350cb7d86306b54938e58d8e66db4d0d5e91124c992",
+      "catalog_revision": "4ae92d21ae04b410e8daa78bcde2179ab7949b03b443fc06261a7f7febeca120",
+      "confirmed_price_revision": "48706112024233faf0695df241589dd8ee3546e3fab597e0afd7eace84a51fff",
+      "count": 123,
+      "status": "not_requested",
+      "fallback_reason": null
+    }
+  }
+}

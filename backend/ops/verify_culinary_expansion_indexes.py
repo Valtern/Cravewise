@@ -4,6 +4,7 @@ import argparse
 import base64
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -19,13 +20,23 @@ SOURCE_SHA256 = "3aa8ac809447aa088553da2951e4202de0f527a7d0b512a2111bf84140d9012
 
 
 def _read(path, expected=None, *, source=False):
-    content = path.read_bytes()
+    if source:
+        with path.open("rb") as stream:
+            content = stream.read(8 * 1024**2 + 1)
+        if len(content) > 8 * 1024**2:
+            raise ValueError("Compressed source index exceeds serving bounds")
+    else:
+        content = path.read_bytes()
     digest = hashlib.sha256(content).hexdigest()
     if expected and digest != expected:
         raise ValueError(f"Frozen serving index differs: {path}")
-    raw = gzip.decompress(content)
-    if source and (len(content) > 8 * 1024**2 or len(raw) > 32 * 1024**2):
-        raise ValueError("Source index exceeds serving bounds")
+    if source:
+        with gzip.GzipFile(fileobj=io.BytesIO(content)) as stream:
+            raw = stream.read(32 * 1024**2 + 1)
+        if len(raw) > 32 * 1024**2:
+            raise ValueError("Source index exceeds serving bounds")
+    else:
+        raw = gzip.decompress(content)
     return json.loads(raw), {
         "sha256": digest,
         "compressed_bytes": len(content),
@@ -54,8 +65,8 @@ def _verify_ordinary(path, base, baseline, full, snapshot_hash):
         new["model_id"] != semantic.MODEL_ID
         or new["model_revision"] != semantic.MODEL_REVISION
         or new["representation"] != semantic.REPRESENTATION
-        or new["base_index_sha256"] != ORDINARY_SHA256
-        or new["snapshot_sha256"] != snapshot_hash
+        or new.get("base_index_sha256") != ORDINARY_SHA256
+        or new.get("snapshot_sha256") != snapshot_hash
         or old_vectors.keys() != _ordinary_keys(baseline)
         or new_vectors.keys() != _ordinary_keys(full)
         or len(new_vectors) != len(full)
@@ -83,7 +94,7 @@ def _verify_source(path, base, baseline, full, snapshot_hash):
     if (
         new["model_revision"] != semantic.MODEL_REVISION
         or new["representation"] != source_evidence.REPRESENTATION
-        or new["snapshot_sha256"] != snapshot_hash
+        or new.get("snapshot_sha256") != snapshot_hash
         or old_records.keys() != _source_documents(baseline).keys()
         or len(new_records) != len(full)
         or any(new_records.get(k) != row for k, row in old_records.items())

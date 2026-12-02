@@ -158,17 +158,20 @@ def evaluate(run, labels, *, samples=5000, seed=20261202):
         qid = decision["query_id"]
         if qid in decisions or qid not in eligible_by_query:
             raise ValueError("Duplicate or unknown scope review")
-        eligible = eligible_by_query[qid]
         value = decision["answerability"]
+        if value not in {"answerable", "unanswerable", "unknown"}:
+            raise ValueError("Invalid scope review")
+        decisions[qid] = value
+    for row in run["results"]:
+        qid = row["id"]
+        value = decisions.get(qid, row["answerability"])
+        eligible = eligible_by_query[qid]
         if value == "answerable":
             if not any(grades.get((qid, rid)) == 2 for rid in eligible):
                 raise ValueError("Answerable needs a reviewed complete match in the eligible set")
         elif value == "unanswerable":
             if any(grades.get((qid, rid)) not in {0, 1} for rid in eligible):
                 raise ValueError("Unanswerable needs a fully judged eligible set without a match")
-        elif value != "unknown":
-            raise ValueError("Invalid scope review")
-        decisions[qid] = value
     per_query = []
     for row in run["results"]:
         pool = {rid for ranking in row["rankings"].values() for rid in ranking[:5]}
@@ -230,12 +233,38 @@ def evaluate(run, labels, *, samples=5000, seed=20261202):
                 }
     counts = Counter(r["answerability"] for r in per_query)
     slices = sorted({name for r in per_query for name in r["slices"]})
+    primary = averages(selected)
+    slice_means = {name: averages([r for r in selected if name in r["slices"]]) for name in slices}
+    # Report numerical comparisons separately. A development or AI-labeled cohort
+    # can produce these numbers and cannot establish the human promotion gate.
+    criteria = {}
+    for metric, minimum in (("complete_at_5", 0.15), ("useful_at_1", 0.10)):
+        difference = differences.get("arm2", {}).get(metric)
+        criteria[metric] = {
+            "minimum_gain": minimum,
+            "gain_met": difference["mean"] >= minimum if difference else None,
+            "paired_ci_above_zero": (
+                difference["bootstrap_95"][0] > 0 if difference and len(clusters) > 1 else None
+            ),
+        }
+    for name in ("en", "constrained"):
+        subset = slice_means.get(name)
+        criteria[f"{name}_no_net_loss"] = (
+            all(subset["arm2"][metric] >= subset["arm0"][metric] for metric in METRICS)
+            if subset
+            else None
+        )
+    ceiling = primary["arm3"]["complete_at_5"] if primary else 0
+    ratio = primary["arm2"]["complete_at_5"] / ceiling if ceiling else None
+    criteria["gpu_ceiling_share"] = ratio
+    criteria["gpu_ceiling_85_percent_met"] = ratio >= 0.85 if ratio is not None else None
     return {
         "evidence_class": labels.get("evidence_class", "unspecified"),
         "answerability": {key: counts[key] for key in ("answerable", "unanswerable", "unknown")},
-        "primary": averages(selected),
+        "primary": primary,
+        "numerical_criteria": criteria,
         "differences": differences,
-        "slices": {name: averages([r for r in selected if name in r["slices"]]) for name in slices},
+        "slices": slice_means,
         "slice_counts": {name: sum(name in r["slices"] for r in selected) for name in slices},
         "bootstrap": {
             "unit": "cluster",

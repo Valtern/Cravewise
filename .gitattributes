@@ -24,3 +24,13 @@ backend/research/culinary_cards/*.json text eol=lf
 backend/research/everyday_sources/second-v2-exact-change-ledger.json text eol=lf
 backend/research/everyday_sources/final-1085-feasibility.json text eol=lf
 backend/research/everyday_sources/second_replay_v3.py text eol=lf
+backend/research/everyday_sources/second-adjudication-overlay.json text eol=lf
+backend/research/everyday_sources/second_replay_adjudicated.py text eol=lf
+backend/research/everyday_sources/declared-diets.json -text whitespace=cr-at-eol
+backend/research/everyday_sources/declared_diets.py text eol=lf
+backend/research/everyday_sources/reviewed-1085-feasibility.json text eol=lf
+backend/research/everyday_sources/ordinary-release-feasibility.json text eol=lf
+backend/research/everyday_sources/ordinary_release.py text eol=lf
+# Preserve the original hashed experiment files, including the source audit forms.
+backend/research/culinary_cards/results-1085/* -text whitespace=cr-at-eol
+backend/research/culinary_cards/results-1085/blind-card-audit.md -whitespace

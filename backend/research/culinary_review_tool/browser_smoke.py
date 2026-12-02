@@ -1,5 +1,6 @@
 """Run a synthetic offline browser smoke check with an installed Chrome binary."""
 
+import html as html_module
 import json
 import os
 import re
@@ -83,10 +84,20 @@ with TemporaryDirectory(prefix="cravewise-review-smoke-") as directory:
         .read_text(encoding="utf-8-sig")
         .replace("/*ASSIGNMENT_DATA*/", json.dumps(fixture))
     )
-    (temp / "fixture.html").write_text(
-        html.replace("</body>", harness + "</body>"), encoding="utf-8"
-    )
+    fixture_page = html.replace("</body>", harness + "</body>")
     for width in (320, 1024):
+        # Current Chromium builds can clamp desktop windows to a minimum width.
+        # A real iframe supplies a deterministic layout viewport at both sizes.
+        page = temp / "fixture.html"
+        page.write_text(
+            '<!doctype html><body><iframe style="border:0;width:'
+            + str(width)
+            + 'px;height:860px" onload="Object.assign(document.body.dataset,'
+            + 'this.contentDocument.body.dataset)" srcdoc="'
+            + html_module.escape(fixture_page, quote=True)
+            + '"></iframe></body>',
+            encoding="utf-8",
+        )
         cmd = [
             str(CHROME),
             "--headless=new",
@@ -97,9 +108,9 @@ with TemporaryDirectory(prefix="cravewise-review-smoke-") as directory:
             "--no-default-browser-check",
             "--host-resolver-rules=MAP * ~NOTFOUND",
             f"--user-data-dir={temp / ('profile' + str(width))}",
-            f"--window-size={width},900",
+            "--window-size=1200,1000",
             "--dump-dom",
-            (temp / "fixture.html").as_uri(),
+            page.as_uri(),
         ]
         p = subprocess.run(
             cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30
@@ -110,6 +121,6 @@ with TemporaryDirectory(prefix="cravewise-review-smoke-") as directory:
             print(p.stderr[-1000:])
             raise SystemExit(1)
         match = re.search(r'data-viewport="(\d+)"', p.stdout)
-        if not match or (width == 320 and int(match.group(1)) > 340):
-            raise SystemExit(f"Requested {width}px but viewport was not mobile-sized")
+        if not match or int(match.group(1)) != width:
+            raise SystemExit(f"Expected a {width}px layout viewport")
         print(f"PASS: synthetic flow, viewport {match.group(1)}px, large text and focus")

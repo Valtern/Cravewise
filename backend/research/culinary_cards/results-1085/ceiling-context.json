@@ -1,0 +1,21 @@
+{
+  "baseline_sha256": "28aca8f116ac14b52bba11f5e7179bea2a059eb05954bec8bb370cc7858e801a",
+  "recipes": 1085,
+  "longest_recipe_evidence_chars": 4181,
+  "eligible_pairs_for_unguarded_queries": 77189,
+  "scope": "Every eligible source for each unguarded request. The GPU reranks at most 80 and verifies at most 20.",
+  "coarse": {
+    "limit": 1536,
+    "max_tokens": 1580,
+    "pairs_over_limit": 73
+  },
+  "verifier": {
+    "limit": 2048,
+    "max_tokens": 1668,
+    "pairs_over_limit": 0
+  },
+  "tokenizers": {
+    "reranker": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "verifier": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  }
+}

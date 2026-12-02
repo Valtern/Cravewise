@@ -1,0 +1,220 @@
+{
+  "scope": "Unmodified real ASGI benchmark, 8 queries x 4 sequential requests per mode, isolated local SQLite; only the first request is excluded from warm percentiles. Same-session baseline loads prechange serving code in memory from the archived commit.",
+  "baseline_commit": "abd802af08fbf1c696e54c94da1965a1001a1f61",
+  "target_warm_p95_ms": 1500,
+  "historical_ranking_only_warm_p95_ms": 92.90932011790574,
+  "snapshot_payload_sha256": "76685e661147d5c1cee3573fb0919250a12250c8756ea5818559e52cf8c6d3eb",
+  "input_sha256": {
+    "reviewed-1085-catalog.json.gz": "7e6f0e9afe261de0a669b1c578fe65e4a4a6f9e7342b0eebaede2a9f2000a5ae",
+    "evaluation-reviewed/semantic_vectors.json.gz": "549e346bfb2f1b421d3c855ece6b6753718506d79daf668be6ad638c956c4434",
+    "evaluation-reviewed/hybrid.json.gz": "a7340bf2793e260930d446f1b9fdc0ffbcac407cf9f6cd255c3ffead34b036d9",
+    "evaluation-model/model_int8.onnx": "4d24e2bc01a447951524466ef533e52944bf48509e6552810bcee1a2711cb02c",
+    "evaluation-model/tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+  },
+  "modes": {
+    "experimental": {
+      "runs": {
+        "archived_before": {
+          "first_ms": 4109.641,
+          "warm_observations": 31,
+          "warm_p50_ms": 2510.543,
+          "warm_p95_ms": 2637.8815,
+          "process_cpu_seconds": 60.5625,
+          "peak_process_bytes_including_fixture_setup": 710733824
+        },
+        "first_after": {
+          "first_ms": 1861.992,
+          "warm_observations": 31,
+          "warm_p50_ms": 996.525,
+          "warm_p95_ms": 1107.5875,
+          "process_cpu_seconds": 28.078125,
+          "peak_process_bytes_including_fixture_setup": 711995392
+        },
+        "same_session_before": {
+          "first_ms": 2182.131,
+          "warm_observations": 31,
+          "warm_p50_ms": 1346.491,
+          "warm_p95_ms": 1454.853,
+          "process_cpu_seconds": 37.3125,
+          "peak_process_bytes_including_fixture_setup": 714526720
+        },
+        "same_session_after": {
+          "first_ms": 1841.262,
+          "warm_observations": 31,
+          "warm_p50_ms": 958.964,
+          "warm_p95_ms": 1042.0545,
+          "process_cpu_seconds": 27.34375,
+          "peak_process_bytes_including_fixture_setup": 710934528
+        }
+      },
+      "matching_query_status_and_feasible_counts": true,
+      "same_session_percent_improvement": {
+        "first_ms": 15.62,
+        "warm_p50_ms": 28.78,
+        "warm_p95_ms": 28.37,
+        "process_cpu_seconds": 26.72
+      },
+      "archived_to_current_p95_percent_change": 60.5,
+      "per_query_warm_medians": [
+        {
+          "query": "冷たい麺をつゆにつけて食べたい",
+          "before_warm_median_ms": 1446.947,
+          "after_warm_median_ms": 1031.797,
+          "improvement_percent": 28.69
+        },
+        {
+          "query": "soft tofu in a spicy broth",
+          "before_warm_median_ms": 1345.0684999999999,
+          "after_warm_median_ms": 998.5364999999999,
+          "improvement_percent": 25.76
+        },
+        {
+          "query": "麻婆豆腐加辣",
+          "before_warm_median_ms": 1388.585,
+          "after_warm_median_ms": 960.2205,
+          "improvement_percent": 30.85
+        },
+        {
+          "query": "no oven for dinner",
+          "before_warm_median_ms": 490.25,
+          "after_warm_median_ms": 405.3485,
+          "improvement_percent": 17.32
+        },
+        {
+          "query": "pan-fried rice with egg",
+          "before_warm_median_ms": 642.277,
+          "after_warm_median_ms": 511.599,
+          "improvement_percent": 20.35
+        },
+        {
+          "query": "roasted carrots with crisp edges",
+          "before_warm_median_ms": 1396.703,
+          "after_warm_median_ms": 987.0495000000001,
+          "improvement_percent": 29.33
+        },
+        {
+          "query": "my potato dumplings in browned butter",
+          "before_warm_median_ms": 1354.708,
+          "after_warm_median_ms": 975.6945000000001,
+          "improvement_percent": 27.98
+        },
+        {
+          "query": "冰涼的蕎麥麵",
+          "before_warm_median_ms": 1403.8205,
+          "after_warm_median_ms": 983.8199999999999,
+          "improvement_percent": 29.92
+        }
+      ]
+    },
+    "ordinary": {
+      "runs": {
+        "archived_before": {
+          "first_ms": 2067.005,
+          "warm_observations": 31,
+          "warm_p50_ms": 2112.093,
+          "warm_p95_ms": 2380.705,
+          "process_cpu_seconds": 52.375,
+          "peak_process_bytes_including_fixture_setup": 342421504
+        },
+        "first_after": {
+          "first_ms": 1055.067,
+          "warm_observations": 31,
+          "warm_p50_ms": 978.608,
+          "warm_p95_ms": 1082.8049999999998,
+          "process_cpu_seconds": 26.734375,
+          "peak_process_bytes_including_fixture_setup": 341446656
+        },
+        "same_session_before": {
+          "first_ms": 1203.322,
+          "warm_observations": 31,
+          "warm_p50_ms": 1096.324,
+          "warm_p95_ms": 1295.4385000000002,
+          "process_cpu_seconds": 30.796875,
+          "peak_process_bytes_including_fixture_setup": 344543232
+        },
+        "same_session_after": {
+          "first_ms": 967.906,
+          "warm_observations": 31,
+          "warm_p50_ms": 981.732,
+          "warm_p95_ms": 1108.458,
+          "process_cpu_seconds": 26.859375,
+          "peak_process_bytes_including_fixture_setup": 339984384
+        }
+      },
+      "matching_query_status_and_feasible_counts": true,
+      "same_session_percent_improvement": {
+        "first_ms": 19.56,
+        "warm_p50_ms": 10.45,
+        "warm_p95_ms": 14.43,
+        "process_cpu_seconds": 12.79
+      },
+      "archived_to_current_p95_percent_change": 53.44,
+      "per_query_warm_medians": [
+        {
+          "query": "冷たい麺をつゆにつけて食べたい",
+          "before_warm_median_ms": 1070.57,
+          "after_warm_median_ms": 922.894,
+          "improvement_percent": 13.79
+        },
+        {
+          "query": "soft tofu in a spicy broth",
+          "before_warm_median_ms": 1176.6915,
+          "after_warm_median_ms": 1082.4969999999998,
+          "improvement_percent": 8.01
+        },
+        {
+          "query": "麻婆豆腐加辣",
+          "before_warm_median_ms": 1144.4075,
+          "after_warm_median_ms": 969.231,
+          "improvement_percent": 15.31
+        },
+        {
+          "query": "no oven for dinner",
+          "before_warm_median_ms": 482.9615,
+          "after_warm_median_ms": 388.4845,
+          "improvement_percent": 19.56
+        },
+        {
+          "query": "pan-fried rice with egg",
+          "before_warm_median_ms": 565.9395,
+          "after_warm_median_ms": 505.9525,
+          "improvement_percent": 10.6
+        },
+        {
+          "query": "roasted carrots with crisp edges",
+          "before_warm_median_ms": 1140.9085,
+          "after_warm_median_ms": 1024.8545,
+          "improvement_percent": 10.17
+        },
+        {
+          "query": "my potato dumplings in browned butter",
+          "before_warm_median_ms": 1228.149,
+          "after_warm_median_ms": 1013.9984999999999,
+          "improvement_percent": 17.44
+        },
+        {
+          "query": "冰涼的蕎麥麵",
+          "before_warm_median_ms": 1058.5484999999999,
+          "after_warm_median_ms": 985.1315,
+          "improvement_percent": 6.94
+        }
+      ]
+    }
+  },
+  "verification": {
+    "byte_identical_asgi_cases": 26,
+    "price_revision_changes_catalog_and_confirmed_price_hashes": true,
+    "serving_revision_changes_only_catalog_hash": true,
+    "confirmed_price_hash_matches_incomplete_costs_after_price_revision": true,
+    "missing_index_fallback": "unavailable",
+    "focused_tests_passed": 245,
+    "ruff_check": "passed",
+    "full_suite": {
+      "passed": 1488,
+      "skipped": 33,
+      "failed": 1,
+      "failure_id": "tests/test_camber_preflight.py::test_actual_wsl_argument_transport_preserves_metadata_arguments",
+      "failure_detail": "WSL returned E_ACCESSDENIED when starting Ubuntu. Reproduced in isolation."
+    }
+  }
+}

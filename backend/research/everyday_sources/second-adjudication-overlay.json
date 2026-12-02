@@ -1,0 +1,1470 @@
+{
+  "version": "everyday-source-coverage-second-adjudicated-v4",
+  "ingredient_edits": [
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-2e80c786dc11857d",
+      "canonical": "water",
+      "source_locator": "s14",
+      "after": {
+        "source_measure": "清水没过鱼面。"
+      },
+      "reason": "The pinned step assigns the other displayed quantities to seasonings. Water is measured by coverage."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-515e68668fde3909",
+      "canonical": "oats",
+      "source_locator": "q2",
+      "after": {
+        "source_measure": "纯干燕麦片 50 g"
+      },
+      "reason": "Use the structured dry oat weight. The egg comparison offers no measure for oats."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-515e68668fde3909",
+      "canonical": "milk",
+      "source_locator": "q3,i3",
+      "after": {
+        "source_measure": "牛奶 50–100 g，搅拌燕麦至黏稠",
+        "unit": "g"
+      },
+      "reason": "The 250 ml describes the carton and the method serves the leftover separately. The batter source gives a variable 50–100 g amount."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9d5b2964d96ab532",
+      "canonical": "water",
+      "source_locator": "s1,s3",
+      "after": {
+        "source_measure": "泡发干木耳用水约 400 ml；另备水煮木耳"
+      },
+      "reason": "The selected ingredient is dried wood ear. Remove the alternate wet wood ear branch and distinguish soaking from cooking water."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-1a65efb5c3b641c0",
+      "canonical": "salt",
+      "source_locator": "q6,s3",
+      "after": {
+        "source_measure": "盐 2 g 用于调味；另取少量拌鸡蛋"
+      },
+      "reason": "The method uses an unmeasured egg-seasoning portion in addition to the stir-fry salt. Keep the total unknown."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-1a65efb5c3b641c0",
+      "canonical": "light soy sauce",
+      "source_locator": "q6",
+      "after": {
+        "source_measure": "生抽 15 ml"
+      },
+      "reason": "Display only this ingredient from its compound quantity locator."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-1a65efb5c3b641c0",
+      "canonical": "dark soy sauce",
+      "source_locator": "q6",
+      "after": {
+        "source_measure": "老抽 10 ml"
+      },
+      "reason": "Display only this ingredient from its compound quantity locator."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-1a65efb5c3b641c0",
+      "canonical": "oyster sauce",
+      "source_locator": "q6",
+      "after": {
+        "source_measure": "蚝油 10 ml"
+      },
+      "reason": "Display only this ingredient from its compound quantity locator."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-1a65efb5c3b641c0",
+      "canonical": "green onion",
+      "source_locator": "q7",
+      "after": {
+        "source_measure": "葱半根"
+      },
+      "reason": "Display only this ingredient from its compound quantity locator."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-1a65efb5c3b641c0",
+      "canonical": "garlic",
+      "source_locator": "q7",
+      "after": {
+        "source_measure": "蒜瓣 2 片"
+      },
+      "reason": "Display only this ingredient from its compound quantity locator."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-1a65efb5c3b641c0",
+      "canonical": "dried red chili pepper",
+      "source_locator": "q7",
+      "after": {
+        "source_measure": "干辣椒 5 根"
+      },
+      "reason": "Display only this ingredient from its compound quantity locator."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-0250e6ee464f70c8",
+      "canonical": "green onion",
+      "source_locator": "i4,s7",
+      "after": {
+        "source_measure": "葱 5 g，切约 0.5 cm 小段"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-0250e6ee464f70c8",
+      "canonical": "ginger",
+      "source_locator": "i5,s7",
+      "after": {
+        "source_measure": "姜 5 g，切末"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-0250e6ee464f70c8",
+      "canonical": "garlic",
+      "source_locator": "i6,s7",
+      "after": {
+        "source_measure": "蒜 15 g，剁成蒜蓉，分成两份"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-0250e6ee464f70c8",
+      "canonical": "light soy sauce",
+      "source_locator": "i8,s8",
+      "after": {
+        "source_measure": "生抽 10 ml，用于调汁"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-0250e6ee464f70c8",
+      "canonical": "sugar",
+      "source_locator": "i9,s8",
+      "after": {
+        "source_measure": "糖 10 g，用于调汁"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-0250e6ee464f70c8",
+      "canonical": "water",
+      "source_locator": "s8",
+      "after": {
+        "source_measure": "清水 80 ml，用于调汁"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-b9ce9dd134001c23",
+      "canonical": "carrot",
+      "source_locator": "q3",
+      "after": {
+        "source_measure": "胡萝卜 50 g（切小丁）"
+      },
+      "reason": "The selected method blanches and stir-fries carrot and the pantry requires it. Keep the 50 g and preparation."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "canonical": "cooking oil",
+      "source_locator": "q2,s6",
+      "after": {
+        "source_measure": "食用油 10 g 用于焯菜；另备油炒香调料",
+        "unit": "g"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "canonical": "light soy sauce",
+      "source_locator": "s3",
+      "after": {
+        "source_measure": "生抽约 5 g，用于调汁",
+        "unit": "g"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "canonical": "oyster sauce",
+      "source_locator": "s3",
+      "after": {
+        "source_measure": "蚝油 5 g，用于调汁",
+        "unit": "g"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-bf3ccf273f058637",
+      "canonical": "sugar",
+      "source_locator": "q9",
+      "after": {
+        "source_measure": "白糖少量，最多 5 g"
+      },
+      "reason": "The source offers a zero-sugar variant. The selected sweet-and-sour sauce calls for adding sugar, so the pantry requires it. Keep the original 5 g upper end and leave the exact quantity unknown."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "canonical": "salt",
+      "source_locator": "s4",
+      "after": {
+        "source_measure": "盐 5 g，用于焯菜"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "canonical": "sugar",
+      "source_locator": "s3",
+      "after": {
+        "source_measure": "糖 3 g，用于调汁"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "canonical": "water",
+      "source_locator": "s3,s4",
+      "after": {
+        "source_measure": "清水：100 g 调汁，500 ml 焯菜"
+      },
+      "reason": "Separate the two source uses and preserve each dimension verbatim. Keep total unknown without summing mass and volume."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "canonical": "garlic",
+      "source_locator": "q4",
+      "after": {
+        "source_measure": "大蒜四五瓣，切末"
+      },
+      "reason": "Separate garlic from the shared garlic and chili inventory row."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "canonical": "chili",
+      "source_locator": "q4",
+      "after": {
+        "source_measure": "小米辣一两根，切碎"
+      },
+      "reason": "Separate chili from the shared garlic and chili inventory row."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9990afe9babe2653",
+      "canonical": "cornstarch",
+      "source_locator": "q3,s2",
+      "after": {
+        "source_measure": "玉米淀粉 60 g：50 g 裹豆腐，10 g 调汁（按 1 块豆腐计）"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9990afe9babe2653",
+      "canonical": "water",
+      "source_locator": "s2",
+      "after": {
+        "source_measure": "清水 200 ml，用于调汁"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-92f286f58f84ff0a",
+      "canonical": "broccoli",
+      "source_locator": "q1,i1",
+      "after": {
+        "source_measure": "西兰花约 200 g，切成小朵"
+      },
+      "reason": "Use the explicit recipe quantity in q1. The inventory row i1 lists one head and q1 estimates half a medium head. Do not infer head weight or convert the approximate portion into an exact amount."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-92f286f58f84ff0a",
+      "canonical": "water",
+      "source_locator": "s3,s7",
+      "after": {
+        "source_measure": "饮用水 1,030 ml：1,000 ml 焯西兰花，30 ml 调汁"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9aafc1145d54a0f4",
+      "canonical": "light soy sauce",
+      "source_locator": "q4,s5",
+      "after": {
+        "source_measure": "生抽 10 ml，用于调汁",
+        "quantity": "10",
+        "quantity_policy": null
+      },
+      "reason": "q4 says 6 ml, but the only use in selected step 5 calls for 10 ml. Use the explicit amount in the method."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9aafc1145d54a0f4",
+      "canonical": "salt",
+      "source_locator": "q5,s2,s5",
+      "after": {
+        "source_measure": "盐：焯水 0.5 g，调汁 0.5 g"
+      },
+      "reason": "Separate distinct method additions. q5 gives 0.5 g without describing both uses."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9aafc1145d54a0f4",
+      "canonical": "cooking oil",
+      "source_locator": "q7,s2,s6",
+      "after": {
+        "source_measure": "食用油：2–3 ml 焯生菜，5–8 ml 炒蒜泥"
+      },
+      "reason": "The two steps use distinct amounts. q7 repeats the stir-fry portion. Keep the total unknown."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9aafc1145d54a0f4",
+      "canonical": "water",
+      "source_locator": "s2,s5",
+      "after": {
+        "source_measure": "清水：1 L 焯生菜，10–15 ml 调汁"
+      },
+      "reason": "Separate the two explicit water uses and leave the total unknown because the sauce amount is a range."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-e21f5bfb5fe6ef44",
+      "canonical": "potato",
+      "source_locator": "q5",
+      "after": {
+        "source_measure": "土豆 200 g，切块"
+      },
+      "reason": "The selected method prepares, stir-fries and simmers potatoes, and pantry requires them. Keep the selected 200 g portion."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-b435c11c8067498b",
+      "canonical": "water",
+      "source_locator": "s1,s2",
+      "after": {
+        "source_measure": "清水 1.5 L 煮汤；另备水泡紫菜"
+      },
+      "reason": "Isolate the water from the oil, salt and cook time in the shared step. Keep the unmeasured soaking portion."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-b435c11c8067498b",
+      "canonical": "cooking oil",
+      "source_locator": "s2",
+      "after": {
+        "source_measure": "食用油 5 ml，用于汤底"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-949bd05cd61f985d",
+      "canonical": "water",
+      "source_locator": "q5,s3",
+      "after": {
+        "source_measure": "清水：1,000 ml 常温水焯羊肉；1,000 ml 开水煮汤"
+      },
+      "reason": "The selected method uses the two stated amounts separately, plus an unmeasured rinse. Keep total unknown."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c52f0bf257da0b3c",
+      "canonical": "ground pork",
+      "source_locator": "q4,q5",
+      "after": {
+        "source_measure": "瘦肉末 250 g，肥肉末 20 g"
+      },
+      "reason": "The selected method retains some fat. The source lists lean and fatty portions separately, and the canonical pantry row is required ground pork."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-e9ddad293a47544b",
+      "canonical": "cooking oil",
+      "source_locator": "q6,s4",
+      "after": {
+        "source_measure": "食用油 10–30 ml，用于煎制；不够可再添油"
+      },
+      "reason": "The quantity list says 10–15 ml and the selected frying method says 10–30 ml plus top-ups. Serve the method range and leave the total unknown."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-6aa1fa07f6c9c635",
+      "canonical": "dried wheat noodles (composition unspecified)",
+      "source_locator": "q6",
+      "after": {
+        "source_measure": "干面条 80 g"
+      },
+      "reason": "The pantry requires dried wheat noodles and structured amount is 80 g. Remove the wet-noodle substitution estimate."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "30168",
+      "canonical": "carrot",
+      "source_locator": "i1",
+      "after": {
+        "source_measure": "250 g carrots, julienned"
+      },
+      "reason": "Use the structured metric source amount. Half a pound is about 227 g."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "103038",
+      "canonical": "cayenne pepper",
+      "source_locator": "i11",
+      "after": {
+        "source_measure": "1 ml cayenne pepper"
+      },
+      "reason": "The source pairs 1 ml with ⅛ teaspoon, around 0.6 ml. Keep the explicitly listed structured volume."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "103038",
+      "canonical": "water",
+      "source_locator": "i15,s1",
+      "after": {
+        "source_measure": "1 L water for the chili, plus water for soaking and cooking the beans"
+      },
+      "reason": "The water is used separately in the chili and bean preparation. Drop the conflicting inch and centimeter pair in the copied step. The selected method already calls for covering the beans without a depth equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "198691",
+      "canonical": "bacon",
+      "source_locator": "i3",
+      "after": {
+        "source_measure": "100 g bacon, diced"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "198691",
+      "canonical": "shrimp",
+      "source_locator": "i4",
+      "after": {
+        "source_measure": "100 g prawns, diced"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "198691",
+      "canonical": "char siu (composition unspecified)",
+      "source_locator": "i5",
+      "after": {
+        "source_measure": "50 g char siu (barbecued pork), diced"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "198691",
+      "canonical": "green onion",
+      "source_locator": "i6",
+      "after": {
+        "source_measure": "25 g scallion, diced"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "198691",
+      "canonical": "pea",
+      "source_locator": "i7",
+      "after": {
+        "source_measure": "50 g peas"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "198691",
+      "canonical": "egg",
+      "source_locator": "i8",
+      "after": {
+        "source_measure": "100 g beaten egg"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "198691",
+      "canonical": "cooked jasmine rice",
+      "source_locator": "i9",
+      "after": {
+        "source_measure": "600 g cooked jasmine rice"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-288b3f0b016a90e1",
+      "canonical": "salt",
+      "source_locator": "q6,s2,s5",
+      "after": {
+        "source_measure": "盐：1/2 茶匙腌肉，1/4 茶匙调酱"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-eaaaaa89ddc317c1",
+      "canonical": "chinese fermented broad bean chili paste",
+      "source_locator": "i6",
+      "after": {
+        "source_measure": "郫县豆瓣酱 10g"
+      },
+      "reason": "The selected marinade uses all 10 g and pantry requires the bean paste."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-6f41690d80c8a8b2",
+      "canonical": "canned dace in fermented black beans",
+      "source_locator": "q2",
+      "after": {
+        "source_measure": "鲮鱼罐头 1 罐"
+      },
+      "reason": "Retain the source pack count and leave quantity unknown. The package weight is an approximate reference, with no drained weight stated."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-36958538b5b1ee45",
+      "canonical": "water",
+      "source_locator": "s2",
+      "after": {
+        "source_measure": "冷水，用于焯鸡爪"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-36958538b5b1ee45",
+      "canonical": "cooking oil",
+      "source_locator": "s5",
+      "after": {
+        "source_measure": "食用油，用于炒香调料"
+      },
+      "reason": "Isolate this ingredient and its use from the shared source step. Preserve the reviewed amount or the existing unknown total."
+    },
+    {
+      "source": "basedcooking",
+      "external_id": "baked-mostaccioli",
+      "canonical": "fra diavolo sauce (composition unspecified)",
+      "source_locator": "i1",
+      "after": {
+        "source_measure": "24 oz of Fra Diavolo sauce"
+      },
+      "reason": "Jar sizes vary. Serve only the labeled source amount and leave structured weight unknown because the source does not distinguish weight from fluid ounces."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-636808171f3d3a8b",
+      "canonical": "cream",
+      "source_locator": "q16,s24",
+      "after": {
+        "source_measure": "淡奶油 100 ml 用于炖煮；另可少量装饰"
+      },
+      "reason": "The 100 ml is required for the main sauce. Only the extra garnish is optional."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-832e8ac5e9aae360",
+      "canonical": "shiitake mushroom",
+      "source_locator": "q2,i2",
+      "after": {
+        "source_measure": "鲜香菇 5 朵，切片"
+      },
+      "reason": "The selected method specifies fresh sliced shiitake. Retain the source count and suppress its dry-form preference."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-832e8ac5e9aae360",
+      "canonical": "cooking oil",
+      "source_locator": "s6",
+      "after": {
+        "source_measure": "底油，用于炒糖色"
+      },
+      "reason": "The selected method caramelizes sugar in oil and has no dark-soy substitution. The oil amount is unknown."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "14077",
+      "canonical": "japanese short-grain rice",
+      "source_locator": "i1",
+      "after": {
+        "source_measure": "100 ml uncooked Japanese-style short-grain rice"
+      },
+      "reason": "Use the structured volume. The half-cup equivalence depends on regional cup size and the source does not specify a cup standard."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "47383",
+      "canonical": "sake",
+      "source_locator": "i2",
+      "after": {
+        "source_measure": "8 ml sake"
+      },
+      "reason": "Use the explicit structured source volume. The source uses 4 ml per teaspoon and 12 ml per tablespoon, which can be misread with 5 ml and 15 ml kitchen spoons."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "47383",
+      "canonical": "sugar",
+      "source_locator": "i3",
+      "after": {
+        "source_measure": "4 ml sugar"
+      },
+      "reason": "Use the explicit structured source volume. The source uses 4 ml per teaspoon and 12 ml per tablespoon, which can be misread with 5 ml and 15 ml kitchen spoons."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "47383",
+      "canonical": "salt",
+      "source_locator": "i4",
+      "after": {
+        "source_measure": "0.5 ml salt"
+      },
+      "reason": "Use the explicit structured source volume. The source uses 4 ml per teaspoon and 12 ml per tablespoon, which can be misread with 5 ml and 15 ml kitchen spoons."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "47383",
+      "canonical": "cornstarch",
+      "source_locator": "i5",
+      "after": {
+        "source_measure": "4 ml cornstarch"
+      },
+      "reason": "Use the explicit structured source volume. The source uses 4 ml per teaspoon and 12 ml per tablespoon, which can be misread with 5 ml and 15 ml kitchen spoons."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "47383",
+      "canonical": "water",
+      "source_locator": "i6",
+      "after": {
+        "source_measure": "12 ml cold water"
+      },
+      "reason": "Use the explicit structured source volume. The source uses 4 ml per teaspoon and 12 ml per tablespoon, which can be misread with 5 ml and 15 ml kitchen spoons."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "17921",
+      "canonical": "carrot",
+      "source_locator": "i10",
+      "after": {
+        "source_measure": "Carrot, shredded"
+      },
+      "reason": "The selected tofu pad thai method uses all three named vegetables. Split the source examples into their required canonical pantry lines without assigning a quantity."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "17921",
+      "canonical": "onion",
+      "source_locator": "i10",
+      "after": {
+        "source_measure": "White onion"
+      },
+      "reason": "The selected tofu pad thai method uses all three named vegetables. Split the source examples into their required canonical pantry lines without assigning a quantity."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "17921",
+      "canonical": "bell pepper",
+      "source_locator": "i10",
+      "after": {
+        "source_measure": "Bell pepper"
+      },
+      "reason": "The selected tofu pad thai method uses all three named vegetables. Split the source examples into their required canonical pantry lines without assigning a quantity."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "17921",
+      "canonical": "water",
+      "source_locator": "s1",
+      "after": {
+        "source_measure": "Warm water to soak the noodles"
+      },
+      "reason": "Keep the selected warm-water soak and omit the alternate boiling-water method from the serving display."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "461728",
+      "canonical": "water",
+      "source_locator": "s1,s2",
+      "after": {
+        "source_measure": "Water for pressure-cooking the pigeon peas"
+      },
+      "reason": "The selected recipe already requires tomatoes. Exclude the source’s conditional alternate tomato branch from the water field."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "43383",
+      "canonical": "yogurt",
+      "source_locator": "i2",
+      "after": {
+        "source_measure": "120 ml plain yoghurt",
+        "quantity": "120",
+        "unit": "ml",
+        "quantity_policy": null
+      },
+      "reason": "The source says ¼ cup and 120 ml, while adjacent lines equate ½ cup to 120 ml. Select the explicit source metric amount. The publisher’s intended amount remains uncertain."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "43383",
+      "canonical": "walnut",
+      "source_locator": "i3",
+      "after": {
+        "source_measure": "½ cup walnuts, chopped"
+      },
+      "reason": "Keep the source household volume. The apparent 120 g equivalent is unverified for chopped walnuts. Keep the structured quantity unknown."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "43383",
+      "canonical": "cooked rice",
+      "source_locator": "i11",
+      "after": {
+        "source_measure": "700 g cooked rice, cooled"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "43383",
+      "canonical": "cooked chicken",
+      "source_locator": "i12",
+      "after": {
+        "source_measure": "480 g cooked chicken, cooled and chopped"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "43383",
+      "canonical": "carrot",
+      "source_locator": "i13",
+      "after": {
+        "source_measure": "60 g grated carrot"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "43383",
+      "canonical": "celery",
+      "source_locator": "i15",
+      "after": {
+        "source_measure": "½ cup celery, chopped"
+      },
+      "reason": "Keep the source household volume. The apparent 120 g equivalent is unverified for chopped celery. Keep the structured quantity unknown."
+    },
+    {
+      "source": "basedcooking",
+      "external_id": "chicken-tomato-spinach-curry",
+      "canonical": "chicken breast",
+      "source_locator": "i1",
+      "after": {
+        "source_measure": "500 g chicken breast"
+      },
+      "reason": "Use the explicit metric source weight and omit its 1 lb approximation. Leave the existing structured amount unknown."
+    },
+    {
+      "source": "basedcooking",
+      "external_id": "chicken-tomato-spinach-curry",
+      "canonical": "olive oil",
+      "source_locator": "i2",
+      "after": {
+        "source_measure": "Approximately 100 ml virgin olive oil"
+      },
+      "reason": "The ½-cup alternate depends on cup size and disagrees with the stated approximate milliliters. Preserve the source approximation and existing unknown quantity."
+    },
+    {
+      "source": "basedcooking",
+      "external_id": "chicken-tomato-spinach-curry",
+      "canonical": "spinach",
+      "source_locator": "i5",
+      "after": {
+        "source_measure": "250 g fresh spinach"
+      },
+      "reason": "Use the structured source weight. Half a pound is about 227 g."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "32960",
+      "canonical": "whole fish (species unspecified)",
+      "source_locator": "i1",
+      "after": {
+        "source_measure": "1 large whole fish (about 1 kg), cleaned"
+      },
+      "reason": "The source approximates the fish’s size in two weight systems. Keep the metric estimate without a structured weight."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c3250cf8bae4fdf3",
+      "canonical": "rice",
+      "source_locator": "i1",
+      "after": {
+        "source_measure": "东北米，用于煮米饭"
+      },
+      "reason": "The source mentions 5 kg as a shopping pack, not as a recipe amount. Leave the recipe amount unknown."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "113022",
+      "canonical": "fermented sour bamboo shoots",
+      "source_locator": "i9",
+      "after": {
+        "source_measure": "120 g sour bamboo shoots"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "23143",
+      "canonical": "cornstarch",
+      "source_locator": "i10",
+      "after": {
+        "source_measure": "3 tablespoons cornstarch"
+      },
+      "reason": "The method uses 3 tablespoons cornstarch and 2 tablespoons cold water separately. Serve only the amount for this pantry line."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "23143",
+      "canonical": "water",
+      "source_locator": "i10",
+      "after": {
+        "source_measure": "2 tablespoons cold water"
+      },
+      "reason": "The method uses 3 tablespoons cornstarch and 2 tablespoons cold water separately. Serve only the amount for this pantry line."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "207546",
+      "canonical": "ground beef",
+      "source_locator": "i2",
+      "after": {
+        "source_measure": "Ground beef (amount unresolved in the source)"
+      },
+      "reason": "The selected beef is required, but 500 g and ½ lb differ by more than twofold. The method gives no independent amount. Keep the existing unknown quantity and expose the uncertainty."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "207546",
+      "canonical": "canned tomato sauce",
+      "source_locator": "i3",
+      "after": {
+        "source_measure": "0.5 L canned tomato sauce",
+        "unit": "ml"
+      },
+      "reason": "Keep the explicit source volume without treating ambiguous ounces as a verified volume or weight. Leave the existing structured amount unknown."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "207546",
+      "canonical": "rice",
+      "source_locator": "i4",
+      "after": {
+        "source_measure": "100 g uncooked rice (any type)"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "134187",
+      "canonical": "chicken meat (cut unspecified)",
+      "source_locator": "i1",
+      "after": {
+        "source_measure": "400 g boneless chicken meat, diced"
+      },
+      "reason": "Preserve 400 g from source and storage. The approximate pound is about 454 g."
+    },
+    {
+      "source": "basedcooking",
+      "external_id": "frijol-con-puerco",
+      "canonical": "salt",
+      "source_locator": "s4",
+      "after": {
+        "source_measure": "Salt for cooking the pork and beans"
+      },
+      "reason": "The selected method uses epazote and salt. The independent cilantro garnish is already a separate pantry line."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "188298",
+      "canonical": "soy sauce",
+      "source_locator": "i15",
+      "after": {
+        "source_measure": "1 tsp soy sauce (optional)"
+      },
+      "reason": "The selected method requires salt and uses soy sauce only optionally. Do not present salt as its replacement."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "3484",
+      "canonical": "canned tomato",
+      "source_locator": "i6",
+      "after": {
+        "source_measure": "400 g canned diced tomatoes"
+      },
+      "reason": "Use the source-provided structured grams without displaying the 15 oz package equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "3484",
+      "canonical": "canned chickpea",
+      "source_locator": "i7",
+      "after": {
+        "source_measure": "400 g canned chickpeas, drained"
+      },
+      "reason": "Use the source-provided structured grams and retain the draining instruction without displaying the 15 oz package equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "3484",
+      "canonical": "broccoli",
+      "source_locator": "i9",
+      "after": {
+        "source_measure": "200–250 g broccoli, cut into small florets"
+      },
+      "reason": "The source gives ranges in both cups and grams. Retain the explicit mass range without guessing density or a single quantity."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "119575",
+      "canonical": "bread crumbs",
+      "source_locator": "i6",
+      "after": {
+        "source_measure": "125 g breadcrumbs",
+        "quantity": "125",
+        "quantity_policy": null
+      },
+      "reason": "The source lists 125 g alongside 4 oz and ¼ cup. Use the explicit source grams as the serving and structured amount."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "119575",
+      "canonical": "parmesan cheese",
+      "source_locator": "i7",
+      "after": {
+        "source_measure": "30 g grated Parmesan cheese"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "159957",
+      "canonical": "water",
+      "source_locator": "i11",
+      "after": {
+        "source_measure": "Water for boiling the spaghetti"
+      },
+      "reason": "The archived ingredient locator names the spaghetti, whose 250 g amount belongs exclusively to the pasta. The selected method calls for boiling and draining it without specifying water volume."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "127011",
+      "canonical": "canned tuna",
+      "source_locator": "i4",
+      "after": {
+        "source_measure": "1 tin of tuna, matching the 410 g sweetcorn tin size"
+      },
+      "reason": "The source refers to i3 for the tin size. The existing 410 g describes the package size and does not establish drained weight."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "254772",
+      "canonical": "butter",
+      "source_locator": "i1",
+      "after": {
+        "source_measure": "45 g butter"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "254772",
+      "canonical": "white wheat flour (strength unspecified)",
+      "source_locator": "i3",
+      "after": {
+        "source_measure": "8 g flour"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "254772",
+      "canonical": "curry powder",
+      "source_locator": "i4",
+      "after": {
+        "source_measure": "6 g curry powder"
+      },
+      "reason": "Use the explicit structured source weight and preparation. The household volume is a separate source claim with no verified ingredient-specific equivalence."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "254772",
+      "canonical": "cooked rice",
+      "source_locator": "s7",
+      "after": {
+        "source_measure": "Cooked rice, to serve"
+      },
+      "reason": "The archived method locator instead describes tuna and seasoning. The selected serving method explicitly calls for rice and gives no amount."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "252224",
+      "canonical": "cooked rice",
+      "source_locator": "n32",
+      "after": {
+        "source_measure": "Cooked rice, to serve"
+      },
+      "reason": "The selected method calls for rice and scallions. The raw note also offers cilantro and red cabbage, outside the fixed pantry for this recipe."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "456865",
+      "canonical": "water",
+      "source_locator": "s1,s2,s3",
+      "after": {
+        "source_measure": "Water for cooking rice, lentils and macaroni"
+      },
+      "reason": "The selected method requires small macaroni. Do not repeat the publisher’s alternative pasta in the water field."
+    }
+  ],
+  "method_edits": [
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "before": "加 3g 糖和 100g 清水半碗成一碗汁儿\n   >如果要是加淀粉，汤汁儿煮沸后更容易挂在菜心上，味道会更重一些，广东人可能吃不惯",
+      "after": "加 3g 糖和 100g 清水调成汁",
+      "reason": "Make the selected sauce without the undeclared optional starch branch. Preserve its required source quantities."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "before": "在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁",
+      "after": "如果手边有洋葱，可以加一点洋葱碎。先在锅底倒油，五成热后倒入蒜末和可选的洋葱碎，稍稍爆香后再加入料汁",
+      "reason": "Step 2 and the archived source describe onion as available on hand. Make the optional use explicit in step 6."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "447118",
+      "before": "Season to taste with salt and freshly ground black pepper, if desired.",
+      "after": "Season to taste with salt and, if desired, freshly ground black pepper.",
+      "reason": "Salt is explicitly used in the blanching water and required. Clarify that the conditional finishing seasoning is black pepper."
+    }
+  ],
+  "review_notes": [
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c75ae014f76e19cd",
+      "canonical": "egg",
+      "source_locator": "q1",
+      "reason": "Count is the structured amount. The source weight explicitly estimates egg size."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c75ae014f76e19cd",
+      "canonical": "star anise",
+      "source_locator": "q2",
+      "reason": "Weight is structured and the source count is explicitly approximate."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c75ae014f76e19cd",
+      "canonical": "bay leaf",
+      "source_locator": "q3",
+      "reason": "Source gives a small range and an approximate leaf count. Canonical quantity is unknown."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9d5b2964d96ab532",
+      "canonical": "prepared mustard",
+      "source_locator": "q9",
+      "reason": "Method explicitly uses mustard optionally. The length refers to paste squeezed from a tube, so no mass is inferred."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-02e515d6befb2d79",
+      "canonical": "potato",
+      "source_locator": "q1",
+      "reason": "Structured potato count, approximate source weight and an independent cut size."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-02e515d6befb2d79",
+      "canonical": "cauliflower",
+      "source_locator": "q2",
+      "reason": "Structured head count with an approximate source head weight."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-02e515d6befb2d79",
+      "canonical": "onion",
+      "source_locator": "q3",
+      "reason": "Structured onion count with an approximate source onion weight."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-02e515d6befb2d79",
+      "canonical": "tomato",
+      "source_locator": "q4",
+      "reason": "Structured tomato count with an approximate source tomato weight."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-02e515d6befb2d79",
+      "canonical": "garlic",
+      "source_locator": "q6",
+      "reason": "Source clove count and approximate weight both describe garlic. No structured amount was inferred."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-02e515d6befb2d79",
+      "canonical": "coriander leaf",
+      "source_locator": "q15",
+      "reason": "Coriander is a chosen garnish and the serving step directs adding it."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-0250e6ee464f70c8",
+      "canonical": "cooking oil",
+      "source_locator": "s9,s14,s16",
+      "reason": "Separate frying stages plus a conditional top-up. No exact total is inferred."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-bf3ccf273f058637",
+      "canonical": "chili",
+      "source_locator": "q2",
+      "reason": "Same chili identity, structured source weight and approximate source count."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-bf3ccf273f058637",
+      "canonical": "sugar",
+      "source_locator": "q9",
+      "reason": "The source offers a zero-sugar variant. The selected sweet-and-sour sauce calls for adding sugar, so the pantry requires it. Keep the original 5 g upper end and leave the exact quantity unknown."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c8756846df80e0f4",
+      "canonical": "onion",
+      "source_locator": "s2,s6",
+      "reason": "The source adds onion when on hand. The selected method now makes that condition explicit."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-9990afe9babe2653",
+      "canonical": "firm tofu",
+      "source_locator": "q1",
+      "reason": "The market size remark and the source’s one tofu block differ in purpose. The selected recipe uses one block and weight remains unknown."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-708eac43f7297750",
+      "canonical": "cucumber",
+      "source_locator": "q1",
+      "reason": "Structured cucumber count plus approximate source weight."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-708eac43f7297750",
+      "canonical": "ham sausage (composition unspecified)",
+      "source_locator": "q3",
+      "reason": "Approximate weight describes one sausage in the source. No exact structured weight was inferred."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-e21f5bfb5fe6ef44",
+      "canonical": "curry roux block",
+      "source_locator": "q7",
+      "reason": "Source measures curry roux by block and gives a rough package-specific weight."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-3edbafd077f73ff3",
+      "canonical": "star anise",
+      "source_locator": "q8",
+      "reason": "Structured grams plus explicitly approximate pod count."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-3edbafd077f73ff3",
+      "canonical": "sichuan peppercorn",
+      "source_locator": "q9",
+      "reason": "Structured grams plus source estimate of peppercorn count."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-b435c11c8067498b",
+      "canonical": "dried seaweed (species unspecified)",
+      "source_locator": "q1",
+      "reason": "Base amount required for seaweed soup. Extra seaweed is to taste."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "252225",
+      "canonical": "halibut fillet",
+      "source_locator": "i1",
+      "reason": "Source pairs the fillet with approximately 1 lb or 450 g. The approximate weight describes size and quantity remains unknown."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "24098",
+      "canonical": "soft tofu",
+      "source_locator": "i1",
+      "reason": "Soft tofu’s two mass ranges are close rounded equivalents within ordinary recipe precision."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "240909",
+      "canonical": "cucumber",
+      "source_locator": "i1",
+      "reason": "Structured cucumber count with an approximate source weight."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "240909",
+      "canonical": "radish",
+      "source_locator": "i2",
+      "reason": "Radish count and approximate source weight are size guidance. Quantity stays unknown."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "240909",
+      "canonical": "green onion",
+      "source_locator": "i3",
+      "reason": "Structured green onion count with an approximate source weight."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "103038",
+      "canonical": "dried black bean",
+      "source_locator": "i1",
+      "reason": "8 dL and 3½ cups differ slightly with cup standard. The serving shows the explicit approximate source portions and keeps structured quantity unknown."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "8329",
+      "canonical": "onion",
+      "source_locator": "i3,i12",
+      "reason": "Two distinct onion portions for cooking and topping in the selected method."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "462082",
+      "canonical": "chicken breast",
+      "source_locator": "i1",
+      "reason": "The source uses four breast halves and an unconverted approximate total pack weight. Structured quantity stays unknown."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-41754f839cbffa65",
+      "canonical": "raw pork",
+      "source_locator": "q2,i2",
+      "reason": "200 g scales by number of source portions. The reviewed catalog quantity is for one portion."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "18238",
+      "canonical": "yogurt",
+      "source_locator": "i1",
+      "reason": "Source’s 1 L is the structured amount. Container count is local shopping context."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "18234",
+      "canonical": "feta cheese",
+      "source_locator": "i6",
+      "reason": "Previously adjudicated feta. The source weight pair rounds within normal precision."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "252232",
+      "canonical": "salmon",
+      "source_locator": "i1",
+      "reason": "Five steaks and 425 g total describe count and size, not mass-to-volume equivalents."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-636808171f3d3a8b",
+      "canonical": "garlic",
+      "source_locator": "q4,q14",
+      "reason": "The source lists four cloves in each of two preparations. The approximate 12 g belongs to the marinade portion only and no total weight was inferred."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-832e8ac5e9aae360",
+      "canonical": "cooking wine",
+      "source_locator": "q7",
+      "reason": "The selected method adds cooking wine as stated."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "17921",
+      "canonical": "palm sugar",
+      "source_locator": "i5",
+      "reason": "The cup and tablespoon are volumes for the same ingredient and agree with the source’s 75 ml."
+    },
+    {
+      "source": "basedcooking",
+      "external_id": "chicken-tomato-spinach-curry",
+      "canonical": "chicken breast",
+      "source_locator": "i1",
+      "reason": "The gram weight is a chosen source amount. Existing unpriced/unknown quantity status is preserved."
+    },
+    {
+      "source": "basedcooking",
+      "external_id": "chicken-tomato-spinach-curry",
+      "canonical": "olive oil",
+      "source_locator": "i2",
+      "reason": "The quantity remains unknown because source says approximately."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "203805",
+      "canonical": "coho salmon",
+      "source_locator": "i1",
+      "reason": "Four fillets and 24 ounces indicate total package weight and count. The serving uses the reviewed count."
+    },
+    {
+      "source": "howtocook",
+      "external_id": "howtocook-c3250cf8bae4fdf3",
+      "canonical": "boiled sweet corn",
+      "source_locator": "q2",
+      "reason": "The source provides 80 g per packet and the method uses one serving of ready-to-eat corn."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "113022",
+      "canonical": "fish sauce",
+      "source_locator": "i3,i8",
+      "reason": "Two measured additions are for marinade and broth. The selected method uses both."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "113022",
+      "canonical": "salt",
+      "source_locator": "i4,i7",
+      "reason": "Separate amounts for seasoning the catfish and soup."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "85651",
+      "canonical": "bone-in chicken pieces",
+      "source_locator": "i2",
+      "reason": "3 lb and 1,350 g are approximate same-dimension equivalents. Structured quantity remains unknown for the bone-in pieces."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "207546",
+      "canonical": "ground beef",
+      "source_locator": "i2",
+      "reason": "Publisher amount cannot be settled from the pinned source. A stocked pantry can still use the selected recipe."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "207546",
+      "canonical": "canned tomato sauce",
+      "source_locator": "i3",
+      "reason": "The source uses ambiguous ounces. Volume was selected for display only."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "298548",
+      "canonical": "cooking oil",
+      "source_locator": "i1,i5",
+      "reason": "Distinct oil additions for frying and finishing. They are both used in the method."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "127703",
+      "canonical": "canned cannellini bean",
+      "source_locator": "i1",
+      "reason": "Two cans and two pounds describe source package size. Drained weight and structured quantity remain unknown."
+    },
+    {
+      "source": "basedcooking",
+      "external_id": "cochinita-pibil",
+      "canonical": "sour orange juice",
+      "source_locator": "i5,i20",
+      "reason": "Separate sour-orange amounts for marinade and salsa. V3 already selected the correct identity for both."
+    },
+    {
+      "source": "basedcooking",
+      "external_id": "frijol-con-puerco",
+      "canonical": "water",
+      "source_locator": "s2,s6",
+      "reason": "Six liters are for the main cook and up to about four additional cups are conditional top-up water."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "119575",
+      "canonical": "ground veal",
+      "source_locator": "i1",
+      "reason": "Astra rechecked the veal at 500 g (18 oz). Preserve that exact display and structured amount."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "127011",
+      "canonical": "canned tuna",
+      "source_locator": "i4",
+      "reason": "Package size is backed by the adjacent sweetcorn line. Drained weight is unknown."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "254772",
+      "canonical": "milk",
+      "source_locator": "i5",
+      "reason": "The source volume is about 250 ml under a US cup plus tablespoon, within the usual rounding for this measure."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "207274",
+      "canonical": "salmon",
+      "source_locator": "i1",
+      "reason": "Four fillets and 24 ounces describe count and package weight. The serving uses the reviewed count."
+    },
+    {
+      "source": "wikibooks",
+      "external_id": "166836",
+      "canonical": "butter",
+      "source_locator": "i3",
+      "reason": "The source specifies two equivalent volume expressions for butter, with no mass claim."
+    }
+  ]
+}

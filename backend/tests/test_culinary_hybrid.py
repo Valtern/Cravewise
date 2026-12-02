@@ -1,6 +1,8 @@
 """The gated CPU ranker consumes a complete, source-bound Phase 1 result."""
 
 import gzip
+import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +12,7 @@ from test_recommendations import meal, requirement
 from app.core.settings import Settings
 from app.data import prepare_culinary_hybrid
 from app.schemas.constraints import MealSearchConstraints
+from app.schemas.recommendations import Recommendation
 from app.services import culinary_hybrid, search, semantic
 from app.services import recommendations as ordinary
 from research.culinary_cards import compiler
@@ -106,6 +109,26 @@ def test_precomputed_bm25_only_orders_feasible_recipes_and_pages(bundle, monkeyp
     assert request(recipes, "ramen or noodles").craving_answerability is None
     assert request(recipes, "酥脆豆腐").applied_search_mode == "experimental"
     assert request(recipes, "我想要不要太辣的咖哩 for dinner").applied_search_mode == "experimental"
+
+
+def test_hybrid_fingerprints_only_the_final_complete_order(bundle, monkeypatch):
+    recipes, _ = bundle
+    original = Recommendation.model_dump
+    dumped = []
+
+    def record(self, **kwargs):
+        if kwargs.get("mode") == "json":
+            dumped.append(self.id)
+        return original(self, **kwargs)
+
+    monkeypatch.setattr(Recommendation, "model_dump", record)
+    result = request(recipes, "quartz", limit=2)
+    assert dumped == [row.id for row in result.recommendations]
+    canonical = [original(row, mode="json") for row in result.recommendations]
+    expected = hashlib.sha256(
+        json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    assert request(recipes, "quartz", limit=1, offset=1).catalog_revision == expected
 
 
 def test_serving_projection_ranks_without_access_to_archival_json(bundle):
@@ -206,8 +229,17 @@ def test_hybrid_failure_preserves_ordinary_response(bundle, monkeypatch, failure
             lambda *a: (_ for _ in ()).throw(culinary_hybrid.BusyError()),
         )
     monkeypatch.setattr(semantic, "score_documents", lambda q, docs: [(0.5, 0.0)] * len(docs))
-    ordinary = request(recipes, "crispy", mode="ordinary", limit=1, offset=1)
+    expected = request(recipes, "crispy", mode="ordinary", limit=1, offset=1)
+    evaluate = ordinary.evaluate_recipe
+    evaluated = []
+
+    def record(recipe, *args, **kwargs):
+        evaluated.append(recipe.id)
+        return evaluate(recipe, *args, **kwargs)
+
+    monkeypatch.setattr(ordinary, "evaluate_recipe", record)
     fallback = request(recipes, "crispy", limit=1, offset=1)
+    assert evaluated == [recipe.id for recipe in recipes]
     assert fallback.experimental_status == "fallback"
     assert fallback.experimental_fallback_reason == ("busy" if failure == "busy" else "unavailable")
     assert fallback.model_dump(
@@ -216,7 +248,7 @@ def test_hybrid_failure_preserves_ordinary_response(bundle, monkeypatch, failure
             "experimental_status",
             "experimental_fallback_reason",
         }
-    ) == ordinary.model_dump(
+    ) == expected.model_dump(
         exclude={
             "requested_search_mode",
             "experimental_status",
