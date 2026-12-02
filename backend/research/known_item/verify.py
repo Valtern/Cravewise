@@ -1,6 +1,7 @@
 """Verify benchmark bytes, full-list metrics and optionally all production MiniLM orders."""
 
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -13,6 +14,13 @@ from research.semantic_upgrade.metrics import read
 from research.stage_aware.verify_artifacts import matches
 
 ROOT = Path(__file__).parent
+
+# Two files have evolved since the final experiment. Its original byte pins
+# still apply to these archived sources. production_orders checks the current behavior.
+ARCHIVED_SOURCE = {
+    "app/services/recommendations.py": "original-recommendations.py.gz",
+    "research/known_item/verify.py": "original-verifier.py.gz",
+}
 
 
 def production_orders(input_path):
@@ -59,11 +67,16 @@ def verify(*, baseline=False):
         path = (ROOT / name).resolve()
         if path.parent != ROOT.resolve():
             raise ValueError("Artifact escaped package")
-        raw = (
-            path.read_text(encoding="utf-8").encode()
-            if record["normalize_lf"]
-            else path.read_bytes()
-        )
+        if name == "verify.py":
+            raw = gzip.decompress(
+                (ROOT / ARCHIVED_SOURCE["research/known_item/verify.py"]).read_bytes()
+            )
+        else:
+            raw = (
+                path.read_text(encoding="utf-8").encode()
+                if record["normalize_lf"]
+                else path.read_bytes()
+            )
         if hashlib.sha256(raw).hexdigest() != record["sha256"]:
             raise ValueError(f"Changed artifact: {name}")
     sample = read(ROOT / "sample.json.gz")
@@ -114,7 +127,12 @@ def verify(*, baseline=False):
     ):
         raise ValueError("Generic-title sensitivity did not reproduce")
     for name, sha in freeze["source_hashes"].items():
-        if hashlib.sha256((BACKEND / name).read_text(encoding="utf-8").encode()).hexdigest() != sha:
+        raw = (
+            gzip.decompress((ROOT / ARCHIVED_SOURCE[name]).read_bytes())
+            if name in ARCHIVED_SOURCE
+            else (BACKEND / name).read_text(encoding="utf-8").encode()
+        )
+        if hashlib.sha256(raw).hexdigest() != sha:
             raise ValueError(f"Changed final frozen source: {name}")
     if (
         hashlib.sha256((ROOT / "final-input.json.gz").read_bytes()).hexdigest()

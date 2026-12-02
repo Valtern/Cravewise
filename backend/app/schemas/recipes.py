@@ -2,6 +2,7 @@
 
 from pydantic import BaseModel, ConfigDict
 
+from app.core.recipe_curation import safety_review
 from app.core.recipe_quality import recipe_quality
 from app.core.recipe_rights import ATTRIBUTED_SOURCES, recipe_credit
 
@@ -43,6 +44,9 @@ def recipe_summary(recipe) -> RecipeSummary:
     if row and row.source in ATTRIBUTED_SOURCES:
         data = row.operational_data
         license_ = data.get("license") or {}
+        credit = recipe_credit(data)
+        if note := safety_review(recipe).get("attribution_note"):
+            credit["changes"] += " " + note
         attribution = RecipeAttribution(
             source=row.source,
             page_title=data.get("page_title") or recipe.name,
@@ -50,7 +54,7 @@ def recipe_summary(recipe) -> RecipeSummary:
             revision_url=data.get("revision_url") or row.source_url,
             revision_id=data.get("revision_id") or "",
             history_url=license_.get("history_url", row.source_url + "?action=history"),
-            **recipe_credit(data),
+            **credit,
         )
         summary = summary.model_copy(update={"attribution": attribution})
     return summary

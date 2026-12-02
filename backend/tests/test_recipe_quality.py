@@ -110,7 +110,9 @@ def test_pinned_review_rejects_changed_source_and_duplicate_free_inventory():
     asian = json.loads(
         (Path(__file__).parents[1] / "app/data/asian_quality_reviews.json").read_text("utf-8")
     )["decisions"]
-    assert len(reviews) == 307 + 395 + len(asian)
+    everyday_keys = {("manual", f"everyday-{number:02}") for number in range(1, 21)}
+    assert everyday_keys <= reviews.keys()
+    assert len(reviews) == 307 + 395 + len(asian) + len(everyday_keys)
     assert len({(r["source"], r["external_id"]) for r in asian}) == len(asian)
     row = copy.deepcopy(PROFESSIONAL["recipes"][0]["data"])
     row["content_hash"] = "corrupt"

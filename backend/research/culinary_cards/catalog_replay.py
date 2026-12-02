@@ -14,12 +14,15 @@ from sqlalchemy.orm import Session
 from app.core.database import Base
 from app.core.recipe_quality import in_recipe_scope
 from app.data.promote_discovery_catalog import load_bundle, promote_discovery_catalog
+from app.data.promote_evidence_repairs import promote_evidence_repairs
+from app.data.promote_quantity_estimates import promote_quantity_estimates
 from app.data.promote_source_quantities import promote_source_quantities
 from app.models import Ingredient
 from app.repositories.recipes import list_recipe_candidates
 from app.schemas.constraints import MealSearchConstraints
 from app.services.recommendations import evaluate_recipe, reference_price
 from research.culinary_cards.verify_delivery import BASELINE, verify_sources
+from research.everyday_sources import replay as everyday_sources
 from research.phase1.snapshot import candidates, columns, encoded, load, model
 
 STAPLES = [
@@ -120,7 +123,7 @@ def snapshot_database(session, source):
     }
 
 
-def replay(snapshot_path, report_path):
+def replay(snapshot_path, report_path, *, augmented=False):
     baseline, old_sha = load(BASELINE)
     clock = datetime.fromisoformat(baseline["captured_at"])
     engine = create_engine("sqlite://")
@@ -128,16 +131,38 @@ def replay(snapshot_path, report_path):
         Base.metadata.create_all(engine)
         originals = seed_public(session, baseline)
         counts = {"original": meal_counts(session, clock)}
+        additional_changes = {}
+        if augmented:
+            additional_changes["estimate_refresh"] = promote_quantity_estimates(
+                session, dry_run=False
+            )
+            session.flush()
         repairs = promote_source_quantities(session, dry_run=False)
         session.flush()
+        if augmented:
+            additional_changes["reviewed_evidence"] = promote_evidence_repairs(
+                session, dry_run=False
+            )
+            session.flush()
         counts["repairs_only"] = meal_counts(session, clock)
         bundle = load_bundle("everyday")
         added = promote_discovery_catalog(session, bundle=bundle, dry_run=False)
         session.flush()
         counts["with_everyday"] = meal_counts(session, clock)
+        if augmented:
+            sourced = everyday_sources.load_bundle()
+            additional_changes["sourced_dishes"] = everyday_sources.promote_everyday_sources(
+                session, sourced, dry_run=False
+            )
+            session.flush()
+            counts["with_sourced_dishes"] = meal_counts(session, clock)
+            assert everyday_sources.promote_everyday_sources(session, sourced)["recipes_added"] == 0
+            assert promote_evidence_repairs(session)["recipes_updated"] == 0
         assert promote_source_quantities(session)["quantities_repaired"] == 0
         assert promote_discovery_catalog(session, bundle=bundle)["recipes_added"] == 0
         data = snapshot_database(session, baseline)
+        if augmented:
+            data["environment"] = "isolated-culinary-evidence-and-everyday-source-replay"
         assert len(originals) == len(baseline["recipes"])
     engine.dispose()
     raw = json.dumps(data, default=encoded, sort_keys=True, ensure_ascii=False).encode()
@@ -151,6 +176,7 @@ def replay(snapshot_path, report_path):
         "staple_pantry": STAPLES,
         "repairs": repairs,
         "addition": added,
+        **additional_changes,
         "fidelity": verified,
         "scenarios": counts,
     }
@@ -162,5 +188,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
+    parser.add_argument(
+        "--augmented",
+        action="store_true",
+        help="Include reviewed historic estimates, restrictions and additional sourced dishes",
+    )
     args = parser.parse_args()
-    print(replay(args.snapshot, args.report)["after_sha256"])
+    print(replay(args.snapshot, args.report, augmented=args.augmented)["after_sha256"])

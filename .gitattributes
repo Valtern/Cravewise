@@ -16,3 +16,8 @@ backend/research/token_late/*.md text eol=lf
 backend/research/token_late/*.json text eol=lf
 backend/research/token_late/*.txt text eol=lf
 backend/research/mobile_context/*.sh text eol=lf
+
+# The culinary compiler and evaluation manifests attest these exact bytes.
+backend/research/culinary_cards/*.py text eol=lf
+backend/research/culinary_cards/*.md text eol=lf
+backend/research/culinary_cards/*.json text eol=lf

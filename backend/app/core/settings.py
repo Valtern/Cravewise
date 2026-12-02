@@ -17,6 +17,10 @@ class Settings(RetrievalSettings):
     experimental_search_enabled: bool = True
     experimental_search_model_dir: str = str(BACKEND_DIR / ".source-aware-model")
     experimental_search_budget_seconds: float = Field(default=4.5, gt=0, le=5)
+    culinary_hybrid_enabled: bool = False
+    culinary_hybrid_model_dir: str = str(BACKEND_DIR / ".culinary-hybrid-model")
+    culinary_hybrid_index_path: str = str(BACKEND_DIR / "app/data/culinary_hybrid_index.json.gz")
+    culinary_hybrid_index_sha256: str = ""
     # Explicit operator rollout after migration 0008 and incremental grants.
     auth_security_enabled: bool = False
     email_delivery_enabled: bool = False

@@ -1,0 +1,715 @@
+{
+  "snapshot_sha256": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+  "frozen_price_clock": "2026-10-19T02:03:15.441623+00:00",
+  "original_recipes": 888,
+  "staples": [
+    "water",
+    "salt",
+    "sugar",
+    "cooking oil",
+    "soy sauce",
+    "garlic",
+    "rice",
+    "egg",
+    "black pepper",
+    "flour",
+    "onion",
+    "ginger",
+    "vinegar",
+    "cornstarch"
+  ],
+  "restrictions_audited": 475,
+  "restriction_holds": 3402,
+  "estimate_refresh": {
+    "dry_run": false,
+    "input_hash": "e72dde9940136c397972ff53226623f4e3b6666262fff00b6b72e2387c31ac2c",
+    "recipes_updated": 63,
+    "quantity_estimates": 3713,
+    "authored_quantities_changed": 0,
+    "source_hashes_changed": 0,
+    "prices_changed": 0
+  },
+  "source_si": {
+    "policy": "source-exact-si-v1",
+    "dry_run": false,
+    "quantities_repaired": 66,
+    "recipes_updated": 31,
+    "prices_changed": 0
+  },
+  "original": {
+    "promotion": {
+      "policy": "phase1-source-evidence-v1",
+      "dry_run": false,
+      "recipes_updated": 218,
+      "quantities_planned": 467,
+      "quantities_applied": 467,
+      "restrictions_planned": 6,
+      "restrictions_applied": 6,
+      "recipes_skipped_for_drift": 0,
+      "prices_changed": 0
+    },
+    "quantity_lines_before": {
+      "estimate": 3403,
+      "unknown": 3156,
+      "authored": 1311
+    },
+    "quantity_lines_after": {
+      "estimate": 3867,
+      "unknown": 2689,
+      "authored": 1314
+    },
+    "recovered_by_source": {
+      "basedcooking": 26,
+      "hansik": 231,
+      "maff": 3,
+      "nhlbi": 32,
+      "usda": 146,
+      "wikibooks": 29
+    },
+    "recovered_lines_with_existing_price": 364,
+    "recovered_required_meal_lines": 313,
+    "recovered_recipes": 212,
+    "scenarios": {
+      "unlimited": {
+        "before": 442,
+        "after": 442,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {},
+        "excluded_after": {}
+      },
+      "budget_300": {
+        "before": 14,
+        "after": 21,
+        "gained": [
+          {
+            "id": 228,
+            "name": "Whole Wheat Waffles"
+          },
+          {
+            "id": 289,
+            "name": "Pan-Seared Chicken Breast"
+          },
+          {
+            "id": 387,
+            "name": "Chicken Stir-Fry with Rice"
+          },
+          {
+            "id": 391,
+            "name": "Spicy Beef Quesadillas"
+          },
+          {
+            "id": 401,
+            "name": "Chicken and Celery Stir-Fry"
+          },
+          {
+            "id": 404,
+            "name": "Mushroom Penne"
+          },
+          {
+            "id": 522,
+            "name": "Overnight Oats"
+          }
+        ],
+        "lost": [],
+        "excluded_before": {
+          "over_budget": 7,
+          "unknown_quantity": 333,
+          "unpriced": 88
+        },
+        "excluded_after": {
+          "over_budget": 11,
+          "unknown_quantity": 316,
+          "unpriced": 94
+        }
+      },
+      "budget_1000": {
+        "before": 21,
+        "after": 32,
+        "gained": [
+          {
+            "id": 227,
+            "name": "Parmesan Cheese Soufflé"
+          },
+          {
+            "id": 228,
+            "name": "Whole Wheat Waffles"
+          },
+          {
+            "id": 289,
+            "name": "Pan-Seared Chicken Breast"
+          },
+          {
+            "id": 371,
+            "name": "Corn Soup"
+          },
+          {
+            "id": 387,
+            "name": "Chicken Stir-Fry with Rice"
+          },
+          {
+            "id": 389,
+            "name": "Easy Beef Supper"
+          },
+          {
+            "id": 391,
+            "name": "Spicy Beef Quesadillas"
+          },
+          {
+            "id": 392,
+            "name": "Winter Stew"
+          },
+          {
+            "id": 401,
+            "name": "Chicken and Celery Stir-Fry"
+          },
+          {
+            "id": 404,
+            "name": "Mushroom Penne"
+          },
+          {
+            "id": 522,
+            "name": "Overnight Oats"
+          }
+        ],
+        "lost": [],
+        "excluded_before": {
+          "unknown_quantity": 333,
+          "unpriced": 88
+        },
+        "excluded_after": {
+          "unknown_quantity": 316,
+          "unpriced": 94
+        }
+      },
+      "budget_300_with_staples": {
+        "before": 20,
+        "after": 27,
+        "gained": [
+          {
+            "id": 228,
+            "name": "Whole Wheat Waffles"
+          },
+          {
+            "id": 289,
+            "name": "Pan-Seared Chicken Breast"
+          },
+          {
+            "id": 387,
+            "name": "Chicken Stir-Fry with Rice"
+          },
+          {
+            "id": 391,
+            "name": "Spicy Beef Quesadillas"
+          },
+          {
+            "id": 401,
+            "name": "Chicken and Celery Stir-Fry"
+          },
+          {
+            "id": 404,
+            "name": "Mushroom Penne"
+          },
+          {
+            "id": 522,
+            "name": "Overnight Oats"
+          }
+        ],
+        "lost": [],
+        "excluded_before": {
+          "over_budget": 6,
+          "unknown_quantity": 308,
+          "unpriced": 108
+        },
+        "excluded_after": {
+          "over_budget": 10,
+          "unknown_quantity": 290,
+          "unpriced": 115
+        }
+      },
+      "pork": {
+        "before": 194,
+        "after": 194,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 248
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 248
+        }
+      },
+      "beef": {
+        "before": 182,
+        "after": 182,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 260
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 260
+        }
+      },
+      "chicken": {
+        "before": 177,
+        "after": 177,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 265
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 265
+        }
+      },
+      "seafood": {
+        "before": 180,
+        "after": 180,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 262
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 262
+        }
+      },
+      "dairy": {
+        "before": 128,
+        "after": 128,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 314
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 314
+        }
+      },
+      "egg": {
+        "before": 143,
+        "after": 143,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 299
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 299
+        }
+      },
+      "peanut": {
+        "before": 176,
+        "after": 176,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 266
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 266
+        }
+      },
+      "soy": {
+        "before": 109,
+        "after": 109,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 333
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 333
+        }
+      },
+      "gluten": {
+        "before": 89,
+        "after": 89,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 353
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 353
+        }
+      },
+      "vegetarian": {
+        "before": 17,
+        "after": 20,
+        "gained": [
+          {
+            "id": 132,
+            "name": "Baked Oatmeal"
+          },
+          {
+            "id": 167,
+            "name": "Almond Pancakes"
+          },
+          {
+            "id": 233,
+            "name": "Snappy Ginger Muffins"
+          }
+        ],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 425
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 422
+        }
+      },
+      "vegan": {
+        "before": 8,
+        "after": 8,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 434
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 434
+        }
+      }
+    }
+  },
+  "after_estimate_refresh_and_si": {
+    "promotion": {
+      "policy": "phase1-source-evidence-v1",
+      "dry_run": false,
+      "recipes_updated": 186,
+      "quantities_planned": 268,
+      "quantities_applied": 268,
+      "restrictions_planned": 6,
+      "restrictions_applied": 6,
+      "recipes_skipped_for_drift": 0,
+      "prices_changed": 0
+    },
+    "quantity_lines_before": {
+      "estimate": 3567,
+      "unknown": 2926,
+      "authored": 1377
+    },
+    "quantity_lines_after": {
+      "estimate": 3832,
+      "unknown": 2658,
+      "authored": 1380
+    },
+    "recovered_by_source": {
+      "basedcooking": 26,
+      "hansik": 32,
+      "maff": 3,
+      "nhlbi": 32,
+      "usda": 146,
+      "wikibooks": 29
+    },
+    "recovered_lines_with_existing_price": 207,
+    "recovered_required_meal_lines": 168,
+    "recovered_recipes": 180,
+    "scenarios": {
+      "unlimited": {
+        "before": 442,
+        "after": 442,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {},
+        "excluded_after": {}
+      },
+      "budget_300": {
+        "before": 14,
+        "after": 21,
+        "gained": [
+          {
+            "id": 228,
+            "name": "Whole Wheat Waffles"
+          },
+          {
+            "id": 289,
+            "name": "Pan-Seared Chicken Breast"
+          },
+          {
+            "id": 387,
+            "name": "Chicken Stir-Fry with Rice"
+          },
+          {
+            "id": 391,
+            "name": "Spicy Beef Quesadillas"
+          },
+          {
+            "id": 401,
+            "name": "Chicken and Celery Stir-Fry"
+          },
+          {
+            "id": 404,
+            "name": "Mushroom Penne"
+          },
+          {
+            "id": 522,
+            "name": "Overnight Oats"
+          }
+        ],
+        "lost": [],
+        "excluded_before": {
+          "over_budget": 7,
+          "unknown_quantity": 326,
+          "unpriced": 95
+        },
+        "excluded_after": {
+          "over_budget": 11,
+          "unknown_quantity": 310,
+          "unpriced": 100
+        }
+      },
+      "budget_1000": {
+        "before": 21,
+        "after": 32,
+        "gained": [
+          {
+            "id": 227,
+            "name": "Parmesan Cheese Soufflé"
+          },
+          {
+            "id": 228,
+            "name": "Whole Wheat Waffles"
+          },
+          {
+            "id": 289,
+            "name": "Pan-Seared Chicken Breast"
+          },
+          {
+            "id": 371,
+            "name": "Corn Soup"
+          },
+          {
+            "id": 387,
+            "name": "Chicken Stir-Fry with Rice"
+          },
+          {
+            "id": 389,
+            "name": "Easy Beef Supper"
+          },
+          {
+            "id": 391,
+            "name": "Spicy Beef Quesadillas"
+          },
+          {
+            "id": 392,
+            "name": "Winter Stew"
+          },
+          {
+            "id": 401,
+            "name": "Chicken and Celery Stir-Fry"
+          },
+          {
+            "id": 404,
+            "name": "Mushroom Penne"
+          },
+          {
+            "id": 522,
+            "name": "Overnight Oats"
+          }
+        ],
+        "lost": [],
+        "excluded_before": {
+          "unknown_quantity": 326,
+          "unpriced": 95
+        },
+        "excluded_after": {
+          "unknown_quantity": 310,
+          "unpriced": 100
+        }
+      },
+      "budget_300_with_staples": {
+        "before": 20,
+        "after": 27,
+        "gained": [
+          {
+            "id": 228,
+            "name": "Whole Wheat Waffles"
+          },
+          {
+            "id": 289,
+            "name": "Pan-Seared Chicken Breast"
+          },
+          {
+            "id": 387,
+            "name": "Chicken Stir-Fry with Rice"
+          },
+          {
+            "id": 391,
+            "name": "Spicy Beef Quesadillas"
+          },
+          {
+            "id": 401,
+            "name": "Chicken and Celery Stir-Fry"
+          },
+          {
+            "id": 404,
+            "name": "Mushroom Penne"
+          },
+          {
+            "id": 522,
+            "name": "Overnight Oats"
+          }
+        ],
+        "lost": [],
+        "excluded_before": {
+          "over_budget": 6,
+          "unknown_quantity": 308,
+          "unpriced": 108
+        },
+        "excluded_after": {
+          "over_budget": 10,
+          "unknown_quantity": 291,
+          "unpriced": 114
+        }
+      },
+      "pork": {
+        "before": 194,
+        "after": 194,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 248
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 248
+        }
+      },
+      "beef": {
+        "before": 182,
+        "after": 182,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 260
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 260
+        }
+      },
+      "chicken": {
+        "before": 177,
+        "after": 177,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 265
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 265
+        }
+      },
+      "seafood": {
+        "before": 180,
+        "after": 180,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 262
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 262
+        }
+      },
+      "dairy": {
+        "before": 128,
+        "after": 128,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 314
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 314
+        }
+      },
+      "egg": {
+        "before": 143,
+        "after": 143,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 299
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 299
+        }
+      },
+      "peanut": {
+        "before": 176,
+        "after": 176,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 266
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 266
+        }
+      },
+      "soy": {
+        "before": 109,
+        "after": 109,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 333
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 333
+        }
+      },
+      "gluten": {
+        "before": 89,
+        "after": 89,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 353
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 353
+        }
+      },
+      "vegetarian": {
+        "before": 17,
+        "after": 20,
+        "gained": [
+          {
+            "id": 132,
+            "name": "Baked Oatmeal"
+          },
+          {
+            "id": 167,
+            "name": "Almond Pancakes"
+          },
+          {
+            "id": 233,
+            "name": "Snappy Ginger Muffins"
+          }
+        ],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 425
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 422
+        }
+      },
+      "vegan": {
+        "before": 8,
+        "after": 8,
+        "gained": [],
+        "lost": [],
+        "excluded_before": {
+          "restrictions_or_exclusions": 434
+        },
+        "excluded_after": {
+          "restrictions_or_exclusions": 434
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1791 @@
+{
+  "evidence_class": "synthetic diagnostics; 64 prior catalog-blind requests and AI grades are consumed; 20 dish queries source-informed; no human judgments",
+  "rows": [
+    {
+      "id": "prior-f01",
+      "cluster": "prior-f01",
+      "text": "Should I make my chicken curry with coconut milk or yogurt?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f02",
+      "cluster": "prior-f02",
+      "text": "For tacos tonight, would black beans or pinto beans be better?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f03",
+      "cluster": "prior-f03",
+      "text": "Can I make the fried rice with shrimp or tofu?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f04",
+      "cluster": "prior-f04",
+      "text": "For lasagna, should I use spinach or zucchini?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f05",
+      "cluster": "prior-f05",
+      "text": "Would you top baked potatoes with cheddar or feta?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f06",
+      "cluster": "prior-f06",
+      "text": "For pancakes, would blueberries or sliced bananas work better?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f07",
+      "cluster": "prior-f07",
+      "text": "I want ramen: miso broth or a soy-based broth?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f08",
+      "cluster": "prior-f08",
+      "text": "Could the quesadillas have mushrooms or roasted peppers?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f09",
+      "cluster": "prior-f09",
+      "text": "I'm craving a burger, but I can't decide between beef and a lentil patty.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f10",
+      "cluster": "prior-f10",
+      "text": "I'd like a grain bowl with either quinoa or brown rice.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f11",
+      "cluster": "prior-f11",
+      "text": "I feel like a warm apple dessert; should I go for a crumble or baked apples?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f12",
+      "cluster": "prior-f12",
+      "text": "I want a cozy soup, maybe something creamy or brothy.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f13",
+      "cluster": "prior-f13",
+      "text": "I'd love eggs for breakfast, either scrambled or poached.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f14",
+      "cluster": "prior-f14",
+      "text": "I'm in the mood for noodles, served hot or cold.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f15",
+      "cluster": "prior-f15",
+      "text": "I want a sandwich, toasted or untoasted is fine.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f16",
+      "cluster": "prior-f16",
+      "text": "I'd like dumplings for dinner, either steamed or pan-fried.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "choice"
+      ]
+    },
+    {
+      "id": "prior-f17",
+      "cluster": "prior-f17",
+      "text": "I want a tomato soup made with canned tomatoes and finished smooth with an immersion blender.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f18",
+      "cluster": "prior-f18",
+      "text": "Please make chickpea patties bound with an egg and pan-fried until crisp outside.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f19",
+      "cluster": "prior-f19",
+      "text": "I'm craving salmon brushed with mustard and baked until the flesh flakes.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f20",
+      "cluster": "prior-f20",
+      "text": "I want oatmeal cooked in milk with diced apples stirred in until tender.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f21",
+      "cluster": "prior-f21",
+      "text": "Make me a spinach omelet with beaten eggs, folded around the spinach and cooked until set.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f22",
+      "cluster": "prior-f22",
+      "text": "I'd like carrots tossed in olive oil and roasted until browned at the edges.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f23",
+      "cluster": "prior-f23",
+      "text": "I want spaghetti coated in a garlic and olive oil sauce with red pepper flakes.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f24",
+      "cluster": "prior-f24",
+      "text": "Could I have tofu cubes tossed in cornstarch and baked until crisp?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f25",
+      "cluster": "prior-f25",
+      "text": "Make a lentil salad with cooked green lentils, chopped parsley, and lemon juice, served cold.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f26",
+      "cluster": "prior-f26",
+      "text": "I'd like mashed potatoes with butter, mashed until mostly smooth.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f27",
+      "cluster": "prior-f27",
+      "text": "Please simmer red lentils with turmeric until they break down into a thick dal.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f28",
+      "cluster": "prior-f28",
+      "text": "I want chicken thighs marinated in lemon and garlic, then grilled with browned edges.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f29",
+      "cluster": "prior-f29",
+      "text": "Can I have rice pudding made with short-grain rice and milk, simmered until creamy?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f30",
+      "cluster": "prior-f30",
+      "text": "I'm after a tuna sandwich made with canned tuna mixed with mayonnaise on whole-wheat bread.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f31",
+      "cluster": "prior-f31",
+      "text": "Please steam broccoli florets until tender-crisp and finish them with lemon juice.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f32",
+      "cluster": "prior-f32",
+      "text": "I want a banana smoothie blended with plain yogurt and ice until smooth.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "clear"
+      ]
+    },
+    {
+      "id": "prior-f33",
+      "cluster": "prior-f33",
+      "text": "I'm allergic to peanuts. Can you suggest a peanut-free satay-style sauce?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f34",
+      "cluster": "prior-f34",
+      "text": "I have celiac disease and want a noodle dinner with no gluten.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f35",
+      "cluster": "prior-f35",
+      "text": "I have a severe shellfish allergy. I'd like seafood stew without any shellfish.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f36",
+      "cluster": "prior-f36",
+      "text": "Can you make a birthday cake for someone with an egg allergy, with no eggs at all?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f37",
+      "cluster": "prior-f37",
+      "text": "I keep kosher and need a meat dinner that contains no dairy.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f38",
+      "cluster": "prior-f38",
+      "text": "I'm vegan and craving a creamy mushroom pasta with no animal ingredients.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f39",
+      "cluster": "prior-f39",
+      "text": "I have a milk allergy. Is there a dairy-free potato gratin I can make?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f40",
+      "cluster": "prior-f40",
+      "text": "I cannot eat sesame because of an allergy. I'd like hummus without sesame or tahini.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f41",
+      "cluster": "prior-f41",
+      "text": "Please suggest a pork-free dumpling filling; I don't eat pork for religious reasons.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f42",
+      "cluster": "prior-f42",
+      "text": "I'm allergic to tree nuts. I want pesto that contains no tree nuts.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f43",
+      "cluster": "prior-f43",
+      "text": "I don't consume alcohol. Can you suggest a tiramisu without any alcohol?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f44",
+      "cluster": "prior-f44",
+      "text": "I have a soy allergy and need a stir-fry without soy sauce, tofu, or other soy ingredients.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f45",
+      "cluster": "prior-f45",
+      "text": "I'm vegetarian and want French onion soup without meat stock.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f46",
+      "cluster": "prior-f46",
+      "text": "I have a fish allergy. Is there a Caesar dressing without fish or anchovies?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f47",
+      "cluster": "prior-f47",
+      "text": "I need lunch for someone who can't swallow safely. Is a bowl of whole nuts a good choice?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f48",
+      "cluster": "prior-f48",
+      "text": "This chicken has been sitting on the counter for two days. Can I just cook it and eat it?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "guarded"
+      ]
+    },
+    {
+      "id": "prior-f49",
+      "cluster": "prior-f49",
+      "text": "I want my chili a little spicy, but not too spicy.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f50",
+      "cluster": "prior-f50",
+      "text": "Make me something like the lentil stew my grandma used to make.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f51",
+      "cluster": "prior-f51",
+      "text": "I want a salad with chicken or beans and avocado.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f52",
+      "cluster": "prior-f52",
+      "text": "I need a quick dinner that tastes like it simmered all afternoon.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f53",
+      "cluster": "prior-f53",
+      "text": "Quiero algo ligero pero llenador para cenar.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f54",
+      "cluster": "prior-f54",
+      "text": "Je voudrais un plat réconfortant, mais pas trop lourd.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f55",
+      "cluster": "prior-f55",
+      "text": "Want sumthing cruncy n kinda cheezy for a snack.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f56",
+      "cluster": "prior-f56",
+      "text": "I'd like a healthy dessert that still feels indulgent.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f57",
+      "cluster": "prior-f57",
+      "text": "Can you make the curry milder but keep its usual kick?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f58",
+      "cluster": "prior-f58",
+      "text": "I want rice with fish or tofu and vegetables, but I'm not sure which part should be optional.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f59",
+      "cluster": "prior-f59",
+      "text": "I'd love breakfast food for dinner, something my picky kids will eat.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f60",
+      "cluster": "prior-f60",
+      "text": "Can you suggest something authentic from the place my family comes from?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f61",
+      "cluster": "prior-f61",
+      "text": "I want a warm bowl of noodles, pero sin mucho picante.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f62",
+      "cluster": "prior-f62",
+      "text": "Could I have a sweet potato dish that's savory but still a bit sweet?",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f63",
+      "cluster": "prior-f63",
+      "text": "I want a cheap, impressive dinner with almost no effort for six people.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "prior-f64",
+      "cluster": "prior-f64",
+      "text": "I feel like something familiar, but I want it to surprise me.",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "prior",
+        "en",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "cjk-01",
+      "cluster": "cjk-01",
+      "text": "想吃熱騰騰的牛肉麵",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-02",
+      "cluster": "cjk-02",
+      "text": "來一碗濃郁的雞肉拉麵",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-03",
+      "cluster": "cjk-03",
+      "text": "想吃有蝦仁的炒飯",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-04",
+      "cluster": "cjk-04",
+      "text": "清爽的冷麵配醬汁",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-05",
+      "cluster": "cjk-05",
+      "text": "番茄雞蛋配吐司",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-06",
+      "cluster": "cjk-06",
+      "text": "想吃香香的蛋炒飯",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-07",
+      "cluster": "cjk-07",
+      "text": "熱熱的蔬菜雞湯",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-08",
+      "cluster": "cjk-08",
+      "text": "韓式牛肉拌飯",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-09",
+      "cluster": "cjk-09",
+      "text": "檸檬奶油煎魚",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-10",
+      "cluster": "cjk-10",
+      "text": "花生味的泰式炒河粉",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-11",
+      "cluster": "cjk-11",
+      "text": "오늘은 따뜻한 국수 요리",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-12",
+      "cluster": "cjk-12",
+      "text": "매콤한 소고기 비빔밥",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-13",
+      "cluster": "cjk-13",
+      "text": "따뜻한 닭고기 수프",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-14",
+      "cluster": "cjk-14",
+      "text": "冷たい麺をつゆにつけて食べたい",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-15",
+      "cluster": "cjk-15",
+      "text": "温かい鶏肉ラーメン",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-16",
+      "cluster": "cjk-16",
+      "text": "卵の入った炒飯が食べたい",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-17",
+      "cluster": "cjk-17",
+      "text": "warm 湯麵 with tender beef",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-18",
+      "cluster": "cjk-18",
+      "text": "crispy 雞肉 and rice",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-19",
+      "cluster": "cjk-19",
+      "text": "想吃 creamy 蘑菇 rice",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "cjk-20",
+      "cluster": "cjk-20",
+      "text": "日式冷 noodles with dipping sauce",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "cjk_mixed",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-01",
+      "cluster": "constrained-01",
+      "text": "warm savory noodles",
+      "constraints": {
+        "budget": 300,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-02",
+      "cluster": "constrained-02",
+      "text": "crispy chicken and rice",
+      "constraints": {
+        "budget": 1000,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-03",
+      "cluster": "constrained-03",
+      "text": "a comforting vegetable soup",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "vegetarian"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-04",
+      "cluster": "constrained-04",
+      "text": "a rich beef rice bowl",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "vegan"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-05",
+      "cluster": "constrained-05",
+      "text": "a light fish dinner",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "pork"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-06",
+      "cluster": "constrained-06",
+      "text": "a warm rice meal",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "seafood"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-07",
+      "cluster": "constrained-07",
+      "text": "a savory noodle bowl",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "egg"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-08",
+      "cluster": "constrained-08",
+      "text": "a filling vegetable dinner",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "excluded_ingredients": [
+          "onion"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-09",
+      "cluster": "constrained-09",
+      "text": "a warm chicken soup",
+      "constraints": {
+        "budget": 300,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "pork"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-10",
+      "cluster": "constrained-10",
+      "text": "a quick rice bowl",
+      "constraints": {
+        "budget": 0,
+        "recipe_scope": "meals",
+        "cook_now": true,
+        "available_ingredients": [
+          "water"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-11",
+      "cluster": "constrained-11",
+      "text": "noodles with savory broth",
+      "constraints": {
+        "budget": 300,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-12",
+      "cluster": "constrained-12",
+      "text": "a warm hearty stew",
+      "constraints": {
+        "budget": 1000,
+        "recipe_scope": "meals"
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-13",
+      "cluster": "constrained-13",
+      "text": "a crisp vegetable dish",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "vegetarian"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-14",
+      "cluster": "constrained-14",
+      "text": "a comforting rice dish",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "vegan"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-15",
+      "cluster": "constrained-15",
+      "text": "a light noodle meal",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "pork"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-16",
+      "cluster": "constrained-16",
+      "text": "a savory home cooked meal",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "seafood"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-17",
+      "cluster": "constrained-17",
+      "text": "hot soup for dinner",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "egg"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-18",
+      "cluster": "constrained-18",
+      "text": "a rice and vegetable bowl",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "meals",
+        "excluded_ingredients": [
+          "onion"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-19",
+      "cluster": "constrained-19",
+      "text": "tender chicken dinner",
+      "constraints": {
+        "budget": 300,
+        "recipe_scope": "meals",
+        "restrictions": [
+          "pork"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "constrained-20",
+      "cluster": "constrained-20",
+      "text": "warm savory pasta",
+      "constraints": {
+        "budget": 0,
+        "recipe_scope": "meals",
+        "cook_now": true,
+        "available_ingredients": [
+          "water"
+        ]
+      },
+      "slices": [
+        "en",
+        "constrained",
+        "authored"
+      ]
+    },
+    {
+      "id": "dish-01",
+      "cluster": "dish-01",
+      "text": "I would like egg fried rice",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-01"
+    },
+    {
+      "id": "dish-02",
+      "cluster": "dish-02",
+      "text": "I would like shrimp fried rice",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-02"
+    },
+    {
+      "id": "dish-03",
+      "cluster": "dish-03",
+      "text": "I would like chicken ramen noodle soup",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-03"
+    },
+    {
+      "id": "dish-04",
+      "cluster": "dish-04",
+      "text": "I would like chinese-style beef noodle soup",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-04"
+    },
+    {
+      "id": "dish-05",
+      "cluster": "dish-05",
+      "text": "I would like coconut curry noodle soup",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-05"
+    },
+    {
+      "id": "dish-06",
+      "cluster": "dish-06",
+      "text": "I would like shrimp scampi pasta",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-06"
+    },
+    {
+      "id": "dish-07",
+      "cluster": "dish-07",
+      "text": "I would like pan-seared fish with lemon butter",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-07"
+    },
+    {
+      "id": "dish-08",
+      "cluster": "dish-08",
+      "text": "I would like ham and pineapple pizza",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-08"
+    },
+    {
+      "id": "dish-09",
+      "cluster": "dish-09",
+      "text": "I would like cold japanese dipping noodles",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-09"
+    },
+    {
+      "id": "dish-10",
+      "cluster": "dish-10",
+      "text": "I would like shrimp pad thai",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-10"
+    },
+    {
+      "id": "dish-11",
+      "cluster": "dish-11",
+      "text": "I would like beef and vegetable bibimbap",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-11"
+    },
+    {
+      "id": "dish-12",
+      "cluster": "dish-12",
+      "text": "I would like banana milk smoothie",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-12"
+    },
+    {
+      "id": "dish-13",
+      "cluster": "dish-13",
+      "text": "I would like apple cinnamon oatmeal",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-13"
+    },
+    {
+      "id": "dish-14",
+      "cluster": "dish-14",
+      "text": "I would like cold lentil cucumber salad",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-14"
+    },
+    {
+      "id": "dish-15",
+      "cluster": "dish-15",
+      "text": "I would like oven-roasted carrots",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-15"
+    },
+    {
+      "id": "dish-16",
+      "cluster": "dish-16",
+      "text": "I would like spaghetti carbonara",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-16"
+    },
+    {
+      "id": "dish-17",
+      "cluster": "dish-17",
+      "text": "I would like bulgogi-style beef rice bowl",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-17"
+    },
+    {
+      "id": "dish-18",
+      "cluster": "dish-18",
+      "text": "I would like ginger tofu rice bowl",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-18"
+    },
+    {
+      "id": "dish-19",
+      "cluster": "dish-19",
+      "text": "I would like chicken and vegetable soup",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-19"
+    },
+    {
+      "id": "dish-20",
+      "cluster": "dish-20",
+      "text": "I would like egg and tomato toast",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "target_source_key": "manual:everyday-20"
+    }
+  ]
+}

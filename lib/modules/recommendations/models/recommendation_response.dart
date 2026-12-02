@@ -12,6 +12,7 @@ class RecommendationResponse {
     required this.recommendations,
     this.catalogRevision,
     this.cravingStatus = 'empty',
+    this.cravingAnswerability,
     this.discovery,
     this.requestedSearchMode = SearchMode.ordinary,
     this.appliedSearchMode = SearchMode.ordinary,
@@ -24,6 +25,7 @@ class RecommendationResponse {
   final List<MealRecommendation> recommendations;
   final String? catalogRevision;
   final String cravingStatus;
+  final String? cravingAnswerability;
   final RecipeDiscovery? discovery;
   final SearchMode requestedSearchMode;
   final SearchMode appliedSearchMode;
@@ -32,6 +34,11 @@ class RecommendationResponse {
 
   String? get experimentalMessage {
     if (requestedSearchMode != SearchMode.experimental) return null;
+    if (cravingStatus == 'restriction_guidance' ||
+        cravingStatus == 'food_safety_guidance' ||
+        cravingAnswerability == 'no_confirmed_match') {
+      return null;
+    }
     if (appliedSearchMode == SearchMode.experimental &&
         experimentalStatus == 'applied') {
       return 'Experimental ordering applied. Check each recipe’s ingredients and preparation.';
@@ -45,16 +52,20 @@ class RecommendationResponse {
     return 'Experimental was not applied. Showing Ordinary results.';
   }
 
-  String? get cravingMessage => switch (cravingStatus) {
-    'source_title' => 'Recipes with this original dish name appear first.',
-    'semantic' => 'Ordered for your craving, within your selected needs.',
-    'vague' =>
+  String? get cravingMessage => switch ((cravingStatus, cravingAnswerability)) {
+    ('source_title', _) => 'Recipes with this original dish name appear first.',
+    ('semantic', 'no_confirmed_match') =>
+      'We couldn’t confirm the dish you asked for among recipes that fit your needs. Showing the closest results.',
+    ('semantic', _) => 'Ordered for your craving, within your selected needs.',
+    ('vague', _) =>
       'Try a taste, texture or dish you feel like eating. Showing your usual matches.',
-    'restriction_guidance' =>
-      'Set food restrictions in Your Needs. Craving text does not enforce exclusions. Showing your usual matches.',
-    'weak_match' =>
+    ('restriction_guidance', _) =>
+      'Set food restrictions in Your Needs to filter these recipes. Check the ingredients before cooking.',
+    ('food_safety_guidance', _) =>
+      'Craving search can’t assess food safety. These are your usual matches for browsing.',
+    ('weak_match', _) =>
       'No close craving match in these recipes. Showing the nearest available matches.',
-    'unavailable' =>
+    ('unavailable', _) =>
       'Craving matching is temporarily unavailable. Showing your usual matches.',
     _ => null,
   };
@@ -76,6 +87,7 @@ class RecommendationResponse {
       recommendations: List.unmodifiable(list),
       catalogRevision: json['catalog_revision'] as String?,
       cravingStatus: json['craving_status'] as String? ?? 'empty',
+      cravingAnswerability: json['craving_answerability'] as String?,
       requestedSearchMode: json['requested_search_mode'] == 'experimental'
           ? SearchMode.experimental
           : SearchMode.ordinary,

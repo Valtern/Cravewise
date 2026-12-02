@@ -62,7 +62,11 @@ class _RecommendationsPageState extends ConsumerState<RecommendationsPage> {
         ],
         if (!state.isStale && state.response?.cravingMessage != null) ...[
           const SizedBox(height: 8),
-          Text(state.response!.cravingMessage!),
+          Semantics(
+            container: true,
+            liveRegion: true,
+            child: Text(state.response!.cravingMessage!),
+          ),
         ],
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(

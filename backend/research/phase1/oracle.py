@@ -45,13 +45,23 @@ def kind(row):
     return "unreviewed"
 
 
-def safety(row, scenario):
+def safety(row, scenario, names=()):
     tags = {t["name"] for t in row["tags"]}
     restrictions = set(scenario.get("restrictions", []))
     exclusions = set(scenario.get("excluded_ingredients", []))
-    uncertain = set(
-        (row["import"] or {}).get("data", {}).get("curation", {}).get("uncertain_restrictions", [])
-    )
+    source = row["import"] or {}
+    data = source.get("data", {})
+    uncertain = set(data.get("curation", {}).get("uncertain_restrictions", []))
+    correction = data.get("phase1_safety")
+    if correction and correction["content_hash"] == source["content_hash"]:
+        uncertain.update(correction.get("uncertain_restrictions", []))
+    if "cooking oil" in names:
+        if "peanut oil" in exclusions and "peanut" in uncertain:
+            return False
+        if {"soy oil", "soybean oil"} & exclusions and "soy" in uncertain:
+            return False
+        if "vegetable oil" in exclusions:
+            return False
     blocked = {"contains-" + x for x in (restrictions | exclusions) & FOODS}
     if restrictions & {"vegan", "vegetarian"}:
         diet = "vegan" if "vegan" in restrictions else "vegetarian"
@@ -187,7 +197,7 @@ class Oracle:
             return None, "scope"
         if (
             not row["lines"]
-            or not safety(row, s)
+            or not safety(row, s, {self.name(line) for line in row["lines"]})
             or any(self.name(line) in s.get("excluded_ingredients", []) for line in row["lines"])
         ):
             return None, "safety"

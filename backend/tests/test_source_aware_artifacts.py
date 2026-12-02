@@ -27,9 +27,9 @@ def test_index_matches_every_source_despite_relationship_order():
     from research.phase1.snapshot import candidates, load
 
     records = json.loads(gzip.decompress(INDEX_PATH.read_bytes()))["records"]
-    snapshot = Path(__file__).parents[1] / "research/asian_catalog/catalog_expanded.json.gz"
+    snapshot = Path(__file__).parents[1] / "research/culinary_cards/catalog-safety-927.json.gz"
     recipes = candidates(load(snapshot)[0])
-    assert len(recipes) == len(records) == 888
+    assert len(recipes) == len(records) == 927
     for recipe in recipes:
         text = source_text(recipe)
         assert fingerprint(text) in records

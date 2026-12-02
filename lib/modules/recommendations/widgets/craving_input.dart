@@ -113,7 +113,7 @@ class _CravingInputState extends ConsumerState<CravingInput> {
                 ? const Padding(
                     padding: EdgeInsets.symmetric(vertical: 8),
                     child: Text(
-                      'Experimental looks more closely at recipe ingredients and preparation. Results may still miss your craving.',
+                      'Experimental tries a different way to order recipes for your craving.',
                     ),
                   )
                 : const SizedBox.shrink(),

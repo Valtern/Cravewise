@@ -9,26 +9,44 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.database import engine_for_url
-from app.core.quantity_estimates import usable_quantity_estimate
+from app.core.quantity_estimates import checksum, usable_quantity_estimate
+from app.data.promote_evidence_repairs import MANIFEST
 from app.data.quantity_model import INPUT_HASH, build_quantity_estimate
 from app.data.seed_catalog import check_development_target
 from app.repositories.recipes import list_recipe_candidates
 
 
-def promote_quantity_estimates(session: Session, *, dry_run: bool = True) -> dict:
+def promote_quantity_estimates(
+    session: Session, *, dry_run: bool = True, recipe_ids=None, repaired_lines=frozenset()
+) -> dict:
     plans = []
     model_count = 0
+    evidence_hash = (
+        checksum(json.loads(MANIFEST.read_text(encoding="utf-8"))) if MANIFEST.is_file() else None
+    )
     with session.no_autoflush:
         for recipe in list_recipe_candidates(session):
+            if recipe_ids is not None and recipe.id not in recipe_ids:
+                continue
             if not recipe.import_record:
                 continue
             estimates = {}
             for item in recipe.ingredients:
-                payload = build_quantity_estimate(item)
+                name = item.ingredient.normalized_name
+                if item.quantity is not None and (recipe.id, item.ingredient_id) in repaired_lines:
+                    previous = recipe.import_record.data.get("quantity_estimates", {}).get(name)
+                    if previous is not None:
+                        estimates[name] = previous
+                    continue
+                previous = usable_quantity_estimate(item)
+                if previous and previous["input_hash"] == evidence_hash:
+                    payload = previous
+                else:
+                    payload = build_quantity_estimate(item)
                 if payload:
                     if usable_quantity_estimate(item, candidate=payload) != payload:
                         raise ValueError("Generated quantity estimate failed validation")
-                    estimates[item.ingredient.normalized_name] = payload
+                    estimates[name] = payload
             model_count += len(estimates)
             row = recipe.import_record
             if estimates != row.data.get("quantity_estimates", {}):
