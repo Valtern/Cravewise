@@ -19,6 +19,7 @@ CASES = (
     "warm_power",
     "conditional",
     "citation_check",
+    "butter_amount",
     "timing",
     "preparation",
     "fit",

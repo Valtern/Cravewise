@@ -41,6 +41,12 @@ public class HandsetCheck extends Instrumentation {
                     q = "How do I cut the zucchini, and how do I know when it is done?";
                     break;
                 case "citation_check": q = ""; break;
+                case "butter_amount":
+                    index = 1;
+                    if (response.getJSONArray("recipes").getJSONObject(index).getInt("id") != 240)
+                        throw new IllegalStateException("Expected the bundled Boxty recipe");
+                    q = "What amount of butter goes into the mix and how much is for frying?";
+                    break;
                 case "timing": q = "When do I remove the cover, and how long do I cook it after that?"; break;
                 case "preparation": q = "How do I prepare the slices before layering them?"; break;
                 case "fit": q = "I want layers of potatoes with butter. How does the recipe achieve that?"; break;

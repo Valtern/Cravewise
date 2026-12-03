@@ -19,6 +19,8 @@ final class RecipeAnswer {
         Pattern.CASE_INSENSITIVE);
     private static final Pattern CLAIM = Pattern.compile("^((?:\\[S[1-9]\\d{0,2}\\]){1,3}) (.{2,400}\\.)$");
     private static final Pattern ID = Pattern.compile("\\[(S[1-9]\\d{0,2})\\]");
+    private static final Pattern AMOUNT_QUESTION = Pattern.compile("(?i)\\b(?:how much|how many|what (?:amount|quantity)|what measure)\\b");
+    private static final Pattern OTHER_INTENT = Pattern.compile("(?i)\\b(?:cost\\w*|pric\\w*|budget|time|minutes?|hours?|seconds?|long|degrees?|instead|substitut\\w*|double|triple|half|servings?|portions?|can I|could I|why|how (?:do|should|would|can) I)\\b");
     private static final Pattern NUMBER = Pattern.compile("\\d+(?:[.,]\\d+)?");
     private static final Pattern MEASURE = Pattern.compile("(\\d+(?:[.,]\\d+)?)\\s*(minutes?|seconds?|hours?|°\\s*[cf]|degrees?\\s+(?:celsius|fahrenheit)|grams?|kg|ml)\\b");
     private static final Pattern DURATION = Pattern.compile("\\b\\d+(?:\\.\\d+)?\\s*(?:minutes?|seconds?|hours?)\\b");
@@ -49,6 +51,21 @@ final class RecipeAnswer {
             .put("diet_filters", request.getJSONArray("restrictions")).put("budget_TWD", request.get("budget"))
             .put("catalog_date", response.getString("as_of")).put("search_status", response.getString("status"))
             .put("evidence", meal.getJSONObject("evidence")).put("question", question);
+    }
+
+    static String namedIngredientAmount(String question, JSONObject evidence) {
+        if (!AMOUNT_QUESTION.matcher(question).find() || OTHER_INTENT.matcher(question).find()) return null;
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        for (int i = 1; evidence.has("I" + i); i++) {
+            String id = "I" + i, line = evidence.optString(id);
+            int measure = line.indexOf(" (");
+            if (measure < 1) continue;
+            String name = Pattern.quote(line.substring(0, measure));
+            String amountOf = AMOUNT_QUESTION.pattern() + "\\s+(?:of\\s+)?(?:the\\s+)?";
+            if (Pattern.compile(amountOf + name + "(?![\\p{L}\\p{N}])", Pattern.UNICODE_CASE).matcher(question).find())
+                lines.add("[" + id + "] " + line);
+        }
+        return lines.isEmpty() ? null : String.join("\n\n", lines);
     }
 
     static String render(String raw, JSONObject evidence, String question) throws Exception {

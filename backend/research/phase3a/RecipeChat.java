@@ -49,6 +49,7 @@ final class RecipeChat {
         long start = SystemClock.elapsedRealtime();
         JSONObject run = new JSONObject();
         String shown = RecipeAnswer.preflight(question, meal);
+        if (shown == null) shown = RecipeAnswer.namedIngredientAmount(question, evidence);
         if (shown == null) {
             JSONArray turns = history();
             if (turns.length() == 0 && question.matches("(?i)^(?:what (?:do I use for|happens after|comes after) (?:that|it)|what about (?:that|it))[?.! ]*$"))

@@ -461,7 +461,7 @@ public class MainActivity extends Activity {
         try {
             String q = value(question);
             String reason = RecipeAnswer.preflight(q, meal);
-            if (reason == null) reason = model.unavailable();
+            if (reason == null && RecipeAnswer.namedIngredientAmount(q, chat.evidence) == null) reason = model.unavailable();
             if (reason != null) { idle(reason); return; }
             final RecipeChat current = chat;
             ask.setEnabled(false);
