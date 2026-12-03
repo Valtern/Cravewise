@@ -21,10 +21,10 @@ from app.data.promote_culinary_catalog import release_inputs, verify_catalog
 from app.data.promote_reviewed_catalog import reviewed_selection
 from app.data.seed_catalog import check_development_target
 from app.models import ImportedRecipe, Ingredient, Recipe, RecipeIngredient, RecipeTag
-from research.everyday_sources import ordinary_release, reviewed_release, second_replay_v2
+from research.everyday_sources import reviewed_release, second_replay_v2, source_reviewed_release
 from research.everyday_sources import second_replay_v3 as v3
 
-RELEASE_READY = False
+RELEASE_READY = True
 HOLD = "Expansion activation is on hold pending independent review and release"
 DEVELOPMENT_HOSTS = frozenset(
     {
@@ -46,8 +46,12 @@ EVIDENCE_PINS = {
     "second-v2-exact-change-ledger.json": (
         "faa537fd301ecba0c4253789c90090805ad7444dbf3789cdd242db3dc3819a38"
     ),
-    ordinary_release.SNAPSHOT: "21bfda03af0f8df237f5863ebe1de8c15caf26d11b7d84ab66d2648267bcc441",
-    ordinary_release.REPORT: "a4dda109d3659fad5ac2ea10af39909957746b736c8db7981252cff065118c49",
+    source_reviewed_release.SNAPSHOT: (
+        "700fdb6506b7521a75d7c5a7f01f8d10c7ae2418b4e445d5d4a6bca788c50da3"
+    ),
+    source_reviewed_release.REPORT: (
+        "d29b0d5f6f650108959c0aa901a9c9e8948315d0b471cd3346c752fe2792121f"
+    ),
 }
 CATALOG = tuple(
     model.__table__ for model in (Ingredient, Recipe, ImportedRecipe, RecipeIngredient, RecipeTag)
@@ -84,13 +88,13 @@ def load_release(evidence_dir: Path) -> Release:
     _pinned(second_replay_v2.CANDIDATES)
     _pinned(second_replay_v2.EVIDENCE)
     _pinned(evidence_dir / "second-v2-exact-change-ledger.json")
-    payload = _pinned(evidence_dir / ordinary_release.SNAPSHOT)
+    payload = _pinned(evidence_dir / source_reviewed_release.SNAPSHOT)
     final = json.loads(payload)
-    report = json.loads(_pinned(evidence_dir / ordinary_release.REPORT))
+    report = json.loads(_pinned(evidence_dir / source_reviewed_release.REPORT))
     inputs = report["operator_input"]
     reviewed_release.verify_input_files(inputs)
     try:
-        bundle, sources, held = ordinary_release.load_bundle(baseline)
+        bundle, sources, held = source_reviewed_release.load_bundle(baseline)
     except AssertionError as error:
         raise ValueError(
             "Original source locators or reviewed correction evidence differ"
@@ -114,15 +118,15 @@ def load_release(evidence_dir: Path) -> Release:
                 raise ValueError("Recipe source candidate content hash differs")
     snapshot_sha256 = hashlib.sha256(payload).hexdigest()
     if (
-        len(final["recipes"]) != 1067
+        len(final["recipes"]) != 942
         or any(final[k][: len(baseline[k])] != baseline[k] for k in ("recipes", "ingredients"))
-        or final["environment"] != ordinary_release.VERSION
-        or report["correction_version"] != ordinary_release.VERSION
+        or final["environment"] != source_reviewed_release.VERSION
+        or report["correction_version"] != source_reviewed_release.VERSION
         or report["payload_sha256"] != snapshot_sha256
-        or report["snapshot_file_sha256"] != EVIDENCE_PINS[ordinary_release.SNAPSHOT]
+        or report["snapshot_file_sha256"] != EVIDENCE_PINS[source_reviewed_release.SNAPSHOT]
         or report["prices_added"] != 0
         or (report["baseline_recipes"], report["additions"], report["replay_recipes"])
-        != (927, 140, 1067)
+        != (927, 15, 942)
     ):
         raise ValueError("Reviewed replay differs from the frozen release")
 
@@ -131,8 +135,8 @@ def load_release(evidence_dir: Path) -> Release:
     added = final["recipes"][927:]
     added_by_key = {key(row["import"]): row for row in added}
     if (
-        len(quality) != 140
-        or len(held) != 26
+        len(quality) != 15
+        or len(held) != 151
         or held & quality.keys()
         or quality.keys() != added_by_key.keys()
         or quality.keys() | held != {key(row["data"]) for row in original["recipes"]}

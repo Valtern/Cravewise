@@ -23,7 +23,7 @@ from app.services.source_nli import MODEL_REVISION, NliScorer
 
 POLICY = "ordered-context-nli-head8-v2"
 INDEX_PATH = BACKEND_DIR / "app/data/source_aware_index.json.gz"
-INDEX_SHA256 = "3aa8ac809447aa088553da2951e4202de0f527a7d0b512a2111bf84140d9012b"
+INDEX_SHA256 = "181ebcbd82c586d2ccd1eeb0a45acfd8f6088087ed02f63c3ad15336b09079a9"
 logger = logging.getLogger(__name__)
 
 
