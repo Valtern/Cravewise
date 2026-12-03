@@ -1,0 +1,162 @@
+[
+  {
+    "id": "R01",
+    "verdict": "unsupported",
+    "evidence": "The mixture is piped into dollops and baked as macaroons, with no enclosing food or layers."
+  },
+  {
+    "id": "R02",
+    "verdict": "unsupported",
+    "evidence": "The mashed potatoes form the dish; melted butter goes into a well in them."
+  },
+  {
+    "id": "R03",
+    "verdict": "unsupported",
+    "evidence": "The batter is cooked into waffles; the optional waffle cake uses the waffles as layers."
+  },
+  {
+    "id": "R04",
+    "verdict": "unsupported",
+    "evidence": "The apple slices sit in the pan under a crumb topping, with no edible layer beneath them."
+  },
+  {
+    "id": "R05",
+    "verdict": "unsupported",
+    "evidence": "The eggs are cooked in a tomato-onion mixture in a pan, with no enclosing food or layers."
+  },
+  {
+    "id": "R06",
+    "verdict": "supported",
+    "evidence": "The serving tip suggests putting the sliced steak in a pita sandwich with lettuce and tomato."
+  },
+  {
+    "id": "R07",
+    "verdict": "unsupported",
+    "evidence": "The potato and vegetable mixture is spread on a baking sheet and roasted."
+  },
+  {
+    "id": "R08",
+    "verdict": "unsupported",
+    "evidence": "The chicken is simmered with the other stew ingredients and served in a bowl."
+  },
+  {
+    "id": "R09",
+    "verdict": "unsupported",
+    "evidence": "The cut greens are tossed with sauce in a basin."
+  },
+  {
+    "id": "R10",
+    "verdict": "unsupported",
+    "evidence": "The pasta and broccoli are mixed with chicken and covered with cheese sauce in a casserole dish."
+  },
+  {
+    "id": "R11",
+    "verdict": "supported",
+    "evidence": "The sautéed vegetables, walnuts and capers are combined and spooned into hollowed eggplant shells."
+  },
+  {
+    "id": "R12",
+    "verdict": "unsupported",
+    "evidence": "The batter is baked in muffin-pan cups and sprinkled with oats; the cups are not edible wrappers."
+  },
+  {
+    "id": "R13",
+    "verdict": "unsupported",
+    "evidence": "The oat mixture is pressed into a tin, baked and cut into bars."
+  },
+  {
+    "id": "R14",
+    "verdict": "unsupported",
+    "evidence": "The beans and vegetables are mixed with dressing and served as a salad topped with cheese."
+  },
+  {
+    "id": "R15",
+    "verdict": "unsupported",
+    "evidence": "The batter is baked as a cake, then frosting is spread over its surface."
+  },
+  {
+    "id": "R16",
+    "verdict": "unsupported",
+    "evidence": "The apple-pear mixture goes in a casserole dish under a crumble topping, with no edible layer beneath it."
+  },
+  {
+    "id": "R17",
+    "verdict": "supported",
+    "evidence": "The turkey-vegetable mixture is placed on wonton wrappers, which are then rolled around it."
+  },
+  {
+    "id": "R18",
+    "verdict": "supported",
+    "evidence": "The raisin, sugar and cinnamon mixture is stuffed into the cored apple."
+  },
+  {
+    "id": "R19",
+    "verdict": "supported",
+    "evidence": "The chicken, peppers, onions and corn-tomato mixture are combined, placed on tortillas and folded inside."
+  },
+  {
+    "id": "R20",
+    "verdict": "unsupported",
+    "evidence": "The liver and onions are cooked together in a pan, with no wrapper, cavity or food layers."
+  },
+  {
+    "id": "R21",
+    "verdict": "unsupported",
+    "evidence": "Despite the title, the method puts the sweet bean paste on top of the rice."
+  },
+  {
+    "id": "R22",
+    "verdict": "unsupported",
+    "evidence": "The apple mixture goes into a baking dish with topping dropped over it, with no edible layer beneath it."
+  },
+  {
+    "id": "R23",
+    "verdict": "unsupported",
+    "evidence": "The millet and water are simmered together as porridge."
+  },
+  {
+    "id": "R24",
+    "verdict": "unsupported",
+    "evidence": "The batter is baked in a cake tin and cut into squares."
+  },
+  {
+    "id": "R25",
+    "verdict": "unsupported",
+    "evidence": "The salmon mixture is shaped into small loaves and baked on a sheet."
+  },
+  {
+    "id": "R26",
+    "verdict": "unclear",
+    "evidence": "The method cooks the split peas until tender but does not specify how they are used or served."
+  },
+  {
+    "id": "R27",
+    "verdict": "unsupported",
+    "evidence": "The waffles form the cake layers, with caramel spread between them; the proposed waffle layers include the outside layers."
+  },
+  {
+    "id": "R28",
+    "verdict": "unsupported",
+    "evidence": "The chicken and vegetable mixture sits at the bottom of the dish under mashed potatoes, with no edible layer beneath it."
+  },
+  {
+    "id": "R29",
+    "verdict": "supported",
+    "evidence": "The title identifies the cheese mixture as ravioli filling, and the method sets it aside while the dough is rolled."
+  },
+  {
+    "id": "R30",
+    "verdict": "unsupported",
+    "evidence": "The grated apple is stirred into the muffin batter, which is baked with streusel on top."
+  },
+  {
+    "id": "R31",
+    "verdict": "unsupported",
+    "evidence": "The beets and vegetables are cooked in broth as soup and served with sour cream on top."
+  },
+  {
+    "id": "R32",
+    "verdict": "unsupported",
+    "evidence": "Bread, ham and cheese are layered in a pan with egg poured over them; the proposed layers include the bottom bread layer and top cheese layer."
+  }
+]

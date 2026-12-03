@@ -1,0 +1,13 @@
+{
+  "arm3_sha256": "8abeb65c15f868bc21584fd8ff33e106743e26a8ffa53f62c09abe6dbcae95ac",
+  "human_grades": 0,
+  "input_sha256": "4cd1e731312ae994ce80a7f4d978b51c9ffe80ed9e69d4aca369e1b1e8bb0cb9",
+  "map_sha256": "c702778a60ef423495ad43fc480e067aebf26dc78ace180b31561118bb6a7d02",
+  "packet_sha256": "08f67d75ecc03ab4e4852e54517a3b6ad54afeb3e7635c05730a357a2c346298",
+  "scope": [
+    "arm0",
+    "arm1",
+    "arm2",
+    "arm3"
+  ]
+}

@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 import pytest
 
 from research.human_feedback.analysis import analyze, load_export, publication_summary
+from research.human_feedback.retrospective import retained_records
 
 
 def fixture():
@@ -69,6 +70,21 @@ def fixture():
 
 def run(manifest, records, validity):
     return analyze(manifest, records, validity, at=datetime(2026, 10, 21, tzinfo=UTC))
+
+
+def test_retrospective_honors_new_withdrawals_and_removed_searches(monkeypatch):
+    manifest, records, _ = fixture()
+    manifest["participants"][0]["created"] = datetime.now(UTC).isoformat()
+    current = {**manifest, "format": "cravewise-study-manifest-v1"}
+    monkeypatch.setattr(
+        "research.human_feedback.retrospective.load_export", lambda _: (manifest, records)
+    )
+    assert retained_records(None, current) == records
+    assert retained_records(None, {**current, "searchIds": []}) == []
+    assert (
+        retained_records(None, {**current, "withdrawals": [{"participant_id": "participant"}]})
+        == []
+    )
 
 
 def test_missing_grades_are_not_negatives_and_selection_beyond_five_is_preserved():

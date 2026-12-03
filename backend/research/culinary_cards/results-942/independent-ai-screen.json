@@ -1,0 +1,294 @@
+{
+  "evidence_class": "independent AI screen, not human ratings",
+  "rows": [
+    {
+      "id": "C01",
+      "verdict": "fail",
+      "issue": "The fries are labeled as a filling, and mild spice and tender texture are marked explicit although the source does not state them.",
+      "source_paraphrase": "Sweet potato pieces are baked as the snack itself; the cooking time varies with desired crispiness."
+    },
+    {
+      "id": "C02",
+      "verdict": "fail",
+      "issue": "The cucumber is labeled as a filling rather than a component of the soup.",
+      "source_paraphrase": "Seasoned cucumber strips are added directly to chilled vinegar-and-water soup."
+    },
+    {
+      "id": "C03",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C04",
+      "verdict": "unclear",
+      "issue": "The final dish is asserted to be chilled, but its serving temperature is unspecified.",
+      "source_paraphrase": "The yogurt, vegetables and seasonings are mixed and served, with no chilling instruction."
+    },
+    {
+      "id": "C05",
+      "verdict": "fail",
+      "issue": "Goji berries are labeled as garnish, and the tangyuan as filling; both are cooked components of the dessert.",
+      "source_paraphrase": "Mini tangyuan are boiled, then fermented rice and optional goji berries are added and cooked before serving."
+    },
+    {
+      "id": "C06",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C07",
+      "verdict": "fail",
+      "issue": "The card treats the fennel as entirely cooked into the stew and omits the separately served portion.",
+      "source_paraphrase": "One-third of the fennel goes into the cooker; the remaining fennel is chopped or sliced and served with the dish."
+    },
+    {
+      "id": "C08",
+      "verdict": "fail",
+      "issue": "The final dish is described as topped rice, though the topping is mixed through after steaming; inferred flavors and textures are also marked explicit.",
+      "source_paraphrase": "The cooked mixture is placed over rice, steamed for 15–20 minutes, then mixed together. The source specifies firm tofu and tender vegetables but does not state the full flavor and texture lists."
+    },
+    {
+      "id": "C09",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C10",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C11",
+      "verdict": "unclear",
+      "issue": "Room-temperature service and the description of one seasoning as a brine are not established.",
+      "source_paraphrase": "Salted radish is squeezed, divided into three bowls and tossed with separate salt-, soy- and gochugaru-based seasonings; no serving temperature is given."
+    },
+    {
+      "id": "C12",
+      "verdict": "fail",
+      "issue": "Salsa is labeled as a separately served sauce, and the unblended soup is asserted to be smooth.",
+      "source_paraphrase": "Salsa and water are added to the pot before simmering the greens, chickpeas and diced sweet potatoes until thickened and tender."
+    },
+    {
+      "id": "C13",
+      "verdict": "fail",
+      "issue": "Mushrooms and broccoli are labeled as a filling, and the card asserts al dente pasta without source support.",
+      "source_paraphrase": "Mushrooms and broccoli are tossed with pasta, chicken and broth; pasta is cooked according to package directions."
+    },
+    {
+      "id": "C14",
+      "verdict": "unclear",
+      "issue": "A runny egg center and crispy rice edges are asserted without evidence.",
+      "source_paraphrase": "The eggs are scrambled, then cold rice is added and stir-fried until piping hot; no runny center or crispy edges are specified."
+    },
+    {
+      "id": "C15",
+      "verdict": "fail",
+      "issue": "Searing is marked explicit, and a creamy egg contrast is asserted despite the instruction to cook the yolks firm.",
+      "source_paraphrase": "The ground beef is cooked thoroughly in a pan, and both egg whites and yolks are fried until firm; searing is not specified."
+    },
+    {
+      "id": "C16",
+      "verdict": "fail",
+      "issue": "The pork and noodles are both labeled as fillings, and a stew-like final form suggests retained liquid.",
+      "source_paraphrase": "Pork and softened vermicelli are cooked together until the noodles completely absorb the broth."
+    },
+    {
+      "id": "C17",
+      "verdict": "fail",
+      "issue": "The card calls the herbs in the sauce fresh.",
+      "source_paraphrase": "The cheesy tomato sauce contains dried oregano and dried basil."
+    },
+    {
+      "id": "C18",
+      "verdict": "unclear",
+      "issue": "A clear broth and a floating egg layer are more specific than the source supports.",
+      "source_paraphrase": "The recipe boils pork and vegetables in bonito dashi, then adds beaten egg and cooks it until fluffy."
+    },
+    {
+      "id": "C19",
+      "verdict": "fail",
+      "issue": "The vegetables are repeatedly called a filling, although they are spread on top of the flatbread.",
+      "source_paraphrase": "The cooked vegetable mixture is spread over rolled-out dough and baked uncovered."
+    },
+    {
+      "id": "C20",
+      "verdict": "fail",
+      "issue": "Crispy, tender and juicy textures, mild spice and the flavor list are marked explicit without direct source statements.",
+      "source_paraphrase": "The wings are marinated and roasted on both sides until fully cooked; final texture and spice level are not described."
+    },
+    {
+      "id": "C21",
+      "verdict": "unclear",
+      "issue": "The claimed subtle spice and crisp final fish surface are not established.",
+      "source_paraphrase": "Flour-dredged cod is pan-fried, then cooked in a sweet soy braising liquid that is reduced to a glaze; no spicy ingredient is listed."
+    },
+    {
+      "id": "C22",
+      "verdict": "fail",
+      "issue": "The card calls the result a loaf although it is baked in a square pan, and marks inferred flavors and textures explicit.",
+      "source_paraphrase": "The batter is baked in an 8-inch square pan, cooled and cut into six pieces; the source does not describe a dense, moist crumb."
+    },
+    {
+      "id": "C23",
+      "verdict": "fail",
+      "issue": "The lower-temperature finish is described as longer than the initial bake.",
+      "source_paraphrase": "The bread bakes for 25 minutes at 425°F, followed by 5–10 minutes at 175°C; final serving temperature is not stated."
+    },
+    {
+      "id": "C24",
+      "verdict": "fail",
+      "issue": "Honey is placed in the batter as well as on top.",
+      "source_paraphrase": "The batter consists of yeast, water, flour and salt; honey is drizzled onto the fried fritters."
+    },
+    {
+      "id": "C25",
+      "verdict": "fail",
+      "issue": "The card says the rice is cooked separately and then topped, and leaves the finished dish layered.",
+      "source_paraphrase": "Pork and stems are spread over uncooked rice before rice cooking, leaves are added near the end, and everything is stirred together after cooking."
+    },
+    {
+      "id": "C26",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C27",
+      "verdict": "unclear",
+      "issue": "Room-temperature service is asserted without a final serving-temperature instruction.",
+      "source_paraphrase": "The cooked pasta is rinsed in cold water, dressed, tossed with vegetables, drained and served on lettuce."
+    },
+    {
+      "id": "C28",
+      "verdict": "unclear",
+      "issue": "A runny egg and creamy runny top layer are asserted for every serving, although the source does not establish yolk texture and offers a beaten-egg alternative.",
+      "source_paraphrase": "Eggs are added to individual saucepans and boiled until the whites cook, or beaten eggs are added to the large pot before serving."
+    },
+    {
+      "id": "C29",
+      "verdict": "unclear",
+      "issue": "The specific Swiss cuisine claim and use of nutmeg as an unqualified ingredient exceed what the source states.",
+      "source_paraphrase": "The source calls the dish Alpine macaroni, recommends Appenzeller or Gruyère, and says nutmeg also works."
+    },
+    {
+      "id": "C30",
+      "verdict": "unclear",
+      "issue": "The card asserts the whole plated dish is chilled; the explicit chilling instruction applies to the sauce.",
+      "source_paraphrase": "The jellyfish is blanched and held in lukewarm water, while the garlic sauce is kept cold and poured over the arranged ingredients before serving."
+    },
+    {
+      "id": "C31",
+      "verdict": "fail",
+      "issue": "The tofu mixture is labeled a filling, although it is served over rice; crispness is also asserted without a crisping instruction.",
+      "source_paraphrase": "Tofu is browned with ginger and soy sauce, then served with wilted spinach over rice."
+    },
+    {
+      "id": "C32",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C33",
+      "verdict": "fail",
+      "issue": "The chicken is described as marinated, although the recipe brushes sauce on it during grilling and again before serving.",
+      "source_paraphrase": "Chicken and pineapple are threaded onto skewers, basted with one portion of sauce during grilling, oven-finished and coated with reserved sauce."
+    },
+    {
+      "id": "C34",
+      "verdict": "fail",
+      "issue": "The chicken is incorrectly described as marinated, peanuts are placed in the sauce, and the finished sauce is called warm.",
+      "source_paraphrase": "Chicken is boiled with ginger, scallion and Sichuan pepper, then chilled in ice water. The chili-oil sauce is cooled, and chopped roasted peanuts are sprinkled over the chicken."
+    },
+    {
+      "id": "C35",
+      "verdict": "fail",
+      "issue": "The potato and cabbage mixtures are labeled fillings rather than the mixed casserole itself.",
+      "source_paraphrase": "The cabbage mixture is thoroughly mixed into mashed potatoes, baked in a casserole and topped with melted cheddar."
+    },
+    {
+      "id": "C36",
+      "verdict": "fail",
+      "issue": "Baking is falsely marked explicit, the noodles are called thin, and both miso and soy sauce are stated as definite seasonings.",
+      "source_paraphrase": "The dough is kneaded, rolled and cut into noodles described as wider than udon, then cooked in broth; the final instruction says soy sauce or miso."
+    },
+    {
+      "id": "C37",
+      "verdict": "fail",
+      "issue": "Yogurt is explicitly labeled a binder and chicken and vegetables as fillings, although the recipe describes a spread and toppings.",
+      "source_paraphrase": "Seasoned yogurt is spread on flatbread, which is topped with cooked vegetables, chicken, tomatoes and cheese before baking."
+    },
+    {
+      "id": "C38",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C39",
+      "verdict": "fail",
+      "issue": "The rice-and-tea porridge is labeled as a filling, and the description omits the source's firm final rice texture.",
+      "source_paraphrase": "Rice cooks directly in brewed bancha until its core is gone but the grains remain firm."
+    },
+    {
+      "id": "C40",
+      "verdict": "fail",
+      "issue": "Chili is placed in the tofu marinade, though it is added separately to the broccoli pan.",
+      "source_paraphrase": "The marinade contains soy sauce, optional sesame oil, brown sugar and ginger; red pepper is warmed with peanut oil and garlic for the broccoli."
+    },
+    {
+      "id": "C41",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C42",
+      "verdict": "unclear",
+      "issue": "Warm service and a crisp exterior are plausible but not specified.",
+      "source_paraphrase": "The rings are fried until golden and cooked through, drained on a cooling rack and served as desired with soup or sugar."
+    },
+    {
+      "id": "C43",
+      "verdict": "fail",
+      "issue": "Shrimp is labeled and described as a topping.",
+      "source_paraphrase": "Shrimp is placed in the bowls first, egg mixture is poured over it, and green onion is placed on top before steaming."
+    },
+    {
+      "id": "C44",
+      "verdict": "fail",
+      "issue": "The tofu is described as molded around the egg wedges, a preparation not supported by the source.",
+      "source_paraphrase": "Century eggs are cut into wedges; silken tofu is cut into cubes or slices and placed in the center, with sauce drizzled over."
+    },
+    {
+      "id": "C45",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C46",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C47",
+      "verdict": "pass",
+      "issue": null
+    },
+    {
+      "id": "C48",
+      "verdict": "unclear",
+      "issue": "Warm serving temperature and a crisp crust are asserted without source support.",
+      "source_paraphrase": "The buns are baked until golden brown and glazed after removal from the tray; no serving temperature or crust texture is specified."
+    },
+    {
+      "id": "C49",
+      "verdict": "fail",
+      "issue": "The potato wedges are labeled as a filling, and inferred flavors and textures are marked explicit.",
+      "source_paraphrase": "Potato wedges are tossed in oil, sprinkled with thyme and baked as the side dish; the method does not state a crispy, tender final texture."
+    },
+    {
+      "id": "C50",
+      "verdict": "fail",
+      "issue": "The soup is asserted to have a smooth, creamy base, and its main ingredients are all labeled fillings.",
+      "source_paraphrase": "Chicken, chopped potatoes, rice and peas are cooked together in water; the method gives no blending, mashing or creamy-base instruction."
+    }
+  ]
+}

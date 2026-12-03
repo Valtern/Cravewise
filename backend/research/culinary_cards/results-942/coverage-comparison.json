@@ -1,0 +1,1267 @@
+{
+  "scope": "Source-informed exact source identity, same Arm 0 MiniLM model and serving code on both snapshots. Other publishers' versions and alternative matches are ungraded.",
+  "before_recipes": 888,
+  "after_recipes": 942,
+  "rows": [
+    {
+      "id": "dish-01",
+      "query": "I would like egg fried rice",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-01",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 972,
+            "title": "Stir-Fried Rice Cakes"
+          },
+          {
+            "recipe_id": 195,
+            "title": "Rice with Tofu and Nuts"
+          },
+          {
+            "recipe_id": 616,
+            "title": "wiki (fast) rice"
+          },
+          {
+            "recipe_id": 387,
+            "title": "Chicken Stir-Fry with Rice"
+          },
+          {
+            "recipe_id": 731,
+            "title": "Stir-Fried Green Rice, Eggs, and Ham (Turkey Ham)"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 989,
+            "title": "Egg fried rice"
+          },
+          {
+            "recipe_id": 972,
+            "title": "Stir-Fried Rice Cakes"
+          },
+          {
+            "recipe_id": 195,
+            "title": "Rice with Tofu and Nuts"
+          },
+          {
+            "recipe_id": 990,
+            "title": "Shrimp fried rice"
+          },
+          {
+            "recipe_id": 616,
+            "title": "wiki (fast) rice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-02",
+      "query": "I would like shrimp fried rice",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-02",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 558,
+            "title": "Shrimp Creole"
+          },
+          {
+            "recipe_id": 195,
+            "title": "Rice with Tofu and Nuts"
+          },
+          {
+            "recipe_id": 646,
+            "title": "spanish-style shrimp stew"
+          },
+          {
+            "recipe_id": 816,
+            "title": "Yakimochi (Grilled rice cake)"
+          },
+          {
+            "recipe_id": 335,
+            "title": "Garlic Shrimp with Lemon Butter Sauce"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 990,
+            "title": "Shrimp fried rice"
+          },
+          {
+            "recipe_id": 998,
+            "title": "Shrimp pad thai"
+          },
+          {
+            "recipe_id": 558,
+            "title": "Shrimp Creole"
+          },
+          {
+            "recipe_id": 195,
+            "title": "Rice with Tofu and Nuts"
+          },
+          {
+            "recipe_id": 646,
+            "title": "spanish-style shrimp stew"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-03",
+      "query": "I would like chicken ramen noodle soup",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-03",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 398,
+            "title": "Chicken Soup with Cream and Lemon"
+          },
+          {
+            "recipe_id": 782,
+            "title": "Easy Chicken and Egg Noodle Soup"
+          },
+          {
+            "recipe_id": 375,
+            "title": "Vegetable Soup with Chicken"
+          },
+          {
+            "recipe_id": 488,
+            "title": "Instant Tom Yam Kung noodle soup"
+          },
+          {
+            "recipe_id": 632,
+            "title": "japanese-style beef and noodle soup"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 991,
+            "title": "Chicken ramen noodle soup"
+          },
+          {
+            "recipe_id": 398,
+            "title": "Chicken Soup with Cream and Lemon"
+          },
+          {
+            "recipe_id": 1007,
+            "title": "Chicken and vegetable soup"
+          },
+          {
+            "recipe_id": 782,
+            "title": "Easy Chicken and Egg Noodle Soup"
+          },
+          {
+            "recipe_id": 992,
+            "title": "Chinese-style beef noodle soup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-04",
+      "query": "I would like chinese-style beef noodle soup",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-04",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 632,
+            "title": "japanese-style beef and noodle soup"
+          },
+          {
+            "recipe_id": 854,
+            "title": "Kuurijishi (Egg Soup with meat and vegetables)"
+          },
+          {
+            "recipe_id": 963,
+            "title": "Stewed Chicken Soup with Chinese Yam and Pumpkin"
+          },
+          {
+            "recipe_id": 488,
+            "title": "Instant Tom Yam Kung noodle soup"
+          },
+          {
+            "recipe_id": 926,
+            "title": "Jaecheopguk"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 992,
+            "title": "Chinese-style beef noodle soup"
+          },
+          {
+            "recipe_id": 632,
+            "title": "japanese-style beef and noodle soup"
+          },
+          {
+            "recipe_id": 854,
+            "title": "Kuurijishi (Egg Soup with meat and vegetables)"
+          },
+          {
+            "recipe_id": 963,
+            "title": "Stewed Chicken Soup with Chinese Yam and Pumpkin"
+          },
+          {
+            "recipe_id": 488,
+            "title": "Instant Tom Yam Kung noodle soup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-05",
+      "query": "I would like coconut curry noodle soup",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-05",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 854,
+            "title": "Kuurijishi (Egg Soup with meat and vegetables)"
+          },
+          {
+            "recipe_id": 488,
+            "title": "Instant Tom Yam Kung noodle soup"
+          },
+          {
+            "recipe_id": 837,
+            "title": "Kasu-jiru (Soup with a sake lees base)"
+          },
+          {
+            "recipe_id": 398,
+            "title": "Chicken Soup with Cream and Lemon"
+          },
+          {
+            "recipe_id": 825,
+            "title": "Hiyashi-shiru-Miso-jitate (chilled soup with miso)"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 993,
+            "title": "Coconut curry noodle soup"
+          },
+          {
+            "recipe_id": 854,
+            "title": "Kuurijishi (Egg Soup with meat and vegetables)"
+          },
+          {
+            "recipe_id": 488,
+            "title": "Instant Tom Yam Kung noodle soup"
+          },
+          {
+            "recipe_id": 1007,
+            "title": "Chicken and vegetable soup"
+          },
+          {
+            "recipe_id": 837,
+            "title": "Kasu-jiru (Soup with a sake lees base)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-06",
+      "query": "I would like shrimp scampi pasta",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-06",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 894,
+            "title": "Saeugui"
+          },
+          {
+            "recipe_id": 939,
+            "title": "Braised Prawns"
+          },
+          {
+            "recipe_id": 646,
+            "title": "spanish-style shrimp stew"
+          },
+          {
+            "recipe_id": 663,
+            "title": "lemon and garlic pasta with pan-seared scallops"
+          },
+          {
+            "recipe_id": 938,
+            "title": "Crayfish"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 994,
+            "title": "Shrimp scampi pasta"
+          },
+          {
+            "recipe_id": 894,
+            "title": "Saeugui"
+          },
+          {
+            "recipe_id": 939,
+            "title": "Braised Prawns"
+          },
+          {
+            "recipe_id": 646,
+            "title": "spanish-style shrimp stew"
+          },
+          {
+            "recipe_id": 663,
+            "title": "lemon and garlic pasta with pan-seared scallops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-07",
+      "query": "I would like pan-seared fish with lemon butter",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-07",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 552,
+            "title": "Sardine Cakes"
+          },
+          {
+            "recipe_id": 942,
+            "title": "Stewed Carp with Chinese Cabbage"
+          },
+          {
+            "recipe_id": 941,
+            "title": "Braised Fish"
+          },
+          {
+            "recipe_id": 388,
+            "title": "Citrus Tuna Melt"
+          },
+          {
+            "recipe_id": 652,
+            "title": "fish veronique"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 995,
+            "title": "Pan-seared fish with lemon butter"
+          },
+          {
+            "recipe_id": 552,
+            "title": "Sardine Cakes"
+          },
+          {
+            "recipe_id": 942,
+            "title": "Stewed Carp with Chinese Cabbage"
+          },
+          {
+            "recipe_id": 941,
+            "title": "Braised Fish"
+          },
+          {
+            "recipe_id": 388,
+            "title": "Citrus Tuna Melt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-08",
+      "query": "I would like ham and pineapple pizza",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-08",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 585,
+            "title": "Wholemeal Pizza"
+          },
+          {
+            "recipe_id": 724,
+            "title": "Pizza Green Beans"
+          },
+          {
+            "recipe_id": 915,
+            "title": "Budaejjigae"
+          },
+          {
+            "recipe_id": 553,
+            "title": "Schinkenfleckerl überbacken, Viennese Mac'n'Cheese"
+          },
+          {
+            "recipe_id": 215,
+            "title": "Cazuela Gallega (Egg, Ham, and Cheese Casserole)"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 996,
+            "title": "Ham and pineapple pizza"
+          },
+          {
+            "recipe_id": 585,
+            "title": "Wholemeal Pizza"
+          },
+          {
+            "recipe_id": 724,
+            "title": "Pizza Green Beans"
+          },
+          {
+            "recipe_id": 915,
+            "title": "Budaejjigae"
+          },
+          {
+            "recipe_id": 553,
+            "title": "Schinkenfleckerl überbacken, Viennese Mac'n'Cheese"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-09",
+      "query": "I would like cold japanese dipping noodles",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-09",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 855,
+            "title": "Soomintashiya"
+          },
+          {
+            "recipe_id": 842,
+            "title": "Jabu (Simmered Meat, Vegetables and Tofu)"
+          },
+          {
+            "recipe_id": 756,
+            "title": "Noodles With Peanut Butter Sauce"
+          },
+          {
+            "recipe_id": 874,
+            "title": "Takakibi Dango"
+          },
+          {
+            "recipe_id": 832,
+            "title": "Kishimen"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 997,
+            "title": "Cold Japanese dipping noodles"
+          },
+          {
+            "recipe_id": 855,
+            "title": "Soomintashiya"
+          },
+          {
+            "recipe_id": 842,
+            "title": "Jabu (Simmered Meat, Vegetables and Tofu)"
+          },
+          {
+            "recipe_id": 756,
+            "title": "Noodles With Peanut Butter Sauce"
+          },
+          {
+            "recipe_id": 874,
+            "title": "Takakibi Dango"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-10",
+      "query": "I would like shrimp pad thai",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-10",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 558,
+            "title": "Shrimp Creole"
+          },
+          {
+            "recipe_id": 939,
+            "title": "Braised Prawns"
+          },
+          {
+            "recipe_id": 911,
+            "title": "Gyeranjjim"
+          },
+          {
+            "recipe_id": 646,
+            "title": "spanish-style shrimp stew"
+          },
+          {
+            "recipe_id": 335,
+            "title": "Garlic Shrimp with Lemon Butter Sauce"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 998,
+            "title": "Shrimp pad thai"
+          },
+          {
+            "recipe_id": 558,
+            "title": "Shrimp Creole"
+          },
+          {
+            "recipe_id": 939,
+            "title": "Braised Prawns"
+          },
+          {
+            "recipe_id": 911,
+            "title": "Gyeranjjim"
+          },
+          {
+            "recipe_id": 646,
+            "title": "spanish-style shrimp stew"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-11",
+      "query": "I would like beef and vegetable bibimbap",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-11",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 511,
+            "title": "Modern Borscht"
+          },
+          {
+            "recipe_id": 912,
+            "title": "Galbijjim"
+          },
+          {
+            "recipe_id": 891,
+            "title": "Modumjeon"
+          },
+          {
+            "recipe_id": 918,
+            "title": "Spicy Croaker Soup."
+          },
+          {
+            "recipe_id": 628,
+            "title": "mediterranean kabobs"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 999,
+            "title": "Beef and vegetable bibimbap"
+          },
+          {
+            "recipe_id": 511,
+            "title": "Modern Borscht"
+          },
+          {
+            "recipe_id": 912,
+            "title": "Galbijjim"
+          },
+          {
+            "recipe_id": 891,
+            "title": "Modumjeon"
+          },
+          {
+            "recipe_id": 918,
+            "title": "Spicy Croaker Soup."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-12",
+      "query": "I would like banana milk smoothie",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-12",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 754,
+            "title": "Strawberry Smoothie Bowl"
+          },
+          {
+            "recipe_id": 112,
+            "title": "Kele Ka Halwa (Fried Bananas in Milk)"
+          },
+          {
+            "recipe_id": 697,
+            "title": "Banana Bread Squares"
+          },
+          {
+            "recipe_id": 623,
+            "title": "fruit skewers with yogurt dip"
+          },
+          {
+            "recipe_id": 165,
+            "title": "Jamaican Banana Fritters"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 1000,
+            "title": "Banana milk smoothie"
+          },
+          {
+            "recipe_id": 1027,
+            "title": "Strawberry and banana yogurt smoothie"
+          },
+          {
+            "recipe_id": 1036,
+            "title": "Avocado coconut smoothie"
+          },
+          {
+            "recipe_id": 754,
+            "title": "Strawberry Smoothie Bowl"
+          },
+          {
+            "recipe_id": 112,
+            "title": "Kele Ka Halwa (Fried Bananas in Milk)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-13",
+      "query": "I would like apple cinnamon oatmeal",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-13",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 412,
+            "title": "Banana and oatmeal cookies"
+          },
+          {
+            "recipe_id": 482,
+            "title": "Hearty Breakfast Oatmeal "
+          },
+          {
+            "recipe_id": 206,
+            "title": "Eve's Apple (Cinnamon Raisin-stuffed Apple)"
+          },
+          {
+            "recipe_id": 132,
+            "title": "Baked Oatmeal"
+          },
+          {
+            "recipe_id": 518,
+            "title": "Oatmeal Pancakes"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 1001,
+            "title": "Apple cinnamon oatmeal"
+          },
+          {
+            "recipe_id": 412,
+            "title": "Banana and oatmeal cookies"
+          },
+          {
+            "recipe_id": 482,
+            "title": "Hearty Breakfast Oatmeal "
+          },
+          {
+            "recipe_id": 206,
+            "title": "Eve's Apple (Cinnamon Raisin-stuffed Apple)"
+          },
+          {
+            "recipe_id": 132,
+            "title": "Baked Oatmeal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-14",
+      "query": "I would like cold lentil cucumber salad",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-14",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 134,
+            "title": "Cucumber and Tomato Salad"
+          },
+          {
+            "recipe_id": 221,
+            "title": "Dill Cucumber Salad"
+          },
+          {
+            "recipe_id": 981,
+            "title": "Cold Dressed Cucumber"
+          },
+          {
+            "recipe_id": 772,
+            "title": "Tropical Bean Salad"
+          },
+          {
+            "recipe_id": 175,
+            "title": "Cucumber Bits in Yogurt"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 1002,
+            "title": "Cold lentil cucumber salad"
+          },
+          {
+            "recipe_id": 134,
+            "title": "Cucumber and Tomato Salad"
+          },
+          {
+            "recipe_id": 221,
+            "title": "Dill Cucumber Salad"
+          },
+          {
+            "recipe_id": 981,
+            "title": "Cold Dressed Cucumber"
+          },
+          {
+            "recipe_id": 772,
+            "title": "Tropical Bean Salad"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-15",
+      "query": "I would like oven-roasted carrots",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-15",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 752,
+            "title": "Orange Glazed Carrots"
+          },
+          {
+            "recipe_id": 767,
+            "title": "Gingered Carrots"
+          },
+          {
+            "recipe_id": 680,
+            "title": "cinnamon-glazed baby carrots"
+          },
+          {
+            "recipe_id": 208,
+            "title": "Oven-Roasted Potatoes"
+          },
+          {
+            "recipe_id": 793,
+            "title": "Local Harvest Bake"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 1003,
+            "title": "Oven-roasted carrots"
+          },
+          {
+            "recipe_id": 752,
+            "title": "Orange Glazed Carrots"
+          },
+          {
+            "recipe_id": 767,
+            "title": "Gingered Carrots"
+          },
+          {
+            "recipe_id": 680,
+            "title": "cinnamon-glazed baby carrots"
+          },
+          {
+            "recipe_id": 208,
+            "title": "Oven-Roasted Potatoes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-16",
+      "query": "I would like spaghetti carbonara",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-16",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 421,
+            "title": "Cacio e Pepe"
+          },
+          {
+            "recipe_id": 661,
+            "title": "whole-wheat bow tie pasta with puttanesca sauce"
+          },
+          {
+            "recipe_id": 528,
+            "title": "Pasta sauce"
+          },
+          {
+            "recipe_id": 405,
+            "title": "Pasta Caprese"
+          },
+          {
+            "recipe_id": 409,
+            "title": "Spaghetti aglio e olio"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 1004,
+            "title": "Spaghetti carbonara"
+          },
+          {
+            "recipe_id": 421,
+            "title": "Cacio e Pepe"
+          },
+          {
+            "recipe_id": 661,
+            "title": "whole-wheat bow tie pasta with puttanesca sauce"
+          },
+          {
+            "recipe_id": 528,
+            "title": "Pasta sauce"
+          },
+          {
+            "recipe_id": 405,
+            "title": "Pasta Caprese"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-17",
+      "query": "I would like bulgogi-style beef rice bowl",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-17",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 734,
+            "title": "Bok Choy Wrappers"
+          },
+          {
+            "recipe_id": 780,
+            "title": "Creamy Wild Rice"
+          },
+          {
+            "recipe_id": 807,
+            "title": "Hittsumi jiru(Hittsumi soup)"
+          },
+          {
+            "recipe_id": 685,
+            "title": "savory brown rice"
+          },
+          {
+            "recipe_id": 740,
+            "title": "Rainbow Rice"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 1005,
+            "title": "Bulgogi-style beef rice bowl"
+          },
+          {
+            "recipe_id": 734,
+            "title": "Bok Choy Wrappers"
+          },
+          {
+            "recipe_id": 780,
+            "title": "Creamy Wild Rice"
+          },
+          {
+            "recipe_id": 807,
+            "title": "Hittsumi jiru(Hittsumi soup)"
+          },
+          {
+            "recipe_id": 685,
+            "title": "savory brown rice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-18",
+      "query": "I would like ginger tofu rice bowl",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-18",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 195,
+            "title": "Rice with Tofu and Nuts"
+          },
+          {
+            "recipe_id": 406,
+            "title": "Broccoli with Asian Tofu"
+          },
+          {
+            "recipe_id": 672,
+            "title": "tofu stir-fry with spicy sauce"
+          },
+          {
+            "recipe_id": 152,
+            "title": "Tuwo Shinkafa (Nigerian Mashed Rice)"
+          },
+          {
+            "recipe_id": 830,
+            "title": "Tsugi-jiru (Tofu Soup)"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 1006,
+            "title": "Ginger tofu rice bowl"
+          },
+          {
+            "recipe_id": 195,
+            "title": "Rice with Tofu and Nuts"
+          },
+          {
+            "recipe_id": 406,
+            "title": "Broccoli with Asian Tofu"
+          },
+          {
+            "recipe_id": 672,
+            "title": "tofu stir-fry with spicy sauce"
+          },
+          {
+            "recipe_id": 152,
+            "title": "Tuwo Shinkafa (Nigerian Mashed Rice)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-19",
+      "query": "I would like chicken and vegetable soup",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-19",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 375,
+            "title": "Vegetable Soup with Chicken"
+          },
+          {
+            "recipe_id": 398,
+            "title": "Chicken Soup with Cream and Lemon"
+          },
+          {
+            "recipe_id": 373,
+            "title": "Potato Soup with Chicken"
+          },
+          {
+            "recipe_id": 783,
+            "title": "Greens and Beans Soup"
+          },
+          {
+            "recipe_id": 720,
+            "title": "Great Garden Soup"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 1007,
+            "title": "Chicken and vegetable soup"
+          },
+          {
+            "recipe_id": 375,
+            "title": "Vegetable Soup with Chicken"
+          },
+          {
+            "recipe_id": 398,
+            "title": "Chicken Soup with Cream and Lemon"
+          },
+          {
+            "recipe_id": 373,
+            "title": "Potato Soup with Chicken"
+          },
+          {
+            "recipe_id": 783,
+            "title": "Greens and Beans Soup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dish-20",
+      "query": "I would like egg and tomato toast",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "target_source_key": "manual:everyday-20",
+      "before": {
+        "target_present": false,
+        "target_eligible": false,
+        "target_rank": null,
+        "top5": [
+          {
+            "recipe_id": 461,
+            "title": "French Toast"
+          },
+          {
+            "recipe_id": 177,
+            "title": "Garlic, Tomato and Cheddar Sandwich"
+          },
+          {
+            "recipe_id": 441,
+            "title": "Country Breakfast Skillet"
+          },
+          {
+            "recipe_id": 318,
+            "title": "Latino Scramble"
+          },
+          {
+            "recipe_id": 463,
+            "title": "Full English Breakfast"
+          }
+        ]
+      },
+      "after": {
+        "target_present": true,
+        "target_eligible": true,
+        "target_rank": 1,
+        "top5": [
+          {
+            "recipe_id": 1008,
+            "title": "Egg and tomato toast"
+          },
+          {
+            "recipe_id": 461,
+            "title": "French Toast"
+          },
+          {
+            "recipe_id": 177,
+            "title": "Garlic, Tomato and Cheddar Sandwich"
+          },
+          {
+            "recipe_id": 441,
+            "title": "Country Breakfast Skillet"
+          },
+          {
+            "recipe_id": 318,
+            "title": "Latino Scramble"
+          }
+        ]
+      }
+    }
+  ]
+}

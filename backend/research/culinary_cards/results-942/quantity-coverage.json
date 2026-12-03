@@ -1,0 +1,29 @@
+{
+  "888": {
+    "recipes": 888,
+    "lines": 7870,
+    "measured": 1311,
+    "unknown": 6559,
+    "recipes_with_uncertain_restrictions": 475,
+    "source_measure_unquantified": 6559,
+    "price_rows": 435
+  },
+  "927": {
+    "recipes": 927,
+    "lines": 8104,
+    "measured": 1605,
+    "unknown": 6499,
+    "recipes_with_uncertain_restrictions": 481,
+    "source_measure_unquantified": 6499,
+    "price_rows": 435
+  },
+  "942": {
+    "recipes": 942,
+    "lines": 8194,
+    "measured": 1645,
+    "unknown": 6549,
+    "recipes_with_uncertain_restrictions": 489,
+    "source_measure_unquantified": 6549,
+    "price_rows": 435
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "baseline_sha256": "388f1878e530324b0389569fe4e381183013a4669677ca81125fb63d361b7fbf",
+  "recipes": 942,
+  "longest_recipe_evidence_chars": 4181,
+  "eligible_pairs_for_unguarded_queries": 6576,
+  "scope": "Actual coarse-stage inputs. Verifier sizes cover the entire coarse shortlist.",
+  "coarse_clipped_inputs": [],
+  "coarse": {
+    "limit": 1536,
+    "max_tokens": 1286,
+    "pairs_over_limit": 0
+  },
+  "verifier": {
+    "limit": 2048,
+    "max_tokens": 1374,
+    "pairs_over_limit": 0
+  },
+  "tokenizers": {
+    "reranker": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "verifier": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  }
+}

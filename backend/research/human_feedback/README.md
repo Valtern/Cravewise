@@ -34,6 +34,20 @@ consent does not imply training consent. Recheck withdrawal markers and the
 90-day retention boundary before reuse; delete/restrict local records and derived
 outputs as required. No private records are test fixtures or sent to external AI.
 
+### Replaying historical questions
+
+The December replay used the original wording and preferences on 942 recipes. From
+the backend directory, `python -m research.human_feedback.retrospective` takes
+`--export-directory`, `--current-manifest` and `--results`. Supply protected paths
+and a newly fetched study manifest. The `cohort` subcommand writes
+`cohort.json.gz` into an existing owner-only results directory. Use that file
+with the four-arm runner's `--cohort` option and the dated catalog. Run all
+models locally. The `score` subcommand also takes `--original-snapshot`,
+`--snapshot` and `--output`. It publishes aggregate bounds after checking
+recorded preferences, recipe identity, displayed fields and eligibility.
+Apply the original study's retention and withdrawal rules to private replays.
+The archived public result contains no search-level records.
+
 ## Offline comparison reproduction
 
 No database, model download, GPU, paid service or private participant data is

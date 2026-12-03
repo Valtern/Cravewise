@@ -1,0 +1,11 @@
+{
+  "scope": "Whole-device samples from release compilation through final GPU checkpoint, including desktop load and overhead",
+  "samples": 139,
+  "started": "2026-12-03T00:11:51.787896+00:00",
+  "ended": "2026-12-03T00:34:58.208546+00:00",
+  "peak_device_memory_MiB": 11861,
+  "mean_board_power_W": 80.36,
+  "peak_board_power_W": 160.05,
+  "peak_temperature_C": 77,
+  "peak_cuda_allocated_bytes_from_compiler": 11672226816
+}
