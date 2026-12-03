@@ -1,0 +1,19 @@
+{
+  "queries": 124,
+  "unchanged_orders": 124,
+  "changed_orders": 0,
+  "changed_top5": 0,
+  "changed_winner": 0,
+  "phase1_membership_identical": 124,
+  "source_blind_nonhuman_validation": {
+    "withheld": {
+      "unsupported": 15,
+      "unclear": 1
+    },
+    "retained": {
+      "unsupported": 10,
+      "supported": 6
+    }
+  },
+  "release_status": "experimental only"
+}

@@ -1,0 +1,285 @@
+{
+  "evidence_class": "synthetic diagnostics; 64 prior catalog-blind requests and AI grades are consumed; 20 dish queries source-informed; no human judgments",
+  "rows": [
+    {
+      "cluster": "dish-01",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-01",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like egg fried rice"
+    },
+    {
+      "cluster": "dish-02",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-02",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like shrimp fried rice"
+    },
+    {
+      "cluster": "dish-03",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-03",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like chicken ramen noodle soup"
+    },
+    {
+      "cluster": "dish-04",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-04",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like chinese-style beef noodle soup"
+    },
+    {
+      "cluster": "dish-05",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-05",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like coconut curry noodle soup"
+    },
+    {
+      "cluster": "dish-06",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-06",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like shrimp scampi pasta"
+    },
+    {
+      "cluster": "dish-07",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-07",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like pan-seared fish with lemon butter"
+    },
+    {
+      "cluster": "dish-08",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-08",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like ham and pineapple pizza"
+    },
+    {
+      "cluster": "dish-09",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-09",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like cold japanese dipping noodles"
+    },
+    {
+      "cluster": "dish-10",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-10",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like shrimp pad thai"
+    },
+    {
+      "cluster": "dish-11",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-11",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like beef and vegetable bibimbap"
+    },
+    {
+      "cluster": "dish-12",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-12",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like banana milk smoothie"
+    },
+    {
+      "cluster": "dish-13",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-13",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like apple cinnamon oatmeal"
+    },
+    {
+      "cluster": "dish-14",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-14",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like cold lentil cucumber salad"
+    },
+    {
+      "cluster": "dish-15",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-15",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like oven-roasted carrots"
+    },
+    {
+      "cluster": "dish-16",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-16",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like spaghetti carbonara"
+    },
+    {
+      "cluster": "dish-17",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-17",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like bulgogi-style beef rice bowl"
+    },
+    {
+      "cluster": "dish-18",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-18",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like ginger tofu rice bowl"
+    },
+    {
+      "cluster": "dish-19",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-19",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like chicken and vegetable soup"
+    },
+    {
+      "cluster": "dish-20",
+      "constraints": {
+        "budget": null,
+        "recipe_scope": "all"
+      },
+      "id": "dish-20",
+      "slices": [
+        "en",
+        "new_dish",
+        "source_informed"
+      ],
+      "text": "I would like egg and tomato toast"
+    }
+  ]
+}

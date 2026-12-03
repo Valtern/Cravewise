@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-03T00:38:10.0320304Z",
+  "deployment": "0caecbb0-ac96-423b-98f1-de70aa5c344a",
+  "browseable_catalog": 938,
+  "after_exclusions": {
+    "soy sauce": 777,
+    "mushrooms": 882,
+    "coconut": 915,
+    "tofu": 895
+  },
+  "price_revision": "50befae80fa47d72e457709bbb817251250957d068968393e6d25a4d8d897549",
+  "incomplete": 412,
+  "all_recipes_before_exclusions": 938,
+  "database_catalog": 942,
+  "incomplete_quality_records": 4,
+  "search": {
+    "experimental": {
+      "ids": [
+        791,
+        703,
+        313,
+        795,
+        427
+      ],
+      "feasible": 479
+    },
+    "ordinary": {
+      "ids": [
+        313,
+        703,
+        791,
+        795,
+        427
+      ],
+      "feasible": 479
+    }
+  },
+  "has_subtotal": 402,
+  "commit": "aeedcb07f4c12e5289c6165eeede54705fa3f284",
+  "confirmed": 34
+}

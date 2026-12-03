@@ -1,4 +1,6 @@
 import importlib.util
+import json
+import re
 from pathlib import Path
 
 import pytest
@@ -113,3 +115,27 @@ def test_template_has_100_empty_intake_slots():
     assert all(
         not any(v for k, v in r.items() if k not in ("slot_id", "cohort_slot")) for r in rows
     )
+
+
+def test_short_sessions_preserve_blinded_assignments_and_isolate_saves(tmp_path):
+    packet = fixture()
+    src = tmp_path / "packet.json"
+    src.write_text(json.dumps(packet))
+    out = tmp_path / "kit"
+    tool.build(src, out, cards_per_session=7)
+    sessions = json.loads((out / "assignment-summary.json").read_bytes())["sessions_by_assignment"]
+    seen_assignments = set()
+    for group, original in enumerate(tool.assign(packet), 1):
+        rows = []
+        for filename, length in sessions[str(group)].items():
+            html = (out / filename).read_text(encoding="utf-8")
+            payload = re.search(r"const DATA\s*=\s*(.+?);\s*\n", html)
+            assert payload
+            data = json.loads(payload[1])
+            assert data["assignment"] not in seen_assignments
+            seen_assignments.add(data["assignment"])
+            assert 0 < len(data["cards"]) == length <= 7
+            rows.extend(data["cards"])
+        assert rows == original
+    with pytest.raises(ValueError, match="positive"):
+        tool.build(src, tmp_path / "bad", cards_per_session=0)

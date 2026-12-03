@@ -1,0 +1,11 @@
+{
+  "version": "0.7.18",
+  "build": 37,
+  "sourceCommit": "aeedcb07f4c12e5289c6165eeede54705fa3f284",
+  "sourcePr": 50,
+  "sha256": "7ec1381539f84b5623cfe111cfeb3f08d939fc168aa6c6d0dc3d52a382c34a89",
+  "bytes": 55822175,
+  "signerSha256": "5ef00fdc584af963683125b4b417deff2fcc3675225968b56f3b76810c316657",
+  "signatureV2": true,
+  "workflow": "https://github.com/Valtern/Cravewise/actions/runs/47003958743"
+}

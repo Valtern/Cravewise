@@ -23,3 +23,7 @@ python backend/research/culinary_review_tool/review_tool.py build --packet backe
 ```
 
 For a future independent cohort, see the blank template and instructions. This demonstration is not the future cohort.
+
+### Short review sessions
+
+Add `--cards-per-session 20` to the build command and use a fresh output directory. Each numbered reviewer receives a sequence of offline files containing at most 20 cards apiece. The summary lists the filenames under that reviewer’s number. Hand out one file at a time and keep the original reviewer assigned to all parts of that number so duplicate judgments stay independent. Each file has its own save and export identity. Pooling, card order and total coverage are preserved. Each exported file remains a partial contribution until the coordinator adjudicates the frozen set.

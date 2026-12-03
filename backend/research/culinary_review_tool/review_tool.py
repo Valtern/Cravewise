@@ -83,19 +83,38 @@ def read_json(path):
     return json.loads(gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data)
 
 
-def build(packet_path, output):
+def build(packet_path, output, *, cards_per_session=None):
+    if cards_per_session is not None and cards_per_session < 1:
+        raise ValueError("cards_per_session must be positive")
     packet = read_json(packet_path)
     groups = assign(packet)
     out = Path(output)
     out.mkdir(parents=True, exist_ok=True)
     shell = (HERE / "review.html").read_text(encoding="utf-8")
     packet_sha = hashlib.sha256(Path(packet_path).read_bytes()).hexdigest()
+    sessions = {}
     for i, rows in enumerate(groups, 1):
-        data = {"assignment": str(i), "packet_sha256": packet_sha, "cards": rows}
-        encoded = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
-        (out / f"assignment-{i}.html").write_text(
-            shell.replace("/*ASSIGNMENT_DATA*/", encoded), encoding="utf-8"
-        )
+        if cards_per_session is None:
+            parts = [(str(i), rows)]
+        else:
+            parts = [
+                (
+                    f"{i}-size{cards_per_session}-part{start // cards_per_session + 1:02d}",
+                    rows[start : start + cards_per_session],
+                )
+                for start in range(0, len(rows), cards_per_session)
+            ]
+        sessions[str(i)] = {}
+        for assignment, cards in parts:
+            data = {"assignment": assignment, "packet_sha256": packet_sha, "cards": cards}
+            encoded = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace(
+                "<", "\\u003c"
+            )
+            filename = f"assignment-{assignment}.html"
+            (out / filename).write_text(
+                shell.replace("/*ASSIGNMENT_DATA*/", encoded), encoding="utf-8"
+            )
+            sessions[str(i)][filename] = len(cards)
     total = sum(len(q["cards"]) for q in packet["queries"])
     summary = {
         "development_only": True,
@@ -109,6 +128,9 @@ def build(packet_path, output):
         "assignment_counts": [len(g) for g in groups],
         "seed": SEED,
     }
+    if cards_per_session is not None:
+        summary["cards_per_session"] = cards_per_session
+        summary["sessions_by_assignment"] = sessions
     (out / "assignment-summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
     )
@@ -123,13 +145,18 @@ def main():
     b = sub.add_parser("build")
     b.add_argument("--packet", required=True)
     b.add_argument("--output", required=True)
+    b.add_argument(
+        "--cards-per-session",
+        type=int,
+        help="Split each reviewer’s assignment into short offline files",
+    )
     c = sub.add_parser("convert")
     c.add_argument("--adjudicated", required=True)
     c.add_argument("--map", required=True)
     c.add_argument("--output", required=True)
     args = parser.parse_args()
     if args.command == "build":
-        build(args.packet, args.output)
+        build(args.packet, args.output, cards_per_session=args.cards_per_session)
     else:
         data = read_json(args.adjudicated)
         rows = data if isinstance(data, list) else data["records"]

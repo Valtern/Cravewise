@@ -1,0 +1,238 @@
+{
+  "scope": "Local ASGI and SQLite. Sequential requests. First call cold. Excludes WAN.",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "mode": "ordinary",
+  "peak_process_bytes_including_fixture_setup": 324120576,
+  "snapshot_sha256": "9447f2b8cc257ae488f52d7927a0add02b6f89fa8c79c530437ab9a50984b88e",
+  "process_cpu_seconds": 42.109375,
+  "first_ms": 1348.901,
+  "warm_observations": 31,
+  "warm_p50_ms": 1633.818,
+  "warm_p95_ms": 2060.4395,
+  "observations": [
+    {
+      "query": "冷たい麺をつゆにつけて食べたい",
+      "elapsed_ms": 1348.901,
+      "repeat": 0,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "soft tofu in a spicy broth",
+      "elapsed_ms": 2243.555,
+      "repeat": 0,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "麻婆豆腐加辣",
+      "elapsed_ms": 1549.948,
+      "repeat": 0,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "no oven for dinner",
+      "elapsed_ms": 692.286,
+      "repeat": 0,
+      "feasible": 30,
+      "status": "semantic"
+    },
+    {
+      "query": "pan-fried rice with egg",
+      "elapsed_ms": 865.958,
+      "repeat": 0,
+      "feasible": 222,
+      "status": "semantic"
+    },
+    {
+      "query": "roasted carrots with crisp edges",
+      "elapsed_ms": 1766.216,
+      "repeat": 0,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "my potato dumplings in browned butter",
+      "elapsed_ms": 1706.704,
+      "repeat": 0,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "冰涼的蕎麥麵",
+      "elapsed_ms": 1684.013,
+      "repeat": 0,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "冷たい麺をつゆにつけて食べたい",
+      "elapsed_ms": 1612.328,
+      "repeat": 1,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "soft tofu in a spicy broth",
+      "elapsed_ms": 1648.558,
+      "repeat": 1,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "麻婆豆腐加辣",
+      "elapsed_ms": 1927.375,
+      "repeat": 1,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "no oven for dinner",
+      "elapsed_ms": 695.718,
+      "repeat": 1,
+      "feasible": 30,
+      "status": "semantic"
+    },
+    {
+      "query": "pan-fried rice with egg",
+      "elapsed_ms": 822.743,
+      "repeat": 1,
+      "feasible": 222,
+      "status": "semantic"
+    },
+    {
+      "query": "roasted carrots with crisp edges",
+      "elapsed_ms": 2010.111,
+      "repeat": 1,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "my potato dumplings in browned butter",
+      "elapsed_ms": 1663.102,
+      "repeat": 1,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "冰涼的蕎麥麵",
+      "elapsed_ms": 1653.37,
+      "repeat": 1,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "冷たい麺をつゆにつけて食べたい",
+      "elapsed_ms": 1597.041,
+      "repeat": 2,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "soft tofu in a spicy broth",
+      "elapsed_ms": 1633.818,
+      "repeat": 2,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "麻婆豆腐加辣",
+      "elapsed_ms": 1622.957,
+      "repeat": 2,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "no oven for dinner",
+      "elapsed_ms": 679.267,
+      "repeat": 2,
+      "feasible": 30,
+      "status": "semantic"
+    },
+    {
+      "query": "pan-fried rice with egg",
+      "elapsed_ms": 893.79,
+      "repeat": 2,
+      "feasible": 222,
+      "status": "semantic"
+    },
+    {
+      "query": "roasted carrots with crisp edges",
+      "elapsed_ms": 1620.225,
+      "repeat": 2,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "my potato dumplings in browned butter",
+      "elapsed_ms": 1735.16,
+      "repeat": 2,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "冰涼的蕎麥麵",
+      "elapsed_ms": 1596.432,
+      "repeat": 2,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "冷たい麺をつゆにつけて食べたい",
+      "elapsed_ms": 1707.698,
+      "repeat": 3,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "soft tofu in a spicy broth",
+      "elapsed_ms": 1665.599,
+      "repeat": 3,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "麻婆豆腐加辣",
+      "elapsed_ms": 2110.768,
+      "repeat": 3,
+      "feasible": 938,
+      "status": "vague"
+    },
+    {
+      "query": "no oven for dinner",
+      "elapsed_ms": 783.889,
+      "repeat": 3,
+      "feasible": 30,
+      "status": "semantic"
+    },
+    {
+      "query": "pan-fried rice with egg",
+      "elapsed_ms": 817.033,
+      "repeat": 3,
+      "feasible": 222,
+      "status": "semantic"
+    },
+    {
+      "query": "roasted carrots with crisp edges",
+      "elapsed_ms": 1683.063,
+      "repeat": 3,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "my potato dumplings in browned butter",
+      "elapsed_ms": 1782.65,
+      "repeat": 3,
+      "feasible": 938,
+      "status": "semantic"
+    },
+    {
+      "query": "冰涼的蕎麥麵",
+      "elapsed_ms": 1573.266,
+      "repeat": 3,
+      "feasible": 938,
+      "status": "vague"
+    }
+  ]
+}

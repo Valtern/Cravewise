@@ -1,0 +1,25 @@
+{
+  "snapshot_recipes": 1067,
+  "cohort": "124 development requests",
+  "resumed_on": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "cloud_observation": {
+    "requested": [
+      "A100",
+      "A100 high-memory",
+      "G4 Blackwell"
+    ],
+    "result": "allocation unsuccessful",
+    "assignments_after": 0,
+    "units_per_hour_after": 0.0,
+    "balance_before": 188.07,
+    "balance_after": 188.07
+  },
+  "before_rows": 13,
+  "after_rows": 124,
+  "new_rows": 111,
+  "preserved_seed_rows": 13,
+  "identical_phase1_memberships": 124,
+  "model_applied": 89,
+  "baseline_sha256": "17da82968a573ed0028de92f0238041b11e984b6c442fc73112bac8fa6c257ba",
+  "checkpoint_sha256": "ef92c0f7244e0e4a0e2c8b3140fc9142f8b73236edd33de1eb7f6a2b37fd8bbb"
+}
