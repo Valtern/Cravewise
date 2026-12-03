@@ -96,7 +96,15 @@ def test_real_recipes_pantry_attribution_restrictions_and_zero_http(db):
         pantry = response.json()
         assert len(pantry) == 93
         assert sum(i["name"] == "silken tofu" for i in pantry) == 1
-        real_ingredients = {"dark chocolate", "silken tofu", "egg", "cream", "sugar", "water"}
+        real_ingredients = {
+            "dark chocolate",
+            "tofu",
+            "silken tofu",
+            "egg",
+            "cream",
+            "sugar",
+            "water",
+        }
         request = {
             "budget": "1000",
             "recipe_scope": "dessert",
@@ -107,7 +115,15 @@ def test_real_recipes_pantry_attribution_restrictions_and_zero_http(db):
         result = client.post("/api/v1/recommendations", json=request)
         assert result.status_code == 200
         real = [r for r in result.json()["recommendations"] if r["attribution"]]
-        assert len(real) == 2
+        assert {r["name"] for r in real} == {"Tofu Chocolate Mousse", "Chocolate Mousse"}
+        without_tofu = client.post(
+            "/api/v1/recommendations",
+            json=request | {"excluded_ingredients": [*request["excluded_ingredients"], "tofu"]},
+        )
+        assert without_tofu.status_code == 200
+        assert [r["name"] for r in without_tofu.json()["recommendations"] if r["attribution"]] == [
+            "Chocolate Mousse"
+        ]
         chocolate = next(r for r in real if r["name"] == "Chocolate Mousse")
         assert "4–6 hours" in chocolate["description"]
         assert "German Wikibooks" in chocolate["instructions"]
