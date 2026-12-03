@@ -68,6 +68,7 @@ if __name__ == "__main__":
         program,
         out / "apk",
         project=ROOT,
+        resource_dirs=[ROOT.parents[2] / "android/app/src/main/res"],
         assets=[
             bundle,
             cert,
@@ -75,5 +76,5 @@ if __name__ == "__main__":
             ROOT.parents[2] / "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
             ROOT / "tony_triceps.jpg",
         ],
-        filename="CraveWise-Phase3B-debug.apk",
+        filename="CraveWise-Phase3C-debug.apk",
     )

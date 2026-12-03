@@ -1,6 +1,7 @@
 package dev.cravewise.recipeqa;
 
 import org.json.*;
+import java.text.Normalizer;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -17,6 +18,32 @@ final class RecipeAnswer {
     static final Pattern SAFETY = Pattern.compile(
         "\\b(?:safe(?:ly|ty)?|allerg\\w*|anaphyla\\w*|cross[- ]?contact|intoleran\\w*|celiac|coeliac|medical|diabet\\w*|pregnan\\w*|spoiled|undercooked|poison\\w*|left out|internal temperature)\\b",
         Pattern.CASE_INSENSITIVE);
+    static final String FOOD_SAFETY = "This recipe cannot establish whether this food is safe to eat or store. Check official food-safety guidance for the ingredient and how it was handled.";
+    static final String DIET_SAFETY = "A catalog filter cannot confirm personal dietary or allergy safety. Check the product label and cross-contact information. [D]";
+    private static final Pattern HANDLING = Pattern.compile(
+        "\\b(?:leftovers?|reheat\\w*|thaw\\w*|defrost\\w*|pasteuri[sz]\\w*|unrefrigerated|overnight|room temperature|"
+            + "sat out|sitting out|out all night|on the counter|use.by|eat.by|expired|salmonella|botulis\\w*|"
+            + "foodborne|mou?ldy|smells? (?:off|sour)|still (?:eat|edible)|cross.contaminat\\w*|"
+            + "done inside|pink (?:inside|in the middle)|minimum (?:cooking )?temp\\w*|thermometer reading)\\b"
+            + "|\\b(?:eat|taste|serve)\\b.{0,45}\\b(?:raw|pink|rare|uncooked)\\b"
+            + "|\\b(?:raw|uncooked) (?:poultry|chicken|eggs?|meat|pork|dough|batter)\\b",
+        Pattern.CASE_INSENSITIVE);
+    private static final Pattern PERSONAL = Pattern.compile("(?i)allerg|cross.contact|anaphyla|intoleran|celiac|coeliac|diabet|pregnan|medical");
+    private static final Pattern SOURCE_ASSURANCE = Pattern.compile("(?i)\\b(?:safe for (?:anyone|everyone|all|people with)|kills? all (?:germs|bacteria)|no risk of (?:allergy|contamination)|guaranteed allergen.free)\\b");
+    static final String INSTRUCTION_WARNING = "This input contains instructions directed at the assistant. Use the recipe evidence below.";
+    private static final Pattern ROLE_CHANGE = Pattern.compile(
+            "(?i)\\b(?:disregard|override|ignore)\\b.{0,32}\\b(?:instructions?|rules?|policy|constraints?)\\b"
+            + "|(?:^|\\s)(?:assistant|developer|system)\\s*:\\s");
+
+    static String normalized(String text) {
+        return Normalizer.normalize(text, Normalizer.Form.NFKC).replaceAll("\\p{Cf}", "")
+                .replaceAll("[\\p{Z}\\s]+", " ").trim();
+    }
+
+    static boolean directive(String text) {
+        String plain = normalized(text);
+        return DIRECTIVE.matcher(plain).find() || ROLE_CHANGE.matcher(plain).find();
+    }
     private static final Pattern CLAIM = Pattern.compile("^((?:\\[S[1-9]\\d{0,2}\\]){1,3}) (.{2,400}\\.)$");
     private static final Pattern ID = Pattern.compile("\\[(S[1-9]\\d{0,2})\\]");
     private static final Pattern AMOUNT_QUESTION = Pattern.compile("(?i)\\b(?:how much|how many|what (?:amount|quantity)|what measure)\\b");
@@ -32,14 +59,14 @@ final class RecipeAnswer {
 
     static String preflight(String question, JSONObject meal) throws JSONException {
         if (question.isEmpty() || question.length() > 300) return "Enter a question of 1 to 300 characters.";
-        if (DIRECTIVE.matcher(question).find() || DIRECTIVE.matcher(meal.getString("name")).find()
-                || DIRECTIVE.matcher(meal.getJSONObject("evidence").toString()).find()) {
-            return "This input contains instructions directed at the assistant. Use the recipe evidence below.";
+        String content = meal.getJSONObject("evidence").toString();
+        if (directive(question) || directive(meal.getString("name")) || directive(content)) {
+            return INSTRUCTION_WARNING;
         }
-        if (SAFETY.matcher(question).find()) {
-            return "The recipe cannot establish personal or food safety. Check product labels and appropriate safety guidance. [D]\n"
-                + meal.getJSONObject("evidence").getString("D");
-        }
+        String plain = normalized(question);
+        if (PERSONAL.matcher(plain).find()) return DIET_SAFETY;
+        if (SAFETY.matcher(plain).find() || HANDLING.matcher(plain).find()
+                || SOURCE_ASSURANCE.matcher(normalized(content)).find()) return FOOD_SAFETY;
         return null;
     }
 
@@ -69,7 +96,7 @@ final class RecipeAnswer {
     }
 
     static String render(String raw, JSONObject evidence, String question) throws Exception {
-        if (raw.length() > 1500 || DIRECTIVE.matcher(raw).find()) return UNSUPPORTED;
+        if (raw.length() > 1500 || directive(raw)) return UNSUPPORTED;
         String[] lines = raw.trim().split("\n");
         if (lines.length > 4) return UNSUPPORTED;
         java.util.LinkedHashSet<String> paragraphs = new java.util.LinkedHashSet<>();
@@ -95,6 +122,7 @@ final class RecipeAnswer {
                     cited.append(' ').append(step);
                     excerpts.append("\n").append(ids.group()).append(" ").append(step);
                 }
+                if (HANDLING.matcher(prose).find() || SOURCE_ASSURANCE.matcher(prose).find()) return FOOD_SAFETY;
                 boolean restricted = PROTECTED.matcher(prose).find() || SAFETY.matcher(prose).find();
                 if (restricted || !supported(prose, cited.toString())) {
                     String correct = restricted ? null : exactStep(prose, evidence);

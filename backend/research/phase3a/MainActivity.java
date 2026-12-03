@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
     private int demoIndex;
     private boolean editing;
     private EditText question;
-    private TextView status;
+    private TextView status, searchMessage;
     private Button ask, stop;
 
     @Override public void onCreate(Bundle state) {
@@ -61,9 +61,9 @@ public class MainActivity extends Activity {
                 detail(response.getJSONArray("recipes").getJSONObject(saved.getInt("index")));
             } else home();
         } catch (Exception e) {
-            TextView error = new TextView(this);
-            error.setText("The recipe notebook could not open. Tap to return to the public example.");
-            error.setOnClickListener(v -> { getPreferences(MODE_PRIVATE).edit().clear().apply(); recreate(); });
+            Button error = new Button(this);
+            error.setText("The recipe notebook could not open. Try the public example again.");
+            error.setOnClickListener(v -> { getPreferences(MODE_PRIVATE).edit().remove("selection").apply(); recreate(); });
             setContentView(error);
         }
     }
@@ -246,18 +246,23 @@ public class MainActivity extends Activity {
             same &= request.get(key).toString().equals(original.get(key).toString());
         if (same) { response = bundled; editing = false; home(); return; }
         message.setText("Checking your constraints against the USB catalog…");
+        searchMessage = message;
         task = worker.submit(() -> {
             try {
                 JSONObject next = lookup(this, request, bundled.getString("catalog"));
                 runOnUiThread(() -> {
                     if (ticket != epoch) return;
+                    searchMessage = null;
                     response = next;
                     editing = false;
                     try { home(); } catch (JSONException e) { message.setText("Invalid recipe evidence."); }
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    if (ticket == epoch) message.setText("Could not verify these constraints. Check the filter names and the local USB catalog connection.");
+                    if (ticket == epoch) {
+                        searchMessage = null;
+                        message.setText("Could not verify these constraints. Check the filter names and the local USB catalog connection.");
+                    }
                 });
             }
         });
@@ -462,9 +467,6 @@ public class MainActivity extends Activity {
         final int ticket = epoch;
         try {
             String q = value(question);
-            String reason = RecipeAnswer.preflight(q, meal);
-            if (reason == null && RecipeAnswer.namedIngredientAmount(q, chat.evidence) == null) reason = model.unavailable();
-            if (reason != null) { idle(reason); return; }
             final RecipeChat current = chat;
             ask.setEnabled(false);
             question.setEnabled(false);
@@ -512,6 +514,7 @@ public class MainActivity extends Activity {
     private void cancel() {
         epoch++;
         demo = null;
+        searchMessage = null;
         if (task != null) task.cancel(true);
         task = null;
         model.cancel();
@@ -526,16 +529,20 @@ public class MainActivity extends Activity {
         try { home(); } catch (JSONException e) { finish(); }
     }
     @Override protected void onPause() {
-        boolean running = task != null && !task.isDone();
+        boolean answering = ask != null && !ask.isEnabled();
+        TextView interruptedSearch = searchMessage;
         cancel();
-        if (running && ask != null) idle("Interrupted. You can ask again.");
+        if (answering) idle("Interrupted. You can ask again.");
+        if (interruptedSearch != null) interruptedSearch.setText("Search interrupted. Find matching recipes to try again.");
         super.onPause();
     }
     @Override public void onTrimMemory(int level) {
         super.onTrimMemory(level);
         if (level == TRIM_MEMORY_RUNNING_LOW || level == TRIM_MEMORY_RUNNING_CRITICAL || level >= TRIM_MEMORY_BACKGROUND) {
+            TextView interruptedSearch = searchMessage;
             cancel();
             if (meal != null && ask != null) idle("The phone released the model to free memory. Your notes are here.");
+            if (interruptedSearch != null) interruptedSearch.setText("Search interrupted. Find matching recipes to try again.");
         }
     }
 

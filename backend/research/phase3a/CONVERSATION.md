@@ -75,3 +75,7 @@ The results are developer-reviewed checks on one handset and a small public reci
 ### Named ingredient amounts on the delivered build
 
 In a final typed Boxty conversation the model initially cited a potato preparation step when asked how much butter goes into the mix and how much is for frying. A named amount question now resolves the catalog line before model generation. The same question returned “butter (1 tablespoon butter; 1–2 tablespoons butter, for frying)” in 4 ms on the handset, and **Read Ingredient 4** opened that exact source entry. Pronoun follow-ups continue through the conversation model. The final installed APK has SHA-256 `fdbeeb4c6ec2d2bbc6108d6fce568183a138ef8170fc05a508d2f2588aaec9a2` and the same 4,322,879-byte size.
+
+## Phase 3C continuation
+
+[Handset optimization, installation and Phase 3D handoff](OPTIMIZATION.md) covers the smaller model, current grounding behavior and matched unplugged comparison.

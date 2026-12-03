@@ -81,3 +81,7 @@ Each question starts a fresh four-thread CPU process. The OS file cache could al
 ## Phase 3B, 3 December 2026
 
 The current experimental branch builds the conversational Recipe Lab APK. For the current installation command, follow-up examples, measurements and limitations, see the [Phase 3B notebook](CONVERSATION.md). The preceding sections record the original Phase 3A build.
+
+## Current handset prototype
+
+[Phase 3C setup and measured results](OPTIMIZATION.md) gives the current APK name, private model installer, model size and Galaxy S24 Ultra findings. The instructions above document the original Phase 3A build.

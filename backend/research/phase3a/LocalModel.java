@@ -7,28 +7,41 @@ import android.os.PowerManager;
 import android.os.SystemClock;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.concurrent.*;
 import org.json.*;
 
 final class LocalModel {
-    static final String SHA = "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597";
-    private static final long SIZE = 2497281120L;
+    private static final long HEADROOM = 256L * 1024 * 1024;
+    private static final String MODE = "compact";
     private final Context context;
-    private final File program, source;
-    private Process active;
-    private DataInputStream reader;
-    private DataOutputStream writer;
-    private String recipe, mode;
-    private ScheduledFuture<?> idle;
+    private final File program;
+    private final ModelFiles models;
+    private Session active;
+    private ScheduledFuture<?> idle, guard;
+    private long generation;
     interface Progress { void show(String stage); }
+
+    private static final class Session {
+        final Process child;
+        final DataInputStream reader;
+        final DataOutputStream writer;
+        final String prefix;
+        final ModelFiles.Pin pin;
+
+        Session(Process child, String prefix, ModelFiles.Pin pin) {
+            this.child = child;
+            this.prefix = prefix;
+            this.pin = pin;
+            reader = new DataInputStream(new BufferedInputStream(child.getInputStream()));
+            writer = new DataOutputStream(new BufferedOutputStream(child.getOutputStream()));
+        }
+    }
 
     LocalModel(Context context) {
         this.context = context.getApplicationContext();
         program = new File(context.getApplicationInfo().nativeLibraryDir, "libcwanswer.so");
-        File dir = context.getExternalFilesDir(null);
-        source = dir == null ? null : new File(dir, "verify.gguf");
+        models = new ModelFiles(context.getNoBackupFilesDir(), context.getExternalFilesDir(null));
     }
 
     private ActivityManager.MemoryInfo memory() {
@@ -43,23 +56,37 @@ final class LocalModel {
     }
 
     synchronized String unavailable() {
+        ModelFiles.Selection selected = models.select();
+        return unavailable(selected, warm(selected) && !models.needsInstall(selected));
+    }
+
+    private boolean warm(ModelFiles.Selection selected) {
+        return selected != null && active != null && active.pin == selected.pin && active.child.isAlive();
+    }
+
+    private String unavailable(ModelFiles.Selection selected, boolean warm) {
         if (Build.VERSION.SDK_INT < 30 || !Arrays.asList(Build.SUPPORTED_ABIS).contains("arm64-v8a")
                 || !program.canExecute()) return "Local answers need Android 11 or later and the arm64 runtime.";
-        if (!installed(weights()) && (source == null || !source.canRead() || source.length() != SIZE))
-            return "Install the pinned 2.50 GB model to ask a question. You can still read the recipe.";
+        if (selected == null) return "Install the pinned 1.12 GB model to ask a question. You can still read the recipe.";
         ActivityManager.MemoryInfo mem = memory();
-        boolean warm = active != null && active.isAlive();
-        if (mem.lowMemory || mem.totalMem < 6000000000L || mem.availMem < (warm ? mem.threshold : 3100000000L))
+        long required = warm ? mem.threshold : mem.threshold + selected.pin.bytes + HEADROOM;
+        if (mem.lowMemory || mem.availMem < required)
             return "The model needs more free memory. Close another app or read the source steps.";
         if (hot()) return "The phone is too warm. You can read the recipe while it cools.";
         return null;
     }
 
     synchronized void cancel() {
+        ++generation;
+        release();
+    }
+
+    private void release() {
         if (idle != null) idle.cancel(false);
-        if (active != null) active.destroyForcibly();
+        if (guard != null) guard.cancel(false);
+        if (active != null) active.child.destroyForcibly();
         active = null;
-        recipe = null;
+        idle = guard = null;
     }
 
     static String read(InputStream input, int limit) throws IOException {
@@ -74,47 +101,8 @@ final class LocalModel {
         }
     }
 
-    private File weights() {
-        return new File(context.getNoBackupFilesDir(), SHA + ".gguf");
-    }
-
-    // The only writer of this app-private path is the verified import below. The
-    // external staging file may change at any time, including during the copy.
-    private static boolean installed(File file) {
-        return file.isFile() && file.length() == SIZE && !file.canWrite();
-    }
-
-    private static synchronized File snapshot(File source, File destination, Progress progress) throws Exception {
-        if (installed(destination)) return destination;
-        File cache = destination.getParentFile();
-        File file = new File(cache, "recipe-lab-import.partial");
-        if (file.exists() && !file.delete()) throw new IOException("Cannot clear an interrupted model import.");
-        if (cache.getUsableSpace() < SIZE + 128L * 1024 * 1024)
-            throw new IOException("Free 2.7 GB for the read-only model copy.");
-        progress.show("Checking the model on this phone…");
-        MessageDigest hash = MessageDigest.getInstance("SHA-256");
-        long count = 0;
-        try {
-            try (InputStream in = new FileInputStream(source); FileOutputStream out = new FileOutputStream(file)) {
-                byte[] buffer = new byte[1024 * 1024];
-                int n;
-                while ((n = in.read(buffer)) != -1) {
-                    if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
-                    count += n;
-                    if (count > SIZE) throw new IOException("Model length differs from the pin.");
-                    hash.update(buffer, 0, n);
-                    out.write(buffer, 0, n);
-                }
-                out.getFD().sync();
-            }
-            StringBuilder hex = new StringBuilder();
-            for (byte b : hash.digest()) hex.append(String.format(java.util.Locale.ROOT, "%02x", b));
-            if (count != SIZE || !SHA.contentEquals(hex)) throw new IOException("The model checksum differs from the research pin.");
-            if (!file.setReadOnly()) throw new IOException("Cannot protect the model copy.");
-            java.nio.file.Files.move(file.toPath(), destination.toPath(),
-                    java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-            return destination;
-        } finally { file.delete(); }
+    private synchronized void check(long ticket) {
+        if (ticket != generation || Thread.currentThread().isInterrupted()) throw new CancellationException();
     }
 
     private static void frame(DataOutputStream out, String text, int limit) throws IOException {
@@ -126,48 +114,60 @@ final class LocalModel {
 
     // Each caller serializes turns on one worker. Cancellation never takes a lock held
     // during hashing, prompt evaluation, or a blocking pipe read.
-    JSONObject generate(JSONObject evidence, JSONArray history, String q, ScheduledExecutorService timer,
+    JSONObject generate(String recipe, JSONArray history, String q, ScheduledExecutorService timer,
                         Progress progress) throws Exception {
         long start = SystemClock.elapsedRealtime();
-        String prefix = evidence.toString();
-        if (RecipeAnswer.DIRECTIVE.matcher(prefix).find() || RecipeAnswer.DIRECTIVE.matcher(q).find())
+        if (RecipeAnswer.directive(recipe) || RecipeAnswer.directive(q))
             throw new IOException("Unsupported instructions in recipe text.");
-        String reason = unavailable();
-        if (reason != null) { cancel(); throw new IOException(reason); }
-        boolean cold;
+        String prefix = JSONObject.quote(recipe);
+        ModelFiles.Selection selected = models.select();
+        final long ticket;
+        final boolean cold;
         synchronized (this) {
+            if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
+            cold = !warm(selected) || !prefix.equals(active.prefix) || models.needsInstall(selected);
+            if (cold) release();
+            String reason = unavailable(selected, !cold);
+            if (reason != null) { cancel(); throw new IOException(reason); }
             if (idle != null) idle.cancel(false);
-            cold = active == null || !active.isAlive() || !prefix.equals(recipe);
-            if (cold) cancel();
+            idle = null;
+            ticket = ++generation;
         }
         long verifiedMs = 0;
-        if (cold) {
-            File weights = snapshot(source, weights(), progress);
-            verifiedMs = SystemClock.elapsedRealtime() - start;
-            progress.show("Opening the local model…");
-            ActivityManager.MemoryInfo mem = memory();
-            mode = mem.totalMem >= 10L * 1024 * 1024 * 1024 && mem.availMem >= 5600000000L ? "repack" : "compact";
-            ProcessBuilder builder = new ProcessBuilder(program.getPath(), weights.getPath(), mode);
-            builder.environment().put("LD_LIBRARY_PATH", program.getParent());
-            builder.redirectError(new File("/dev/null"));
-            synchronized (this) {
-                if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
-                active = builder.start();
-                reader = new DataInputStream(new BufferedInputStream(active.getInputStream()));
-                writer = new DataOutputStream(new BufferedOutputStream(active.getOutputStream()));
-                recipe = prefix;
-            }
-        }
-        final Process child;
-        synchronized (this) {
-            child = active;
-            if (child == null || Thread.currentThread().isInterrupted()) throw new InterruptedException();
-        }
-        ScheduledFuture<?> deadline = timer.schedule(child::destroyForcibly, 90, TimeUnit.SECONDS);
-        ScheduledFuture<?> guard = timer.scheduleWithFixedDelay(() -> {
-            if (hot() || memory().lowMemory) child.destroyForcibly();
-        }, 2, 2, TimeUnit.SECONDS);
+        ScheduledFuture<?> deadline = null;
         try {
+            final Session session;
+            if (cold) {
+                File weights = models.prepare(selected, progress, () -> check(ticket));
+                verifiedMs = SystemClock.elapsedRealtime() - start;
+                progress.show("Opening the local model…");
+                ProcessBuilder builder = new ProcessBuilder(program.getPath(), weights.getPath(), MODE);
+                builder.environment().put("LD_LIBRARY_PATH", program.getParent());
+                builder.environment().remove("GGML_BACKEND_PATH");
+                builder.redirectError(new File("/dev/null"));
+                synchronized (this) {
+                    check(ticket);
+                    String reason = unavailable(selected, false);
+                    if (reason != null) throw new IOException(reason);
+                    active = new Session(builder.start(), prefix, selected.pin);
+                    final Session started = active;
+                    guard = timer.scheduleWithFixedDelay(() -> {
+                        ActivityManager.MemoryInfo mem = memory();
+                        if (hot() || mem.lowMemory || mem.availMem < mem.threshold) {
+                            synchronized (LocalModel.this) { if (active == started) cancel(); }
+                        }
+                    }, 2, 2, TimeUnit.SECONDS);
+                }
+            }
+            synchronized (this) {
+                check(ticket);
+                session = active;
+            }
+            deadline = timer.schedule(() -> {
+                synchronized (LocalModel.this) { if (generation == ticket && idle == null) cancel(); }
+            }, 90, TimeUnit.SECONDS);
+            DataOutputStream writer = session.writer;
+            DataInputStream reader = session.reader;
             if (cold) frame(writer, prefix, 24576);
             writer.writeInt(history.length());
             for (int i = 0; i < history.length(); i++) {
@@ -192,17 +192,18 @@ final class LocalModel {
             byte[] raw = new byte[length];
             reader.readFully(raw);
             synchronized (this) {
-                if (active != child) throw new InterruptedException();
+                check(ticket);
                 idle = timer.schedule(() -> {
-                    synchronized (LocalModel.this) { if (active == child) cancel(); }
+                    synchronized (LocalModel.this) { if (generation == ticket) cancel(); }
                 }, 120, TimeUnit.SECONDS);
             }
-            return result.put("raw", new String(raw, StandardCharsets.UTF_8)).put("memory_mode", mode)
+            return result.put("raw", new String(raw, StandardCharsets.UTF_8)).put("memory_mode", MODE)
+                .put("model", session.pin.name)
                 .put("prepare_ms", verifiedMs).put("first_token_wall_ms", first)
                 .put("wall_ms", SystemClock.elapsedRealtime() - start);
         } catch (Exception e) {
-            cancel();
+            synchronized (this) { if (generation == ticket) cancel(); }
             throw e;
-        } finally { deadline.cancel(false); guard.cancel(false); }
+        } finally { if (deadline != null) deadline.cancel(false); }
     }
 }

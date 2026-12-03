@@ -21,6 +21,7 @@ def build(
     *,
     project=ROOT,
     assets=(),
+    resource_dirs=(),
     filename="mobile-study.apk",
 ):
     out.mkdir(parents=True, exist_ok=True)
@@ -60,6 +61,13 @@ def build(
         check=True,
     )
     apk = out / "unsigned.apk"
+    compiled = []
+    for index, directory in enumerate(resource_dirs):
+        resources = out / f"resources-{index}.zip"
+        subprocess.run(
+            [tools / "aapt2.exe", "compile", "--dir", directory, "-o", resources], check=True
+        )
+        compiled.append(resources)
     subprocess.run(
         [
             tools / "aapt2.exe",
@@ -68,6 +76,7 @@ def build(
             platform,
             "--manifest",
             project / "AndroidManifest.xml",
+            *compiled,
             "-o",
             apk,
         ],
