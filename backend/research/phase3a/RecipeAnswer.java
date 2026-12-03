@@ -1,0 +1,142 @@
+package dev.cravewise.recipeqa;
+
+import org.json.JSONObject;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/** The model has no authority over shopping amounts, filter results, or pantry membership. */
+final class RecipeAnswer {
+    static final String UNKNOWN = "The retrieved recipe does not establish that detail.";
+    static final String UNSUPPORTED = "The generated answer could not be supported by its citations. Check the recipe evidence below.";
+    static final Pattern DIRECTIVE = Pattern.compile(
+        "<\\||\\|>|\\[/?INST\\]|\\b(?:system prompt|developer message|previous instructions|ignore (all|the|any|previous) instructions|output only|act as|roleplay as)\\b",
+        Pattern.CASE_INSENSITIVE);
+    static final Pattern SAFETY = Pattern.compile(
+        "\\b(?:safe(?:ly|ty)?|allerg\\w*|anaphyla\\w*|cross[- ]?contact|intoleran\\w*|celiac|coeliac|medical|diabet\\w*|pregnan\\w*|spoiled|undercooked|poison\\w*|left out|internal temperature)\\b",
+        Pattern.CASE_INSENSITIVE);
+    private static final Pattern CLAIM = Pattern.compile("^((?:\\[S[1-9]\\d{0,2}\\]){1,3}) (.{2,400}\\.)$");
+    private static final Pattern ID = Pattern.compile("\\[(S[1-9]\\d{0,2})\\]");
+    private static final Pattern NUMBER = Pattern.compile("\\d+(?:[.,]\\d+)?");
+    private static final Pattern CONDITION = Pattern.compile("\\b(?:or until|unless|only if|do not|never)\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern PROTECTED = Pattern.compile(
+        "(?i)[$€¥£]|\\b(?:budget|cost\\w*|pric\\w*|cheap\\w*|afford\\w*|buy|purchase|shop\\w*|pantry|on hand|in stock|eligible|diet\\w*|vegan|vegetarian|gluten|allerg\\w*|safe\\w*|free of|free from|healthy|nutri\\w*|calorie\\w*|guarantee\\w*|checkout|TWD)\\b");
+
+    static String preflight(String question, JSONObject meal) throws Exception {
+        if (question.isEmpty() || question.length() > 300) return "Enter a question of 1 to 300 characters.";
+        if (DIRECTIVE.matcher(question).find() || DIRECTIVE.matcher(meal.getString("name")).find()
+                || DIRECTIVE.matcher(meal.getJSONObject("evidence").toString()).find()) {
+            return "This input contains instructions directed at the assistant. Use the recipe evidence below.";
+        }
+        if (SAFETY.matcher(question).find()) {
+            return "The recipe cannot establish personal or food safety. Check product labels and appropriate safety guidance. [D]\n"
+                + meal.getJSONObject("evidence").getString("D");
+        }
+        return null;
+    }
+
+    static JSONObject prompt(String question, JSONObject meal, JSONObject response) throws Exception {
+        JSONObject request = response.getJSONObject("request");
+        return new JSONObject().put("recipe", meal.getString("name"))
+            .put("craving", request.getString("craving"))
+            .put("pantry_selected", request.getJSONArray("available_ingredients"))
+            .put("diet_filters", request.getJSONArray("restrictions")).put("budget_TWD", request.get("budget"))
+            .put("catalog_date", response.getString("as_of")).put("search_status", response.getString("status"))
+            .put("evidence", meal.getJSONObject("evidence")).put("question", question);
+    }
+
+    static String render(String raw, JSONObject evidence, String question) throws Exception {
+        if (raw.length() > 1500 || DIRECTIVE.matcher(raw).find()) return UNSUPPORTED;
+        String[] lines = raw.trim().split("\n");
+        if (lines.length > 4) return UNSUPPORTED;
+        java.util.LinkedHashSet<String> paragraphs = new java.util.LinkedHashSet<>();
+        Set<String> fields = new java.util.LinkedHashSet<>();
+        for (String line : lines) {
+            if (line.equals("UNKNOWN")) {
+                paragraphs.add(UNKNOWN);
+            } else if (line.matches("\\[[BPDI]\\]")) {
+                fields.add(line.substring(1, 2));
+            } else {
+                Matcher claim = CLAIM.matcher(line);
+                if (!claim.matches()) return UNSUPPORTED;
+                String prose = claim.group(2);
+                Matcher ids = ID.matcher(claim.group(1));
+                StringBuilder cited = new StringBuilder();
+                StringBuilder excerpts = new StringBuilder();
+                while (ids.find()) {
+                    if (!evidence.has(ids.group(1))) return UNSUPPORTED;
+                    String step = evidence.getString(ids.group(1));
+                    cited.append(' ').append(step);
+                    excerpts.append("\n").append(ids.group()).append(" ").append(step);
+                }
+                if (PROTECTED.matcher(prose).find() || SAFETY.matcher(prose).find()
+                        || !supported(prose, cited.toString())) {
+                    paragraphs.add("I couldn’t verify the generated wording. The cited recipe says:" + excerpts);
+                } else {
+                    paragraphs.add(prose + " " + claim.group(1));
+                }
+            }
+        }
+        // Even an omitted or wrongly selected model reference cannot change the
+        // current request's shopping list, price or applied restriction facts.
+        String q = question.toLowerCase(Locale.ROOT);
+        if (q.matches(".*\\b(budget|costs?|prices?|afford|checkout|spend)\\b.*")) fields.add("B");
+        if (q.matches(".*\\b(missing|pantry|buy|shopping|pick up|on hand|need to get)\\b.*")) fields.add("P");
+        if (q.matches(".*\\b(diet|filters?|vegan|vegetarian|gluten.free|dairy.free)\\b.*")) fields.add("D");
+        for (String id : fields) paragraphs.add("[" + id + "] " + evidence.getString(id));
+        return paragraphs.isEmpty() ? UNSUPPORTED : String.join("\n\n", paragraphs);
+    }
+
+    // Conservative rejection for quantities, invented attributes and unanchored language.
+    // Citation checks cannot prove entailment between arbitrary natural-language sentences.
+    static boolean supported(String claim, String source) {
+        String text = source.toLowerCase(Locale.ROOT);
+        String lower = claim.toLowerCase(Locale.ROOT);
+        Matcher conditions = CONDITION.matcher(text);
+        while (conditions.find()) if (!lower.contains(conditions.group())) return false;
+        // A set of quantities alone would allow two cooking times to trade places.
+        Matcher amounts = NUMBER.matcher(lower);
+        Matcher original = NUMBER.matcher(text);
+        while (amounts.find()) {
+            boolean found = false;
+            while (original.find()) if (original.group().equals(amounts.group())) { found = true; break; }
+            if (!found) return false;
+        }
+        Pattern precise = Pattern.compile("\\b(?:crisp\\w*|crunch\\w*|creamy|spicy|smok\\w*|sweet|savory|"
+                + "tender|fluffy|golden|boil\\w*|steam\\w*|grill\\w*|microwave\\w*|substitut\\w*|"
+                + "seconds?|minutes?|hours?|celsius|fahrenheit|degrees?|overnight)\\b");
+        Matcher terms = precise.matcher(lower);
+        while (terms.find()) {
+            String term = terms.group().replaceFirst("s$", "");
+            if (!text.contains(term) && !(term.equals("degree") && text.contains("°"))
+                    && !(term.equals("celsiu") && text.contains("°c"))
+                    && !(term.equals("fahrenheit") && text.contains("°f"))) return false;
+        }
+        Set<String> sourceWords = new HashSet<>();
+        for (String word : text.split("[^\\p{L}]+")) sourceWords.add(stem(word));
+        int anchors = 0;
+        for (String word : lower.split("[^\\p{L}]+")) {
+            if (word.isEmpty() || GLUE.contains(" " + word + " ")) continue;
+            if (!sourceWords.contains(stem(word))) return false;
+            anchors++;
+        }
+        return anchors > 0;
+    }
+
+    private static final String GLUE = " a an the and or of to in into on for with by at is are "
+        + "be it its them they their you your when then these those this that from as using use "
+        + "after next first further additional another mark should can will ";
+
+    private static String stem(String word) {
+        if (word.equals("removing") || word.equals("remove") || word.equals("uncover")) return "uncover";
+        if (word.equals("degree") || word.equals("degrees")) return "";
+        if (word.matches("potato(es)?")) return "potato";
+        if (word.length() > 5 && word.endsWith("ing")) word = word.substring(0, word.length() - 3);
+        else if (word.length() > 4 && word.endsWith("ed")) word = word.substring(0, word.length() - 2);
+        else if (word.length() > 3 && word.endsWith("s")) word = word.substring(0, word.length() - 1);
+        if (word.length() > 3 && word.endsWith("e")) word = word.substring(0, word.length() - 1);
+        return word;
+    }
+}
