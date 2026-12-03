@@ -66,6 +66,7 @@ def card(meal, request):
                 f"{line.name}: NT$" + f"{line.estimated_cost:f} "
                 f"({p.evidence_class}, {p.basis}, {reference})"
             )
+    ingredients = [f"{line.name} ({amount(line)})" for line in [*covered, *missing]]
     facts = {
         "B": f"{estimate}. Budget: {budget}. Pack prices at checkout may differ."
         + (" Price evidence: " + "; ".join(prices) + "." if prices else ""),
@@ -81,9 +82,7 @@ def card(meal, request):
         + ". Product labels and cross-contact are unverified."
         if request.restrictions
         else "No dietary filters selected. Dietary suitability is unverified.",
-        "I": "Required ingredients: "
-        + "; ".join(f"{i.name} ({amount(i)})" for i in [*covered, *missing])
-        + ".",
+        "I": "Required ingredients: " + "; ".join(ingredients) + ".",
     }
     if request.cook_now:
         facts["P"] += " Cook Now requires every listed ingredient to be on hand."
@@ -92,7 +91,11 @@ def card(meal, request):
     return {
         "id": meal.id,
         "name": meal.name,
-        "evidence": {**facts, **{f"S{i}": step for i, step in enumerate(steps, 1)}},
+        "evidence": {
+            **facts,
+            **{f"S{i}": step for i, step in enumerate(steps, 1)},
+            **{f"I{i}": item for i, item in enumerate(ingredients[:99], 1)},
+        },
         "instructions": meal.instructions,
         "attribution": meal.attribution.model_dump(mode="json") if meal.attribution else None,
     }

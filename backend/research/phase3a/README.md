@@ -77,3 +77,7 @@ We also entered a question in the launcher app and read the cited answer on scre
 | Battery and thermals | Battery sensor 37.4–38.5 °C. Android reported light thermal throttling (status 1) at every sample. The phone was powered and rose from 66% to 68%. Unplugged energy per answer is unmeasured. |
 
 Each question starts a fresh four-thread CPU process. The OS file cache could already be warm. Nine final questions used repacked weights and one used the compact path. In an earlier same-question comparison, repacking took 23.46 s and 5,315,788 KiB peak RSS. Disabling the additional weight buffer took 55.37 s and 2,860,020 KiB. The app selects repacking only when the device reports at least 10 GiB total and 5.6 GB available. Thermal and cache conditions varied between runs.
+
+## Phase 3B, 3 December 2026
+
+The current experimental branch builds the conversational Recipe Lab APK. For the current installation command, follow-up examples, measurements and limitations, see the [Phase 3B notebook](CONVERSATION.md). The preceding sections record the original Phase 3A build.

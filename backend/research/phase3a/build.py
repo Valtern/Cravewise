@@ -1,4 +1,4 @@
-"""Build the isolated Phase 3A APK with the existing mobile_search SDK toolchain."""
+"""Build the conversational Recipe Lab APK with the mobile_search SDK toolchain."""
 
 import argparse
 import json
@@ -68,6 +68,11 @@ if __name__ == "__main__":
         program,
         out / "apk",
         project=ROOT,
-        assets=[bundle, cert, args.libraries / "LICENSE"],
-        filename="CraveWise-Phase3A-debug.apk",
+        assets=[
+            bundle,
+            cert,
+            args.libraries / "LICENSE",
+            ROOT.parents[2] / "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+        ],
+        filename="CraveWise-Phase3B-debug.apk",
     )

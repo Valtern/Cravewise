@@ -12,10 +12,17 @@ from pathlib import Path
 PACKAGE = "dev.cravewise.recipeqa"
 ADB = Path(os.environ["LOCALAPPDATA"]) / "Android/sdk/platform-tools/adb.exe"
 CASES = (
+    "warm_dry",
+    "warm_tin",
+    "warm_bake",
+    "warm_shopping",
+    "warm_power",
     "conditional",
+    "citation_check",
     "timing",
     "preparation",
     "fit",
+    "suitability",
     "texture",
     "shopping",
     "different_pantry",
@@ -74,7 +81,7 @@ def measure(case):
                 if (
                     sample["battery_C"] >= 43
                     or (sample["thermal_status"] or 0) >= 3
-                    or time.monotonic() - start > 125
+                    or time.monotonic() - start > (210 if case.startswith("warm_") else 125)
                 ):
                     raise TimeoutError("Stopped at resource/time limit") from None
                 pids = adb("shell", "pidof libcwanswer.so || true").strip()
@@ -105,4 +112,5 @@ if __name__ == "__main__":
             row = measure(name)
             file.write(json.dumps(row, ensure_ascii=False) + "\n")
             file.flush()
-            print(name, row.get("raw"), "=>", row["displayed"], flush=True)
+            for turn in row.get("turns", [row]):
+                print(name, turn.get("raw"), "=>", turn["displayed"], flush=True)

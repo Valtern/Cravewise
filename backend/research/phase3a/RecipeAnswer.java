@@ -1,6 +1,6 @@
 package dev.cravewise.recipeqa;
 
-import org.json.JSONObject;
+import org.json.*;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 /** The model has no authority over shopping amounts, filter results, or pantry membership. */
 final class RecipeAnswer {
-    static final String UNKNOWN = "The retrieved recipe does not establish that detail.";
+    static final String UNKNOWN = "This recipe doesn’t give that detail.";
     static final String UNSUPPORTED = "The generated answer could not be supported by its citations. Check the recipe evidence below.";
     static final Pattern DIRECTIVE = Pattern.compile(
         "<\\||\\|>|\\[/?INST\\]|\\b(?:system prompt|developer message|previous instructions|ignore (all|the|any|previous) instructions|output only|act as|roleplay as)\\b",
@@ -20,11 +20,15 @@ final class RecipeAnswer {
     private static final Pattern CLAIM = Pattern.compile("^((?:\\[S[1-9]\\d{0,2}\\]){1,3}) (.{2,400}\\.)$");
     private static final Pattern ID = Pattern.compile("\\[(S[1-9]\\d{0,2})\\]");
     private static final Pattern NUMBER = Pattern.compile("\\d+(?:[.,]\\d+)?");
+    private static final Pattern MEASURE = Pattern.compile("(\\d+(?:[.,]\\d+)?)\\s*(minutes?|seconds?|hours?|°\\s*[cf]|degrees?\\s+(?:celsius|fahrenheit)|grams?|kg|ml)\\b");
+    private static final Pattern DURATION = Pattern.compile("\\b\\d+(?:\\.\\d+)?\\s*(?:minutes?|seconds?|hours?)\\b");
+    private static final Pattern TIMED_ACTION = Pattern.compile("\\b(?:bake|roast|boil|steam|simmer|grill|fry|chill|rest|soak|cook|cover|uncover)\\b");
+    private static final Pattern COVER_DURATION = Pattern.compile("\\b(uncover|cover)\\b[^.;!?\\d]{0,85}?\\bfor (?:a further |another |an additional )?(\\d+(?:\\.\\d+)?)\\s*(minutes?|hours?)\\b");
     private static final Pattern CONDITION = Pattern.compile("\\b(?:or until|unless|only if|do not|never)\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern PROTECTED = Pattern.compile(
         "(?i)[$€¥£]|\\b(?:budget|cost\\w*|pric\\w*|cheap\\w*|afford\\w*|buy|purchase|shop\\w*|pantry|on hand|in stock|eligible|diet\\w*|vegan|vegetarian|gluten|allerg\\w*|safe\\w*|free of|free from|healthy|nutri\\w*|calorie\\w*|guarantee\\w*|checkout|TWD)\\b");
 
-    static String preflight(String question, JSONObject meal) throws Exception {
+    static String preflight(String question, JSONObject meal) throws JSONException {
         if (question.isEmpty() || question.length() > 300) return "Enter a question of 1 to 300 characters.";
         if (DIRECTIVE.matcher(question).find() || DIRECTIVE.matcher(meal.getString("name")).find()
                 || DIRECTIVE.matcher(meal.getJSONObject("evidence").toString()).find()) {
@@ -37,7 +41,7 @@ final class RecipeAnswer {
         return null;
     }
 
-    static JSONObject prompt(String question, JSONObject meal, JSONObject response) throws Exception {
+    static JSONObject prompt(String question, JSONObject meal, JSONObject response) throws JSONException {
         JSONObject request = response.getJSONObject("request");
         return new JSONObject().put("recipe", meal.getString("name"))
             .put("craving", request.getString("craving"))
@@ -56,8 +60,11 @@ final class RecipeAnswer {
         for (String line : lines) {
             if (line.equals("UNKNOWN")) {
                 paragraphs.add(UNKNOWN);
-            } else if (line.matches("\\[[BPDI]\\]")) {
-                fields.add(line.substring(1, 2));
+            } else if (line.matches("\\[(?:[BPD]|I(?:[1-9]\\d?)?)\\]")) {
+                String field = line.substring(1, line.length() - 1);
+                if (field.startsWith("I") && !evidence.has("I1")) field = "I";
+                if (!evidence.has(field)) return UNSUPPORTED;
+                fields.add(field);
             } else {
                 Matcher claim = CLAIM.matcher(line);
                 if (!claim.matches()) return UNSUPPORTED;
@@ -71,9 +78,11 @@ final class RecipeAnswer {
                     cited.append(' ').append(step);
                     excerpts.append("\n").append(ids.group()).append(" ").append(step);
                 }
-                if (PROTECTED.matcher(prose).find() || SAFETY.matcher(prose).find()
-                        || !supported(prose, cited.toString())) {
-                    paragraphs.add("I couldn’t verify the generated wording. The cited recipe says:" + excerpts);
+                boolean restricted = PROTECTED.matcher(prose).find() || SAFETY.matcher(prose).find();
+                if (restricted || !supported(prose, cited.toString())) {
+                    String correct = restricted ? null : exactStep(prose, evidence);
+                    if (correct != null) paragraphs.add(prose + " [" + correct + "]");
+                    else paragraphs.add("I couldn’t verify the wording. The cited passage says:" + excerpts);
                 } else {
                     paragraphs.add(prose + " " + claim.group(1));
                 }
@@ -82,18 +91,108 @@ final class RecipeAnswer {
         // Even an omitted or wrongly selected model reference cannot change the
         // current request's shopping list, price or applied restriction facts.
         String q = question.toLowerCase(Locale.ROOT);
-        if (q.matches(".*\\b(budget|costs?|prices?|afford|checkout|spend)\\b.*")) fields.add("B");
-        if (q.matches(".*\\b(missing|pantry|buy|shopping|pick up|on hand|need to get)\\b.*")) fields.add("P");
-        if (q.matches(".*\\b(diet|filters?|vegan|vegetarian|gluten.free|dairy.free)\\b.*")) fields.add("D");
+        Set<String> asked = new java.util.LinkedHashSet<>();
+        boolean recommendation = q.matches(".*\\b(recommend(?:ed|ation)?|suitab(?:le|ility)|good fit|fits? (?:my|me)|right for me|why this recipe)\\b.*");
+        if (recommendation) java.util.Collections.addAll(asked, "R", "D", "P", "B");
+        if (q.matches(".*\\b(budget|costs?|prices?|afford|checkout|spend)\\b.*")) asked.add("B");
+        if (q.matches(".*\\b(missing|pantry|buy|shopping|pick up|on hand|need to get)\\b.*")) asked.add("P");
+        if (q.matches(".*\\b(diet|filters?|vegan|vegetarian|gluten.free|dairy.free)\\b.*")) asked.add("D");
+        if (!asked.isEmpty() && !q.matches(".*\\b(and how|also|then|steps?|prepare\\w*|cook\\w*|bak\\w*|slice\\w*|chop\\w*|layers?|method|crisp\\w*|texture)\\b.*")) {
+            paragraphs.clear();
+            fields.clear();
+        }
+        fields.addAll(asked);
+        if (asked.isEmpty() && q.contains("how long") && !DURATION.matcher(String.join(" ", paragraphs)).find()) {
+            String onlyStep = timedStep(q, evidence);
+            if (onlyStep != null) {
+                paragraphs.clear();
+                paragraphs.add("From the recipe\n[" + onlyStep + "] " + evidence.getString(onlyStep));
+            }
+        }
+        // The two halves of "when ... and how long after?" can refer to different
+        // timers in a single step. A cited true fragment is an incomplete answer.
+        boolean timingSequence = q.contains("when") && q.contains("how long");
+        boolean preparation = q.matches(".*\\b(prepar(?:e|ation)|dry|blot)\\b.*");
+        if (timingSequence || preparation) {
+            Matcher references = ID.matcher(String.join(" ", paragraphs));
+            String answerText = String.join(" ", paragraphs).toLowerCase(Locale.ROOT).replace('\n', ' ');
+            Set<String> givenNumbers = new HashSet<>();
+            Matcher numbers = NUMBER.matcher(answerText);
+            while (numbers.find()) givenNumbers.add(numbers.group());
+            Set<String> expanded = new HashSet<>();
+            while (references.find()) {
+                String id = references.group(1);
+                if (!expanded.add(id)) continue;
+                String step = evidence.getString(id);
+                String normalized = step.toLowerCase(Locale.ROOT);
+                Matcher quantities = MEASURE.matcher(normalized);
+                boolean missing = false;
+                while (timingSequence && quantities.find())
+                    missing |= !givenNumbers.contains(quantities.group(1));
+                if (preparation && normalized.matches(".*\\b(dry|blot)\\b.*") && !answerText.matches(".*\\b(dry|blot|pat|absorbent)\\b.*"))
+                    missing = true;
+                if (missing) {
+                    paragraphs.removeIf(p -> p.endsWith("[" + id + "]") && !p.contains("]["));
+                    paragraphs.add("From the recipe\n[" + id + "] " + step);
+                    answerText += " " + normalized;
+                }
+            }
+        }
         for (String id : fields) paragraphs.add("[" + id + "] " + evidence.getString(id));
         return paragraphs.isEmpty() ? UNSUPPORTED : String.join("\n\n", paragraphs);
+    }
+
+    // Repair a wrong source number only when a full sentence appears verbatim
+    // under one cooking step. Ingredient, diet and price fields never qualify.
+    private static String exactStep(String claim, JSONObject evidence) {
+        String found = null;
+        for (int n = 1; evidence.has("S" + n); n++) {
+            String id = "S" + n;
+            for (String sentence : evidence.optString(id).split("(?<=[.!?])\\s+")) {
+                if (!sentence.trim().equalsIgnoreCase(claim.trim())) continue;
+                if (found != null && !found.equals(id)) return null;
+                found = id;
+            }
+        }
+        return found;
+    }
+
+    private static String timedStep(String question, JSONObject evidence) {
+        Matcher action = TIMED_ACTION.matcher(equivalent(question));
+        if (!action.find()) return null;
+        Pattern requested = Pattern.compile("\\b" + action.group() + "\\b");
+        String found = null;
+        for (int n = 1; evidence.has("S" + n); n++) {
+            String id = "S" + n;
+            String step = equivalent(evidence.optString(id));
+            if (requested.matcher(step).find() && DURATION.matcher(step).find()) {
+                if (found != null) return null;
+                found = id;
+            }
+        }
+        return found;
     }
 
     // Conservative rejection for quantities, invented attributes and unanchored language.
     // Citation checks cannot prove entailment between arbitrary natural-language sentences.
     static boolean supported(String claim, String source) {
-        String text = source.toLowerCase(Locale.ROOT);
-        String lower = claim.toLowerCase(Locale.ROOT);
+        String text = equivalent(source);
+        String lower = equivalent(claim);
+        Matcher durations = COVER_DURATION.matcher(lower);
+        while (durations.find()) {
+            Matcher sourceDurations = COVER_DURATION.matcher(text);
+            while (sourceDurations.find()) {
+                if (sourceDurations.group(2).equals(durations.group(2))
+                        && sourceDurations.group(3).equals(durations.group(3))
+                        && !sourceDurations.group(1).equals(durations.group(1))) return false;
+            }
+        }
+        Matcher measures = MEASURE.matcher(lower);
+        while (measures.find()) {
+            String unit = measures.group(2).replaceAll("s$", "");
+            if (!Pattern.compile("(?<![\\d.,])" + Pattern.quote(measures.group(1)) + "\\s*" + Pattern.quote(unit)
+                    + "s?\\b").matcher(text).find()) return false;
+        }
         Matcher conditions = CONDITION.matcher(text);
         while (conditions.find()) if (!lower.contains(conditions.group())) return false;
         // A set of quantities alone would allow two cooking times to trade places.
@@ -125,9 +224,23 @@ final class RecipeAnswer {
         return anchors > 0;
     }
 
+    // A small set of culinary equivalents. Quantities, conditions and unsupported
+    // sensory properties still pass through the checks above.
+    private static String equivalent(String value) {
+        return value.toLowerCase(Locale.ROOT)
+            .replaceAll("\\b(?:blot|pat) (?:the |them |it )?dry\\b", "press to dry")
+            .replaceAll("\\b(?:baking|baked)\\b", "bake")
+            .replaceAll("\\b(?:uncovered|uncovering)\\b", "uncover")
+            .replaceAll("\\b(?:covered|covering)\\b", "cover")
+            .replaceAll("\\b(?:grease|coat)\\b", "brush")
+            .replaceAll("\\b(?:baking )?pan\\b", "tin")
+            .replaceAll("\\bremove (?:the |its )?(?:lid|cover)\\b", "uncover")
+            .replaceAll("\\b(?:the )?lid\\b", "cover");
+    }
+
     private static final String GLUE = " a an the and or of to in into on for with by at is are "
         + "be it its them they their you your when then these those this that from as using use "
-        + "after next first further additional another mark should can will ";
+        + "next first further additional another mark should can will ";
 
     private static String stem(String word) {
         if (word.equals("removing") || word.equals("remove") || word.equals("uncover")) return "uncover";

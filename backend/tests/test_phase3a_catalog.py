@@ -17,6 +17,16 @@ def catalog():
 REQUEST = {**DEFAULT, "craving": ""}
 
 
+def test_ingredient_citations_keep_punctuation_inside_a_source_measure():
+    catalog = Catalog()
+    catalog.recipes = [recipe for recipe in catalog.recipes if recipe.id == 240]
+    evidence = catalog.search(REQUEST)["recipes"][0]["evidence"]
+    lines = [v for k, v in evidence.items() if k.startswith("I") and k[1:].isdigit()]
+    assert len(lines) == 7
+    assert "butter (1 tablespoon butter; 1–2 tablespoons butter, for frying)" in lines
+    assert "buttermilk (1 cup buttermilk)" in lines
+
+
 def test_only_retrieved_eligible_recipe_and_bound_evidence(catalog):
     response = catalog.search(REQUEST)
     meal = next(row for row in response["recipes"] if row["id"] == 103)

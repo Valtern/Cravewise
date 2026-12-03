@@ -31,10 +31,18 @@ public class MainActivity extends Activity {
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
     private LocalModel model;
+    private RecipeChat chat;
     private Future<?> task;
     private int epoch;
     private JSONObject bundled, response, meal;
     private LinearLayout column;
+    private Notebook notebook;
+    private ScrollView scroll;
+    private LinearLayout notes;
+    private Button suggestion, restart, replay;
+    private String[] demo;
+    private int demoIndex;
+    private boolean editing;
     private EditText question;
     private TextView status;
     private Button ask, stop;
@@ -44,11 +52,19 @@ public class MainActivity extends Activity {
         model = new LocalModel(this);
         try {
             bundled = new JSONObject(LocalModel.read(getAssets().open("recipes.json"), 512000));
+            notebook = new Notebook(this);
             response = bundled;
-            home();
+            String selection = getPreferences(MODE_PRIVATE).getString("selection", "");
+            if (!selection.isEmpty()) {
+                JSONObject saved = new JSONObject(selection);
+                response = saved.getJSONObject("response");
+                detail(response.getJSONArray("recipes").getJSONObject(saved.getInt("index")));
+            } else home();
         } catch (Exception e) {
-            page("Recipe lab");
-            text("The bundled recipe evidence is unavailable.", 16);
+            TextView error = new TextView(this);
+            error.setText("The recipe notebook could not open. Tap to return to the public example.");
+            error.setOnClickListener(v -> { getPreferences(MODE_PRIVATE).edit().clear().apply(); recreate(); });
+            setContentView(error);
         }
     }
 
@@ -57,35 +73,34 @@ public class MainActivity extends Activity {
     }
 
     private void page(String title) {
-        ScrollView scroll = new ScrollView(this);
+        scroll = new ScrollView(this);
         scroll.setFitsSystemWindows(true);
+        scroll.setFillViewport(true);
+        scroll.setBackground(notebook.paper());
         column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
-        column.setPadding(dp(20), dp(16), dp(20), dp(28));
+        int margin = Math.max(dp(20), (getResources().getDisplayMetrics().widthPixels - dp(640)) / 2);
+        column.setPadding(margin, dp(12), margin, dp(28));
         column.setFocusableInTouchMode(true);
         scroll.addView(column);
         setContentView(scroll);
-        TextView heading = text(title, 26);
-        heading.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
+        String subtitle = meal == null ? "Choose a recipe for your notebook." : "Recipe notebook on this phone";
+        column.addView(notebook.header(title, subtitle));
+        notebook.rule(column);
     }
 
     private TextView text(String value, int size) {
-        TextView view = new TextView(this);
-        view.setText(value);
-        view.setTextSize(size);
-        view.setPadding(0, dp(3), 0, dp(5));
-        column.addView(view);
+        TextView view = notebook.label(value, size, Notebook.INK, size >= 19);
+        notebook.place(column, view, size >= 19 ? 18 : 9);
         return view;
     }
 
     private Button button(String label, View.OnClickListener action) {
-        Button view = new Button(this);
-        view.setAllCaps(false);
-        view.setText(label);
-        view.setMinHeight(dp(48));
-        view.setOnClickListener(action);
-        column.addView(view);
+        Button view = notebook.action(label, false, action);
+        notebook.place(column, view, 8);
         return view;
     }
 
@@ -97,8 +112,12 @@ public class MainActivity extends Activity {
         field.setSingleLine(true);
         field.setMinHeight(dp(48));
         field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(limit)});
+        field.setTextColor(Notebook.INK);
+        field.setHintTextColor(Notebook.MUTED);
+        field.setBackground(notebook.shape(Notebook.PAPER, Notebook.LINE, 6));
+        field.setPadding(dp(12), dp(8), dp(12), dp(8));
         field.setText(value);
-        column.addView(field);
+        notebook.place(column, field, 5);
         return field;
     }
 
@@ -106,8 +125,17 @@ public class MainActivity extends Activity {
         meal = null;
         ask = stop = null;
         JSONObject r = response.getJSONObject("request");
-        page("Find a recipe");
-        text("Public research catalog · prices as of " + response.getString("as_of"), 15);
+        page(editing ? "Search settings" : "Recipe Lab");
+        if (!editing) {
+            text(r.getString("craving"), 22);
+            String budgetText = r.isNull("budget") ? "No budget limit" : "NT$" + r.getString("budget") + " budget";
+            String dietText = joined(r.getJSONArray("restrictions"));
+            text(budgetText + (dietText.isEmpty() ? "" : " · " + dietText), 15);
+            button("Edit search", v -> { editing = true; try { home(); } catch (JSONException ex) { finish(); } });
+            results();
+            return;
+        }
+        text("Catalog prices as of " + response.getString("as_of"), 15);
         EditText craving = input("Craving", r.getString("craving"), 300);
         EditText budget = input("Budget in NT$ · leave blank for no limit",
                 r.isNull("budget") ? "" : r.getString("budget"), 12);
@@ -126,6 +154,7 @@ public class MainActivity extends Activity {
         button("Use bundled example", v -> {
             cancel();
             response = bundled;
+            editing = false;
             try { home(); } catch (JSONException ex) { error.setText("Invalid bundled evidence."); }
         });
         int resultsStart = column.getChildCount();
@@ -144,19 +173,6 @@ public class MainActivity extends Activity {
         };
         for (EditText edit : new EditText[]{craving, budget, pantry, excluded, diet}) edit.addTextChangedListener(edited);
         cookNow.setOnCheckedChangeListener((view, checked) -> invalidate.run());
-        JSONArray rows = response.getJSONArray("recipes");
-        String routing = response.getString("status");
-        if (routing.equals("restriction_guidance") || routing.equals("food_safety_guidance")) {
-            text("The craving contains a restriction or safety question. Set a diet filter for exclusions. The catalog cannot verify personal safety.", 16);
-        } else if (routing.equals("weak_match") || routing.equals("unavailable") || routing.equals("vague")) {
-            text("Craving match unconfirmed. Check each recipe's ingredients and method.", 16);
-        }
-        text(rows.length() == 0 ? "No recipes meet these constraints."
-                : "Showing " + rows.length() + " of " + response.getInt("total") + " eligible recipes", 17);
-        for (int i = 0; i < rows.length(); i++) {
-            JSONObject card = rows.getJSONObject(i);
-            button(card.getString("name"), v -> { cancel(); detail(card); });
-        }
         // If an edit is reverted, a new lookup must still bind it to its own result.
         find.setOnClickListener(view -> {
             try {
@@ -169,6 +185,33 @@ public class MainActivity extends Activity {
                 search(req, error);
             } catch (Exception e) { error.setText("Check the search fields."); }
         });
+    }
+
+    private void results() throws JSONException {
+        JSONArray rows = response.getJSONArray("recipes");
+        String routing = response.getString("status");
+        if (routing.equals("restriction_guidance") || routing.equals("food_safety_guidance")) {
+            text("The craving contains a restriction or safety question. Set a diet filter for exclusions. The catalog cannot verify personal safety.", 16);
+        } else if (routing.equals("weak_match") || routing.equals("unavailable") || routing.equals("vague")) {
+            text("Craving match unconfirmed. Check each recipe's ingredients and method.", 16);
+        }
+        text(rows.length() == 0 ? "No recipes meet these constraints."
+                : "Matching recipes", 21);
+        if (rows.length() > 0) text(rows.length() + " of " + response.getInt("total") + " eligible recipes", 14);
+        for (int i = 0; i < rows.length(); i++) {
+            JSONObject card = rows.getJSONObject(i);
+            final int index = i;
+            Button choice = notebook.action(card.getString("name"), i == 0, v -> {
+                cancel();
+                try {
+                    JSONObject saved = new JSONObject().put("response", response).put("index", index);
+                    getPreferences(MODE_PRIVATE).edit().putString("selection", saved.toString()).apply();
+                } catch (JSONException ex) { return; }
+                detail(card);
+            });
+            choice.setGravity(android.view.Gravity.START | android.view.Gravity.CENTER_VERTICAL);
+            notebook.place(column, choice, 8);
+        }
     }
 
     private static String joined(JSONArray items) throws JSONException {
@@ -201,7 +244,7 @@ public class MainActivity extends Activity {
         boolean same = true;
         for (String key : new String[]{"craving", "budget", "available_ingredients", "restrictions", "excluded_ingredients", "cook_now"})
             same &= request.get(key).toString().equals(original.get(key).toString());
-        if (same) { response = bundled; home(); return; }
+        if (same) { response = bundled; editing = false; home(); return; }
         message.setText("Checking your constraints against the USB catalog…");
         task = worker.submit(() -> {
             try {
@@ -209,6 +252,7 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> {
                     if (ticket != epoch) return;
                     response = next;
+                    editing = false;
                     try { home(); } catch (JSONException e) { message.setText("Invalid recipe evidence."); }
                 });
             } catch (Exception e) {
@@ -272,46 +316,146 @@ public class MainActivity extends Activity {
 
     private void detail(JSONObject card) {
         meal = card;
+        demo = null;
+        stop = suggestion = restart = replay = null;
         try {
+            chat = new RecipeChat(card, response);
             page(card.getString("name"));
-            button("Back to recipes", v -> onBackPressed());
-            text("Recipe evidence · " + response.getString("as_of"), 15);
-            JSONObject facts = card.getJSONObject("evidence");
-            for (String id : new String[]{"B", "P", "D", "I"}) text("[" + id + "] " + facts.getString(id), 16);
-            question = input("Ask about this recipe", "", 300);
-            question.setHint("How do I prepare it?");
-            ask = button("Ask on this device", v -> generate());
-            stop = button("Cancel answer", v -> { cancel(); idle("Cancelled. Recipe evidence is still available."); });
-            stop.setVisibility(View.GONE);
-            status = text("", 17);
-            status.setTextIsSelectable(true);
+            button("Change recipe", v -> onBackPressed());
+            String ingredients = chat.evidence.getString("I").replaceFirst("^Required ingredients: ", "");
+            text(ingredients, 16);
+            button("Read recipe and search facts", v -> sources(null));
+            notes = new LinearLayout(this);
+            notes.setOrientation(LinearLayout.VERTICAL);
+            column.addView(notes);
+            question = input("Your question", "", 300);
+            question.setHint("Ask about a step or ingredient");
+            question.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEND);
+            question.setOnEditorActionListener((v, action, event) -> {
+                if (action != android.view.inputmethod.EditorInfo.IME_ACTION_SEND) return false;
+                if (ask.isEnabled()) generate();
+                return true;
+            });
+            ask = notebook.action("Ask on this phone", true, v -> generate());
+            notebook.place(column, ask, 8);
+            status = text("", 15);
+            status.setTextColor(Notebook.OLIVE);
             status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-            question.addTextChangedListener(new android.text.TextWatcher() {
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                public void afterTextChanged(android.text.Editable e) {}
-                public void onTextChanged(CharSequence s, int start, int before, int count) { status.setText(""); }
-            });
+            idle("");
+            stop = button("Cancel answer", v -> { cancel(); idle("Answer cancelled. Your earlier notes are here."); });
+            stop.setVisibility(View.GONE);
+            suggestion = button("How do I start?", v -> { question.setText(suggestion.getText()); generate(); });
+            restart = button("Start a new conversation", v -> { cancel(); detail(card); });
+            restart.setVisibility(View.GONE);
+            replay = button("Try a public conversation", v -> chooseReplay());
+            replay.setVisibility(response.toString().equals(bundled.toString()) && card.optInt("id") == 103 ? View.VISIBLE : View.GONE);
             String capability = model.unavailable();
-            if (capability != null) status.setText(capability);
-            text("Source instructions", 21);
-            for (int i = 1; facts.has("S" + i); i++) text("[S" + i + "] " + facts.getString("S" + i), 16);
-            Button source = button("Show full recipe and credits", null);
-            source.setOnClickListener(v -> {
-                source.setVisibility(View.GONE);
-                text(card.optString("instructions"), 16).setTextIsSelectable(true);
-                JSONObject a = card.optJSONObject("attribution");
-                if (a != null) for (String key : new String[]{"credit","additional_credit","revision_url","history_url",
-                        "additional_source_url","license_name","license_url","changes"})
-                    if (!a.isNull(key) && !a.optString(key).isEmpty()) text(a.optString(key), 14).setTextIsSelectable(true);
-            });
+            if (capability != null) idle(capability);
         } catch (JSONException e) {
             page("Recipe evidence unavailable");
             button("Back to recipes", v -> onBackPressed());
         }
     }
 
+    private void sources(java.util.Set<String> ids) {
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setPadding(dp(22), dp(8), dp(22), dp(18));
+        body.setBackgroundColor(Notebook.PAPER);
+        java.util.List<String> keys = new java.util.ArrayList<>();
+        if (ids == null) {
+            for (int i = 1; chat.evidence.has("S" + i); i++) keys.add("S" + i);
+            java.util.Collections.addAll(keys, "I", "P", "B", "D", "R");
+        } else keys.addAll(ids);
+        for (String key : keys) {
+            notebook.place(body, notebook.label(sourceName(key), 14, Notebook.OLIVE, true), 12);
+            TextView excerpt = notebook.label(chat.evidence.optString(key), 17, Notebook.INK, false);
+            excerpt.setTextIsSelectable(true);
+            notebook.place(body, excerpt, 4);
+        }
+        if (ids == null) {
+            notebook.place(body, notebook.label("Full recipe and credits", 19, Notebook.INK, true), 18);
+            TextView original = notebook.label(meal.optString("instructions"), 15, Notebook.MUTED, false);
+            original.setTextIsSelectable(true);
+            notebook.place(body, original, 8);
+            JSONObject credit = meal.optJSONObject("attribution");
+            if (credit != null) for (String key : new String[]{"credit","additional_credit","revision_url","history_url",
+                    "additional_source_url","license_name","license_url","changes"})
+                if (!credit.isNull(key) && !credit.optString(key).isEmpty()) {
+                    TextView value = notebook.label(credit.optString(key), 14, Notebook.MUTED, false);
+                    value.setTextIsSelectable(true);
+                    notebook.place(body, value, 5);
+                }
+        }
+        ScrollView sheet = new ScrollView(this);
+        sheet.addView(body);
+        new android.app.AlertDialog.Builder(this).setTitle(ids == null ? "Recipe sources" : "Cited evidence")
+            .setView(sheet).setPositiveButton("Back to notebook", null).show();
+    }
+
+    private static String sourceName(String id) {
+        switch (id) {
+            case "R": return "R · Search result";
+            case "B": return "B · Budget and price";
+            case "P": return "P · Pantry";
+            case "D": return "D · Diet filters";
+            case "I": return "I · Ingredients";
+            default: return id.startsWith("S") ? "Step " + id.substring(1) : "Ingredient " + id.substring(1);
+        }
+    }
+
+    private void chooseReplay() {
+        new android.app.AlertDialog.Builder(this).setTitle("Start a public conversation")
+            .setItems(PublicQuestions.LABELS, (dialog, index) -> {
+                cancel();
+                detail(meal);
+                demo = PublicQuestions.get(PublicQuestions.CASES[index]);
+                demoIndex = 0;
+                question.setText(demo[0]);
+                generate();
+            }).setNegativeButton("Back", null).show();
+    }
+
+    private void addNote(String q, String shown, JSONObject run, boolean publicReplay) {
+        LinearLayout entry = new LinearLayout(this);
+        entry.setOrientation(LinearLayout.VERTICAL);
+        notebook.rule(entry);
+        TextView prompt = notebook.label(q, 18, Notebook.OLIVE, true);
+        prompt.setAccessibilityHeading(true);
+        notebook.place(entry, prompt, 12);
+        TextView answer = notebook.label(shown, 17, Notebook.INK, false);
+        answer.setTextIsSelectable(true);
+        notebook.place(entry, answer, 7);
+        Set<String> cited = new java.util.LinkedHashSet<>();
+        java.util.regex.Matcher refs = RecipeChat.CITATION.matcher(shown);
+        while (refs.find()) if (chat.evidence.has(refs.group(1))) cited.add(refs.group(1));
+        if (!cited.isEmpty()) {
+            String label = cited.size() == 1 ? "Read " + sourceName(cited.iterator().next()) : "Read cited sources";
+            notebook.place(entry, notebook.action(label, false, v -> sources(cited)), 8);
+        }
+        if (publicReplay) {
+            String timing = String.format(Locale.ROOT, "Turn details · %.1f s", run.optLong("shown_ms") / 1000.0);
+            notebook.place(entry, notebook.action(timing, false, v -> new android.app.AlertDialog.Builder(this)
+                .setTitle("Public test result").setMessage("Raw model output\n" + run.optString("raw") +
+                    "\n\nShown answer\n" + shown + "\n\nFirst token: " + run.optLong("first_token_wall_ms")
+                    + " ms\nAnswer ready: " + run.optLong("shown_ms") + " ms\nPrompt tokens reused: " + run.optInt("cached_tokens"))
+                .setPositiveButton("Close", null).show()), 8);
+        }
+        if (notes.getChildCount() == 12) notes.removeViewAt(0);
+        notebook.place(notes, entry, 18);
+        if (android.animation.ValueAnimator.areAnimatorsEnabled()) {
+            entry.setAlpha(0f);
+            entry.animate().alpha(1f).setDuration(140).start();
+        }
+        String follow = cited.contains("P") ? "What will it cost?" : cited.contains("B") ? "What do I still need to buy?"
+                : cited.contains("S1") || cited.contains("S2") || cited.contains("S3") ? "What should I do next?"
+                : "Which ingredients do I need?";
+        suggestion.setText(follow);
+        restart.setVisibility(View.VISIBLE);
+        scroll.post(() -> scroll.scrollTo(0, notes.getTop() + entry.getTop() - dp(12)));
+    }
+
     private void generate() {
-        cancel();
         hideKeyboard();
         final int ticket = epoch;
         try {
@@ -319,23 +463,35 @@ public class MainActivity extends Activity {
             String reason = RecipeAnswer.preflight(q, meal);
             if (reason == null) reason = model.unavailable();
             if (reason != null) { idle(reason); return; }
-            final JSONObject prompt = RecipeAnswer.prompt(q, meal, response);
-            final JSONObject evidence = meal.getJSONObject("evidence");
+            final RecipeChat current = chat;
             ask.setEnabled(false);
             question.setEnabled(false);
             stop.setVisibility(View.VISIBLE);
-            status.setText("Checking the model and reading this recipe on your device…");
+            suggestion.setEnabled(false);
+            restart.setEnabled(false);
+            replay.setEnabled(false);
+            status.setVisibility(View.VISIBLE);
+            status.setText("Preparing your question…");
             task = worker.submit(() -> {
-                String answer;
                 try {
-                    JSONObject run = model.generate(prompt, timer);
-                    String rendered = RecipeAnswer.render(run.getString("raw"), evidence, q);
-                    answer = "On-device answer\n" + rendered;
+                    JSONObject run = current.answer(q, model, timer, stage -> runOnUiThread(() -> {
+                        if (epoch == ticket) status.setText(stage);
+                    }));
+                    String shown = run.getString("displayed");
+                    runOnUiThread(() -> {
+                        if (epoch != ticket) return;
+                        try { current.complete(q, shown); } catch (JSONException e) { idle("Could not add this answer."); return; }
+                        question.setText("");
+                        idle("");
+                        addNote(q, shown, run, demo != null);
+                        if (demo != null && ++demoIndex < demo.length) {
+                            question.setText(demo[demoIndex]);
+                            generate();
+                        } else demo = null;
+                    });
                 } catch (Exception e) {
-                    answer = "Local generation could not finish. Use the recipe evidence below.";
+                    runOnUiThread(() -> { if (epoch == ticket) idle(e instanceof IOException ? e.getMessage() : "Local generation was interrupted."); });
                 }
-                String done = answer;
-                runOnUiThread(() -> { if (epoch == ticket) idle(done); });
             });
         } catch (Exception e) { idle("The recipe evidence is incomplete."); }
     }
@@ -343,12 +499,17 @@ public class MainActivity extends Activity {
     private void idle(String message) {
         ask.setEnabled(true);
         question.setEnabled(true);
-        stop.setVisibility(View.GONE);
+        if (stop != null) stop.setVisibility(View.GONE);
+        if (suggestion != null) suggestion.setEnabled(true);
+        if (restart != null) restart.setEnabled(true);
+        if (replay != null) replay.setEnabled(true);
         status.setText(message);
+        status.setVisibility(message.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     private void cancel() {
         epoch++;
+        demo = null;
         if (task != null) task.cancel(true);
         task = null;
         model.cancel();
@@ -356,7 +517,10 @@ public class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         cancel();
-        if (meal == null) { super.onBackPressed(); return; }
+        if (meal == null && !editing) { super.onBackPressed(); return; }
+        getPreferences(MODE_PRIVATE).edit().remove("selection").apply();
+        editing = false;
+        chat = null;
         try { home(); } catch (JSONException e) { finish(); }
     }
     @Override protected void onPause() {
@@ -365,6 +529,14 @@ public class MainActivity extends Activity {
         if (running && ask != null) idle("Interrupted. You can ask again.");
         super.onPause();
     }
+    @Override public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level == TRIM_MEMORY_RUNNING_LOW || level == TRIM_MEMORY_RUNNING_CRITICAL || level >= TRIM_MEMORY_BACKGROUND) {
+            cancel();
+            if (meal != null && ask != null) idle("The phone released the model to free memory. Your notes are here.");
+        }
+    }
+
     @Override protected void onDestroy() {
         cancel();
         worker.shutdownNow();
