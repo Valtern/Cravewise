@@ -34,3 +34,4 @@ backend/research/everyday_sources/ordinary_release.py text eol=lf
 # Preserve the original hashed experiment files, including the source audit forms.
 backend/research/culinary_cards/results-1085/* -text whitespace=cr-at-eol
 backend/research/culinary_cards/results-1085/blind-card-audit.md -whitespace
+backend/research/everyday_sources/source-reviewed-feasibility.json text eol=lf

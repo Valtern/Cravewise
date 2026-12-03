@@ -10,6 +10,7 @@ from hashlib import sha256
 
 from sqlalchemy.orm import Session
 
+from app.core.exclusion_matching import matches_exclusion
 from app.core.ingredient_relationships import related_forms
 from app.core.ingredients import ANIMAL_TAGS, RESTRICTION_TAGS, UNITS, normalize_name
 from app.core.modeled_prices import EVIDENCE_PRIORITY, model_payload, usable_model
@@ -138,8 +139,11 @@ def safety_blockers(recipe: Recipe, constraints: MealSearchConstraints) -> set[s
     if not recipe.ingredients:
         reasons.add("no_ingredients")
     # Hard exclusions still apply to optional ingredients declared by the recipe.
-    if ingredient_names & excluded:
-        reasons.add("explicit_exclusion")
+    if excluded:
+        row = recipe.import_record
+        source_key = (row.source, row.external_id) if row else None
+        if matches_exclusion(ingredient_names, excluded, source_key):
+            reasons.add("explicit_exclusion")
     return reasons
 
 
