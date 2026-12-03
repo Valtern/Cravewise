@@ -15,7 +15,7 @@ final class Notebook {
     static final int PARCHMENT = 0xfff8eed6, PAPER = 0xfffcf5e4, INK = 0xff252820, OLIVE = 0xff414a2c,
         GOLD = 0xffe2aa2d, LINE = 0xffdccba7, MUTED = 0xff6d604b;
     private final Context c;
-    private final Bitmap grain, mascot;
+    private final Bitmap grain, mascot, tony;
 
     Notebook(Context c) throws IOException {
         this.c = c;
@@ -29,6 +29,10 @@ final class Notebook {
             canvas.drawCircle(random.nextInt(96), random.nextInt(96), .4f + random.nextFloat(), paint);
         }
         try (InputStream in = c.getAssets().open("ic_launcher.png")) { mascot = BitmapFactory.decodeStream(in); }
+        Bitmap portrait = null;
+        try (InputStream in = c.getAssets().open("tony_triceps.jpg")) { portrait = BitmapFactory.decodeStream(in); }
+        catch (IOException ignored) { /* Keep the notebook usable if the optional portrait is missing. */ }
+        tony = portrait != null ? portrait : mascot;
     }
 
     int dp(float n) { return Math.round(n * c.getResources().getDisplayMetrics().density); }
@@ -102,6 +106,29 @@ final class Notebook {
         landscape.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         header.addView(landscape, new LinearLayout.LayoutParams(-1,dp(23)));
         return header;
+    }
+
+    LinearLayout assistantIdentity(boolean compact) {
+        LinearLayout row = new LinearLayout(c);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        int size = compact ? 36 : 56;
+        ImageView avatar = new ImageView(c);
+        avatar.setImageBitmap(tony);
+        avatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        avatar.setBackground(shape(PARCHMENT, 0, size / 2));
+        avatar.setClipToOutline(true);
+        // The visible name identifies Tony; don't announce the decorative picture twice.
+        avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.addView(avatar, new LinearLayout.LayoutParams(dp(size), dp(size)));
+        LinearLayout labels = new LinearLayout(c);
+        labels.setOrientation(LinearLayout.VERTICAL);
+        labels.setPadding(dp(10), 0, 0, 0);
+        labels.addView(label("Tony Triceps", compact ? 15 : 19, INK, true));
+        if (!compact) {
+            labels.addView(label("Experimental AI · On-device recipe assistant", 14, MUTED, false));
+        }
+        row.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
+        return row;
     }
 
     void rule(LinearLayout parent) {

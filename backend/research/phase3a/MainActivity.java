@@ -325,6 +325,7 @@ public class MainActivity extends Activity {
             String ingredients = chat.evidence.getString("I").replaceFirst("^Required ingredients: ", "");
             text(ingredients, 16);
             button("Read recipe and search facts", v -> sources(null));
+            notebook.place(column, notebook.assistantIdentity(false), 18);
             notes = new LinearLayout(this);
             notes.setOrientation(LinearLayout.VERTICAL);
             column.addView(notes);
@@ -423,6 +424,7 @@ public class MainActivity extends Activity {
         TextView prompt = notebook.label(q, 18, Notebook.OLIVE, true);
         prompt.setAccessibilityHeading(true);
         notebook.place(entry, prompt, 12);
+        notebook.place(entry, notebook.assistantIdentity(true), 12);
         TextView answer = notebook.label(shown, 17, Notebook.INK, false);
         answer.setTextIsSelectable(true);
         notebook.place(entry, answer, 7);

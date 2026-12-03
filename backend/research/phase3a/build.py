@@ -73,6 +73,7 @@ if __name__ == "__main__":
             cert,
             args.libraries / "LICENSE",
             ROOT.parents[2] / "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+            ROOT / "tony_triceps.jpg",
         ],
         filename="CraveWise-Phase3B-debug.apk",
     )

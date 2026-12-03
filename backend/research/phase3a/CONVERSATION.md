@@ -2,6 +2,8 @@
 
 Open **CraveWise Recipe Lab**, select **Potatoes Anna**, and ask “How long do I bake it covered?” When the answer arrives, ask “What happens after that?” Tap **Read Step 5** to compare the answer with the two source sentences. **Read recipe and search facts** includes the original method, credits, budget, pantry and diet evidence. **Start a new conversation** clears the notebook for the current recipe. **Change recipe** starts another one.
 
+Tony Triceps is the experimental on-device assistant, with an anime portrait derived from the original CraveWise mascot. His identity appears above the conversation and alongside each answer. The portrait is presentation-only: the recipe evidence, prompt, verification, source controls, and model lifecycle are unchanged. The existing launcher artwork is unchanged.
+
 The bundled selection works offline. To try your own pantry or budget, use **Edit search** with the paired catalog running. Selecting a result saves the current evidence in the app’s private storage for use after disconnecting. The notebook keeps the visible conversation in memory. Reopening the app can restore the recipe selection. A process restart clears the transcript.
 
 ## Install or reproduce
