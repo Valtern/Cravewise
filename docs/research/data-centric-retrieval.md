@@ -129,3 +129,18 @@ The offline compiler produced a source-bound abstract and culinary facets for ea
 The 50-card AI screen flagged 28 failures, including baked fries labeled as a filling. A source-based filter withheld 330 of 362 filling claims. A separate blinded AI check judged 15 of 16 sampled removals unsupported, but also found 10 unsupported claims among 16 retained. Removing the claims preserved all 124 full hybrid rankings. Warm workstation ranking p95 was 82.4 ms after eligibility. End-to-end hybrid API p95 was 1.80 and 1.87 seconds in two runs, above the 1.50-second target. The live service continues using its earlier search modes. [Component ablation](../../backend/research/culinary_cards/results-942/component-ablation.json) · [Repeat API measurements](../../backend/research/culinary_cards/results-942/api-experimental-repeat.json)
 
 Astra retained the Ordinary release and held the hybrid. The 54 net catalog additions fall short of the suggested 200–400. Of 8,194 ingredient lines, 6,549 lack normalized quantities, and 489 recipes still have uncertain restriction classifications. The 1,291 pooled development pairs can now be reviewed in sessions of at most 20, with 194 pairs assigned twice. No independent human grades have been collected. Human craving satisfaction, faithfulness, answerability and the rate of helpful disclosure remain open. [Quantity inventory](../../backend/research/culinary_cards/results-942/quantity-coverage.json) · [Astra decision](../../backend/research/culinary_cards/results-942/milestone-review.md)
+
+## 3 December 2026 · The October Taste Study on the released catalog
+
+The existing study contained 23 distinct searches from four invitation keys. The protected export matched the live manifest. All four consent records were current and neither withdrawal applied. We replayed the original wording and preferences locally across all four arms. Phase 1 membership agreed on every request. All 1,808 coarse GPU inputs fit their context window. Only aggregate results are included here.
+
+Participants originally rated 293 of 300 recipe exposures, representing 253 distinct search and recipe pairs. Matching the fields visible in the study yielded 240 usable historical pairs. Ten displays had changed and three pairs had conflicting ratings. A previously rated complete match remained eligible for 19 of the 23 searches. The other four have unknown answerability. Among 286 distinct pairs in the new pooled top five, 171 had a matched rating. At most 70 more ratings are needed to settle the two outcome counts on this historical cohort.
+
+| Possible successful searches out of 23 | Complete match in top five | Useful or complete first result |
+| --- | ---: | ---: |
+| Ordinary MiniLM | 15–19 | 11–19 |
+| Abstract-only MiniLM | 14–23 | 11–20 |
+| Multilingual hybrid | 15–23 | 8–23 |
+| GPU comparator | 17–22 | 13–21 |
+
+Each lower endpoint counts successes confirmed by an applicable human rating. The upper endpoint also allows success for unseen recipes. In the original two-arm study, participants selected a top-five recipe on 15 searches with MiniLM and 18 with the GPU. The newer hybrid did not receive direct participant ratings. Its incomplete results and the small, previously examined cohort leave the promotion decision on hold. The 85% GPU comparison uses relative ranking performance among answerable requests. The 19 searches with a known complete match measure answerability alone. [Replay aggregate](../../backend/research/culinary_cards/results-942/taste-study-aggregate.json) · [Independent decision](../../backend/research/culinary_cards/results-942/taste-study-review.md)

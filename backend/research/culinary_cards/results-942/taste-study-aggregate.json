@@ -1,0 +1,136 @@
+{
+  "context": {
+    "coarse": {
+      "limit": 1536,
+      "max_tokens": 1272,
+      "pairs_over_limit": 0
+    },
+    "coarse_shortlist_pairs": 1808,
+    "verifier": {
+      "limit": 2048,
+      "max_tokens": 1359,
+      "pairs_over_limit": 0
+    }
+  },
+  "counts": {
+    "changed_display": 10,
+    "conflicting_grades": 3,
+    "delivered_historical_exposures": 300,
+    "distinct_graded_query_recipes": 253,
+    "distinct_pairs_needed_to_fully_resolve_open_top5_and_top1_metrics": 70,
+    "empty_feasible": 0,
+    "explicit_historical_exposures": 293,
+    "gpu_applied": 23,
+    "identical_display_graded_pairs": 240,
+    "pooled_top5_pairs": 286,
+    "pooled_top5_pairs_with_matched_grade": 171,
+    "queries_with_historical_complete_witness": 19
+  },
+  "distinct_casefolded_query_texts": 23,
+  "historical_snapshot_sha256_uncompressed": "a9463cb7fc2526bcaf06446c26f24e185a176ef85b7a719f54b47d1f6271a97b",
+  "identical_display_grade_bounds": {
+    "all": {
+      "arm0": {
+        "complete_at_5": [
+          15,
+          19
+        ],
+        "useful_at_1": [
+          11,
+          19
+        ]
+      },
+      "arm1": {
+        "complete_at_5": [
+          14,
+          23
+        ],
+        "useful_at_1": [
+          11,
+          20
+        ]
+      },
+      "arm2": {
+        "complete_at_5": [
+          15,
+          23
+        ],
+        "useful_at_1": [
+          8,
+          23
+        ]
+      },
+      "arm3": {
+        "complete_at_5": [
+          17,
+          22
+        ],
+        "useful_at_1": [
+          13,
+          21
+        ]
+      }
+    },
+    "historical_complete_witness": {
+      "arm0": {
+        "complete_at_5": [
+          15,
+          18
+        ],
+        "useful_at_1": [
+          10,
+          17
+        ]
+      },
+      "arm1": {
+        "complete_at_5": [
+          14,
+          19
+        ],
+        "useful_at_1": [
+          11,
+          18
+        ]
+      },
+      "arm2": {
+        "complete_at_5": [
+          15,
+          19
+        ],
+        "useful_at_1": [
+          8,
+          19
+        ]
+      },
+      "arm3": {
+        "complete_at_5": [
+          17,
+          19
+        ],
+        "useful_at_1": [
+          12,
+          19
+        ]
+      }
+    }
+  },
+  "invitation_keys": 4,
+  "live_inventory": {
+    "date": "2026-12-03",
+    "manifest_searches": 23,
+    "retained_withdrawn": 0,
+    "withdrawal_markers": 2
+  },
+  "method": "Match the same search, recipe source identity, eligibility and exact study presentation fields. Collapse identical repeated grades; exclude conflicts, changed displays, and ungraded positions. Bounds are possible counts, not confidence intervals. Multiple searches per key; previously examined cohort.",
+  "new_human_ratings": 0,
+  "original_two_arm_selected_top5": {
+    "both_fail": 3,
+    "both_success": 13,
+    "gpu_only": 5,
+    "minilm_only": 2
+  },
+  "release_snapshot_sha256": "700fdb6506b7521a75d7c5a7f01f8d10c7ae2418b4e445d5d4a6bca788c50da3",
+  "same_phase1_membership_across_four_arms": 23,
+  "scope": "Retrospective diagnostic using previously consumed October two-arm participant grades; no new labels and no model fitting.",
+  "searches": 23
+}

@@ -47,6 +47,8 @@
   "backend/research/culinary_cards/results-942/review-map.json.gz": "c702778a60ef423495ad43fc480e067aebf26dc78ace180b31561118bb6a7d02",
   "backend/research/culinary_cards/results-942/review-packet.json.gz": "08f67d75ecc03ab4e4852e54517a3b6ad54afeb3e7635c05730a357a2c346298",
   "backend/research/culinary_cards/results-942/serving-index-proof.json": "5497c77c952d321171384ac0233cda0b1621c1b01299268d28511b8a32b6d8e3",
+  "backend/research/culinary_cards/results-942/taste-study-aggregate.json": "287c9656f814c6734b2119055e773d608717536dbb6de1956fc987fb1946ea1a",
+  "backend/research/culinary_cards/results-942/taste-study-review.md": "fba606bf863b2dd0ea8b6dbfe51cf563f233bf61a5c790968b7634c5fd95fa39",
   "backend/research/culinary_cards/verify_archive.py": "9ffd47a091e6efae977ee8daa44aa433e85d9a8240e4fb43cfa72a522f6e1234",
   "backend/research/everyday_sources/source-reviewed-catalog.json.gz": "700fdb6506b7521a75d7c5a7f01f8d10c7ae2418b4e445d5d4a6bca788c50da3",
   "backend/research/everyday_sources/source-reviewed-feasibility.json": "d29b0d5f6f650108959c0aa901a9c9e8948315d0b471cd3346c752fe2792121f"

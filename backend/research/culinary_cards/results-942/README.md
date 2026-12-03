@@ -24,6 +24,10 @@ Replaying the same 20 source-informed dish queries with the same MiniLM weights 
 
 An independent AI screen of the 50 stratified cards marked 28 failed, 11 unclear and 11 passed. Examples include cucumber served in soup and baked fries labeled as fillings. A source cue removed 330 of 362 generated filling claims across 258 cards. In a disjoint blind AI check, 15 of 16 removed claims were judged unsupported and one unclear. Of 16 retained claims, 10 were judged unsupported and six supported. Rerunning the CPU comparison with the filtered cards preserved every full order on all 124 queries. The original cards remain the four-arm evaluation input. Both screens are automated diagnostics. The human faithfulness audit and craving-satisfaction study remain outstanding. [50-card screen](independent-ai-screen.json) · [Filtered-card comparison](component-ablation.json)
 
+### Historical human ratings
+
+The separate October Taste Study replay used 23 previously examined participant searches from four invitation keys. All four arms preserved Phase 1 membership. Of 253 distinct historically graded pairs, 240 had identical displayed recipe information and consistent grades. In the pooled top five, 171 of 286 pairs had a usable grade. Grading at most 70 further pairs would resolve both displayed-result metrics on this retrospective cohort. Its original records stay in the protected study export. [Human replay aggregate](taste-study-aggregate.json) · [Astra follow-up](taste-study-review.md)
+
 ### Reproduce the checks
 
 From the backend directory with its project dependencies installed, run
