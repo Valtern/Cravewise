@@ -38,6 +38,9 @@ final class RecipePassages {
     private static final Pattern NEXT = Pattern.compile("^(?:(?:and |so )?then|(?:and |so )?what(?:['’]s)?\\b.*\\b(?:next|afterwards|do now|after (?:it|this|that)))(?: in (?:the|this) recipe)?[?.! ]*$");
     private static final Pattern START = Pattern.compile("^(?:where|how|what)\\b.*\\b(?:start|begin|first step|do first)\\b");
     private static final Pattern STEP = Pattern.compile("\\bstep\\s+(\\d{1,3})\\b");
+    static final Pattern SOURCE_LEAD = Pattern.compile("(?i)^(according to (?:the|this) (?:recipe|source)|as written),?\\s+");
+    private static final Pattern THEN = Pattern.compile("(?i)(?:,\\s*|\\s+)(?:and\\s+)?then\\s+");
+    private static final Pattern AFTER_EVENT = Pattern.compile("^what\\b.*\\b(?:happens?|comes?) after [\\p{L}].*");
     private static final Pattern SOURCE_NOTES = Pattern.compile("(?<=\\))\\. (?=Related forms:|Catalog )");
     private static final Pattern FORMS = Pattern.compile("(?:^|\\. )Related forms: (.+?)\\. Preparation and amounts differ");
     private static final Pattern LEADING_MEASURE = Pattern.compile(
@@ -333,9 +336,13 @@ final class RecipePassages {
     }
 
     static boolean directInstruction(String question) {
-        String q = lower(question);
+        String q = SOURCE_LEAD.matcher(lower(question)).replaceFirst("");
         return !ALTERNATIVE.matcher(q).find() && !REASON.matcher(q).find() && (follows(q)
                 || q.matches("^(?:how|when|where|which|what|show|read)\\b.*"));
+    }
+
+    static boolean asksAfterEvent(String question) {
+        return AFTER_EVENT.matcher(SOURCE_LEAD.matcher(lower(question)).replaceFirst("")).matches();
     }
 
     static boolean overview(String question) {
@@ -344,16 +351,31 @@ final class RecipePassages {
     }
 
     Selection select(String question, Passage previous) {
-        String q = lower(question);
+        String q = SOURCE_LEAD.matcher(lower(question)).replaceFirst("");
         if (overview(q))
             return new Selection(ordered, false, false);
         if (previous != null && q.matches(".*\\b(?:look like|at that point|at that stage)\\b.*")
                 && FINISH.matcher(previous.text).find())
             return new Selection(Collections.singletonList(previous), false, false);
         if (follows(q)) return after(previous);
-        if (q.matches("^what\\b.*\\b(?:happens?|comes?) after [\\p{L}].*")) {
-            List<Passage> events = best(q.substring(q.indexOf(" after ") + 7), null);
-            if (events.size() == 1) return after(events.get(0));
+        if (asksAfterEvent(q)) {
+            String event = q.substring(q.indexOf(" after ") + 7);
+            List<Passage> events = best(event, null);
+            if (events.size() == 1) {
+                Passage match = events.get(0);
+                Matcher then = THEN.matcher(match.text);
+                Set<String> terms = words(event);
+                if (then.find() && !terms.isEmpty()
+                        && words(match.text.substring(0, then.start())).containsAll(terms)) {
+                    // The same sentence already contains the next action. Retain its
+                    // original anchor and the rest of this source step for verification.
+                    List<Passage> tail = new ArrayList<>();
+                    for (int i = ordered.indexOf(match); i < ordered.size() && match.id.equals(ordered.get(i).id); i++)
+                        tail.add(ordered.get(i));
+                    return new Selection(tail, false, false);
+                }
+                return after(match);
+            }
             return new Selection(Collections.emptyList(), events.size() > 1, events.isEmpty());
         }
         if (START.matcher(q).find() && !ordered.isEmpty() && words(q).stream().allMatch(

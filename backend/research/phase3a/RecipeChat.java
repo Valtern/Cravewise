@@ -329,6 +329,8 @@ final class RecipeChat {
         String shown = preflight(question);
         if (shown != null) return result(run, question, shown, null, start);
         String current = TOPIC_CHANGE.matcher(RecipeAnswer.normalized(question)).replaceFirst("");
+        // A leading source attribution belongs to the question after its comma.
+        current = RecipePassages.SOURCE_LEAD.matcher(current).replaceFirst("$1 ");
         if (current.isEmpty()) return result(run, question, NEED_STEP, null, start);
         if (TOPIC_CHANGE.matcher(RecipeAnswer.normalized(question)).find()) completed.clear();
 
@@ -352,7 +354,8 @@ final class RecipeChat {
                 continue;
             }
             boolean explicitSource = SOURCE_REQUEST.matcher(part).find() || RecipePassages.namedStep(part)
-                    || RecipePassages.follows(part) || RecipePassages.overview(part);
+                    || RecipePassages.follows(part) || RecipePassages.overview(part)
+                    || !hypothetical && RecipePassages.asksAfterEvent(part);
             boolean original = explicitSource || !hypothetical;
             boolean timing = RecipePassages.asksTiming(part);
             boolean gap = RecipePassages.unsupportedDetail(part);

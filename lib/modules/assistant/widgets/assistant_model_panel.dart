@@ -169,17 +169,27 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
     final supported = status?['supported'] == true;
     final installed = status?['installed'] == true;
     final downloading = status?['downloading'] == true;
+    final importing = status?['stage'] == 'importing';
     final received = (status?['received'] as num?)?.toDouble() ?? 0;
     final total = (status?['total'] as num?)?.toDouble() ?? 0;
     final progress = total > 0 ? (received / total).clamp(0.0, 1.0) : null;
     final stage = status?['stage'];
     final stageText = switch (stage) {
-      'verifying' => 'Checking the downloaded model...',
-      'cancelling' => 'Cancelling download...',
+      'importing' =>
+        progress == null
+            ? 'Preparing model import...'
+            : 'Importing model: ${(progress * 100).floor()}%',
+      'verifying' => 'Checking the model...',
+      'cancelling' => 'Cancelling model transfer...',
       'removing' => 'Removing the model...',
       'error' =>
-        'The model operation failed. Check your connection and storage, then try again.',
-      'cancelled' => 'Download cancelled. You can start it again.',
+        (status?['message'] as String?)?.isNotEmpty == true
+            ? status!['message'] as String
+            : 'The model operation failed. Check storage and try again.',
+      'cancelled' =>
+        (status?['message'] as String?)?.isNotEmpty == true
+            ? status!['message'] as String
+            : 'Model transfer cancelled. You can start it again.',
       _ => null,
     };
     final contents = Column(
@@ -202,9 +212,11 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
           const Text('The local model is not supported on this device.')
         else if (downloading) ...[
           Semantics(
-            label: 'Model download progress',
+            label: importing
+                ? 'Model import progress'
+                : 'Model transfer progress',
             value: progress == null
-                ? 'Preparing download'
+                ? 'Preparing model transfer'
                 : '${(progress * 100).floor()} percent',
             child: LinearProgressIndicator(value: progress),
           ),
@@ -217,10 +229,14 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
           ),
           TextButton(
             onPressed: _busy ? null : () => _perform(_service.cancelDownload),
-            child: const Text('Cancel download'),
+            child: const Text('Cancel model transfer'),
           ),
         ] else if (installed) ...[
-          const Text('Model ready on this device.'),
+          Text(
+            status['reviewModel'] == true
+                ? 'Review model ready on this device. 986 MB.'
+                : 'Model ready on this device.',
+          ),
           if (!widget.compact)
             TextButton(
               onPressed: _busy ? null : _remove,
@@ -232,6 +248,11 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
             onPressed: _busy ? null : () => _perform(_service.download),
             child: const Text('Download 1.12 GB'),
           ),
+          if (status['canImportReview'] == true)
+            TextButton(
+              onPressed: _busy ? null : () => _perform(_service.importReview),
+              child: const Text('Import review model file. 986 MB'),
+            ),
         ],
         if (stageText != null && !downloading)
           Padding(

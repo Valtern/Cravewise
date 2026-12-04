@@ -94,3 +94,41 @@ Time starts at native question handling and ends with the displayed answer ready
 The follow-up receives the earlier proposal as context. Speculative prose from the previous turn is left out so that it cannot be mistaken for evidence. An intermediate answer incorrectly said that crowding encouraged browning. Reference-backed follow-ups now check individual generated assertions against individual reference sentences. When those checks cannot support the explanation, Tony quotes the retrieved passage and links its publisher. General culinary suggestions outside the four references still depend on the small model. The olive-oil follow-up retained the right substitution but gave little sensory detail. These observations cover two English-language recipes on one handset. Customer promotion remains on hold.
 
 The verified signed review APK is 13,683,844 bytes (SHA-256 `345f2b957e853c796a1b0b07e2b2e20999615de3d849d72c6eac758e28b398b0`). Both APKs contain the source-pinned launcher, the same ten runtime libraries and Tony's original image. The optional model occupies 1,117,320,736 bytes.
+
+## Phase 3D.2 culinary model specialization, 4 December 2026
+
+Ask Tony's Android review build can import a locally trained 986,005,312-byte Qwen2.5-1.5B culinary model. The Galaxy S24 Ultra ran it inside the existing Flutter recipe screen with live recipe, ingredient and budget evidence. The model file is 131,315,424 bytes smaller than the standard download (11.75%). The standard Phase 3D.1 model remains the default. The mixed results below support an opt-in review.
+
+The RTX 4080 Laptop GPU trained 1,089,536 query/value adapter parameters on 17 original culinary dialogues. Each of 34 updates used the authored final reply and the local BF16 teacher's token distribution. Total supervision was 662 tokens per epoch over two epochs. Training and block screening took 8.09 seconds as reported by the trainer, with 4.40 GB of peak allocated GPU tensors. Three candidate block removals increased grouped KL by 0.163 to 0.251 nats against a 0.12 limit. All 28 layers and the original tokenizer were kept. Direct quantization used a culinary importance matrix covering all 196 block projection weights. The selected Q4 and rejected Q3 variants share the same merged weights, calibration matrix and protected embedding/key/value types. No GGUF was requantized.
+
+### Eight unfamiliar questions on the Windows CPU
+
+The original model and both candidates ran the app's question routing, generator and answer verifier. The evidence and test questions were held out of training. The lower-precision file occupied 826,918,720 bytes. It proposed putting vanilla in a batter the cook explicitly wanted unchanged and claimed white miso would soften aubergine. Those answers ruled out Q3. The selected Q4 suggested treating the pears with ginger or lemon before baking. It described the glaze as milder and avoided the unsupported texture claim. Its nut follow-up called hazelnuts both chewier and crunchier, and it overstated certainty about how flavoring the pears would affect the cake. The eight questions cannot establish a general win rate.
+
+Both culinary models retained the tokenizer's ability to produce Chinese text. The selected model echoed the Chinese question and the integrated English verifier fell back. The Q3 grammar-free diagnostic repeated itself. Multilingual assistance remains unvalidated.
+
+A grounded question exposed a separate retrieval defect. Splitting “According to the recipe, what happens after…” at the comma left the second sentence of a cited step out of the prompt. The correction keeps the source attribution with the question and includes remaining same-step instructions when the named action precedes “then”. On the corrected code the displayed answer included the chard, the three-minute covered cook, the wilt condition and [S1]. An independent seeds-and-oranges example stopped at the end of the relevant step. A question after the final step now receives the missing-evidence answer.
+
+Fixed work on an Intel i9-12900HX with four CPU threads averaged 188.1 / 40.2 tokens per second for prompt / decode on the publisher model, 104.0 / 46.8 on Q3 and 182.9 / 42.1 on culinary Q4. Each measurement used 128 prompt or 32 generated tokens and three repetitions. The host peak generator working set across the eight questions was 1,117,808 / 944,564 / 1,116,644 KiB respectively. Host speed is platform-specific.
+
+### Integrated Galaxy S24 Ultra comparison
+
+The same test account opened Basic Scrambled Eggs through the regular recipe search. Each model started with a fresh process. The first turn proposed ghee for butter, the next asked about its flavor and the third asked for soft curds without extra fat. Both follow-ups reused the same number of input tokens (154 and 134). Times run from question handling to the answer ready for Flutter. Memory is the native generation helper's high-water RSS.
+
+| Galaxy turn | Standard ready / first token | Culinary ready / first token | Standard / culinary output tokens | Standard / culinary peak KiB |
+| --- | ---: | ---: | ---: | ---: |
+| Ghee instead of butter | 5.331 / 4.232 s | 7.050 / 4.665 s | 29 / 58 | 1,191,168 / 1,090,540 |
+| Flavor follow-up | 3.332 / 1.008 s | 3.544 / 1.298 s | 63 / 52 | 1,191,176 / 1,091,380 |
+| Soft curds | 8.534 / 5.310 s | 7.800 / 5.250 s | 69 / 57 | 1,191,928 / 1,093,100 |
+
+The culinary reply identified clarified butter and its nutty flavor. For soft curds it suggested stirring so more liquid reaches the pan, but recommended milk for a cook asking about extra fat and gave no heat guidance. The original model proposed reducing milk or water to retain moisture. Both preserved NT$35 estimated additional cost and the NT$100 limit for the original dish, explicitly marked the swap unchecked, and declined to establish the safety of eggs left out. The review build handled the latter two turns in 4 and 6 ms without generation. This check used one recipe on one phone.
+
+The Android file picker offered the review file only in the debuggable build. An invalid file was rejected; the verified Q4 installed and generated replies, with ordinary removal and the standard publisher download available in settings. Android keeps the verified copy in private, non-backed-up storage. The external review file can be removed after installation. Both built APKs contain the source-pinned runtime and Tony image from a343565. Neither bundles model weights. Reproduction, model hashes and the actual comparison replies are in the [Phase 3D.2 research record](../backend/research/phase3d2/README.md).
+
+### Unplugged comparison
+
+The phone ran 24 answers through the installed ARM64 generator while physically disconnected. Four ordered blocks (standard, culinary, culinary, standard) each ran the same swap and follow-up three times. Each pair began with a fresh process. All four blocks completed and all 108 power samples reported USB disconnected. Across 12 answers each, the standard model generated 360 tokens in 47.98 seconds and culinary Q4 generated 480 in 58.64 seconds. Aggregated decode speed, excluding each first token, was 19.3 and 18.0 tokens/s respectively. Temperature across the run was 37.2–38.6 °C. Android thermal status ranged from none to light. These are native workload timings; the Flutter conversation timings above include routing and verification.
+
+The 100%-charged phone reported the same 4,937,000 µAh counter throughout the run. The whole-device current returned only five distinct readings and retained a charging value during the beginning of the first unplugged block. This trace cannot resolve joules per answer. There is no measured energy saving, and the extra output increased active time for this workload.
+
+On the final debug build, tapping Cancel during a valid import left no model or partial file installed. A 986,005,312-byte file with incorrect contents failed the checksum check. Selecting the genuine file again produced a private, read-only 986,005,312-byte model.

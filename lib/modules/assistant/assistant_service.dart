@@ -34,6 +34,8 @@ class RecipeAssistantService {
         'supported': status['supported'] == true,
         'installed': status['installed'] == true,
         'downloading': status['downloading'] == true,
+        'canImportReview': status['canImportReview'] == true,
+        'reviewModel': status['reviewModel'] == true,
         'received': status['received'] is int ? status['received'] : 0,
         'total': status['total'] is int ? status['total'] : 0,
         'message': status['message'] is String ? status['message'] : '',
@@ -47,6 +49,7 @@ class RecipeAssistantService {
   }
 
   Future<void> download() => _invoke<void>('download');
+  Future<void> importReview() => _invoke<void>('importReview');
   Future<void> cancelDownload() => _invoke<void>('cancelDownload');
 
   Future<void> remove() async {

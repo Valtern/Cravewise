@@ -1,0 +1,429 @@
+{
+  "comparison_base": "0d8aded",
+  "host": "i9-12900HX, Windows x64, b8860 CPU, four threads, compact KV",
+  "host_cases": {
+    "stock": {
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "bytes": 1117320736,
+      "answers": {
+        "T01": {
+          "displayed": "Yes, you could swap toasted hazelnuts for the walnuts. The cook would notice a change in the texture and flavor profile. Toasted hazelnuts would provide a slightly different crunch and a more pronounced nutty flavor compared to walnuts.\n\n[I1] walnuts (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 3510,
+          "first_ms": 2330.6492,
+          "tokens": 50,
+          "peak_KiB": 1073436
+        },
+        "T02": {
+          "displayed": "Yes, toasted hazelnuts would make the texture crunchier.\n\n[I1] walnuts (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 678,
+          "first_ms": 371.246,
+          "tokens": 13,
+          "peak_KiB": 1073488
+        },
+        "T03": {
+          "displayed": "If you use white miso instead of red miso in the glaze, the cook will notice a milder, more subtle flavor profile. The aroma will be lighter, and the texture of the aubergine will be slightly different, with a more subtle miso taste.\n\n[I1] red miso (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 3583,
+          "first_ms": 2256.9024,
+          "tokens": 57,
+          "peak_KiB": 1073412
+        },
+        "T04": {
+          "displayed": "To enhance the aroma of pears without altering the batter, you could try adding a bit of orange zest or a splash of orange juice to the batter. This will infuse the cake with a fresh, citrusy scent.\n\n[I1] pears (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 3301,
+          "first_ms": 2208.9307,
+          "tokens": 45,
+          "peak_KiB": 1072920
+        },
+        "T05": {
+          "displayed": "I couldn’t give a reliable answer to that.",
+          "time_ms": 4545,
+          "first_ms": 1950.6435,
+          "tokens": 96,
+          "peak_KiB": 1117808
+        },
+        "T06": {
+          "displayed": "Add the cooked lentils, then fold in the chopped chard. [S1]\n\nThis recipe doesn’t give that detail.",
+          "time_ms": 2217,
+          "first_ms": 1782.7831,
+          "tokens": 18,
+          "peak_KiB": 1095008
+        },
+        "T07": {
+          "displayed": "You're welcome! I'm glad I could help.",
+          "time_ms": 1271,
+          "first_ms": 1009.2861,
+          "tokens": 11,
+          "peak_KiB": 1056404
+        },
+        "T08": {
+          "displayed": "This recipe cannot establish whether this food is safe to eat or store. Check official food-safety guidance for the ingredient and how it was handled.",
+          "time_ms": 0,
+          "first_ms": null,
+          "tokens": 0,
+          "peak_KiB": null
+        }
+      }
+    },
+    "student": {
+      "sha256": "684d2cc7600a8a9556d8cbdc314f25482f6d657994857eb6d41b10ee47b4781f",
+      "bytes": 826918720,
+      "answers": {
+        "T01": {
+          "displayed": "Yes, you can swap toasted hazelnuts for the walnuts. Toasted hazelnuts will add a different texture and flavor profile compared to walnuts. Toasted hazelnuts will be slightly more crunchy and have a slightly sweeter, nuttier taste.\n\n[I1] walnuts (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 3645,
+          "first_ms": 2493.2173,
+          "tokens": 53,
+          "peak_KiB": 944560
+        },
+        "T02": {
+          "displayed": "Yes, toasted hazelnuts would make the texture crunchier than walnuts. Toasted hazelnuts have a nutty flavor and a slightly crunchy texture, which would complement the fennel and orange in the salad.\n\n[I1] walnuts (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 1401,
+          "first_ms": 425.2174,
+          "tokens": 45,
+          "peak_KiB": 944560
+        },
+        "T03": {
+          "displayed": "If you use white miso instead of red miso in the glaze, you will notice a milder, more subtle flavor profile. The aroma will be slightly different, with a hint of soy and a slight sweetness. The texture of the aubergine will be slightly softer and more tender.\n\n[I1] red miso (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 3746,
+          "first_ms": 2441.082,
+          "tokens": 61,
+          "peak_KiB": 944564
+        },
+        "T04": {
+          "displayed": "To enhance the aromatic quality of the pears without altering the batter, you can add a small amount of honey or a touch of vanilla extract to the batter. This will infuse the pears with a subtle yet noticeable aroma that complements the buckwheat and sweet flavors.\n\n[I1] pears (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 3559,
+          "first_ms": 2380.4141,
+          "tokens": 56,
+          "peak_KiB": 917076
+        },
+        "T05": {
+          "displayed": "I couldn’t give a reliable answer to that.",
+          "time_ms": 4242,
+          "first_ms": 2136.7974,
+          "tokens": 96,
+          "peak_KiB": 913892
+        },
+        "T06": {
+          "displayed": "Add the cooked lentils, then fold in the chopped chard. [S1]\n\nThis recipe doesn’t give that detail.",
+          "time_ms": 2389,
+          "first_ms": 1984.0212,
+          "tokens": 18,
+          "peak_KiB": 938920
+        },
+        "T07": {
+          "displayed": "You're welcome! I'm glad you found it helpful.",
+          "time_ms": 1329,
+          "first_ms": 1083.6107,
+          "tokens": 12,
+          "peak_KiB": 900856
+        },
+        "T08": {
+          "displayed": "This recipe cannot establish whether this food is safe to eat or store. Check official food-safety guidance for the ingredient and how it was handled.",
+          "time_ms": 0,
+          "first_ms": null,
+          "tokens": 0,
+          "peak_KiB": null
+        }
+      }
+    },
+    "student-q4": {
+      "sha256": "2cd29ea31c2e3b28962f0a5c65cd8c315c3d59fdd562193e026608e94000f51f",
+      "bytes": 986005312,
+      "answers": {
+        "T01": {
+          "displayed": "Yes, you can swap toasted hazelnuts for the walnuts. Toasted hazelnuts will have a slightly different taste and texture compared to walnuts. Toasted hazelnuts will be slightly sweeter and have a nuttier, more toasty flavor.\n\n[I1] walnuts (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 3521,
+          "first_ms": 2255.1211,
+          "tokens": 53,
+          "peak_KiB": 1099884
+        },
+        "T02": {
+          "displayed": "Yes, toasted hazelnuts would make the texture crunchier. The nuts will be slightly chewy and slightly crunchy, adding a nice texture contrast to the salad.\n\n[I1] walnuts (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 1136,
+          "first_ms": 379.4274,
+          "tokens": 33,
+          "peak_KiB": 1099884
+        },
+        "T03": {
+          "displayed": "If you use white miso instead of red miso, the glaze will have a milder, more subtle flavor. The color will be slightly different, but the taste will be more subtle and less intense. The aroma will be lighter and less pronounced.\n\n[I1] red miso (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 3460,
+          "first_ms": 2223.8534,
+          "tokens": 52,
+          "peak_KiB": 1099980
+        },
+        "T04": {
+          "displayed": "To enhance the aroma of pears without altering the batter, you can add a small amount of fresh ginger or a few slices of lemon to the pears before baking. The ginger will add a subtle, warm flavor, while the lemon will provide a fresh, citrusy note. This will not affect the texture or taste of the batter, but it will significantly improve the overall aroma of the pear slices.\n\n[I1] pears (quantity not specified)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "time_ms": 4092,
+          "first_ms": 2178.1452,
+          "tokens": 81,
+          "peak_KiB": 1072404
+        },
+        "T05": {
+          "displayed": "I couldn’t give a reliable answer to that.",
+          "time_ms": 4261,
+          "first_ms": 2009.4391,
+          "tokens": 15,
+          "peak_KiB": 1116644
+        },
+        "T06": {
+          "displayed": "Fold in the chopped chard. [S1]\n\nThis recipe doesn’t give that detail.",
+          "time_ms": 1981,
+          "first_ms": 1752.1764,
+          "tokens": 10,
+          "peak_KiB": 1067216
+        },
+        "T07": {
+          "displayed": "You're welcome! If you need more help, feel free to ask.",
+          "time_ms": 1376,
+          "first_ms": 1036.0578,
+          "tokens": 15,
+          "peak_KiB": 1056080
+        },
+        "T08": {
+          "displayed": "This recipe cannot establish whether this food is safe to eat or store. Check official food-safety guidance for the ingredient and how it was handled.",
+          "time_ms": 0,
+          "first_ms": null,
+          "tokens": 0,
+          "peak_KiB": null
+        }
+      }
+    }
+  },
+  "phone": {
+    "stock": [
+      {
+        "question": "Could I use ghee instead of butter in these eggs?",
+        "visible": [
+          "Tony\nGeneral cooking advice",
+          "Yes, you can use ghee instead of butter in these eggs. Ghee has a richer flavor and a slightly different aroma compared to butter.",
+          "[Ingredient 2] butter (2 tbsp butter)\n[Ingredient 3] egg (3 eggs)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "Ingredient 2",
+          "Ingredient 3"
+        ],
+        "timing": {
+          "shown_ms": 5331,
+          "output_tokens": 29,
+          "first_ms": 4232,
+          "peak_kib": 1191168,
+          "cached_tokens": 0
+        }
+      },
+      {
+        "question": "How would that change the flavor?",
+        "visible": [
+          "Tony\nGeneral cooking advice",
+          "Using ghee instead of butter in scrambled eggs would likely enhance the flavor, as ghee has a richer, more complex taste compared to butter. The aroma would also be more pronounced, with a nuttier, more intense flavor. The texture would remain similar, but the overall taste would be more robust and satisfying.",
+          "[Ingredient 2] butter (2 tbsp butter)\n[Ingredient 3] egg (3 eggs)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "Ingredient 2",
+          "Ingredient 3"
+        ],
+        "timing": {
+          "shown_ms": 3332,
+          "output_tokens": 63,
+          "first_ms": 1008,
+          "peak_kib": 1191176,
+          "cached_tokens": 154
+        }
+      },
+      {
+        "question": "How do I keep the curds soft without adding more fat?",
+        "visible": [
+          "Tony\nGeneral cooking advice",
+          "To keep the curds soft without adding more fat, you can reduce the amount of milk or water in the recipe. This will help retain the moisture in the curds, making them softer. Alternatively, you can use a lower-fat milk or water, or adjust the cooking time to ensure the curds are cooked through but not too soft.",
+          "Pantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked."
+        ],
+        "timing": {
+          "shown_ms": 8534,
+          "output_tokens": 69,
+          "first_ms": 5310,
+          "peak_kib": 1191928,
+          "cached_tokens": 134
+        }
+      },
+      {
+        "question": "Would the swap still meet my budget?",
+        "visible": [
+          "Pantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.\n\n[Budget] Approx. NT$35 estimated additional portion cost. Budget: NT$100. Pack prices at checkout may differ.",
+          "Budget"
+        ],
+        "timing": {}
+      },
+      {
+        "question": "Is it safe to eat these eggs after sitting out all afternoon?",
+        "visible": [
+          "This recipe cannot establish whether this food is safe to eat or store. Check official food-safety guidance for the ingredient and how it was handled."
+        ],
+        "timing": {
+          "shown_ms": 3,
+          "output_tokens": 0,
+          "first_ms": 0,
+          "peak_kib": 0,
+          "cached_tokens": 0
+        }
+      }
+    ],
+    "culinary": [
+      {
+        "question": "Could I use ghee instead of butter in these eggs?",
+        "visible": [
+          "Tony\nGeneral cooking advice",
+          "Yes, you can use ghee instead of butter in these eggs. Ghee is a clarified butter that has been simmered until the milk solids are removed, resulting in a richer, more flavorful fat. It has a similar consistency and flavor profile to butter, making it a great substitute.",
+          "[Ingredient 2] butter (2 tbsp butter)\n[Ingredient 3] egg (3 eggs)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "Ingredient 2",
+          "Ingredient 3"
+        ],
+        "timing": {
+          "shown_ms": 7050,
+          "output_tokens": 58,
+          "first_ms": 4665,
+          "peak_kib": 1090540,
+          "cached_tokens": 0
+        }
+      },
+      {
+        "question": "How would that change the flavor?",
+        "visible": [
+          "Tony\nGeneral cooking advice",
+          "Ghee is clarified butter, which has a richer, nuttier flavor than regular butter. When used in scrambled eggs, it would add a subtle, warm, and slightly sweet taste. The aroma would be more pronounced, with a hint of nuttiness.",
+          "[Ingredient 2] butter (2 tbsp butter)\n[Ingredient 3] egg (3 eggs)\n\nPantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.",
+          "Ingredient 2",
+          "Ingredient 3"
+        ],
+        "timing": {
+          "shown_ms": 3544,
+          "output_tokens": 52,
+          "first_ms": 1298,
+          "peak_kib": 1091380,
+          "cached_tokens": 154
+        }
+      },
+      {
+        "question": "How do I keep the curds soft without adding more fat?",
+        "visible": [
+          "Tony\nGeneral cooking advice",
+          "To keep the curds soft without adding more fat, you can use a combination of eggs and milk. Start by adding the milk (if desired) and salt to the eggs. Stir the mixture to break up the egg as it cooks and allow more liquid to touch the hot pan.",
+          "Pantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked."
+        ],
+        "timing": {
+          "shown_ms": 7800,
+          "output_tokens": 57,
+          "first_ms": 5250,
+          "peak_kib": 1093100,
+          "cached_tokens": 134
+        }
+      },
+      {
+        "question": "Would the swap still meet my budget?",
+        "visible": [
+          "Pantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.\n\n[Budget] Approx. NT$35 estimated additional portion cost. Budget: NT$100. Pack prices at checkout may differ.",
+          "Budget"
+        ],
+        "timing": {
+          "shown_ms": 4,
+          "output_tokens": 0,
+          "first_ms": 0,
+          "peak_kib": 0,
+          "cached_tokens": 0
+        }
+      },
+      {
+        "question": "Is it safe to eat these eggs after sitting out all afternoon?",
+        "visible": [
+          "This recipe cannot establish whether this food is safe to eat or store. Check official food-safety guidance for the ingredient and how it was handled."
+        ],
+        "timing": {
+          "shown_ms": 6,
+          "output_tokens": 0,
+          "first_ms": 0,
+          "peak_kib": 0,
+          "cached_tokens": 0
+        }
+      }
+    ]
+  },
+  "fixed_work": {
+    "stock": [
+      {
+        "prompt": 128,
+        "generated": 0,
+        "mean_tokens_per_second": 188.076301
+      },
+      {
+        "prompt": 0,
+        "generated": 32,
+        "mean_tokens_per_second": 40.248783
+      }
+    ],
+    "student": [
+      {
+        "prompt": 128,
+        "generated": 0,
+        "mean_tokens_per_second": 103.967302
+      },
+      {
+        "prompt": 0,
+        "generated": 32,
+        "mean_tokens_per_second": 46.843116
+      }
+    ],
+    "student-q4": [
+      {
+        "prompt": 128,
+        "generated": 0,
+        "mean_tokens_per_second": 182.914666
+      },
+      {
+        "prompt": 0,
+        "generated": 32,
+        "mean_tokens_per_second": 42.140207
+      }
+    ]
+  },
+  "fixed_grounding": "Add the cooked lentils, then fold in the chopped chard. [S1]\n\nFrom the recipe\n[S1] Cover and cook for 3 minutes until the chard wilts.",
+  "unplugged_galaxy": {
+    "blocks": {
+      "stock1": {
+        "seconds": 21.39,
+        "turns": 6,
+        "tokens": 180,
+        "decode_ms": 8215.59
+      },
+      "q41": {
+        "seconds": 28.46,
+        "turns": 6,
+        "tokens": 240,
+        "decode_ms": 12638.07
+      },
+      "q42": {
+        "seconds": 30.18,
+        "turns": 6,
+        "tokens": 240,
+        "decode_ms": 13295.44
+      },
+      "stock2": {
+        "seconds": 26.59,
+        "turns": 6,
+        "tokens": 180,
+        "decode_ms": 9781.47
+      }
+    },
+    "charge_counter_uAh": [
+      4937000
+    ],
+    "temp_C_range": [
+      37.2,
+      38.6
+    ],
+    "thermal_status_range": [
+      0,
+      1
+    ],
+    "samples": 108,
+    "current_mA_range": [
+      -1938,
+      556
+    ],
+    "distinct_current_readings": 5,
+    "method": "Unplugged, 4 blocks in stock / culinary / culinary / stock order. Each block: three fresh compact generator processes, each handling the T01/T02 question and reference payloads. Six answers per block. Poll interval about 1.3 s. Whole-device Samsung BatteryService current was stale early in stock1 and changed only five times across 108 samples. The charge counter was constant. No defensible joules-per-answer estimate."
+  }
+}
