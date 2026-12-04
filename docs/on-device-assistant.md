@@ -52,3 +52,45 @@ On a fresh installation of the final debug APK over the test package, the accoun
 The budget and allergy answers used authoritative rules and recorded zero generated tokens. The physical controls also passed opt-in download, transfer cancellation, retry, removal confirmation, removal, reinstallation, answer cancellation and retry. The cold retry after a cancelled generation took 5.950 s in one run. The handset kept its original customer app. Its standalone Recipe Lab package was disabled after the integrated assistant worked. [Archived Phase 3C benchmarks and reproduction instructions](../backend/research/phase3a/OPTIMIZATION.md)
 
 The signed ARM64 review APK is 13,670,008 bytes (SHA-256 `5559a74c0f05e633c50a6d96a7a108c668940f21dc9f5ee8ac007b1226ff00b8`). Both APKs contain the 11 verified native binaries and Tony's original avatar. The model occupies another 1,117,320,736 bytes. These are short measurements on one phone. Whole-app memory, sustained battery use and thermal behavior of the integrated Flutter app were not measured in this run. The retained Phase 3C measurements cover the standalone runtime. Customer release remains on hold.
+
+## Phase 3D.1 conversational refinement, 4 December 2026
+
+On the Galaxy S24 Ultra, the Phase 3D build at `e0c20b5` returned “This recipe doesn’t give that detail” for a zucchini substitution, its texture follow-up and a greeting on the same live recipe. Each took 4–6 ms and generated zero tokens. The passage selector required the recipe author to name a substitution or explain a reason. The generation grammar and verifier also expected step citations. Relaxing the verifier alone could not have answered those questions.
+
+The integrated app now uses distinct paths for authored instructions, general culinary advice and conversation. Ingredient context includes the author's wording, units, preparation and available catalog guidance. Ordinary cooking questions can reach the model without an exact matching recipe sentence. A bounded conversation history resolves follow-ups. The recipe, its account and its applied search still define the session. General advice is labeled. Exact steps, quantities, original costs, pantry matches and filters have their own evidence. A suggested adaptation does not alter any Phase 1 decision.
+
+Four short, attributed references ship in the app. Tapping **Cooking reference** opens the local excerpt and publisher. **Read publication** opens the publisher when a browser and network are available. The reference covers an ingredient or technique. Suggested adaptations remain unverified for the modified dish. [Peppercorns, Royal Botanic Gardens, Kew](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:682369-1/general-information) · [Vegetable moisture and pan spacing, University of Vermont Extension, p. 6](https://www.uvm.edu/sites/default/files/media/atfrecipes_080119_local_5.pdf#page=6) · [Roasted vegetables, Oregon State University Extension](https://extension.oregonstate.edu/imported-publication/roasted-vegetables) · [Fresh and dried herbs, Health Canada](https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/cooking-skills/best-uses-fresh-dried-herbs.html).
+
+### Handset observations
+
+The comparison used the signed-in QA app and a live recommendation for **Roasted Potatoes with Onion and Pepper** under the original NT$100 budget, vegetarian filter and potato pantry selection. The source lists both chopped green pepper and a small measure of pepper seasoning. Android reported no active default network during the final substitution conversation.
+
+[View the Galaxy conversation and source buttons](ask-tony-refinement.webp)
+
+| Turn | What the cook saw |
+| --- | --- |
+| Zucchini in place of green pepper | Yes, you could use zucchini in place of the green pepper. The zucchini would release water as it cooks, creating a similar effect to the green pepper. Leave space between the zucchini pieces to allow for moisture escape and browning on the edges. |
+| Texture follow-up | Zucchini releases water as it cooks. Crowded pieces steam in that liquid and turn soft. Leave space between them so the moisture can escape and the edges can brown. |
+| Olive oil in Basic Scrambled Eggs | Yes, you can use olive oil instead of butter. The cook will notice a different flavor profile, with olive oil providing a distinct taste and aroma. The texture of the scrambled eggs will remain similar, but the taste will be more of an olive oil flavor. |
+| Flavor follow-up | Using olive oil instead of butter would give the eggs a slightly different flavor profile, with a hint of the olive oil's taste. |
+| Eggs sticking to the pan | If the eggs start sticking to the pan, you can try reducing the heat or adding a bit more oil to the pan. This will help the eggs cook more evenly and prevent sticking. |
+| Finishing with fresh herbs | Yes, you can finish the eggs with fresh herbs. Add them near the end of cooking to enhance the flavor without overpowering the dish. |
+| Thanks | You're welcome! I'm glad I could help. |
+
+A separate turn identified ordinary ground black pepper as a substitute for the recipe’s pepper seasoning. The reply quoted the authored ¼ teaspoon measure. The offline publisher excerpt distinguished peppercorn seasoning from chopped bell pepper. A budget follow-up showed the original approximate NT$15 additional portion cost and NT$100 limit, with the explicit warning that the swap had not been checked. During the offline checks a named-step request returned step 2, recommendation suitability showed the applied diet and pantry evidence, and the allergy question returned the personal-safety limitation. These three checks used zero generated tokens.
+
+| Measured turn, Galaxy S24 Ultra | Answer ready | First token | Output tokens | Reused input tokens | Helper peak RSS (KiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First potato turn, airplane mode | 5.685 s | 3.703 s | 52 | 0 | 1,192,568 |
+| Texture follow-up, airplane mode | 3.278 s | 1.138 s | 56 | 195 | 1,192,584 |
+| First scrambled-egg turn after process restart | 6.699 s | 4.711 s | 52 | 0 | 1,191,180 |
+| Scrambled-egg follow-up | 1.904 s | 0.930 s | 26 | 154 | 1,191,180 |
+| Acknowledgment | 1.487 s | 1.097 s | 11 | 11 | 1,191,248 |
+
+The first five timings came from the build used to inspect the final native launcher. A subsequent retrieval change required a whole subject heading to match before attaching a publication. On the installed delivery build the pan-sticking question took 5.661 s and carried no roasting citation. A fresh-herb question took 4.062 s and opened the Health Canada excerpt. Both builds use the same weights and native executable.
+
+Time starts at native question handling and ends with the displayed answer ready for Flutter. Output tokens count model work even when the verifier displays an excerpt. RSS is the native helper’s high-water mark. No new battery or sustained thermal measurement was taken for this change.
+
+The follow-up receives the earlier proposal as context. Speculative prose from the previous turn is left out so that it cannot be mistaken for evidence. An intermediate answer incorrectly said that crowding encouraged browning. Reference-backed follow-ups now check individual generated assertions against individual reference sentences. When those checks cannot support the explanation, Tony quotes the retrieved passage and links its publisher. General culinary suggestions outside the four references still depend on the small model. The olive-oil follow-up retained the right substitution but gave little sensory detail. These observations cover two English-language recipes on one handset. Customer promotion remains on hold.
+
+The verified signed review APK is 13,683,844 bytes (SHA-256 `345f2b957e853c796a1b0b07e2b2e20999615de3d849d72c6eac758e28b398b0`). Both APKs contain the source-pinned launcher, the same ten runtime libraries and Tony's original image. The optional model occupies 1,117,320,736 bytes.
