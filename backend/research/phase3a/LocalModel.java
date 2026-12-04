@@ -16,6 +16,7 @@ final class LocalModel {
     private static final long HEADROOM = 256L * 1024 * 1024;
     private static final String MODE = "compact";
     private static final int ADVICE = 0x100, CONVERSATION = 0x200;
+    private static final int TRADITIONAL = 0x400, SIMPLIFIED = 0x800;
     private final Context context;
     private final File program;
     private final ModelFiles models;
@@ -131,6 +132,7 @@ final class LocalModel {
         if (RecipeAnswer.directive(recipe) || RecipeAnswer.directive(q))
             throw new IOException("Unsupported instructions in recipe text.");
         int turnMode = 0;
+        int languageFlag = 0;
         String question = q;
         String reference = "";
         if (q.trim().startsWith("{")) {
@@ -143,11 +145,19 @@ final class LocalModel {
                 question = input.toString();
             }
             if (turnMode != 0) {
+                if (input.has("language")) {
+                    Object language = input.get("language");
+                    if ("zh-Hant".equals(language)) languageFlag = TRADITIONAL;
+                    else if ("zh-Hans".equals(language)) languageFlag = SIMPLIFIED;
+                    else throw new IOException("Invalid local answer language.");
+                }
                 Object current = input.opt("current_question");
                 if (!(current instanceof String) || ((String) current).trim().isEmpty())
                     throw new IOException("A current question is required.");
                 question = (String) current;
                 JSONObject context = new JSONObject();
+                JSONObject limits = input.optJSONObject("applied_limits");
+                if (limits != null) context.put("applied_limits", limits);
                 String guide = input.optString("cooking_reference", "");
                 if (!guide.isEmpty()) context.put("cooking_reference", guide);
                 String earlier = input.optString("previous_cooking_question", "");
@@ -217,7 +227,7 @@ final class LocalModel {
             DataOutputStream writer = session.writer;
             DataInputStream reader = session.reader;
             if (cold) frame(writer, prefix, 24576);
-            writer.writeInt(turnMode | history.length());
+            writer.writeInt(turnMode | languageFlag | history.length());
             for (int i = 0; i < history.length(); i++) {
                 JSONObject turn = history.getJSONObject(i);
                 frame(writer, turn.getString("question"), 1200);

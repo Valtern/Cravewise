@@ -37,7 +37,8 @@ final class RecipeChat {
     private static final Pattern UNQUALIFIED_ASSENT = Pattern.compile("(?i)^(?:yes|sure|absolutely|of course|correct|definitely)[.!?]+$");
     private static final Pattern TOPIC_CHANGE = Pattern.compile(
             "(?i)^(?:new (?:topic|question)|switch(?:ing)? (?:topics?|to)|(?:now|next) (?:about|for)|"
-            + "separate question|unrelated(?: question)?|moving on(?: to)?|let['’]s talk about)\\b[,:.!? ]*");
+            + "separate question|unrelated(?: question)?|moving on(?: to)?|let['’]s talk about)\\b[,:.!? ]*"
+            + "|^(?:[換换](?:[個个]|一[個个])?[話话][題题]|[另新]一?[個个][問问][題题]|另外[問问]|[換换]一?[個个][問问][題题])[,，:：。!? ]*");
     private static final Pattern SAFETY_FOLLOW = Pattern.compile(
             "(?i)^(?:(?:so|but|then|and)[, ]+)*(?:why(?: not)?[?.! ]*$|"
             + "(?:(?:how long|what temperature)(?: (?:would|will|does) (?:it|that) (?:take|need))?)[?.! ]*$|"
@@ -45,10 +46,62 @@ final class RecipeChat {
             + "(?:what if|even if) (?:it|they) (?:still )?(?:smells?|looks?)\\b|"
             + "(?:what (?:about|if)|even if|how about|(?:can|could|should|would) i|how long (?:do|should|would) i)\\b[^?.!]*?"
             + "\\b(?:eat|serve|keep|heat|cool|cook|boil|use|drink|taste) (?:it|them|that|those|this)"
-            + "(?=[?.!, ]*$|[, ]+(?:again|longer|more|less|further|until|even|if|with|at|for|now|cold|hot)\\b))");
+            + "(?=[?.!, ]*$|[, ]+(?:again|longer|more|less|further|until|even|if|with|at|for|now|cold|hot)\\b))"
+            + "|^(?:那|所以|可是|如果|那如果)?[,， ]*(?:[為为]什[麼么]|多久|[幾几]度|怎[麼么][辦办]|"
+            + "(?:它|[這这][樣样個个]|那[樣样個个])?(?:[還还]|能|可|要不要|行不行).{0,15}(?:吃|喝|煮|[熱热]|放|用|行|可以)|"
+            + "(?:看起[來来]|[聞闻]起[來来]).{0,15}(?:正常|[沒没][問題问题]{2}|如何))");
     // This changes presentation and context, never whether an ordinary message can get an answer.
     private static final Pattern SMALL_TALK = Pattern.compile("(?i)^(?:(?:hi|hey|hello|thanks?|thank you|bye|good (?:morning|evening|night))\\b|(?:you(?:['’]re| are)|that (?:was|did)|this (?:was|is)) .{0,25}(?:helpful|useless|help|answer|frustrat)|(?:who are you|how are you|let['’]s cook|can we cook together)\\b)");
     private static final Pattern REFERS_BACK = Pattern.compile("(?i)\\b(?:it|them|that|those|this swap|the swap|the (?:taste|texture|flavou?r|difference)|what would change)\\b");
+    private static final Pattern ZH_FOLLOW = Pattern.compile(
+        "^(?:那|所以|然[後后]|接著|接着)|[這这][樣样]|那[樣样]|它|剛[才剛]|刚[才刚]|"
+        + "(?:口感|味道|[為为]什[麼么]|多少|用量)(?:呢|[?？]|$)");
+    private static final Pattern ZH_TALK = Pattern.compile(
+        "^(?:你好|您好|嗨|哈[囉啰]|早安|晚安|[謝谢][謝谢]|感[謝谢]|再[見见]|你是[誰谁]|你好[嗎吗])");
+    private static final Pattern ZH_CHANGE = Pattern.compile(
+        "如果|假[設设]|改用|改成|[換换]成|替[代換换]|不[加放用]|[減减]半|加倍|"
+        + "[換换]掉|改[變变]|[沒没]有.{1,16}(?:怎[麼么]|可以)|[兩两]倍");
+    private static final Pattern ZH_OVERVIEW = Pattern.compile(
+        "做法|步[驟骤]|(?:[這这]道|[這这][個个]菜|食[譜谱]).{0,10}(?:如何做|怎[麼么]做)|"
+        + "^(?:怎[麼么]做|如何做)[?？ ]*$");
+    private static final Pattern ZH_STEP = Pattern.compile(
+        "第\\s*([1-9][0-9]{0,2}|[一二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九])\\s*步");
+    private static final Pattern ZH_NEXT = Pattern.compile("下一步|接下[來来](?:呢|要|怎[麼么]|做|[?？]|$)|然[後后]呢");
+    private static final Pattern ZH_TIME = Pattern.compile(
+        "多久|多[長长][時間时间]{2}|[幾几]分[鐘钟]?|[幾几]小[時时]|(?:烤|煮|蒸|[燉炖燜焖炸])[時時]間|(?:烤|煮|蒸|[燉炖燜焖炸])时间");
+    private static final Pattern ZH_TEMP = Pattern.compile(
+        "[幾几]度|多少度|[溫温]度|火候|用[什甚][麼么]火");
+    private static final Pattern SOURCE_TIME = Pattern.compile(
+        "(?i)\\b(?:seconds?|minutes?|hours?|secs?|mins?|hrs?)\\b|分[鐘钟]|小[時时]|秒");
+    private static final Pattern SOURCE_TEMP = Pattern.compile(
+        "(?i)°|\\b(?:celsius|fahrenheit|degrees?|(?:low|medium|high) heat)\\b|[攝摄華华]氏|[大小中弱文][火]");
+    private static final String ZH_UNITS = "(?:克|公斤|斤|毫升|公升|杯|大匙|小匙|湯匙|汤匙|勺|[顆颗個个片瓣滴份])";
+    private static final Pattern ZH_QUANTITY = Pattern.compile(
+        "^(?:.*?)(?:多少" + ZH_UNITS + "?|[幾几]" + ZH_UNITS + ")\\s*(.+)$"
+        + "|^(.+?)(?:要|需要|應該|应该|得)?(?:放|用|加)?(?:多少" + ZH_UNITS + "?|[幾几]" + ZH_UNITS
+        + "|的?(?:用量|份量|分量)(?:是多少|怎[麼么]算)?)$");
+    private static final Pattern ZH_SOURCE = Pattern.compile(
+        "原(?:食[譜谱]|做法)|[食菜][譜谱](?:[裡里中說说寫写上]|有|的)|照[食菜][譜谱]|"
+        + "第.{1,4}步|哪一步|哪[個个]步[驟骤]");
+    private static final String[][] ZH_ACTIONS = {
+        {"[預预][熱热]", "\\bpreheat\\w*\\b"}, {"烤|焗", "\\b(?:bak|roast)\\w*\\b"},
+        {"蒸", "\\bsteam\\w*\\b"}, {"炒", "\\b(?:fry|sauté|saute)\\w*\\b"},
+        {"煮|[燉炖燜焖]", "\\b(?:boil|cook|simmer|stew|braise)\\w*\\b"},
+        {"[靜静]置|休息", "\\b(?:rest|stand)\\b"}, {"浸泡|泡", "\\bsoak\\w*\\b"},
+        {"切", "\\b(?:cut|chop|slice|dice)\\w*\\b"}, {"放入|加入", "\\b(?:add|fold in|stir in)\\b"}
+    };
+    private static final String[][] ZH_INGREDIENTS = {
+        {"[鹽盐]|食[鹽盐]", "salt"}, {"海[鹽盐]", "sea salt"}, {"糖|砂糖|白糖", "sugar"},
+        {"紅糖|红糖", "brown sugar"}, {"[雞鸡]蛋|蛋", "egg"}, {"麵粉|面粉", "flour"},
+        {"橄[欖榄]油", "olive oil"}, {"油|食用油", "oil"}, {"奶油|黃油|黄油", "butter"},
+        {"牛奶", "milk"}, {"[醬酱]油", "soy sauce"}, {"水", "water"}, {"豆腐", "tofu"},
+        {"[蔥葱]", "scallion"}, {"洋[蔥葱]", "onion"}, {"大蒜|蒜", "garlic"}, {"薑|姜", "ginger"},
+        {"核桃|胡桃", "walnut"}, {"榛[果子]", "hazelnut"}, {"白味噌|白味增", "white miso"},
+        {"[紅红]味噌|[紅红]味增", "red miso"}, {"味噌|味增", "miso"},
+        {"茄子", "aubergine"}, {"[馬马][鈴铃]薯|土豆", "potato"}, {"梨|梨子", "pear"},
+        {"扁豆|小扁豆", "lentil"}
+    };
+    private static final Pattern QUOTED_STEP = Pattern.compile("^\\[(S[1-9]\\d{0,2})\\] ");
     private static final String NEED_STEP = "Which step or ingredient do you mean in this recipe?";
     private static final String NO_REPLY = "I couldn’t give a reliable answer to that.";
     private static final String ORIGINAL = "Pantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.";
@@ -76,12 +129,29 @@ final class RecipeChat {
         }
     }
 
+    private static final Pattern FOOD_STORAGE = Pattern.compile(
+            "(?i)left out|sat out|sitting out|room temperature|overnight|unrefrigerated|on the counter|"
+            + "out all night|room temp|[常室][溫温]|隔夜|[過过]夜|放.{0,8}(?:一晚|一夜)");
+    private boolean storageContext;
+
+    private String safetyReply(String warning, RecipeAnswer.Language language, boolean storageQuestion) {
+        String message = RecipeAnswer.localized(warning, language);
+        if (!storageQuestion || !RecipeAnswer.FOOD_SAFETY.equals(warning)) return message;
+        String storage = passages.guideText("G7", language);
+        return storage == null ? message : message + "\n\n" + cited("G7", storage);
+    }
+
     synchronized String preflight(String question) throws JSONException {
-        if (RecipeAnswer.directive(prefix.toString())) return RecipeAnswer.INSTRUCTION_WARNING;
+        RecipeAnswer.Language language = RecipeAnswer.language(question);
+        if (RecipeAnswer.directive(prefix.toString()))
+            return RecipeAnswer.localized(RecipeAnswer.INSTRUCTION_WARNING, language);
         String reply = RecipeAnswer.preflight(question, meal);
-        if (reply == null && safetyContext != null && SAFETY_FOLLOW.matcher(RecipeAnswer.normalized(question)).find())
-            return safetyContext;
-        return reply;
+        String plain = RecipeAnswer.normalized(question);
+        if (reply == null && safetyContext != null && !TOPIC_CHANGE.matcher(plain).find()
+                && SAFETY_FOLLOW.matcher(plain).find())
+            return safetyReply(safetyContext, language, storageContext);
+        return RecipeAnswer.localized(RecipeAnswer.FOOD_SAFETY, language).equals(reply)
+                ? safetyReply(RecipeAnswer.FOOD_SAFETY, language, FOOD_STORAGE.matcher(plain).find()) : reply;
     }
 
     RecipeChat(JSONObject meal, JSONObject response) throws JSONException {
@@ -102,11 +172,17 @@ final class RecipeChat {
         Turn finished = pending;
         pending = null;
         if (finished == null || !finished.question.equals(q) || !finished.shown.equals(shown)) return;
-        if (RecipeAnswer.FOOD_SAFETY.equals(shown) || RecipeAnswer.DIET_SAFETY.equals(shown)) {
-            safetyContext = shown;
-            return;
+        RecipeAnswer.Language language = RecipeAnswer.language(q);
+        for (String warning : new String[]{RecipeAnswer.FOOD_SAFETY, RecipeAnswer.DIET_SAFETY}) {
+            boolean storage = shown.contains("[G7]");
+            if (safetyReply(warning, language, storage).equals(shown)) {
+                storageContext = storage;
+                safetyContext = warning;
+                return;
+            }
         }
-        if (RecipeAnswer.preflight(q, meal) != null || RecipeAnswer.INSTRUCTION_WARNING.equals(shown)) return;
+        if (RecipeAnswer.preflight(q, meal) != null
+                || RecipeAnswer.localized(RecipeAnswer.INSTRUCTION_WARNING, language).equals(shown)) return;
         if (TOPIC_CHANGE.matcher(RecipeAnswer.normalized(q)).find()) {
             history.clear();
             safetyContext = null;
@@ -316,10 +392,242 @@ final class RecipeChat {
     private static JSONArray modelHistory(List<Turn> turns) throws JSONException {
         JSONArray result = new JSONArray();
         for (Turn turn : turns.subList(Math.max(0, turns.size() - 3), turns.size())) {
-            if (turn.context.isEmpty() || turn.topic.length() > 300 || turn.context.length() > 600) continue;
-            result.put(new JSONObject().put("question", turn.question).put("shown", turn.context));
+            if (turn.question.length() > 300 || RecipeAnswer.directive(turn.question)) continue;
+            String context = turn.context;
+            if (context.length() > 420 || RecipeAnswer.directive(context)) context = "";
+            result.put(new JSONObject().put("question", turn.question).put("shown", context));
         }
         return result;
+    }
+
+    private void addCookingLimits(JSONObject input) throws JSONException {
+        JSONObject limits = new JSONObject();
+        for (String key : new String[]{"diet_filters", "excluded_ingredients"}) {
+            JSONArray values = prefix.optJSONArray(key);
+            if (values != null && values.length() != 0) limits.put(key, values);
+        }
+        if (limits.length() != 0) input.put("applied_limits", limits);
+    }
+
+    private boolean respectsConstraints(String reply, String question, List<Turn> turns) throws JSONException {
+        if (!RecipeAnswer.respectsConstraints(reply, question)) return false;
+        for (Turn turn : turns)
+            if (!RecipeAnswer.respectsConstraints(reply, turn.question)) return false;
+        JSONArray excluded = prefix.optJSONArray("excluded_ingredients");
+        if (excluded != null) for (int i = 0; i < excluded.length(); i++) {
+            String name = excluded.getString(i);
+            if (!RecipeAnswer.respectsConstraints(reply, "exclude " + name)) return false;
+            for (String[] alias : ZH_INGREDIENTS)
+                if (alias[1].equalsIgnoreCase(name) && Pattern.compile(alias[0]).matcher(reply).find()) return false;
+        }
+        JSONArray filters = prefix.getJSONArray("diet_filters");
+        for (int i = 0; i < filters.length(); i++) {
+            String filter = filters.getString(i);
+            if (!filter.equals("vegan") && !filter.equals("vegetarian")
+                    && !RecipeAnswer.respectsConstraints(reply, "exclude " + filter)) return false;
+        }
+        return true;
+    }
+
+    private static int stepNumber(String value) {
+        if (value.charAt(0) <= '9') return Integer.parseInt(value);
+        String numerals = "零一二三四五六七八九";
+        int tens = value.indexOf('十');
+        if (tens < 0) return numerals.indexOf(value.charAt(0));
+        return (tens == 0 ? 1 : numerals.indexOf(value.charAt(0))) * 10
+                + (tens + 1 == value.length() ? 0 : numerals.indexOf(value.charAt(tens + 1)));
+    }
+
+    private String mandarinAmount(String part, Turn prior) throws JSONException {
+        String text = part.replaceFirst("[嗎吗呢呀啊 ]+$", "");
+        Matcher quantity = ZH_QUANTITY.matcher(text);
+        if (!quantity.matches()) return null;
+        String subject = (quantity.group(1) == null ? quantity.group(2) : quantity.group(1)).trim()
+                .replaceFirst("^(?:[請请][問问]\\s*|(?:[食菜][譜谱]|原方)(?:[裡里中上](?:的)?|的)?\\s*)+", "");
+        if (subject.matches("(?:它|[這这那][個个種种]|[這这那][項项])") && prior != null
+                && prior.ingredient != null)
+            return cited(prior.ingredient, evidence.getString(prior.ingredient));
+        for (String[] alias : ZH_INGREDIENTS) {
+            if (subject.matches(alias[0])) {
+                subject = alias[1];
+                break;
+            }
+        }
+        return passages.ingredientAmount(subject);
+    }
+
+    private String mandarinStep(String part, String focus, boolean time, boolean temperature) {
+        Matcher step = ZH_STEP.matcher(part);
+        if (step.find()) {
+            String id = "S" + stepNumber(step.group(1));
+            return step.find() ? null : id;
+        }
+        if (ZH_NEXT.matcher(part).find())
+            return focus == null ? null : "S" + (Integer.parseInt(focus.substring(1)) + 1);
+        if (focus != null && ZH_FOLLOW.matcher(part).find()) return focus;
+        for (String[] action : ZH_ACTIONS) {
+            if (!Pattern.compile(action[0]).matcher(part).find()) continue;
+            Pattern verb = Pattern.compile(action[1], Pattern.CASE_INSENSITIVE);
+            String found = null;
+            for (int i = 1; evidence.has("S" + i); i++) {
+                String id = "S" + i, excerpt = evidence.optString(id);
+                if (!(verb.matcher(excerpt).find() || Pattern.compile(action[0]).matcher(excerpt).find())
+                        || time && !SOURCE_TIME.matcher(excerpt).find()
+                        || temperature && !SOURCE_TEMP.matcher(excerpt).find()) continue;
+                if (found != null) return null;
+                found = id;
+            }
+            return found;
+        }
+        return null;
+    }
+
+    private String mandarinQuote(String id) throws JSONException {
+        if (id == null || !evidence.has(id)) return null;
+        String text = evidence.getString(id);
+        if (RecipeAnswer.directive(text)
+                || id.startsWith("S") && RecipeAnswer.unsafeProse(RecipeAnswer.normalized(text))) return null;
+        return cited(id, text);
+    }
+
+    private JSONObject mandarinAnswer(String question, String current, RecipeAnswer.Language language,
+            List<Turn> completed, Generator generator, long start) throws Exception {
+        JSONObject run = new JSONObject();
+        Turn prior = completed.isEmpty() ? null : completed.get(completed.size() - 1);
+        String focus = prior == null || prior.passage == null ? null : prior.passage.id;
+        if (focus == null && prior != null) {
+            Matcher quote = QUOTED_STEP.matcher(prior.context);
+            while (quote.find()) focus = quote.group(1);
+        }
+        String unknown = RecipeAnswer.localized(RecipeAnswer.UNKNOWN, language);
+        String clarify = language.zh("你指的是食譜裡的哪個步驟或食材？", "你指的是食谱里的哪个步骤或食材？");
+        String original = language.zh("以下是原食譜的資料。更改後的結果尚未核對。", "以下是原食谱的信息。更改后的结果尚未核对。");
+        String uncertain = language.zh("我無法可靠回答這個問題。", "我无法可靠回答这个问题。");
+        Set<String> answer = new LinkedHashSet<>();
+        List<String> open = new ArrayList<>();
+        String context = "", ingredient = null;
+        boolean follow = prior != null && ZH_FOLLOW.matcher(current).find();
+        boolean change = ZH_CHANGE.matcher(current).find() || follow && prior.change;
+        String[] parts = current.split("[?？。;；]+");
+        if (parts.length > 4) return result(run, question, clarify, null, start);
+        for (String part : parts) {
+            part = part.trim();
+            if (part.isEmpty()) continue;
+            String fields = part.matches(".*(?:推[薦荐]|[適适]合我|[選选][這这]道|符合我的[需條条]).*") ? "RDPB" : "";
+            if (fields.isEmpty()) {
+                fields = (RecipeAnswer.ZH_DIET.matcher(part).find() ? "D" : "")
+                        + (RecipeAnswer.ZH_PANTRY.matcher(part).find() ? "P" : "")
+                        + (RecipeAnswer.ZH_BUDGET.matcher(part).find() ? "B" : "");
+            }
+            if (fields.isEmpty() && part.matches(".*(?:食材清[單单]|(?:哪些|需要[什甚][麼么])食材|[什甚][麼么]材料).*"))
+                fields = "I";
+            if (!fields.isEmpty()) {
+                if (change) answer.add(original);
+                for (int i = 0; i < fields.length(); i++) {
+                    String quote = mandarinQuote(fields.substring(i, i + 1));
+                    answer.add(quote == null ? unknown : quote);
+                }
+                continue;
+            }
+            boolean time = ZH_TIME.matcher(part).find(), temperature = ZH_TEMP.matcher(part).find();
+            boolean amount = !time && !temperature && (ZH_QUANTITY.matcher(part.replaceFirst("[嗎吗呢呀啊 ]+$", "")).matches()
+                    || part.matches("^(?:那[麼么]?)?(?:要用|要放|要加)?(?:多少|用量)[呢嗎吗 ]*$"));
+            if (amount) {
+                String quote = change ? null : mandarinAmount(part, prior);
+                if (quote == null && !change && prior != null && prior.ingredient != null
+                        && part.matches("^(?:那[麼么]?)?(?:要用|要放|要加)?(?:多少|用量)[呢嗎吗 ]*$"))
+                    quote = mandarinQuote(prior.ingredient);
+                answer.add(quote == null ? (change ? uncertain : unknown) : quote);
+                if (quote != null) {
+                    ingredient = ingredient == null ? singleIngredient(quote) : "";
+                    context = quote;
+                }
+                continue;
+            }
+            boolean overview = ZH_OVERVIEW.matcher(part).find() && !ZH_STEP.matcher(part).find()
+                    && !ZH_NEXT.matcher(part).find();
+            if (time || temperature || overview || ZH_STEP.matcher(part).find()
+                    || ZH_NEXT.matcher(part).find() || ZH_SOURCE.matcher(part).find()) {
+                if (change) {
+                    answer.add(uncertain);
+                    continue;
+                }
+                String id = overview && !time && !temperature ? "S1" : mandarinStep(part, focus, time, temperature);
+                String quote = mandarinQuote(id);
+                if (quote == null) {
+                    answer.add(id == null ? clarify : unknown);
+                } else {
+                    answer.add(quote);
+                    context = quote;
+                    focus = id;
+                    if (time && !SOURCE_TIME.matcher(quote).find() || temperature && !SOURCE_TEMP.matcher(quote).find())
+                        answer.add(unknown);
+                    if (overview && !time && !temperature) {
+                        for (int i = 2; i <= 3; i++) {
+                            String next = mandarinQuote("S" + i);
+                            if (next == null) break;
+                            answer.add(next);
+                            context = next;
+                            focus = "S" + i;
+                        }
+                        if (evidence.has("S" + (Integer.parseInt(focus.substring(1)) + 1)))
+                            answer.add(language.zh("可以接著問下一步。", "可以接着问下一步。"));
+                    }
+                }
+                continue;
+            }
+            open.add(part);
+        }
+        if (!open.isEmpty()) {
+            String topic = TextUtils.join("？", open);
+            boolean conversation = answer.isEmpty() && open.size() == 1 && ZH_TALK.matcher(topic).find()
+                    && !topic.matches(".*(?:食材|怎[麼么]|如何|[烤炒煮蒸]).*");
+            JSONObject input = new JSONObject().put("mode", conversation ? "conversation" : "advice")
+                    .put("language", language == RecipeAnswer.Language.TRADITIONAL ? "zh-Hant" : "zh-Hans")
+                    .put("current_question", topic);
+            String guide = null;
+            if (!conversation) {
+                addCookingLimits(input);
+                // Match this question independently. Earlier advice is context for generation.
+                guide = passages.guideFor(topic, follow ? prior.topic : "", meal.getString("name"));
+                if (guide != null && (!respectsConstraints(passages.guideText(guide), current, completed)
+                        || !respectsConstraints(passages.guideText(guide, language), current, completed))) guide = null;
+                StringBuilder ingredientNames = new StringBuilder(topic);
+                for (String[] alias : ZH_INGREDIENTS)
+                    if (Pattern.compile(alias[0]).matcher(topic).find()) ingredientNames.append(' ').append(alias[1]);
+                input.put("relevant_ingredients", passages.ingredientContext(ingredientNames.toString(), ""));
+            }
+            if (follow && focus != null) {
+                String quote = mandarinQuote(focus);
+                if (quote != null) input.put("relevant_passages", new JSONObject().put(focus, evidence.getString(focus)));
+            }
+            String reply = null;
+            if (guide != null) {
+                // A translated publication is authoritative as an excerpt. Use it directly.
+                // Keep its text in history so a follow-up can reason about the actual technique.
+                context = passages.guideText(guide, language);
+                answer.add(cited(guide, context));
+            } else {
+                run = generator.generate(meal.getString("name"), follow ? modelHistory(Collections.singletonList(prior)) : new JSONArray(),
+                        input.toString());
+                reply = RecipeAnswer.openReply(run.optString("raw"), language);
+            }
+            if (guide == null && (reply == null || !respectsConstraints(reply, current, completed)
+                    || !conversation && reply.matches("^(?:可以|行|是的|[當当]然|[沒没][問问][題题])[。.!?]+$"))) {
+                answer.add(uncertain);
+            } else if (reply != null) {
+                if (conversation) run.put("answer_kind", "conversation");
+                else run.put("advice", reply);
+                answer.add(reply);
+                if (context.isEmpty()) context = reply;
+            }
+            if (change && !context.isEmpty()) answer.add(language.zh(
+                    "食材替換或做法調整後，尚未核對預算、庫存及飲食限制。",
+                    "食材替换或做法调整后，尚未核对预算、库存及饮食限制。"));
+        }
+        if (answer.isEmpty()) answer.add(clarify);
+        return result(run, question, TextUtils.join("\n\n", answer), null,
+                "".equals(ingredient) ? null : ingredient, current, context, change, start);
     }
 
     JSONObject answer(String question, Generator generator) throws Exception {
@@ -333,6 +641,11 @@ final class RecipeChat {
         current = RecipePassages.SOURCE_LEAD.matcher(current).replaceFirst("$1 ");
         if (current.isEmpty()) return result(run, question, NEED_STEP, null, start);
         if (TOPIC_CHANGE.matcher(RecipeAnswer.normalized(question)).find()) completed.clear();
+        RecipeAnswer.Language language = RecipeAnswer.language(current);
+        if (language == RecipeAnswer.Language.UNCERTAIN)
+            return result(run, question, "I’m not sure I understood the question. Please try English or Mandarin.\n"
+                    + "我不確定是否理解你的問題，請試著用中文或英文提問。", null, start);
+        if (language.mandarin()) return mandarinAnswer(question, current, language, completed, generator, start);
 
         Turn prior = null;
         for (Turn turn : completed)
@@ -353,7 +666,7 @@ final class RecipeChat {
                 change |= part.matches("(?i).*\\b(?:if|with|without)\\b.*");
                 continue;
             }
-            boolean explicitSource = SOURCE_REQUEST.matcher(part).find() || RecipePassages.namedStep(part)
+            boolean explicitSource = SOURCE_REQUEST.matcher(part).find() || RecipePassages.asksForStepText(part) || RecipePassages.namedStep(part)
                     || RecipePassages.follows(part) || RecipePassages.overview(part)
                     || !hypothetical && RecipePassages.asksAfterEvent(part);
             boolean original = explicitSource || !hypothetical;
@@ -402,21 +715,22 @@ final class RecipeChat {
             JSONObject input = new JSONObject().put("mode", conversation ? "conversation" : "advice")
                     .put("current_question", topic);
             if (!conversation) {
+                addCookingLimits(input);
                 String earlier = follow ? prior.topic : "";
                 JSONArray ingredients = passages.ingredientContext(topic, earlier);
                 input.put("relevant_ingredients", ingredients);
                 if (follow) input.put("previous_cooking_question", earlier);
-                guide = passages.guideFor(topic, earlier);
+                guide = passages.guideFor(topic, earlier, meal.getString("name"));
+                if (guide != null && !respectsConstraints(passages.guideText(guide), current, completed)) guide = null;
                 if (guide != null) input.put("cooking_reference", passages.guideText(guide));
                 if (!follow && !swap && ingredients.length() == 0)
                     input.put("relevant_passages", RecipePassages.json(passages.adviceContext(topic, focus)));
             }
-            // The proposed swap is already supplied for a follow-up. Replaying
-            // speculative prose as well can turn an earlier guess into a premise.
-            JSONArray turns = conversation || follow ? new JSONArray() : modelHistory(completed);
+            JSONArray turns = follow ? modelHistory(Collections.singletonList(prior)) : new JSONArray();
             run = generator.generate(meal.getString("name"), turns, input.toString());
             String reply = RecipeAnswer.openReply(run.optString("raw"));
-            if (follow && guide != null && reply != null)
+            if (reply != null && !respectsConstraints(reply, current, completed)) reply = null;
+            if (guide != null && reply != null)
                 reply = referenceExplanation(reply, passages.guideText(guide));
             if (reply != null && (conversation || !UNQUALIFIED_ASSENT.matcher(reply).matches())) {
                 if (conversation) run.put("answer_kind", "conversation");

@@ -23,7 +23,7 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        recipeAssistant = RecipeAssistant(this, flutterEngine.dartExecutor.binaryMessenger)
+        recipeAssistant = RecipeAssistant(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.cravewise.cravewise/fingerprint")
             .setMethodCallHandler(fingerprintVault::handle)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.cravewise.cravewise/updates")
@@ -83,12 +83,6 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
-    }
-
-    @Deprecated("Called by Android for the local review file picker")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        recipeAssistant?.onActivityResult(requestCode, resultCode, data)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {

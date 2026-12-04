@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:cravewise/core/network/api_client.dart';
 import 'package:cravewise/modules/assistant/assistant_evidence.dart';
 import 'package:cravewise/modules/assistant/assistant_service.dart';
-import 'package:cravewise/modules/assistant/widgets/assistant_model_panel.dart';
 import 'package:cravewise/modules/auth/models/customer.dart';
 import 'package:cravewise/modules/auth/providers/auth_provider.dart';
 import 'package:cravewise/modules/constraints/models/meal_constraints.dart';
@@ -57,96 +56,6 @@ class _ContainerRef implements WidgetRef {
 
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets(
-    'review import shows progress, cancellation and verification errors',
-    (tester) async {
-      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      var status = <String, dynamic>{
-        'supported': true,
-        'installed': false,
-        'canImportReview': true,
-      };
-      final calls = <String>[];
-      final messenger = binding.defaultBinaryMessenger;
-      messenger.setMockMethodCallHandler(_channel, (call) async {
-        calls.add(call.method);
-        if (call.method == 'status') return status;
-        if (call.method == 'importReview') {
-          status = {
-            'supported': true,
-            'canImportReview': true,
-            'downloading': true,
-            'stage': 'importing',
-            'received': 5,
-            'total': 10,
-          };
-        }
-        if (call.method == 'cancelDownload') {
-          status = {
-            'supported': true,
-            'canImportReview': true,
-            'stage': 'error',
-            'message':
-                'The review model failed verification. Try another file.',
-          };
-        }
-        return null;
-      });
-      addTearDown(() => messenger.setMockMethodCallHandler(_channel, null));
-      await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: AssistantModelPanel())),
-      );
-      await tester.pump();
-      expect(find.text('Download 1.12 GB'), findsOneWidget);
-      await tester.tap(find.text('Import review model file. 986 MB'));
-      await tester.pump();
-      await tester.pump();
-      expect(calls, contains('importReview'));
-      expect(find.text('Importing model: 50%'), findsOneWidget);
-      expect(find.bySemanticsLabel('Model import progress'), findsOneWidget);
-      await tester.tap(find.text('Cancel model transfer'));
-      await tester.pump();
-      await tester.pump();
-      expect(calls, contains('cancelDownload'));
-      expect(
-        find.text('The review model failed verification. Try another file.'),
-        findsOneWidget,
-      );
-    },
-  );
-
-  testWidgets(
-    'review import appears only when available and no model is installed',
-    (tester) async {
-      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      var status = <String, dynamic>{
-        'supported': false,
-        'canImportReview': true,
-      };
-      final messenger = binding.defaultBinaryMessenger;
-      messenger.setMockMethodCallHandler(_channel, (call) async => status);
-      addTearDown(() => messenger.setMockMethodCallHandler(_channel, null));
-      await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: AssistantModelPanel())),
-      );
-      await tester.pump();
-      expect(find.text('Import review model file. 986 MB'), findsNothing);
-      status = {
-        'supported': true,
-        'installed': true,
-        'reviewModel': true,
-        'canImportReview': true,
-      };
-      binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await tester.pump();
-      expect(find.text('Import review model file. 986 MB'), findsNothing);
-      expect(
-        find.text('Review model ready on this device. 986 MB.'),
-        findsOneWidget,
-      );
-    },
-  );
   testWidgets('installed model exposes a reachable composer above navigation', (
     tester,
   ) async {

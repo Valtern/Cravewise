@@ -1,14 +1,10 @@
 package dev.cravewise.recipeqa;
 
 import android.content.Context;
-import android.content.ContentResolver;
-import android.net.Uri;
-import android.os.CancellationSignal;
-import android.os.ParcelFileDescriptor;
-import android.system.Os;
 import android.os.SystemClock;
 import android.system.ErrnoException;
 import android.system.OsConstants;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -33,22 +29,12 @@ final class ModelDownload {
     }
 
     final ModelFiles files;
-    private final boolean allowReview;
-    private final ContentResolver resolver;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private Transfer transfer;
     private boolean removing;
     private String stage = "idle", message = "";
 
     private static final class Transfer {
-        final Uri source;
-        final ModelFiles.Pin pin;
-        final CancellationSignal signal = new CancellationSignal();
-
-        Transfer(Uri source) {
-            this.source = source;
-            pin = source == null ? ModelFiles.Pin.SMALL : ModelFiles.Pin.CULINARY;
-        }
         final long started = SystemClock.elapsedRealtime();
         volatile boolean cancelled, verifying;
         volatile long received;
@@ -60,26 +46,24 @@ final class ModelDownload {
     }
 
     private ModelDownload(Context context) {
-        allowReview = (context.getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
-        resolver = context.getApplicationContext().getContentResolver();
-        files = new ModelFiles(context.getNoBackupFilesDir(), allowReview);
+        files = new ModelFiles(context.getNoBackupFilesDir());
+        File oldCandidate = new File(context.getNoBackupFilesDir(),
+                "recipe-assistant-2cd29ea31c2e3b28962f0a5c65cd8c315c3d59fdd562193e026608e94000f51f.gguf");
         worker.execute(() -> {
             try { files.discardDownload(); } catch (IOException ignored) {}
+            // A retired preview model lives outside the active model paths. Retry cleanup on next launch.
+            oldCandidate.delete();
         });
     }
 
     synchronized Map<String, Object> status(boolean supported) {
-        ModelFiles.Selection selected = files.select();
-        boolean installed = selected != null;
-        long total = installed ? selected.pin.bytes : transfer == null ? ModelFiles.Pin.SMALL.bytes : transfer.pin.bytes;
+        boolean installed = files.select() != null;
         Map<String, Object> state = new HashMap<>();
         state.put("supported", supported);
         state.put("installed", installed);
         state.put("downloading", transfer != null && !removing);
-        state.put("received", installed ? total : transfer == null ? 0L : transfer.received);
-        state.put("total", total);
-        state.put("canImportReview", supported && canImport());
-        state.put("reviewModel", installed && selected.pin == ModelFiles.Pin.CULINARY);
+        state.put("received", installed ? ModelFiles.Pin.SMALL.bytes : transfer == null ? 0L : transfer.received);
+        state.put("total", ModelFiles.Pin.SMALL.bytes);
         String currentStage = stage, currentMessage = message;
         if (!supported) {
             currentStage = "unsupported";
@@ -88,9 +72,9 @@ final class ModelDownload {
             currentStage = "removing";
             currentMessage = "Removing the local model…";
         } else if (transfer != null) {
-            currentStage = transfer.cancelled ? "cancelling" : transfer.verifying ? "verifying" : transfer.source != null ? "importing" : "downloading";
+            currentStage = transfer.cancelled ? "cancelling" : transfer.verifying ? "verifying" : "downloading";
             currentMessage = transfer.cancelled ? "Cancelling the download…"
-                    : transfer.verifying ? "Checking the model…" : transfer.source != null ? "Importing the review model…" : "Downloading the local model…";
+                    : transfer.verifying ? "Checking the downloaded model…" : "Downloading the local model…";
         } else if (installed && stage.equals("idle")) {
             currentStage = "installed";
             currentMessage = "Local model installed.";
@@ -103,31 +87,14 @@ final class ModelDownload {
     synchronized boolean start() {
         if (removing) return false;
         if (transfer != null || files.select() != null) return true;
-        startTransfer(null);
-        return true;
-    }
-
-    synchronized boolean canImport() {
-        return allowReview && !removing && transfer == null && files.select() == null;
-    }
-
-    synchronized boolean importReview(Uri uri) {
-        if (!canImport() || uri == null || !"content".equals(uri.getScheme())) return false;
-        startTransfer(uri);
-        return true;
-    }
-
-    private void startTransfer(Uri uri) {
-        Transfer next = new Transfer(uri);
+        Transfer next = new Transfer();
         transfer = next;
         worker.execute(() -> download(next));
+        return true;
     }
 
     synchronized void cancel() {
-        if (transfer != null && !transfer.published) {
-            transfer.cancelled = true;
-            transfer.signal.cancel();
-        }
+        if (transfer != null && !transfer.published) transfer.cancelled = true;
     }
 
     synchronized boolean remove(Consumer<Boolean> done) {
@@ -155,20 +122,18 @@ final class ModelDownload {
     synchronized boolean mayGenerate() { return transfer == null && !removing; }
 
     private void download(Transfer next) {
-        String failure = next.source == null ? "The model download was interrupted. Check your connection and try again."
-                : "Could not read the review file. Choose the model saved on this device.";
+        String failure = "The model download was interrupted. Check your connection and try again.";
         boolean installed = false;
         try {
             files.discardDownload();
             next.check();
-            if (!files.hasDownloadSpace(next.pin)) {
+            if (!files.hasDownloadSpace()) {
                 failure = "Free at least 1.2 GB of device storage and try again.";
             } else {
-                if (next.source == null) fetch(next);
-                else readReview(next);
+                fetch(next);
                 synchronized (this) {
                     next.check();
-                    files.publishDownload(next.pin);
+                    files.publishDownload();
                     next.published = true;
                     installed = true;
                 }
@@ -177,8 +142,7 @@ final class ModelDownload {
         } catch (CancellationException ignored) {
             // A cancelled transfer cannot publish its partial file.
         } catch (ModelFiles.InvalidModel ignored) {
-            failure = next.source == null ? "The downloaded model failed verification. Try the download again."
-                    : "This file does not match the culinary review model. Choose the 986 MB review file.";
+            failure = "The downloaded model failed verification. Try the download again.";
         } catch (Exception error) {
             Throwable cause = error;
             while (cause != null) {
@@ -199,23 +163,12 @@ final class ModelDownload {
                         message = "Local model installed.";
                     } else if (next.cancelled) {
                         stage = "cancelled";
-                        message = next.source == null ? "Model download cancelled. You can start it again." : "Model import cancelled.";
+                        message = "Model download cancelled. You can start it again.";
                     } else {
                         stage = "error";
                         message = failure;
                     }
                 }
-            }
-        }
-    }
-
-    private void readReview(Transfer next) throws Exception {
-        // Local, seekable documents have a known length and support bounded, cancellable copying.
-        try (ParcelFileDescriptor fd = resolver.openFileDescriptor(next.source, "r", next.signal)) {
-            if (fd == null || !OsConstants.S_ISREG(Os.fstat(fd.getFileDescriptor()).st_mode)
-                    || fd.getStatSize() != next.pin.bytes) throw new ModelFiles.InvalidModel("Unexpected document size.");
-            try (InputStream in = new ParcelFileDescriptor.AutoCloseInputStream(fd)) {
-                files.writeDownload(in, next.pin, next::check, value -> next.received = value, () -> next.verifying = true);
             }
         }
     }
@@ -256,7 +209,7 @@ final class ModelDownload {
                         || (encoding != null && !"identity".equalsIgnoreCase(encoding)))
                     throw new ModelFiles.InvalidModel("Invalid model response.");
                 try (InputStream in = conn.getInputStream()) {
-                    files.writeDownload(in, next.pin, next::check, value -> next.received = value, () -> next.verifying = true);
+                    files.writeDownload(in, next::check, value -> next.received = value, () -> next.verifying = true);
                 }
                 return;
             } finally { conn.disconnect(); }

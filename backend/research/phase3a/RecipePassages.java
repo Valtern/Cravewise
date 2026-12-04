@@ -37,7 +37,27 @@ final class RecipePassages {
             + "how many (?:servings?|people)|(?:serving|portion) size|total (?:cook\\w* )?time)\\b");
     private static final Pattern NEXT = Pattern.compile("^(?:(?:and |so )?then|(?:and |so )?what(?:['’]s)?\\b.*\\b(?:next|afterwards|do now|after (?:it|this|that)))(?: in (?:the|this) recipe)?[?.! ]*$");
     private static final Pattern START = Pattern.compile("^(?:where|how|what)\\b.*\\b(?:start|begin|first step|do first)\\b");
-    private static final Pattern STEP = Pattern.compile("\\bstep\\s+(\\d{1,3})\\b");
+    private static final List<String> CARDINAL = Arrays.asList(
+            "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" "));
+    private static final List<String> ORDINAL = Arrays.asList(
+            "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split(" "));
+    private static final Pattern STEP = Pattern.compile("\\b(?:step|instruction)\\s+(?:number\\s+|#\\s*)?(\\d{1,3}|"
+            + TextUtils.join("|", CARDINAL) + ")\\b(?![- ](?:one|two|three|four|five|six|seven|eight|nine)\\b)"
+            + "|(?<![-\\w])(?:(" + TextUtils.join("|", ORDINAL) + ")|(\\d{1,3})(?:st|nd|rd|th))\\s+(?:step|instruction)\\b");
+    private static final Pattern STEP_CLAIM = Pattern.compile(
+            "\\b(?:steps?|instructions?)\\b.{0,35}\\b(?:say|says|said|tell|tells|mean|means|calls? for|asks? for)\\b"
+            + "|\\b(?:according to|read|repeat|quote|explain) (?:the )?(?:step|instruction)\\b");
+
+    static boolean asksForStepText(String text) { return STEP_CLAIM.matcher(lower(text)).find(); }
+
+    private static String sourceStepId(Matcher step) {
+        String cardinal = step.group(1);
+        if (cardinal != null) {
+            int index = CARDINAL.indexOf(cardinal);
+            return "S" + (index < 0 ? Integer.parseInt(cardinal) : index + 1);
+        }
+        return "S" + (step.group(3) == null ? ORDINAL.indexOf(step.group(2)) + 1 : Integer.parseInt(step.group(3)));
+    }
     static final Pattern SOURCE_LEAD = Pattern.compile("(?i)^(according to (?:the|this) (?:recipe|source)|as written),?\\s+");
     private static final Pattern THEN = Pattern.compile("(?i)(?:,\\s*|\\s+)(?:and\\s+)?then\\s+");
     private static final Pattern AFTER_EVENT = Pattern.compile("^what\\b.*\\b(?:happens?|comes?) after [\\p{L}].*");
@@ -126,8 +146,8 @@ final class RecipePassages {
     RecipePassages(JSONObject evidence) {
         for (int i = 1; evidence.has("G" + i); i++) {
             String id = "G" + i;
-            String[] fields = evidence.optString(id).split("\n", 4);
-            if (fields.length == 4) guides.put(id, fields);
+            String[] fields = evidence.optString(id).split("\n", -1);
+            if (fields.length == 4 || fields.length == 6) guides.put(id, fields);
         }
         for (int i = 1; evidence.has("I" + i); i++) {
             String id = "I" + i, line = evidence.optString(id);
@@ -208,9 +228,15 @@ final class RecipePassages {
         return TextUtils.join("\n\n", lines);
     }
 
-    String guideFor(String question, String previous) {
+    private static boolean hasHeading(String heading, Set<String> words, String text, Set<String> terms) {
+        return Character.UnicodeScript.of(heading.codePointAt(0)) == Character.UnicodeScript.HAN
+                ? text.contains(heading) : terms.containsAll(words);
+    }
+
+    String guideFor(String question, String previous, String recipeTitle) {
         Set<String> terms = words(question);
         Set<String> history = words(previous);
+        Set<String> title = words(recipeTitle);
         String best = null;
         int bestScore = 0;
         for (Map.Entry<String, String[]> entry : guides.entrySet()) {
@@ -218,10 +244,22 @@ final class RecipePassages {
             // Require a complete subject heading. Shared equipment or an
             // adjective alone cannot establish that a publication is relevant.
             for (String heading : entry.getValue()[0].split(" · ")) {
-                Set<String> subject = words(heading);
+                String[] scoped = heading.split(" / ", 2);
+                if (scoped.length == 2) {
+                    Set<String> dish = words(scoped[0]);
+                    if (!hasHeading(scoped[0], dish, recipeTitle, title)
+                            && !hasHeading(scoped[0], dish, question, terms)
+                            && !hasHeading(scoped[0], dish, previous, history)) continue;
+                }
+                String phrase = scoped[scoped.length - 1];
+                Set<String> subject = words(phrase);
                 if (subject.isEmpty()) continue;
-                if (terms.containsAll(subject)) score = Math.max(score, 10 + subject.size());
-                else if (history.containsAll(subject)) score = Math.max(score, subject.size());
+                boolean inQuestion = hasHeading(phrase, subject, question, terms);
+                // A previous ingredient can resolve "that oil", but a previous property
+                // cannot turn a new texture question into a question about flavour.
+                boolean inHistory = scoped.length == 1 && hasHeading(phrase, subject, previous, history);
+                if (inQuestion) score = Math.max(score, 10 + subject.size());
+                else if (inHistory) score = Math.max(score, subject.size());
             }
             if (score > bestScore) { best = entry.getKey(); bestScore = score; }
         }
@@ -229,6 +267,13 @@ final class RecipePassages {
     }
 
     String guideText(String id) { return guides.get(id)[1]; }
+
+    String guideText(String id, RecipeAnswer.Language language) {
+        String[] fields = guides.get(id);
+        if (fields == null) return null;
+        if (!language.mandarin() || fields.length != 6) return fields[1];
+        return fields[language == RecipeAnswer.Language.SIMPLIFIED ? 4 : 3];
+    }
 
     boolean mentionsIngredient(String question) { return !mentionedIngredients(question).isEmpty(); }
 
@@ -383,14 +428,18 @@ final class RecipePassages {
             return new Selection(Collections.singletonList(ordered.get(0)), false, false);
         Matcher explicit = STEP.matcher(q);
         if (explicit.find()) {
+            Set<String> ids = new LinkedHashSet<>();
+            do { ids.add(sourceStepId(explicit)); } while (explicit.find());
             List<Passage> step = new ArrayList<>();
             for (Passage passage : ordered)
-                if (passage.id.equals("S" + explicit.group(1))
+                if (ids.contains(passage.id)
                         && (!EXACT_TIME.matcher(q).find() || STATED_TIME.matcher(passage.text).find())
-                        && qualifies(passage, ASK_TIME.matcher(q).find(), ASK_HEAT.matcher(q).find(),
-                            false, false, false)) step.add(passage);
-            return new Selection(step, false, step.isEmpty());
+                        && qualifies(passage, ASK_TIME.matcher(q).find(), ASK_HEAT.matcher(q).find(), false, false, false))
+                    step.add(passage);
+            boolean missing = ids.stream().anyMatch(id -> step.stream().noneMatch(p -> p.id.equals(id)));
+            return new Selection(step, false, missing);
         }
+        if (asksForStepText(q)) return new Selection(Collections.emptyList(), true, false);
         Set<Passage> picked = new LinkedHashSet<>();
         Passage earlier = null;
         boolean ambiguous = false, missing = false;

@@ -33,3 +33,7 @@ python backend/research/phase3d2/compare.py --label review --model PATH_TO_MODEL
 ```
 
 The runner builds the app's Java evidence and verification code with the native generator. Windows-specific changes cover process startup, I/O and memory accounting. The separate raw Mandarin diagnostic can disable the output grammar and never supplies a displayed answer. For the original three-way comparison use the Phase 3D.1 versions of RecipeChat and RecipePassages from `0d8aded`. Running current sources includes the sequence-retrieval correction. Host and Galaxy answers, timings, checksums and fixed-work CPU speeds are in [observations.json](observations.json). Interpretation and handset results are in the [development record](../../../docs/on-device-assistant.md#phase-3d2-culinary-model-specialization-4-december-2026).
+
+## Phase 3E archive, 4 December 2026
+
+The integrated app now offers only the Phase 3D.1 publisher download. An upgrade removes the retired culinary preview from private storage. The weights, evaluation scripts, questions and observations from this experiment can be identified by their recorded checksums and paths. To reproduce the original application import and comparisons, use commit `ff5896f`. No new compression experiment was run for Phase 3E.

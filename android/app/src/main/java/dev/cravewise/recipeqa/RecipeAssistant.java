@@ -1,7 +1,6 @@
 package dev.cravewise.recipeqa;
 
-import android.app.Activity;
-import android.content.Intent;
+import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import io.flutter.plugin.common.BinaryMessenger;
@@ -31,9 +30,6 @@ public final class RecipeAssistant {
     private static final Pattern SOURCE_ID = Pattern.compile("[BPDRI]|G[1-9]|S[1-9]\\d{0,2}|I[1-9]\\d?");
     private static final String TIMING = "CraveWiseLocalTiming";
     private final boolean debugBuild;
-    private final Activity activity;
-    private static final int PICK_MODEL = 0x4357;
-    private MethodChannel.Result picker;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final MethodChannel channel;
     private final ModelDownload download;
@@ -54,8 +50,7 @@ public final class RecipeAssistant {
         Turn(MethodChannel.Result reply) { this.reply = reply; }
     }
 
-    public RecipeAssistant(Activity context, BinaryMessenger messenger) {
-        activity = context;
+    public RecipeAssistant(Context context, BinaryMessenger messenger) {
         debugBuild = (context.getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         download = ModelDownload.get(context);
         model = new LocalModel(context, download.files);
@@ -65,15 +60,6 @@ public final class RecipeAssistant {
     }
 
     public void resume() { foreground = true; }
-
-    public void onActivityResult(int request, int code, Intent data) {
-        if (request != PICK_MODEL || picker == null) return;
-        MethodChannel.Result reply = picker;
-        picker = null;
-        if (code != Activity.RESULT_OK) reply.success(null);
-        else if (debugBuild && model.supported() && data != null && download.importReview(data.getData())) reply.success(null);
-        else reply.error("unavailable", "The review model cannot be imported now.", null);
-    }
 
     public void pause() {
         foreground = false;
@@ -86,7 +72,6 @@ public final class RecipeAssistant {
 
     public void dispose() {
         disposed = true;
-        if (picker != null) { picker.success(null); picker = null; }
         channel.setMethodCallHandler(null);
         close();
         usedSessions.clear();
@@ -96,21 +81,6 @@ public final class RecipeAssistant {
 
     private void handle(MethodCall call, MethodChannel.Result result) {
         switch (call.method) {
-            case "importReview":
-                if (!debugBuild || !foreground || !model.supported() || picker != null || !download.canImport()) {
-                    result.error("unavailable", "The review model cannot be imported now.", null);
-                    return;
-                }
-                picker = result;
-                try {
-                    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                            .setType("*/*").putExtra(Intent.EXTRA_LOCAL_ONLY, true);
-                    activity.startActivityForResult(intent, PICK_MODEL);
-                } catch (RuntimeException unavailable) {
-                    picker = null;
-                    result.error("picker", "Android could not open the file picker.", null);
-                }
-                return;
             case "status":
                 Map<String, Object> state = download.status(model.supported());
                 if (turn != null) {
@@ -193,6 +163,8 @@ public final class RecipeAssistant {
         JSONObject applied = new JSONObject().put("craving", text(request.get("craving"), 4_096))
                 .put("available_ingredients", strings(request.get("available_ingredients")))
                 .put("restrictions", strings(request.get("restrictions")))
+                .put("excluded_ingredients", request.containsKey("excluded_ingredients")
+                        ? strings(request.get("excluded_ingredients")) : new JSONArray())
                 .put("budget", budget == null ? JSONObject.NULL : budget);
         chat = new RecipeChat(new JSONObject().put("name", text(meal.get("name"), 1_024)).put("evidence", evidence),
                 new JSONObject().put("request", applied).put("status", text(response.get("status"), 64))

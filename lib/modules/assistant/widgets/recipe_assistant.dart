@@ -297,15 +297,24 @@ class _RecipeAssistantState extends ConsumerState<RecipeAssistant> {
     );
   }
 
-  void _showSource(String id, String text) {
+  void _showSource(String id, String text, String answer) {
     final guide = culinaryReferences[id] == text ? text.split('\n') : null;
+    var excerpt = guide?[1] ?? text;
+    if (guide != null && guide.length == 6) {
+      for (final translation in guide.getRange(3, 5)) {
+        if (answer.contains(translation)) {
+          excerpt = translation;
+          break;
+        }
+      }
+    }
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(_sourceLabel(id)),
         content: SingleChildScrollView(
           child: SelectableText(
-            guide == null ? text : '${guide[1]}\n\n${guide[2]}',
+            guide == null ? text : '$excerpt\n\n${guide[2]}',
           ),
         ),
         actions: [
@@ -453,7 +462,7 @@ class _RecipeAssistantState extends ConsumerState<RecipeAssistant> {
                               for (final id in message.citations)
                                 TextButton.icon(
                                   onPressed: () =>
-                                      _showSource(id, evidence.sources[id]!),
+                                      _showSource(id, evidence.sources[id]!, message.text),
                                   icon: const Icon(
                                     Icons.article_outlined,
                                     size: 16,

@@ -64,7 +64,10 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
 
   void _syncTimer() {
     final active =
-        _foreground && (widget.generating || _status?['downloading'] == true);
+        _foreground &&
+        (widget.generating ||
+            _status?['downloading'] == true ||
+            _status?['stage'] == 'removing');
     if (!active) {
       _timer?.cancel();
       _timer = null;
@@ -169,27 +172,19 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
     final supported = status?['supported'] == true;
     final installed = status?['installed'] == true;
     final downloading = status?['downloading'] == true;
-    final importing = status?['stage'] == 'importing';
     final received = (status?['received'] as num?)?.toDouble() ?? 0;
     final total = (status?['total'] as num?)?.toDouble() ?? 0;
     final progress = total > 0 ? (received / total).clamp(0.0, 1.0) : null;
     final stage = status?['stage'];
     final stageText = switch (stage) {
-      'importing' =>
-        progress == null
-            ? 'Preparing model import...'
-            : 'Importing model: ${(progress * 100).floor()}%',
-      'verifying' => 'Checking the model...',
-      'cancelling' => 'Cancelling model transfer...',
+      'verifying' => 'Checking the downloaded model...',
+      'cancelling' => 'Cancelling download...',
       'removing' => 'Removing the model...',
-      'error' =>
-        (status?['message'] as String?)?.isNotEmpty == true
-            ? status!['message'] as String
-            : 'The model operation failed. Check storage and try again.',
-      'cancelled' =>
-        (status?['message'] as String?)?.isNotEmpty == true
-            ? status!['message'] as String
-            : 'Model transfer cancelled. You can start it again.',
+      'error' => (status?['message'] is String &&
+              (status!['message'] as String).isNotEmpty)
+          ? status['message'] as String
+          : 'The model operation failed. Check your connection and storage, then try again.',
+      'cancelled' => 'Download cancelled. You can start it again.',
       _ => null,
     };
     final contents = Column(
@@ -209,14 +204,16 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
         if (status == null)
           const Text('Checking model storage...')
         else if (!supported)
-          const Text('The local model is not supported on this device.')
+          const Text(
+            'Local answers require Android 11 or later and an ARM64 device. You can still read the recipe ingredients and steps.',
+          )
+        else if (stage == 'removing')
+          const SizedBox.shrink()
         else if (downloading) ...[
           Semantics(
-            label: importing
-                ? 'Model import progress'
-                : 'Model transfer progress',
+            label: 'Model download progress',
             value: progress == null
-                ? 'Preparing model transfer'
+                ? 'Preparing download'
                 : '${(progress * 100).floor()} percent',
             child: LinearProgressIndicator(value: progress),
           ),
@@ -229,14 +226,10 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
           ),
           TextButton(
             onPressed: _busy ? null : () => _perform(_service.cancelDownload),
-            child: const Text('Cancel model transfer'),
+            child: const Text('Cancel download'),
           ),
         ] else if (installed) ...[
-          Text(
-            status['reviewModel'] == true
-                ? 'Review model ready on this device. 986 MB.'
-                : 'Model ready on this device.',
-          ),
+          const Text('Model ready on this device.'),
           if (!widget.compact)
             TextButton(
               onPressed: _busy ? null : _remove,
@@ -248,11 +241,6 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
             onPressed: _busy ? null : () => _perform(_service.download),
             child: const Text('Download 1.12 GB'),
           ),
-          if (status['canImportReview'] == true)
-            TextButton(
-              onPressed: _busy ? null : () => _perform(_service.importReview),
-              child: const Text('Import review model file. 986 MB'),
-            ),
         ],
         if (stageText != null && !downloading)
           Padding(

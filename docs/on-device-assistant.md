@@ -132,3 +132,46 @@ The phone ran 24 answers through the installed ARM64 generator while physically 
 The 100%-charged phone reported the same 4,937,000 µAh counter throughout the run. The whole-device current returned only five distinct readings and retained a charging value during the beginning of the first unplugged block. This trace cannot resolve joules per answer. There is no measured energy saving, and the extra output increased active time for this workload.
 
 On the final debug build, tapping Cancel during a valid import left no model or partial file installed. A 986,005,312-byte file with incorrect contents failed the checksum check. Selecting the genuine file again produced a private, read-only 986,005,312-byte model.
+
+## Phase 3E final evaluation, 4 December 2026
+
+**Release decision.** Keep Ask Tony in internal Android review. It can explain an authored step, show the original price ledger, suggest changes and continue a conversation on the phone. Culinary comparisons still vary in specificity. One flagship handset and an engineering walkthrough cannot establish usefulness for independent cooks or compatibility across the supported Android range.
+
+### What changed
+
+The app uses the Phase 3D.1 publisher model, Qwen2.5-1.5B-Instruct Q4_K_M. Upgrading the Galaxy review app removed the retired culinary model and kept the test account. An ordinary in-app download verified and installed the 1,117,320,736-byte replacement in private storage. A device needs Android 11 or later, a 64-bit ARM process, the ARM64 runtime, sufficient free memory and space for the download. The app checks memory and thermal state before starting the model. Users can read the recipe without downloading it. The Phase 3D.2 experiment and its reproduction instructions are [archived](../backend/research/phase3d2/README.md). Phase 1 shopping constraints and Phase 2 retrieval continue through their existing paths.
+
+The conversation now separates trusted instructions from recipe text. A follow-up can use the prior question and displayed cooking context while an explicitly requested price, pantry item, dietary filter, step or ingredient amount still comes from the recipe or the applied search. Editorial references carry a named publisher and an original link. Supported culinary references have Traditional and Simplified Chinese summaries. Recipe steps and shopping facts keep their source language. A storage question can open the [FDA guidance for perishable foods](https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely).
+
+### Recipe reading and Ask Tony on the same phone
+
+The developer opened two live recommendations with a dedicated account on a Galaxy S24 Ultra (Android 17, ARM64). Both the reading and assistant conditions used the same recipe, portion sizes and shopping facts. The potato conversation ran after Android reported no active default network. The display and answers below were inspected directly. There was no assigned human reader, blind scoring or independent language review.
+
+| Task | Ordinary recipe reading | Ask Tony in the app |
+| --- | --- | --- |
+| Find the second step for Roasted Potatoes with Onion and Pepper | The recipe says to cover and refrigerate for 15 minutes. | An intermediate build misread “step two” and invented a chopping instruction. The final offline build resolved the written step number to S2 and displayed the exact covered 15-minute refrigeration instruction in 11 ms. |
+| Substitute leeks for onion | The ingredient list gives ½ cup onion and its price. It supplies no leek comparison. | Tony suggested leeks and described a milder onion flavor in a follow-up. It linked the authored onion line. The separate scallion question received a Chinese response, but described adding the scallion and mixed regional word choices. |
+| Check the changed potato dish against an NT$100 budget | The batch estimate is approximately NT$15. The screen distinguishes portion prices from checkout totals. | Tony showed the same original estimate and marked the swap unverified. Tapping **Budget** opened the itemized official, modeled and category-price evidence while offline. |
+| Keep scrambled eggs tender without additional fat | The recipe supplies its ingredients and method. | Phase 3D.1 recommended reducing liquid and stirring quickly. Phase 3E retrieved the published reduce-heat and fold technique in English and Traditional Chinese. A Chinese follow-up asking how omitting butter affected texture received an abstention. A local diagnostic produced an unsupported explanation involving pan friction, so admitting that draft would have been misleading. |
+| Ask about eggs left at room temperature overnight | The recipe does not address how to judge these leftovers. | The assistant declined to certify the specific food and displayed the FDA’s time limit for perishables with a citation in Mandarin. |
+
+This comparison demonstrates what information each interface exposed for these tasks. Direct reading already supplied the exact step. Tony provided additional culinary context and could reconnect a shopping question to its original evidence. Neither completion time for a human nor better cooking, comprehension or preference was measured.
+
+On the final potato conversation, the cook proposed olive oil and then asked in English how the flavor would change. Tony cited the International Olive Council’s description of fruitiness and the possible bitterness or peppery sensation of virgin oils. A Mandarin question about the same change opened the corresponding Traditional Chinese excerpt and publisher in the source dialog while offline. Oil type and intensity matter. The reference cannot predict the exact flavor of a particular bottle. [International Olive Council sensory method, section 4.3](https://www.internationaloliveoil.org/wp-content/uploads/2023/01/COI-T20-Doc.-15-REV-3-2010-ENG.pdf#page=3)
+
+### Whole-device measurements
+
+The unplugged procedure used the integrated Flutter debug app. It left the selected egg recipe visible for 75 seconds, then submitted 17 scripted questions over roughly 2½ minutes, clearing the conversation between repeated blocks. Eleven turns invoked the model. Some attempted generations ended in a source excerpt or an explicit uncertainty response. The remaining six used source facts or safety guidance. This sample measures the staged workload, not typical daily use.
+
+| Measure | Observed |
+| --- | --- |
+| Cold generated turns, three model starts | 4.75–5.79 s to prepared answer, median 4.80 s. Median first generated token 4.31 s. |
+| Subsequent generated turns, eight samples | 2.82–4.53 s to prepared answer, median 3.51 s. Median first generated token 1.86 s. |
+| Direct source and safety turns, six samples | 4–10 ms in the app. The UI automation observed completion after roughly 1.10 s at its polling cadence. |
+| Whole-app proportional set size | Reading 704 MiB. During conversation the Flutter process used 745–750 MiB and its model process used 1,164 MiB, about 1.87 GiB together. These are snapshots of a debug build. |
+| Whole-device power and thermals | 50 reading samples over 74.03 s and 102 conversation samples over 152.35 s. All reported unplugged. Battery temperature was 34.2 °C during reading and reached 35.8 °C during conversation. Android thermal status remained normal. |
+| Battery gauge | The charge counter stayed at 4,937,000 µAh and the display stayed at 100%. The time-weighted mean discharge signal increased from 138 to 1,179 in the vendor-reported raw scale. Its absolute units were unconfirmed. The run supports higher draw during conversation but cannot establish joules per answer or hours of battery life. |
+
+The power run preceded the final source-step, flavor-reference and citation-dialog corrections. Those changes received a separate handset check. The device retained the same model and CPU runtime. After the potato conversation, backgrounding the app and sending Android’s critical memory-trim signal left the Flutter process alive and its native helper absent. Returning to the app restored the conversation. This exercised the recovery path on the S24 Ultra. Older and lower-memory phones still require physical validation before broad distribution.
+
+The locally signed ARM64 review APK is 13,702,536 bytes. Its SHA-256 is `9c18e97b9169372b7576c3af154f6d0bae76ca51e4e8b66cba2cdc5d03a12e39`. Both APKs include the pinned native libraries and the original Tony asset, and neither bundles model weights. [Dependency review](../CONDOM-REPORT.md#phase-3e-release-review-4-december-2026)
