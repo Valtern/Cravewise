@@ -39,9 +39,18 @@ final class LocalModel {
     }
 
     LocalModel(Context context) {
+        this(context, new ModelFiles(context.getNoBackupFilesDir(), context.getExternalFilesDir(null)));
+    }
+
+    LocalModel(Context context, ModelFiles models) {
         this.context = context.getApplicationContext();
         program = new File(context.getApplicationInfo().nativeLibraryDir, "libcwanswer.so");
-        models = new ModelFiles(context.getNoBackupFilesDir(), context.getExternalFilesDir(null));
+        this.models = models;
+    }
+
+    boolean supported() {
+        return Build.VERSION.SDK_INT >= 30 && android.os.Process.is64Bit()
+                && Arrays.asList(Build.SUPPORTED_ABIS).contains("arm64-v8a") && program.canExecute();
     }
 
     private ActivityManager.MemoryInfo memory() {
@@ -65,8 +74,7 @@ final class LocalModel {
     }
 
     private String unavailable(ModelFiles.Selection selected, boolean warm) {
-        if (Build.VERSION.SDK_INT < 30 || !Arrays.asList(Build.SUPPORTED_ABIS).contains("arm64-v8a")
-                || !program.canExecute()) return "Local answers need Android 11 or later and the arm64 runtime.";
+        if (!supported()) return "Local answers need Android 11 or later and the arm64 runtime.";
         if (selected == null) return "Install the pinned 1.12 GB model to ask a question. You can still read the recipe.";
         ActivityManager.MemoryInfo mem = memory();
         long required = warm ? mem.threshold : mem.threshold + selected.pin.bytes + HEADROOM;

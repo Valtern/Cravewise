@@ -22,6 +22,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - backend/research/phase3a/tony_triceps.jpg
   fonts:
     - family: CraveWiseCatalog
       fonts:

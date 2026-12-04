@@ -1,6 +1,7 @@
 package dev.cravewise.recipeqa;
 
 import android.os.SystemClock;
+import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -45,8 +46,6 @@ final class RecipeChat {
     synchronized String preflight(String question) throws JSONException {
         if (RecipeAnswer.directive(prefix.toString())) return RecipeAnswer.INSTRUCTION_WARNING;
         String reply = RecipeAnswer.preflight(question, meal);
-        if (RecipeAnswer.FOOD_SAFETY.equals(reply) || RecipeAnswer.DIET_SAFETY.equals(reply))
-            safetyContext = reply;
         if (reply == null && safetyContext != null && RecipeAnswer.normalized(question).matches(
                 "(?i)^(?:(?:so|but|then)[, ]+)?(?:what (?:about|if)|even if|should I|can I|could I|is it|is that|what now|why|how long|what temperature|how about)\\b.*"))
             return safetyContext;
@@ -64,7 +63,7 @@ final class RecipeChat {
         String ranking = status.equals("semantic") ? "The catalog ordered eligible recipes by relevance to the craving."
                 : status.equals("source_title") ? "The search matched a catalog title."
                 : "The catalog did not confirm a specific craving match.";
-        evidence.put("R", "This recipe passed the applied search constraints. " + ranking);
+        if (!evidence.has("R")) evidence.put("R", "This recipe passed the applied search constraints. " + ranking);
     }
 
     synchronized void complete(String q, String shown) throws JSONException {
@@ -229,11 +228,19 @@ final class RecipeChat {
                 quoting = true;
             }
         }
-        return answer.isEmpty() ? RecipeAnswer.UNKNOWN : String.join("\n\n", answer);
+        return answer.isEmpty() ? RecipeAnswer.UNKNOWN : TextUtils.join("\n\n", answer);
     }
 
     JSONObject answer(String question, LocalModel model, ScheduledExecutorService timer,
                       LocalModel.Progress progress) throws Exception {
+        return answer(question, (recipe, turns, input) -> model.generate(recipe, turns, input, timer, progress));
+    }
+
+    interface Generator {
+        JSONObject generate(String recipe, JSONArray turns, String input) throws Exception;
+    }
+
+    JSONObject answer(String question, Generator generator) throws Exception {
         long start = SystemClock.elapsedRealtime();
         JSONObject run = new JSONObject();
         List<Turn> completed = completedTurns();
@@ -261,7 +268,7 @@ final class RecipeChat {
             if (amount != null) amounts.add(amount);
             else if (fields(part).isEmpty() && !part.trim().isEmpty()) parts.add(part);
         }
-        if (!facts.isEmpty() || !amounts.isEmpty()) cooking = String.join("? ", parts);
+        if (!facts.isEmpty() || !amounts.isEmpty()) cooking = TextUtils.join("? ", parts);
         RecipePassages.Passage focus = reference && prior != null ? prior.passage : null;
         if (reference && RecipePassages.lower(question).matches(".*\\b(?:earlier|original|first (?:question|answer))\\b.*")) {
             for (Turn turn : completed) if (turn.passage != null) { focus = turn.passage; break; }
@@ -278,7 +285,7 @@ final class RecipeChat {
             }
             JSONObject input = new JSONObject().put("relevant_passages", RecipePassages.json(selected))
                     .put("current_question", cooking);
-            run = model.generate(meal.getString("name"), turns, input.toString(), timer, progress);
+            run = generator.generate(meal.getString("name"), turns, input.toString());
             shown = cookingAnswer(run.getString("raw"), selected, cooking);
             if (RecipeAnswer.FOOD_SAFETY.equals(shown)) return result(run, question, shown, null, null, start);
             if (selection.missing && RecipePassages.overview(cooking)) {
@@ -301,11 +308,12 @@ final class RecipeChat {
         answer.addAll(amounts);
         for (int i = 0; i < facts.length(); i++) {
             String id = facts.substring(i, i + 1);
-            answer.add(cited(id, evidence.getString(id)));
+            if (evidence.has(id)) answer.add(cited(id, evidence.getString(id)));
+            else if (!answer.contains(RecipeAnswer.UNKNOWN)) answer.add(RecipeAnswer.UNKNOWN);
         }
         String ingredient = facts.indexOf('P') >= 0 && facts.indexOf('R') < 0 ? missingIngredient() : null;
         if (anchor == null && facts.isEmpty() && amounts.size() == 1 && cooking.isEmpty())
             ingredient = singleIngredient(amounts.get(0));
-        return result(run, question, String.join("\n\n", answer), anchor, ingredient, start);
+        return result(run, question, TextUtils.join("\n\n", answer), anchor, ingredient, start);
     }
 }

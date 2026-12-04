@@ -1,5 +1,6 @@
 package dev.cravewise.recipeqa;
 
+import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -237,7 +238,7 @@ final class RecipePassages {
             if (score == 0 && !topics.isEmpty()) continue;
             // Don't let a shared ingredient outweigh the requested action or property.
             if (topics.size() > 1 && !passage.terms.contains(lead) && score < 6) continue;
-            if (pair.indexOf(' ') != -1 && String.join(" ", passage.terms).contains(pair)) score += 2;
+            if (pair.indexOf(' ') != -1 && TextUtils.join(" ", passage.terms).contains(pair)) score += 2;
             if (score + 1 > best) {
                 best = score + 1;
                 found.clear();

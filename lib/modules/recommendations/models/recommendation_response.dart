@@ -24,6 +24,7 @@ class RecommendationResponse {
     this.appliedSearchMode = SearchMode.ordinary,
     this.experimentalStatus = 'not_requested',
     this.experimentalFallbackReason,
+    this.appliedRequest,
   });
 
   final String currency;
@@ -38,6 +39,7 @@ class RecommendationResponse {
   final SearchMode appliedSearchMode;
   final String experimentalStatus;
   final String? experimentalFallbackReason;
+  final Map<String, dynamic>? appliedRequest;
 
   String? get experimentalMessage {
     if (requestedSearchMode != SearchMode.experimental) return null;
@@ -77,7 +79,10 @@ class RecommendationResponse {
     _ => null,
   };
 
-  factory RecommendationResponse.fromJson(Map<String, dynamic> json) {
+  factory RecommendationResponse.fromJson(
+    Map<String, dynamic> json, {
+    Map<String, dynamic>? appliedRequest,
+  }) {
     final recList = json['recommendations'];
     final list = <MealRecommendation>[];
     if (recList is List) {
@@ -92,8 +97,11 @@ class RecommendationResponse {
       currency: (json['currency'] as String?)?.trim() ?? 'TWD',
       totalFeasible: (json['total_feasible'] as num?)?.toInt() ?? list.length,
       recommendations: List.unmodifiable(list),
+      appliedRequest: appliedRequest,
       catalogRevision: json['catalog_revision'] as String?,
-      confirmedPriceRevision: _parsePriceRevision(json['confirmed_price_revision']),
+      confirmedPriceRevision: _parsePriceRevision(
+        json['confirmed_price_revision'],
+      ),
       cravingStatus: json['craving_status'] as String? ?? 'empty',
       cravingAnswerability: json['craving_answerability'] as String?,
       requestedSearchMode: json['requested_search_mode'] == 'experimental'
@@ -149,6 +157,7 @@ class IncompleteCostPage {
     this.revision,
     this.confirmedPriceRevision,
     this.guidance,
+    this.appliedRequest,
   });
 
   final int total;
@@ -156,13 +165,20 @@ class IncompleteCostPage {
   final String? revision;
   final String? confirmedPriceRevision;
   final String? guidance;
+  final Map<String, dynamic>? appliedRequest;
 
-  factory IncompleteCostPage.fromJson(Map<String, dynamic> json) {
+  factory IncompleteCostPage.fromJson(
+    Map<String, dynamic> json, {
+    Map<String, dynamic>? appliedRequest,
+  }) {
     return IncompleteCostPage(
       total: (json['total_unresolved'] as num).toInt(),
       revision: json['catalog_revision'] as String?,
-      confirmedPriceRevision: _parsePriceRevision(json['confirmed_price_revision']),
+      confirmedPriceRevision: _parsePriceRevision(
+        json['confirmed_price_revision'],
+      ),
       guidance: json['guidance'] as String?,
+      appliedRequest: appliedRequest,
       recipes: List.unmodifiable(
         (json['recipes'] as List).map(
           (item) => MealRecommendation.fromJson(
@@ -192,6 +208,7 @@ class MealRecommendation {
     this.costIsApproximate = false,
     this.incompletePrice = false,
     this.knownSubtotal,
+    this.ingredientCoverageKnown = false,
   });
 
   final int id;
@@ -202,6 +219,7 @@ class MealRecommendation {
   final bool costIsApproximate;
   final bool incompletePrice;
   final String? knownSubtotal;
+  final bool ingredientCoverageKnown;
   final int? prepMinutes;
   final int? servings;
   String get timingLabel =>
@@ -287,6 +305,13 @@ class MealRecommendation {
       tags: List.unmodifiable(tagsList),
       coveredIngredients: List.unmodifiable(covered),
       missingIngredients: List.unmodifiable(missing),
+      ingredientCoverageKnown:
+          json['covered_ingredients'] is List &&
+          json['missing_ingredients'] is List &&
+          covered.length == (json['covered_ingredients'] as List).length &&
+          missing.length == (json['missing_ingredients'] as List).length &&
+          covered.every((line) => line.name.isNotEmpty) &&
+          missing.every((line) => line.name.isNotEmpty),
       estimatedAdditionalCost: incompletePrice ? null : costStr,
       costIsApproximate: json['cost_is_approximate'] == true,
       incompletePrice: incompletePrice,
@@ -342,12 +367,14 @@ class RecipeMissingIngredientItem {
     this.sourceMeasure,
     this.quantityEstimate,
     this.relatedForms = const [],
+    this.costUnavailableReason,
   });
 
   final String name;
   final String quantity;
   final String unit;
   final String? estimatedCost;
+  final String? costUnavailableReason;
   final PricingProvenance? pricing;
   final String? sourceMeasure;
   final Map<String, dynamic>? quantityEstimate;
@@ -384,6 +411,7 @@ class RecipeMissingIngredientItem {
       quantity: json['quantity']?.toString() ?? '',
       unit: (json['unit'] as String?)?.trim() ?? '',
       estimatedCost: costStr,
+      costUnavailableReason: json['cost_unavailable_reason'] as String?,
       relatedForms: List<String>.unmodifiable(
         (json['related_forms'] as List? ?? const []).whereType<String>(),
       ),
@@ -449,11 +477,21 @@ class PricingProvenance {
     required this.evidenceClass,
     required this.kind,
     this.conversion,
+    this.basis,
+    this.priceId,
+    this.source,
+    this.observedAt,
+    this.modeledOn,
   });
 
   final String evidenceClass;
   final String? kind;
   final Map<String, dynamic>? conversion;
+  final String? basis;
+  final int? priceId;
+  final String? source;
+  final String? observedAt;
+  final String? modeledOn;
 
   String get label => switch (evidenceClass) {
     'direct_official' => switch (kind) {
@@ -473,6 +511,11 @@ class PricingProvenance {
       PricingProvenance(
         evidenceClass: json['evidence_class'] as String? ?? '',
         kind: json['kind'] as String?,
+        basis: json['basis'] as String?,
+        priceId: (json['price_id'] as num?)?.toInt(),
+        source: json['source'] as String?,
+        observedAt: json['observed_at'] as String?,
+        modeledOn: json['modeled_on'] as String?,
         conversion: json['conversion'] is Map<String, dynamic>
             ? Map.unmodifiable(json['conversion'] as Map<String, dynamic>)
             : null,

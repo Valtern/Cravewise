@@ -17,22 +17,26 @@ class RecommendationsService {
     required int limit,
     required int offset,
   }) async {
+    final payload = Map<String, dynamic>.unmodifiable({
+      'budget': constraints.budget,
+      'recipe_scope': constraints.recipeScope,
+      'cook_now': constraints.cookNow,
+      'craving': constraints.craving,
+      'available_ingredients': List<String>.unmodifiable(availableIngredients),
+      'excluded_ingredients': List<String>.unmodifiable(excludedIngredients),
+      'restrictions': List<String>.unmodifiable(constraints.restrictions),
+      'limit': limit,
+      'offset': offset,
+    });
     try {
       final response = await _dio.post<Map<String, dynamic>>(
         '${ApiConfig.recommendationsEndpoint}/incomplete-costs',
-        data: {
-          'budget': constraints.budget,
-          'recipe_scope': constraints.recipeScope,
-          'cook_now': constraints.cookNow,
-          'craving': constraints.craving,
-          'available_ingredients': availableIngredients,
-          'excluded_ingredients': excludedIngredients,
-          'restrictions': constraints.restrictions.toList(),
-          'limit': limit,
-          'offset': offset,
-        },
+        data: payload,
       );
-      return IncompleteCostPage.fromJson(response.data!);
+      return IncompleteCostPage.fromJson(
+        response.data!,
+        appliedRequest: payload,
+      );
     } on DioException catch (e) {
       throw ApiException.fromDioException(e);
     }
@@ -50,20 +54,20 @@ class RecommendationsService {
     String craving = '',
     SearchMode searchMode = SearchMode.ordinary,
   }) async {
-    final payload = <String, dynamic>{
+    var payload = Map<String, dynamic>.unmodifiable({
       'budget': budget,
       'recipe_scope': recipeScope,
       'cook_now': cookNow,
       'craving': craving,
       'currency': 'TWD',
-      'available_ingredients': availableIngredients,
-      'excluded_ingredients': excludedIngredients,
-      'restrictions': restrictions,
+      'available_ingredients': List<String>.unmodifiable(availableIngredients),
+      'excluded_ingredients': List<String>.unmodifiable(excludedIngredients),
+      'restrictions': List<String>.unmodifiable(restrictions),
       'limit': limit,
       'offset': offset,
       // Omission preserves compatibility with an older backend during rollout.
       if (searchMode == SearchMode.experimental) 'search_mode': searchMode.name,
-    };
+    });
     try {
       Response<dynamic> response;
       var oldServerFallback = false;
@@ -89,9 +93,12 @@ class RecommendationsService {
             );
         if (!unsupported) rethrow;
         oldServerFallback = true;
+        payload = Map<String, dynamic>.unmodifiable(
+          Map<String, dynamic>.of(payload)..remove('search_mode'),
+        );
         response = await _dio.post<dynamic>(
           ApiConfig.recommendationsEndpoint,
-          data: Map<String, dynamic>.of(payload)..remove('search_mode'),
+          data: payload,
         );
       }
 
@@ -105,7 +112,7 @@ class RecommendationsService {
             'experimental_status': 'fallback',
             'experimental_fallback_reason': 'server_unsupported',
           },
-        });
+        }, appliedRequest: payload);
       }
       throw const ApiException.unknown(
         'Unexpected recommendation response format received.',

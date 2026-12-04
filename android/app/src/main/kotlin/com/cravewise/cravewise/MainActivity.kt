@@ -3,6 +3,7 @@ package com.cravewise.cravewise
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import android.content.ComponentCallbacks2
 import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
@@ -10,6 +11,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
+import dev.cravewise.recipeqa.RecipeAssistant
 import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.Executors
@@ -17,9 +19,11 @@ import java.util.concurrent.Executors
 class MainActivity : FlutterActivity() {
     private val updateExecutor = Executors.newSingleThreadExecutor()
     private val fingerprintVault by lazy { FingerprintVault(this) }
+    private var recipeAssistant: RecipeAssistant? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        recipeAssistant = RecipeAssistant(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.cravewise.cravewise/fingerprint")
             .setMethodCallHandler(fingerprintVault::handle)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.cravewise.cravewise/updates")
@@ -81,6 +85,12 @@ class MainActivity : FlutterActivity() {
             }
     }
 
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        recipeAssistant?.dispose()
+        recipeAssistant = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
     @Suppress("DEPRECATION")
     private fun versionCode(info: PackageInfo): Long =
         if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
@@ -104,9 +114,21 @@ class MainActivity : FlutterActivity() {
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
+    override fun onResume() {
+        super.onResume()
+        recipeAssistant?.resume()
+    }
+
     override fun onPause() {
+        recipeAssistant?.pause()
         fingerprintVault.cancel()
         super.onPause()
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) recipeAssistant?.trimMemory()
     }
 
     override fun onDestroy() {

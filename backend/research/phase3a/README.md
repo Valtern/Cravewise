@@ -85,3 +85,7 @@ The current experimental branch builds the conversational Recipe Lab APK. For th
 ## Current handset prototype
 
 [Phase 3C setup and measured results](OPTIMIZATION.md) gives the current APK name, private model installer, model size and Galaxy S24 Ultra findings. The instructions above document the original Phase 3A build.
+
+## Standalone lab retirement, 4 December 2026
+
+Phase 3D moved the validated runtime into the main Flutter application. Recipe Lab is retired as the user-facing prototype. Its sources, build instructions and handset measurements remain here to reproduce the earlier milestones. [Integrated assistant](../../../docs/on-device-assistant.md)

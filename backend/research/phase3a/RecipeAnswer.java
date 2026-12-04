@@ -1,5 +1,6 @@
 package dev.cravewise.recipeqa;
 
+import android.text.TextUtils;
 import org.json.*;
 import java.text.Normalizer;
 import java.util.HashSet;
@@ -92,7 +93,7 @@ final class RecipeAnswer {
             if (Pattern.compile(amountOf + name + "(?![\\p{L}\\p{N}])", Pattern.UNICODE_CASE).matcher(question).find())
                 lines.add("[" + id + "] " + line);
         }
-        return lines.isEmpty() ? null : String.join("\n\n", lines);
+        return lines.isEmpty() ? null : TextUtils.join("\n\n", lines);
     }
 
     static String render(String raw, JSONObject evidence, String question) throws Exception {
@@ -147,7 +148,7 @@ final class RecipeAnswer {
             fields.clear();
         }
         fields.addAll(asked);
-        if (asked.isEmpty() && q.contains("how long") && !DURATION.matcher(String.join(" ", paragraphs)).find()) {
+        if (asked.isEmpty() && q.contains("how long") && !DURATION.matcher(TextUtils.join(" ", paragraphs)).find()) {
             String onlyStep = timedStep(q, evidence);
             if (onlyStep != null) {
                 paragraphs.clear();
@@ -159,8 +160,8 @@ final class RecipeAnswer {
         boolean timingSequence = q.contains("when") && q.contains("how long");
         boolean preparation = q.matches(".*\\b(prepar(?:e|ation)|dry|blot)\\b.*");
         if (timingSequence || preparation) {
-            Matcher references = ID.matcher(String.join(" ", paragraphs));
-            String answerText = String.join(" ", paragraphs).toLowerCase(Locale.ROOT).replace('\n', ' ');
+            Matcher references = ID.matcher(TextUtils.join(" ", paragraphs));
+            String answerText = TextUtils.join(" ", paragraphs).toLowerCase(Locale.ROOT).replace('\n', ' ');
             Set<String> givenNumbers = new HashSet<>();
             Matcher numbers = NUMBER.matcher(answerText);
             while (numbers.find()) givenNumbers.add(numbers.group());
@@ -184,7 +185,7 @@ final class RecipeAnswer {
             }
         }
         for (String id : fields) paragraphs.add("[" + id + "] " + evidence.getString(id));
-        return paragraphs.isEmpty() ? UNSUPPORTED : String.join("\n\n", paragraphs);
+        return paragraphs.isEmpty() ? UNSUPPORTED : TextUtils.join("\n\n", paragraphs);
     }
 
     // Repair a wrong source number only when a full sentence appears verbatim
