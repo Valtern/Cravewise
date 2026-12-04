@@ -10,7 +10,20 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 
 
-def build(sdk, jdk, ndk, libraries, executable, out, contextual=None):
+def build(
+    sdk,
+    jdk,
+    ndk,
+    libraries,
+    executable,
+    out,
+    contextual=None,
+    *,
+    project=ROOT,
+    assets=(),
+    resource_dirs=(),
+    filename="mobile-study.apk",
+):
     out.mkdir(parents=True, exist_ok=True)
     tools = sdk / "build-tools/36.0.0"
     platform = sdk / "platforms/android-36/android.jar"
@@ -27,8 +40,7 @@ def build(sdk, jdk, ndk, libraries, executable, out, contextual=None):
             platform,
             "-d",
             classes,
-            ROOT / "MainActivity.java",
-            ROOT / "ContextSearch.java",
+            *sorted(project.glob("*.java")),
         ],
         check=True,
         cwd=out,
@@ -49,6 +61,13 @@ def build(sdk, jdk, ndk, libraries, executable, out, contextual=None):
         check=True,
     )
     apk = out / "unsigned.apk"
+    compiled = []
+    for index, directory in enumerate(resource_dirs):
+        resources = out / f"resources-{index}.zip"
+        subprocess.run(
+            [tools / "aapt2.exe", "compile", "--dir", directory, "-o", resources], check=True
+        )
+        compiled.append(resources)
     subprocess.run(
         [
             tools / "aapt2.exe",
@@ -56,7 +75,8 @@ def build(sdk, jdk, ndk, libraries, executable, out, contextual=None):
             "-I",
             platform,
             "--manifest",
-            ROOT / "AndroidManifest.xml",
+            project / "AndroidManifest.xml",
+            *compiled,
             "-o",
             apk,
         ],
@@ -67,6 +87,8 @@ def build(sdk, jdk, ndk, libraries, executable, out, contextual=None):
     strip = ndk / "toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-strip.exe"
     with zipfile.ZipFile(apk, "a") as archive:
         archive.write(out / "classes.dex", "classes.dex")
+        for asset in assets:
+            archive.write(asset, "assets/" + asset.name, compress_type=zipfile.ZIP_DEFLATED)
         for origin in [executable, *([contextual] if contextual else []), *subset]:
             staged = out / origin.name
             shutil.copyfile(origin, staged)
@@ -101,7 +123,7 @@ def build(sdk, jdk, ndk, libraries, executable, out, contextual=None):
             ],
             check=True,
         )
-    signed = out / "mobile-study.apk"
+    signed = out / filename
     subprocess.run(
         [
             tools / "apksigner.bat",

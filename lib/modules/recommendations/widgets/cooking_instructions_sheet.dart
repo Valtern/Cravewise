@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/grain_background.dart';
 import '../../../shared/widgets/app_panel.dart';
+import '../../assistant/widgets/recipe_assistant.dart';
 import '../models/recommendation_response.dart';
 import '../models/cooking_instructions.dart';
 import '../services/tutorial_links.dart';
@@ -79,6 +80,40 @@ class _CookingInstructionsSheetState
       if (!opened) _launchError = 'Could not open $label. Please try again.';
     });
   }
+
+  Future<void> _openAssistant() => showModalBottomSheet<void>(
+    context: context,
+    useRootNavigator: true,
+    useSafeArea: true,
+    isScrollControlled: true,
+    backgroundColor: AppPalette.parchment,
+    clipBehavior: Clip.antiAlias,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+    ),
+    builder: (context) {
+      final media = MediaQuery.of(context);
+      return Padding(
+        padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
+        child: SizedBox(
+          height:
+              (media.size.height -
+                  media.viewInsets.bottom -
+                  media.padding.top) *
+              0.9,
+          child: GrainBackground(
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
+                child: RecipeAssistant(meal: widget.meal),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
 
   Future<void> _openTutorial() =>
       _openExternal(youtubeSearchUri(widget.meal.name), 'YouTube');
@@ -158,7 +193,12 @@ class _CookingInstructionsSheetState
           child: ListView(
             controller: scroll,
             scrollCacheExtent: const ScrollCacheExtent.pixels(0),
-            padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
+            padding: EdgeInsets.fromLTRB(
+              18,
+              8,
+              18,
+              28 + MediaQuery.viewInsetsOf(context).bottom,
+            ),
             // Keep long instructions and source evidence outside initial layout
             // until they enter the sheet's viewport.
             children: [
@@ -207,6 +247,12 @@ class _CookingInstructionsSheetState
                   'Approximate portion costs use modeled prices or quantities. Check the recipe amounts before buying; full pack checkout costs can differ.',
                 ),
               ],
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: _openAssistant,
+                icon: const Icon(Icons.chat_bubble_outline),
+                label: const Text('Ask Tony (experimental)'),
+              ),
               const SizedBox(height: 20),
               Text('Ingredients', style: textTheme.titleMedium),
               const SizedBox(height: 8),

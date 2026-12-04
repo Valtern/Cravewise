@@ -263,7 +263,7 @@ void main() {
       );
       expect(find.text('Warning: Cool before opening.'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('Source and credits'),
+        find.text('Source and credits').hitTestable(),
         200,
         scrollable: scrollable,
       );

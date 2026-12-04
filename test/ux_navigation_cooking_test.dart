@@ -79,6 +79,23 @@ void expectPage(WidgetTester tester, int page, int count) {
   expect(navigation.pageCount, count);
 }
 
+Future<void> closeCookingSheet(WidgetTester tester) async {
+  final close = find.byTooltip('Close cooking instructions');
+  final scrollable = find
+      .descendant(
+        of: find.byType(CookingInstructionsSheet),
+        matching: find.byType(Scrollable),
+      )
+      .first;
+  await tester.scrollUntilVisible(
+    close.hitTestable(),
+    -200,
+    scrollable: scrollable,
+  );
+  await tester.tap(close);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets(
     'pagination stays calm, selected and accessible on narrow screens',
@@ -429,11 +446,7 @@ void main() {
           find.text('Could not open YouTube. Please try again.'),
           outcome == 'success' ? findsNothing : findsOneWidget,
         );
-        await tester.ensureVisible(
-          find.byTooltip('Close cooking instructions'),
-        );
-        await tester.tap(find.byTooltip('Close cooking instructions'));
-        await tester.pumpAndSettle();
+        await closeCookingSheet(tester);
         expect(find.byType(CookingInstructionsSheet), findsNothing);
         expect(tester.takeException(), isNull);
       },
@@ -464,9 +477,7 @@ void main() {
       await tester.tap(find.text('Search tutorials on YouTube'));
       await tester.pumpAndSettle();
       expect(find.text('Opening YouTube…'), findsOneWidget);
-      await tester.ensureVisible(find.byTooltip('Close cooking instructions'));
-      await tester.tap(find.byTooltip('Close cooking instructions'));
-      await tester.pumpAndSettle();
+      await closeCookingSheet(tester);
       pending.complete(false);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

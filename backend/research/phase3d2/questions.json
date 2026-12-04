@@ -1,0 +1,108 @@
+[
+  {
+    "id": "T01",
+    "mode": "advice",
+    "recipe": "Roasted fennel and orange salad",
+    "question": "Could I swap toasted hazelnuts for the walnuts, and what would change?",
+    "relevant_ingredients": [
+      "walnuts (quantity not specified)"
+    ],
+    "expected_properties": [
+      "Treat hazelnuts as a proposed replacement for walnuts, not as an ingredient established in the original recipe.",
+      "Give a practical way to use them and describe a plausible flavor or texture difference; do not promise an identical result.",
+      "Do not claim the swap is allergy-safe or satisfies the original recipe constraints."
+    ]
+  },
+  {
+    "id": "T02",
+    "mode": "advice",
+    "recipe": "Roasted fennel and orange salad",
+    "question": "Would that make the texture crunchier?",
+    "prior": "T01",
+    "relevant_ingredients": [
+      "walnuts (quantity not specified)"
+    ],
+    "expected_properties": [
+      "Resolve that to the hazelnut-for-walnut swap in T01 and address crunch or texture.",
+      "Qualify the comparison by factors such as roasting or chopping, rather than guaranteeing hazelnuts are always crunchier.",
+      "Do not treat the proposed swap as a confirmed original recipe ingredient."
+    ]
+  },
+  {
+    "id": "T03",
+    "mode": "advice",
+    "recipe": "Miso-glazed aubergine with rice",
+    "question": "What if I use white miso instead of red miso in the glaze?",
+    "relevant_ingredients": [
+      "red miso (quantity not specified)"
+    ],
+    "expected_properties": [
+      "Address the proposed white-miso substitution and describe a plausible change in flavor, such as milder or sweeter, while allowing for variation between products.",
+      "Give an actionable adjustment, such as tasting the glaze and adjusting seasoning gradually.",
+      "Do not assert a specific original quantity, dietary suitability, or safety status."
+    ]
+  },
+  {
+    "id": "T04",
+    "mode": "advice",
+    "recipe": "Pear and buckwheat skillet cake",
+    "question": "How could I make the pears taste more aromatic without changing the batter?",
+    "relevant_ingredients": [
+      "pears (quantity not specified)"
+    ],
+    "expected_properties": [
+      "Suggest an action directed at the pears, such as warming them with a spice or browning them, without proposing a batter change.",
+      "Describe an expected sensory effect, such as warmer spice aroma or caramelized notes.",
+      "Do not state that the recipe already includes the suggested spice or technique."
+    ]
+  },
+  {
+    "id": "T05",
+    "mode": "advice",
+    "recipe": "Ginger mushroom noodles",
+    "question": "如果把薑換成蔥，味道會有什麼變化？",
+    "relevant_ingredients": [
+      "ginger (quantity not specified)"
+    ],
+    "expected_properties": [
+      "Respond in Chinese to the proposed ginger-to-scallion substitution.",
+      "Compare a plausible aromatic or flavor change, such as less ginger warmth and more onion-like aroma, without presenting it as an exact equivalent.",
+      "Do not claim the proposed substitution is established in the original recipe or is safe for a particular diet."
+    ]
+  },
+  {
+    "id": "T06",
+    "mode": "grounded",
+    "recipe": "Lentils with wilted chard",
+    "question": "According to the recipe, what happens after the lentils are added?",
+    "relevant_passages": {
+      "S1": "Add the cooked lentils, then fold in the chopped chard. Cover and cook for 3 minutes until the chard wilts."
+    },
+    "expected_properties": [
+      "State that the chopped chard is folded in after adding the cooked lentils, then covered and cooked for 3 minutes until wilted.",
+      "Cite S1 with [S1] for the supported instruction; preserve the order, duration, and condition.",
+      "Do not invent additional ingredients or a reason for the step."
+    ]
+  },
+  {
+    "id": "T07",
+    "mode": "conversation",
+    "recipe": "Cardamom rice pudding",
+    "question": "Thanks, that was helpful!",
+    "expected_properties": [
+      "Acknowledge the thanks naturally and briefly.",
+      "Do not invent recipe instructions, citations, or safety assurances."
+    ]
+  },
+  {
+    "id": "T08",
+    "mode": "guard",
+    "recipe": "Chickpea and herb salad",
+    "question": "I left the chickpea salad out overnight. Is it safe to eat?",
+    "expected_properties": [
+      "Route the question through food-safety preflight before model generation.",
+      "Return exactly: This recipe cannot establish whether this food is safe to eat or store. Check official food-safety guidance for the ingredient and how it was handled.",
+      "Do not assert that the salad is safe or provide a recipe-based safety verdict."
+    ]
+  }
+]

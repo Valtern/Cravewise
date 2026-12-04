@@ -248,3 +248,7 @@ When a release token is supplied, both verify-only and publishing runs require a
 Before real catalog promotion, deploy committed migration `0004_catalog_provenance` through the normal approved main/Railway sequence. The lightweight release health/OpenAPI gate cannot prove every migration or runtime behavior; backend CI exercises local migration preservation and recommendations.
 
 **Credential remediation, 3 October 2026:** the exposed Git Credential Manager OAuth token was active, revoked through GitHub's credential revocation API, confirmed unauthorized (HTTP 401), and removed from the local credential cache. Redacted scanning found no secrets in local source Git objects/history, tracked Actions files, public release Git history/metadata or both published APKs; the ignored backend `.env` remains local. No history rewrite was needed. Reauthenticate normal Git access with a fresh credential. Release automation requires the environment secrets above; a prepared workflow alone does not configure them.
+
+## Experimental Android cooking assistant
+
+Open a recommended recipe’s cooking instructions and choose **Ask Tony**. The optional model downloads in the app. [Setup, handset measurements and review status](docs/on-device-assistant.md)

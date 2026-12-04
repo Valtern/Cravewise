@@ -93,5 +93,7 @@ jobs:
         run: flutter pub get
       - name: Analyze
         run: flutter analyze
+      - name: Verify packaged Android assistant runtime
+        run: python3 scripts/prepare_recipe_runtime.py --verify
       - name: Test
         run: flutter test

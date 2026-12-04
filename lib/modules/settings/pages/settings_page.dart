@@ -6,6 +6,7 @@ import '../../../core/routing/app_routes.dart';
 import '../../../shared/layouts/app_scaffold.dart';
 import '../../../shared/theme/app_theme.dart';
 import '../../../shared/widgets/app_panel.dart';
+import '../../assistant/widgets/assistant_model_panel.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../auth/services/auth_service.dart';
 import '../../auth/widgets/account_security_panel.dart';
@@ -77,6 +78,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       children: [
         const UpdatePanel(),
         const AccountSecurityPanel(),
+        const AssistantModelPanel(),
+        const SizedBox(height: 12),
         AppPanel(
           child: Form(
             key: _form,

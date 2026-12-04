@@ -1,7 +1,7 @@
 name: cravewise
 description: A warm, practical meal planning companion.
 publish_to: 'none'
-version: 0.7.1+20
+version: 1.0.0+39
 
 environment:
   sdk: ^3.9.2
@@ -22,6 +22,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - backend/research/phase3a/tony_triceps.jpg
   fonts:
     - family: CraveWiseCatalog
       fonts:
