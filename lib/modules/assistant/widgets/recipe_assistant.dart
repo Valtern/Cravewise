@@ -383,7 +383,9 @@ class _RecipeAssistantState extends ConsumerState<RecipeAssistant> {
       children: [
         Row(
           children: [
-            Expanded(child: Text('Ask Tony', style: theme.titleLarge)),
+            Expanded(
+              child: Text('Ask Tony (experimental)', style: theme.titleLarge),
+            ),
             IconButton(
               tooltip: 'Close Ask Tony',
               onPressed: () => Navigator.pop(context),

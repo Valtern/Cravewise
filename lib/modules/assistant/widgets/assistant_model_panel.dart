@@ -192,20 +192,20 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
       children: [
         if (!widget.compact) ...[
           Text(
-            'Cooking assistant model',
+            'Ask Tony (experimental)',
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Optional local download: 1.12 GB. The model stays on this device. Conversations are not saved.',
-          ),
-          const SizedBox(height: 10),
         ],
+        const Text(
+          'Tony can give incorrect advice. Check the original recipe and the sources in each reply.',
+        ),
+        const SizedBox(height: 8),
         if (status == null)
           const Text('Checking model storage...')
         else if (!supported)
           const Text(
-            'Local answers require Android 11 or later and an ARM64 device. You can still read the recipe ingredients and steps.',
+            'Local answers need a compatible 64-bit ARM phone with Android 11 or later. You can still read the recipe.',
           )
         else if (stage == 'removing')
           const SizedBox.shrink()
@@ -236,7 +236,9 @@ class _AssistantModelPanelState extends State<AssistantModelPanel>
               child: const Text('Remove model'),
             ),
         ] else ...[
-          const Text('Download the model to ask questions about this recipe.'),
+          const Text(
+            'The optional model needs 1.2 GB of free space and enough memory to run. Questions stay on this phone. You can read the recipe without downloading it.',
+          ),
           FilledButton(
             onPressed: _busy ? null : () => _perform(_service.download),
             child: const Text('Download 1.12 GB'),

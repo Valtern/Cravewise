@@ -101,8 +101,8 @@ void main() {
         ),
       ),
     );
-    await tester.ensureVisible(find.text('Ask Tony'));
-    await tester.tap(find.text('Ask Tony'));
+    await tester.ensureVisible(find.text('Ask Tony (experimental)'));
+    await tester.tap(find.text('Ask Tony (experimental)'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     final field = find.byType(TextField);

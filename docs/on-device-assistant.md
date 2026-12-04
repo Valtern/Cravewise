@@ -1,5 +1,7 @@
 # Ask Tony in the Android app
 
+In CraveWise 1.0, Ask Tony is experimental. It runs on compatible 64-bit ARM phones with Android 11 or later and enough free storage and memory. Replies can be inaccurate. The original recipe remains available.
+
 Open a meal from CraveWise recommendations, open its cooking instructions and choose **Ask Tony**. The first download is optional. Choose **Download 1.12 GB** in the assistant or in Settings. The phone verifies the publisher’s model before showing it as ready. Open Settings to cancel a transfer or remove the model. Removal requires confirmation. The original recipe, its credits and the existing shopping facts stay available without the model.
 
 The usual account and recommendations services still require their normal network connection. Once the selected recipe and model are on the phone, asking a question uses them locally. The only new network request is the model download from the publisher’s pinned HTTPS location. No question, answer, conversation or recipe evidence is sent to the model host. The app keeps completed turns in memory. Leaving the conversation, changing accounts or invalidating the applied recommendation discards the conversation. The shared, read-only model contains no account data.

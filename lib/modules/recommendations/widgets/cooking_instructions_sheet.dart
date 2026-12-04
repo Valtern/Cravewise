@@ -251,7 +251,7 @@ class _CookingInstructionsSheetState
               OutlinedButton.icon(
                 onPressed: _openAssistant,
                 icon: const Icon(Icons.chat_bubble_outline),
-                label: const Text('Ask Tony'),
+                label: const Text('Ask Tony (experimental)'),
               ),
               const SizedBox(height: 20),
               Text('Ingredients', style: textTheme.titleMedium),
