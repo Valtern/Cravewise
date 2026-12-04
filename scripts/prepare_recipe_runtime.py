@@ -17,6 +17,7 @@ GENERATOR = ROOT / "backend/research/phase3a/generate.cpp"
 PACKAGE = ROOT / "android/app/recipe-runtime"
 ASSETS = ROOT / "android/app/src/main/assets/recipe-assistant"
 REVISION = "fd6ae4ca1cd5446442f6c2e5e73a2a4c9bc44993"
+SOURCE_SHA = "8d8e74c7752af771167d756cbbf501f6c9ba016f050c497d0f3d012fb67389dd"
 UPSTREAM_SHA = "4d6b86525ed2c8ae88815793297599105a68b5cbcebef18e8dea1717e8921896"
 PHASE3C_SHA = "8607d0012a8b108273fdbbf57a42e884e3821c06c8608594dfd35a66877e238b"
 PHASE3C_GENERATOR_SHA = "c65fd777dae1e2b214f273e6067ae229d0d68f38ad2c954e57329b339b400ba4"
@@ -97,11 +98,29 @@ def from_lab(apk):
         write_package({name: source.read(f"lib/arm64-v8a/{name}") for name in NAMES}, source.read("assets/LICENSE"))
 
 
-def rebuild(source, upstream, ndk):
+def source_headers(source, directory):
+    if source.is_file():
+        with source.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != SOURCE_SHA:
+                raise ValueError("The llama.cpp source archive failed SHA-256 verification")
+        root = f"llama.cpp-{REVISION}/"
+        with tarfile.open(source, "r:gz") as archive:
+            for entry in archive:
+                name = entry.name.removeprefix(root)
+                if entry.isfile() and name.startswith(("include/", "ggml/include/")):
+                    target = directory / name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    with archive.extractfile(entry) as stream:
+                        target.write_bytes(stream.read())
+        return directory
     revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
     dirty = subprocess.check_output(["git", "-C", str(source), "status", "--porcelain"], text=True).strip()
     if revision != REVISION or dirty:
         raise ValueError("Use a clean llama.cpp checkout at the pinned revision")
+    return source
+
+
+def rebuild(source, upstream, ndk):
     with upstream.open("rb") as stream:
         archive_sha = hashlib.file_digest(stream, "sha256").hexdigest()
     if archive_sha != UPSTREAM_SHA:
@@ -113,12 +132,13 @@ def rebuild(source, upstream, ndk):
 
     with tempfile.TemporaryDirectory(prefix="cravewise-recipe-runtime-") as scratch, tarfile.open(upstream, "r:gz") as archive:
         directory = Path(scratch)
+        headers = source_headers(source, directory / "headers")
         files = {Path(entry.name).name: entry for entry in archive if entry.isfile()}
         for name in (*LIBRARIES, "LICENSE"):
             with archive.extractfile(files[name]) as stream:
                 (directory / name).write_bytes(stream.read())
         program = directory / EXECUTABLE
-        build(source, directory, ndk, program, entry=GENERATOR)
+        build(headers, directory, ndk, program, entry=GENERATOR)
         strip = ndk / "toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-strip.exe"
         for name in NAMES:
             subprocess.run([strip, "--strip-unneeded", directory / name], check=True)
@@ -132,7 +152,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="verify the repository archive and source pin")
     parser.add_argument("--from-phase3c-apk", type=Path, help="repackage the original verified research APK")
-    parser.add_argument("--llama-source", type=Path)
+    parser.add_argument("--llama-source", type=Path, help="pinned clean checkout or source.tar.gz")
     parser.add_argument("--llama-archive", type=Path)
     parser.add_argument("--ndk", type=Path, default=Path(os.getenv("LOCALAPPDATA", ".")) / "Android/sdk/ndk/28.2.13676358")
     args = parser.parse_args()

@@ -27,7 +27,7 @@ import org.json.JSONObject;
 /** All channel and conversation state is owned by the main thread. */
 public final class RecipeAssistant {
     private static final String CHANNEL = "com.cravewise.cravewise/recipeAssistant";
-    private static final Pattern SOURCE_ID = Pattern.compile("[BPDRI]|S[1-9]\\d{0,2}|I[1-9]\\d?");
+    private static final Pattern SOURCE_ID = Pattern.compile("[BPDRI]|G[1-9]|S[1-9]\\d{0,2}|I[1-9]\\d?");
     private static final String TIMING = "CraveWiseLocalTiming";
     private final boolean debugBuild;
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -205,6 +205,8 @@ public final class RecipeAssistant {
             });
             String shown = answer.getString("displayed");
             LinkedHashSet<String> ids = new LinkedHashSet<>();
+            String guide = answer.optString("reference_id");
+            if (guide.matches("G[1-9]") && selected.evidence.has(guide)) ids.add(guide);
             Matcher references = RecipeChat.CITATION.matcher(shown);
             while (references.find()) if (selected.evidence.has(references.group(1))) ids.add(references.group(1));
             main.post(() -> {
@@ -215,6 +217,10 @@ public final class RecipeAssistant {
                     Map<String, Object> reply = new HashMap<>();
                     reply.put("text", shown.isEmpty() ? RecipeAnswer.UNKNOWN : shown);
                     reply.put("citations", new ArrayList<>(ids));
+                    Object advice = answer.opt("advice");
+                    if (advice instanceof String) reply.put("advice", advice);
+                    Object answerKind = answer.opt("answer_kind");
+                    if (answerKind instanceof String) reply.put("answer_kind", answerKind);
                     if (debugBuild && android.util.Log.isLoggable(TIMING, android.util.Log.DEBUG)) {
                         // Developer opt-in. Keep all recipe, account, question and answer text out of logs.
                         android.util.Log.d(TIMING, "shown_ms=" + answer.optLong("shown_ms")

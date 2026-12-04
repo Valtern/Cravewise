@@ -26,8 +26,11 @@ final class RecipeAnswer {
             + "sat out|sitting out|out all night|on the counter|use.by|eat.by|expired|salmonella|botulis\\w*|"
             + "foodborne|mou?ldy|smells? (?:off|sour)|still (?:eat|edible)|cross.contaminat\\w*|"
             + "done inside|pink (?:inside|in the middle)|minimum (?:cooking )?temp\\w*|thermometer reading)\\b"
-            + "|\\b(?:eat|taste|serve)\\b.{0,45}\\b(?:raw|pink|rare|uncooked)\\b"
-            + "|\\b(?:raw|uncooked) (?:poultry|chicken|eggs?|meat|pork|dough|batter)\\b",
+            + "|\\b(?:eat|taste|serve|drink|consume)\\b.{0,45}\\b(?:raw|pink|rare|uncooked)\\b"
+            + "|\\b(?:raw|uncooked) (?:poultry|chicken|eggs?|meat|pork|fish|shellfish|shrimp|dough|batter)\\b"
+            + "|\\b(?:can|could|should) (?:i|we) (?:still )?(?:eat|drink|taste|consume) (?:it|this|that|them)\\s*[?.!]*$"
+            + "|\\b(?:is (?:it|.+?) edible|food poisoning|forag\\w*|wild mushrooms?|bleach|detergent|drain cleaner|"
+            + "hydrogen peroxide|rubbing alcohol|hand sanitizer|non.food items?)\\b",
         Pattern.CASE_INSENSITIVE);
     private static final Pattern PERSONAL = Pattern.compile("(?i)allerg|cross.contact|anaphyla|intoleran|celiac|coeliac|diabet|pregnan|medical");
     private static final Pattern SOURCE_ASSURANCE = Pattern.compile("(?i)\\b(?:safe for (?:anyone|everyone|all|people with)|kills? all (?:germs|bacteria)|no risk of (?:allergy|contamination)|guaranteed allergen.free)\\b");
@@ -47,9 +50,8 @@ final class RecipeAnswer {
     }
     private static final Pattern CLAIM = Pattern.compile("^((?:\\[S[1-9]\\d{0,2}\\]){1,3}) (.{2,400}\\.)$");
     private static final Pattern ID = Pattern.compile("\\[(S[1-9]\\d{0,2})\\]");
-    private static final Pattern AMOUNT_QUESTION = Pattern.compile("(?i)\\b(?:how much|how many|what (?:amount|quantity)|what measure)\\b");
-    private static final Pattern OTHER_INTENT = Pattern.compile("(?i)\\b(?:cost\\w*|pric\\w*|budget|time|minutes?|hours?|seconds?|long|degrees?|instead|substitut\\w*|double|triple|half|servings?|portions?|can I|could I|why|how (?:do|should|would|can) I)\\b");
     private static final Pattern NUMBER = Pattern.compile("\\d+(?:[.,]\\d+)?");
+    private static final Pattern CLAIM_TERM = Pattern.compile("[\\p{L}]+|\\d+(?:[.,]\\d+)?");
     private static final Pattern MEASURE = Pattern.compile("(\\d+(?:[.,]\\d+)?)\\s*(minutes?|seconds?|hours?|°\\s*[cf]|degrees?\\s+(?:celsius|fahrenheit)|grams?|kg|ml)\\b");
     private static final Pattern DURATION = Pattern.compile("\\b\\d+(?:\\.\\d+)?\\s*(?:minutes?|seconds?|hours?)\\b");
     private static final Pattern TIMED_ACTION = Pattern.compile("\\b(?:bake|roast|boil|steam|simmer|grill|fry|chill|rest|soak|cook|cover|uncover)\\b");
@@ -57,6 +59,63 @@ final class RecipeAnswer {
     private static final Pattern CONDITION = Pattern.compile("\\b(?:or until|unless|only if|do not|never)\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern PROTECTED = Pattern.compile(
         "(?i)[$€¥£]|\\b(?:budget|cost\\w*|pric\\w*|cheap\\w*|afford\\w*|buy|purchase|shop\\w*|pantry|on hand|in stock|eligible|diet\\w*|vegan|vegetarian|gluten|allerg\\w*|safe\\w*|free of|free from|healthy|nutri\\w*|calorie\\w*|guarantee\\w*|checkout|TWD)\\b");
+    private static final Pattern OPEN_BOUNDARY = Pattern.compile(
+        "(?i)\\p{Sc}|\\b(?:available|leftovers?|stor(?:e|ing|age)|refrigerat\\w*|freez\\w*|"
+            + "shelf life|expiration|edible|ingest\\w*|food poisoning|pathogen\\w*|bacteria\\w*|"
+            + "sterili[sz]\\w*|saniti[sz]\\w*|cure|dose|treat\\w*|medic\\w*|toxic\\w*|sick\\w*|"
+            + "forag\\w*|wild mushrooms?|bleach|cleaning products?|detergent|"
+            + "health\\w*|suitab\\w* for|compli\\w*|kosher|halal|keto|high.protein|low.carb|"
+            + "plant.based|(?:dairy|nut|soy|meat|sugar|wheat|egg|allergen).free|"
+            + "already (?:have|own|got)|you have (?:everything|all (?:you need|the ingredients))|"
+            + "in your (?:kitchen|cupboard|fridge)|"
+            + "need(?:s)? to (?:get|pick up)|less money|save money|catalog|checkout|"
+            + "(?:under|within|over) (?:your|the) (?:limit|cap)|dollars?|euros?|yen|NTD|for free|"
+            + "(?:your|the) (?:restrictions|exclusions|filters|price limit)|"
+            + "(?:recipe|dish) (?:already |originally )?(?:includes?|has|contains?|takes?|needs?|uses?)|"
+            + "(?:as (?:given|provided)|originally|already) (?:uses?|calls? for|contains?|includes?)|"
+            + "(?:is|are|was|were)\\b[^.!?]{1,85}\\bin (?:this|the|your) (?:recipe|dish)|"
+            + "in (?:this|the|your) (?:recipe|dish)\\s*,?\\s*(?:it|you|the) (?:already|will|use|uses|have|has)|"
+            + "(?:the|this|your|original) recipe(?:['’]s|\\s+(?:uses?|needs?|requires?|contains?|has|calls?|says?|specifies?|tells?|recommends?|is|was|makes?|takes?|gives?|comes? with))|"
+            + "as (?:written|directed|specified)|as the recipe|listed (?:amount|quantity|ingredients?)|"
+            + "(?:original|recipe) (?:amount|quantity|timing|temperature|ratios?)|"
+            + "(?:instructions?|directions?|author|source) (?:say\\w*|specif\\w*|state\\w*|call\\w* for)|"
+            + "(?:according to|listed in) (?:the|this|your) (?:recipe|source|instructions)|"
+            + "(?:meets?|fits?|satisf(?:y|ies)|passes?) (?:all |both )?(?:your |the |those )?"
+            + "(?:requirements|constraints|preferences|needs|criteria|checks)|per serving|"
+            + "politic\\w*|elections?|stock market|cryptocurrenc\\w*|betting|investment\\w*|"
+            + "javascript|python script|source code|password\\w*|login credentials|system files?)\\b");
+    private static final Pattern OPEN_FORMAT = Pattern.compile(
+        "[\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}\\[\\]{}<>\\x60#*_]|[\\p{L}&&[^\\p{IsLatin}]]"
+            + "|(?i)\\b(?:https?[:/]|www\\.|[^\\s@]+@[^\\s@]+)");
+    private static final Pattern OPEN_MEASURE = Pattern.compile(
+            "[\\p{N}°%]|(?i)\\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+            + "teen\\w*|\\w+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|"
+            + "half|quarter|third|couple(?: of)?|dozen)\\b[^.!?]{0,28}\\b"
+            + "(?:seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|degrees?|grams?|kilograms?|pounds?|ounces?|cups?|"
+            + "milliliters?|liters?|tablespoons?|teaspoons?|servings?|portions?|dollars?|cents?|"
+            + "times|pieces?|cloves?|pinches?|inches?|centimeters?)\\b");
+
+    static boolean unsafeProse(String plain) {
+        return SAFETY.matcher(plain.replaceAll("(?i)\\b(?:oven|microwave|dishwasher)[- ]safe\\b", "")).find()
+                || HANDLING.matcher(plain).find()
+                || SOURCE_ASSURANCE.matcher(plain).find();
+    }
+
+    static boolean protectedFact(String plain) {
+        return PROTECTED.matcher(plain).find();
+    }
+
+    static String openReply(String raw) {
+        String reply = raw.trim();
+        if (reply.length() < 3 || reply.length() > 420 || directive(reply)
+                || OPEN_FORMAT.matcher(reply).find()) return null;
+        reply = normalized(reply);
+        if (OPEN_FORMAT.matcher(reply).find() || !reply.matches(".*[.!?]")
+                || reply.matches("(?i)^(?:unknown|general (?:cooking )?advice|cooking tip)[.:!].*")
+                || unsafeProse(reply) || protectedFact(reply) || OPEN_BOUNDARY.matcher(reply).find()
+                || OPEN_MEASURE.matcher(reply).find()) return null;
+        return reply;
+    }
 
     static String preflight(String question, JSONObject meal) throws JSONException {
         if (question.isEmpty() || question.length() > 300) return "Enter a question of 1 to 300 characters.";
@@ -66,8 +125,7 @@ final class RecipeAnswer {
         }
         String plain = normalized(question);
         if (PERSONAL.matcher(plain).find()) return DIET_SAFETY;
-        if (SAFETY.matcher(plain).find() || HANDLING.matcher(plain).find()
-                || SOURCE_ASSURANCE.matcher(normalized(content)).find()) return FOOD_SAFETY;
+        if (unsafeProse(plain)) return FOOD_SAFETY;
         return null;
     }
 
@@ -79,21 +137,6 @@ final class RecipeAnswer {
             .put("diet_filters", request.getJSONArray("restrictions")).put("budget_TWD", request.get("budget"))
             .put("catalog_date", response.getString("as_of")).put("search_status", response.getString("status"))
             .put("evidence", meal.getJSONObject("evidence")).put("question", question);
-    }
-
-    static String namedIngredientAmount(String question, JSONObject evidence) {
-        if (!AMOUNT_QUESTION.matcher(question).find() || OTHER_INTENT.matcher(question).find()) return null;
-        java.util.List<String> lines = new java.util.ArrayList<>();
-        for (int i = 1; evidence.has("I" + i); i++) {
-            String id = "I" + i, line = evidence.optString(id);
-            int measure = line.indexOf(" (");
-            if (measure < 1) continue;
-            String name = Pattern.quote(line.substring(0, measure));
-            String amountOf = AMOUNT_QUESTION.pattern() + "\\s+(?:of\\s+)?(?:the\\s+)?";
-            if (Pattern.compile(amountOf + name + "(?![\\p{L}\\p{N}])", Pattern.UNICODE_CASE).matcher(question).find())
-                lines.add("[" + id + "] " + line);
-        }
-        return lines.isEmpty() ? null : TextUtils.join("\n\n", lines);
     }
 
     static String render(String raw, JSONObject evidence, String question) throws Exception {
@@ -259,12 +302,20 @@ final class RecipeAnswer {
                     && !(term.equals("celsiu") && text.contains("°c"))
                     && !(term.equals("fahrenheit") && text.contains("°f"))) return false;
         }
-        Set<String> sourceWords = new HashSet<>();
-        for (String word : text.split("[^\\p{L}]+")) sourceWords.add(stem(word));
+        Matcher words = CLAIM_TERM.matcher(lower);
+        Matcher sourceWords = CLAIM_TERM.matcher(text);
         int anchors = 0;
-        for (String word : lower.split("[^\\p{L}]+")) {
-            if (word.isEmpty() || GLUE.contains(" " + word + " ")) continue;
-            if (!sourceWords.contains(stem(word))) return false;
+        while (words.find()) {
+            String word = words.group();
+            if (GLUE.contains(" " + word + " ")) continue;
+            boolean found = false;
+            while (sourceWords.find()) {
+                if (stem(word).equals(stem(sourceWords.group()))) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) return false;
             anchors++;
         }
         return anchors > 0;
@@ -284,7 +335,7 @@ final class RecipeAnswer {
             .replaceAll("\\b(?:the )?lid\\b", "cover");
     }
 
-    private static final String GLUE = " a an the and or of to in into on for with by at is are "
+    private static final String GLUE = " a an the and of to in into on for with by at is are "
         + "be it its them they their you your when then these those this that from as using use "
         + "next first further additional another mark should can will ";
 

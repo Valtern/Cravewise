@@ -8,12 +8,14 @@ import android.os.SystemClock;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.concurrent.*;
 import org.json.*;
 
 final class LocalModel {
     private static final long HEADROOM = 256L * 1024 * 1024;
     private static final String MODE = "compact";
+    private static final int ADVICE = 0x100, CONVERSATION = 0x200;
     private final Context context;
     private final File program;
     private final ModelFiles models;
@@ -125,8 +127,46 @@ final class LocalModel {
     JSONObject generate(String recipe, JSONArray history, String q, ScheduledExecutorService timer,
                         Progress progress) throws Exception {
         long start = SystemClock.elapsedRealtime();
+        if (history.length() > 4 || q.length() > 24576) throw new IOException("Local prompt exceeds its limit.");
         if (RecipeAnswer.directive(recipe) || RecipeAnswer.directive(q))
             throw new IOException("Unsupported instructions in recipe text.");
+        int turnMode = 0;
+        String question = q;
+        String reference = "";
+        if (q.trim().startsWith("{")) {
+            JSONObject input = new JSONObject(q);
+            if (input.has("mode")) {
+                Object mode = input.remove("mode");
+                if ("advice".equals(mode)) turnMode = ADVICE;
+                else if ("conversation".equals(mode)) turnMode = CONVERSATION;
+                else if (!"grounded".equals(mode)) throw new IOException("Invalid local answer mode.");
+                question = input.toString();
+            }
+            if (turnMode != 0) {
+                Object current = input.opt("current_question");
+                if (!(current instanceof String) || ((String) current).trim().isEmpty())
+                    throw new IOException("A current question is required.");
+                question = (String) current;
+                JSONObject context = new JSONObject();
+                String guide = input.optString("cooking_reference", "");
+                if (!guide.isEmpty()) context.put("cooking_reference", guide);
+                String earlier = input.optString("previous_cooking_question", "");
+                if (!earlier.isEmpty() && earlier.length() <= 300) context.put("previous_question", earlier);
+                JSONArray ingredients = input.optJSONArray("relevant_ingredients");
+                if (ingredients != null && ingredients.length() != 0) context.put("ingredients", ingredients);
+                JSONObject passages = input.optJSONObject("relevant_passages");
+                if (passages != null && passages.length() != 0) {
+                    JSONArray excerpts = new JSONArray();
+                    for (Iterator<String> ids = passages.keys(); ids.hasNext();)
+                        excerpts.put(passages.getString(ids.next()));
+                    context.put("recipe_excerpts", excerpts);
+                }
+                if (context.length() != 0) {
+                    String serialized = context.toString();
+                    if (serialized.getBytes(StandardCharsets.UTF_8).length <= 8192) reference = serialized;
+                }
+            }
+        }
         String prefix = JSONObject.quote(recipe);
         ModelFiles.Selection selected = models.select();
         final long ticket;
@@ -177,21 +217,24 @@ final class LocalModel {
             DataOutputStream writer = session.writer;
             DataInputStream reader = session.reader;
             if (cold) frame(writer, prefix, 24576);
-            writer.writeInt(history.length());
+            writer.writeInt(turnMode | history.length());
             for (int i = 0; i < history.length(); i++) {
                 JSONObject turn = history.getJSONObject(i);
                 frame(writer, turn.getString("question"), 1200);
                 frame(writer, turn.getString("shown"), 8192);
             }
-            frame(writer, q, 8192);
+            if (turnMode != 0) frame(writer, reference, 8192);
+            frame(writer, question, 8192);
             writer.flush();
             String line = reader.readLine();
-            if ("TOO_LONG".equals(line)) throw new IOException("This recipe exceeds the model's context. Open its source steps.");
+            if ("TOO_LONG".equals(line)) throw new IOException(turnMode == 0
+                    ? "This recipe exceeds the model's context. Open its source steps."
+                    : "This question exceeds the model's context. Try a shorter question.");
             if (!"READ".equals(line)) throw new IOException("The local model could not open this recipe.");
-            progress.show("Reading the recipe and your question…");
+            progress.show(turnMode == 0 ? "Reading the recipe and your question…" : "Reading your question…");
             if (!"WRITE".equals(reader.readLine())) throw new IOException("Recipe reading was interrupted.");
             long first = SystemClock.elapsedRealtime() - start;
-            progress.show("Writing a cited answer…");
+            progress.show(turnMode == 0 ? "Writing a cited answer…" : "Writing an answer…");
             line = reader.readLine();
             if (line == null) throw new IOException("Local generation was interrupted.");
             JSONObject result = new JSONObject(line);

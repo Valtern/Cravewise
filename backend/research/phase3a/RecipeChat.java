@@ -4,12 +4,12 @@ import android.os.SystemClock;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -17,14 +17,41 @@ import org.json.*;
 
 /** One selected recipe and applied search. Only completed, displayed answers enter history. */
 final class RecipeChat {
-    static final Pattern CITATION = Pattern.compile("\\[(S[1-9]\\d*|I\\d*|[BPDR])\\]");
-    private static final Pattern REFERENCE = Pattern.compile("(?i)\\b(it|that|them|those|this|then|next|afterwards)\\b");
-    private static final Pattern AMOUNT = Pattern.compile("(?i)\\b(?:how (?:much|many)|(?:amount|quantity) of)\\b");
+    static final Pattern CITATION = Pattern.compile("\\[(S[1-9]\\d*|I\\d*|G[1-9]|[BPDR])\\]");
+    private static final Pattern AMOUNT = Pattern.compile("(?i)\\b(?:how (?:much|many)|what (?:amount|quantity|measure))"
+            + "(?:\\s+(?:cups?|grams?|ounces?|tablespoons?|teaspoons?|pounds?))?\\s+(?:of\\s+)?(?:the\\s+)?(.+)");
+    private static final Pattern INGREDIENT_IDENTITY = Pattern.compile("(?i)\\b(?:which|what (?:kind|type|sort) of)\\s+(.+)");
     private static final Pattern CLAIM = Pattern.compile("^((?:\\[S[1-9]\\d{0,2}\\]){1,3}) ([^\\[\\]\\r\\n]{2,400}\\.)$");
     private static final Pattern QUALIFIER = Pattern.compile("\\b(?:not|never|optional\\w*|only|until|unless|cover|uncover)\\b");
     private static final Pattern MEASURE = Pattern.compile("(?<!\\p{L})\\d+(?:[.,]\\d+)?\\s*(?:seconds?|minutes?|hours?|°\\s*[cf]|[cf]\\b|degrees?\\b|grams?|kg|ml|cups?|tablespoons?|teaspoons?)\\b");
-    private static final String PARTS = "(?i)\\s+(?:and|also)\\s+(?=(?:how|when|what|which|where)\\b)|[?;]\\s*";
+    private static final String PARTS = "(?i)(?:,?\\s+(?:and(?: also)?|also)|,)\\s+(?=(?:how|when|what|which|where|why|"
+            + "can|could|should|would|will|do|does|is|are|(?:still )?(?:stay|fit|meet|pass))\\b)"
+            + "|\\s+(?=without\\b[^?;]*\\b(?:budget|cost|filters?)\\b)|[?;]\\s*";
+    private static final Pattern SOURCE_REQUEST = Pattern.compile(
+            "(?i)\\b(?:according to (?:the|this) (?:recipe|source)|as written|"
+            + "original (?:recipe|amount|quantity)|(?:is|are) in (?:this|the) recipe|"
+            + "(?:the|this) (?:recipe|source) (?:say|state|specify|call for|give|list|recommend|guarantee)\\w*|"
+            + "what (?:does|did) (?:the|this) (?:recipe|source) (?:say|state|specify|call for|give|list|recommend))\\b");
+    private static final Pattern HYPOTHETICAL = Pattern.compile("(?i)\\b(?:what if|(?:better|rather) than|"
+            + "(?:would|could)\\b[^?.]*\\b(?:work|change|affect)|without|double|triple|halve|scale)\\b");
+    private static final Pattern UNQUALIFIED_ASSENT = Pattern.compile("(?i)^(?:yes|sure|absolutely|of course|correct|definitely)[.!?]+$");
+    private static final Pattern TOPIC_CHANGE = Pattern.compile(
+            "(?i)^(?:new (?:topic|question)|switch(?:ing)? (?:topics?|to)|(?:now|next) (?:about|for)|"
+            + "separate question|unrelated(?: question)?|moving on(?: to)?|let['’]s talk about)\\b[,:.!? ]*");
+    private static final Pattern SAFETY_FOLLOW = Pattern.compile(
+            "(?i)^(?:(?:so|but|then|and)[, ]+)*(?:why(?: not)?[?.! ]*$|"
+            + "(?:(?:how long|what temperature)(?: (?:would|will|does) (?:it|that) (?:take|need))?)[?.! ]*$|"
+            + "is (?:it|that) (?:still |then )?(?:fine|okay|ok|edible)\\b|"
+            + "(?:what if|even if) (?:it|they) (?:still )?(?:smells?|looks?)\\b|"
+            + "(?:what (?:about|if)|even if|how about|(?:can|could|should|would) i|how long (?:do|should|would) i)\\b[^?.!]*?"
+            + "\\b(?:eat|serve|keep|heat|cool|cook|boil|use|drink|taste) (?:it|them|that|those|this)"
+            + "(?=[?.!, ]*$|[, ]+(?:again|longer|more|less|further|until|even|if|with|at|for|now|cold|hot)\\b))");
+    // This changes presentation and context, never whether an ordinary message can get an answer.
+    private static final Pattern SMALL_TALK = Pattern.compile("(?i)^(?:(?:hi|hey|hello|thanks?|thank you|bye|good (?:morning|evening|night))\\b|(?:you(?:['’]re| are)|that (?:was|did)|this (?:was|is)) .{0,25}(?:helpful|useless|help|answer|frustrat)|(?:who are you|how are you|let['’]s cook|can we cook together)\\b)");
+    private static final Pattern REFERS_BACK = Pattern.compile("(?i)\\b(?:it|them|that|those|this swap|the swap|the (?:taste|texture|flavou?r|difference)|what would change)\\b");
     private static final String NEED_STEP = "Which step or ingredient do you mean in this recipe?";
+    private static final String NO_REPLY = "I couldn’t give a reliable answer to that.";
+    private static final String ORIGINAL = "Pantry matches, dietary filters and cost estimates apply to the original recipe. This change has not been checked.";
     final JSONObject meal, prefix, evidence;
     private final RecipePassages passages;
     private final List<Turn> history = new ArrayList<>();
@@ -32,22 +59,27 @@ final class RecipeChat {
     private String safetyContext;
 
     private static final class Turn {
-        final String question, shown, ingredient;
+        final String question, shown, ingredient, topic, context;
         final RecipePassages.Passage passage;
+        final boolean change, conversation;
 
-        Turn(String question, String shown, RecipePassages.Passage passage, String ingredient) {
+        Turn(String question, String shown, RecipePassages.Passage passage, String ingredient,
+             String topic, String context, boolean change, boolean conversation) {
             this.question = question;
             this.shown = shown;
             this.passage = passage;
             this.ingredient = ingredient;
+            this.topic = topic;
+            this.context = context;
+            this.change = change;
+            this.conversation = conversation;
         }
     }
 
     synchronized String preflight(String question) throws JSONException {
         if (RecipeAnswer.directive(prefix.toString())) return RecipeAnswer.INSTRUCTION_WARNING;
         String reply = RecipeAnswer.preflight(question, meal);
-        if (reply == null && safetyContext != null && RecipeAnswer.normalized(question).matches(
-                "(?i)^(?:(?:so|but|then)[, ]+)?(?:what (?:about|if)|even if|should I|can I|could I|is it|is that|what now|why|how long|what temperature|how about)\\b.*"))
+        if (reply == null && safetyContext != null && SAFETY_FOLLOW.matcher(RecipeAnswer.normalized(question)).find())
             return safetyContext;
         return reply;
     }
@@ -69,15 +101,22 @@ final class RecipeChat {
     synchronized void complete(String q, String shown) throws JSONException {
         Turn finished = pending;
         pending = null;
+        if (finished == null || !finished.question.equals(q) || !finished.shown.equals(shown)) return;
         if (RecipeAnswer.FOOD_SAFETY.equals(shown) || RecipeAnswer.DIET_SAFETY.equals(shown)) {
             safetyContext = shown;
             return;
         }
-        if (RecipeAnswer.preflight(q, meal) != null || RecipeAnswer.INSTRUCTION_WARNING.equals(shown)
-                || finished == null || !finished.question.equals(q) || !finished.shown.equals(shown)) return;
-        history.add(finished);
-        if (history.size() > 4) history.remove(0);
-        if (finished.passage != null || finished.ingredient != null || !fields(q).isEmpty()) safetyContext = null;
+        if (RecipeAnswer.preflight(q, meal) != null || RecipeAnswer.INSTRUCTION_WARNING.equals(shown)) return;
+        if (TOPIC_CHANGE.matcher(RecipeAnswer.normalized(q)).find()) {
+            history.clear();
+            safetyContext = null;
+        } else if ((!finished.conversation && !finished.context.isEmpty()) || finished.ingredient != null) {
+            safetyContext = null;
+        }
+        if (!finished.context.isEmpty() || finished.change || finished.ingredient != null) {
+            history.add(finished);
+            if (history.size() > 4) history.remove(0);
+        }
     }
 
     private synchronized List<Turn> completedTurns() {
@@ -86,22 +125,37 @@ final class RecipeChat {
     }
 
     private synchronized JSONObject result(JSONObject run, String question, String shown,
-                                           RecipePassages.Passage passage, String ingredient, long start)
+                                           RecipePassages.Passage passage, String ingredient,
+                                           String topic, String context, boolean change, long start)
             throws JSONException {
+        if (Thread.currentThread().isInterrupted()) throw new CancellationException();
         assert passage == null || shown.contains("[" + passage.id + "]");
         assert ingredient == null || evidence.has(ingredient);
-        pending = new Turn(question, shown, passage, ingredient);
+        pending = new Turn(question, shown, passage, ingredient, topic, context, change,
+                "conversation".equals(run.optString("answer_kind")));
         return run.put("displayed", shown).put("shown_ms", SystemClock.elapsedRealtime() - start);
+    }
+
+    private JSONObject result(JSONObject run, String question, String shown, String ingredient, long start)
+            throws JSONException {
+        return result(run, question, shown, null, ingredient, question, "", false, start);
     }
 
     private static String fields(String question) {
         String q = RecipePassages.lower(question);
-        if (q.matches(".*\\b(?:recommend(?:ed|ation)?|suitab(?:le|ility)|good fit|fits? (?:my|me)|right for me|why this recipe)\\b.*"))
+        if (!RecipePassages.ALTERNATIVE.matcher(q).find() && !HYPOTHETICAL.matcher(q).find()
+                && q.matches(".*\\b(?:recommend(?:ed|ation)|suitab(?:le|ility)|good fit|fits? (?:me|my (?:needs|preferences|search))|"
+                + "right for me|why (?:did (?:you|it|the search) (?:pick|choose|select|suggest|show|return|recommend)|"
+                + "(?:was|is) (?:this|the) (?:recipe|dish) (?:chosen|selected|suggested|shown|returned))"
+                + "|why this recipe(?: (?:was |is )?(?:chosen|selected))?[?.! ]*$)\\b.*"))
             return "RDPB";
         String result = "";
-        if (q.matches(".*\\b(?:budget|costs?|prices?|afford\\w*|checkout|spend|expensive|cheap\\w*)\\b.*")
+        if (q.matches(".*\\b(?:budget|costs?|prices?|afford\\w*|checkout|spend|expensive|cheap\\w*|"
+                + "(?:under|within|over) (?:my|the) (?:limit|cap))\\b.*")
                 || q.matches(".*(?:NT\\$|[$€¥£]).*")) result += "B";
-        if (q.matches(".*\\b(?:missing|pantry|buy|shopping|pick up|on hand|need to get|already have)\\b.*")) result += "P";
+        if (q.matches(".*\\b(?:missing ingredients|what (?:am i|are we) missing|what(?:'s| is) missing|"
+                + "which ingredients (?:am i|are we) missing|pantry|buy|shopping|pick up|on hand|need to get|already have|do i have|"
+                + "(?:without|don['’]t have) .+? (?:on hand|in (?:my|the) cupboard))\\b.*")) result += "P";
         if (q.matches(".*\\b(?:diet\\w*|filters?|vegan|vegetarian|gluten.free|dairy.free|excluded ingredients)\\b.*")) result += "D";
         if (result.isEmpty() && q.matches(".*\\b(?:ingredient list|list of ingredients|(?:which|what) ingredients|list (?:the )?ingredients)\\b.*"))
             result = "I";
@@ -128,6 +182,11 @@ final class RecipeChat {
     }
 
     private static String cited(String id, String text) {
+        // The Budget citation opens the full line-item ledger in Flutter.
+        if ("B".equals(id)) {
+            int ledger = text.indexOf(" Price evidence: ");
+            if (ledger >= 0) text = text.substring(0, ledger);
+        }
         return "[" + id + "] " + text;
     }
 
@@ -188,36 +247,34 @@ final class RecipeChat {
     }
 
     private static String cookingAnswer(String raw, List<RecipePassages.Passage> selected, String question)
-            throws Exception {
+            throws JSONException {
         if (raw.length() > 1500 || RecipeAnswer.directive(raw) || raw.trim().split("\n").length > 4)
-            return RecipeAnswer.UNKNOWN;
+            raw = "";
         Map<RecipePassages.Passage, Set<String>> lines = new LinkedHashMap<>();
         Set<RecipePassages.Passage> answered = new LinkedHashSet<>();
         for (String line : raw.trim().split("\n")) {
             Matcher claim = CLAIM.matcher(line);
             if (!claim.matches()) continue;
             String prose = claim.group(2);
+            String normalized = comparable(prose);
+            if (RecipeAnswer.unsafeProse(normalized) || RecipeAnswer.protectedFact(normalized)) continue;
             List<RecipePassages.Passage> verified = verified(prose, claim.group(1), selected);
             if (verified.isEmpty()) continue;
             StringBuilder ids = new StringBuilder();
             for (RecipePassages.Passage passage : verified)
                 if (ids.indexOf("[" + passage.id + "]") < 0) ids.append("[").append(passage.id).append("]");
-            JSONObject sources = RecipePassages.json(verified);
-            for (Iterator<String> keys = sources.keys(); keys.hasNext();) {
-                String id = keys.next();
-                sources.put(id, comparable(sources.getString(id)));
-            }
-            String check = RecipeAnswer.render(ids + " " + comparable(prose), sources, "");
-            if (RecipeAnswer.FOOD_SAFETY.equals(check)) return check;
-            if (!check.equals(comparable(prose) + " " + ids)) continue;
             lines.computeIfAbsent(verified.get(0), key -> new LinkedHashSet<>()).add(prose + " " + ids);
             answered.addAll(verified);
         }
 
         List<String> answer = new ArrayList<>();
-        if (lines.isEmpty() && !RecipePassages.directInstruction(question)) answer.add(RecipeAnswer.UNKNOWN);
+        boolean explanation = RecipePassages.REASON.matcher(question).find()
+                && selected.stream().anyMatch(RecipePassages::explains);
+        if (lines.isEmpty() && !RecipePassages.directInstruction(question) && !RecipePassages.namedStep(question) && !explanation)
+            answer.add(RecipeAnswer.UNKNOWN);
         boolean quoting = false;
         for (RecipePassages.Passage passage : selected) {
+            if (RecipeAnswer.unsafeProse(passage.text)) continue;
             if (lines.containsKey(passage)) {
                 answer.addAll(lines.get(passage));
                 quoting = false;
@@ -231,6 +288,22 @@ final class RecipeChat {
         return answer.isEmpty() ? RecipeAnswer.UNKNOWN : TextUtils.join("\n\n", answer);
     }
 
+    // A follow-up can reverse the cause and effect in a reference while repeating
+    // its vocabulary. Compare complete assertions against individual source
+    // sentences, never against a combined bag of words or conversational history.
+    private static String referenceExplanation(String reply, String reference) {
+        List<String> supportedSentences = new ArrayList<>();
+        for (String sentence : reply.split("(?<=[.!?])\\s+")) {
+            for (String source : reference.split("(?<=[.!?])\\s+")) {
+                if (supported(sentence, source)) {
+                    supportedSentences.add(sentence);
+                    break;
+                }
+            }
+        }
+        return supportedSentences.isEmpty() ? null : TextUtils.join(" ", supportedSentences);
+    }
+
     JSONObject answer(String question, LocalModel model, ScheduledExecutorService timer,
                       LocalModel.Progress progress) throws Exception {
         return answer(question, (recipe, turns, input) -> model.generate(recipe, turns, input, timer, progress));
@@ -240,80 +313,178 @@ final class RecipeChat {
         JSONObject generate(String recipe, JSONArray turns, String input) throws Exception;
     }
 
+    private static JSONArray modelHistory(List<Turn> turns) throws JSONException {
+        JSONArray result = new JSONArray();
+        for (Turn turn : turns.subList(Math.max(0, turns.size() - 3), turns.size())) {
+            if (turn.context.isEmpty() || turn.topic.length() > 300 || turn.context.length() > 600) continue;
+            result.put(new JSONObject().put("question", turn.question).put("shown", turn.context));
+        }
+        return result;
+    }
+
     JSONObject answer(String question, Generator generator) throws Exception {
         long start = SystemClock.elapsedRealtime();
         JSONObject run = new JSONObject();
         List<Turn> completed = completedTurns();
-        Turn prior = completed.isEmpty() ? null : completed.get(completed.size() - 1);
         String shown = preflight(question);
-        if (shown != null) return result(run, question, shown, null, null, start);
-        shown = RecipeAnswer.namedIngredientAmount(question, evidence);
-        if (shown != null && (fields(question).isEmpty() || question.split(PARTS).length == 1))
-            return result(run, question, shown, null, singleIngredient(shown), start);
-        shown = null;
+        if (shown != null) return result(run, question, shown, null, start);
+        String current = TOPIC_CHANGE.matcher(RecipeAnswer.normalized(question)).replaceFirst("");
+        if (current.isEmpty()) return result(run, question, NEED_STEP, null, start);
+        if (TOPIC_CHANGE.matcher(RecipeAnswer.normalized(question)).find()) completed.clear();
 
-        boolean reference = REFERENCE.matcher(question).find();
-        String facts = fields(question);
-        if (facts.isEmpty() && reference && AMOUNT.matcher(question).find() && prior != null
-                && prior.ingredient != null && question.matches("(?i).*\\b(?:of (?:it|that|them)|(?:does|did) the recipe call for)\\b.*"))
-            return result(run, question, cited(prior.ingredient, evidence.getString(prior.ingredient)),
-                    null, prior.ingredient, start);
+        Turn prior = null;
+        for (Turn turn : completed)
+            if (!turn.conversation && (turn.change || !turn.context.isEmpty() || turn.passage != null || turn.ingredient != null)) prior = turn;
+        boolean continuingChange = prior != null && prior.change && REFERS_BACK.matcher(current).find();
+        RecipePassages.Passage focus = prior == null ? null : prior.passage;
+        Set<String> fields = new LinkedHashSet<>();
+        List<String> amounts = new ArrayList<>(), open = new ArrayList<>(), source = new ArrayList<>();
+        boolean change = false;
+        for (String part : current.split(PARTS)) {
+            part = part.trim();
+            if (part.isEmpty()) continue;
+            boolean hypothetical = RecipePassages.ALTERNATIVE.matcher(part).find() || HYPOTHETICAL.matcher(part).find();
+            change |= hypothetical;
+            String requested = fields(part);
+            if (!requested.isEmpty()) {
+                for (int i = 0; i < requested.length(); i++) fields.add(requested.substring(i, i + 1));
+                change |= part.matches("(?i).*\\b(?:if|with|without)\\b.*");
+                continue;
+            }
+            boolean explicitSource = SOURCE_REQUEST.matcher(part).find() || RecipePassages.namedStep(part)
+                    || RecipePassages.follows(part) || RecipePassages.overview(part);
+            boolean original = explicitSource || !hypothetical;
+            boolean timing = RecipePassages.asksTiming(part);
+            boolean gap = RecipePassages.unsupportedDetail(part);
+            Matcher amount = AMOUNT.matcher(part);
+            if (original && !timing && !gap && amount.find()
+                    && !amount.group(1).matches("(?i)^(?:ways?|ideas?|options?|alternatives?)\\b.*")) {
+                String subject = amount.group(1);
+                String quantity = passages.ingredientAmount(subject);
+                if (quantity == null && prior != null && prior.ingredient != null
+                        && subject.matches("(?i)^(?:it|that|them)\\b.*"))
+                    quantity = cited(prior.ingredient, evidence.getString(prior.ingredient));
+                if (quantity != null || explicitSource || !continuingChange)
+                    amounts.add(quantity == null ? RecipeAnswer.UNKNOWN : quantity);
+                else open.add(part);
+                continue;
+            }
+            Matcher identity = INGREDIENT_IDENTITY.matcher(part);
+            if (explicitSource && !timing && identity.find()) {
+                String named = passages.ingredientAmount(identity.group(1));
+                if (named != null) {
+                    amounts.add(named);
+                    continue;
+                }
+            }
+            if (explicitSource || gap || original && !continuingChange && timing
+                    || original && (RecipePassages.directInstruction(part) || RecipePassages.REASON.matcher(part).find())
+                        && !passages.select(part, focus).passages.isEmpty()) {
+                source.add(part);
+            } else {
+                open.add(part);
+            }
+        }
 
-        String cooking = question;
-        List<String> amounts = new ArrayList<>();
-        List<String> parts = new ArrayList<>();
-        // In mixed requests, only the cooking portion goes to the model.
-        for (String part : question.split(PARTS)) {
-            String amount = RecipeAnswer.namedIngredientAmount(part, evidence);
-            if (amount != null) amounts.add(amount);
-            else if (fields(part).isEmpty() && !part.trim().isEmpty()) parts.add(part);
-        }
-        if (!facts.isEmpty() || !amounts.isEmpty()) cooking = TextUtils.join("? ", parts);
-        RecipePassages.Passage focus = reference && prior != null ? prior.passage : null;
-        if (reference && RecipePassages.lower(question).matches(".*\\b(?:earlier|original|first (?:question|answer))\\b.*")) {
-            for (Turn turn : completed) if (turn.passage != null) { focus = turn.passage; break; }
-        }
-        RecipePassages.Selection selection = passages.select(cooking, focus);
-        List<RecipePassages.Passage> selected = selection.passages;
-        RecipePassages.Passage anchor = null;
-        if (!selected.isEmpty()) {
-            JSONArray turns = new JSONArray();
-            for (Turn turn : completed) {
-                String summary = turn.passage == null ? turn.shown : cited(turn.passage.id, turn.passage.text);
-                if (summary.length() <= 600)
-                    turns.put(new JSONObject().put("question", turn.question).put("shown", summary));
-            }
-            JSONObject input = new JSONObject().put("relevant_passages", RecipePassages.json(selected))
-                    .put("current_question", cooking);
-            run = generator.generate(meal.getString("name"), turns, input.toString());
-            shown = cookingAnswer(run.getString("raw"), selected, cooking);
-            if (RecipeAnswer.FOOD_SAFETY.equals(shown)) return result(run, question, shown, null, null, start);
-            if (selection.missing && RecipePassages.overview(cooking)) {
-                shown += "\n\nThese are the first instructions. Ask what happens next to continue.";
-                anchor = selected.get(selected.size() - 1);
-            } else if (selection.ambiguous) shown += "\n\n" + NEED_STEP;
-            else if (selection.missing && !shown.contains(RecipeAnswer.UNKNOWN)) shown += "\n\n" + RecipeAnswer.UNKNOWN;
-            else if (!shown.startsWith(RecipeAnswer.UNKNOWN)) {
-                RecipePassages.Passage last = selected.get(selected.size() - 1);
-                if (selected.size() == 1 || RecipePassages.lower(cooking).matches(".*\\b(?:before|after)\\b.*")
-                        && selected.stream().allMatch(passage -> passage.id.equals(last.id)))
-                    anchor = last;
-            }
-        } else if (!cooking.isEmpty()) {
-            shown = selection.ambiguous || reference && focus == null && RecipePassages.needsReferent(cooking)
-                    ? NEED_STEP : RecipeAnswer.UNKNOWN;
-        }
         List<String> answer = new ArrayList<>();
-        if (shown != null) answer.add(shown);
-        answer.addAll(amounts);
-        for (int i = 0; i < facts.length(); i++) {
-            String id = facts.substring(i, i + 1);
-            if (evidence.has(id)) answer.add(cited(id, evidence.getString(id)));
-            else if (!answer.contains(RecipeAnswer.UNKNOWN)) answer.add(RecipeAnswer.UNKNOWN);
+        String topic = current, context = "", guide = null;
+        String cooking = TextUtils.join("? ", source);
+        if (!open.isEmpty()) {
+            topic = open.size() == 1 && source.isEmpty() && fields.isEmpty() && amounts.isEmpty()
+                    ? current : TextUtils.join("? ", open);
+            boolean swap = RecipePassages.ALTERNATIVE.matcher(topic).find();
+            boolean follow = continuingChange && !swap && !TOPIC_CHANGE.matcher(current).find();
+            boolean conversation = SMALL_TALK.matcher(topic).find()
+                    && !swap && !passages.mentionsIngredient(topic) && !RecipePassages.REASON.matcher(topic).find();
+            JSONObject input = new JSONObject().put("mode", conversation ? "conversation" : "advice")
+                    .put("current_question", topic);
+            if (!conversation) {
+                String earlier = follow ? prior.topic : "";
+                JSONArray ingredients = passages.ingredientContext(topic, earlier);
+                input.put("relevant_ingredients", ingredients);
+                if (follow) input.put("previous_cooking_question", earlier);
+                guide = passages.guideFor(topic, earlier);
+                if (guide != null) input.put("cooking_reference", passages.guideText(guide));
+                if (!follow && !swap && ingredients.length() == 0)
+                    input.put("relevant_passages", RecipePassages.json(passages.adviceContext(topic, focus)));
+            }
+            run = generator.generate(meal.getString("name"), conversation ? new JSONArray() : modelHistory(completed), input.toString());
+            String reply = RecipeAnswer.openReply(run.optString("raw"));
+            if (follow && guide != null && reply != null)
+                reply = referenceExplanation(reply, passages.guideText(guide));
+            if (reply != null && (conversation || !UNQUALIFIED_ASSENT.matcher(reply).matches())) {
+                if (conversation) run.put("answer_kind", "conversation");
+                else run.put("advice", reply);
+                context = reply;
+            }
+            if (!context.isEmpty()) answer.add(context);
+            else if (guide == null) answer.add(NO_REPLY);
+            if (guide != null) {
+                String reference = passages.guideText(guide);
+                if (context.isEmpty()) {
+                    answer.add(cited(guide, reference));
+                    context = reference;
+                } else run.put("reference_id", guide);
+            }
+            if (!conversation && follow && !context.isEmpty()) {
+                change = true;
+                topic = prior.topic;
+            }
         }
-        String ingredient = facts.indexOf('P') >= 0 && facts.indexOf('R') < 0 ? missingIngredient() : null;
-        if (anchor == null && facts.isEmpty() && amounts.size() == 1 && cooking.isEmpty())
-            ingredient = singleIngredient(amounts.get(0));
-        return result(run, question, TextUtils.join("\n\n", answer), anchor, ingredient, start);
+
+        if (change && (run.has("advice") || guide != null)) {
+            String original = passages.ingredientSources(topic);
+            if (!original.isEmpty()) answer.add(original);
+            if (fields.isEmpty() && amounts.isEmpty() && source.isEmpty()) answer.add(ORIGINAL);
+        }
+        RecipePassages.Passage anchor = null;
+        if (!source.isEmpty()) {
+            RecipePassages.Selection selection = passages.select(cooking, focus);
+            List<RecipePassages.Passage> selected = selection.passages;
+            if (selected.isEmpty()) {
+                answer.add(selection.ambiguous || focus == null && RecipePassages.needsReferent(cooking)
+                        ? NEED_STEP : RecipeAnswer.UNKNOWN);
+            } else {
+                String raw = "";
+                if (open.isEmpty() && !RecipePassages.namedStep(cooking)) {
+                    JSONObject input = new JSONObject().put("relevant_passages", RecipePassages.json(selected))
+                            .put("current_question", cooking);
+                    run = generator.generate(meal.getString("name"), modelHistory(completed), input.toString());
+                    run.remove("advice");
+                    run.remove("answer_kind");
+                    raw = run.optString("raw");
+                }
+                shown = cookingAnswer(raw, selected, cooking);
+                if (selection.missing && RecipePassages.overview(cooking)) {
+                    shown += "\n\nThese are the first instructions. Ask what happens next to continue.";
+                    anchor = selected.get(selected.size() - 1);
+                } else if (selection.ambiguous) shown += "\n\n" + NEED_STEP;
+                else if (selection.missing && !shown.contains(RecipeAnswer.UNKNOWN)) shown += "\n\n" + RecipeAnswer.UNKNOWN;
+                else if (!shown.startsWith(RecipeAnswer.UNKNOWN)) {
+                    RecipePassages.Passage last = selected.get(selected.size() - 1);
+                    if (selected.stream().allMatch(passage -> passage.id.equals(last.id))) anchor = last;
+                }
+                if (anchor != null && !shown.contains("[" + anchor.id + "]")) anchor = null;
+                if (context.isEmpty() && !shown.startsWith(RecipeAnswer.UNKNOWN)) {
+                    topic = cooking;
+                    context = shown;
+                }
+                answer.add(shown);
+            }
+        }
+
+        if ((change || continuingChange) && (!fields.isEmpty() || !amounts.isEmpty() || !source.isEmpty())
+                || prior != null && prior.change && !fields.isEmpty()) answer.add(ORIGINAL);
+        answer.addAll(amounts);
+        for (String id : fields) answer.add(evidence.has(id) ? cited(id, evidence.getString(id)) : RecipeAnswer.UNKNOWN);
+        String ingredient = amounts.size() == 1 ? singleIngredient(amounts.get(0))
+                : fields.contains("P") && !fields.contains("R") && !change && !continuingChange ? missingIngredient() : null;
+        if (context.isEmpty() && ingredient != null && amounts.size() == 1) {
+            topic = current;
+            context = amounts.get(0);
+        }
+        if (answer.isEmpty()) answer.add(RecipeAnswer.UNKNOWN);
+        return result(run, question, TextUtils.join("\n\n", new LinkedHashSet<>(answer)),
+                anchor, ingredient, topic, context, change && anchor == null && ingredient == null, start);
     }
 }

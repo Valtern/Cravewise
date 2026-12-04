@@ -119,6 +119,9 @@ class RecipeAssistantService {
             .where(sources.containsKey)
             .toSet()
             .toList(),
+        if (reply?['advice'] is String) 'advice': reply!['advice'],
+        if (reply?['answer_kind'] is String)
+          'answer_kind': reply!['answer_kind'],
       };
     } finally {
       if (identical(binding.pending, pending)) binding.pending = null;

@@ -2,9 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../auth/providers/auth_provider.dart';
+import '../pantry/models/pantry_ingredient.dart';
+import '../pantry/providers/pantry_provider.dart';
 import '../recommendations/models/cooking_instructions.dart';
 import '../recommendations/models/recommendation_response.dart';
 import '../recommendations/providers/recommendations_provider.dart';
+import 'culinary_references.dart';
 
 class AssistantEvidence {
   AssistantEvidence._({
@@ -80,14 +83,21 @@ class _EvidenceCache {
     if (result == null || meal.id <= 0 || meal.name.trim().isEmpty) return null;
     return _evidence.putIfAbsent(
       meal,
-      () => _mapEvidence(meal, result, () {
-        final current = ref.read(recommendationsProvider);
-        return ref.read(authProvider).customer?.id == accountId &&
-            current.appliedAccountId == accountId &&
-            current.generation == state.generation &&
-            identical(state.response, current.response) &&
-            _appliedResult(current, meal) == result;
-      }),
+      () => _mapEvidence(
+        meal,
+        result,
+        ref.exists(pantryCatalogProvider)
+            ? ref.read(pantryCatalogProvider).valueOrNull ?? const []
+            : const [],
+        () {
+          final current = ref.read(recommendationsProvider);
+          return ref.read(authProvider).customer?.id == accountId &&
+              current.appliedAccountId == accountId &&
+              current.generation == state.generation &&
+              identical(state.response, current.response) &&
+              _appliedResult(current, meal) == result;
+        },
+      ),
     );
   }
 
@@ -158,6 +168,7 @@ _AppliedResult? _appliedResult(
 AssistantEvidence _mapEvidence(
   MealRecommendation meal,
   _AppliedResult result,
+  List<PantryIngredient> pantryCatalog,
   bool Function() isApplied,
 ) {
   final request = result.request;
@@ -172,6 +183,12 @@ AssistantEvidence _mapEvidence(
     for (final line in missing.where((line) => line.name.isNotEmpty))
       '${line.name} (${line.amountLabel.trim()})',
   ];
+  final ingredientDetails = [
+    for (final line in covered.where((line) => line.name.isNotEmpty))
+      (line.name, line.relatedForms),
+    for (final line in missing.where((line) => line.name.isNotEmpty))
+      (line.name, line.relatedForms),
+  ];
   final cost = meal.estimatedAdditionalCost == null
       ? 'Total additional cost is unavailable.'
       : '${meal.formattedCost} estimated additional portion cost.';
@@ -184,7 +201,7 @@ AssistantEvidence _mapEvidence(
     ('source_title', _) => ' The search reported catalog title matches.',
     _ => '',
   };
-  final sources = Map<String, String>.unmodifiable({
+  final sourceValues = <String, String>{
     'B':
         '$cost '
         '${subtotal == null ? '' : '${formatEstimatedTwd(subtotal)} known subtotal. '}'
@@ -211,7 +228,44 @@ AssistantEvidence _mapEvidence(
     for (final (index, line) in ingredients.take(99).indexed)
       'I${index + 1}': line,
     ..._stepSources(meal.instructions),
-  });
+  };
+  var evidenceSize = sourceValues.values.fold<int>(
+    0,
+    (sum, value) => sum + value.length,
+  );
+  final catalogByName = {for (final item in pantryCatalog) item.name: item};
+  for (final (index, (name, forms)) in ingredientDetails.take(99).indexed) {
+    final id = 'I${index + 1}';
+    final original = sourceValues[id]!;
+    final item = catalogByName[name];
+    final notes = [
+      if (forms.isNotEmpty)
+        'Related forms: ${forms.join(', ')}. Preparation and amounts differ; these do not count as pantry matches.',
+      if (item != null && item.category != 'Other ingredients')
+        'Catalog category: ${item.category}.',
+      if (item != null && item.aliases.isNotEmpty)
+        'Catalog search names: ${item.aliases.take(4).join(', ')}.',
+      if (item != null)
+        for (final guide in item.substitutionAdvice.take(2))
+          'Catalog guidance for ${guide.alternative}: ${guide.context} ${guide.guidance} ${guide.limitations} Source: ${guide.sourceUrl}',
+    ];
+    if (notes.isEmpty) continue;
+    final detail = '. ${notes.join(' ')}';
+    if (original.length + detail.length <= 12000 &&
+        evidenceSize + detail.length <= 65536) {
+      sourceValues[id] = '$original$detail';
+      evidenceSize += detail.length;
+    }
+  }
+  for (final entry in culinaryReferences.entries) {
+    if (sourceValues.length >= 320 ||
+        evidenceSize + entry.value.length > 65536) {
+      break;
+    }
+    sourceValues[entry.key] = entry.value;
+    evidenceSize += entry.value.length;
+  }
+  final sources = Map<String, String>.unmodifiable(sourceValues);
 
   final attribution = meal.attribution;
   return AssistantEvidence._(

@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../auth/providers/auth_provider.dart';
 import '../../constraints/providers/constraints_provider.dart';
@@ -12,6 +13,7 @@ import '../../recommendations/models/recommendation_response.dart';
 import '../../recommendations/providers/recommendations_provider.dart';
 import '../assistant_evidence.dart';
 import '../assistant_service.dart';
+import '../culinary_references.dart';
 import 'assistant_model_panel.dart';
 
 class RecipeAssistant extends ConsumerStatefulWidget {
@@ -27,10 +29,30 @@ class _Message {
     this.text, {
     this.citations = const [],
     this.isQuestion = false,
+    this.advice,
+    this.answerKind,
   });
   final String text;
   final List<String> citations;
   final bool isQuestion;
+  final String? advice;
+  final String? answerKind;
+
+  // Only the native response contract can identify this boundary. Older or
+  // malformed responses remain intact instead of guessing from model text.
+  String? get groundedDetails {
+    final prefix = advice;
+    if (isQuestion ||
+        answerKind == 'conversation' ||
+        prefix == null ||
+        prefix.trim().isEmpty) {
+      return null;
+    }
+    if (text == prefix) return '';
+    if (!text.startsWith('$prefix\n\n')) return null;
+    final details = text.substring(prefix.length + 2);
+    return details.trim().isEmpty ? null : details;
+  }
 }
 
 class _RecipeAssistantState extends ConsumerState<RecipeAssistant> {
@@ -157,6 +179,12 @@ class _RecipeAssistantState extends ConsumerState<RecipeAssistant> {
         _messages.add(
           _Message(
             answer,
+            advice: result['advice'] is String
+                ? result['advice'] as String
+                : null,
+            answerKind: result['answer_kind'] is String
+                ? result['answer_kind'] as String
+                : null,
             citations: citations is List
                 ? citations
                       .whereType<String>()
@@ -232,6 +260,7 @@ class _RecipeAssistantState extends ConsumerState<RecipeAssistant> {
   }
 
   String _sourceLabel(String id) {
+    if (id.startsWith('G')) return 'Cooking reference';
     if (RegExp(r'^S[0-9]+$').hasMatch(id)) return 'Step ${id.substring(1)}';
     if (RegExp(r'^I[0-9]+$').hasMatch(id)) {
       return 'Ingredient ${id.substring(1)}';
@@ -247,17 +276,62 @@ class _RecipeAssistantState extends ConsumerState<RecipeAssistant> {
   }
 
   String _readableAnswer(String text) => text.replaceAllMapped(
-    RegExp(r'\[([BPDRI]|S[0-9]+|I[0-9]+)\]'),
+    RegExp(r'\[([BPDRI]|[SIG][0-9]+)\]'),
     (match) => '[${_sourceLabel(match.group(1)!)}]',
   );
 
+  Widget _answerBody(_Message message, TextTheme theme) {
+    final details = message.groundedDetails;
+    if (details == null) return SelectableText(_readableAnswer(message.text));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('General cooking advice', style: theme.labelMedium),
+        const SizedBox(height: 4),
+        SelectableText(_readableAnswer(message.advice!)),
+        if (details.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          SelectableText(_readableAnswer(details)),
+        ],
+      ],
+    );
+  }
+
   void _showSource(String id, String text) {
+    final guide = culinaryReferences[id] == text ? text.split('\n') : null;
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(_sourceLabel(id)),
-        content: SingleChildScrollView(child: SelectableText(text)),
+        content: SingleChildScrollView(
+          child: SelectableText(
+            guide == null ? text : '${guide[1]}\n\n${guide[2]}',
+          ),
+        ),
         actions: [
+          if (guide != null)
+            TextButton.icon(
+              icon: const Icon(Icons.open_in_new, size: 16),
+              label: const Text('Read publication'),
+              onPressed: () async {
+                var opened = false;
+                try {
+                  opened = await launchUrl(
+                    Uri.parse(guide.last),
+                    mode: LaunchMode.externalApplication,
+                  );
+                } on PlatformException {
+                  opened = false;
+                }
+                if (!opened && context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Could not open the publication.'),
+                    ),
+                  );
+                }
+              },
+            ),
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Close'),
@@ -340,7 +414,9 @@ class _RecipeAssistantState extends ConsumerState<RecipeAssistant> {
                   'Recipe context is unavailable or out of date. Refresh your recipes to ask a question.',
                 )
               else if (_messages.isEmpty && _installed)
-                const Text('Ask about the ingredients or cooking steps.'),
+                const Text(
+                  'Ask about this recipe, ingredients, or cooking tips.',
+                ),
               if (available)
                 for (final message in _messages)
                   Padding(
@@ -368,7 +444,7 @@ class _RecipeAssistantState extends ConsumerState<RecipeAssistant> {
                         const SizedBox(height: 6),
                         Semantics(
                           liveRegion: !message.isQuestion,
-                          child: SelectableText(_readableAnswer(message.text)),
+                          child: _answerBody(message, theme),
                         ),
                         if (message.citations.isNotEmpty)
                           Wrap(

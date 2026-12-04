@@ -7,6 +7,7 @@ import 'package:cravewise/modules/auth/models/customer.dart';
 import 'package:cravewise/modules/auth/providers/auth_provider.dart';
 import 'package:cravewise/modules/constraints/models/meal_constraints.dart';
 import 'package:cravewise/modules/constraints/providers/constraints_provider.dart';
+import 'package:cravewise/modules/pantry/models/pantry_ingredient.dart';
 import 'package:cravewise/modules/pantry/providers/pantry_provider.dart';
 import 'package:cravewise/modules/recommendations/models/recommendation_response.dart';
 import 'package:cravewise/modules/recommendations/providers/recommendations_provider.dart';
@@ -155,6 +156,8 @@ void main() {
     constraints.setBudget(120);
     final evidence = assistantEvidenceFor(ref, meal)!;
     final request = evidence.response['request'] as Map;
+    expect(evidence.sources['G2'], contains('University of Vermont Extension'));
+    expect(evidence.sources['I'], isNot(contains('cooking reference')));
     expect(request['budget'], 120);
     expect(request['available_ingredients'], ['egg', 'rice']);
     expect(request['restrictions'], ['soy']);
@@ -231,6 +234,11 @@ void main() {
                   'unit': 'ml',
                   'cost_unavailable_reason': 'unknown_quantity',
                 },
+                {
+                  'name': 'garlic',
+                  'source_measure': '2 cloves garlic',
+                  'related_forms': ['garlic powder'],
+                },
               ],
               'estimated_additional_cost': null,
               'known_subtotal': '12',
@@ -242,11 +250,22 @@ void main() {
       overrides: [
         dioProvider.overrideWithValue(dio),
         authProvider.overrideWith(_TestAuth.new),
+        pantryCatalogProvider.overrideWith(
+          (_) async => const [
+            PantryIngredient(
+              id: 7,
+              name: 'garlic',
+              category: 'Vegetables',
+              aliases: ['garlic clove'],
+            ),
+          ],
+        ),
       ],
     );
     addTearDown(container.dispose);
     final auth = container.read(authProvider.notifier) as _TestAuth;
     final calls = <MethodCall>[];
+    await container.read(pantryCatalogProvider.future);
     final messenger = binding.defaultBinaryMessenger;
     final askStarted = Completer<void>();
     final openStarted = Completer<void>();
@@ -282,6 +301,10 @@ void main() {
     final evidence = assistantEvidenceFor(ref, meal)!;
     expect(evidence.sources['I1'], 'rice flour (1 heaped cup)');
     expect(evidence.sources['I2'], 'water (Quantity unspecified)');
+    expect(
+      evidence.sources['I3'],
+      'garlic (2 cloves garlic). Related forms: garlic powder. Preparation and amounts differ; these do not count as pantry matches. Catalog category: Vegetables. Catalog search names: garlic clove.',
+    );
     expect(
       evidence.sources['S1'],
       'Stir the batter until smooth.\nKeep the lid off.',
