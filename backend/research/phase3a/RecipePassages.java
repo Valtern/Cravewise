@@ -212,9 +212,13 @@ final class RecipePassages {
         int bestScore = 0;
         for (Map.Entry<String, String[]> entry : guides.entrySet()) {
             int score = 0;
-            for (String word : words(entry.getValue()[0])) {
-                if (terms.contains(word)) score += 3;
-                if (history.contains(word)) score++;
+            // Require a complete subject heading. Shared equipment or an
+            // adjective alone cannot establish that a publication is relevant.
+            for (String heading : entry.getValue()[0].split(" · ")) {
+                Set<String> subject = words(heading);
+                if (subject.isEmpty()) continue;
+                if (terms.containsAll(subject)) score = Math.max(score, 10 + subject.size());
+                else if (history.containsAll(subject)) score = Math.max(score, subject.size());
             }
             if (score > bestScore) { best = entry.getKey(); bestScore = score; }
         }

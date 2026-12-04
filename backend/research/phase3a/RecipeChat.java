@@ -408,7 +408,10 @@ final class RecipeChat {
                 if (!follow && !swap && ingredients.length() == 0)
                     input.put("relevant_passages", RecipePassages.json(passages.adviceContext(topic, focus)));
             }
-            run = generator.generate(meal.getString("name"), conversation ? new JSONArray() : modelHistory(completed), input.toString());
+            // The proposed swap is already supplied for a follow-up. Replaying
+            // speculative prose as well can turn an earlier guess into a premise.
+            JSONArray turns = conversation || follow ? new JSONArray() : modelHistory(completed);
+            run = generator.generate(meal.getString("name"), turns, input.toString());
             String reply = RecipeAnswer.openReply(run.optString("raw"));
             if (follow && guide != null && reply != null)
                 reply = referenceExplanation(reply, passages.guideText(guide));
